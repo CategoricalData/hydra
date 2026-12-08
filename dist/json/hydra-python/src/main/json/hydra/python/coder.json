@@ -17542,7 +17542,8 @@
             {"name": "arg0", "type": {"variable": "t0"}, "isLazy": false},
             {"name": "arg1", "type": {"variable": "hydra.python.environment.PythonEnvironment"}, "isLazy": false},
             {"name": "arg2", "type": {"variable": "hydra.core.model.Name"}, "isLazy": false},
-            {"name": "arg3", "type": {"variable": "hydra.core.model.FieldType"}, "isLazy": false}],
+            {"name": "arg3", "type": {"variable": "hydra.python.syntax.Expression"}, "isLazy": false},
+            {"name": "arg4", "type": {"variable": "hydra.core.model.FieldType"}, "isLazy": false}],
           "result": {
             "type": {"either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"variable": "hydra.python.syntax.Statement"}}}}},
         "body": {
@@ -17564,288 +17565,308 @@
                             "domain": {"variable": "hydra.core.model.Name"},
                             "body": {
                               "lambda": {
-                                "parameter": "fieldType",
-                                "domain": {"variable": "hydra.core.model.FieldType"},
+                                "parameter": "variantsExpr",
+                                "domain": {"variable": "hydra.python.syntax.Expression"},
                                 "body": {
-                                  "let": {
-                                    "bindings": [
-                                      {
-                                        "name": "fname",
-                                        "term": {
-                                          "application": {
-                                            "function": {"project": {"typeName": "hydra.core.model.FieldType", "fieldName": "name"}},
-                                            "argument": {"variable": "fieldType"}}},
-                                        "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Name"}, "constraints": []}}],
+                                  "lambda": {
+                                    "parameter": "fieldType",
+                                    "domain": {"variable": "hydra.core.model.FieldType"},
                                     "body": {
                                       "let": {
                                         "bindings": [
                                           {
-                                            "name": "ftype",
+                                            "name": "variantsGroup",
                                             "term": {
-                                              "application": {
-                                                "function": {"project": {"typeName": "hydra.core.model.FieldType", "fieldName": "type"}},
-                                                "argument": {"variable": "fieldType"}}},
-                                            "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Type"}, "constraints": []}}],
+                                              "list": [
+                                                {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {"variable": "hydra.python.utils.assignmentStatement"},
+                                                        "argument": {"wrap": {"typeName": "hydra.python.syntax.Name", "body": {"literal": {"string": "__variants__"}}}}}},
+                                                    "argument": {"variable": "variantsExpr"}}}]},
+                                            "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.python.syntax.Statement"}}, "constraints": []}}],
                                         "body": {
-                                          "application": {
-                                            "function": {
-                                              "application": {
-                                                "function": {
-                                                  "typeApplication": {
-                                                    "body": {
-                                                      "typeApplication": {
-                                                        "body": {
-                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
-                                                        "type": {"optional": {"literal": "string"}}}},
-                                                    "type": {"variable": "hydra.python.syntax.Statement"}}},
-                                                "argument": {
+                                          "let": {
+                                            "bindings": [
+                                              {
+                                                "name": "fname",
+                                                "term": {
+                                                  "application": {
+                                                    "function": {"project": {"typeName": "hydra.core.model.FieldType", "fieldName": "name"}},
+                                                    "argument": {"variable": "fieldType"}}},
+                                                "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Name"}, "constraints": []}}],
+                                            "body": {
+                                              "let": {
+                                                "bindings": [
+                                                  {
+                                                    "name": "ftype",
+                                                    "term": {
+                                                      "application": {
+                                                        "function": {"project": {"typeName": "hydra.core.model.FieldType", "fieldName": "type"}},
+                                                        "argument": {"variable": "fieldType"}}},
+                                                    "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Type"}, "constraints": []}}],
+                                                "body": {
                                                   "application": {
                                                     "function": {
                                                       "application": {
                                                         "function": {
-                                                          "application": {
-                                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.annotations.getTypeDescription"}, "type": {"variable": "t0"}}},
-                                                            "argument": {"variable": "cx"}}},
+                                                          "typeApplication": {
+                                                            "body": {
+                                                              "typeApplication": {
+                                                                "body": {
+                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                "type": {"optional": {"literal": "string"}}}},
+                                                            "type": {"variable": "hydra.python.syntax.Statement"}}},
                                                         "argument": {
-                                                          "application": {"function": {"variable": "hydra.python.coder.pythonEnvironmentGetGraph"}, "argument": {"variable": "env"}}}}},
-                                                    "argument": {"variable": "ftype"}}}}},
-                                            "argument": {
-                                              "lambda": {
-                                                "parameter": "fcomment",
-                                                "domain": {"optional": {"literal": "string"}},
-                                                "body": {
-                                                  "let": {
-                                                    "bindings": [
-                                                      {
-                                                        "name": "isUnit",
-                                                        "term": {
                                                           "application": {
                                                             "function": {
                                                               "application": {
                                                                 "function": {
-                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"variable": "hydra.core.model.Type"}}},
-                                                                "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateType"}, "argument": {"variable": "ftype"}}}}},
-                                                            "argument": {"inject": {"typeName": "hydra.core.model.Type", "field": {"name": "unit", "term": "unit"}}}}},
-                                                        "typeScheme": {"variables": [], "body": {"literal": "boolean"}, "constraints": []}}],
-                                                    "body": {
-                                                      "let": {
-                                                        "bindings": [
-                                                          {
-                                                            "name": "isDecimal",
-                                                            "term": {
-                                                              "application": {
-                                                                "function": {
                                                                   "application": {
-                                                                    "function": {
-                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"variable": "hydra.core.model.Type"}}},
-                                                                    "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateType"}, "argument": {"variable": "ftype"}}}}},
+                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.annotations.getTypeDescription"}, "type": {"variable": "t0"}}},
+                                                                    "argument": {"variable": "cx"}}},
                                                                 "argument": {
-                                                                  "inject": {
-                                                                    "typeName": "hydra.core.model.Type",
-                                                                    "field": {
-                                                                      "name": "literal",
-                                                                      "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "decimal", "term": "unit"}}}}}}}},
-                                                            "typeScheme": {"variables": [], "body": {"literal": "boolean"}, "constraints": []}}],
+                                                                  "application": {"function": {"variable": "hydra.python.coder.pythonEnvironmentGetGraph"}, "argument": {"variable": "env"}}}}},
+                                                            "argument": {"variable": "ftype"}}}}},
+                                                    "argument": {
+                                                      "lambda": {
+                                                        "parameter": "fcomment",
+                                                        "domain": {"optional": {"literal": "string"}},
                                                         "body": {
                                                           "let": {
                                                             "bindings": [
                                                               {
-                                                                "name": "varName",
+                                                                "name": "isUnit",
                                                                 "term": {
                                                                   "application": {
                                                                     "function": {
                                                                       "application": {
                                                                         "function": {
-                                                                          "application": {
-                                                                            "function": {
-                                                                              "application": {
-                                                                                "function": {
-                                                                                  "application": {"function": {"variable": "hydra.python.coder.deconflictVariantName"}, "argument": {"literal": {"boolean": false}}}},
-                                                                                "argument": {"variable": "env"}}},
-                                                                            "argument": {"variable": "unionName"}}},
-                                                                        "argument": {"variable": "fname"}}},
-                                                                    "argument": {
-                                                                      "application": {
-                                                                        "function": {"project": {"typeName": "hydra.python.environment.PythonEnvironment", "fieldName": "graph"}},
-                                                                        "argument": {"variable": "env"}}}}},
-                                                                "typeScheme": {"variables": [], "body": {"variable": "hydra.python.syntax.Name"}, "constraints": []}}],
+                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"variable": "hydra.core.model.Type"}}},
+                                                                        "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateType"}, "argument": {"variable": "ftype"}}}}},
+                                                                    "argument": {"inject": {"typeName": "hydra.core.model.Type", "field": {"name": "unit", "term": "unit"}}}}},
+                                                                "typeScheme": {"variables": [], "body": {"literal": "boolean"}, "constraints": []}}],
                                                             "body": {
                                                               "let": {
                                                                 "bindings": [
                                                                   {
-                                                                    "name": "tparamNames",
+                                                                    "name": "isDecimal",
                                                                     "term": {
                                                                       "application": {
-                                                                        "function": {"application": {"function": {"variable": "hydra.python.coder.findTypeParams"}, "argument": {"variable": "env"}}},
-                                                                        "argument": {"variable": "ftype"}}},
-                                                                    "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.model.Name"}}, "constraints": []}}],
+                                                                        "function": {
+                                                                          "application": {
+                                                                            "function": {
+                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"variable": "hydra.core.model.Type"}}},
+                                                                            "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateType"}, "argument": {"variable": "ftype"}}}}},
+                                                                        "argument": {
+                                                                          "inject": {
+                                                                            "typeName": "hydra.core.model.Type",
+                                                                            "field": {
+                                                                              "name": "literal",
+                                                                              "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "decimal", "term": "unit"}}}}}}}},
+                                                                    "typeScheme": {"variables": [], "body": {"literal": "boolean"}, "constraints": []}}],
                                                                 "body": {
                                                                   "let": {
                                                                     "bindings": [
                                                                       {
-                                                                        "name": "tparamPyNames",
+                                                                        "name": "varName",
                                                                         "term": {
                                                                           "application": {
                                                                             "function": {
                                                                               "application": {
                                                                                 "function": {
-                                                                                  "typeApplication": {
-                                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                                                    "type": {"variable": "hydra.python.syntax.Name"}}},
-                                                                                "argument": {"variable": "hydra.python.names.encodeTypeVariable"}}},
-                                                                            "argument": {"variable": "tparamNames"}}},
-                                                                        "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.python.syntax.Name"}}, "constraints": []}}],
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "application": {"function": {"variable": "hydra.python.coder.deconflictVariantName"}, "argument": {"literal": {"boolean": false}}}},
+                                                                                        "argument": {"variable": "env"}}},
+                                                                                    "argument": {"variable": "unionName"}}},
+                                                                                "argument": {"variable": "fname"}}},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {"project": {"typeName": "hydra.python.environment.PythonEnvironment", "fieldName": "graph"}},
+                                                                                "argument": {"variable": "env"}}}}},
+                                                                        "typeScheme": {"variables": [], "body": {"variable": "hydra.python.syntax.Name"}, "constraints": []}}],
                                                                     "body": {
                                                                       "let": {
                                                                         "bindings": [
                                                                           {
-                                                                            "name": "fieldParams",
+                                                                            "name": "tparamNames",
                                                                             "term": {
                                                                               "application": {
-                                                                                "function": {
-                                                                                  "application": {
-                                                                                    "function": {
-                                                                                      "typeApplication": {
-                                                                                        "body": {
-                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.python.syntax.Name"}}},
-                                                                                        "type": {"variable": "hydra.python.syntax.TypeParameter"}}},
-                                                                                    "argument": {"variable": "hydra.python.utils.pyNameToPyTypeParameter"}}},
-                                                                                "argument": {"variable": "tparamPyNames"}}},
-                                                                            "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.python.syntax.TypeParameter"}}, "constraints": []}}],
+                                                                                "function": {"application": {"function": {"variable": "hydra.python.coder.findTypeParams"}, "argument": {"variable": "env"}}},
+                                                                                "argument": {"variable": "ftype"}}},
+                                                                            "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.model.Name"}}, "constraints": []}}],
                                                                         "body": {
                                                                           "let": {
                                                                             "bindings": [
                                                                               {
-                                                                                "name": "body",
+                                                                                "name": "tparamPyNames",
                                                                                 "term": {
                                                                                   "application": {
                                                                                     "function": {
                                                                                       "application": {
                                                                                         "function": {
-                                                                                          "application": {
-                                                                                            "function": {
-                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.python.syntax.Block"}}},
-                                                                                            "argument": {"variable": "isUnit"}}},
-                                                                                        "argument": {
-                                                                                          "application": {
-                                                                                            "function": {"application": {"function": {"variable": "hydra.python.utils.indentedBlock"}, "argument": {"variable": "fcomment"}}},
-                                                                                            "argument": {
-                                                                                              "list": [
-                                                                                                {
-                                                                                                  "application": {"function": {"variable": "hydra.python.utils.unitVariantMethods"}, "argument": {"variable": "varName"}}}]}}}}},
-                                                                                    "argument": {
-                                                                                      "application": {
-                                                                                        "function": {
-                                                                                          "application": {
-                                                                                            "function": {
-                                                                                              "application": {
-                                                                                                "function": {
-                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.python.syntax.Block"}}},
-                                                                                                "argument": {"variable": "isDecimal"}}},
-                                                                                            "argument": {
-                                                                                              "application": {
-                                                                                                "function": {"application": {"function": {"variable": "hydra.python.utils.indentedBlock"}, "argument": {"variable": "fcomment"}}},
-                                                                                                "argument": {"list": [{"variable": "hydra.python.utils.decimalVariantMethods"}]}}}}},
-                                                                                        "argument": {
-                                                                                          "application": {
-                                                                                            "function": {"application": {"function": {"variable": "hydra.python.utils.indentedBlock"}, "argument": {"variable": "fcomment"}}},
-                                                                                            "argument": {"typeApplication": {"body": {"list": []}, "type": {"list": {"variable": "hydra.python.syntax.Statement"}}}}}}}}}},
-                                                                                "typeScheme": {"variables": [], "body": {"variable": "hydra.python.syntax.Block"}, "constraints": []}}],
-                                                                            "body": {
-                                                                              "application": {
-                                                                                "function": {
-                                                                                  "application": {
-                                                                                    "function": {
-                                                                                      "typeApplication": {
-                                                                                        "body": {
                                                                                           "typeApplication": {
-                                                                                            "body": {
-                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
-                                                                                            "type": {"optional": {"variable": "hydra.python.syntax.Args"}}}},
-                                                                                        "type": {"variable": "hydra.python.syntax.Statement"}}},
-                                                                                    "argument": {
+                                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                            "type": {"variable": "hydra.python.syntax.Name"}}},
+                                                                                        "argument": {"variable": "hydra.python.names.encodeTypeVariable"}}},
+                                                                                    "argument": {"variable": "tparamNames"}}},
+                                                                                "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.python.syntax.Name"}}, "constraints": []}}],
+                                                                            "body": {
+                                                                              "let": {
+                                                                                "bindings": [
+                                                                                  {
+                                                                                    "name": "fieldParams",
+                                                                                    "term": {
                                                                                       "application": {
                                                                                         "function": {
                                                                                           "application": {
                                                                                             "function": {
+                                                                                              "typeApplication": {
+                                                                                                "body": {
+                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.python.syntax.Name"}}},
+                                                                                                "type": {"variable": "hydra.python.syntax.TypeParameter"}}},
+                                                                                            "argument": {"variable": "hydra.python.utils.pyNameToPyTypeParameter"}}},
+                                                                                        "argument": {"variable": "tparamPyNames"}}},
+                                                                                    "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.python.syntax.TypeParameter"}}, "constraints": []}}],
+                                                                                "body": {
+                                                                                  "let": {
+                                                                                    "bindings": [
+                                                                                      {
+                                                                                        "name": "body",
+                                                                                        "term": {
+                                                                                          "application": {
+                                                                                            "function": {
                                                                                               "application": {
                                                                                                 "function": {
-                                                                                                  "typeApplication": {
-                                                                                                    "body": {"variable": "hydra.core.lib.logic.ifElse"},
-                                                                                                    "type": {
-                                                                                                      "either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"optional": {"variable": "hydra.python.syntax.Args"}}}}}},
-                                                                                                "argument": {"variable": "isUnit"}}},
+                                                                                                  "application": {
+                                                                                                    "function": {
+                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.python.syntax.Block"}}},
+                                                                                                    "argument": {"variable": "isUnit"}}},
+                                                                                                "argument": {
+                                                                                                  "application": {
+                                                                                                    "function": {"application": {"function": {"variable": "hydra.python.utils.indentedBlock"}, "argument": {"variable": "fcomment"}}},
+                                                                                                    "argument": {
+                                                                                                      "list": [
+                                                                                                        {"variable": "variantsGroup"},
+                                                                                                        {
+                                                                                                          "application": {"function": {"variable": "hydra.python.utils.unitVariantMethods"}, "argument": {"variable": "varName"}}}]}}}}},
                                                                                             "argument": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "application": {
+                                                                                                    "function": {
+                                                                                                      "application": {
+                                                                                                        "function": {
+                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.python.syntax.Block"}}},
+                                                                                                        "argument": {"variable": "isDecimal"}}},
+                                                                                                    "argument": {
+                                                                                                      "application": {
+                                                                                                        "function": {"application": {"function": {"variable": "hydra.python.utils.indentedBlock"}, "argument": {"variable": "fcomment"}}},
+                                                                                                        "argument": {"list": [{"variable": "variantsGroup"}, {"variable": "hydra.python.utils.decimalVariantMethods"}]}}}}},
+                                                                                                "argument": {
+                                                                                                  "application": {
+                                                                                                    "function": {"application": {"function": {"variable": "hydra.python.utils.indentedBlock"}, "argument": {"variable": "fcomment"}}},
+                                                                                                    "argument": {"list": [{"variable": "variantsGroup"}]}}}}}}},
+                                                                                        "typeScheme": {"variables": [], "body": {"variable": "hydra.python.syntax.Block"}, "constraints": []}}],
+                                                                                    "body": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "application": {
+                                                                                            "function": {
                                                                                               "typeApplication": {
                                                                                                 "body": {
                                                                                                   "typeApplication": {
                                                                                                     "body": {
-                                                                                                      "either": {"right": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.python.syntax.Args"}}}}},
-                                                                                                    "type": {"variable": "hydra.core.errors.Error"}}},
-                                                                                                "type": {"optional": {"variable": "hydra.python.syntax.Args"}}}}}},
-                                                                                        "argument": {
-                                                                                          "application": {
-                                                                                            "function": {
+                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                                                    "type": {"optional": {"variable": "hydra.python.syntax.Args"}}}},
+                                                                                                "type": {"variable": "hydra.python.syntax.Statement"}}},
+                                                                                            "argument": {
                                                                                               "application": {
                                                                                                 "function": {
-                                                                                                  "typeApplication": {
-                                                                                                    "body": {
+                                                                                                  "application": {
+                                                                                                    "function": {
+                                                                                                      "application": {
+                                                                                                        "function": {
+                                                                                                          "typeApplication": {
+                                                                                                            "body": {"variable": "hydra.core.lib.logic.ifElse"},
+                                                                                                            "type": {
+                                                                                                              "either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"optional": {"variable": "hydra.python.syntax.Args"}}}}}},
+                                                                                                        "argument": {"variable": "isUnit"}}},
+                                                                                                    "argument": {
                                                                                                       "typeApplication": {
                                                                                                         "body": {
-                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
-                                                                                                        "type": {"variable": "hydra.python.syntax.Expression"}}},
-                                                                                                    "type": {"optional": {"variable": "hydra.python.syntax.Args"}}}},
+                                                                                                          "typeApplication": {
+                                                                                                            "body": {
+                                                                                                              "either": {"right": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.python.syntax.Args"}}}}},
+                                                                                                            "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                                                        "type": {"optional": {"variable": "hydra.python.syntax.Args"}}}}}},
                                                                                                 "argument": {
                                                                                                   "application": {
                                                                                                     "function": {
                                                                                                       "application": {
                                                                                                         "function": {
-                                                                                                          "typeApplication": {"body": {"variable": "hydra.python.coder.encodeTypeQuoted"}, "type": {"variable": "hydra.core.errors.Error"}}},
-                                                                                                        "argument": {"variable": "env"}}},
-                                                                                                    "argument": {"variable": "ftype"}}}}},
-                                                                                            "argument": {
-                                                                                              "lambda": {
-                                                                                                "parameter": "quotedType",
-                                                                                                "domain": {"variable": "hydra.python.syntax.Expression"},
+                                                                                                          "typeApplication": {
+                                                                                                            "body": {
+                                                                                                              "typeApplication": {
+                                                                                                                "body": {
+                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                                                                "type": {"variable": "hydra.python.syntax.Expression"}}},
+                                                                                                            "type": {"optional": {"variable": "hydra.python.syntax.Args"}}}},
+                                                                                                        "argument": {
+                                                                                                          "application": {
+                                                                                                            "function": {
+                                                                                                              "application": {
+                                                                                                                "function": {
+                                                                                                                  "typeApplication": {"body": {"variable": "hydra.python.coder.encodeTypeQuoted"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                                                                "argument": {"variable": "env"}}},
+                                                                                                            "argument": {"variable": "ftype"}}}}},
+                                                                                                    "argument": {
+                                                                                                      "lambda": {
+                                                                                                        "parameter": "quotedType",
+                                                                                                        "domain": {"variable": "hydra.python.syntax.Expression"},
+                                                                                                        "body": {
+                                                                                                          "typeApplication": {
+                                                                                                            "body": {
+                                                                                                              "typeApplication": {
+                                                                                                                "body": {
+                                                                                                                  "either": {
+                                                                                                                    "right": {
+                                                                                                                      "optional": {
+                                                                                                                        "application": {
+                                                                                                                          "function": {"application": {"function": {"variable": "hydra.python.coder.variantArgs"}, "argument": {"variable": "quotedType"}}},
+                                                                                                                          "argument": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}}}}},
+                                                                                                                "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                                                            "type": {"optional": {"variable": "hydra.python.syntax.Args"}}}}}}}}}}}},
+                                                                                        "argument": {
+                                                                                          "lambda": {
+                                                                                            "parameter": "margs",
+                                                                                            "domain": {"optional": {"variable": "hydra.python.syntax.Args"}},
+                                                                                            "body": {
+                                                                                              "typeApplication": {
                                                                                                 "body": {
                                                                                                   "typeApplication": {
                                                                                                     "body": {
-                                                                                                      "typeApplication": {
-                                                                                                        "body": {
-                                                                                                          "either": {
-                                                                                                            "right": {
-                                                                                                              "optional": {
-                                                                                                                "application": {
-                                                                                                                  "function": {"application": {"function": {"variable": "hydra.python.coder.variantArgs"}, "argument": {"variable": "quotedType"}}},
-                                                                                                                  "argument": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}}}}},
-                                                                                                        "type": {"variable": "hydra.core.errors.Error"}}},
-                                                                                                    "type": {"optional": {"variable": "hydra.python.syntax.Args"}}}}}}}}}}}},
-                                                                                "argument": {
-                                                                                  "lambda": {
-                                                                                    "parameter": "margs",
-                                                                                    "domain": {"optional": {"variable": "hydra.python.syntax.Args"}},
-                                                                                    "body": {
-                                                                                      "typeApplication": {
-                                                                                        "body": {
-                                                                                          "typeApplication": {
-                                                                                            "body": {
-                                                                                              "either": {
-                                                                                                "right": {
-                                                                                                  "application": {
-                                                                                                    "function": {"variable": "hydra.python.utils.pyClassDefinitionToPyStatement"},
-                                                                                                    "argument": {
-                                                                                                      "record": {
-                                                                                                        "typeName": "hydra.python.syntax.ClassDefinition",
-                                                                                                        "fields": [
-                                                                                                          {
-                                                                                                            "name": "decorators",
-                                                                                                            "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.python.syntax.Decorators"}}}},
-                                                                                                          {"name": "name", "term": {"variable": "varName"}},
-                                                                                                          {"name": "typeParams", "term": {"variable": "fieldParams"}},
-                                                                                                          {"name": "arguments", "term": {"variable": "margs"}},
-                                                                                                          {"name": "body", "term": {"variable": "body"}}]}}}}}},
-                                                                                            "type": {"variable": "hydra.core.errors.Error"}}},
-                                                                                        "type": {"variable": "hydra.python.syntax.Statement"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}},
+                                                                                                      "either": {
+                                                                                                        "right": {
+                                                                                                          "application": {
+                                                                                                            "function": {"variable": "hydra.python.utils.pyClassDefinitionToPyStatement"},
+                                                                                                            "argument": {
+                                                                                                              "record": {
+                                                                                                                "typeName": "hydra.python.syntax.ClassDefinition",
+                                                                                                                "fields": [
+                                                                                                                  {
+                                                                                                                    "name": "decorators",
+                                                                                                                    "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.python.syntax.Decorators"}}}},
+                                                                                                                  {"name": "name", "term": {"variable": "varName"}},
+                                                                                                                  {"name": "typeParams", "term": {"variable": "fieldParams"}},
+                                                                                                                  {"name": "arguments", "term": {"variable": "margs"}},
+                                                                                                                  {"name": "body", "term": {"variable": "body"}}]}}}}}},
+                                                                                                    "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                                                "type": {"variable": "hydra.python.syntax.Statement"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}},
                 "annotation": {
                   "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Encode a union field as a variant class"}}}]}}}}}}},
     {
@@ -18204,80 +18225,141 @@
                                                     "argument": {"variable": "rowType"}}},
                                                 "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.python.syntax.Statement"}}, "constraints": []}}],
                                             "body": {
-                                              "application": {
-                                                "function": {
+                                              "let": {
+                                                "bindings": [
+                                                  {
+                                                    "name": "variantsExpr",
+                                                    "term": {
+                                                      "application": {
+                                                        "function": {"variable": "hydra.python.utils.pyAtomToPyExpression"},
+                                                        "argument": {
+                                                          "inject": {
+                                                            "typeName": "hydra.python.syntax.Atom",
+                                                            "field": {
+                                                              "name": "tuple",
+                                                              "term": {
+                                                                "wrap": {
+                                                                  "typeName": "hydra.python.syntax.Tuple",
+                                                                  "body": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.model.FieldType"}}},
+                                                                              "type": {"variable": "hydra.python.syntax.StarNamedExpression"}}},
+                                                                          "argument": {
+                                                                            "lambda": {
+                                                                              "parameter": "ft",
+                                                                              "domain": {"variable": "hydra.core.model.FieldType"},
+                                                                              "body": {
+                                                                                "application": {
+                                                                                  "function": {"variable": "hydra.python.utils.pyExpressionToPyStarNamedExpression"},
+                                                                                  "argument": {
+                                                                                    "application": {
+                                                                                      "function": {"variable": "hydra.python.utils.doubleQuotedString"},
+                                                                                      "argument": {
+                                                                                        "application": {
+                                                                                          "function": {"unwrap": "hydra.python.syntax.Name"},
+                                                                                          "argument": {
+                                                                                            "application": {
+                                                                                              "function": {
+                                                                                                "application": {
+                                                                                                  "function": {
+                                                                                                    "application": {
+                                                                                                      "function": {
+                                                                                                        "application": {
+                                                                                                          "function": {
+                                                                                                            "application": {"function": {"variable": "hydra.python.coder.deconflictVariantName"}, "argument": {"literal": {"boolean": false}}}},
+                                                                                                          "argument": {"variable": "env"}}},
+                                                                                                      "argument": {"variable": "name"}}},
+                                                                                                  "argument": {
+                                                                                                    "application": {
+                                                                                                      "function": {"project": {"typeName": "hydra.core.model.FieldType", "fieldName": "name"}},
+                                                                                                      "argument": {"variable": "ft"}}}}},
+                                                                                              "argument": {
+                                                                                                "application": {
+                                                                                                  "function": {"project": {"typeName": "hydra.python.environment.PythonEnvironment", "fieldName": "graph"}},
+                                                                                                  "argument": {"variable": "env"}}}}}}}}}}}}}}},
+                                                                      "argument": {"variable": "rowType"}}}}}}}}}},
+                                                    "typeScheme": {"variables": [], "body": {"variable": "hydra.python.syntax.Expression"}, "constraints": []}}],
+                                                "body": {
                                                   "application": {
                                                     "function": {
-                                                      "typeApplication": {
-                                                        "body": {
-                                                          "typeApplication": {
-                                                            "body": {
-                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
-                                                            "type": {"list": {"variable": "hydra.python.syntax.Statement"}}}},
-                                                        "type": {"list": {"variable": "hydra.python.syntax.Statement"}}}},
-                                                    "argument": {
                                                       "application": {
                                                         "function": {
-                                                          "application": {
-                                                            "function": {
+                                                          "typeApplication": {
+                                                            "body": {
                                                               "typeApplication": {
                                                                 "body": {
-                                                                  "typeApplication": {
-                                                                    "body": {
-                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.mapList"}, "type": {"variable": "hydra.core.model.FieldType"}}},
-                                                                    "type": {"variable": "hydra.python.syntax.Statement"}}},
-                                                                "type": {"variable": "hydra.core.errors.Error"}}},
-                                                            "argument": {
+                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                "type": {"list": {"variable": "hydra.python.syntax.Statement"}}}},
+                                                            "type": {"list": {"variable": "hydra.python.syntax.Statement"}}}},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {
                                                               "application": {
                                                                 "function": {
+                                                                  "typeApplication": {
+                                                                    "body": {
+                                                                      "typeApplication": {
+                                                                        "body": {
+                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.mapList"}, "type": {"variable": "hydra.core.model.FieldType"}}},
+                                                                        "type": {"variable": "hydra.python.syntax.Statement"}}},
+                                                                    "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                "argument": {
                                                                   "application": {
                                                                     "function": {
                                                                       "application": {
-                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.python.coder.encodeUnionField"}, "type": {"variable": "t0"}}},
-                                                                        "argument": {"variable": "cx"}}},
-                                                                    "argument": {"variable": "env"}}},
-                                                                "argument": {"variable": "name"}}}}},
-                                                        "argument": {"variable": "rowType"}}}}},
-                                                "argument": {
-                                                  "lambda": {
-                                                    "parameter": "fieldStmts",
-                                                    "domain": {"list": {"variable": "hydra.python.syntax.Statement"}},
-                                                    "body": {
-                                                      "let": {
-                                                        "bindings": [
-                                                          {
-                                                            "name": "tparams",
-                                                            "term": {
-                                                              "application": {"function": {"variable": "hydra.python.coder.environmentTypeParameters"}, "argument": {"variable": "env"}}},
-                                                            "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.python.syntax.TypeParameter"}}, "constraints": []}}],
+                                                                        "function": {
+                                                                          "application": {
+                                                                            "function": {
+                                                                              "application": {
+                                                                                "function": {"typeApplication": {"body": {"variable": "hydra.python.coder.encodeUnionField"}, "type": {"variable": "t0"}}},
+                                                                                "argument": {"variable": "cx"}}},
+                                                                            "argument": {"variable": "env"}}},
+                                                                        "argument": {"variable": "name"}}},
+                                                                    "argument": {"variable": "variantsExpr"}}}}},
+                                                            "argument": {"variable": "rowType"}}}}},
+                                                    "argument": {
+                                                      "lambda": {
+                                                        "parameter": "fieldStmts",
+                                                        "domain": {"list": {"variable": "hydra.python.syntax.Statement"}},
                                                         "body": {
                                                           "let": {
                                                             "bindings": [
                                                               {
-                                                                "name": "unionAlts",
+                                                                "name": "tparams",
                                                                 "term": {
-                                                                  "application": {
-                                                                    "function": {
-                                                                      "application": {
-                                                                        "function": {
-                                                                          "typeApplication": {
-                                                                            "body": {
-                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.model.FieldType"}}},
-                                                                            "type": {"variable": "hydra.python.syntax.Primary"}}},
-                                                                        "argument": {
-                                                                          "application": {
-                                                                            "function": {"application": {"function": {"variable": "hydra.python.coder.encodeUnionFieldAlt"}, "argument": {"variable": "env"}}},
-                                                                            "argument": {"variable": "name"}}}}},
-                                                                    "argument": {"variable": "rowType"}}},
-                                                                "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.python.syntax.Primary"}}, "constraints": []}}],
+                                                                  "application": {"function": {"variable": "hydra.python.coder.environmentTypeParameters"}, "argument": {"variable": "env"}}},
+                                                                "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.python.syntax.TypeParameter"}}, "constraints": []}}],
                                                             "body": {
                                                               "let": {
                                                                 "bindings": [
                                                                   {
-                                                                    "name": "unionStmts",
+                                                                    "name": "unionAlts",
                                                                     "term": {
                                                                       "application": {
                                                                         "function": {
+                                                                          "application": {
+                                                                            "function": {
+                                                                              "typeApplication": {
+                                                                                "body": {
+                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.model.FieldType"}}},
+                                                                                "type": {"variable": "hydra.python.syntax.Primary"}}},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {"application": {"function": {"variable": "hydra.python.coder.encodeUnionFieldAlt"}, "argument": {"variable": "env"}}},
+                                                                                "argument": {"variable": "name"}}}}},
+                                                                        "argument": {"variable": "rowType"}}},
+                                                                    "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.python.syntax.Primary"}}, "constraints": []}}],
+                                                                "body": {
+                                                                  "let": {
+                                                                    "bindings": [
+                                                                      {
+                                                                        "name": "unionStmts",
+                                                                        "term": {
                                                                           "application": {
                                                                             "function": {
                                                                               "application": {
@@ -18286,39 +18368,41 @@
                                                                                     "function": {
                                                                                       "application": {
                                                                                         "function": {
-                                                                                          "application": {"function": {"variable": "hydra.python.coder.unionTypeStatementsFor"}, "argument": {"variable": "env"}}},
-                                                                                        "argument": {
                                                                                           "application": {
                                                                                             "function": {
+                                                                                              "application": {"function": {"variable": "hydra.python.coder.unionTypeStatementsFor"}, "argument": {"variable": "env"}}},
+                                                                                            "argument": {
                                                                                               "application": {
                                                                                                 "function": {
                                                                                                   "application": {
                                                                                                     "function": {
-                                                                                                      "application": {"function": {"variable": "hydra.python.names.encodeName"}, "argument": {"literal": {"boolean": false}}}},
-                                                                                                    "argument": {"inject": {"typeName": "hydra.core.util.CaseConvention", "field": {"name": "pascal", "term": "unit"}}}}},
-                                                                                                "argument": {"variable": "env"}}},
-                                                                                            "argument": {"variable": "name"}}}}},
-                                                                                    "argument": {"variable": "tparams"}}},
-                                                                                "argument": {"variable": "comment"}}},
-                                                                            "argument": {"application": {"function": {"variable": "hydra.python.utils.orExpression"}, "argument": {"variable": "unionAlts"}}}}},
-                                                                        "argument": {"variable": "constStmts"}}},
-                                                                    "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.python.syntax.Statement"}}, "constraints": []}}],
-                                                                "body": {
-                                                                  "typeApplication": {
+                                                                                                      "application": {
+                                                                                                        "function": {
+                                                                                                          "application": {"function": {"variable": "hydra.python.names.encodeName"}, "argument": {"literal": {"boolean": false}}}},
+                                                                                                        "argument": {"inject": {"typeName": "hydra.core.util.CaseConvention", "field": {"name": "pascal", "term": "unit"}}}}},
+                                                                                                    "argument": {"variable": "env"}}},
+                                                                                                "argument": {"variable": "name"}}}}},
+                                                                                        "argument": {"variable": "tparams"}}},
+                                                                                    "argument": {"variable": "comment"}}},
+                                                                                "argument": {"application": {"function": {"variable": "hydra.python.utils.orExpression"}, "argument": {"variable": "unionAlts"}}}}},
+                                                                            "argument": {"variable": "constStmts"}}},
+                                                                        "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.python.syntax.Statement"}}, "constraints": []}}],
                                                                     "body": {
                                                                       "typeApplication": {
                                                                         "body": {
-                                                                          "either": {
-                                                                            "right": {
-                                                                              "application": {
-                                                                                "function": {
+                                                                          "typeApplication": {
+                                                                            "body": {
+                                                                              "either": {
+                                                                                "right": {
                                                                                   "application": {
                                                                                     "function": {
-                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat2"}, "type": {"variable": "hydra.python.syntax.Statement"}}},
-                                                                                    "argument": {"variable": "fieldStmts"}}},
-                                                                                "argument": {"variable": "unionStmts"}}}}},
-                                                                        "type": {"variable": "hydra.core.errors.Error"}}},
-                                                                    "type": {"list": {"variable": "hydra.python.syntax.Statement"}}}}}}}}}}}}}}}}}}}}}}}}}}}},
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat2"}, "type": {"variable": "hydra.python.syntax.Statement"}}},
+                                                                                        "argument": {"variable": "fieldStmts"}}},
+                                                                                    "argument": {"variable": "unionStmts"}}}}},
+                                                                            "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                        "type": {"list": {"variable": "hydra.python.syntax.Statement"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}},
                 "annotation": {
                   "map": [
                     {
