@@ -537,6 +537,12 @@ Notes:
   remain valid — this is additive sugar.
   - `Name sugarFields` (e.g. `Person{firstName = "Alice", age = 30:int32}`) is **record**
     construction; a bare field `contactInfo` abbreviates `contactInfo = unit`.
+    A field whose type is `optional<…>` may be left out: when the reader has the record type in its
+    type environment (the module's own types, or the universe passed to the module parser), it fills
+    each missing optional field with `none`, as the JSON format does
+    ([json-format.md § Optional fields](json-format.md#optional-fields)).
+    Leaving out a field of any other type is an error naming the field and the record type.
+    Without the record type, the record stays as written (#877).
   - The same `Name sugarFields` with a single field over a **union** type is **injection**
     (`Color{red}`, `Length{meters = 1.0:float64}`). It is syntactically identical to a one-field
     record; the two are told apart by the **schema**: the reader parses the form as a record and,
@@ -651,6 +657,13 @@ and confirmed by the cross-host formatting tests.
   round-tripping an injection through `print → parse` reproduces the injection only when the reader
   has the same type environment; parsed without a schema, the printed `Name{field}` reads back as a
   one-field record (the canonical string is identical either way).
+- **[HYDRA-SYN-CANONICAL-OMIT-NONE-FIELDS]** The module printer, given a type environment, leaves out
+  a record field whose value is a bare `none` when the field's type is `optional<T>` for a `T` that
+  is not itself optional (the fields the JSON format omits). A `none` with an annotation is kept, and
+  so are empty lists, sets and maps. The reader fills the omitted fields back in, so the compact form
+  round-trips against the same type environment. The full form, which prints every field, is also
+  valid input. Schema-free term printing keeps every field, since without the record type a reader
+  cannot fill them back in (#877).
 - **[HYDRA-SYN-CANONICAL-COLLECTION-ORDER]** Sets and maps print their elements and entries in
   canonical order: ascending by the canonical total order on terms — the `ordering` class's order,
   specified in [ordering-and-equality.md](ordering-and-equality.md)

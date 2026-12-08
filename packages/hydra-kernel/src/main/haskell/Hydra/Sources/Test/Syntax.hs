@@ -62,6 +62,7 @@ module_ = Module {
       Phantoms.toDefinition multiLineDocCommentGroup,
       Phantoms.toDefinition nominalSugarGroup,
       Phantoms.toDefinition operatorSugarGroup,
+      Phantoms.toDefinition optionalFieldOmissionGroup,
       Phantoms.toDefinition parameterAnnotationGroup,
       Phantoms.toDefinition parseModulesGroup,
       Phantoms.toDefinition primitiveProvisionGroup,
@@ -84,9 +85,9 @@ allTests = define "allTests" $
     subgroups = [annotationRoundtripGroup, commentPreservationGroup, corpusRoundtripGroup, destructuringSugarGroup,
                  doSugarGroup, forallMultiBinderGroup, lambdaMultiBinderGroup, lazyParameterRoundtripGroup,
                  mapSetLiteralGroup, moduleAliasGroup, multiLineDocCommentGroup, nominalSugarGroup,
-                 operatorSugarGroup, parameterAnnotationGroup, parseModulesGroup, primitiveProvisionGroup,
-                 primitiveSignatureSyntaxGroup, sourceSpanGroup, sourcePositionGroup, syntaxRevisionGroup,
-                 termDocCommentGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
+                 operatorSugarGroup, optionalFieldOmissionGroup, parameterAnnotationGroup, parseModulesGroup,
+                 primitiveProvisionGroup, primitiveSignatureSyntaxGroup, sourceSpanGroup, sourcePositionGroup,
+                 syntaxRevisionGroup, termDocCommentGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
 
 -- | Print a term signature, then parse the printed text back, and show the round-tripped
 -- signature. Compares against the original signature's own printed form, so the test both
@@ -2419,3 +2420,149 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
     primitiveFormsEquivTest "D3 + D4: curried signature with a trailing where clause"
       "primitive same : forall x. (a: x) -> (b: x) -> boolean where equality x"
       "primitive same \8704x. (equality x) \8658 (a: x, b: x) : boolean"])
+
+-- #877: none-valued optional fields may be left out of record terms. Module printing with a type
+-- env leaves them out ('omitNoneFieldsInTerm', 'moduleDefinitionWithTypes'), and parsing against
+-- the record type fills them back in ('fillOptionalFieldsInTerm', 'parseModule' for a module's own
+-- types, 'parseModuleWithTypes' for the universe's), as the JSON format does.
+
+-- type demo.pets.Pet = record{name: string, nickname: optional<string>, birthYear: optional<int32>, toys: list<string>}
+omissionPetType :: TypedTerm Type
+omissionPetType = Core.typeRecord $ Phantoms.list [
+  Core.fieldType (nm "name") T.string,
+  Core.fieldType (nm "nickname") (T.optional T.string),
+  Core.fieldType (nm "birthYear") (T.optional T.int32),
+  Core.fieldType (nm "toys") (T.list T.string)]
+
+-- type demo.pets.Box = forall a. record{value: a, label: optional<string>}
+omissionBoxType :: TypedTerm Type
+omissionBoxType = Core.typeForall $ Core.forallType (nm "a") $ Core.typeRecord $ Phantoms.list [
+  Core.fieldType (nm "value") (T.variable "a"),
+  Core.fieldType (nm "label") (T.optional T.string)]
+
+-- type demo.pets.Nested = record{value: optional<optional<int32>>}
+omissionNestedType :: TypedTerm Type
+omissionNestedType = Core.typeRecord $ Phantoms.list [
+  Core.fieldType (nm "value") (T.optional (T.optional T.int32))]
+
+omissionTypeEnv :: TypedTerm (M.Map Name Type)
+omissionTypeEnv = Maps.fromList $ Phantoms.list [
+  Phantoms.pair (nm "demo.pets.Pet") omissionPetType,
+  Phantoms.pair (nm "demo.pets.Box") omissionBoxType,
+  Phantoms.pair (nm "demo.pets.Nested") omissionNestedType]
+
+omissionNone :: TypedTerm Term
+omissionNone = Core.termOptional nothing
+
+omissionPet :: [TypedTerm Field] -> TypedTerm Term
+omissionPet flds = Core.termRecord (Core.record (nm "demo.pets.Pet") (Phantoms.list flds))
+
+-- demo.pets.Pet{name = "Rex", nickname = none, birthYear = none, toys = []}
+omissionPetFull :: TypedTerm Term
+omissionPetFull = omissionPet [
+  fld "name" (strT "Rex"), fld "nickname" omissionNone, fld "birthYear" omissionNone,
+  fld "toys" (Core.termList $ Phantoms.list ([] :: [TypedTerm Term]))]
+
+-- | The comma-separated field names of a record term, to check which fields a pass kept.
+omissionFieldNames :: TypedTerm Term -> TypedTerm String
+omissionFieldNames t = Phantoms.match _Term t (Just $ Phantoms.string "not-a-record") [
+  _Term_record>>: "r" ~> Strings.join (Phantoms.string ",")
+    (Lists.map ("f" ~> Core.unName (Core.fieldName $ Phantoms.var "f")) (Core.recordFields $ Phantoms.var "r"))]
+
+-- | The field names of the body of a module's first term definition.
+omissionModuleFieldNames :: TypedTerm Module -> TypedTerm String
+omissionModuleFieldNames m = Optionals.match
+  (Lists.head (Optionals.givens (Lists.map
+    ("d" ~> Phantoms.match _Definition (Phantoms.var "d") (Just Phantoms.nothing) [
+      _Definition_term>>: "td" ~> Phantoms.just (Packaging.termDefinitionBody (Phantoms.var "td"))])
+    (Packaging.moduleDefinitions m))))
+  (Phantoms.string "no-term-definitions")
+  ("body" ~> omissionFieldNames (Phantoms.var "body"))
+
+omissionFillPrint :: TypedTerm Term -> TypedTerm String
+omissionFillPrint t = Eithers.either
+  (Phantoms.lambda "e" $ Phantoms.var "e")
+  (Phantoms.lambda "t2" $ PrintCore.term @@ Phantoms.var "t2")
+  (ParsePackaging.fillOptionalFieldsInTerm @@ omissionTypeEnv @@ t)
+
+omissionUniverse :: TypedTerm (M.Map ModuleName (S.Set Name))
+omissionUniverse = Maps.fromList $ Phantoms.list [Phantoms.pair k v | (k, v) <- [universeEntry "demo.pets" ["Pet", "Box", "Nested"]]]
+
+-- | A module in another namespace whose one term is a demo.pets.Pet with none-valued fields.
+omissionAppModule :: TypedTerm Module
+omissionAppModule = Packaging.module_
+  (Packaging.moduleName2 $ Phantoms.string "demo.app")
+  nothing
+  (Phantoms.list [Packaging.moduleDependency (Packaging.moduleName2 $ Phantoms.string "demo.pets") nothing])
+  (Phantoms.list [
+    Packaging.definitionTerm (Packaging.termDefinition (nm "demo.app.rex") nothing nothing omissionPetFull)])
+
+optionalFieldOmissionGroup :: TypedTermDefinition TestGroup
+optionalFieldOmissionGroup = define "optionalFieldOmissionGroup" $
+  doc "None-valued optional fields: omitted when printing against a type env, filled in when parsing (#877)" $
+  Testing.testGroup (string "optional field omission") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    universalCase "omit: none-valued optional fields of a known record type are left out"
+      (PrintCore.term @@ (PrintPackaging.omitNoneFieldsInTerm @@ omissionTypeEnv @@ omissionPetFull))
+      (Phantoms.string "demo.pets.Pet{name = \"Rex\", toys = []}"),
+    universalCase "omit: schema-free printing keeps none-valued fields"
+      (PrintCore.term @@ omissionPetFull)
+      (Phantoms.string "demo.pets.Pet{name = \"Rex\", nickname = none, birthYear = none, toys = []}"),
+    universalCase "omit: an annotated none is kept"
+      (omissionFieldNames (PrintPackaging.omitNoneFieldsInTerm @@ omissionTypeEnv @@ omissionPet [
+        fld "name" (strT "Rex"), fld "nickname" (withDescriptionAnn "no nickname" omissionNone),
+        fld "birthYear" omissionNone, fld "toys" (Core.termList $ Phantoms.list ([] :: [TypedTerm Term]))]))
+      (Phantoms.string "name,nickname,toys"),
+    universalCase "omit: a none-valued nested optional field is kept, as in JSON"
+      (omissionFieldNames (PrintPackaging.omitNoneFieldsInTerm @@ omissionTypeEnv @@
+        Core.termRecord (Core.record (nm "demo.pets.Nested") (Phantoms.list [fld "value" omissionNone]))))
+      (Phantoms.string "value"),
+    universalCase "omit: a record of a type not in the env is left as written"
+      (omissionFieldNames (PrintPackaging.omitNoneFieldsInTerm @@ (Maps.empty :: TypedTerm (M.Map Name Type)) @@ omissionPetFull))
+      (Phantoms.string "name,nickname,birthYear,toys"),
+    universalCase "fill: missing optional fields become none, in the type's field order"
+      (omissionFillPrint (omissionPet [fld "toys" (Core.termList $ Phantoms.list ([] :: [TypedTerm Term])), fld "name" (strT "Rex")]))
+      (Phantoms.string "demo.pets.Pet{name = \"Rex\", nickname = none, birthYear = none, toys = []}"),
+    universalCase "fill: a missing required field is an error naming the field and the record type"
+      (omissionFillPrint (omissionPet [fld "toys" (Core.termList $ Phantoms.list ([] :: [TypedTerm Term]))]))
+      (Phantoms.string "record term of type demo.pets.Pet is missing required field name"),
+    universalCase "fill: a polymorphic record type is filled through its forall"
+      (omissionFillPrint (Core.termRecord (Core.record (nm "demo.pets.Box") (Phantoms.list [fld "value" (i32T 1)]))))
+      (Phantoms.string "demo.pets.Box{value = 1:int32, label = none}"),
+    universalCase "fill: a record with a field its type lacks is left as written"
+      (omissionFillPrint (omissionPet [fld "name" (strT "Rex"), fld "color" (strT "red")]))
+      (Phantoms.string "demo.pets.Pet{name = \"Rex\", color = \"red\"}"),
+    universalCase "fill: a record with every field present is left as written"
+      (omissionFillPrint omissionPetFull)
+      (PrintCore.term @@ omissionPetFull),
+    universalCase "parseModule fills missing optional fields of the module's own record types"
+      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "m" $ omissionModuleFieldNames (Phantoms.var "m"))
+        (ParsePackaging.parseModule @@ Phantoms.string (L.intercalate "\n" [
+          "module demo.pets",
+          "",
+          "type Pet = record{name: string, nickname: optional<string>, toys: list<string>}",
+          "",
+          "term rex = demo.pets.Pet{name = \"Rex\", toys = []}"])))
+      (Phantoms.string "name,nickname,toys"),
+    universalCase "parseModuleWithTypes fills missing optional fields of another module's record types"
+      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "m" $ omissionModuleFieldNames (Phantoms.var "m"))
+        (ParsePackaging.parseModuleWithTypes @@ omissionUniverse @@ omissionTypeEnv @@ Phantoms.string (L.intercalate "\n" [
+          "module demo.app",
+          "",
+          "import demo.pets",
+          "",
+          "term rex = demo.pets.Pet{name = \"Rex\", toys = []}"])))
+      (Phantoms.string "name,nickname,birthYear,toys"),
+    universalCase "moduleDefinitionWithTypes leaves none-valued fields out of the printed text"
+      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "m" $ omissionModuleFieldNames (Phantoms.var "m"))
+        (ParsePackaging.parseModule @@ (PrintPackaging.moduleDefinitionWithTypes @@ omissionUniverse @@ omissionTypeEnv @@ omissionAppModule)))
+      (Phantoms.string "name,toys"),
+    universalCase "compact module text parses back to the module with every field (#877 round trip)"
+      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "m" $ PrintPackaging.moduleDefinitionWith @@ omissionUniverse @@ Phantoms.var "m")
+        (ParsePackaging.parseModuleWithTypes @@ omissionUniverse @@ omissionTypeEnv @@
+          (PrintPackaging.moduleDefinitionWithTypes @@ omissionUniverse @@ omissionTypeEnv @@ omissionAppModule)))
+      (PrintPackaging.moduleDefinitionWith @@ omissionUniverse @@ omissionAppModule),
+    universalCase "full module text parses back to the same module (#877 round trip)"
+      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "m" $ PrintPackaging.moduleDefinitionWith @@ omissionUniverse @@ Phantoms.var "m")
+        (ParsePackaging.parseModuleWithTypes @@ omissionUniverse @@ omissionTypeEnv @@
+          (PrintPackaging.moduleDefinitionWith @@ omissionUniverse @@ omissionAppModule)))
+      (PrintPackaging.moduleDefinitionWith @@ omissionUniverse @@ omissionAppModule)])
