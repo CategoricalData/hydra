@@ -5,7 +5,7 @@
 #   bin/check-env.sh                # default scope: --triad
 #   bin/check-env.sh --kernel       # Haskell + Python (minimum kernel work)
 #   bin/check-env.sh --triad        # adds JDK (haskell/java/python sync + bootstrap)
-#   bin/check-env.sh --full         # adds Scala + four Lisp dialects (full 8 x 8 matrix)
+#   bin/check-env.sh --full         # adds Scala, Node, + four Lisp dialects (full 8 x 8 matrix)
 #   bin/check-env.sh --go           # just the Go toolchain (head bud)
 #   bin/check-env.sh --authoring    # just the GitHub CLI
 #   bin/check-env.sh --all          # union of every scope above
@@ -60,6 +60,7 @@ TOOLS=(
     "full|Clojure CLI|clojure|clojure --version|brew install clojure/tools/clojure  |  see https://clojure.org/guides/install_clojure"
     "full|SBCL (Common Lisp)|sbcl|sbcl --version|brew install sbcl  |  apt install sbcl"
     "full|Emacs|emacs|emacs --version|brew install emacs  |  apt install emacs-nox"
+    "full|Node.js (TypeScript tests; CI uses Node 20)|node|node --version|brew install node@20  |  see https://nodejs.org/en/download or 'apt install nodejs'"
     "full|Scheme (Guile or chibi-scheme)|__scheme__|__scheme__|brew install guile  |  apt install guile-3.0"
     "go|Go|go|go version|brew install go  |  see https://go.dev/doc/install"
     "authoring|GitHub CLI|gh|gh --version|brew install gh  |  see https://github.com/cli/cli#installation"

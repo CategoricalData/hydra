@@ -19,7 +19,7 @@ or GitHub authoring.
 |------|--------|------------------|
 | **Kernel** | Haskell host (plus system Python for build scripts) | `stack test`, `heads/haskell/bin/sync-haskell.sh` (Phase 1) |
 | **Triad** | Kernel + Java + Python | `/sync-default`, `/bootstrap` default, `/test` default |
-| **Full matrix** | Triad + Scala + four Lisp dialects | `/sync` (all × all), `/bootstrap all`, all 8 host toolchains (TypeScript, the ninth host, syncs as a kernel-only target — no separate toolchain) |
+| **Full matrix** | Triad + Scala + Node + four Lisp dialects | `/sync` (all × all), `/bootstrap all`, all 8 host toolchains (TypeScript, the ninth host, syncs as a kernel-only target — no separate toolchain) |
 | **Go bud** | Optional Go target | `/sync-go` |
 | **Authoring** | Optional ops tools | Issue/PR interaction, releases |
 
@@ -184,6 +184,11 @@ Required for `/sync` with `--hosts all --targets all`, `/bootstrap all`, and iss
   - macOS: `brew install emacs`
   - Linux: `sudo apt install -y emacs-nox` (headless) or `emacs` (with GUI) / `sudo dnf install -y emacs`
   - Verify: `emacs --version`
+- **`node`** (Node.js 20, as in CI) for the TypeScript tests.
+  - macOS: `brew install node@20`
+  - Linux: use [nodejs.org](https://nodejs.org/en/download) or the NodeSource packages.
+    Debian/Ubuntu's own `nodejs` may be older than 20.
+  - Verify: `node --version`
 - **`guile`** (preferred) **or `chibi-scheme`** for Scheme.
   The shared Lisp test runner picks whichever it finds.
   Chibi-scheme is not packaged in Debian 12; use Guile there.
@@ -237,10 +242,34 @@ For interacting with GitHub from the command line and during releases.
   - Other platforms: see <https://github.com/cli/cli#installation>
   - Verify: `gh --version`, then `gh auth login` to authenticate.
 
+## Devcontainers and Codespaces
+
+The repository ships two [devcontainer](https://containers.dev/) configurations that provision the tiers above,
+so you can work in a local container or a GitHub Codespace without installing a toolchain by hand.
+Their tool versions follow `.github/workflows/ci.yml`.
+
+| Configuration | Tier | Contents |
+|---------------|------|----------|
+| `.devcontainer/devcontainer.json` (default) | Triad | Haskell Stack, JDK 11, Python 3.12 with uv, and the Python head's `.venv` |
+| `.devcontainer/full/devcontainer.json` | Full matrix | The default tools plus JDK 17, sbt, Node 20, the Clojure CLI, SBCL with cl-ppcre, Emacs, and Guile |
+
+To use the full configuration in VS Code, run **Dev Containers: Reopen in Container**
+and choose the "hydra-dev-full" configuration.
+In GitHub Codespaces, pick the configuration when creating the codespace.
+The full container is large and wants roughly 8 CPUs, 32 GB of memory, and 64 GB of disk.
+
+The container setup (`.devcontainer/post-create.sh`) installs tools but does not build Hydra.
+The first `bin/sync-default.sh` (or `bin/sync.sh`) compiles the Haskell kernel under Stack and downloads GHC,
+which takes a long time, and the full matrix takes much longer still.
+Inside the container, run `bin/check-env.sh` (default configuration) or `bin/check-env.sh --full` (full configuration),
+then `bin/sync-default.sh` and `bin/test.sh`; in the full container, follow with `bin/sync.sh --hosts all --targets all`
+and `bin/test.sh all`.
+
 ## Verifying your environment
 
 Run `bin/check-env.sh --<tier>` (where `<tier>` is `kernel`, `triad`, `full`, `go`, `authoring`,
 or `all`) to probe which prerequisites are installed for that scope.
+The devcontainer tiers correspond to `--triad` (default) and `--full`.
 The script prints a green/red table and exits non-zero if anything in scope is missing.
 
 ```bash

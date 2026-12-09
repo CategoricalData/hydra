@@ -1,0 +1,55 @@
+{
+	// Full-matrix Hydra contributor container (Tier 3 in docs/contributor-setup.md): everything in the default
+	// container plus Scala, TypeScript, and the four Lisp dialects, so `bin/check-env.sh --full` passes and
+	// `bin/test.sh all` can run. Large: expect a long build and a long first sync.
+	"name": "hydra-dev-full",
+	"image": "mcr.microsoft.com/devcontainers/base:noble",
+	"features": {
+		// JDK 11 is the default (JAVA_HOME); JDK 17 is also installed because CI's Java, Scala and Clojure jobs use it.
+		"ghcr.io/devcontainers/features/java:1": {
+			"version": "11",
+			"additionalVersions": "17",
+			"installGradle": "false",
+			"installMaven": "false"
+		},
+		"ghcr.io/devcontainers/features/python:1": {
+			"version": "3.12"
+		},
+		"ghcr.io/devcontainers/features/node:1": {
+			"version": "20"
+		}
+	},
+	// Stack, uv, sbt, the Clojure CLI, SBCL, Emacs and Guile are set up by post-create.sh.
+	"postCreateCommand": "bash .devcontainer/post-create.sh full",
+	"remoteEnv": {
+		"PATH": "${containerWorkspaceFolder}/heads/python/.venv/bin:${containerEnv:PATH}"
+	},
+	"hostRequirements": {
+		"cpus": 8,
+		"memory": "32gb",
+		"storage": "64gb"
+	},
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"python.defaultInterpreterPath": "${containerWorkspaceFolder}/heads/python/.venv/bin/python",
+				"[python]": {
+					"editor.defaultFormatter": "charliermarsh.ruff",
+					"editor.formatOnSave": true
+				}
+			},
+			"extensions": [
+				"haskell.haskell",
+				"vscjava.vscode-java-pack",
+				"ms-python.python",
+				"charliermarsh.ruff",
+				"scalameta.metals",
+				"betterthantomorrow.calva",
+				"timonwong.shellcheck",
+				"tamasfe.even-better-toml",
+				"yzhang.markdown-all-in-one"
+			]
+		}
+	},
+	"remoteUser": "vscode"
+}
