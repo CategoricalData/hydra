@@ -44,6 +44,8 @@ Until then it is a proposal, whatever its title or body says.
 
 Install the toolchain tier you need ([Contributor setup](docs/contributor-setup.md)),
 then check what is present with `bin/check-env.sh`.
+Or use the repository's devcontainer, which provisions the toolchain for you
+([Devcontainers and Codespaces](docs/contributor-setup.md#devcontainers-and-codespaces)).
 
 1. Run `bin/test.sh`.
    It regenerates the Java and Python distributions and runs their test suites.
