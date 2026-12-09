@@ -228,6 +228,24 @@ local_heads_extras_compile() {
     fi
 }
 
+# Compile target-driver against the published host, retrying once: a transient Maven resolution failure must not
+# send a cold seed down the local fallback, which a cold checkout cannot build. Gradle's output goes to a log whose
+# tail is printed on failure, so an unresolvable classpath can be told apart from a real compile error.
+PUBLISHED_COMPILE_LOG=$(mktemp)
+trap 'rm -f "$PUBLISHED_COMPILE_LOG"' EXIT
+published_target_driver_classes() {
+    local attempt
+    for attempt in 1 2; do
+        if ./gradlew --quiet "${GRADLE_HOST_PROP[@]}" -p target-driver classes >"$PUBLISHED_COMPILE_LOG" 2>&1; then
+            return 0
+        fi
+        [ "$attempt" = 1 ] && sleep 10
+    done
+    echo "transform-json-to-target.sh: target-driver compile against the published host failed twice; gradle output:" >&2
+    tail -40 "$PUBLISHED_COMPILE_LOG" >&2
+    return 1
+}
+
 JAVA_CP=""
 if [ "$FORCE_LOCAL" = "1" ]; then
     echo "transform-json-to-target.sh: hostOverrides[java]=local;" \
@@ -235,7 +253,7 @@ if [ "$FORCE_LOCAL" = "1" ]; then
     freshen_heads_extras_deps
     local_heads_extras_compile
     JAVA_CP=$(./gradlew --quiet :hydra-java:printHeadsExtrasRuntimeClasspath | tail -1)
-elif ./gradlew --quiet "${GRADLE_HOST_PROP[@]}" -p target-driver classes >/dev/null 2>&1; then
+elif published_target_driver_classes; then
     JAVA_CP=$(./gradlew --quiet "${GRADLE_HOST_PROP[@]}" -p target-driver printRuntimeClasspath | tail -1)
 elif [ "${HYDRA_TRANSFORM_PUBLISHED_ONLY:-0}" = "1" ]; then
     # Set by transform-json-to-target-published.sh, the hydra-build seed host (#672): the local headsExtras build
