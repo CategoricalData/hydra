@@ -26,7 +26,7 @@
 #                                                # from Hackage; #370)
 #   bin/sync.sh --help
 #
-# For the common "bootstrapping triad" default (haskell, java, python),
+# For the default java/python matrix (Haskell is opt-in),
 # use bin/sync-default.sh, which is a thin wrapper around this script.
 #
 # Languages for --hosts / --targets:

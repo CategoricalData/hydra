@@ -607,6 +607,13 @@ trap cleanup EXIT
 # dying mid-write with ENOSPC, motivated this fail-fast guard over silent
 # corruption. Sourced from the hydra-agents checkout (generic, project-agnostic
 # function); only the 6144 MB threshold here is Hydra-specific.
+# In an ordinary clone (an outside contributor's fork) there is no harness, and the
+# guards are skipped quietly; in the fleet layout a missing lib still warns, since
+# it means the external worktree is unpopulated.
+case "$(git rev-parse --git-common-dir 2>/dev/null)" in
+  *hydra.git) FLEET_LAYOUT=true ;;
+  *) FLEET_LAYOUT=false ;;
+esac
 DISK_CHECK_LIB="$(git rev-parse --show-toplevel 2>/dev/null)/../../external/agents/bin/lib-disk-check.sh"
 if [ -r "$DISK_CHECK_LIB" ]; then
   # shellcheck disable=SC1090
@@ -614,7 +621,7 @@ if [ -r "$DISK_CHECK_LIB" ]; then
   if ! ha_check_disk_headroom 6144; then
     exit 1
   fi
-else
+elif [ "$FLEET_LAYOUT" = true ]; then
   echo "with-stack-slot: hydra-agents disk-check lib not found at $DISK_CHECK_LIB; skipping the guard (not fatal)." >&2
 fi
 
@@ -635,7 +642,7 @@ if [ -r "$MEM_CHECK_LIB" ]; then
   if ! ha_wait_mem_headroom "$mem_needed" 3600 60; then
     exit 1
   fi
-else
+elif [ "$FLEET_LAYOUT" = true ]; then
   echo "with-stack-slot: hydra-agents mem-check lib not found at $MEM_CHECK_LIB; skipping the guard (not fatal)." >&2
 fi
 
