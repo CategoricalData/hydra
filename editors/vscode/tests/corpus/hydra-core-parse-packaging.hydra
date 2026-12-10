@@ -161,6 +161,55 @@ term correctInjectionsInTerm = λenv, t0.
         _ = recurse `term`}
   in rewriteTerm rewrite t0
 
+## Apply the record->wrap correction to a definition's term bodies (#887)
+term correctWrapperTermsInDefinition = λresolve, wrapperNames, def.
+  let correct := correctWrapperTermsInTerm
+      resolve
+      wrapperNames
+  in case Definition def {
+    type _ = def,
+    term td = Definition{
+      term = TermDefinition{
+        name = TermDefinition/name td,
+        metadata = TermDefinition/metadata td,
+        signature = TermDefinition/signature td,
+        body = correct (TermDefinition/body td)}},
+    primitive pd = Definition{
+      primitive = PrimitiveDefinition{
+        name = PrimitiveDefinition/name pd,
+        metadata = PrimitiveDefinition/metadata pd,
+        signature = PrimitiveDefinition/signature pd,
+        isPure = PrimitiveDefinition/isPure pd,
+        isTotal = PrimitiveDefinition/isTotal pd,
+        defaultImplementation = optionals.map
+            correct
+            (PrimitiveDefinition/defaultImplementation
+              pd)}}}
+
+## Rewrite a one-field record over a wrapper type into a wrap term, before name resolution (#887)
+term correctWrapperTermsInTerm = λresolve, wrapperNames, t0.
+  let rewrite := λrecurse, `term`. case Term `term` {
+        record r = let tname := Record/typeName r in
+          let flds := Record/fields r in
+          ifElse
+            (and
+              (sets.member (resolve tname) wrapperNames)
+              (equal (lists.length flds) 1:int32))
+            (optionals.match
+              (lists.head flds)
+              (recurse `term`)
+              (λf. case Term (Field/term f) {
+                  unit _ = recurse
+                      Term{
+                        wrap = WrappedTerm{
+                          typeName = tname,
+                          body = Term{
+                            variable = Field/name f}}},
+                  _ = recurse `term`}))
+            (recurse `term`),
+        _ = recurse `term`}
+  in rewriteTerm rewrite t0
+
 ## Parse a single definition: type, term, or primitive
 term definitionParser = λmodName. parsers.choice
     [
@@ -724,6 +773,9 @@ term isOptionalType = λtyp. case Type (deannotateType typ) {optional _ = true, 
 ## True iff a type (after stripping foralls/annotations) is a union type (#809)
 term isUnionType = λtyp. case Type (deannotateType (deannotateTypeParameters typ)) {union _ = true, _ = false}
 
+## True iff a type (after stripping foralls/annotations) is a wrapper type (#887)
+term isWrapperType = λtyp. case Type (deannotateType (deannotateTypeParameters typ)) {wrap _ = true, _ = false}
+
 ## Parse a specific keyword, followed by optional trailing whitespace
 term keyword = λkw. token (parsers.string kw)
 
@@ -1017,7 +1069,10 @@ term parseModuleRaw = λinput. case ParseResult (parsers.runParser (parsers.bind
         (ParseError/message e))}
 
 ## Parse a complete module from a string, resolving bare name references and cross-module union injections against the universe (#5/#711/#837)
-term parseModuleWith = λuniverse, unionTypeNames, input. eithers.bind
+term parseModuleWith = λuniverse, unionTypeNames, input. parseModuleWithNames universe unionTypeNames sets.empty input
+
+## Parse a module, correcting wrapper terms before resolving names and union injections after (#887)
+term parseModuleWithNames = λuniverse, unionTypeNames, wrapperNames, input. eithers.bind
     (parseModule input)
     (λparsed.
       let modName := Module/name parsed in
@@ -1039,13 +1094,40 @@ term parseModuleWith = λuniverse, unionTypeNames, input. eithers.bind
                   (λdeclared. (nm, declared))
                   (maps.lookup nm universe))
               declaredImportModNames)) in
+      let resolveType := λn. eithers.either
+            (λe. n)
+            (λr. r)
+            (resolveNameRefWith
+              modName
+              ownNames
+              scopedUniverse
+              n) in
+      let ownWrapperNames := sets.fromList
+          (optionals.givens
+            (lists.map
+              (λdef. case Definition def {
+                  type td = ifElse
+                      (isWrapperType
+                        (TypeScheme/body (TypeDefinition/body td)))
+                      (given (qname
+                        modName
+                        (localNameOf (TypeDefinition/name td))))
+                      none,
+                  _ = none})
+              (Module/definitions parsed))) in
+      let allWrapperNames := sets.union wrapperNames ownWrapperNames in
+      let pdefs := lists.map
+          (correctWrapperTermsInDefinition
+            resolveType
+            allWrapperNames)
+          (Module/definitions parsed) in
       eithers.bind
         (eithers.mapList
           (resolveNameRefsInDefinitionWith
             modName
             ownNames
             scopedUniverse)
-          (Module/definitions parsed))
+          pdefs)
         (λrdefs.
           let cdefs := lists.map
               (correctCrossModuleInjectionsInDefinition
@@ -1064,9 +1146,15 @@ term parseModuleWithTypes = λuniverse, typeEnv, input.
         (λp. first p)
         (lists.filter
           (λp. isUnionType (second p))
-          (maps.toList typeEnv)))
-  in eithers.bind
-    (parseModuleWith universe unionNames input)
+          (maps.toList typeEnv))) in
+  let wrapperNames := sets.fromList
+      (lists.map
+        (λp. first p)
+        (lists.filter
+          (λp. isWrapperType (second p))
+          (maps.toList typeEnv))) in
+  eithers.bind
+    (parseModuleWithNames universe unionNames wrapperNames input)
     (λm. fillOptionalFieldsInModule
         (maps.union
           (typeEnvFromDefinitions (Module/definitions m))
