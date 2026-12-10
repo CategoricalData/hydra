@@ -1,0 +1,15 @@
+{
+  "mainDslModules": ["hydra.rocq.syntax"],
+  "mainEncodingModules": [],
+  "mainModules": [
+    "hydra.rocq.coder",
+    "hydra.rocq.environment",
+    "hydra.rocq.generate",
+    "hydra.rocq.language",
+    "hydra.rocq.serde",
+    "hydra.rocq.syntax",
+    "hydra.rocq.utils"],
+  "manifestFormatVersion": 1,
+  "moduleFormatVersion": 1,
+  "package": "hydra-rocq",
+  "testModules": []}

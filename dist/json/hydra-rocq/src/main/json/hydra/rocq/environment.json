@@ -1,11 +1,11 @@
 {
-  "name": "hydra.coq.environment",
-  "metadata": {"description": "Environment types for Coq code generation", "comments": [], "seeAlso": [], "provisions": []},
+  "name": "hydra.rocq.environment",
+  "metadata": {"description": "Environment types for Rocq code generation", "comments": [], "seeAlso": [], "provisions": []},
   "dependencies": [{"module": "hydra.core.model"}],
   "definitions": [
     {
       "type": {
-        "name": "hydra.coq.environment.CoqEnvironment",
+        "name": "hydra.rocq.environment.RocqEnvironment",
         "body": {
           "variables": [],
           "body": {
@@ -59,10 +59,10 @@
                               "key": {"variable": "description"},
                               "value": {
                                 "literal": {
-                                  "string": "Accessor names for record fields that were sanitized to unit due to Coq's strict positivity requirement. Applications of these accessors are replaced with hydra_unreachable at emission time."}}}]}}}}]},
+                                  "string": "Accessor names for record fields that were sanitized to unit due to Rocq's strict positivity requirement. Applications of these accessors are replaced with hydra_unreachable at emission time."}}}]}}}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "Cross-module state threaded through the Coq encoder"}}}]}}},
+                    "value": {"literal": {"string": "Cross-module state threaded through the Rocq encoder"}}}]}}},
           "constraints": []}}}]}

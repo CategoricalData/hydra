@@ -1,10 +1,10 @@
 {
-  "name": "hydra.coq.language",
-  "metadata": {"description": "Language constraints for Coq code generation", "comments": [], "seeAlso": [], "provisions": []},
+  "name": "hydra.rocq.language",
+  "metadata": {"description": "Language constraints for Rocq code generation", "comments": [], "seeAlso": [], "provisions": []},
   "dependencies": [
     {"module": "hydra.core.constants"},
     {"module": "hydra.core.formatting"},
-    {"module": "hydra.coq.syntax"},
+    {"module": "hydra.rocq.syntax"},
     {"module": "hydra.core.paths"},
     {"module": "hydra.core.ast"},
     {"module": "hydra.core.coders"},
@@ -41,7 +41,7 @@
   "definitions": [
     {
       "term": {
-        "name": "hydra.coq.language.coqLanguage",
+        "name": "hydra.rocq.language.rocqLanguage",
         "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.coders.Language"}}},
         "body": {
           "annotated": {
@@ -148,7 +148,7 @@
                     "fields": [
                       {
                         "name": "name",
-                        "term": {"wrap": {"typeName": "hydra.core.coders.LanguageName", "body": {"literal": {"string": "hydra.coq"}}}}},
+                        "term": {"wrap": {"typeName": "hydra.core.coders.LanguageName", "body": {"literal": {"string": "hydra.rocq"}}}}},
                       {
                         "name": "constraints",
                         "term": {
@@ -220,10 +220,10 @@
                   "key": {"variable": "description"},
                   "value": {
                     "literal": {
-                      "string": "Language constraints for Coq; Coq's type system (CIC) is a strict superset of System F, so it supports all Hydra features"}}}]}}}}},
+                      "string": "Language constraints for Rocq; Rocq's type system (CIC) is a strict superset of System F, so it supports all Hydra features"}}}]}}}}},
     {
       "term": {
-        "name": "hydra.coq.language.coqReservedWords",
+        "name": "hydra.rocq.language.rocqReservedWords",
         "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"set": {"literal": "string"}}}},
         "body": {
           "annotated": {
@@ -311,10 +311,10 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Reserved words that must be renamed when used as Coq variable or binding names"}}}]}}}}},
+                  "value": {"literal": {"string": "Reserved words that must be renamed when used as Rocq variable or binding names"}}}]}}}}},
     {
       "term": {
-        "name": "hydra.coq.language.coqStrippedReservedWords",
+        "name": "hydra.rocq.language.rocqStrippedReservedWords",
         "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"set": {"literal": "string"}}}},
         "body": {
           "annotated": {

@@ -1,7 +1,7 @@
 {
-  "name": "hydra.coq.syntax",
+  "name": "hydra.rocq.syntax",
   "metadata": {
-    "description": "A model for Coq core and extensions. Based on the Coq 8.15 grammar:\n  https://coq.github.io/doc/v8.15/refman/language/core/basic.html#essential-vocabulary\n  Extended with Vernacular commands for complete .v file generation.",
+    "description": "A model for Rocq core and extensions. Based on the Rocq 8.15 grammar:\n  https://rocq.github.io/doc/v8.15/refman/language/core/basic.html#essential-vocabulary\n  Extended with Vernacular commands for complete .v file generation.",
     "comments": [],
     "seeAlso": [],
     "provisions": []},
@@ -9,146 +9,146 @@
   "definitions": [
     {
       "type": {
-        "name": "hydra.coq.syntax.AnnotatedApplication",
+        "name": "hydra.rocq.syntax.AnnotatedApplication",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "annot", "type": {"variable": "hydra.coq.syntax.QualidAnnotated"}},
+                  {"name": "annot", "type": {"variable": "hydra.rocq.syntax.QualidAnnotated"}},
                   {
                     "name": "terms",
                     "type": {
                       "annotated": {
-                        "body": {"list": {"variable": "hydra.coq.syntax.Term1"}},
+                        "body": {"list": {"variable": "hydra.rocq.syntax.Term1"}},
                         "annotation": {"map": [{"key": {"variable": "minLength"}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq application with an explicit universe/type annotation on the function"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq application with an explicit universe/type annotation on the function"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Application",
+        "name": "hydra.rocq.syntax.Application",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "normal", "type": {"variable": "hydra.coq.syntax.NormalApplication"}},
-                  {"name": "annotated", "type": {"variable": "hydra.coq.syntax.AnnotatedApplication"}}]},
+                  {"name": "normal", "type": {"variable": "hydra.rocq.syntax.NormalApplication"}},
+                  {"name": "annotated", "type": {"variable": "hydra.rocq.syntax.AnnotatedApplication"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq application: a normal application or an annotated application"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq application: a normal application or an annotated application"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Arg",
+        "name": "hydra.rocq.syntax.Arg",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "ident", "type": {"variable": "hydra.coq.syntax.IdentArg"}},
-                  {"name": "natural", "type": {"variable": "hydra.coq.syntax.NaturalArg"}},
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.Term1"}}]},
+                  {"name": "ident", "type": {"variable": "hydra.rocq.syntax.IdentArg"}},
+                  {"name": "natural", "type": {"variable": "hydra.rocq.syntax.NaturalArg"}},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.Term1"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A single argument of a Coq application: an identifier, a natural number, or a term"}}}]}}},
+                    "value": {"literal": {"string": "A single argument of a Rocq application: an identifier, a natural number, or a term"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.AxiomDeclaration",
+        "name": "hydra.rocq.syntax.AxiomDeclaration",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "name", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "type", "type": {"variable": "hydra.coq.syntax.Type"}}]},
+                  {"name": "name", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "type", "type": {"variable": "hydra.rocq.syntax.Type"}}]},
               "annotation": {
                 "map": [
                   {"key": {"variable": "description"}, "value": {"literal": {"string": "An Axiom declaration: `Axiom <name> : <type>.`"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Binder",
+        "name": "hydra.rocq.syntax.Binder",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "name", "type": {"variable": "hydra.coq.syntax.Name"}},
-                  {"name": "type", "type": {"variable": "hydra.coq.syntax.TypeBinders"}},
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.LetBinder"}},
-                  {"name": "implicit", "type": {"variable": "hydra.coq.syntax.ImplicitBinders"}},
-                  {"name": "generalizing", "type": {"variable": "hydra.coq.syntax.GeneralizingBinder"}},
-                  {"name": "pattern", "type": {"variable": "hydra.coq.syntax.Pattern0"}}]},
+                  {"name": "name", "type": {"variable": "hydra.rocq.syntax.Name"}},
+                  {"name": "type", "type": {"variable": "hydra.rocq.syntax.TypeBinders"}},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.LetBinder"}},
+                  {"name": "implicit", "type": {"variable": "hydra.rocq.syntax.ImplicitBinders"}},
+                  {"name": "generalizing", "type": {"variable": "hydra.rocq.syntax.GeneralizingBinder"}},
+                  {"name": "pattern", "type": {"variable": "hydra.rocq.syntax.Pattern0"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
                     "value": {
-                      "literal": {"string": "A Coq binder: a name, typed binder, let-binder, implicit binder, generalizing binder, or pattern"}}}]}}},
+                      "literal": {"string": "A Rocq binder: a name, typed binder, let-binder, implicit binder, generalizing binder, or pattern"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.CaseItem",
+        "name": "hydra.rocq.syntax.CaseItem",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.Term100"}},
-                  {"name": "as", "type": {"optional": {"variable": "hydra.coq.syntax.Name"}}},
-                  {"name": "in", "type": {"optional": {"variable": "hydra.coq.syntax.Pattern"}}}]},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.Term100"}},
+                  {"name": "as", "type": {"optional": {"variable": "hydra.rocq.syntax.Name"}}},
+                  {"name": "in", "type": {"optional": {"variable": "hydra.rocq.syntax.Pattern"}}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "One scrutinee of a Coq match, with optional as-name and in-pattern clauses"}}}]}}},
+                    "value": {"literal": {"string": "One scrutinee of a Rocq match, with optional as-name and in-pattern clauses"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Cofix",
+        "name": "hydra.rocq.syntax.Cofix",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "body", "type": {"variable": "hydra.coq.syntax.CofixBody"}},
-                  {"name": "qual", "type": {"optional": {"variable": "hydra.coq.syntax.CofixQual"}}}]},
+                  {"name": "body", "type": {"variable": "hydra.rocq.syntax.CofixBody"}},
+                  {"name": "qual", "type": {"optional": {"variable": "hydra.rocq.syntax.CofixQual"}}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq cofix expression: a cofixpoint body with an optional qualifier"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq cofix expression: a cofixpoint body with an optional qualifier"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.CofixBody",
+        "name": "hydra.rocq.syntax.CofixBody",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "ident", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "binders", "type": {"list": {"variable": "hydra.coq.syntax.Binder"}}},
-                  {"name": "type", "type": {"optional": {"variable": "hydra.coq.syntax.Type"}}},
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "ident", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "binders", "type": {"list": {"variable": "hydra.rocq.syntax.Binder"}}},
+                  {"name": "type", "type": {"optional": {"variable": "hydra.rocq.syntax.Type"}}},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {
                 "map": [
                   {
@@ -157,24 +157,24 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.CofixQual",
+        "name": "hydra.rocq.syntax.CofixQual",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "in", "type": {"variable": "hydra.coq.syntax.Term"}},
-                  {"name": "with", "type": {"variable": "hydra.coq.syntax.CofixWith"}}]},
+                  {"name": "in", "type": {"variable": "hydra.rocq.syntax.Term"}},
+                  {"name": "with", "type": {"variable": "hydra.rocq.syntax.CofixWith"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "The qualifier following a Coq cofix expression: an in-term or a with clause"}}}]}}},
+                    "value": {"literal": {"string": "The qualifier following a Rocq cofix expression: an in-term or a with clause"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.CofixWith",
+        "name": "hydra.rocq.syntax.CofixWith",
         "body": {
           "variables": [],
           "body": {
@@ -185,9 +185,9 @@
                     "name": "with",
                     "type": {
                       "annotated": {
-                        "body": {"list": {"variable": "hydra.coq.syntax.CofixBody"}},
+                        "body": {"list": {"variable": "hydra.rocq.syntax.CofixBody"}},
                         "annotation": {"map": [{"key": {"variable": "minLength"}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}},
-                  {"name": "for", "type": {"optional": {"variable": "hydra.coq.syntax.Ident"}}}]},
+                  {"name": "for", "type": {"optional": {"variable": "hydra.rocq.syntax.Ident"}}}]},
               "annotation": {
                 "map": [
                   {
@@ -196,43 +196,43 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Comment",
+        "name": "hydra.rocq.syntax.Comment",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {"wrap": {"literal": "string"}},
-              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Coq comment (* ... *)"}}}]}}},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Rocq comment (* ... *)"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Constructor",
+        "name": "hydra.rocq.syntax.Constructor",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "name", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "binders", "type": {"list": {"variable": "hydra.coq.syntax.Binder"}}},
-                  {"name": "type", "type": {"optional": {"variable": "hydra.coq.syntax.Type"}}}]},
+                  {"name": "name", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "binders", "type": {"list": {"variable": "hydra.rocq.syntax.Binder"}}},
+                  {"name": "type", "type": {"optional": {"variable": "hydra.rocq.syntax.Type"}}}]},
               "annotation": {
                 "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A constructor in an Inductive definition"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Definition",
+        "name": "hydra.rocq.syntax.Definition",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "locality", "type": {"optional": {"variable": "hydra.coq.syntax.Locality"}}},
-                  {"name": "name", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "binders", "type": {"list": {"variable": "hydra.coq.syntax.Binder"}}},
-                  {"name": "type", "type": {"optional": {"variable": "hydra.coq.syntax.Type"}}},
-                  {"name": "body", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "locality", "type": {"optional": {"variable": "hydra.rocq.syntax.Locality"}}},
+                  {"name": "name", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "binders", "type": {"list": {"variable": "hydra.rocq.syntax.Binder"}}},
+                  {"name": "type", "type": {"optional": {"variable": "hydra.rocq.syntax.Type"}}},
+                  {"name": "body", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {
                 "map": [
                   {
@@ -241,17 +241,17 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Document",
+        "name": "hydra.rocq.syntax.Document",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
-              "body": {"record": [{"name": "sentences", "type": {"list": {"variable": "hydra.coq.syntax.Sentence"}}}]},
-              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A complete Coq .v file"}}}]}}},
+              "body": {"record": [{"name": "sentences", "type": {"list": {"variable": "hydra.rocq.syntax.Sentence"}}}]},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A complete Rocq .v file"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Equation",
+        "name": "hydra.rocq.syntax.Equation",
         "body": {
           "variables": [],
           "body": {
@@ -265,33 +265,34 @@
                         "body": {
                           "list": {
                             "annotated": {
-                              "body": {"list": {"variable": "hydra.coq.syntax.Pattern"}},
+                              "body": {"list": {"variable": "hydra.rocq.syntax.Pattern"}},
                               "annotation": {"map": [{"key": {"variable": "minLength"}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}},
                         "annotation": {"map": [{"key": {"variable": "minLength"}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}},
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "One equation of a Coq match expression: a list of pattern lists together with the result term"}}}]}}},
+                    "value": {
+                      "literal": {"string": "One equation of a Rocq match expression: a list of pattern lists together with the result term"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.ExistentialVariable",
+        "name": "hydra.rocq.syntax.ExistentialVariable",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "ident", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "variant", "type": {"variable": "hydra.coq.syntax.ExistentialVariableVariant"}}]},
+                  {"name": "ident", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "variant", "type": {"variable": "hydra.rocq.syntax.ExistentialVariableVariant"}}]},
               "annotation": {
-                "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Coq existential variable reference"}}}]}}},
+                "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Rocq existential variable reference"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.ExistentialVariableVariant",
+        "name": "hydra.rocq.syntax.ExistentialVariableVariant",
         "body": {
           "variables": [],
           "body": {
@@ -301,21 +302,21 @@
                   {"name": "placeholder", "type": "unit"},
                   {"name": "inside1", "type": "unit"},
                   {"name": "inside2", "type": "unit"},
-                  {"name": "outside", "type": {"optional": {"variable": "hydra.coq.syntax.IdentArg"}}}]},
+                  {"name": "outside", "type": {"optional": {"variable": "hydra.rocq.syntax.IdentArg"}}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "The form of a Coq existential variable reference"}}}]}}},
+                    "value": {"literal": {"string": "The form of a Rocq existential variable reference"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.FieldIdent",
+        "name": "hydra.rocq.syntax.FieldIdent",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
-              "body": {"wrap": {"variable": "hydra.coq.syntax.Ident"}},
+              "body": {"wrap": {"variable": "hydra.rocq.syntax.Ident"}},
               "annotation": {
                 "map": [
                   {
@@ -324,77 +325,77 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Fix",
+        "name": "hydra.rocq.syntax.Fix",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "decl", "type": {"variable": "hydra.coq.syntax.Fix_Decl"}},
-                  {"name": "qual", "type": {"optional": {"variable": "hydra.coq.syntax.Fix_Qual"}}}]},
+                  {"name": "decl", "type": {"variable": "hydra.rocq.syntax.Fix_Decl"}},
+                  {"name": "qual", "type": {"optional": {"variable": "hydra.rocq.syntax.Fix_Qual"}}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq fix expression: a fixpoint declaration with an optional qualifier"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq fix expression: a fixpoint declaration with an optional qualifier"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.FixAnnot",
+        "name": "hydra.rocq.syntax.FixAnnot",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "struct", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "wf", "type": {"variable": "hydra.coq.syntax.FixAnnot_Wf"}},
-                  {"name": "measure", "type": {"variable": "hydra.coq.syntax.FixAnnot_Measure"}}]},
+                  {"name": "struct", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "wf", "type": {"variable": "hydra.rocq.syntax.FixAnnot_Wf"}},
+                  {"name": "measure", "type": {"variable": "hydra.rocq.syntax.FixAnnot_Measure"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "An annotation on a Coq fix expression: a structural, well-founded, or measure annotation"}}}]}}},
+                    "value": {"literal": {"string": "An annotation on a Rocq fix expression: a structural, well-founded, or measure annotation"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.FixAnnot_Measure",
+        "name": "hydra.rocq.syntax.FixAnnot_Measure",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.OneTerm"}},
-                  {"name": "ident", "type": {"optional": {"variable": "hydra.coq.syntax.Ident"}}},
-                  {"name": "term2", "type": {"optional": {"variable": "hydra.coq.syntax.OneTerm"}}}]},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.OneTerm"}},
+                  {"name": "ident", "type": {"optional": {"variable": "hydra.rocq.syntax.Ident"}}},
+                  {"name": "term2", "type": {"optional": {"variable": "hydra.rocq.syntax.OneTerm"}}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A measure annotation on a Coq fix expression, used for well-founded recursion by measure"}}}]}}},
+                    "value": {"literal": {"string": "A measure annotation on a Rocq fix expression, used for well-founded recursion by measure"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.FixAnnot_Wf",
+        "name": "hydra.rocq.syntax.FixAnnot_Wf",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.OneTerm"}},
-                  {"name": "ident", "type": {"variable": "hydra.coq.syntax.Ident"}}]},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.OneTerm"}},
+                  {"name": "ident", "type": {"variable": "hydra.rocq.syntax.Ident"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A well-founded-relation annotation on a Coq fix expression"}}}]}}},
+                    "value": {"literal": {"string": "A well-founded-relation annotation on a Rocq fix expression"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.FixWith",
+        "name": "hydra.rocq.syntax.FixWith",
         "body": {
           "variables": [],
           "body": {
@@ -405,9 +406,9 @@
                     "name": "decls",
                     "type": {
                       "annotated": {
-                        "body": {"list": {"variable": "hydra.coq.syntax.Fix_Decl"}},
+                        "body": {"list": {"variable": "hydra.rocq.syntax.Fix_Decl"}},
                         "annotation": {"map": [{"key": {"variable": "minLength"}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}},
-                  {"name": "for", "type": {"optional": {"variable": "hydra.coq.syntax.Ident"}}}]},
+                  {"name": "for", "type": {"optional": {"variable": "hydra.rocq.syntax.Ident"}}}]},
               "annotation": {
                 "map": [
                   {
@@ -416,18 +417,18 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Fix_Decl",
+        "name": "hydra.rocq.syntax.Fix_Decl",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "ident", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "binders", "type": {"list": {"variable": "hydra.coq.syntax.Binder"}}},
-                  {"name": "annot", "type": {"optional": {"variable": "hydra.coq.syntax.FixAnnot"}}},
-                  {"name": "type", "type": {"optional": {"variable": "hydra.coq.syntax.Type"}}},
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "ident", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "binders", "type": {"list": {"variable": "hydra.rocq.syntax.Binder"}}},
+                  {"name": "annot", "type": {"optional": {"variable": "hydra.rocq.syntax.FixAnnot"}}},
+                  {"name": "type", "type": {"optional": {"variable": "hydra.rocq.syntax.Type"}}},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {
                 "map": [
                   {
@@ -437,90 +438,90 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Fix_Qual",
+        "name": "hydra.rocq.syntax.Fix_Qual",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "in", "type": {"variable": "hydra.coq.syntax.Term"}},
-                  {"name": "with", "type": {"variable": "hydra.coq.syntax.FixWith"}}]},
+                  {"name": "in", "type": {"variable": "hydra.rocq.syntax.Term"}},
+                  {"name": "with", "type": {"variable": "hydra.rocq.syntax.FixWith"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "The qualifier following a Coq fix expression: an in-term or a with clause"}}}]}}},
+                    "value": {"literal": {"string": "The qualifier following a Rocq fix expression: an in-term or a with clause"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.FixpointDefinition",
+        "name": "hydra.rocq.syntax.FixpointDefinition",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "locality", "type": {"optional": {"variable": "hydra.coq.syntax.Locality"}}},
-                  {"name": "name", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "binders", "type": {"list": {"variable": "hydra.coq.syntax.Binder"}}},
-                  {"name": "annot", "type": {"optional": {"variable": "hydra.coq.syntax.FixAnnot"}}},
-                  {"name": "type", "type": {"optional": {"variable": "hydra.coq.syntax.Type"}}},
-                  {"name": "body", "type": {"variable": "hydra.coq.syntax.Term"}},
-                  {"name": "with", "type": {"list": {"variable": "hydra.coq.syntax.Fix_Decl"}}}]},
+                  {"name": "locality", "type": {"optional": {"variable": "hydra.rocq.syntax.Locality"}}},
+                  {"name": "name", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "binders", "type": {"list": {"variable": "hydra.rocq.syntax.Binder"}}},
+                  {"name": "annot", "type": {"optional": {"variable": "hydra.rocq.syntax.FixAnnot"}}},
+                  {"name": "type", "type": {"optional": {"variable": "hydra.rocq.syntax.Type"}}},
+                  {"name": "body", "type": {"variable": "hydra.rocq.syntax.Term"}},
+                  {"name": "with", "type": {"list": {"variable": "hydra.rocq.syntax.Fix_Decl"}}}]},
               "annotation": {
                 "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Fixpoint command for recursive definitions"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Forall",
+        "name": "hydra.rocq.syntax.Forall",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "binders", "type": {"variable": "hydra.coq.syntax.OpenBinders"}},
-                  {"name": "type", "type": {"variable": "hydra.coq.syntax.Type"}}]},
+                  {"name": "binders", "type": {"variable": "hydra.rocq.syntax.OpenBinders"}},
+                  {"name": "type", "type": {"variable": "hydra.rocq.syntax.Type"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq forall (dependent product) term: binders together with a body type"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq forall (dependent product) term: binders together with a body type"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.ForallOrFun",
+        "name": "hydra.rocq.syntax.ForallOrFun",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "forall", "type": {"variable": "hydra.coq.syntax.Forall"}},
-                  {"name": "fun", "type": {"variable": "hydra.coq.syntax.Fun"}}]},
-              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Coq forall or fun term"}}}]}}},
+                  {"name": "forall", "type": {"variable": "hydra.rocq.syntax.Forall"}},
+                  {"name": "fun", "type": {"variable": "hydra.rocq.syntax.Fun"}}]},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Rocq forall or fun term"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Fun",
+        "name": "hydra.rocq.syntax.Fun",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "binders", "type": {"variable": "hydra.coq.syntax.OpenBinders"}},
-                  {"name": "body", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "binders", "type": {"variable": "hydra.rocq.syntax.OpenBinders"}},
+                  {"name": "body", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq fun (lambda abstraction) term: binders together with a body term"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq fun (lambda abstraction) term: binders together with a body term"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.GeneralizingBinder",
+        "name": "hydra.rocq.syntax.GeneralizingBinder",
         "body": {
           "variables": [],
           "body": {
@@ -531,7 +532,7 @@
                     "name": "explicit",
                     "type": {
                       "annotated": {
-                        "body": {"variable": "hydra.coq.syntax.TypeclassConstraint"},
+                        "body": {"variable": "hydra.rocq.syntax.TypeclassConstraint"},
                         "annotation": {
                           "map": [
                             {
@@ -541,7 +542,7 @@
                     "name": "implicitMaximallyInserted",
                     "type": {
                       "annotated": {
-                        "body": {"variable": "hydra.coq.syntax.TypeclassConstraint"},
+                        "body": {"variable": "hydra.rocq.syntax.TypeclassConstraint"},
                         "annotation": {
                           "map": [
                             {
@@ -552,7 +553,7 @@
                     "name": "implicitNonMaximallyInserted",
                     "type": {
                       "annotated": {
-                        "body": {"variable": "hydra.coq.syntax.TypeclassConstraint"},
+                        "body": {"variable": "hydra.rocq.syntax.TypeclassConstraint"},
                         "annotation": {
                           "map": [
                             {
@@ -563,29 +564,29 @@
                   {
                     "key": {"variable": "description"},
                     "value": {
-                      "literal": {"string": "A Coq generalizing binder, whose free variables are introduced as explicit or implicit arguments"}}}]}}},
+                      "literal": {"string": "A Rocq generalizing binder, whose free variables are introduced as explicit or implicit arguments"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Ident",
+        "name": "hydra.rocq.syntax.Ident",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
-              "body": {"wrap": {"variable": "hydra.coq.syntax.String"}},
-              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Coq identifier"}}}]}}},
+              "body": {"wrap": {"variable": "hydra.rocq.syntax.String"}},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Rocq identifier"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.IdentArg",
+        "name": "hydra.rocq.syntax.IdentArg",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "ident", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "ident", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {
                 "map": [
                   {
@@ -594,22 +595,22 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.If",
+        "name": "hydra.rocq.syntax.If",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "condition", "type": {"variable": "hydra.coq.syntax.Term"}},
-                  {"name": "returnAs", "type": {"optional": {"variable": "hydra.coq.syntax.ReturnAs"}}},
-                  {"name": "then", "type": {"variable": "hydra.coq.syntax.Term"}},
-                  {"name": "else", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "condition", "type": {"variable": "hydra.rocq.syntax.Term"}},
+                  {"name": "returnAs", "type": {"optional": {"variable": "hydra.rocq.syntax.ReturnAs"}}},
+                  {"name": "then", "type": {"variable": "hydra.rocq.syntax.Term"}},
+                  {"name": "else", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Pattern match on boolean values"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.ImplicitBinders",
+        "name": "hydra.rocq.syntax.ImplicitBinders",
         "body": {
           "variables": [],
           "body": {
@@ -620,7 +621,7 @@
                     "name": "maximallyInserted",
                     "type": {
                       "annotated": {
-                        "body": {"variable": "hydra.coq.syntax.TypeBinders"},
+                        "body": {"variable": "hydra.rocq.syntax.TypeBinders"},
                         "annotation": {
                           "map": [
                             {
@@ -630,7 +631,7 @@
                     "name": "nonMaximallyInserted",
                     "type": {
                       "annotated": {
-                        "body": {"variable": "hydra.coq.syntax.TypeBinders"},
+                        "body": {"variable": "hydra.rocq.syntax.TypeBinders"},
                         "annotation": {
                           "map": [
                             {
@@ -645,7 +646,7 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.ImportQualification",
+        "name": "hydra.rocq.syntax.ImportQualification",
         "body": {
           "variables": [],
           "body": {
@@ -656,17 +657,17 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.InductiveBody",
+        "name": "hydra.rocq.syntax.InductiveBody",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "name", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "binders", "type": {"list": {"variable": "hydra.coq.syntax.Binder"}}},
-                  {"name": "type", "type": {"optional": {"variable": "hydra.coq.syntax.Type"}}},
-                  {"name": "constructors", "type": {"list": {"variable": "hydra.coq.syntax.Constructor"}}}]},
+                  {"name": "name", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "binders", "type": {"list": {"variable": "hydra.rocq.syntax.Binder"}}},
+                  {"name": "type", "type": {"optional": {"variable": "hydra.rocq.syntax.Type"}}},
+                  {"name": "constructors", "type": {"list": {"variable": "hydra.rocq.syntax.Constructor"}}}]},
               "annotation": {
                 "map": [
                   {
@@ -675,20 +676,20 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.InductiveDefinition",
+        "name": "hydra.rocq.syntax.InductiveDefinition",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "locality", "type": {"optional": {"variable": "hydra.coq.syntax.Locality"}}},
+                  {"name": "locality", "type": {"optional": {"variable": "hydra.rocq.syntax.Locality"}}},
                   {"name": "coinductive", "type": {"literal": "boolean"}},
                   {
                     "name": "bodies",
                     "type": {
                       "annotated": {
-                        "body": {"list": {"variable": "hydra.coq.syntax.InductiveBody"}},
+                        "body": {"list": {"variable": "hydra.rocq.syntax.InductiveBody"}},
                         "annotation": {"map": [{"key": {"variable": "minLength"}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}}]},
               "annotation": {
                 "map": [
@@ -698,29 +699,29 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Let",
+        "name": "hydra.rocq.syntax.Let",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "bindings", "type": {"variable": "hydra.coq.syntax.LetBindings"}},
-                  {"name": "in", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "bindings", "type": {"variable": "hydra.rocq.syntax.LetBindings"}},
+                  {"name": "in", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A let-in definition"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.LetBinder",
+        "name": "hydra.rocq.syntax.LetBinder",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "name", "type": {"variable": "hydra.coq.syntax.Name"}},
-                  {"name": "type", "type": {"optional": {"variable": "hydra.coq.syntax.Type"}}},
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "name", "type": {"variable": "hydra.rocq.syntax.Name"}},
+                  {"name": "type", "type": {"optional": {"variable": "hydra.rocq.syntax.Type"}}},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {
                 "map": [
                   {
@@ -729,51 +730,51 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.LetBindings",
+        "name": "hydra.rocq.syntax.LetBindings",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "named", "type": {"variable": "hydra.coq.syntax.LetNamed"}},
-                  {"name": "destructuring", "type": {"variable": "hydra.coq.syntax.LetDestructuring"}}]},
+                  {"name": "named", "type": {"variable": "hydra.rocq.syntax.LetNamed"}},
+                  {"name": "destructuring", "type": {"variable": "hydra.rocq.syntax.LetDestructuring"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "The bindings of a Coq let expression: a named binder or a destructuring pattern"}}}]}}},
+                    "value": {"literal": {"string": "The bindings of a Rocq let expression: a named binder or a destructuring pattern"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.LetDestructuring",
+        "name": "hydra.rocq.syntax.LetDestructuring",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "variant1", "type": {"variable": "hydra.coq.syntax.LetDestructuring_Variant1"}},
-                  {"name": "variant2", "type": {"variable": "hydra.coq.syntax.LetDestructuring_Variant2"}},
-                  {"name": "variant3", "type": {"variable": "hydra.coq.syntax.LetDestructuring_Variant3"}}]},
+                  {"name": "variant1", "type": {"variable": "hydra.rocq.syntax.LetDestructuring_Variant1"}},
+                  {"name": "variant2", "type": {"variable": "hydra.rocq.syntax.LetDestructuring_Variant2"}},
+                  {"name": "variant3", "type": {"variable": "hydra.rocq.syntax.LetDestructuring_Variant3"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A destructuring pattern in a Coq let expression, in one of three grammar variants"}}}]}}},
+                    "value": {"literal": {"string": "A destructuring pattern in a Rocq let expression, in one of three grammar variants"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.LetDestructuring_Variant1",
+        "name": "hydra.rocq.syntax.LetDestructuring_Variant1",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "names", "type": {"list": {"variable": "hydra.coq.syntax.Name"}}},
-                  {"name": "returnAs", "type": {"optional": {"variable": "hydra.coq.syntax.ReturnAs"}}},
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "names", "type": {"list": {"variable": "hydra.rocq.syntax.Name"}}},
+                  {"name": "returnAs", "type": {"optional": {"variable": "hydra.rocq.syntax.ReturnAs"}}},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {
                 "map": [
                   {
@@ -782,16 +783,16 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.LetDestructuring_Variant2",
+        "name": "hydra.rocq.syntax.LetDestructuring_Variant2",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "pattern", "type": {"variable": "hydra.coq.syntax.Pattern"}},
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.Term"}},
-                  {"name": "return", "type": {"optional": {"variable": "hydra.coq.syntax.Term100"}}}]},
+                  {"name": "pattern", "type": {"variable": "hydra.rocq.syntax.Pattern"}},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.Term"}},
+                  {"name": "return", "type": {"optional": {"variable": "hydra.rocq.syntax.Term100"}}}]},
               "annotation": {
                 "map": [
                   {
@@ -800,17 +801,17 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.LetDestructuring_Variant3",
+        "name": "hydra.rocq.syntax.LetDestructuring_Variant3",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "pattern1", "type": {"variable": "hydra.coq.syntax.Pattern"}},
-                  {"name": "pattern2", "type": {"variable": "hydra.coq.syntax.Pattern"}},
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.Term"}},
-                  {"name": "return", "type": {"variable": "hydra.coq.syntax.Term100"}}]},
+                  {"name": "pattern1", "type": {"variable": "hydra.rocq.syntax.Pattern"}},
+                  {"name": "pattern2", "type": {"variable": "hydra.rocq.syntax.Pattern"}},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.Term"}},
+                  {"name": "return", "type": {"variable": "hydra.rocq.syntax.Term100"}}]},
               "annotation": {
                 "map": [
                   {
@@ -819,15 +820,15 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.LetNamed",
+        "name": "hydra.rocq.syntax.LetNamed",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "binder", "type": {"variable": "hydra.coq.syntax.LetBinder"}},
-                  {"name": "binders", "type": {"list": {"variable": "hydra.coq.syntax.Binder"}}}]},
+                  {"name": "binder", "type": {"variable": "hydra.rocq.syntax.LetBinder"}},
+                  {"name": "binders", "type": {"list": {"variable": "hydra.rocq.syntax.Binder"}}}]},
               "annotation": {
                 "map": [
                   {
@@ -836,7 +837,7 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Locality",
+        "name": "hydra.rocq.syntax.Locality",
         "body": {
           "variables": [],
           "body": {
@@ -847,7 +848,7 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Match",
+        "name": "hydra.rocq.syntax.Match",
         "body": {
           "variables": [],
           "body": {
@@ -858,47 +859,47 @@
                     "name": "caseItems",
                     "type": {
                       "annotated": {
-                        "body": {"list": {"variable": "hydra.coq.syntax.CaseItem"}},
+                        "body": {"list": {"variable": "hydra.rocq.syntax.CaseItem"}},
                         "annotation": {"map": [{"key": {"variable": "minLength"}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}},
-                  {"name": "return", "type": {"optional": {"variable": "hydra.coq.syntax.Term100"}}},
+                  {"name": "return", "type": {"optional": {"variable": "hydra.rocq.syntax.Term100"}}},
                   {"name": "pipe", "type": {"literal": "boolean"}},
-                  {"name": "equations", "type": {"list": {"variable": "hydra.coq.syntax.Equation"}}}]},
+                  {"name": "equations", "type": {"list": {"variable": "hydra.rocq.syntax.Equation"}}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq match expression: case items, an optional return clause, and its equations"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq match expression: case items, an optional return clause, and its equations"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.ModuleDefinition",
+        "name": "hydra.rocq.syntax.ModuleDefinition",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "name", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "sentences", "type": {"list": {"variable": "hydra.coq.syntax.Sentence"}}}]},
+                  {"name": "name", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "sentences", "type": {"list": {"variable": "hydra.rocq.syntax.Sentence"}}}]},
               "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Module ... End block"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Name",
+        "name": "hydra.rocq.syntax.Name",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
-              "body": {"wrap": {"optional": {"variable": "hydra.coq.syntax.Ident"}}},
+              "body": {"wrap": {"optional": {"variable": "hydra.rocq.syntax.Ident"}}},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq name: an optional identifier (absent for the wildcard name)"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq name: an optional identifier (absent for the wildcard name)"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Natural",
+        "name": "hydra.rocq.syntax.Natural",
         "body": {
           "variables": [],
           "body": {
@@ -909,15 +910,15 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.NaturalArg",
+        "name": "hydra.rocq.syntax.NaturalArg",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "natural", "type": {"variable": "hydra.coq.syntax.Natural"}},
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "natural", "type": {"variable": "hydra.rocq.syntax.Natural"}},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {
                 "map": [
                   {
@@ -926,256 +927,259 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.NormalApplication",
+        "name": "hydra.rocq.syntax.NormalApplication",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "lhs", "type": {"variable": "hydra.coq.syntax.Term1"}},
+                  {"name": "lhs", "type": {"variable": "hydra.rocq.syntax.Term1"}},
                   {
                     "name": "rhs",
                     "type": {
                       "annotated": {
-                        "body": {"list": {"variable": "hydra.coq.syntax.Arg"}},
+                        "body": {"list": {"variable": "hydra.rocq.syntax.Arg"}},
                         "annotation": {"map": [{"key": {"variable": "minLength"}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq function application: a head term applied to one or more arguments"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq function application: a head term applied to one or more arguments"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.NotationDeclaration",
+        "name": "hydra.rocq.syntax.NotationDeclaration",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "notation", "type": {"variable": "hydra.coq.syntax.String"}},
-                  {"name": "definition", "type": {"variable": "hydra.coq.syntax.Term"}},
-                  {"name": "level", "type": {"optional": {"variable": "hydra.coq.syntax.Natural"}}},
+                  {"name": "notation", "type": {"variable": "hydra.rocq.syntax.String"}},
+                  {"name": "definition", "type": {"variable": "hydra.rocq.syntax.Term"}},
+                  {"name": "level", "type": {"optional": {"variable": "hydra.rocq.syntax.Natural"}}},
                   {"name": "associativity", "type": {"optional": {"literal": "string"}}}]},
               "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Notation declaration"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Number",
+        "name": "hydra.rocq.syntax.Number",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {"wrap": {"literal": {"float": "float64"}}},
-              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Coq floating-point number literal"}}}]}}},
+              "annotation": {
+                "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Rocq floating-point number literal"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.OneTerm",
+        "name": "hydra.rocq.syntax.OneTerm",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "explicit", "type": {"variable": "hydra.coq.syntax.QualidAnnotated"}},
-                  {"name": "term1", "type": {"variable": "hydra.coq.syntax.Term1"}}]},
+                  {"name": "explicit", "type": {"variable": "hydra.rocq.syntax.QualidAnnotated"}},
+                  {"name": "term1", "type": {"variable": "hydra.rocq.syntax.Term1"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A single Coq term, either an explicit qualified identifier or a lower-precedence term"}}}]}}},
+                    "value": {"literal": {"string": "A single Rocq term, either an explicit qualified identifier or a lower-precedence term"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.OpenBinders",
+        "name": "hydra.rocq.syntax.OpenBinders",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "type", "type": {"variable": "hydra.coq.syntax.TypeBinders"}},
-                  {"name": "binders", "type": {"list": {"variable": "hydra.coq.syntax.Binder"}}}]},
+                  {"name": "type", "type": {"variable": "hydra.rocq.syntax.TypeBinders"}},
+                  {"name": "binders", "type": {"list": {"variable": "hydra.rocq.syntax.Binder"}}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "The binders of a Coq forall or fun term: a single typed group or a list of binders"}}}]}}},
+                    "value": {"literal": {"string": "The binders of a Rocq forall or fun term: a single typed group or a list of binders"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Pattern",
+        "name": "hydra.rocq.syntax.Pattern",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "pattern", "type": {"variable": "hydra.coq.syntax.Pattern10"}},
-                  {"name": "term", "type": {"optional": {"variable": "hydra.coq.syntax.Term"}}}]},
+                  {"name": "pattern", "type": {"variable": "hydra.rocq.syntax.Pattern10"}},
+                  {"name": "term", "type": {"optional": {"variable": "hydra.rocq.syntax.Term"}}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq pattern: an inner pattern with an optional type ascription"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq pattern: an inner pattern with an optional type ascription"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Pattern0",
+        "name": "hydra.rocq.syntax.Pattern0",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "qualid", "type": {"variable": "hydra.coq.syntax.Qualid"}},
-                  {"name": "qualIdAndPattern", "type": {"variable": "hydra.coq.syntax.QualidAndPattern"}},
+                  {"name": "qualid", "type": {"variable": "hydra.rocq.syntax.Qualid"}},
+                  {"name": "qualIdAndPattern", "type": {"variable": "hydra.rocq.syntax.QualidAndPattern"}},
                   {"name": "placeholder", "type": "unit"},
                   {
                     "name": "parens",
                     "type": {
                       "annotated": {
-                        "body": {"list": {"variable": "hydra.coq.syntax.Pattern"}},
+                        "body": {"list": {"variable": "hydra.rocq.syntax.Pattern"}},
                         "annotation": {"map": [{"key": {"variable": "minLength"}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}},
-                  {"name": "number", "type": {"variable": "hydra.coq.syntax.Number"}},
-                  {"name": "string", "type": {"variable": "hydra.coq.syntax.String"}}]},
+                  {"name": "number", "type": {"variable": "hydra.rocq.syntax.Number"}},
+                  {"name": "string", "type": {"variable": "hydra.rocq.syntax.String"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
                     "value": {
                       "literal": {
-                        "string": "The lowest-precedence Coq pattern: a qualified identifier, applied pattern, wildcard, parenthesized patterns, or a literal"}}}]}}},
+                        "string": "The lowest-precedence Rocq pattern: a qualified identifier, applied pattern, wildcard, parenthesized patterns, or a literal"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Pattern1",
+        "name": "hydra.rocq.syntax.Pattern1",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "pattern", "type": {"variable": "hydra.coq.syntax.Pattern0"}},
-                  {"name": "scope", "type": {"optional": {"variable": "hydra.coq.syntax.ScopeKey"}}}]},
+                  {"name": "pattern", "type": {"variable": "hydra.rocq.syntax.Pattern0"}},
+                  {"name": "scope", "type": {"optional": {"variable": "hydra.rocq.syntax.ScopeKey"}}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq pattern together with an optional notation scope"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq pattern together with an optional notation scope"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Pattern10",
+        "name": "hydra.rocq.syntax.Pattern10",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "as", "type": {"variable": "hydra.coq.syntax.Pattern10_As"}},
-                  {"name": "patterns", "type": {"variable": "hydra.coq.syntax.Pattern10_Patterns"}},
-                  {"name": "qualiid", "type": {"variable": "hydra.coq.syntax.Pattern10_Qualid"}}]},
+                  {"name": "as", "type": {"variable": "hydra.rocq.syntax.Pattern10_As"}},
+                  {"name": "patterns", "type": {"variable": "hydra.rocq.syntax.Pattern10_Patterns"}},
+                  {"name": "qualiid", "type": {"variable": "hydra.rocq.syntax.Pattern10_Qualid"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
                     "value": {
-                      "literal": {"string": "The highest-precedence Coq pattern: an as-pattern, applied patterns, or a qualified identifier pattern"}}}]}}},
+                      "literal": {"string": "The highest-precedence Rocq pattern: an as-pattern, applied patterns, or a qualified identifier pattern"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Pattern10_As",
+        "name": "hydra.rocq.syntax.Pattern10_As",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "pattern", "type": {"variable": "hydra.coq.syntax.Pattern1"}},
-                  {"name": "as", "type": {"variable": "hydra.coq.syntax.Name"}}]},
-              "annotation": {
-                "map": [
-                  {"key": {"variable": "description"}, "value": {"literal": {"string": "A Coq pattern bound to a name via an as-clause"}}}]}}},
-          "constraints": []}}},
-    {
-      "type": {
-        "name": "hydra.coq.syntax.Pattern10_Patterns",
-        "body": {
-          "variables": [],
-          "body": {
-            "annotated": {
-              "body": {
-                "record": [
-                  {"name": "pattern", "type": {"variable": "hydra.coq.syntax.Pattern1"}},
-                  {"name": "patterns", "type": {"list": {"variable": "hydra.coq.syntax.Pattern1"}}}]},
+                  {"name": "pattern", "type": {"variable": "hydra.rocq.syntax.Pattern1"}},
+                  {"name": "as", "type": {"variable": "hydra.rocq.syntax.Name"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq pattern applied to one or more sub-patterns"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq pattern bound to a name via an as-clause"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Pattern10_Qualid",
+        "name": "hydra.rocq.syntax.Pattern10_Patterns",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "qualid", "type": {"variable": "hydra.coq.syntax.Qualid"}},
-                  {"name": "patterns", "type": {"list": {"variable": "hydra.coq.syntax.Pattern1"}}}]},
+                  {"name": "pattern", "type": {"variable": "hydra.rocq.syntax.Pattern1"}},
+                  {"name": "patterns", "type": {"list": {"variable": "hydra.rocq.syntax.Pattern1"}}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq pattern matching a qualified identifier applied to sub-patterns"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq pattern applied to one or more sub-patterns"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.PrimitiveNotations",
+        "name": "hydra.rocq.syntax.Pattern10_Qualid",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {"name": "qualid", "type": {"variable": "hydra.rocq.syntax.Qualid"}},
+                  {"name": "patterns", "type": {"list": {"variable": "hydra.rocq.syntax.Pattern1"}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "A Rocq pattern matching a qualified identifier applied to sub-patterns"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.rocq.syntax.PrimitiveNotations",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "number", "type": {"variable": "hydra.coq.syntax.Number"}},
-                  {"name": "string", "type": {"variable": "hydra.coq.syntax.String"}}]},
+                  {"name": "number", "type": {"variable": "hydra.rocq.syntax.Number"}},
+                  {"name": "string", "type": {"variable": "hydra.rocq.syntax.String"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq primitive notation literal: a number or a string"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq primitive notation literal: a number or a string"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Qualid",
+        "name": "hydra.rocq.syntax.Qualid",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "id", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "fieldIds", "type": {"list": {"variable": "hydra.coq.syntax.FieldIdent"}}}]},
+                  {"name": "id", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "fieldIds", "type": {"list": {"variable": "hydra.rocq.syntax.FieldIdent"}}}]},
               "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A qualified identifier"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.QualidAndPattern",
+        "name": "hydra.rocq.syntax.QualidAndPattern",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "qualid", "type": {"variable": "hydra.coq.syntax.Qualid"}},
-                  {"name": "pattern", "type": {"variable": "hydra.coq.syntax.Pattern"}}]},
+                  {"name": "qualid", "type": {"variable": "hydra.rocq.syntax.Qualid"}},
+                  {"name": "pattern", "type": {"variable": "hydra.rocq.syntax.Pattern"}}]},
               "annotation": {
                 "map": [
                   {
@@ -1184,15 +1188,15 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.QualidAnnotated",
+        "name": "hydra.rocq.syntax.QualidAnnotated",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "qualid", "type": {"variable": "hydra.coq.syntax.Qualid"}},
-                  {"name": "univAnnot", "type": {"optional": {"variable": "hydra.coq.syntax.UnivAnnot"}}}]},
+                  {"name": "qualid", "type": {"variable": "hydra.rocq.syntax.Qualid"}},
+                  {"name": "univAnnot", "type": {"optional": {"variable": "hydra.rocq.syntax.UnivAnnot"}}}]},
               "annotation": {
                 "map": [
                   {
@@ -1201,147 +1205,147 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.RecordBody",
+        "name": "hydra.rocq.syntax.RecordBody",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "constructor", "type": {"optional": {"variable": "hydra.coq.syntax.Ident"}}},
-                  {"name": "fields", "type": {"list": {"variable": "hydra.coq.syntax.RecordField"}}}]},
+                  {"name": "constructor", "type": {"optional": {"variable": "hydra.rocq.syntax.Ident"}}},
+                  {"name": "fields", "type": {"list": {"variable": "hydra.rocq.syntax.RecordField"}}}]},
               "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The body of a Record definition"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.RecordDefinition",
+        "name": "hydra.rocq.syntax.RecordDefinition",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "locality", "type": {"optional": {"variable": "hydra.coq.syntax.Locality"}}},
-                  {"name": "name", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "binders", "type": {"list": {"variable": "hydra.coq.syntax.Binder"}}},
-                  {"name": "sort", "type": {"optional": {"variable": "hydra.coq.syntax.Sort"}}},
-                  {"name": "body", "type": {"variable": "hydra.coq.syntax.RecordBody"}}]},
+                  {"name": "locality", "type": {"optional": {"variable": "hydra.rocq.syntax.Locality"}}},
+                  {"name": "name", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "binders", "type": {"list": {"variable": "hydra.rocq.syntax.Binder"}}},
+                  {"name": "sort", "type": {"optional": {"variable": "hydra.rocq.syntax.Sort"}}},
+                  {"name": "body", "type": {"variable": "hydra.rocq.syntax.RecordBody"}}]},
               "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Record or Structure definition"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.RecordField",
+        "name": "hydra.rocq.syntax.RecordField",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "name", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "type", "type": {"variable": "hydra.coq.syntax.Type"}}]},
+                  {"name": "name", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "type", "type": {"variable": "hydra.rocq.syntax.Type"}}]},
               "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A field in a Record definition"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.RequireImport",
+        "name": "hydra.rocq.syntax.RequireImport",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "from", "type": {"optional": {"variable": "hydra.coq.syntax.Qualid"}}},
+                  {"name": "from", "type": {"optional": {"variable": "hydra.rocq.syntax.Qualid"}}},
                   {"name": "require", "type": {"literal": "boolean"}},
-                  {"name": "qualification", "type": {"optional": {"variable": "hydra.coq.syntax.ImportQualification"}}},
+                  {"name": "qualification", "type": {"optional": {"variable": "hydra.rocq.syntax.ImportQualification"}}},
                   {
                     "name": "modules",
                     "type": {
                       "annotated": {
-                        "body": {"list": {"variable": "hydra.coq.syntax.Qualid"}},
+                        "body": {"list": {"variable": "hydra.rocq.syntax.Qualid"}},
                         "annotation": {"map": [{"key": {"variable": "minLength"}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}}]},
               "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Require Import/Export command"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.ReturnAs",
+        "name": "hydra.rocq.syntax.ReturnAs",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "as", "type": {"optional": {"variable": "hydra.coq.syntax.Name"}}},
-                  {"name": "return", "type": {"variable": "hydra.coq.syntax.Term100"}}]},
+                  {"name": "as", "type": {"optional": {"variable": "hydra.rocq.syntax.Name"}}},
+                  {"name": "return", "type": {"variable": "hydra.rocq.syntax.Term100"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "The return clause of a Coq match or let, with an optional as-name"}}}]}}},
+                    "value": {"literal": {"string": "The return clause of a Rocq match or let, with an optional as-name"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.ScopeKey",
+        "name": "hydra.rocq.syntax.ScopeKey",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
-              "body": {"wrap": {"variable": "hydra.coq.syntax.Ident"}},
-              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The name of a Coq notation scope"}}}]}}},
+              "body": {"wrap": {"variable": "hydra.rocq.syntax.Ident"}},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The name of a Rocq notation scope"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.SectionDefinition",
+        "name": "hydra.rocq.syntax.SectionDefinition",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "name", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "sentences", "type": {"list": {"variable": "hydra.coq.syntax.Sentence"}}}]},
+                  {"name": "name", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "sentences", "type": {"list": {"variable": "hydra.rocq.syntax.Sentence"}}}]},
               "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Section ... End block"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Sentence",
+        "name": "hydra.rocq.syntax.Sentence",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "comment", "type": {"optional": {"variable": "hydra.coq.syntax.Comment"}}},
-                  {"name": "content", "type": {"variable": "hydra.coq.syntax.SentenceContent"}}]},
+                  {"name": "comment", "type": {"optional": {"variable": "hydra.rocq.syntax.Comment"}}},
+                  {"name": "content", "type": {"variable": "hydra.rocq.syntax.SentenceContent"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A top-level sentence in a Coq document, optionally preceded by a comment"}}}]}}},
+                    "value": {"literal": {"string": "A top-level sentence in a Rocq document, optionally preceded by a comment"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.SentenceContent",
+        "name": "hydra.rocq.syntax.SentenceContent",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "axiom", "type": {"variable": "hydra.coq.syntax.AxiomDeclaration"}},
-                  {"name": "definition", "type": {"variable": "hydra.coq.syntax.Definition"}},
-                  {"name": "fixpoint", "type": {"variable": "hydra.coq.syntax.FixpointDefinition"}},
-                  {"name": "inductive", "type": {"variable": "hydra.coq.syntax.InductiveDefinition"}},
-                  {"name": "module", "type": {"variable": "hydra.coq.syntax.ModuleDefinition"}},
-                  {"name": "notation", "type": {"variable": "hydra.coq.syntax.NotationDeclaration"}},
-                  {"name": "record", "type": {"variable": "hydra.coq.syntax.RecordDefinition"}},
-                  {"name": "requireImport", "type": {"variable": "hydra.coq.syntax.RequireImport"}},
-                  {"name": "section", "type": {"variable": "hydra.coq.syntax.SectionDefinition"}},
-                  {"name": "theorem", "type": {"variable": "hydra.coq.syntax.TheoremBody"}}]},
+                  {"name": "axiom", "type": {"variable": "hydra.rocq.syntax.AxiomDeclaration"}},
+                  {"name": "definition", "type": {"variable": "hydra.rocq.syntax.Definition"}},
+                  {"name": "fixpoint", "type": {"variable": "hydra.rocq.syntax.FixpointDefinition"}},
+                  {"name": "inductive", "type": {"variable": "hydra.rocq.syntax.InductiveDefinition"}},
+                  {"name": "module", "type": {"variable": "hydra.rocq.syntax.ModuleDefinition"}},
+                  {"name": "notation", "type": {"variable": "hydra.rocq.syntax.NotationDeclaration"}},
+                  {"name": "record", "type": {"variable": "hydra.rocq.syntax.RecordDefinition"}},
+                  {"name": "requireImport", "type": {"variable": "hydra.rocq.syntax.RequireImport"}},
+                  {"name": "section", "type": {"variable": "hydra.rocq.syntax.SectionDefinition"}},
+                  {"name": "theorem", "type": {"variable": "hydra.rocq.syntax.TheoremBody"}}]},
               "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The content of a top-level sentence"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Sort",
+        "name": "hydra.rocq.syntax.Sort",
         "body": {
           "variables": [],
           "body": {
@@ -1382,68 +1386,68 @@
                                   "string": "The sort 𝖲𝖯𝗋𝗈𝗉 is like 𝖯𝗋𝗈𝗉 but the propositions in 𝖲𝖯𝗋𝗈𝗉 are known to have irrelevant proofs (all proofs are equal)."}}}]}}}},
                   {"name": "type", "type": "unit"},
                   {"name": "typeWithAnyUniverse", "type": "unit"},
-                  {"name": "typeWithUniverse", "type": {"variable": "hydra.coq.syntax.Universe"}}]},
+                  {"name": "typeWithUniverse", "type": {"variable": "hydra.rocq.syntax.Universe"}}]},
               "annotation": {
                 "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The types of types are called sorts."}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.String",
+        "name": "hydra.rocq.syntax.String",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {"wrap": {"literal": "string"}},
-              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Coq string literal"}}}]}}},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Rocq string literal"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Term",
+        "name": "hydra.rocq.syntax.Term",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "forallOrFun", "type": {"variable": "hydra.coq.syntax.ForallOrFun"}},
-                  {"name": "let", "type": {"variable": "hydra.coq.syntax.Let"}},
-                  {"name": "if", "type": {"variable": "hydra.coq.syntax.If"}},
-                  {"name": "fix", "type": {"variable": "hydra.coq.syntax.Fix"}},
-                  {"name": "cofix", "type": {"variable": "hydra.coq.syntax.Cofix"}},
-                  {"name": "term100", "type": {"variable": "hydra.coq.syntax.Term100"}}]},
+                  {"name": "forallOrFun", "type": {"variable": "hydra.rocq.syntax.ForallOrFun"}},
+                  {"name": "let", "type": {"variable": "hydra.rocq.syntax.Let"}},
+                  {"name": "if", "type": {"variable": "hydra.rocq.syntax.If"}},
+                  {"name": "fix", "type": {"variable": "hydra.rocq.syntax.Fix"}},
+                  {"name": "cofix", "type": {"variable": "hydra.rocq.syntax.Cofix"}},
+                  {"name": "term100", "type": {"variable": "hydra.rocq.syntax.Term100"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq term: the top-level term grammar production, covering all term forms"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq term: the top-level term grammar production, covering all term forms"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Term0",
+        "name": "hydra.rocq.syntax.Term0",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "qualidAnnotated", "type": {"variable": "hydra.coq.syntax.QualidAnnotated"}},
-                  {"name": "sort", "type": {"variable": "hydra.coq.syntax.Sort"}},
-                  {"name": "primitiveNotations", "type": {"variable": "hydra.coq.syntax.PrimitiveNotations"}},
-                  {"name": "evar", "type": {"variable": "hydra.coq.syntax.ExistentialVariable"}},
-                  {"name": "match", "type": {"variable": "hydra.coq.syntax.Match"}},
+                  {"name": "qualidAnnotated", "type": {"variable": "hydra.rocq.syntax.QualidAnnotated"}},
+                  {"name": "sort", "type": {"variable": "hydra.rocq.syntax.Sort"}},
+                  {"name": "primitiveNotations", "type": {"variable": "hydra.rocq.syntax.PrimitiveNotations"}},
+                  {"name": "evar", "type": {"variable": "hydra.rocq.syntax.ExistentialVariable"}},
+                  {"name": "match", "type": {"variable": "hydra.rocq.syntax.Match"}},
                   {"name": "record", "type": "unit"},
                   {"name": "generalizing", "type": "unit"},
                   {"name": "ltac", "type": "unit"},
-                  {"name": "parens", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "parens", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq term at the lowest precedence level, covering atomic and bracketed forms"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq term at the lowest precedence level, covering atomic and bracketed forms"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Term1",
+        "name": "hydra.rocq.syntax.Term1",
         "body": {
           "variables": [],
           "body": {
@@ -1452,66 +1456,68 @@
                 "union": [
                   {"name": "projection", "type": "unit"},
                   {"name": "scope", "type": "unit"},
-                  {"name": "term0", "type": {"variable": "hydra.coq.syntax.Term0"}}]},
+                  {"name": "term0", "type": {"variable": "hydra.rocq.syntax.Term0"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq term with optional trailing projection or scope annotations"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq term with optional trailing projection or scope annotations"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Term10",
+        "name": "hydra.rocq.syntax.Term10",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "application", "type": {"variable": "hydra.coq.syntax.Application"}},
-                  {"name": "oneTerm", "type": {"variable": "hydra.coq.syntax.OneTerm"}}]},
+                  {"name": "application", "type": {"variable": "hydra.rocq.syntax.Application"}},
+                  {"name": "oneTerm", "type": {"variable": "hydra.rocq.syntax.OneTerm"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq term at application precedence: an application or a single term"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq term at application precedence: an application or a single term"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Term100",
+        "name": "hydra.rocq.syntax.Term100",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "cast", "type": {"variable": "hydra.coq.syntax.TypeCast"}},
-                  {"name": "term10", "type": {"variable": "hydra.coq.syntax.Term10"}}]},
+                  {"name": "cast", "type": {"variable": "hydra.rocq.syntax.TypeCast"}},
+                  {"name": "term10", "type": {"variable": "hydra.rocq.syntax.Term10"}}]},
               "annotation": {
                 "map": [
-                  {"key": {"variable": "description"}, "value": {"literal": {"string": "A Coq term with an optional trailing type cast"}}}]}}},
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "A Rocq term with an optional trailing type cast"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.TheoremBody",
+        "name": "hydra.rocq.syntax.TheoremBody",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "kind", "type": {"variable": "hydra.coq.syntax.TheoremKind"}},
-                  {"name": "name", "type": {"variable": "hydra.coq.syntax.Ident"}},
-                  {"name": "binders", "type": {"list": {"variable": "hydra.coq.syntax.Binder"}}},
-                  {"name": "type", "type": {"variable": "hydra.coq.syntax.Type"}},
-                  {"name": "proof", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "kind", "type": {"variable": "hydra.rocq.syntax.TheoremKind"}},
+                  {"name": "name", "type": {"variable": "hydra.rocq.syntax.Ident"}},
+                  {"name": "binders", "type": {"list": {"variable": "hydra.rocq.syntax.Binder"}}},
+                  {"name": "type", "type": {"variable": "hydra.rocq.syntax.Type"}},
+                  {"name": "proof", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {
                 "map": [
                   {"key": {"variable": "description"}, "value": {"literal": {"string": "A Theorem/Lemma/Proposition with a proof term"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.TheoremKind",
+        "name": "hydra.rocq.syntax.TheoremKind",
         "body": {
           "variables": [],
           "body": {
@@ -1527,17 +1533,17 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Type",
+        "name": "hydra.rocq.syntax.Type",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
-              "body": {"wrap": {"variable": "hydra.coq.syntax.Term"}},
-              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Coq type, represented as a term"}}}]}}},
+              "body": {"wrap": {"variable": "hydra.rocq.syntax.Term"}},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A Rocq type, represented as a term"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.TypeBinders",
+        "name": "hydra.rocq.syntax.TypeBinders",
         "body": {
           "variables": [],
           "body": {
@@ -1548,36 +1554,36 @@
                     "name": "names",
                     "type": {
                       "annotated": {
-                        "body": {"list": {"variable": "hydra.coq.syntax.Name"}},
+                        "body": {"list": {"variable": "hydra.rocq.syntax.Name"}},
                         "annotation": {"map": [{"key": {"variable": "minLength"}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}},
-                  {"name": "type", "type": {"variable": "hydra.coq.syntax.Type"}}]},
+                  {"name": "type", "type": {"variable": "hydra.rocq.syntax.Type"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A group of Coq binder names sharing a single type annotation"}}}]}}},
+                    "value": {"literal": {"string": "A group of Rocq binder names sharing a single type annotation"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.TypeCast",
+        "name": "hydra.rocq.syntax.TypeCast",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.Term10"}},
-                  {"name": "type", "type": {"variable": "hydra.coq.syntax.Type"}},
-                  {"name": "operator", "type": {"variable": "hydra.coq.syntax.TypeCastOperator"}}]},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.Term10"}},
+                  {"name": "type", "type": {"variable": "hydra.rocq.syntax.Type"}},
+                  {"name": "operator", "type": {"variable": "hydra.rocq.syntax.TypeCastOperator"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq type-cast expression: a term, its ascribed type, and the cast operator used"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq type-cast expression: a term, its ascribed type, and the cast operator used"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.TypeCastOperator",
+        "name": "hydra.rocq.syntax.TypeCastOperator",
         "body": {
           "variables": [],
           "body": {
@@ -1623,34 +1629,34 @@
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "The operator of a Coq type-cast expression: normal, vm_compute, or native_compute checking"}}}]}}},
+                    "value": {"literal": {"string": "The operator of a Rocq type-cast expression: normal, vm_compute, or native_compute checking"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.TypeclassConstraint",
+        "name": "hydra.rocq.syntax.TypeclassConstraint",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "name", "type": {"optional": {"variable": "hydra.coq.syntax.Name"}}},
+                  {"name": "name", "type": {"optional": {"variable": "hydra.rocq.syntax.Name"}}},
                   {"name": "generalizing", "type": {"literal": "boolean"}},
-                  {"name": "term", "type": {"variable": "hydra.coq.syntax.Term"}}]},
+                  {"name": "term", "type": {"variable": "hydra.rocq.syntax.Term"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq typeclass constraint binder, with an optional name and a generalizing flag"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq typeclass constraint binder, with an optional name and a generalizing flag"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.UnivAnnot",
+        "name": "hydra.rocq.syntax.UnivAnnot",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
-              "body": {"wrap": {"list": {"variable": "hydra.coq.syntax.UniverseLevel"}}},
+              "body": {"wrap": {"list": {"variable": "hydra.rocq.syntax.UniverseLevel"}}},
               "annotation": {
                 "map": [
                   {
@@ -1659,7 +1665,7 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Universe",
+        "name": "hydra.rocq.syntax.Universe",
         "body": {
           "variables": [],
           "body": {
@@ -1670,18 +1676,19 @@
                     "name": "max",
                     "type": {
                       "annotated": {
-                        "body": {"list": {"variable": "hydra.coq.syntax.Universe_Expr"}},
+                        "body": {"list": {"variable": "hydra.rocq.syntax.Universe_Expr"}},
                         "annotation": {"map": [{"key": {"variable": "minLength"}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}},
-                  {"name": "expr", "type": {"variable": "hydra.coq.syntax.Universe_Expr"}}]},
+                  {"name": "expr", "type": {"variable": "hydra.rocq.syntax.Universe_Expr"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq universe expression: a maximum of universe expressions, or a single universe expression"}}}]}}},
+                    "value": {
+                      "literal": {"string": "A Rocq universe expression: a maximum of universe expressions, or a single universe expression"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.UniverseLevel",
+        "name": "hydra.rocq.syntax.UniverseLevel",
         "body": {
           "variables": [],
           "body": {
@@ -1692,23 +1699,23 @@
                   {"name": "prop", "type": "unit"},
                   {"name": "type", "type": "unit"},
                   {"name": "ignored", "type": "unit"},
-                  {"name": "qualid", "type": {"variable": "hydra.coq.syntax.Qualid"}}]},
+                  {"name": "qualid", "type": {"variable": "hydra.rocq.syntax.Qualid"}}]},
               "annotation": {
                 "map": [
                   {
                     "key": {"variable": "description"},
-                    "value": {"literal": {"string": "A Coq universe level: Set, Prop, Type, an ignored level, or a qualified identifier"}}}]}}},
+                    "value": {"literal": {"string": "A Rocq universe level: Set, Prop, Type, an ignored level, or a qualified identifier"}}}]}}},
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.UniverseName",
+        "name": "hydra.rocq.syntax.UniverseName",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "union": [
-                  {"name": "qualid", "type": {"variable": "hydra.coq.syntax.Qualid"}},
+                  {"name": "qualid", "type": {"variable": "hydra.rocq.syntax.Qualid"}},
                   {"name": "set", "type": "unit"},
                   {"name": "prop", "type": "unit"}]},
               "annotation": {
@@ -1719,15 +1726,15 @@
           "constraints": []}}},
     {
       "type": {
-        "name": "hydra.coq.syntax.Universe_Expr",
+        "name": "hydra.rocq.syntax.Universe_Expr",
         "body": {
           "variables": [],
           "body": {
             "annotated": {
               "body": {
                 "record": [
-                  {"name": "name", "type": {"variable": "hydra.coq.syntax.UniverseName"}},
-                  {"name": "number", "type": {"optional": {"variable": "hydra.coq.syntax.Natural"}}}]},
+                  {"name": "name", "type": {"variable": "hydra.rocq.syntax.UniverseName"}},
+                  {"name": "number", "type": {"optional": {"variable": "hydra.rocq.syntax.Natural"}}}]},
               "annotation": {
                 "map": [
                   {
