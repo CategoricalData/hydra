@@ -103,7 +103,7 @@ expectedForStep = define "expectedForStep" $
     <> " TermGraph:TypeGraph erasure: element positions get the container element type, mapEntry gets"
     <> " pair<K,V>, lambdaBody the codomain, and so on. `none` where the child's type is not fixed"
     <> " top-down (e.g. a function-position subterm), which is fine for non-empty children.") $
-  "schema" ~> "typ" ~> "term" ~> "step" ~>
+  "named" ~> "typ" ~> "term" ~> "step" ~>
   "elementOfList" <~ ("t" ~> match _Type (var "t") (Just nothing) [_Type_list>>: "e" ~> just (var "e")]) $
   "elementOfSet" <~ ("t" ~> match _Type (var "t") (Just nothing) [_Type_set>>: "e" ~> just (var "e")]) $
   "elementOfOptional" <~ ("t" ~> match _Type (var "t") (Just nothing) [_Type_optional>>: "e" ~> just (var "e")]) $
@@ -120,24 +120,24 @@ expectedForStep = define "expectedForStep" $
     _SubtermStep_pairFirst>>: constant (match _Type (var "typ") (Just nothing) [_Type_pair>>: "pt" ~> just (Core.pairTypeFirst $ var "pt")]),
     _SubtermStep_pairSecond>>: constant (match _Type (var "typ") (Just nothing) [_Type_pair>>: "pt" ~> just (Core.pairTypeSecond $ var "pt")]),
     -- recordField / injectField: field type from the schema type of the record/union
-    _SubtermStep_recordField>>: "fname" ~> fieldTypeFromSchema @@ var "schema" @@ var "term" @@ var "fname",
-    _SubtermStep_injectField>>: "fname" ~> fieldTypeFromSchema @@ var "schema" @@ var "term" @@ var "fname"]
+    _SubtermStep_recordField>>: "fname" ~> fieldTypeFromSchema @@ var "named" @@ var "term" @@ var "fname",
+    _SubtermStep_injectField>>: "fname" ~> fieldTypeFromSchema @@ var "named" @@ var "term" @@ var "fname"]
 
 -- The expected type of a record field / injected union field, from the named type in the schema. Used to
 -- thread `expected` into an empty collection nested directly in a record field or union injection.
 fieldTypeFromSchema :: TypedTermDefinition (M.Map Name Type -> Term -> Name -> Maybe Type)
 fieldTypeFromSchema = define "fieldTypeFromSchema" $
-  doc "The expected type of a record field / injected union field, from the named type in the schema" $
-  "schema" ~> "term" ~> "fname" ~>
+  doc "The expected type of a record field / injected union field, from the named type in the schema types" $
+  "named" ~> "term" ~> "fname" ~>
   -- Resolve (typeName, fields-extractor) for a record or inject parent; other parents contribute nothing.
   match _Term (var "term") (Just (nothing :: TypedTerm (Maybe Type))) [
     _Term_record>>: "r" ~>
-      Optionals.bind (Maps.lookup (Core.recordTypeName $ var "r") (var "schema"))
+      Optionals.bind (Maps.lookup (Core.recordTypeName $ var "r") (var "named"))
         ("sty" ~> Eithers.either (constant nothing)
           ("fields" ~> findFieldTypeIn @@ var "fname" @@ var "fields")
           (ExtractCore.recordType @@ (Core.recordTypeName $ var "r") @@ var "sty")),
     _Term_inject>>: "inj" ~>
-      Optionals.bind (Maps.lookup (Core.injectionTypeName $ var "inj") (var "schema"))
+      Optionals.bind (Maps.lookup (Core.injectionTypeName $ var "inj") (var "named"))
         ("sty" ~> Eithers.either (constant nothing)
           ("fields" ~> findFieldTypeIn @@ var "fname" @@ var "fields")
           (ExtractCore.unionType @@ (Core.injectionTypeName $ var "inj") @@ var "sty"))]
@@ -164,8 +164,9 @@ graphToTermGraph :: TypedTermDefinition (Graph -> Prelude.Either Error TermGraph
 graphToTermGraph = define "graphToTermGraph" $
   doc ("The term-graph view of a typed graph: one root node per binding. Sharing is explicit; children"
     <> " are inline (a tree); variable occurrences become symbolic references carrying their binding"
-    <> " node's id. Input must be a POST-INFERENCE (elaborated) graph: binding schemes present, lambda"
-    <> " domains present, typeLambda/typeApplication explicit. Node types are synthesized in one O(n)"
+    <> " node's id. Root and global-variable types come from `boundTypes`; the definitions of named"
+    <> " record/union/wrap types come from `schemaTypes`. Input must be a POST-INFERENCE (elaborated) graph: binding"
+    <> " schemes present, lambda domains present, typeLambda/typeApplication explicit. Node types are synthesized in one O(n)"
     <> " bidirectional pass; a missing annotation is a precondition failure.") $
   "graph" ~>
   "boundTerms" <~ Graph.graphBoundTerms (var "graph") $
@@ -173,6 +174,8 @@ graphToTermGraph = define "graphToTermGraph" $
   -- synthesis uses monomorphic types, so take each scheme's body (typeLambda/typeApplication in the
   -- elaborated term supply any needed instantiation).
   "schema" <~ (Maps.map ("ts" ~> Core.typeSchemeBody (var "ts")) (Graph.graphBoundTypes (var "graph")) :: TypedTerm (M.Map Name Type)) $
+  -- Named types: the definitions of nominal record/union/wrap types, from schemaTypes (not boundTypes).
+  "named" <~ (Maps.map ("ts" ~> Core.typeSchemeBody (var "ts")) (Graph.graphSchemaTypes (var "graph")) :: TypedTerm (M.Map Name Type)) $
   Eithers.map
     ("roots" ~> Paths.termGraph (Maps.fromList (var "roots")))
     (Eithers.mapList
@@ -183,7 +186,7 @@ graphToTermGraph = define "graphToTermGraph" $
         "expected" <~ (rootExpectedType @@ var "schema" @@ var "name") $
         Eithers.map
           ("node" ~> pair (var "name") (var "node"))
-          (termGraphNode @@ var "graph" @@ var "schema" @@ var "name"
+          (termGraphNode @@ var "graph" @@ var "schema" @@ var "named" @@ var "name"
             @@ (Maps.empty :: TypedTerm (M.Map Name (TermNodeId, Type)))
             @@ (Sets.empty :: TypedTerm (S.Set Name))
             @@ var "expected"
@@ -237,7 +240,7 @@ schemaToTypeGraph = define "schemaToTypeGraph" $
             @@ var "typ"))
       (Maps.toList (var "schema" :: TypedTerm (M.Map Name Type))))
 
-synthesizeType :: TypedTermDefinition (Graph -> M.Map Name Type -> M.Map Name Type -> Name -> Maybe Type -> SubtermPath -> Term -> Prelude.Either Error Type)
+synthesizeType :: TypedTermDefinition (Graph -> M.Map Name Type -> M.Map Name Type -> M.Map Name Type -> Name -> Maybe Type -> SubtermPath -> Term -> Prelude.Either Error Type)
 synthesizeType = define "synthesizeType" $
   doc ("Synthesize the type of an elaborated subterm, syntax-directed and without unification, threading"
     <> " `expected` top-down. Reads annotations (lambda domain, typeApplication type) and combines child"
@@ -245,8 +248,8 @@ synthesizeType = define "synthesizeType" $
     <> " branch) CONSUME `expected`. With `expected = none`, such a leaf has its polymorphic constructor"
     <> " type (e.g. none : forall t. optional<t>), which the type applications that inference wraps around"
     <> " it instantiate (none<float64> : optional<float64>).") $
-  "graph" ~> "schema" ~> "env" ~> "root" ~> "expected" ~> "path" ~> "term" ~>
-  "recurseInto" <~ ("mexp" ~> "child" ~> synthesizeType @@ var "graph" @@ var "schema" @@ var "env" @@ var "root" @@ var "mexp" @@ var "path" @@ var "child") $
+  "graph" ~> "schema" ~> "named" ~> "env" ~> "root" ~> "expected" ~> "path" ~> "term" ~>
+  "recurseInto" <~ ("mexp" ~> "child" ~> synthesizeType @@ var "graph" @@ var "schema" @@ var "named" @@ var "env" @@ var "root" @@ var "mexp" @@ var "path" @@ var "child") $
   "fail" <~ ("msg" ~> (left (Error.errorOther $ Error.otherError $ Strings.concat2
     (Strings.concat2 (string "synthesizeType precondition: ") (var "msg"))
     (Strings.concat2 (string " at ") (Core.unName $ var "root")))
@@ -336,15 +339,15 @@ synthesizeType = define "synthesizeType" $
     _Term_either>>: constant (var "consumeExpected" @@ (var "forall1" @@ string "l" @@ (var "forall1" @@ string "r"
       @@ (Core.typeEither $ Core.eitherType (var "tvar" @@ string "l") (var "tvar" @@ string "r"))))),
     -- record: the declared type of its named record type in the schema
-    _Term_record>>: "r" ~> Optionals.match (Maps.lookup (Core.recordTypeName $ var "r") (var "schema"))
+    _Term_record>>: "r" ~> Optionals.match (Maps.lookup (Core.recordTypeName $ var "r") (var "named"))
       (var "fail" @@ Strings.concat2 (string "record type not in schema: ") (Core.unName $ Core.recordTypeName $ var "r"))
       ("t" ~> right (var "t")),
     -- inject: the declared type of its named union type in the schema
-    _Term_inject>>: "inj" ~> Optionals.match (Maps.lookup (Core.injectionTypeName $ var "inj") (var "schema"))
+    _Term_inject>>: "inj" ~> Optionals.match (Maps.lookup (Core.injectionTypeName $ var "inj") (var "named"))
       (var "fail" @@ Strings.concat2 (string "union type not in schema: ") (Core.unName $ Core.injectionTypeName $ var "inj"))
       ("t" ~> right (var "t")),
     -- wrap: the declared type of its named wrapper type in the schema
-    _Term_wrap>>: "w" ~> Optionals.match (Maps.lookup (Core.wrappedTermTypeName $ var "w") (var "schema"))
+    _Term_wrap>>: "w" ~> Optionals.match (Maps.lookup (Core.wrappedTermTypeName $ var "w") (var "named"))
       (var "fail" @@ Strings.concat2 (string "wrapper type not in schema: ") (Core.unName $ Core.wrappedTermTypeName $ var "w"))
       ("t" ~> right (var "t")),
     -- annotated: the type of the underlying body
@@ -355,7 +358,7 @@ synthesizeType = define "synthesizeType" $
     _Term_project>>: "p" ~>
       "tname" <~ Core.projectionTypeName (var "p") $
       "fname" <~ Core.projectionFieldName (var "p") $
-      Optionals.match (Maps.lookup (var "tname" :: TypedTerm Name) (var "schema"))
+      Optionals.match (Maps.lookup (var "tname" :: TypedTerm Name) (var "named"))
         (var "fail" @@ Strings.concat2 (string "projection type not in schema: ") (Core.unName $ var "tname"))
         ("sty" ~> Eithers.bind (ExtractCore.recordType @@ var "tname" @@ var "sty")
           ("fields" ~> Optionals.match (findFieldTypeIn @@ var "fname" @@ var "fields")
@@ -363,7 +366,7 @@ synthesizeType = define "synthesizeType" $
             ("ftyp" ~> right (Core.typeFunction $ Core.functionType (Core.typeVariable $ var "tname") (var "ftyp"))))),
     -- unwrap: wrapperType -> wrappedBodyType
     _Term_unwrap>>: "tname" ~>
-      Optionals.match (Maps.lookup (var "tname" :: TypedTerm Name) (var "schema"))
+      Optionals.match (Maps.lookup (var "tname" :: TypedTerm Name) (var "named"))
         (var "fail" @@ Strings.concat2 (string "unwrap type not in schema: ") (Core.unName $ var "tname"))
         ("sty" ~> Eithers.map
           ("inner" ~> Core.typeFunction $ Core.functionType (Core.typeVariable $ var "tname") (var "inner"))
@@ -405,13 +408,13 @@ termAttributesOf = define "termAttributesOf" $
     _Term_unwrap>>: "u" ~> list [Paths.termAttributeLinkUnwrapTypeName $ var "u"],
     _Term_wrap>>: "w" ~> list [Paths.termAttributeLinkWrapTypeName $ Core.wrappedTermTypeName $ var "w"]]
 
-termGraphNode :: TypedTermDefinition (Graph -> M.Map Name Type -> Name -> M.Map Name (TermNodeId, Type) -> S.Set Name -> Maybe Type -> SubtermPath -> Term -> Prelude.Either Error TermNode)
+termGraphNode :: TypedTermDefinition (Graph -> M.Map Name Type -> M.Map Name Type -> Name -> M.Map Name (TermNodeId, Type) -> S.Set Name -> Maybe Type -> SubtermPath -> Term -> Prelude.Either Error TermNode)
 termGraphNode = define "termGraphNode" $
   doc ("Build a term-graph node (inline) for the subterm at the given path within a root binding. `env`"
     <> " maps each in-scope local variable to its (binder node id, type); `lambdaScope` marks the"
     <> " lambda-bound subset. `expected` is the type flowing top-down, consumed by synthesis-incomplete"
     <> " leaves. A variable child is not a node: the parent emits a reference link for it.") $
-  "graph" ~> "schema" ~> "root" ~> "env" ~> "lambdaScope" ~> "expected" ~> "path" ~> "term" ~>
+  "graph" ~> "schema" ~> "named" ~> "root" ~> "env" ~> "lambdaScope" ~> "expected" ~> "path" ~> "term" ~>
   "steps" <~ unwrap _SubtermPath @@ var "path" $
   "thisId" <~ Paths.termNodeId (var "root") (var "path") $
   "envTypes" <~ (Maps.map ("p" ~> Pairs.second (var "p")) (var "env") :: TypedTerm (M.Map Name Type)) $
@@ -433,7 +436,7 @@ termGraphNode = define "termGraphNode" $
   "childLambdaScope" <~ (match _Term (var "term") (Just $ var "lambdaScope") [
     _Term_lambda>>: "l" ~> Sets.insert (Core.lambdaParameter $ var "l") (var "lambdaScope")]) $
   -- This node's type: synthesize bottom-up; empties/either-missing consume `expected`.
-  Eithers.bind (synthesizeType @@ var "graph" @@ var "schema" @@ var "envTypes" @@ var "root" @@ var "expected" @@ var "path" @@ var "term")
+  Eithers.bind (synthesizeType @@ var "graph" @@ var "schema" @@ var "named" @@ var "envTypes" @@ var "root" @@ var "expected" @@ var "path" @@ var "term")
     ("typ" ~>
       -- Attribute links contributed by this constructor.
       "attrLinks" <~ Lists.map (reify Paths.termLinkAttribute) (termAttributesOf @@ var "term") $
@@ -444,11 +447,11 @@ termGraphNode = define "termGraphNode" $
           "step" <~ Pairs.first (var "st") $
           "child" <~ Pairs.second (var "st") $
           "childPath" <~ Paths.subtermPath (Lists.concat2 (var "steps") (list [var "step"])) $
-          "childExpected" <~ (expectedForStep @@ var "schema" @@ var "typ" @@ var "term" @@ var "step") $
+          "childExpected" <~ (expectedForStep @@ var "named" @@ var "typ" @@ var "term" @@ var "step") $
           match _Term (var "child")
             (Just $ Eithers.map
               ("cnode" ~> Paths.termLinkSubterm $ Paths.subtermLink (var "step") (var "cnode"))
-              (termGraphNode @@ var "graph" @@ var "schema" @@ var "root" @@ var "childEnv"
+              (termGraphNode @@ var "graph" @@ var "schema" @@ var "named" @@ var "root" @@ var "childEnv"
                 @@ var "childLambdaScope" @@ var "childExpected" @@ var "childPath" @@ var "child")) [
             _Term_variable>>: "name" ~>
               Eithers.map

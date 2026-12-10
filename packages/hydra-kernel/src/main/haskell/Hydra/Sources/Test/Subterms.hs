@@ -191,16 +191,17 @@ tyApp body t = Core.termTypeApplication $ Core.typeApplicationTerm body t
 noneTerm :: TypedTerm Term
 noneTerm = Core.termOptional Phantoms.nothing
 
--- | A graph with the given bindings and the given types (as schemes with no variables) in its bound types.
-fixtureGraph :: [(String, TypedTerm Term)] -> [(String, TypedTerm Type)] -> TypedTerm Graph
-fixtureGraph terms types = Graph.graph
+-- | A graph with the given bindings, the given binding types (as schemes with no variables) in its bound types, and
+--   the given named type definitions (likewise) in its schema types.
+fixtureGraph :: [(String, TypedTerm Term)] -> [(String, TypedTerm Type)] -> [(String, TypedTerm Type)] -> TypedTerm Graph
+fixtureGraph terms types schemaTypes = Graph.graph
     (Maps.fromList (Phantoms.list [Phantoms.pair (nm n) t | (n, t) <- terms]))
     (Maps.fromList (Phantoms.list [Phantoms.pair (nm n) (scheme t) | (n, t) <- types]))
     Maps.empty
     Sets.empty
     Maps.empty
     Maps.empty
-    Maps.empty
+    (Maps.fromList (Phantoms.list [Phantoms.pair (nm n) (scheme t) | (n, t) <- schemaTypes]))
     Sets.empty
   where
     scheme t = Core.typeScheme (Phantoms.list ([] :: [TypedTerm Name])) t Maps.empty
@@ -210,7 +211,7 @@ synthesizedPrinted :: TypedTerm Term -> TypedTerm String
 synthesizedPrinted t = Eithers.either
   (Phantoms.lambda "e" (PrintErrors.error_ @@ Phantoms.var "e"))
   (Phantoms.lambda "ty" (PrintCore.type_ @@ Phantoms.var "ty"))
-  (SubtermsModule.synthesizeType @@ fixtureGraph [] [] @@ Maps.empty @@ Maps.empty @@ nm "x"
+  (SubtermsModule.synthesizeType @@ fixtureGraph [] [] [] @@ Maps.empty @@ Maps.empty @@ Maps.empty @@ nm "x"
     @@ Phantoms.nothing @@ Paths.subtermPath (Phantoms.list ([] :: [TypedTerm SubtermStep])) @@ t)
 
 synthesisCase :: String -> TypedTerm Term -> TypedTerm Type -> TypedTerm TestCaseWithMetadata
@@ -274,14 +275,15 @@ offsetTerm err = Core.termWrap $ Core.wrappedTerm (nm "example.Offset") $
       Core.field (nm "error") err])
     (Core.typeVariable $ nm "example.TimeUnit")
 
--- | "ok" if graphToTermGraph succeeds on the binding `x = <term>` of type <type> over the example schema, else the error
+-- | "ok" if graphToTermGraph succeeds on the binding `x = <term>` of type <type> over the example schema (named types
+--   in the graph's schema types, as in a post-inference graph), else the error
 termGraphCase :: String -> TypedTerm Term -> String -> TypedTerm TestCaseWithMetadata
 termGraphCase cname t tname = universalCase cname
   (Eithers.either
     (Phantoms.lambda "e" (PrintErrors.error_ @@ Phantoms.var "e"))
     (Phantoms.constant (Phantoms.string "ok"))
     (SubtermsModule.graphToTermGraph @@ fixtureGraph [("x", t)]
-      (exampleSchema L.++ [("x", Core.typeVariable $ nm tname)])))
+      [("x", Core.typeVariable $ nm tname)] exampleSchema))
   (Phantoms.string "ok")
 
 elaboratedGraphGroup :: TypedTerm TestGroup

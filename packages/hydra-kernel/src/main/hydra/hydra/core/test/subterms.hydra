@@ -806,8 +806,9 @@ term allTests =
                           lambdaVariables = sets.empty,
                           metadata = maps.empty,
                           primitives = maps.empty,
-                          schemaTypes = maps.empty,
+                          schemaTypes = maps.fromList [],
                           typeVariables = sets.empty}
+                        maps.empty
                         maps.empty
                         maps.empty
                         Name{"x"}
@@ -844,8 +845,9 @@ term allTests =
                           lambdaVariables = sets.empty,
                           metadata = maps.empty,
                           primitives = maps.empty,
-                          schemaTypes = maps.empty,
+                          schemaTypes = maps.fromList [],
                           typeVariables = sets.empty}
+                        maps.empty
                         maps.empty
                         maps.empty
                         Name{"x"}
@@ -880,8 +882,9 @@ term allTests =
                           lambdaVariables = sets.empty,
                           metadata = maps.empty,
                           primitives = maps.empty,
-                          schemaTypes = maps.empty,
+                          schemaTypes = maps.fromList [],
                           typeVariables = sets.empty}
+                        maps.empty
                         maps.empty
                         maps.empty
                         Name{"x"}
@@ -918,8 +921,9 @@ term allTests =
                           lambdaVariables = sets.empty,
                           metadata = maps.empty,
                           primitives = maps.empty,
-                          schemaTypes = maps.empty,
+                          schemaTypes = maps.fromList [],
                           typeVariables = sets.empty}
+                        maps.empty
                         maps.empty
                         maps.empty
                         Name{"x"}
@@ -965,8 +969,9 @@ term allTests =
                           lambdaVariables = sets.empty,
                           metadata = maps.empty,
                           primitives = maps.empty,
-                          schemaTypes = maps.empty,
+                          schemaTypes = maps.fromList [],
                           typeVariables = sets.empty}
+                        maps.empty
                         maps.empty
                         maps.empty
                         Name{"x"}
@@ -1015,8 +1020,9 @@ term allTests =
                           lambdaVariables = sets.empty,
                           metadata = maps.empty,
                           primitives = maps.empty,
-                          schemaTypes = maps.empty,
+                          schemaTypes = maps.fromList [],
                           typeVariables = sets.empty}
+                        maps.empty
                         maps.empty
                         maps.empty
                         Name{"x"}
@@ -1065,8 +1071,9 @@ term allTests =
                           lambdaVariables = sets.empty,
                           metadata = maps.empty,
                           primitives = maps.empty,
-                          schemaTypes = maps.empty,
+                          schemaTypes = maps.fromList [],
                           typeVariables = sets.empty}
+                        maps.empty
                         maps.empty
                         maps.empty
                         Name{"x"}
@@ -1113,8 +1120,9 @@ term allTests =
                           lambdaVariables = sets.empty,
                           metadata = maps.empty,
                           primitives = maps.empty,
-                          schemaTypes = maps.empty,
+                          schemaTypes = maps.fromList [],
                           typeVariables = sets.empty}
+                        maps.empty
                         maps.empty
                         maps.empty
                         Name{"x"}
@@ -1145,8 +1153,9 @@ term allTests =
                           lambdaVariables = sets.empty,
                           metadata = maps.empty,
                           primitives = maps.empty,
-                          schemaTypes = maps.empty,
+                          schemaTypes = maps.fromList [],
                           typeVariables = sets.empty}
+                        maps.empty
                         maps.empty
                         maps.empty
                         Name{"x"}
@@ -1198,6 +1207,12 @@ term allTests =
                                           name = Name{"end"},
                                           term = Term{optional = given Term{literal = Literal{float = FloatValue{float64 = 2.0:float64}}}}}]}})],
                           boundTypes = maps.fromList
+                              [(Name{"x"}, TypeScheme{variables = [], body = Type{variable = Name{"example.Span"}}, constraints = maps.empty})],
+                          classConstraints = maps.empty,
+                          lambdaVariables = sets.empty,
+                          metadata = maps.empty,
+                          primitives = maps.empty,
+                          schemaTypes = maps.fromList
                               [
                                 (
                                   Name{"example.Measurement"},
@@ -1242,13 +1257,7 @@ term allTests =
                                       record = [
                                         FieldType{name = Name{"start"}, type = Type{literal = LiteralType{float = FloatType{`float64`}}}},
                                         FieldType{name = Name{"end"}, type = Type{optional = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]},
-                                    constraints = maps.empty}),
-                                (Name{"x"}, TypeScheme{variables = [], body = Type{variable = Name{"example.Span"}}, constraints = maps.empty})],
-                          classConstraints = maps.empty,
-                          lambdaVariables = sets.empty,
-                          metadata = maps.empty,
-                          primitives = maps.empty,
-                          schemaTypes = maps.empty,
+                                    constraints = maps.empty})],
                           typeVariables = sets.empty}),
                 expected = λ_. "ok"}},
             tags = [],
@@ -1281,6 +1290,12 @@ term allTests =
                                                   float = FloatType{
                                                     `float64`}}}}}}]}})],
                           boundTypes = maps.fromList
+                              [(Name{"x"}, TypeScheme{variables = [], body = Type{variable = Name{"example.Span"}}, constraints = maps.empty})],
+                          classConstraints = maps.empty,
+                          lambdaVariables = sets.empty,
+                          metadata = maps.empty,
+                          primitives = maps.empty,
+                          schemaTypes = maps.fromList
                               [
                                 (
                                   Name{"example.Measurement"},
@@ -1325,13 +1340,7 @@ term allTests =
                                       record = [
                                         FieldType{name = Name{"start"}, type = Type{literal = LiteralType{float = FloatType{`float64`}}}},
                                         FieldType{name = Name{"end"}, type = Type{optional = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]},
-                                    constraints = maps.empty}),
-                                (Name{"x"}, TypeScheme{variables = [], body = Type{variable = Name{"example.Span"}}, constraints = maps.empty})],
-                          classConstraints = maps.empty,
-                          lambdaVariables = sets.empty,
-                          metadata = maps.empty,
-                          primitives = maps.empty,
-                          schemaTypes = maps.empty,
+                                    constraints = maps.empty})],
                           typeVariables = sets.empty}),
                 expected = λ_. "ok"}},
             tags = [],
@@ -1374,6 +1383,12 @@ term allTests =
                                               type = Type{
                                                 variable = Name{"example.TimeUnit"}}}}}}}})],
                           boundTypes = maps.fromList
+                              [(Name{"x"}, TypeScheme{variables = [], body = Type{variable = Name{"example.Offset"}}, constraints = maps.empty})],
+                          classConstraints = maps.empty,
+                          lambdaVariables = sets.empty,
+                          metadata = maps.empty,
+                          primitives = maps.empty,
+                          schemaTypes = maps.fromList
                               [
                                 (
                                   Name{"example.Measurement"},
@@ -1418,13 +1433,7 @@ term allTests =
                                       record = [
                                         FieldType{name = Name{"start"}, type = Type{literal = LiteralType{float = FloatType{`float64`}}}},
                                         FieldType{name = Name{"end"}, type = Type{optional = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]},
-                                    constraints = maps.empty}),
-                                (Name{"x"}, TypeScheme{variables = [], body = Type{variable = Name{"example.Offset"}}, constraints = maps.empty})],
-                          classConstraints = maps.empty,
-                          lambdaVariables = sets.empty,
-                          metadata = maps.empty,
-                          primitives = maps.empty,
-                          schemaTypes = maps.empty,
+                                    constraints = maps.empty})],
                           typeVariables = sets.empty}),
                 expected = λ_. "ok"}},
             tags = [],
@@ -1473,6 +1482,12 @@ term allTests =
                                               type = Type{
                                                 variable = Name{"example.TimeUnit"}}}}}}}})],
                           boundTypes = maps.fromList
+                              [(Name{"x"}, TypeScheme{variables = [], body = Type{variable = Name{"example.Offset"}}, constraints = maps.empty})],
+                          classConstraints = maps.empty,
+                          lambdaVariables = sets.empty,
+                          metadata = maps.empty,
+                          primitives = maps.empty,
+                          schemaTypes = maps.fromList
                               [
                                 (
                                   Name{"example.Measurement"},
@@ -1517,13 +1532,7 @@ term allTests =
                                       record = [
                                         FieldType{name = Name{"start"}, type = Type{literal = LiteralType{float = FloatType{`float64`}}}},
                                         FieldType{name = Name{"end"}, type = Type{optional = Type{literal = LiteralType{float = FloatType{`float64`}}}}}]},
-                                    constraints = maps.empty}),
-                                (Name{"x"}, TypeScheme{variables = [], body = Type{variable = Name{"example.Offset"}}, constraints = maps.empty})],
-                          classConstraints = maps.empty,
-                          lambdaVariables = sets.empty,
-                          metadata = maps.empty,
-                          primitives = maps.empty,
-                          schemaTypes = maps.empty,
+                                    constraints = maps.empty})],
                           typeVariables = sets.empty}),
                 expected = λ_. "ok"}},
             tags = [],
