@@ -104,6 +104,8 @@ module_ = Module {
      toDefinition correctCrossModuleInjectionsInTerm,
      toDefinition correctInjectionsInDefinition,
      toDefinition correctInjectionsInTerm,
+     toDefinition correctWrapperTermsInDefinition,
+     toDefinition correctWrapperTermsInTerm,
      toDefinition definitionParser,
      toDefinition docCommentBlock,
      toDefinition dottedIdentifier,
@@ -122,6 +124,7 @@ module_ = Module {
      toDefinition importDecl,
      toDefinition isOptionalType,
      toDefinition isUnionType,
+     toDefinition isWrapperType,
      toDefinition keyword,
      toDefinition keywordCapturingComments,
      toDefinition moduleHeader,
@@ -131,6 +134,7 @@ module_ = Module {
      toDefinition parseModule,
      toDefinition parseModuleRaw,
      toDefinition parseModuleWith,
+     toDefinition parseModuleWithNames,
      toDefinition parseModuleWithTypes,
      toDefinition parseModules,
      toDefinition parseParamLine,
@@ -1142,6 +1146,16 @@ parseModuleWith :: TypedTermDefinition (M.Map ModuleName (S.Set Name) -> S.Set N
 parseModuleWith = define "parseModuleWith" $
   doc "Parse a complete module from a string, resolving bare name references and cross-module union injections against the universe (#5/#711/#837)" $
   "universe" ~> "unionTypeNames" ~> "input" ~>
+  parseModuleWithNames @@ var "universe" @@ var "unionTypeNames" @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ var "input"
+
+-- | 'parseModuleWith', also given the set of fully-qualified WRAPPER type names (#887). Before name resolution, a
+-- one-field bare-unit record over a wrapper type ('T{x}') becomes 'wrap(T){x}', so the wrapped variable goes through
+-- the same resolution (bound variables, own definitions, imports and aliases) as any other bare name. The type name is
+-- resolved with the module's own scope to test membership; the module's own wrapper types count as well.
+parseModuleWithNames :: TypedTermDefinition (M.Map ModuleName (S.Set Name) -> S.Set Name -> S.Set Name -> String -> Either String Module)
+parseModuleWithNames = define "parseModuleWithNames" $
+  doc "Parse a module, correcting wrapper terms before resolving names and union injections after (#887)" $
+  "universe" ~> "unionTypeNames" ~> "wrapperNames" ~> "input" ~>
   "parsed" <<~ parseModule @@ var "input" $
   "modName" <~ Packaging.moduleName (var "parsed") $
   "ownNames" <~ Sets.fromList (Lists.map
@@ -1157,7 +1171,17 @@ parseModuleWith = define "parseModuleWith" $
   "scopedUniverse" <~ Maps.fromList (Optionals.givens (Lists.map
     ("nm" ~> Optionals.map ("declared" ~> pair (var "nm") (var "declared")) (Maps.lookup (var "nm") (var "universe" :: TypedTerm (M.Map ModuleName (S.Set Name)))))
     (var "declaredImportModNames"))) $
-  "rdefs" <<~ Eithers.mapList (resolveNameRefsInDefinitionWith @@ var "modName" @@ var "ownNames" @@ (var "scopedUniverse" :: TypedTerm (M.Map ModuleName (S.Set Name)))) (Packaging.moduleDefinitions $ var "parsed") $
+  "resolveType" <~ ("n" ~> Eithers.either ("e" ~> var "n") ("r" ~> var "r")
+    (resolveNameRefWith @@ var "modName" @@ var "ownNames" @@ (var "scopedUniverse" :: TypedTerm (M.Map ModuleName (S.Set Name))) @@ var "n")) $
+  "ownWrapperNames" <~ Sets.fromList (Optionals.givens (Lists.map
+    ("def" ~> match _Definition (var "def") (Just nothing) [
+      _Definition_type>>: "td" ~> Logic.ifElse (isWrapperType @@ (Core.typeSchemeBody $ Packaging.typeDefinitionBody $ var "td"))
+        (just (Names.qname @@ var "modName" @@ (Names.localNameOf @@ (Packaging.typeDefinitionName $ var "td"))))
+        nothing])
+    (Packaging.moduleDefinitions $ var "parsed"))) $
+  "allWrapperNames" <~ Sets.union (var "wrapperNames" :: TypedTerm (S.Set Name)) (var "ownWrapperNames" :: TypedTerm (S.Set Name)) $
+  "pdefs" <~ Lists.map (correctWrapperTermsInDefinition @@ var "resolveType" @@ var "allWrapperNames") (Packaging.moduleDefinitions $ var "parsed") $
+  "rdefs" <<~ Eithers.mapList (resolveNameRefsInDefinitionWith @@ var "modName" @@ var "ownNames" @@ (var "scopedUniverse" :: TypedTerm (M.Map ModuleName (S.Set Name)))) (var "pdefs") $
   "cdefs" <~ Lists.map (correctCrossModuleInjectionsInDefinition @@ (var "unionTypeNames" :: TypedTerm (S.Set Name))) (var "rdefs") $
   right (Packaging.module_ (var "modName") (Packaging.moduleMetadata $ var "parsed") (Packaging.moduleDependencies $ var "parsed") (var "cdefs"))
 
@@ -1181,7 +1205,9 @@ parseModuleWithTypes = define "parseModuleWithTypes" $
   "universe" ~> "typeEnv" ~> "input" ~>
   "unionNames" <~ Sets.fromList (Lists.map ("p" ~> Pairs.first (var "p"))
     (Lists.filter ("p" ~> isUnionType @@ Pairs.second (var "p")) (Maps.toList (var "typeEnv" :: TypedTerm (M.Map Name Type))))) $
-  "m" <<~ parseModuleWith @@ var "universe" @@ var "unionNames" @@ var "input" $
+  "wrapperNames" <~ Sets.fromList (Lists.map ("p" ~> Pairs.first (var "p"))
+    (Lists.filter ("p" ~> isWrapperType @@ Pairs.second (var "p")) (Maps.toList (var "typeEnv" :: TypedTerm (M.Map Name Type))))) $
+  "m" <<~ parseModuleWithNames @@ var "universe" @@ var "unionNames" @@ var "wrapperNames" @@ var "input" $
   fillOptionalFieldsInModule
     @@ Maps.union (typeEnvFromDefinitions @@ (Packaging.moduleDefinitions $ var "m")) (var "typeEnv" :: TypedTerm (M.Map Name Type))
     @@ var "m"
@@ -1194,6 +1220,13 @@ isUnionType = define "isUnionType" $
   doc "True iff a type (after stripping foralls/annotations) is a union type (#809)" $
   "typ" ~> match _Type (Strip.deannotateType @@ (Strip.deannotateTypeParameters @@ var "typ")) (Just false) [
     _Type_union>>: constant true]
+
+-- | True iff a type, once stripped of its 'forall' quantifiers and annotations, is a wrapper type (#887).
+isWrapperType :: TypedTermDefinition (Type -> Bool)
+isWrapperType = define "isWrapperType" $
+  doc "True iff a type (after stripping foralls/annotations) is a wrapper type (#887)" $
+  "typ" ~> match _Type (Strip.deannotateType @@ (Strip.deannotateTypeParameters @@ var "typ")) (Just false) [
+    _Type_wrap>>: constant true]
 
 -- | Build one module's universe entry: its name, paired with the set of its own declared
 -- definition names (fully qualified, matching 'resolveNameRefWith''s own expectation of the
@@ -1373,6 +1406,51 @@ correctInjectionsInDefinition = define "correctInjectionsInDefinition" $
   doc "Apply the record->injection correction to a definition's term bodies, per the type env (#809)" $
   "env" ~> "def" ~>
   "correct" <~ (correctInjectionsInTerm @@ (var "env" :: TypedTerm (M.Map Name Type))) $
+  match _Definition (var "def") Nothing [
+    _Definition_type>>: constant $ var "def",
+    _Definition_term>>: "td" ~> Packaging.definitionTerm (Packaging.termDefinition
+      (Packaging.termDefinitionName $ var "td") (Packaging.termDefinitionMetadata $ var "td")
+      (Packaging.termDefinitionSignature $ var "td")
+      (var "correct" @@ (Packaging.termDefinitionBody $ var "td"))),
+    _Definition_primitive>>: "pd" ~> Packaging.definitionPrimitive (Packaging.primitiveDefinition
+      (Packaging.primitiveDefinitionName $ var "pd") (Packaging.primitiveDefinitionMetadata $ var "pd")
+      (Packaging.primitiveDefinitionSignature $ var "pd")
+      (Packaging.primitiveDefinitionIsPure $ var "pd") (Packaging.primitiveDefinitionIsTotal $ var "pd")
+      (Optionals.map (var "correct") (Packaging.primitiveDefinitionDefaultImplementation $ var "pd")))]
+
+-- | Rewrite a one-field 'Term.record' over a WRAPPER type (per the given wrapper-name set) into a 'Term.wrap' (#887). The nominal
+-- sugar 'T{x}' with a lone name parses as the one-field record 'x = unit'; over a wrapper type that can only mean
+-- the wrapped variable 'x', so it becomes 'wrap(T){x}'. A one-field record over a wrapper with a non-unit field term
+-- ('T{f = e}') is left for the type checker. Wrapper-over-non-name forms ('T{100}') are already wraps at parse time.
+correctWrapperTermsInTerm :: TypedTermDefinition ((Name -> Name) -> S.Set Name -> Term -> Term)
+correctWrapperTermsInTerm = define "correctWrapperTermsInTerm" $
+  doc "Rewrite a one-field record over a wrapper type into a wrap term, before name resolution (#887)" $
+  "resolve" ~> "wrapperNames" ~> "t0" ~>
+  "rewrite" <~ ("recurse" ~> "term" ~>
+    match _Term (var "term")
+      (Just $ var "recurse" @@ var "term") [
+      _Term_record>>: "r" ~>
+        "tname" <~ Core.recordTypeName (var "r") $
+        "flds" <~ Core.recordFields (var "r") $
+        Logic.ifElse
+          (Logic.and (Sets.member (var "resolve" @@ var "tname") (var "wrapperNames" :: TypedTerm (S.Set Name)))
+            (Equality.equal (Lists.length $ var "flds") (int32 1)))
+          (Optionals.match (Lists.head $ var "flds")
+            (var "recurse" @@ var "term")
+            ("f" ~> match _Term (Core.fieldTerm $ var "f")
+              (Just $ var "recurse" @@ var "term") [
+              _Term_unit>>: constant $ var "recurse" @@ (Core.termWrap (Core.wrappedTerm (var "tname")
+                (Core.termVariable (Core.fieldName $ var "f"))))]))
+          (var "recurse" @@ var "term")]) $
+  Rewriting.rewriteTerm @@ var "rewrite" @@ var "t0"
+
+-- | Apply 'correctWrapperTermsInTerm' to a definition's term-bearing bodies, mirroring
+-- 'correctInjectionsInDefinition' (#887).
+correctWrapperTermsInDefinition :: TypedTermDefinition ((Name -> Name) -> S.Set Name -> Definition -> Definition)
+correctWrapperTermsInDefinition = define "correctWrapperTermsInDefinition" $
+  doc "Apply the record->wrap correction to a definition's term bodies (#887)" $
+  "resolve" ~> "wrapperNames" ~> "def" ~>
+  "correct" <~ (correctWrapperTermsInTerm @@ var "resolve" @@ (var "wrapperNames" :: TypedTerm (S.Set Name))) $
   match _Definition (var "def") Nothing [
     _Definition_type>>: constant $ var "def",
     _Definition_term>>: "td" ~> Packaging.definitionTerm (Packaging.termDefinition

@@ -551,8 +551,12 @@ Notes:
     term with no module context), the form stays a record. A multi-field construct over a union type
     is malformed and left for type checking.
   - `Name '{' term '}'` with a non-field-shaped term is **wrap** (`Meters{100:int32}`). A lone name
-    inside the braces is a one-field record, not a wrapped variable, so wrapping a *variable* keeps
-    the keyword form `wrap(Name){x}`.
+    inside the braces (`Meters{x}`) parses as a one-field record, like an injection. When the reader has the
+    type environment and `Meters` is a **wrapper** type, it rewrites that record into `wrap(Meters){x}`
+    *before* resolving names, so `x` is resolved like any other bare name (a bound variable, one of the module's
+    own definitions, or an imported one). Over a record type the form stays a record, and `Meters{f = e}` over a
+    wrapper is left for type checking. The canonical printer still emits the keyword form `wrap(Name){x}` for a
+    wrapped variable (#887).
   - `Name '[' name ']'` is **projection** (`Person[firstName]`); `Name '[' ']'` is **unwrap**
     (`Meters[]`). Both are unambiguous from syntax alone (no schema needed): `[` cannot occur inside
     a name, so there is no collision with qualified variable names.

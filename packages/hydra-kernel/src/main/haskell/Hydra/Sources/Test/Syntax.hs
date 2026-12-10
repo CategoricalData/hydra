@@ -1825,6 +1825,47 @@ parseModulesDocumentedUnionTest = universalCase "parseModules corrects an inject
   (moduleFingerprint (termsOnlyModule "test.v"
     [("pick", Core.termInject (Core.injection (nm "test.u.Choice") (unitFld "yes")))]))
 
+-- | The fingerprint of the LAST module parsed by 'parseModules' from the given sources (the earlier ones are
+-- schema/dependency files), or the parse error.
+parseModulesLastText :: [(String, String)] -> TypedTerm String
+parseModulesLastText sources = Eithers.either
+  (Phantoms.lambda "e" $ Phantoms.var "e")
+  (Phantoms.lambda "mods" $ Strings.join (Phantoms.string "\n")
+    (Lists.map ("m" ~> moduleFingerprint (Phantoms.var "m"))
+      (Lists.drop (Phantoms.int32 (fromIntegral (length sources - 1))) (Phantoms.var "mods"))))
+  (ParsePackaging.parseModules @@ (Phantoms.list ([] :: [TypedTerm Module])) @@
+    (Phantoms.list [Phantoms.pair (Phantoms.string p) (Phantoms.string t) | (p, t) <- sources]))
+
+-- | 'Age{x}' over a wrapper type declared in another of the caller's files, with 'x' a local variable, becomes a
+-- wrap term over that variable (#887); the lone name parses as a one-field record, and the loader corrects it.
+parseModulesWrapperLocalVariableTest :: TypedTerm TestCaseWithMetadata
+parseModulesWrapperLocalVariableTest = universalCase "parseModules turns T{x} over a wrapper type into a wrap of the variable (#887)"
+  (parseModulesLastText [
+    ("u.hydra", "module test.u\n\ntype Age = wrap int32\n"),
+    ("v.hydra", "module test.v\n\nimport test.u\n\nterm mk = \955x. Age{x}\n")])
+  (moduleFingerprint (termsOnlyModule "test.v"
+    [("mk", lamT "x" (Core.termWrap (Core.wrappedTerm (nm "test.u.Age") (varT "x"))))]))
+
+-- | 'u.Age{base}': the wrapper type is named through an import alias, and the wrapped bare name 'base' resolves
+-- through the import list like any other bare name (#887).
+parseModulesWrapperImportedDefinitionTest :: TypedTerm TestCaseWithMetadata
+parseModulesWrapperImportedDefinitionTest = universalCase "parseModules resolves the wrapped name of T{x} through the imports and aliases (#887)"
+  (parseModulesLastText [
+    ("u.hydra", "module test.u\n\ntype Age = wrap int32\n"),
+    ("d.hydra", "module test.d\n\nterm base = 1:int32\n"),
+    ("v.hydra", "module test.v\n\nimport test.u as u\nimport test.d\n\nterm a = u.Age{base}\n")])
+  (moduleFingerprint (termsOnlyModule "test.v"
+    [("a", Core.termWrap (Core.wrappedTerm (nm "test.u.Age") (varT "test.d.base")))]))
+
+-- | 'Pt{x}' over a RECORD type stays a one-field record (#887).
+parseModulesRecordStaysRecordTest :: TypedTerm TestCaseWithMetadata
+parseModulesRecordStaysRecordTest = universalCase "parseModules leaves T{x} over a record type as a record (#887)"
+  (parseModulesLastText [
+    ("u.hydra", "module test.u\n\ntype Pt = record{x: unit}\n"),
+    ("v.hydra", "module test.v\n\nimport test.u\n\nterm p = Pt{x}\n")])
+  (moduleFingerprint (termsOnlyModule "test.v"
+    [("p", Core.termRecord (Core.record (nm "test.u.Pt") (Phantoms.list [unitFld "x"])))]))
+
 -- | A single-entry annotation map {key = "value"}, as a parameter's or result's annotations.
 annMap :: String -> String -> TypedTerm (M.Map Name Term)
 annMap k v = Maps.fromList $ Phantoms.list [Phantoms.pair (nm k) (strT v)]
@@ -1948,7 +1989,10 @@ parseModulesGroup = define "parseModulesGroup" $
     parseModulesCrossFileTest,
     parseModulesDuplicateNameTest,
     parseModulesDependencyClashTest,
-    parseModulesDocumentedUnionTest])
+    parseModulesDocumentedUnionTest,
+    parseModulesRecordStaysRecordTest,
+    parseModulesWrapperImportedDefinitionTest,
+    parseModulesWrapperLocalVariableTest])
 
 sourceSpanGroup :: TypedTermDefinition TestGroup
 sourceSpanGroup = define "sourceSpanGroup" $
