@@ -23,7 +23,6 @@ import Hydra.Sources.Ext (
   hydraBuildModules, hydraExtPackageModules, allEncodingModules)
 import qualified Hydra.Sources.Demos.GenPG.Transform as GenPGTransform
 import qualified Hydra.Sources.Test.All as TestAll
-import Hydra.TextualSources (universeNamesOf)
 import qualified Hydra.Core.Codegen as CodeGeneration
 import qualified Hydra.Core.Parse.Packaging as ParsePackaging
 import qualified Hydra.Core.Variables as Variables
@@ -94,17 +93,23 @@ main = do
   let allMods = dedupByName (kernelModules ++ fullDslUniverse)
       graph = modulesToGraph allMods allMods
       schemaMap = buildSchemaMap graph
-      universe = universeNamesOf allMods
-      typeEnv = ParsePackaging.typeEnvOf allMods
-  -- Step 1: parse every .hydra file (per-module failures are reported, not fatal yet).
-  parsed <- forM allMods $ \dsl -> do
-    let ns = moduleName dsl
-    mf <- findHydraFile root pkgs ns
-    case mf of
-      Nothing -> return (ns, Nothing)
-      Just fp -> do
-        src <- readFile fp
-        return (ns, Just (fp, ParsePackaging.parseModuleWithTypes universe typeEnv src))
+  -- Step 1: locate every .hydra file, then parse them all with the kernel's two-stage parseModules (#887), so a
+  -- definition that exists only in .hydra resolves from every other .hydra file. The dependency modules are the DSL
+  -- universe minus the modules being replaced.
+  located <- forM allMods $ \dsl -> do
+    mf <- findHydraFile root pkgs (moduleName dsl)
+    return (moduleName dsl, mf)
+  let selected = [(ns, fp) | (ns, Just fp) <- located]
+      selectedNames = S.fromList (map fst selected)
+      depModules = [m | m <- allMods, not (S.member (moduleName m) selectedNames)]
+  sources <- mapM (\(_, fp) -> (,) fp <$> readFile fp) selected
+  parsedMods <- case ParsePackaging.parseModules depModules sources of
+    Left err -> do
+      flushPut $ "=== FAILED === " ++ take 600 err
+      exitFailure
+    Right ms -> return (M.fromList (zip (map fst selected) ms))
+  let parsed = [ (ns, fmap (\fp -> (fp, maybe (Left "not parsed") Right (M.lookup ns parsedMods))) mf)
+               | (ns, mf) <- located ]
   -- A .hydra file that fails to parse must be reported, not skipped.
   let parseErrors = [(ns, fp, err) | (ns, Just (fp, Left err)) <- parsed]
   mapM_ (\(ns, fp, err) -> flushPut $ "  ✗ " ++ unModuleName ns ++ " (parse error in " ++ fp ++ ")\n    " ++ take 600 err) parseErrors

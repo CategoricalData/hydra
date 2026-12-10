@@ -17,7 +17,6 @@ module Hydra.TextualSources (
   readTextualSources,
   readTextualExcludes,
   universeNamesOf,
-  loadTextualModule,
   substituteTextualSources,
 ) where
 
@@ -102,15 +101,6 @@ universeNamesOf :: [Module] -> M.Map ModuleName (S.Set Name)
 universeNamesOf mods = M.fromList
   [(moduleName m, S.fromList (definitionName <$> moduleDefinitions m)) | m <- mods]
 
--- | Parse one .hydra file against the given universe and type env; fails on any parse error. Record
--- terms get their missing optional fields filled with 'none' (#877).
-loadTextualModule :: M.Map ModuleName (S.Set Name) -> M.Map Name Type -> FilePath -> IO Module
-loadTextualModule universe typeEnv file = do
-  src <- readFile file
-  case ParsePackaging.parseModuleWithTypes universe typeEnv src of
-    Left err -> fail $ file ++ ": " ++ err
-    Right m -> return m
-
 -- | Replace, in the given universe, every module that a package declares as textually sourced with the
 -- module parsed from its .hydra file (packages/<pkg>/src/main/hydra/<module path>.hydra). 'packagesRoot'
 -- is the directory holding the package directories, and 'owner' maps a module to the package that owns it
@@ -120,18 +110,28 @@ loadTextualModule universe typeEnv file = do
 substituteTextualSources :: (ModuleName -> Maybe String) -> FilePath -> [Module] -> IO [Module]
 substituteTextualSources owner packagesRoot universeMods = do
   pkgs <- L.sort <$> listDirectory packagesRoot
-  let universe = universeNamesOf universeMods
-      typeEnv = ParsePackaging.typeEnvOf universeMods
-      inUniverse = M.fromList [(moduleName m, m) | m <- universeMods]
-  loaded <- fmap concat $ mapM (loadPackageLogged universe typeEnv inUniverse) pkgs
+  let inUniverse = M.fromList [(moduleName m, m) | m <- universeMods]
+  selected <- fmap concat $ mapM (selectPackageLogged inUniverse) pkgs
+  -- Two-stage load (#887): the kernel's parseModules parses every selected source (stage 1), then resolves
+  -- names against the dependency modules plus those stage-1 modules, so a definition that exists only in
+  -- .hydra is visible to every other .hydra file. The dependency modules are the universe minus the modules
+  -- being replaced; parseModules rejects a duplicate module name across the two.
+  let selectedNames = S.fromList (fst <$> selected)
+      depModules = [m | m <- universeMods, not (S.member (moduleName m) selectedNames)]
+  sources <- mapM (\(_, file) -> (,) file <$> readFile file) selected
+  loaded <- case ParsePackaging.parseModules depModules sources of
+    Left err -> fail err
+    Right ms -> return ms
+  mapM_ (\((ns, file), m) -> when' (moduleName m /= ns) $ fail $ file ++ ": declares module "
+    ++ unModuleName (moduleName m) ++ ", expected " ++ unModuleName ns) (zip selected loaded)
   let replacements = M.fromList [(moduleName m, m) | m <- loaded]
   return [M.findWithDefault m (moduleName m) replacements | m <- universeMods]
   where
     hydraFile pkg ns = packagesRoot </> pkg </> "src/main/hydra" </> CodeGeneration.moduleNameToPath ns ++ ".hydra"
-    loadPackageLogged universe typeEnv inUniverse pkg = do
+    selectPackageLogged inUniverse pkg = do
       flag <- readTextualSources (packagesRoot </> pkg)
       excludes <- readTextualExcludes (packagesRoot </> pkg)
-      mods <- loadPackage universe typeEnv inUniverse pkg flag excludes
+      mods <- selectPackage inUniverse pkg flag excludes
       if flag == TextualNone then return mods else do
         strays <- strayFiles pkg
         when' (not (null strays)) $ fail $ packagesRoot </> pkg </> "package.json: textualSources is declared, but "
@@ -161,19 +161,19 @@ substituteTextualSources owner packagesRoot universeMods = do
           let path = dir </> e
           sub <- doesDirectoryExist path
           if sub then hydraFilesUnder path else return [path | ".hydra" `L.isSuffixOf` e]) entries
-    loadPackage universe typeEnv inUniverse pkg flag excludes = do
+    selectPackage inUniverse pkg flag excludes = do
       let excluded ns = any (`L.isPrefixOf` unModuleName ns) excludes
       case flag of
         TextualNone -> return []
         TextualMain -> do
           let mainOnly = [ns | ns <- M.keys inUniverse, ownedBy pkg ns, not ("hydra.core.test." `L.isPrefixOf` unModuleName ns), not (excluded ns)]
           present <- filterM' (doesFileExist . hydraFile pkg) mainOnly
-          mapM (loadTextualModule universe typeEnv . hydraFile pkg) present
+          return [(ns, hydraFile pkg ns) | ns <- present]
         TextualAll -> do
           present <- filterM' (doesFileExist . hydraFile pkg) [ns | ns <- M.keys inUniverse, ownedBy pkg ns, not (excluded ns)]
-          mapM (loadTextualModule universe typeEnv . hydraFile pkg) present
-        TextualOnly nss -> mapM (loadListed universe typeEnv inUniverse pkg) nss
-    loadListed universe typeEnv inUniverse pkg ns = do
+          return [(ns, hydraFile pkg ns) | ns <- present]
+        TextualOnly nss -> mapM (selectListed inUniverse pkg) nss
+    selectListed inUniverse pkg ns = do
       let file = hydraFile pkg ns
       if not (M.member ns inUniverse)
         then fail $ packagesRoot </> pkg </> "package.json: textualSources lists " ++ unModuleName ns ++ ", which is not in the universe"
@@ -182,6 +182,6 @@ substituteTextualSources owner packagesRoot universeMods = do
           ++ maybe "no package" id (owner ns)
         else do
           exists <- doesFileExist file
-          if exists then loadTextualModule universe typeEnv file
+          if exists then return (ns, file)
             else fail $ packagesRoot </> pkg </> "package.json: textualSources lists " ++ unModuleName ns ++ " but " ++ file ++ " does not exist"
     filterM' p = fmap concat . mapM (\x -> (\b -> [x | b]) <$> p x)
