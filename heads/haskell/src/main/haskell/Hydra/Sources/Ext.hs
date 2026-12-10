@@ -34,7 +34,7 @@ import Hydra.Sources.Test.All (testModules)
 
 import qualified Hydra.Sources.Bench.Manifest as BenchManifest
 import qualified Hydra.Sources.Build.Manifest as BuildManifest
-import qualified Hydra.Sources.Coq.Manifest as CoqManifest
+import qualified Hydra.Sources.Rocq.Manifest as RocqManifest
 import qualified Hydra.Sources.Ext.Manifest as ExtManifest
 import qualified Hydra.Sources.Go.Manifest as GoManifest
 import qualified Hydra.Sources.TypeScript.Manifest as TypeScriptManifest
@@ -90,8 +90,8 @@ hydraBuildModules = BuildManifest.mainModules
 hydraBuildTestModules :: [Module]
 hydraBuildTestModules = BuildManifest.testModules
 
-hydraCoqModules :: [Module]
-hydraCoqModules = CoqManifest.mainModules
+hydraRocqModules :: [Module]
+hydraRocqModules = RocqManifest.mainModules
 
 hydraExtPackageModules :: [Module]
 hydraExtPackageModules = ExtManifest.mainModules
@@ -176,7 +176,7 @@ allDslModules =
   ++ haskellDslSourceModules
   ++ BenchManifest.mainDslModules
   ++ BuildManifest.mainDslModules
-  ++ CoqManifest.mainDslModules
+  ++ RocqManifest.mainDslModules
   ++ ExtManifest.mainDslModules
   ++ GoManifest.mainDslModules
   ++ TypeScriptManifest.mainDslModules
@@ -193,7 +193,7 @@ allEncodingModules =
   ++ haskellEncodingSourceModules
   ++ BenchManifest.mainEncodingModules
   ++ BuildManifest.mainEncodingModules
-  ++ CoqManifest.mainEncodingModules
+  ++ RocqManifest.mainEncodingModules
   ++ ExtManifest.mainEncodingModules
   ++ GoManifest.mainEncodingModules
   ++ TypeScriptManifest.mainEncodingModules
@@ -235,7 +235,7 @@ extRoutingInput =
   -- routes to hydra-build's test tree (it is the first non-kernel package with
   -- non-empty testModules; the kernel row above likewise folds in testModules).
   , ("hydra-build",      map moduleName (hydraBuildModules ++ hydraBuildTestModules))
-  , ("hydra-coq",        map moduleName hydraCoqModules)
+  , ("hydra-rocq",        map moduleName hydraRocqModules)
   , ("hydra-ext",        map moduleName hydraExtPackageModules)
   , ("hydra-go",         map moduleName hydraGoModules)
   , ("hydra-jvm",        map moduleName hydraJvmModules)
@@ -337,7 +337,7 @@ hydraExtEssentialModules = hydraJvmModules ++ hydraJavaModules ++ hydraPythonMod
 hydraExtModules :: [Module]
 hydraExtModules =
      hydraBuildModules
-  ++ hydraCoqModules
+  ++ hydraRocqModules
   ++ hydraExtPackageModules
   ++ hydraGoModules
   ++ hydraJvmModules

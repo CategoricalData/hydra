@@ -1,0 +1,24 @@
+{
+  "packageFormatVersion": 1,
+  "name": "hydra-rocq",
+  "description": "Rocq support for Hydra",
+  "sourceLanguage": "haskell",
+  "targetLanguages": ["haskell"],
+  "dependencies": ["hydra-kernel"],
+  "publishable": false,
+  "modules": {
+    "list": {
+      "main": [
+        "hydra.rocq.coder",
+        "hydra.rocq.environment",
+        "hydra.rocq.generate",
+        "hydra.rocq.language",
+        "hydra.rocq.serde",
+        "hydra.rocq.syntax",
+        "hydra.rocq.utils"
+      ],
+      "test": []
+    }
+  },
+  "generation": {"dsl": {"select": "types", "exclude": ["hydra.rocq.environment"]}}
+}

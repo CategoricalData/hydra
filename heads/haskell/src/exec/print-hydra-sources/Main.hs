@@ -25,7 +25,7 @@ import Hydra.Sources.All (kernelModules)
 import Hydra.Generation (modulesToGraph, buildSchemaMap)
 import Hydra.Sources.Ext (
   mainModules, dslSourceModules,
-  hydraCoqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
+  hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
   hydraPythonModules, hydraScalaModules, hydraLispModules,
   hydraPgModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
   hydraBuildModules, hydraExtPackageModules)
@@ -54,7 +54,7 @@ flushPut s = putStrLn s >> hFlush stdout
 -- generated coder JSON) -- the same universe verify-hydra-sources checks against.
 fullDslUniverse :: [Module]
 fullDslUniverse = concat
-  [ mainModules, dslSourceModules, hydraCoqModules, hydraGoModules, hydraJvmModules, hydraJavaModules
+  [ mainModules, dslSourceModules, hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules
   , hydraTypeScriptModules, hydraPythonModules, hydraScalaModules, hydraLispModules, hydraPgModules
   , hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules, hydraBuildModules, hydraExtPackageModules
   , [GenPGTransform.module_], TestAll.testModules ]

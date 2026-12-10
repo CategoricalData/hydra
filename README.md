@@ -163,7 +163,7 @@ self-hosting, runtime completeness, authoring, and published artifacts — see
 | [Go](packages/hydra-go/README.md) | In progress | A "head bud": kernel code generation works, but the hand-written Go runtime is still stubbed out and Go does not yet host the test suite. |
 | [Rust](packages/hydra-rust/README.md) | In progress | Generation target only; the coder lives in the `hydra-rust` package. |
 | [C++](packages/hydra-ext/src/main/haskell/Hydra/Sources/Cpp) | In progress | Generation target; the coder lives in `hydra-ext` and has not yet been split into its own head package. |
-| [Coq](packages/hydra-coq/README.md) | In progress | Generation-only target: Hydra emits Coq, but there is no Coq-side runtime. |
+| [Rocq](packages/hydra-rocq/README.md) | In progress | Generation-only target: Hydra emits Rocq, but there is no Rocq-side runtime. |
 | [WebAssembly](packages/hydra-wasm/README.md) | In progress | Generation-only target: an experimental WebAssembly coder, with an early runtime harness under `heads/wasm/`. |
 
 ### Packages
@@ -184,7 +184,7 @@ kernel.
 | [hydra-rdf](packages/hydra-rdf/README.md) | RDF 1.1, SHACL, OWL 2, ShEx, and XML Schema syntax models; N-Triples serialization. |
 | [hydra-lsp](packages/hydra-lsp/README.md) | The Hydra language server, written in Hydra. In progress; not yet published. |
 | [hydra-bench](packages/hydra-bench/README.md) | Synthetic inference benchmark workloads. Opt-in: not part of default sync. |
-| [hydra-haskell](packages/hydra-haskell/README.md), [hydra-java](packages/hydra-java/README.md), [hydra-python](packages/hydra-python/README.md), [hydra-scala](packages/hydra-scala/README.md), [hydra-lisp](packages/hydra-lisp/README.md), [hydra-typescript](packages/hydra-typescript/README.md), [hydra-go](packages/hydra-go/README.md), [hydra-coq](packages/hydra-coq/README.md), [hydra-wasm](packages/hydra-wasm/README.md) | Per-language coder packages (DSL sources for translating Hydra modules to each target). See the [Implementations](#implementations) table for head status. |
+| [hydra-haskell](packages/hydra-haskell/README.md), [hydra-java](packages/hydra-java/README.md), [hydra-python](packages/hydra-python/README.md), [hydra-scala](packages/hydra-scala/README.md), [hydra-lisp](packages/hydra-lisp/README.md), [hydra-typescript](packages/hydra-typescript/README.md), [hydra-go](packages/hydra-go/README.md), [hydra-rocq](packages/hydra-rocq/README.md), [hydra-wasm](packages/hydra-wasm/README.md) | Per-language coder packages (DSL sources for translating Hydra modules to each target). See the [Implementations](#implementations) table for head status. |
 
 #### Host-native overlays
 

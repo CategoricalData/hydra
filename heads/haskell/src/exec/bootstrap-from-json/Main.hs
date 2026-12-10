@@ -328,7 +328,7 @@ main = do
   -- #546: hydra-build ships the promoted build system. Included as an ext
   -- package so its main modules load into the universe and route correctly, and
   -- so allRoutingPackages covers its manifest (main + test) for the routing map.
-  let extPackages     = ["hydra-coq", "hydra-ext", "hydra-wasm", "hydra-bench", "hydra-build"]
+  let extPackages     = ["hydra-rocq", "hydra-ext", "hydra-wasm", "hydra-bench", "hydra-build"]
 
   -- Derived routing map (#474). Built from every known package's manifest
   -- (its declared mainModules + testModules + derivedMainModules), so a
@@ -449,7 +449,7 @@ main = do
 
   -- Step 2b: Optionally load DSL wrapper modules from every loaded package.
   -- Compute which non-baseline non-coder packages need to be loaded into
-  -- the universe. Each of hydra-rdf, hydra-coq, hydra-ext, hydra-wasm is
+  -- the universe. Each of hydra-rdf, hydra-rocq, hydra-ext, hydra-wasm is
   -- independent. hydra-pg depends on hydra-rdf
   -- (e.g. hydra.pg.rdf.environment references hydra.rdf.syntax.Iri), so
   -- loading hydra-pg implicitly loads hydra-rdf.

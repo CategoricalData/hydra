@@ -233,7 +233,7 @@ an appropriate unit argument:
 - Clojure: `((:actual tc) nil)` (Clojure `(fn [_] body)`)
 - Common Lisp / Emacs Lisp: `(funcall <fn> nil)`
 - Scheme: `(<fn> '())` (`(lambda (_) body)`)
-- Coq: `universalTestCase_actual tc tt` (Coq `unit -> string`)
+- Rocq: `universalTestCase_actual tc tt` (Rocq `unit -> string`)
 - TypeScript: `u.actual(undefined as unknown as void)` (TS `(_: void) => string`)
 
 The argument value is irrelevant — the lambda body ignores it — but the call

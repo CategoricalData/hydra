@@ -50,7 +50,7 @@ for the full picture.
   - `dist/haskell/hydra-java/`, `hydra-python/`, `hydra-scala/`, `hydra-lisp/` — per-target coders
   - `dist/haskell/hydra-pg/`, `hydra-rdf/` — domain coders (property graphs, RDF/SHACL)
   - `dist/haskell/hydra-ext/` — long-tail coders (Avro, Protobuf, GraphQL, Cpp, Csharp, Go, Rust, Yaml, ...)
-  - `dist/haskell/hydra-coq/`, `hydra-typescript/`, `hydra-wasm/` — additional targets
+  - `dist/haskell/hydra-rocq/`, `hydra-typescript/`, `hydra-wasm/` — additional targets
 
 The Haskell head is the **bootstrapping implementation**: the DSL sources in `packages/`
 are compiled through it to generate code for Java, Python, Scala, Lisp, and other languages.

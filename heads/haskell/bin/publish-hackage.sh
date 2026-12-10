@@ -74,7 +74,7 @@ fi
 # Publish set in LEAVES-FIRST topological order, DERIVED from the hydra.json registry via
 # `hydra-packages.py publish-set haskell` (#573) — see publish-maven.sh for how a package
 # qualifies. Hackage ships the Haskell SOURCE of every coder package. Packages opting out
-# via "publishable": false (the head buds hydra-go/coq/wasm/rust, and hydra-bench) are
+# via "publishable": false (the head buds hydra-go/rocq/wasm/rust, and hydra-bench) are
 # excluded by the registry itself; hydra-ext IS published here — its Java/Python
 # exclusion is a coder-side eta-expansion limitation (#636) that does not apply to Haskell.
 # The hand-written `hydra` umbrella is not a registry package, so it is appended last
@@ -90,7 +90,7 @@ PUBLISH_SET+=(hydra)
 # --list: print the curated set (leaves-first, one per line) and exit, so other
 # release scripts (bin/prepare-release.sh) consume THIS set as the single source
 # of truth for the Hackage channel rather than re-deriving it from the raw registry
-# topo and drifting (that drift wrongly pulled the experimental hydra-go/coq/wasm
+# topo and drifting (that drift wrongly pulled the experimental hydra-go/rocq/wasm
 # sdists into prepare-release's sdist check — #589 follow-up).
 if [ "$DO_LIST" = true ]; then
     printf '%s\n' "${PUBLISH_SET[@]}"

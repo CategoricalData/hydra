@@ -56,7 +56,7 @@
     "hydra-scala",
     "hydra-go",
     "hydra-lisp",
-    "hydra-coq",
+    "hydra-rocq",
     "hydra-typescript",
     "hydra-wasm",
     "hydra-build",

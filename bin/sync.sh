@@ -54,7 +54,7 @@
 #     (hydra-target, host)             -- target's coder, in host's language
 #                                         (so the host can emit target code)
 #
-# Packages NOT in the matrix: hydra-coq, hydra-wasm, hydra-ext, hydra-pg,
+# Packages NOT in the matrix: hydra-rocq, hydra-wasm, hydra-ext, hydra-pg,
 # hydra-rdf. These are extensions, not bootstrapping dependencies.
 # Generate them on demand via bin/sync-packages.sh:
 #

@@ -53,7 +53,7 @@ if [ "$FULL" = true ]; then
     # --list — the single curated source of truth for the Hackage channel (see the
     # #589 follow-up note in publish-hackage.sh). Deriving this from the raw
     # hydra.json registry topo instead would wrongly pull in the experimental
-    # targets (hydra-go/hydra-coq/hydra-wasm/hydra-rust) and hydra-bench, none of
+    # targets (hydra-go/hydra-rocq/hydra-wasm/hydra-rust) and hydra-bench, none of
     # which are actually published — the same drift #589 already fixed once in
     # prepare-release's sdist check.
     read -ra PKGS < <("$SCRIPT_DIR/publish-hackage.sh" --list)

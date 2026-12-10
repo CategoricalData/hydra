@@ -354,7 +354,7 @@ expression in Hydra terms whose type matches the primitive's signature. Two role
 - **Fallback for minimal interpreters.** A host implementation that doesn't ship
   a native impl for a primitive can fall back to evaluating the default Hydra term.
 - **Proof-friendly reference.** Targets that can prove or simulate the default
-  body (e.g. Coq) get a verified reference implementation for free.
+  body (e.g. Rocq) get a verified reference implementation for free.
 
 Default implementations are pure Hydra expressions — they take only the primitive's
 declared arguments (no `Context`, no `Graph`) and reduce using only other

@@ -28,7 +28,7 @@ import Hydra.PackageRouting (RoutingMap, defaultDistJsonRoot, buildRoutingMap, n
 import Hydra.TextualSources (substituteTextualSources)
 import Hydra.Sources.Ext (
   mainModules, dslSourceModules,
-  hydraCoqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
+  hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
   hydraPythonModules, hydraScalaModules, hydraLispModules,
   hydraPgModules, hydraPgTestModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
   hydraBuildModules, hydraBuildTestModules,
@@ -89,7 +89,7 @@ buildFullMainUniverse = do
   let baseUniverseDsl = dedupByNamespace $ L.concat
         [ mainModules
         , dslSourceModules
-        , hydraCoqModules
+        , hydraRocqModules
         , hydraGoModules
         , hydraJvmModules
         , hydraJavaModules
@@ -158,7 +158,7 @@ usage = unlines
   , "                           single Haskell-universe load."
   , "                           Packages: hydra-kernel, hydra-haskell,"
   , "                           hydra-java, hydra-python, hydra-scala,"
-  , "                           hydra-lisp, hydra-coq, hydra-typescript,"
+  , "                           hydra-lisp, hydra-rocq, hydra-typescript,"
   , "                           hydra-build, hydra-pg, hydra-rdf, hydra-rust,"
   , "                           hydra-ext, hydra-wasm."
   , "  --all                    Batch mode: transform every package."
@@ -184,7 +184,7 @@ allPackages =
   , "hydra-scala"
   , "hydra-go"
   , "hydra-lisp"
-  , "hydra-coq"
+  , "hydra-rocq"
   , "hydra-typescript"
   , "hydra-wasm"
   , "hydra-build"

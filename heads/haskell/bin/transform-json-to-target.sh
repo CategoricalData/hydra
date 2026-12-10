@@ -80,7 +80,7 @@ rm -f "$TRANSFORM_BUILD_LOG"
 # Choose load flags based on which package we're scoping to:
 #   - Baseline (hydra-kernel/hydra-haskell): always loaded.
 #   - Coder packages (hydra-java/python/scala/lisp): loaded via --include-coders.
-#   - Other packages (hydra-pg/hydra-rdf/hydra-coq/hydra-typescript/hydra-ext/
+#   - Other packages (hydra-pg/hydra-rdf/hydra-rocq/hydra-typescript/hydra-ext/
 #     hydra-wasm): auto-loaded by bootstrap-from-json based on --package.
 # The --package <pkg> flag narrows modsToGenerate to that package and (for
 # non-baseline non-coder packages) auto-loads its main+DSL modules.

@@ -1003,7 +1003,7 @@ must be recompiled to pick up edits. But the *kernel runtime* the head links to 
 it from the published Hackage release would link generated coder packages (`hydra-pg`, `hydra-rdf`, etc.)
 against a potentially stale kernel, breaking them when the kernel term-level API changes (#500). The
 published Hackage packages are not consumed for the kernel; only secondary, fully self-contained coders
-(hydra-coq, hydra-typescript, etc.) become Hackage candidates once published. The host-vs-target
+(hydra-rocq, hydra-typescript, etc.) become Hackage candidates once published. The host-vs-target
 distinction still matters: `dist/haskell/hydra-kernel` is *generated* as a target (other Haskell targets
 depend on that freshly-generated current-version kernel) and is also the kernel the head compiles from.
 

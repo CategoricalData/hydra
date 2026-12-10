@@ -44,9 +44,9 @@ import qualified Hydra.Core.Serialization as Serialization
 import qualified Hydra.Core.Names as Names
 import qualified Hydra.Core.Util as Util
 import Hydra.Scala.Coder (moduleToScala)
-import Hydra.Coq.GenerateDriver (moduleToCoq)
-import Hydra.Coq.Generate (globalFieldMapping, globalConstructorCounts, globalAmbiguousNames, globalSanitizedAccessors)
-import Hydra.Coq.Language (coqLanguage)
+import Hydra.Rocq.GenerateDriver (moduleToRocq)
+import Hydra.Rocq.Generate (globalFieldMapping, globalConstructorCounts, globalAmbiguousNames, globalSanitizedAccessors)
+import Hydra.Rocq.Language (rocqLanguage)
 
 import Control.Monad (when)
 import qualified Data.List as L
@@ -152,34 +152,34 @@ writeTypeScript basePath universeModules modulesToGenerate = do
   knownSubs <- overlayLibSubs typeScriptOverlayLibDir
   generateSources (moduleToTypeScript knownSubs) typeScriptLanguage False basePath universeModules modulesToGenerate
 
--- | Generate Coq (.v) source files from modules.
+-- | Generate Rocq (.v) source files from modules.
 -- First argument: output directory
 -- Second argument: universe modules (all modules for type/term resolution)
 -- Third argument: modules to transform and generate
-writeCoq :: FP.FilePath -> [Module] -> [Module] -> IO [FilePath]
-writeCoq basePath universeModules modulesToGenerate =
+writeRocq :: FP.FilePath -> [Module] -> [Module] -> IO [FilePath]
+writeRocq basePath universeModules modulesToGenerate =
   let allMods = universeModules ++ modulesToGenerate
       fm = globalFieldMapping allMods
       cc = globalConstructorCounts allMods
       -- Hydra primitive library functions are not Hydra modules — they are
-      -- implemented host-side (in this case as Coq Definitions/Axioms in
+      -- implemented host-side (in this case as Rocq Definitions/Axioms in
       -- `hydra/lib/*.v`) and are therefore invisible to `globalAmbiguousNames`.
       -- Collisions like `hydra.core.lib.eithers.either` vs `hydra.core.print.model.either`
-      -- only manifest at Coq's import level. Inject the lib primitive names
+      -- only manifest at Rocq's import level. Inject the lib primitive names
       -- into the ambiguous set so that cross-module references in the
       -- non-lib source (`hydra.core.print.model.maybe`) stay fully qualified.
-      an = Set.union (globalAmbiguousNames allMods) coqLibPrimitiveNames
+      an = Set.union (globalAmbiguousNames allMods) rocqLibPrimitiveNames
       sa = globalSanitizedAccessors allMods
-  in generateSources (moduleToCoq fm cc an sa) coqLanguage True basePath universeModules modulesToGenerate
+  in generateSources (moduleToRocq fm cc an sa) rocqLanguage True basePath universeModules modulesToGenerate
 
 -- | Names of Hydra primitive library functions exported by `hydra.lib.*`
--- Coq modules. These are invisible to `globalAmbiguousNames` (which walks
+-- Rocq modules. These are invisible to `globalAmbiguousNames` (which walks
 -- Hydra module definitions) because the lib modules are implemented
--- host-side in hand-written Coq. Used to disambiguate references like
+-- host-side in hand-written Rocq. Used to disambiguate references like
 -- `hydra.core.print.model.maybe` that would otherwise collide with bare imports
 -- of the lib modules.
-coqLibPrimitiveNames :: Set.Set String
-coqLibPrimitiveNames = Set.fromList [
+rocqLibPrimitiveNames :: Set.Set String
+rocqLibPrimitiveNames = Set.fromList [
   "abs","acos","acosh","add","addFloat64","alter","and","apply","asin",
   "asinh","at","atan","atan2","atanh","bigintToDecimal","bigintToInt16",
   "bigintToInt32","bigintToInt64","bigintToInt8","bigintToUint16",

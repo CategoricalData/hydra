@@ -13,7 +13,7 @@ import Hydra.PackageRouting (defaultDistJsonRoot, buildRoutingMap)
 import Hydra.Sources.Ext (
   mainModules, dslSourceModules,
   hydraBenchModules,
-  hydraCoqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
+  hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
   hydraPythonModules, hydraScalaModules, hydraLispModules,
   hydraPgModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
   hydraBuildModules, hydraBuildTestModules,
@@ -57,7 +57,7 @@ main = do
         [ mainModules
         , dslSourceModules
         , extraBench
-        , hydraCoqModules
+        , hydraRocqModules
         , hydraGoModules
         , hydraJvmModules
         , hydraJavaModules

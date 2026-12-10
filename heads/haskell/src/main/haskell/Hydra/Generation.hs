@@ -1450,7 +1450,7 @@ refreshPerPackageDigests routingMap distJsonRoot universeMods _targetMods = do
     let pkgNames = S.fromList (fmap moduleName pkgMods)
         srcDigest = M.filterWithKey (\ns _ -> ns `S.member` pkgNames) merkleDigest
     -- Some packages (e.g. hydra-haskell with its synthesized coder
-    -- modules, hydra-coq with no DSL sources at all) won't have any
+    -- modules, hydra-rocq with no DSL sources at all) won't have any
     -- DSL files discoverable; skip writing an empty digest.
     CM.when (not (M.null srcDigest)) $ do
       -- #469: also fold in hashes of every *.json file under

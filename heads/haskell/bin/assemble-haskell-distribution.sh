@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Layer 2 assembler: produce a publishable Hackage sdist for one Hydra Haskell
 # distribution package (hydra-kernel, any generated coder package such as
-# hydra-haskell / hydra-coq / hydra-scala / …, or the hydra umbrella).
+# hydra-haskell / hydra-rocq / hydra-scala / …, or the hydra umbrella).
 #
 # This is the Haskell analog of heads/java/bin/assemble-distribution.sh. It
 # replaces the monolithic heads/haskell/bin/assemble-hackage-sdist.sh (#418):
@@ -35,7 +35,7 @@
 #   assemble-haskell-distribution.sh <pkg> [--out <dir>] [--no-sdist]
 #
 # <pkg> is any Hydra Haskell distribution package: hydra-kernel, the umbrella
-# hydra, or a generated coder (hydra-haskell hydra-coq hydra-typescript hydra-jvm
+# hydra, or a generated coder (hydra-haskell hydra-rocq hydra-typescript hydra-jvm
 # hydra-java hydra-python hydra-scala hydra-lisp hydra-go hydra-wasm hydra-rdf
 # hydra-pg hydra-ext hydra-bench).
 # --out      : where to place the produced tarball (default: dist/haskell/)
@@ -144,7 +144,7 @@ echo "Staging sources..."
 # overlay/haskell/hydra-kernel/, and for hydra, the umbrella module overlaid from
 # overlay/haskell/hydra/. So the assembler is a pure dist/ consumer with no
 # special cases — it just tarballs what sync produced. Coder packages
-# (hydra-haskell, hydra-coq, …) resolve the kernel runtime via their hydra-kernel
+# (hydra-haskell, hydra-rocq, …) resolve the kernel runtime via their hydra-kernel
 # dependency, so each is just its own generated coder dist tree.
 copy_tree "$HYDRA_ROOT/dist/haskell/$PKG/src/main/haskell"
 

@@ -37,7 +37,7 @@ import qualified Hydra.Sources.Build.Registry as Registry
 --   3. @(hydra-target, host)@           for every (host, target) pair, host ≠ haskell
 --                                       (so a host can emit a target's code)
 --
--- Excluded packages (hydra-coq/wasm/ext/pg/rdf) are extensions, not
+-- Excluded packages (hydra-rocq/wasm/ext/pg/rdf) are extensions, not
 -- bootstrapping dependencies, and are never in the matrix; generated on demand
 -- via bin/sync-packages.sh. They are simply never produced by the rules above,
 -- so no explicit exclusion is needed.

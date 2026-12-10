@@ -11,7 +11,7 @@ A guide to generating source code in target languages from Hydra module definiti
 
 Hydra modules can be defined in any host language's DSL and generated
 into any target language (Haskell, Java, Python, Scala, TypeScript, Lisp dialects,
-plus schema-only targets like Coq, Rust, GraphQL, etc.).
+plus schema-only targets like Rocq, Rust, GraphQL, etc.).
 There are two source representations for modules:
 
 - **DSL modules** are human-authored source code, designed for readability
@@ -64,13 +64,13 @@ The authoring host language varies per package:
 Generated code is partitioned across per-package `dist/<lang>/<pkg>/`
 trees rather than a single flat `dist/<lang>/` directory. Each package
 (hydra-kernel, hydra-haskell, hydra-jvm, hydra-java, hydra-python, hydra-scala,
-hydra-lisp, hydra-pg, hydra-rdf, hydra-coq, hydra-typescript, hydra-wasm,
+hydra-lisp, hydra-pg, hydra-rdf, hydra-rocq, hydra-typescript, hydra-wasm,
 hydra-ext) owns a range of module names, and the generated output for
 those module names lands under that package's directory.
 
 Each package's `package.json` may declare a `targetLanguages` field
 restricting which target languages the package is regenerated to. For
-example, `hydra-coq` and `hydra-typescript` are coder libraries
+example, `hydra-rocq` and `hydra-typescript` are coder libraries
 implemented only against the Haskell runtime, so their
 `targetLanguages` is `["haskell"]`.
 
@@ -390,22 +390,22 @@ coder group, or a silently-wrong generalized signature otherwise. If you assembl
 list for `writeJava`/`writePython`, keep derived categories out of it, the same way `mainModules`
 does.
 
-### Coq
+### Rocq
 
-Coq output is generated via dedicated executables rather than GHCi.
-`dist/coq/` is **not checked into git** — it is fully recreatable:
+Rocq output is generated via dedicated executables rather than GHCi.
+`dist/rocq/` is **not checked into git** — it is fully recreatable:
 
 ```bash
 cd heads/haskell
-stack exec generate-coq         # kernel .v files + lib stubs + _CoqProject
-stack exec generate-coq-tests   # hydra-kernel test suite .v files
+stack exec generate-rocq         # kernel .v files + lib stubs + _CoqProject
+stack exec generate-rocq-tests   # hydra-kernel test suite .v files
 ```
 
-`generate-coq` writes to `dist/coq/hydra-kernel/src/main/coq/` and
-`generate-coq-tests` writes to `dist/coq/hydra-kernel/src/test/coq/`.
+`generate-rocq` writes to `dist/rocq/hydra-kernel/src/main/rocq/` and
+`generate-rocq-tests` writes to `dist/rocq/hydra-kernel/src/test/rocq/`.
 Hand-written primitive library implementations (axiom stubs with
-`Definition`/`Fixpoint` bodies) live under `heads/haskell/src/main/coq/hydra/lib/`
-and are copied into `dist/coq/` by `generate-coq`.
+`Definition`/`Fixpoint` bodies) live under `heads/haskell/src/main/rocq/hydra/lib/`
+and are copied into `dist/rocq/` by `generate-rocq`.
 
 ## Generating from JSON modules
 
@@ -428,7 +428,7 @@ JSON modules are exported per package under `dist/json/`:
 | `dist/json/hydra-lisp/src/main/json/` | Lisp coder modules |
 | `dist/json/hydra-pg/src/main/json/` | Property graph, TinkerPop, Cypher, GraphSON |
 | `dist/json/hydra-rdf/src/main/json/` | RDF, OWL, SHACL, ShEx, XML Schema |
-| `dist/json/hydra-coq/src/main/json/` | Coq coder modules |
+| `dist/json/hydra-rocq/src/main/json/` | Rocq coder modules |
 | `dist/json/hydra-typescript/src/main/json/` | TypeScript coder modules |
 | `dist/json/hydra-wasm/src/main/json/` | WebAssembly coder modules |
 | `dist/json/hydra-ext/src/main/json/` | Avro, Protobuf, GraphQL, Pegasus, etc. |

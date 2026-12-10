@@ -38,7 +38,7 @@
 #   --published-host  (DEFAULT)  Kernel always compiled from co-generated
 #                                dist/haskell/hydra-kernel (#500: consuming it
 #                                from Hackage would link generated coders against
-#                                a stale kernel). Secondary coders (hydra-coq,
+#                                a stale kernel). Secondary coders (hydra-rocq,
 #                                etc.) consumed from Hackage once published.
 #                                Today equivalent to --local-host since no
 #                                secondary coders are yet on Hackage.
@@ -377,7 +377,7 @@ echo ""
 # assemble-distribution.sh is digest-gated (input JSON digest vs recorded output digest), so
 # packages with unchanged JSON are skipped cheaply. Must run AFTER the overlay re-apply above:
 # the assembler's stack build needs the kernel runtime overlay that step 4's --prune-stale deleted.
-DOWNSTREAM_MAIN_PKGS="hydra-pg hydra-rdf hydra-ext hydra-coq hydra-typescript hydra-wasm"
+DOWNSTREAM_MAIN_PKGS="hydra-pg hydra-rdf hydra-ext hydra-rocq hydra-typescript hydra-wasm"
 echo ""
 for pkg in $DOWNSTREAM_MAIN_PKGS; do
     if [ ! -d "$HYDRA_ROOT_DIR/dist/json/$pkg" ]; then continue; fi

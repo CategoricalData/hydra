@@ -342,14 +342,14 @@ and produces the upload-ready artifacts in `release-artifacts/`:
    the Hackage build infrastructure runs on Linux (case-sensitive ext4),
    while macOS HFS+/APFS hides duplicate-with-different-case directory clashes.
    Hydra publishes a per-package Hackage distribution for **every** Hydra Haskell
-   package (`hydra-kernel`, `hydra-haskell`, each generated coder — `hydra-coq`,
+   package (`hydra-kernel`, `hydra-haskell`, each generated coder — `hydra-rocq`,
    `hydra-scala`, `hydra-pg`, `hydra-rdf`, … — and the `hydra` umbrella), rather
    than one monolithic `hydra` sdist, plus `hydra-ext` (#636 — unlike the Java/Scala/
    Python/npm channels, Hackage has no eta-expansion so hydra-ext's coder limitation
    does not apply). The set is **derived from the registry** (`hydra-packages.py publish-set haskell`, #573)
    by `heads/haskell/bin/publish-hackage.sh` (`--list` prints it), plus the hand-written `hydra` umbrella.
    Packages that set `"publishable": false` in their `package.json` (the experimental targets `hydra-go`,
-   `hydra-coq`, `hydra-wasm`, `hydra-rust`, and the `hydra-bench` benchmarks) are excluded by the registry itself.
+   `hydra-rocq`, `hydra-wasm`, `hydra-rust`, and the `hydra-bench` benchmarks) are excluded by the registry itself.
    `prepare-release.sh` consumes the set via `--list` so they cannot drift.) This step assembles them all (leaves first) on a
    case-sensitive disk image (macOS) or plain temp dir (Linux) via
    `heads/haskell/bin/publish-hackage.sh`, extracts them into one
@@ -750,7 +750,7 @@ The following are Haskell-specific release steps:
   set covering the kernel, every **released** coder (`hydra-jvm`, `hydra-java`,
   `hydra-python`, `hydra-scala`, `hydra-lisp`, `hydra-typescript`, `hydra-rdf`,
   `hydra-pg`), `hydra-build`, `hydra-ext`, and the `hydra` umbrella. It deliberately
-  **excludes** (via `"publishable": false`) the experimental targets (`hydra-go`, `hydra-coq`,
+  **excludes** (via `"publishable": false`) the experimental targets (`hydra-go`, `hydra-rocq`,
   `hydra-wasm`, `hydra-rust`) and the `hydra-bench` benchmarks. `hydra-ext` **is** published to Hackage (#636) even
   though it is excluded from the Java/Python/Scala/npm sets — its coder limitation is
   specific to eta-expanding targets and does not affect Haskell (which uses currying,
@@ -852,7 +852,7 @@ packages (#468). The set is **derived from the `hydra.json` registry** via
 its package.json `registries` field (the JVM registries — Maven, sbt — carry every coder family,
 unlike PyPI/npm which carry only their own native coder), and a domain package (`hydra-kernel`,
 `hydra-rdf`, `hydra-pg`, `hydra-build`) qualifies by listing `java` in `targetLanguages`. No
-hardcoded list to fall out of sync. The newer `hydra-coq`, `hydra-go`, `hydra-wasm`, and
+hardcoded list to fall out of sync. The newer `hydra-rocq`, `hydra-go`, `hydra-wasm`, and
 `hydra-bench` packages opt out everywhere via `"publishable": false`, since they are either
 head-bud targets too immature to publish or (for `hydra-bench`) never meant to ship at all.
 
@@ -1462,7 +1462,7 @@ all scripts and Stack executables (including internal ones called by the sync sc
 | `assemble-distribution.sh` | `heads/<lang>/bin/` | Layer 2 per-package assembler. Takes `<pkg>`, writes `dist/<lang>/<pkg>/`. Called by `sync-packages.sh`. For `hydra-kernel`, also copies the hand-written runtime support; for every package, generates a per-package `build.gradle` (Java), `pyproject.toml` (Python), or `package.json` + `tsconfig.build.json` (TypeScript). |
 | `test-distribution.sh` | `heads/<lang>/bin/` | Layer 2.5 per-target tester. |
 | `copy-kernel-runtime.sh` | `heads/{java,python,typescript}/bin/` | Per-language helper invoked by `assemble-distribution.sh hydra-kernel` to overlay the hand-written kernel runtime from `overlay/<lang>/hydra-kernel/` into the kernel dist (#418). The overlay tree holds only runtime, so this is a dumb full-tree merge — no selective lists. (Multi-coder drivers, json-io stubs, and the per-language coder stay in `heads/<lang>/src`, not in the overlay.) |
-| `assemble-haskell-distribution.sh` | `heads/haskell/bin/` | Layer 2 per-package Haskell assembler (Haskell analog of `assemble-distribution.sh`). Takes any Hydra Haskell distribution package `<pkg>` (`hydra-kernel`, the `hydra` umbrella, or any generated coder — `hydra-coq`, `hydra-scala`, `hydra-pg`, …) and tarballs the already-complete `dist/haskell/<pkg>/` tree (made complete by `sync-haskell.sh`, which overlays the hand-written runtime from `overlay/haskell/`): generates `package.yaml` + `stack.yaml` and runs `stack sdist`. A uniform `dist/` consumer — no per-package special-casing. Replaces the 0.15 monolithic `assemble-hackage-sdist.sh`. |
+| `assemble-haskell-distribution.sh` | `heads/haskell/bin/` | Layer 2 per-package Haskell assembler (Haskell analog of `assemble-distribution.sh`). Takes any Hydra Haskell distribution package `<pkg>` (`hydra-kernel`, the `hydra` umbrella, or any generated coder — `hydra-rocq`, `hydra-scala`, `hydra-pg`, …) and tarballs the already-complete `dist/haskell/<pkg>/` tree (made complete by `sync-haskell.sh`, which overlays the hand-written runtime from `overlay/haskell/`): generates `package.yaml` + `stack.yaml` and runs `stack sdist`. A uniform `dist/` consumer — no per-package special-casing. Replaces the 0.15 monolithic `assemble-hackage-sdist.sh`. |
 | `publish-hackage.sh` | `heads/haskell/bin/` | Assembles (and optionally uploads, `--upload`/`--publish`) the per-package Hackage distributions in leaves-first order. Asserts the publish set is dependency-closed before assembling. |
 | `publish-maven.sh` | `heads/java/bin/` | Builds (and optionally uploads, `--upload`) the per-package Maven Central distributions leaves-first. Guards JDK 17+ and credentials; refreshes `~/.m2` with freshly-built siblings to avoid the stale-same-version trap. `--allow-javadoc-errors` applies a transient init script for #449. |
 | `publish-pypi.sh` | `heads/python/bin/` | Builds (and optionally uploads, `--upload`) the per-package PyPI wheels + sdists. Prefers `uv build`, falls back to `python -m build`. Asserts dependency closure. Invokes `verify-distribution.sh` as a hard gate before any upload. |

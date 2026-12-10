@@ -123,11 +123,11 @@ rm -f "$OUTPUT_DIR/src/main/haskell/Hydra/Sources/Ext.hs"
 # and hard-imports Hydra.Java.Coder — absent from this demo's tree since
 # only the Haskell coder is copied. Strip it so the demo library builds.
 rm -f "$OUTPUT_DIR/src/main/haskell/Hydra/TargetFilePaths.hs"
-# Hydra.Coq.GenerateDriver imports the DSL-generated Hydra.Coq.Generate module,
+# Hydra.Rocq.GenerateDriver imports the DSL-generated Hydra.Rocq.Generate module,
 # which lives under dist/haskell/hydra-ext/ and is not part of the kernel
-# bootstrap. Drop the whole directory — the Coq target is not reachable
+# bootstrap. Drop the whole directory — the Rocq target is not reachable
 # from the Haskell bootstrap pipeline.
-rm -rf "$OUTPUT_DIR/src/main/haskell/Hydra/Coq"
+rm -rf "$OUTPUT_DIR/src/main/haskell/Hydra/Rocq"
 # Overlay kernel DSL sources (Hydra.Sources.Kernel.*, Hydra.Sources.Decode.*, Hydra.Sources.Encode.*, ...)
 if [ -d "$HYDRA_KERNEL_DIR/src/main/haskell/Hydra" ]; then
     cp -r "$HYDRA_KERNEL_DIR/src/main/haskell/Hydra/." "$OUTPUT_DIR/src/main/haskell/Hydra/"

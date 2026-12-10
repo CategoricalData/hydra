@@ -314,7 +314,7 @@ def is_publishable(root: Path, pkg: str) -> bool:
     opt-out for packages that support a target language (so their code can be
     generated for it) but should never appear in ANY per-registry publish set, e.g.
     hydra-bench (never shipped anywhere), a head-bud target too immature to
-    publish (hydra-go, hydra-coq, hydra-wasm), or a package not mature/stable
+    publish (hydra-go, hydra-rocq, hydra-wasm), or a package not mature/stable
     enough for its declared target yet (hydra-ext: declares "python" in
     targetLanguages for code-generation purposes, but has never shipped to PyPI).
     Defaults to True: most packages are publishable everywhere supports_registry

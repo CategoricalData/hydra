@@ -90,7 +90,7 @@ dist/haskell/
 
 dist/clojure/
 dist/common-lisp/
-dist/coq/
+dist/rocq/
 dist/emacs-lisp/
 dist/go/
 dist/java/

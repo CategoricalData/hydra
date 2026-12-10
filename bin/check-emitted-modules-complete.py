@@ -107,7 +107,7 @@ def main() -> int:
     # hydra-kernel/hydra-build/hydra-pg/hydra-rdf). If one of these has NO
     # dist/haskell/<pkg> tree, that is itself a failure — otherwise the guard
     # would silently skip the very package (hydra-build) it exists to protect.
-    # Other packages (coq/wasm/ext, coder packages) are checked when present but
+    # Other packages (rocq/wasm/ext, coder packages) are checked when present but
     # not required, since a given CI job may not assemble them for Haskell.
     required = {"hydra-kernel", "hydra-build", "hydra-pg", "hydra-rdf"}
 

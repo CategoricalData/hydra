@@ -65,7 +65,7 @@ library:
     - ../../demos/src/main/haskell
     - ../../dist/haskell/hydra-kernel/src/main/haskell
     - ../../dist/haskell/hydra-haskell/src/main/haskell
-    - ../../dist/haskell/hydra-coq/src/main/haskell
+    - ../../dist/haskell/hydra-rocq/src/main/haskell
     - ../../dist/haskell/hydra-typescript/src/main/haskell
     - ../../dist/haskell/hydra-jvm/src/main/haskell
     - ../../dist/haskell/hydra-java/src/main/haskell
@@ -89,7 +89,7 @@ library:
     # Hydra.<X> modules for the other long-tail coders. Populated by the sync's
     # generation step from hydra.json's packages array (see hydra.json).
     - ../../dist/haskell/hydra-rust/src/main/haskell
-    - ../../packages/hydra-coq/src/main/haskell
+    - ../../packages/hydra-rocq/src/main/haskell
     - ../../packages/hydra-haskell/src/main/haskell
     # hydra-java has no Haskell DSL sources: generated solely by the native Java
     # driver against the published host (#346/#370), like hydra-python. Source-dir
@@ -205,18 +205,18 @@ executables:
       - hydra
       - time
 
-  generate-coq:
+  generate-rocq:
     main: Main.hs
     source-dirs:
-      - src/exec/generate-coq
+      - src/exec/generate-rocq
     ghc-options: [-rtsopts]
     dependencies:
       - hydra
 
-  generate-coq-tests:
+  generate-rocq-tests:
     main: Main.hs
     source-dirs:
-      - src/exec/generate-coq-tests
+      - src/exec/generate-rocq-tests
     ghc-options: [-rtsopts]
     dependencies:
       - hydra

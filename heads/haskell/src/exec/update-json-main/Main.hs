@@ -33,7 +33,7 @@ import Hydra.TextualSources (substituteTextualSources)
 import Hydra.Sources.Ext (
   mainModules, dslSourceModules, kernelModules, haskellModules, jsonModules, otherModules,
   hydraBenchModules,
-  hydraCoqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
+  hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
   hydraPythonModules, hydraScalaModules, hydraLispModules,
   hydraPgModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
   hydraBuildModules,
@@ -124,7 +124,7 @@ kernelExemptTermNames = S.fromList
   , Core.Name "hydra.ext.avro.schemaJson.expectNumberE"
   , Core.Name "hydra.ext.avro.schemaJson.expectObjectE"
   , Core.Name "hydra.ext.avro.schemaJson.expectStringE"
-  , Core.Name "hydra.coq.coder.encodeType"
+  , Core.Name "hydra.rocq.coder.encodeType"
   , Core.Name "hydra.ext.cpp.coder.encodeLiteralType"
   , Core.Name "hydra.pg.demos.genpg.transform.evaluateProperties"
   , Core.Name "hydra.core.environment.reorderDefs"
@@ -184,7 +184,7 @@ main = do
         [ mainModules
         , dslSourceModules
         , extraBench
-        , hydraCoqModules
+        , hydraRocqModules
         , hydraGoModules
         , hydraJvmModules
         , hydraJavaModules

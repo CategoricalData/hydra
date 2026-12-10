@@ -1486,7 +1486,7 @@ The deltas worth knowing:
 
 3. **Local function-name clashes with the merged kernel field.** A package
    may already define a top-level helper using one of the names you're
-   collapsing into. Concrete case: `Hydra.Sources.Coq.Utils.moduleDependencies
+   collapsing into. Concrete case: `Hydra.Sources.Rocq.Utils.moduleDependencies
    :: TypedTermDefinition (Module -> [String])` (a per-element helper) shadowed
    the new kernel field `moduleDependencies :: [ModuleDependency]`. Renamed to
    `moduleDependencyNames` and updated 2 callers. Search for top-level
@@ -1573,7 +1573,7 @@ When the new field type is `unit -> string`, target-language code generators
 emit `\_ -> body` (Hydra), `lambda _: body` (Python), `Function<Void, String>`
 + `lambda` (Java), `Unit => String` (Scala), `(fn [_] body)` (Clojure),
 `(lambda (_) body)` (CL/EL), `(lambda (_) body)` (Scheme), `unit -> string`
-(Coq). Every host's runtime call site that *forces* the thunk must pass a
+(Rocq). Every host's runtime call site that *forces* the thunk must pass a
 unit-value argument — `()`, `None`, `null`, `(())`, `nil`, `'()`, `tt` — not
 zero arguments. Hydra's `λ_. body` is always a *one-argument* function in the
 target.

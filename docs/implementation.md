@@ -347,7 +347,7 @@ dist/haskell/hydra-<pkg>/src/main/haskell/Hydra/                      # Generate
                                                                       #    hydra-scala, hydra-lisp, hydra-typescript,
                                                                       #    hydra-go (head bud),
                                                                       #    hydra-pg, hydra-rdf, hydra-ext for the long-tail,
-                                                                      #    hydra-coq, ...)
+                                                                      #    hydra-rocq, ...)
 ```
 
 **See also:** [DSL guide](dsl-guide.md) - Full DSL guide with examples and an operator reference
@@ -749,7 +749,7 @@ declarative reference implementation in pure Hydra terms. Two uses:
 - **Fallback for minimal interpreters.** A host that doesn't ship a native
   impl for a primitive can fall back to evaluating the default Hydra term.
 - **Proof-friendly reference.** Targets that can prove or simulate the default
-  body (e.g. Coq) get a verified reference implementation for free.
+  body (e.g. Rocq) get a verified reference implementation for free.
 
 Default implementations are pure expressions — they take only the primitive's
 declared arguments (no `Context`, no `Graph`) and reduce using only other
@@ -1033,7 +1033,7 @@ dist/haskell/hydra-ext/src/main/haskell/Hydra/Ext/            # Long-tail coders
 │   ├── Json/Schema/                                          # JSON Schema
 │   ├── Cpp/, Csharp/, Yaml/, ...                             # Other languages
 │   └── Atlas/, Azure/, Datalog/, Delta/, Geojson/, Iana/, Kusto/, Osv/, Parquet/, Sql/, Stac/, Workflow.hs
-dist/haskell/hydra-coq/src/main/haskell/Hydra/Coq/            # Coq coder
+dist/haskell/hydra-rocq/src/main/haskell/Hydra/Rocq/            # Rocq coder
 dist/haskell/hydra-typescript/src/main/haskell/Hydra/Typescript/  # TypeScript coder
 dist/haskell/hydra-wasm/src/main/haskell/Hydra/Wasm/          # WebAssembly (in progress)
 ```
@@ -1735,7 +1735,7 @@ host-natively in Java, Python, and Scala (`.../{java,python,scala}/hydra/sources
 - [`packages/hydra-rdf/src/main/haskell/Hydra/Sources/`](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-rdf/src/main/haskell/Hydra/Sources) — RDF, SHACL, OWL, ShEx, XML schema
 - [`packages/hydra-ext/src/main/haskell/Hydra/Sources/`](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-ext/src/main/haskell/Hydra/Sources) — long-tail: Avro, Cpp, Csharp, Datalog, Geojson, Go, GraphQL, JsonSchema, Pegasus, Protobuf, Rust, Yaml, ...
 - [`packages/hydra-bench/src/main/haskell/Hydra/Sources/Bench/`](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-bench/src/main/haskell/Hydra/Sources/Bench) — synthetic inference benchmark workloads (opt-in via `bin/sync-bench.sh`)
-- [`packages/hydra-coq/src/main/haskell/Hydra/Sources/`](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-coq/src/main/haskell/Hydra/Sources) — Coq
+- [`packages/hydra-rocq/src/main/haskell/Hydra/Sources/`](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-rocq/src/main/haskell/Hydra/Sources) — Rocq
 - [`packages/hydra-typescript/src/main/haskell/Hydra/Sources/TypeScript/`](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-typescript/src/main/haskell/Hydra/Sources/TypeScript) — TypeScript
 
 Generated coder output lands under `dist/<lang>/<pkg>/` for each source package and each of its target languages

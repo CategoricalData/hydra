@@ -614,7 +614,7 @@ run_layer1_transform() {
 # hydra-scala, hydra-lisp, hydra-typescript.
 #
 # It does NOT include the ext / ext-demo packages (hydra-pg, hydra-rdf,
-# hydra-coq, hydra-wasm, hydra-ext) — those are auto-loaded only when
+# hydra-rocq, hydra-wasm, hydra-ext) — those are auto-loaded only when
 # explicitly named via --package <pkg>, so they go through the per-package
 # assemble-distribution.sh path instead. (hydra-go is loaded as a coder for
 # the universe but not emitted here — it has no publishable JVM artifact.)

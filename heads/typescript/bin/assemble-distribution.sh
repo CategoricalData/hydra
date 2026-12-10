@@ -128,7 +128,7 @@ case "$PKG" in
         fi
         generate_npm_build "$PKG"
         ;;
-    hydra-coq|hydra-wasm|hydra-ext)
+    hydra-rocq|hydra-wasm|hydra-ext)
         echo "  skipping: $PKG -> typescript (not yet supported)"
         ;;
     *)

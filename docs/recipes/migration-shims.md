@@ -120,7 +120,7 @@ heads/haskell/bin/sync-haskell.sh --local-host
 ```
 
 The kernel (`dist/haskell/hydra-kernel`) is always compiled locally — it is never consumed from Hackage
-(#500). `--published-host` vs `--local-host` controls whether *secondary* coders (hydra-coq, etc.) are
+(#500). `--published-host` vs `--local-host` controls whether *secondary* coders (hydra-rocq, etc.) are
 consumed from Hackage once published; today none are published so both modes are equivalent. `--local-host`
 puts everything back on the local compile path (the from-source behavior), useful for cutting a kernel
 release. The Hackage-consumable set is *derived by probing* whether `hydra-<pkg>-<hostVersion>` actually

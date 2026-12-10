@@ -134,7 +134,7 @@ public class TransformJsonToTarget {
         boolean needsCoders = CODER_PACKAGES.contains(pkg) || "hydra-jvm".equals(pkg)
                 || "hydra-scala".equals(pkg) || "hydra-go".equals(pkg)
                 || pkg.startsWith("hydra-pg") || pkg.startsWith("hydra-rdf")
-                || pkg.startsWith("hydra-coq") || pkg.startsWith("hydra-typescript")
+                || pkg.startsWith("hydra-rocq") || pkg.startsWith("hydra-typescript")
                 || pkg.startsWith("hydra-ext") || pkg.startsWith("hydra-wasm")
                 || pkg.startsWith("hydra-bench") || pkg.startsWith("hydra-build");
         if (needsCoders) {

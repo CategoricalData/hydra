@@ -85,7 +85,7 @@ EXTERNAL_DEPS: dict[str, list[str]] = {
         "containers                    >= 0.6.7 && < 0.8",     # Data.Map, Data.Set
         "scientific                    >= 0.3.7 && < 0.4",     # Data.Scientific
     ],
-    "hydra-coq": [
+    "hydra-rocq": [
         "base                          >= 4.19.0 && < 4.22",
         "containers                    >= 0.6.7 && < 0.8",     # Data.Map, Data.Set
         "scientific                    >= 0.3.7 && < 0.4",     # Data.Scientific
@@ -172,7 +172,7 @@ EXTERNAL_DEPS: dict[str, list[str]] = {
 SYNOPSIS: dict[str, str] = {
     "hydra-kernel": "The Hydra kernel: core types, terms, inference, and DSL runtime",
     "hydra-haskell": "Hydra's Haskell coder: emit Haskell source from Hydra modules",
-    "hydra-coq": "Hydra's Coq coder: emit Coq/Gallina source from Hydra modules",
+    "hydra-rocq": "Hydra's Rocq coder: emit Rocq/Gallina source from Hydra modules",
     "hydra-typescript": "Hydra's TypeScript coder: emit TypeScript source from Hydra modules",
     "hydra-jvm": "Shared JVM support for Hydra's Java, Scala, and Clojure coders",
     "hydra-java": "Hydra's Java coder: emit Java source from Hydra modules",

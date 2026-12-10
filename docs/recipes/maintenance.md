@@ -589,7 +589,7 @@ This applies to:
 - Kernel Source modules (`packages/hydra-kernel/src/main/haskell/Hydra/Sources/`)
 - Per-language coder Source modules (`packages/hydra-haskell/`, `packages/hydra-java/`, `packages/hydra-python/`,
   `packages/hydra-scala/`, `packages/hydra-lisp/`, `packages/hydra-ext/`, `packages/hydra-pg/`, `packages/hydra-rdf/`,
-  `packages/hydra-coq/`, `packages/hydra-typescript/`, `packages/hydra-bench/`)
+  `packages/hydra-rocq/`, `packages/hydra-typescript/`, `packages/hydra-bench/`)
 - Hand-written runtime modules (`heads/haskell/src/main/haskell/Hydra/`),
   including the hand-written DSL helper libraries under
   `overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Overlay/Haskell/Dsl/` and its `Meta/`

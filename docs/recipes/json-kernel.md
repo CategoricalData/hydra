@@ -51,7 +51,7 @@ Each package gets its own directory with a `manifest.json` listing its modules.
 Current packages: `hydra-kernel`, `hydra-build`, `hydra-haskell`, `hydra-jvm`, `hydra-java`,
 `hydra-python`, `hydra-scala`, `hydra-typescript`, `hydra-lisp`, `hydra-pg`, `hydra-rdf`,
 `hydra-bench` (opt-in).
-The `dist/json/` tree also carries the head-bud and extension trees (`hydra-coq`, `hydra-go`,
+The `dist/json/` tree also carries the head-bud and extension trees (`hydra-rocq`, `hydra-go`,
 `hydra-wasm`, `hydra-ext`).
 
 Each file contains a single module encoded as JSON, using Hydra's type-directed JSON encoding.
