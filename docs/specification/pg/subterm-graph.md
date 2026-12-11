@@ -151,7 +151,7 @@ Consider a graph with root bindings `x = 42`, `y = [x]` and `z = [x]`.
   It yields a vertex with id `x` and the literal `42` as its `@literal` property.
 - `y` has one subterm child, the variable `x`, which is a reference rather than a node.
   It yields a vertex with id `y` and one edge from `y` to `x`, with id `y#<path>`,
-  label `list<int32>.listElement` and the property `index = 0`.
+  label `list int32.listElement` and the property `index = 0`.
 - `z` is encoded the same way, with edge id `z#<path>`.
   The two edges have the same label but distinct ids.
 

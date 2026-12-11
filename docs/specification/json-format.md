@@ -162,7 +162,7 @@ It is also legal in the untyped (structural) term encoding used when no type inf
 available.
 
 **Optional and wrapped-type positions always decode as present/wrapped first.** Decoding at
-an `optional<T>` type never reads `{"@var": ...}` as "the whole optional position is a
+an `optional T` type never reads `{"@var": ...}` as "the whole optional position is a
 variable" — it reads it the same way it reads any other JSON value in that position: as a
 present value (`given`) whose payload, decoded against `T`, happens to be a variable. The
 result is `Term.optional(given(Term.variable "x"))`, not a bare `Term.variable "x"`. The same
@@ -336,13 +336,13 @@ to a base type; the compact form applies iff that base type is `string`.
 
 - `string` itself → compact.
 - An alias to string, e.g. `EmailAddress = string` → compact (dereference the alias).
-- `Type.wrap` of string, transitively — e.g. `wrap(string)`, `wrap(wrap(string))`, or
-  `wrap(alias-to-string)` (real kernel examples: `hydra.core.model.Name`, `hydra.core.ast.Symbol`,
-  `hydra.core.coders.LanguageName`, all `wrap(string)`) → compact.
+- `Type.wrap` of string, transitively — e.g. `wrap string`, `wrap (wrap string)`, or
+  `wrap AliasToString` (real kernel examples: `hydra.core.model.Name`, `hydra.core.ast.Symbol`,
+  `hydra.core.coders.LanguageName`, all `wrap string`) → compact.
 - Anything else (a record — even a single-field record, a union, a list, another map, an
   optional, etc.) → entry array, unchanged.
 
-Example — given a map type with a `hydra.core.model.Name`-typed key (`wrap(string)`) and int values:
+Example — given a map type with a `hydra.core.model.Name`-typed key (`wrap string`) and int values:
 
 - `{Name "java": 1, Name "python": 2}` → `{"java": 1, "python": 2}` (compact form;
   previously `[{"key": "java", "value": 1}, {"key": "python", "value": 2}]`)

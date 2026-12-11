@@ -5,8 +5,10 @@
 # Constraint classes
 
 Hydra primitives may be polymorphic over a small, closed set of constraint classes.
-A constraint appears in a type scheme before the arrow body, as in
-`∀t. (ordering t) ⇒ t → t → Comparison`, and is propagated during type inference.
+A constraint is part of a type scheme, as in `∀t. (ordering t) ⇒ t → t → Comparison`, and is
+propagated during type inference.
+The canonical textual form writes it as a trailing `where` clause, `∀t. t → t → Comparison where ordering t`;
+the header form used on these pages is accepted input ([syntax.md](syntax.md) §3).
 This page specifies each class: its member operations, its instances, and its laws.
 Class membership is curated, not open: new classes and new instances are added by
 specification change, not by user code.
@@ -37,7 +39,7 @@ including the extended total order for floating-point values — are specified i
 anywhere inside it.
 In detail:
 
-- `function` and `effect<t>` types are not comparable: a function has no structural equality, and an effect
+- `function` and `effect t` types are not comparable: a function has no structural equality, and an effect
   is a deferred computation, not a value.
 - A `forall` type in value position is not comparable.
 - `unit`, `void`, and every literal type are comparable. Floating-point types use the extended total order.

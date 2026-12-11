@@ -27,17 +27,22 @@ For the conformance meaning of this catalog, see the specification index.
 
 ### Signature notation
 
-Signatures are written in Hydra's normative textual type syntax (as printed by
+Signatures are written in Hydra's normative textual type syntax (types as printed by
 `hydra.core.print.model`; the syntax may evolve, and this page tracks it):
-type schemes as `∀t1,t2. (class t1) ⇒ <body>`; function types arrow-joined,
-`t1 → t2 → t3`; container types in angle brackets, `list<T>`, `optional<T>`, `either<L, R>`,
-`map<K, V>`, `set<T>`, `pair<A, B>`, `effect<T>`; literal types lowercase (`string`, `int32`,
-`float64`, `boolean`, `binary`); named types in PascalCase (`Comparison`); nominal type
-application as `F @ A`.
+type schemes as `∀t1, t2. (class t1) ⇒ <body>`, with the constraints in a header before the body
+(an accepted spelling; the `.hydra` sources print them as a trailing `where` clause instead);
+function types arrow-joined, `t1 → t2 → t3`;
+built-in type constructors applied by juxtaposition, `list T`, `optional T`, `either L R`, `map K V`,
+`set T`, `effect T`, with pairs as `(A, B)`;
+literal types lowercase (`string`, `int32`, `float64`, `boolean`, `binary`);
+named types in PascalCase (`Comparison`); nominal type application by juxtaposition, `F A`.
+The angle-bracket forms `list<T>`, `map<K, V>` and so on are still accepted input, and generated
+module pages that predate the 0.18.2 printer show them until they are regenerated.
 Parentheses are used only where needed for grouping (e.g. a function-typed argument,
-`(t1 → t2) → list<t1> → list<t2>`).
+`(t1 → t2) → list t1 → list t2`).
 In the `.hydra` sources, a primitive's signature names its parameters instead,
-`∀t.(x: t, y: t) : boolean` (see [syntax.md §6.1](../syntax.md)); the arrow form here is the equivalent curried type.
+`primitive equal : ∀x. (x: x) → (y: x) → boolean where equality x` (see [syntax.md §6.1](../syntax.md));
+the arrow form here is the same curried type with the names dropped.
 Type variables are named `t`, or `t1`, `t2`, ... when several are needed (`k`/`v` for map keys
 and values).
 Each entry also gives a usage form — the primitive applied to named arguments by juxtaposition,

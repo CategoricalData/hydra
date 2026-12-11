@@ -24,7 +24,7 @@ A type is **serializable** exactly when its transitive type structure contains n
 following type variants:
 
 - **function** (`t1 → t2`) — a function value is opaque; there is no structural form to encode.
-- **effect** (`effect<t>`) — an effect describes a deferred host interaction; it is not a value
+- **effect** (`effect t`) — an effect describes a deferred host interaction; it is not a value
   that can be reduced to transportable data.
 - **void** — the uninhabited type. A total encoder cannot be written over a `void`-typed position,
   because there is no value there to encode. (Because `void` is uninhabited, no *value* ever
