@@ -122,6 +122,19 @@ formatTime secs
 replaceAll :: String -> String -> String -> String
 replaceAll old new = L.intercalate new . LS.splitOn old
 
+-- | Replace every occurrence of a prefix that lies inside a double-quoted string literal. Lines are scanned
+-- independently (generated string literals never span lines), so a stray quote can only misjudge its own line.
+replaceInStringLiterals :: String -> String -> String -> String
+replaceInStringLiterals prefix new = L.intercalate "\n" . fmap (go False) . LS.splitOn "\n"
+  where
+    go _ [] = []
+    go True ('\\':c:rest) = '\\' : c : go True rest
+    go inStr ('"':rest) = '"' : go (not inStr) rest
+    go True str@(c:rest)
+      | prefix `L.isPrefixOf` str = new ++ go True (drop (length prefix) str)
+      | otherwise = c : go True rest
+    go False (c:rest) = c : go False rest
+
 -- | Count files with a given extension in a directory tree.
 countFiles :: FilePath -> String -> IO Int
 countFiles dir ext = go dir
@@ -821,7 +834,8 @@ main = do
         let old = "hydra.core.lib."
             new = "hydra.core.overlay." ++ langSeg ++ ".lib."
             sentinel = "\0HYDRALIBNAME\0"  -- cannot occur in generated source
-            protect   = replaceAll "\"hydra.core.lib." ("\"" ++ sentinel)
+            -- A name anywhere inside a string literal is data, not a code reference (e.g. an expected error message).
+            protect   = replaceInStringLiterals "hydra.core.lib." sentinel
             restore   = replaceAll sentinel "hydra.core.lib."
             repl acc sub = replaceAll (old ++ sub ++ ".")  (new ++ sub ++ ".")    -- member access
                          $ replaceAll (old ++ sub ++ ";")  (new ++ sub ++ ";")    -- import hydra.lib.X; (java/scala)
