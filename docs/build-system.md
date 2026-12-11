@@ -171,6 +171,9 @@ Two tools enforce and support the dual-edit rule, one per direction:
 - **`bin/verify-hydra-sources.sh`** — the identity GUARD (parse `.hydra` → infer → compare
   against the checked-in `dist/json`). Not run by CI; run it manually (or via the land process) before
   landing a change. It catches drift between the two sides after the fact.
+  It runs `update-json-main` and `update-json-test` with `stack exec`, which never rebuilds, so after editing the
+  Haskell head build them first (`stack build hydra:update-json-main hydra:update-json-test` in `heads/haskell`;
+  [#894](https://github.com/CategoricalData/hydra/issues/894)).
 - **`heads/haskell/bin/print-hydra-sources.sh [module-name...]`** — the PRINT tool: regenerates
   a `.hydra` file from its DSL source, so you never have to hand-write the text side of the
   dual edit. Prints every textually-sourced module by default (respecting the same

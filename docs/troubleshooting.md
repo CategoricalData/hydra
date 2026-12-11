@@ -244,6 +244,20 @@ Run `heads/haskell/bin/print-hydra-sources.sh <module-name>` to regenerate the `
 (rather than hand-writing it), then regenerate the JSON with `bin/sync.sh` and re-run the guard.
 See [build-system.md § Textual sources for hydra-kernel](build-system.md#textual-sources-for-hydra-kernel-837).
 
+**Stale executables after a head edit**: the guard runs `update-json-main` and `update-json-test` with `stack exec`,
+which never rebuilds them ([#894](https://github.com/CategoricalData/hydra/issues/894)).
+After editing the Haskell head (for example `Hydra/TextualSources.hs`) with no sync in between, it runs the old loader
+and reports differences that are not real, such as "record term ... is missing declared field(s)".
+Build the executables first, then re-run the guard:
+
+```sh
+cd heads/haskell && stack build hydra:update-json-main hydra:update-json-test && cd ../..
+bin/verify-hydra-sources.sh --flip
+```
+
+`bin/reprint-hydra-sources.sh` calls the guard and has the same problem.
+`print-hydra-sources.sh` builds its own executable, so it is not affected.
+
 ## Python issues
 
 ### Naming collisions with reserved words
