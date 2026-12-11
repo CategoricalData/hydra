@@ -127,6 +127,7 @@ module_ = Module {
      toDefinition isWrapperType,
      toDefinition keyword,
      toDefinition keywordCapturingComments,
+     toDefinition missingAliasCandidates,
      toDefinition moduleHeader,
      toDefinition moduleNameParser,
      toDefinition modulePackage,
@@ -541,6 +542,34 @@ moduleNameParser = define "moduleName" $
   doc "Parse a dotted module name" $
   P.map @@ ("s" ~> wrap _ModuleName (var "s")) @@ dottedIdentifier
 
+-- | The imported modules a dotted name's prefix may have been meant to alias (#884): after a bare
+-- 'import a.b.math', 'math.cos' is read as the absolute name 'math.cos' ('expandAliasedName' only
+-- rewrites declared aliases). Candidates are the modules in scope whose trailing segments equal the
+-- name's prefix, provided the prefix is not itself a module in scope (or this module) and the full
+-- name is declared by no module in scope.
+missingAliasCandidates :: TypedTermDefinition (ModuleName -> M.Map ModuleName (S.Set Name) -> Name -> [ModuleName])
+missingAliasCandidates = define "missingAliasCandidates" $
+  doc "The imported modules a dotted name's prefix may have been meant to alias (#884): those whose trailing segments equal the prefix, provided the prefix is not itself a module in scope and the full name is declared by none" $
+  "modName" ~> "universe" ~> "n" ~>
+  "prefixSegs" <~ Optionals.withDefault (list ([] :: [TypedTerm String])) (Lists.init (Strings.splitOn (string ".") (Core.unName (var "n")))) $
+  "prefix" <~ Strings.join (string ".") (var "prefixSegs") $
+  "endsWithPrefix" <~ ("entry" ~>
+    "keySegs" <~ Strings.splitOn (string ".") (Packaging.unModuleName (Pairs.first $ var "entry")) $
+    Equality.equal
+      (Lists.drop (Math.sub (Lists.length $ var "keySegs") (Lists.length $ var "prefixSegs")) (var "keySegs"))
+      (var "prefixSegs")) $
+  Logic.ifElse
+    (Logic.or
+      (Equality.equal (var "prefix") (Packaging.unModuleName (var "modName")))
+      (Logic.or
+        (Maps.member (wrap _ModuleName (var "prefix")) (var "universe" :: TypedTerm (M.Map ModuleName (S.Set Name))))
+        (Lists.foldl
+          ("acc" ~> "entry" ~> Logic.or (var "acc") (Sets.member (var "n") (Pairs.second $ var "entry" :: TypedTerm (S.Set Name))))
+          false
+          (Maps.toList (var "universe" :: TypedTerm (M.Map ModuleName (S.Set Name)))))))
+    (list ([] :: [TypedTerm ModuleName]))
+    (Lists.map ("entry" ~> Pairs.first $ var "entry") (Lists.filter (var "endsWithPrefix") (Maps.toList (var "universe" :: TypedTerm (M.Map ModuleName (S.Set Name))))))
+
 -- | Parse the 'module <dotted-name>' header line.
 moduleHeader :: TypedTermDefinition (Parser ModuleName)
 moduleHeader = define "moduleHeader" $
@@ -811,7 +840,14 @@ resolveNameRefWith = define "resolveNameRefWith" $
   "modName" ~> "ownNames" ~> "universe" ~> "n" ~>
   "s" <~ Core.unName (var "n") $
   Logic.ifElse (Logic.not (Equality.equal (Lists.length (Strings.splitOn (string ".") (var "s"))) (int32 1)))
-    (right (var "n"))
+    ("candidates" <~ missingAliasCandidates @@ var "modName" @@ var "universe" @@ var "n" $
+     Logic.ifElse (Lists.isEmpty (var "candidates" :: TypedTerm [ModuleName]))
+       (right (var "n"))
+       ("candidate" <~ Packaging.unModuleName (Optionals.withDefault (var "modName") (Lists.head $ var "candidates")) $
+        left (Strings.concat (list [
+          var "s", string ": no binding; did you mean `import ", var "candidate", string " as ",
+          Strings.join (string ".") (Optionals.withDefault (list ([] :: [TypedTerm String])) (Lists.init (Strings.splitOn (string ".") (var "s")))),
+          string "`?"]))))
     (Logic.ifElse (Sets.member (var "s") (var "ownNames" :: TypedTerm (S.Set String)))
       (right (Names.qname @@ var "modName" @@ var "s"))
       ("owners" <~ Lists.filter

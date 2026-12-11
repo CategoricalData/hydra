@@ -58,6 +58,7 @@ module_ = Module {
       Phantoms.toDefinition lambdaMultiBinderGroup,
       Phantoms.toDefinition lazyParameterRoundtripGroup,
       Phantoms.toDefinition mapSetLiteralGroup,
+      Phantoms.toDefinition missingImportAliasGroup,
       Phantoms.toDefinition moduleAliasGroup,
       Phantoms.toDefinition multiLineDocCommentGroup,
       Phantoms.toDefinition nominalSugarGroup,
@@ -84,7 +85,8 @@ allTests = define "allTests" $
   where
     subgroups = [annotationRoundtripGroup, commentPreservationGroup, corpusRoundtripGroup, destructuringSugarGroup,
                  doSugarGroup, forallMultiBinderGroup, lambdaMultiBinderGroup, lazyParameterRoundtripGroup,
-                 mapSetLiteralGroup, moduleAliasGroup, multiLineDocCommentGroup, nominalSugarGroup,
+                 mapSetLiteralGroup, missingImportAliasGroup, moduleAliasGroup, multiLineDocCommentGroup,
+                 nominalSugarGroup,
                  operatorSugarGroup, optionalFieldOmissionGroup, parameterAnnotationGroup, parseModulesGroup,
                  primitiveProvisionGroup, primitiveSignatureSyntaxGroup, sourceSpanGroup, sourcePositionGroup,
                  syntaxRevisionGroup, termDocCommentGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
@@ -1009,6 +1011,37 @@ annotationPayloadBareRefRoundtripTest = moduleWithUniverseRoundtripTest
   "a bare variable inside an annotation map payload resolves through the universe (#711/#837)"
   annotationPayloadBareRefModule
   [universeEntry "test.annPayloadDep" ["Thing"], universeEntry "test.annPayloadUser" ["impl"]]
+
+-- | Parse a module's source text against a universe, reporting "ok" or the error (#884).
+missingAliasParseTest :: String -> String -> TypedTerm TestCaseWithMetadata
+missingAliasParseTest testName expectedStr = universalCase testName
+  (Eithers.either
+    (Phantoms.lambda "e" $ Phantoms.var "e")
+    (Phantoms.lambda "m" $ Phantoms.string "ok")
+    (ParsePackaging.parseModuleWith @@ universe @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ Phantoms.string (sourceFor testName)))
+  (Phantoms.string expectedStr)
+  where
+    universe = Maps.fromList $ Phantoms.list [Phantoms.pair k v | (k, v) <- [
+      universeEntry "hydra.core.lib.math" ["cos"],
+      universeEntry "math" ["cos"]]]
+    sourceFor name
+      | name == bareName = "module test.alias\n\nimport hydra.core.lib.math\n\nterm foo = math.cos\n"
+      | name == aliasedName = "module test.alias\n\nimport hydra.core.lib.math as math\n\nterm foo = math.cos\n"
+      | otherwise = "module test.alias\n\nimport hydra.core.lib.math\nimport math\n\nterm foo = math.cos\n"
+
+bareName, aliasedName :: String
+bareName = "a bare import does not make its last segment an alias: the error names the missing alias"
+aliasedName = "an 'as math' import still resolves math.cos"
+
+-- | A dotted name whose prefix is the last segment of a bare import is reported with the missing alias (#884).
+missingImportAliasGroup :: TypedTermDefinition TestGroup
+missingImportAliasGroup = define "missingImportAliasGroup" $
+  doc "A dotted name that needs an import alias fails with an error naming the alias (#884)" $
+  Testing.testGroup (string "missing import alias") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    missingAliasParseTest bareName
+      "math.cos: no binding; did you mean `import hydra.core.lib.math as math`?",
+    missingAliasParseTest aliasedName "ok",
+    missingAliasParseTest "an absolute name that resolves in a module in scope is not flagged" "ok"])
 
 moduleAliasGroup :: TypedTermDefinition TestGroup
 moduleAliasGroup = define "moduleAliasGroup" $
