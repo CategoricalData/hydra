@@ -266,7 +266,7 @@ Precedence, tightest to loosest:
    and `|>` are left-associative; `&&` `||` are right-associative (matching `logic.and`/`or`'s
    short-circuit nesting). Every binary operator must be surrounded by whitespace on both sides
    (`a / b`, `a < b`, `x |> f`): abutting forms are reserved for other syntax (#857 — `Person/name`
-   is projection, `f<int32>` is type application), so `a/b`, `a<b` and `a <b` are not operator
+   is projection, `f.<int32>` is an ASCII type application), so `a/b`, `a<b` and `a <b` are not operator
    expressions. Prefix `!`/`¬` abuts its operand (`!a`).
    The parser accepts these and desugars immediately to the
    `hydra.core.lib.*` primitive applications below; the printer emits the prefix form (parse-only,
@@ -416,7 +416,7 @@ pattern       ::= '(' name ',' name ')'              -- pair destructuring
 -- immediately to the primitive-application form shown, and the printer emits only that prefix
 -- form (§1 round-trip carve-out: see the Notes below). Precedence/associativity are in this
 -- section's table above. Each binary operator token must be surrounded by whitespace (#857; an
--- abutting '/' or '<' belongs to projection or type application). '-' as binary minus desugars to
+-- abutting '/' belongs to projection, and an abutting '.<' to type application). '-' as binary minus desugars to
 -- math.sub. '&&'/'||' desugar to logic.and/or, which are lazy in their second operand (#802) — the
 -- plain application inherits short-circuit evaluation (no thunk at the call site). Concat '++' is a planned follow-up (it
 -- maps to strings.concat2 OR lists.concat2 and needs type-directed resolution), so it is not in
@@ -578,7 +578,8 @@ Notes:
   - `Name sugarFields` (e.g. `Person{firstName = "Alice", age = 30:int32}`) is **record**
     construction; a bare field `contactInfo` abbreviates `contactInfo = unit`.
     A field whose type is `optional T` may be left out: when the reader has the record type in its
-    type environment (the module's own types, or the universe passed to the module parser), it fills
+    type environment (the module's own types, plus the type environment passed to `parseModuleWithTypes`,
+    which `parseModules` builds from all of its inputs; §6.5), it fills
     each missing optional field with `none`, as the JSON format does
     ([json-format.md § Optional fields](json-format.md#optional-fields)).
     Leaving out a field of any other type is an error naming the field and the record type.
