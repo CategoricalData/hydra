@@ -373,6 +373,24 @@ that head's own test driver:
 The full cross-host bootstrap demo (`bin/run-bootstrapping-demo.sh`) is a
 heavier validation that exercises cross-host code generation plus tests.
 
+### A cold seed fails while resolving the published Java host
+
+**Symptom**: a cold-seed step (locally, or a CI cold job such as "Regression harnesses") fails in
+`heads/java/bin/transform-json-to-target.sh` with
+`target-driver compile against the published host failed twice; gradle output:`, followed by the tail of Gradle's log.
+
+**Cause**: the script compiles `heads/java/target-driver` against the published `hydra-java` jars from Maven.
+It retries that compile once after 10 seconds, so a single transient resolution failure no longer sends a cold seed
+down the local fallback, which a cold checkout cannot build.
+Two failures in a row print Gradle's output.
+
+**Fix**: read the printed Gradle output.
+A resolution or network error ("Could not resolve", a timeout) is transient: re-run the failed step or CI job.
+A compile error means the published host cannot compile this tree's driver sources, typically after an unpublished
+rename; see
+[build-system.md § Bootstrapping `dist/haskell/`](build-system.md#bootstrapping-disthaskell-from-the-published-host)
+and [#768](https://github.com/CategoricalData/hydra/issues/768).
+
 ### Regression harnesses for prune/reconcile bugs
 
 A handful of specific prune/reconcile bugs (#393, #405, #469, #357) each have
