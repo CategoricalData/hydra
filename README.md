@@ -45,6 +45,30 @@ in Hydra, programs are graphs, and graphs are programs
   This follows naturally from the programs-are-graphs framing.
   See the KGC 2024 presentation [Graphs, logics, and lambda calculus](https://bit.ly/lg-kgc2024) for examples.
 
+## Quick start
+
+Hydra is published for Java, Scala, Python, Haskell, and TypeScript (see [Releases](#releases)),
+so you can try it without building anything.
+From Python 3.12 or newer:
+
+```bash
+pip install hydra-kernel
+```
+
+```python
+from hydra.core.overlay.python.dsl import literal_types, literals
+from hydra.core.validate.model import check_literal
+
+print(check_literal(literal_types.string(), literals.string("hello")))  # None_: no error
+print(check_literal(literal_types.string(), literals.int32(42)))        # Given(...): a typed type-mismatch error
+```
+
+The same kernel function exists, with the same behavior, on every host:
+`checkLiteral` in Java, Haskell, and TypeScript, and `check_literal` in Python.
+[Getting started](docs/getting-started.md) has dependency coordinates for each language
+and a complete example that builds a property-graph schema and validates a graph against it.
+To build Hydra itself from source, start with [Contributing](CONTRIBUTING.md).
+
 ## Translingual features
 
 Hydra's most distinctive properties come from its graph foundations, and from being a single programming language kernel that
@@ -53,18 +77,19 @@ into any supported language distinguishes it from conventional polyglot tooling.
 (A *host* language is one in which Hydra runs natively, and in which you can write Hydra programs;
 a *target* language is one into which Hydra generates code. Every host is also a target.)
 
-Hydra is *mutually self-hosting*: starting from any one of its current implementations,
+Hydra is *mutually self-hosting*: starting from one of its implementations,
 the kernel can be regenerated into another host language, and that regenerated
 implementation can in turn regenerate the first — without dependency on the original
 source language.
-Nine implementations have this property today — Haskell (Hydra's original bootstrapping
+Nine languages are complete Hydra implementations today — Haskell (Hydra's original bootstrapping
 language), Java, Python, Scala, TypeScript, and four dialects of Lisp (Clojure, Scheme,
-Common Lisp, and Emacs Lisp) —
-and all of them pass the [hydra-kernel test suite](https://github.com/CategoricalData/hydra/wiki/Testing)
-under every bootstrapping path. TypeScript, Emacs Lisp, and (like Scala and Lisp) the JVM
-Lisp dialects self-host as both codegen target and codegen host, but do not yet author Hydra
-DSL sources in their own language; only Haskell,
-Java, Python, and Scala do all three today.
+Common Lisp, and Emacs Lisp) — and all of them pass the
+[hydra-kernel test suite](https://github.com/CategoricalData/hydra/wiki/Testing).
+Haskell, Java, and Python regenerate one another in every direction,
+and the Java and Python hosts each generate all nine languages with the full test suite passing;
+the [bootstrap matrix](docs/bootstrap-matrix.md) records the verified status of every host/target pair.
+Haskell, Java, Python, and Scala are also *authoring* hosts, in which you write Hydra programs in a native DSL;
+the other implementations host generation but do not yet author Hydra sources in their own language.
 Additional ports are in active development; see the [Implementations](#implementations) table below
 for the full set.
 
@@ -83,7 +108,7 @@ Hydra has an independent, implementation-agnostic specification: the normative,
 implementer-facing reference for the language — the data model, textual syntax, type
 system, validation, the standard primitive library, and the interchange formats. It
 states what a conforming implementation MUST do, and is the reference against which all
-of the heads above are measured (no single implementation is "the reference"). It is
+of the heads below are measured (no single implementation is "the reference"). It is
 distinct from the explanatory [wiki](https://github.com/CategoricalData/hydra/wiki) and
 the implementation-facing [`docs/`](docs/) tree.
 
@@ -139,7 +164,7 @@ self-hosting, runtime completeness, authoring, and published artifacts — see
 | [Rust](packages/hydra-rust/README.md) | In progress | Generation target only; the coder lives in the `hydra-rust` package. |
 | [C++](packages/hydra-ext/src/main/haskell/Hydra/Sources/Cpp) | In progress | Generation target; the coder lives in `hydra-ext` and has not yet been split into its own head package. |
 | [Coq](packages/hydra-coq/README.md) | In progress | Generation-only target: Hydra emits Coq, but there is no Coq-side runtime. |
-| [WebAssembly](packages/hydra-wasm/README.md) | In progress | Generation-only target: an experimental WebAssembly coder with no host-side runtime yet. |
+| [WebAssembly](packages/hydra-wasm/README.md) | In progress | Generation-only target: an experimental WebAssembly coder, with an early runtime harness under `heads/wasm/`. |
 
 ### Packages
 
@@ -157,6 +182,7 @@ kernel.
 | [hydra-rust](packages/hydra-rust/README.md) | Rust coder (generation target only). |
 | [hydra-pg](packages/hydra-pg/README.md) | Property-graph model and coders (GraphSON, Cypher, GQL, TinkerPop, Graphviz, RDF mappings); the PG validator; a Neo4j model with client-side validation and a property-graph mapping. |
 | [hydra-rdf](packages/hydra-rdf/README.md) | RDF 1.1, SHACL, OWL 2, ShEx, and XML Schema syntax models; N-Triples serialization. |
+| [hydra-lsp](packages/hydra-lsp/README.md) | The Hydra language server, written in Hydra. In progress; not yet published. |
 | [hydra-bench](packages/hydra-bench/README.md) | Synthetic inference benchmark workloads. Opt-in: not part of default sync. |
 | [hydra-haskell](packages/hydra-haskell/README.md), [hydra-java](packages/hydra-java/README.md), [hydra-python](packages/hydra-python/README.md), [hydra-scala](packages/hydra-scala/README.md), [hydra-lisp](packages/hydra-lisp/README.md), [hydra-typescript](packages/hydra-typescript/README.md), [hydra-go](packages/hydra-go/README.md), [hydra-coq](packages/hydra-coq/README.md), [hydra-wasm](packages/hydra-wasm/README.md) | Per-language coder packages (DSL sources for translating Hydra modules to each target). See the [Implementations](#implementations) table for head status. |
 
