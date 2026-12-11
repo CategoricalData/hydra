@@ -5,7 +5,7 @@
 #   run 2  update-json-main, no edits  -> must report a cache hit
 #   edit   one .hydra definition's description (the edit is reverted on exit)
 #   run 3  update-json-main            -> must NOT be a cache hit, and the scratch JSON must contain the edit
-# Run under bin/with-stack-slot.sh; needs a built update-json-main.
+# Run under bin/with-stack-slot.sh; builds update-json-main first (stack exec never rebuilds; #894).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -42,6 +42,8 @@ if ! grep -q '"textualSources"' "$PKG_JSON"; then
   echo "test-textual-sources-digest: hydra-kernel does not declare textualSources; nothing to test" >&2
   exit 2
 fi
+
+(cd "$ROOT/heads/haskell" && stack build hydra:exe:update-json-main)
 
 SCRATCH="$(mktemp -d "${TMPDIR:-/tmp}/test-textual-digest.XXXXXX")"
 PROBE_BACKUP="$SCRATCH/arity.hydra.orig"
