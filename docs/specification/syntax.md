@@ -149,7 +149,7 @@ and a name is backtick-escaped exactly when its bare spelling would interfere wi
 The interference cases, and therefore the situations in which the canonical printer escapes a name, are:
 
 1. the name contains characters outside the bare alphabet;
-2. the name is a reserved word (§2.7);
+2. the name is a reserved word (§2.7), outside a field position (§2.7);
 3. the name contains a dot in a position where the dot is structural.
 
 Case 3 concerns *binder heads*: the region between a binder (`λ`, `Λ`, `forall`, `∀`)
@@ -217,14 +217,15 @@ The same kernel code SHOULD serve JSON and textual printing and parsing of strin
 
 ### 2.7 Reserved words
 
-The following bare names are reserved in all positions.
-To use one as a name, write it backticked.
+The following bare names are reserved.
+To use one as a name, write it backticked, except in a field position (below).
 
 ```
-_ as bigint binary boolean cases decimal do effect either false float32 float64
-forall from given impure in import inject int8 int16 int32 int64 lazy left let
-list map module none optional partial primitive project record right set
-string term true type uint8 uint16 uint32 uint64 union unit unwrap void wrap
+_ as bigint binary boolean case cases class decimal do effect either false
+float32 float64 forall from given impure in import inject instance int8 int16
+int32 int64 kind left let list map module none optional partial primitive
+project record right set string term true type uint8 uint16 uint32 uint64
+union unit unwrap void where with wrap
 NaN Infinity
 ```
 
@@ -234,12 +235,22 @@ both sets globally, rather than only at each keyword's own syntactic position, k
 adjacency-based type/term application (§3) unambiguous at every definition boundary: a definition's
 trailing type or term would otherwise be indistinguishable from an application that consumes the
 next definition's keyword as an argument.
+`class`, `instance`, `kind` and `with` are reserved for future use and have no production yet.
+`lazy` is not reserved: it is a keyword only at the head of a signature parameter (§3, §6.1).
 
-Validation SHOULD reject reserved names in positions that quoting cannot rescue,
-in particular `_` as a user field or variant name (it would collide with the case-default wildcard).
-Because `_` is reserved, the canonical printer always writes a `cases` default branch's field name
-backticked (`` `_` = t ``, never a bare `_ = t`); a bare `_` is rejected in that position for the
-same reason any other reserved word is.
+**Field positions (#857).** A name whose position is fixed by its head cannot be mistaken for an
+application argument, so a reserved word may be written bare there:
+a field label in a record, injection or `cases` block (`Term{unwrap = n}`, `cases(T){wrap wt = …}`),
+the field of a projection (`CaseStatement/cases`), and a type field (`record{cases: list CaseAlternative}`).
+The canonical printer writes these names bare and backtick-escapes them only when they are not bare names.
+One exception keeps the bare-unit field shorthand of §3 unambiguous: a field written without `= term`
+(meaning `= unit`) is escaped when it is a reserved word, since `Name{none}` reads as a wrap of `none`.
+
+`_` is the wildcard.
+It is written bare as a `cases` default branch's label (`_ = t`) and as a binder (`λ_. t`),
+and the canonical printer writes it bare in both places.
+Validation SHOULD reject `_` as a user field or variant name, since it would collide with the case-default
+wildcard.
 
 ## 3. Grammar
 
@@ -356,8 +367,10 @@ wrapTerm      ::= 'wrap' '(' name ')' '{' term '}'
                                                -- not a wrapped variable)
 
 name          ::= bareName | '`' nameChars '`' -- backtick form per §2.4
-binderName    ::= segment | '`' nameChars '`'  -- bare names in binder heads are
-                                               -- single dot-free segments (§2.4)
+binderName    ::= segment | '`' nameChars '`' | '_'
+                                               -- bare names in binder heads are
+                                               -- single dot-free segments (§2.4);
+                                               -- '_' is the wildcard binder
 
 binding       ::= name [':' '(' typeScheme ')'] ':=' term
                 | pattern ':=' term             -- SUGAR, RESERVED (#811): destructuring
