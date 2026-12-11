@@ -1,0 +1,46 @@
+# hydra-syntax: 2
+## A tour of every form the Hydra grammar highlights.
+## @seeAlso docs/specification/syntax.md
+module hydra.example.tour
+
+import hydra.core.lib.lists as lists
+import hydra.core.lib.strings
+
+## A record type with type parameters; field names are members, field types are types.
+type Pair a b = record{first: a, second: b}
+
+## A union type; variants are members.
+type Shape = union{circle: float64, square: float64, empty: unit}
+
+## Literals with width suffixes, strings with escapes, booleans.
+term samples = [42:int32, -7:int64, 0.5:float32, NaN:float64, "tab\there", true]
+
+## Lambdas (Unicode and ASCII), let … in, and application.
+term area = λs. let pi := 3.14159:float64 in case Shape s {
+  circle r = mul pi (mul r r),
+  square w = mul w w,
+  _ = 0.0:float64}
+
+term areaAscii = \s. area s
+
+## Construction, projection paths, unwrap, collections.
+term p = Pair {first = 1:int32, second = "one"}
+term firstOf = λx. Pair/first x
+term names = map{1:int32 = "a", 2:int32 = "b"}
+term tags = set{"x", "y"}
+term units = Shape{empty}
+
+## Type lambdas and type application (Unicode and ASCII).
+term idPoly = Λt. λx:t. x
+term idInt = idPoly⟨int32⟩
+term idInt2 = idPoly.<int32>
+
+## A curried primitive signature with an annotation map and a where clause.
+primitive lookupAll : ∀k, v. (k: k @{description = "key"}) -> (m: map k v) -> list v where ordering k
+
+## Reserved words as bare field names and case variants.
+term kindOf = λd. case Definition d {type td = "type", term tm = "term", primitive pd = "primitive"}
+
+## Name literals and quotation (#847).
+term ref = &hydra.example.tour.area
+term q = quote (f $x $(g y))

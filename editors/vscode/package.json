@@ -63,8 +63,9 @@
     "test:corpus:refresh": "bash tests/refresh-corpus.sh",
     "test:corpus": "vscode-tmgrammar-snap -g syntaxes/hydra.tmLanguage.json \"tests/corpus/*.hydra\"",
     "test:legacy": "vscode-tmgrammar-snap -g syntaxes/hydra.tmLanguage.json \"tests/legacy-0181/*.hydra\"",
+    "test:samples": "vscode-tmgrammar-snap -g syntaxes/hydra.tmLanguage.json \"samples/*.hydra\"",
     "test:server": "node tests/lsp-smoke.cjs out/server.cjs",
-    "test": "npm run test:grammar && npm run test:corpus && npm run test:legacy",
+    "test": "npm run test:grammar && npm run test:corpus && npm run test:legacy && npm run test:samples",
     "package": "vsce package"
   },
   "dependencies": {

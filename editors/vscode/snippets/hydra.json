@@ -3,8 +3,8 @@
 
   "Module header": {
     "prefix": "module",
-    "body": ["module ${1:hydra.example}", "", "$0"],
-    "description": "Module header (§6.1)"
+    "body": ["# hydra-syntax: 2", "module ${1:hydra.example}", "", "$0"],
+    "description": "Module header with the syntax-version marker (§6.1)"
   },
   "Import": {
     "prefix": "import",
@@ -18,32 +18,32 @@
   },
   "Type definition": {
     "prefix": "type",
-    "body": ["type ${1:Name} = ∀${2:a}.${0:type}"],
-    "description": "Type definition with a type scheme (§6.1)"
+    "body": ["type ${1:Name} ${2:a} = ${0:type}"],
+    "description": "Type definition with type parameters (§6.1)"
   },
   "Term definition": {
     "prefix": "term",
-    "body": ["term ${1:name} : ∀${2:a}.${3:type} = ${0:term}"],
-    "description": "Term definition with a term signature (§6.1)"
+    "body": ["term ${1:name} = ${0:term}"],
+    "description": "Term definition (§6.1)"
   },
   "Primitive definition": {
     "prefix": "primitive",
-    "body": ["primitive ${1:name} : ∀${2:a}.${0:type}"],
-    "description": "Primitive definition (§6.1)"
+    "body": ["primitive ${1:name} : ∀${2:x}. (${3:arg}: ${4:x}) → ${0:x}"],
+    "description": "Primitive definition with a curried, named-parameter signature (§6.1)"
   },
   "Lambda": {
     "prefix": "lambda",
-    "body": ["λ${1:x}.${0:body}"],
+    "body": ["λ${1:x}. ${0:body}"],
     "description": "Term lambda (§3)"
   },
   "Lambda with domain": {
     "prefix": "lambdat",
-    "body": ["λ${1:x}:${2:type}.${0:body}"],
+    "body": ["λ${1:x}:${2:type}. ${0:body}"],
     "description": "Term lambda with explicit domain type (§3)"
   },
   "Type lambda": {
     "prefix": "typelambda",
-    "body": ["Λ${1:t}.${0:body}"],
+    "body": ["Λ${1:t}. ${0:body}"],
     "description": "Type lambda / System F (§3)"
   },
   "Let ... in": {
@@ -51,10 +51,10 @@
     "body": ["let ${1:x} := ${2:value} in ${0:body}"],
     "description": "Let binding (§3)"
   },
-  "Cases": {
-    "prefix": "cases",
-    "body": ["cases (${1:UnionType}) {", "  ${2:variant} = ${3:handler},", "  _ = ${0:default}", "}"],
-    "description": "Case elimination with a wildcard default (§3)"
+  "Case": {
+    "prefix": ["case", "cases"],
+    "body": ["case ${1:UnionType} ${2:x} {", "  ${3:variant} ${4:v} = ${5:handler},", "  _ = ${0:default}}"],
+    "description": "Case elimination with a branch binder and a wildcard default (§3, #857)"
   },
 
   "Unicode lambda": {

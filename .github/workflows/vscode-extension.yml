@@ -92,6 +92,10 @@ jobs:
         # Frozen pre-flag-day kernel modules (tests/legacy-0181/): older-notation files must keep highlighting.
         run: npm run test:legacy
 
+      - name: Sample file (samples/tour.hydra)
+        # The review sample shows every highlighted form; its snapshot keeps it in step with the grammar.
+        run: npm run test:samples
+
       - name: Derive the package version from hydra.json
         id: version
         run: |

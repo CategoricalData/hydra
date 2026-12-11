@@ -6,3 +6,4 @@ tsconfig.json
 **/*.map
 .gitignore
 node_modules/**
+samples/**
