@@ -9,6 +9,7 @@ import qualified Hydra.Core.Dsl.Paths        as Paths
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Annotations       as Annotations
 import qualified Hydra.Core.Dsl.Ast          as Ast
 import qualified Hydra.Core.Overlay.Haskell.Bootstrap         as Bootstrap
+import qualified Hydra.Core.Dsl.Errors      as Error
 import qualified Hydra.Core.Dsl.Coders       as Coders
 import qualified Hydra.Core.Dsl.Util      as Util
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Meta.Core         as Core
@@ -79,13 +80,15 @@ module_ = Module {
   where
    definitions = [
      toDefinition encodeTypeGraph,
+     toDefinition encodeTypeGraphChecked,
      toDefinition encodeTypeNode,
      toDefinition erasedTypeStepText,
      toDefinition isDataLikeType,
      toDefinition isFunctionLikeType,
      toDefinition isUnionType,
      toDefinition mapEntryLabel,
-     toDefinition subtypeStepIndexed]
+     toDefinition subtypeStepIndexed,
+     toDefinition unsupportedPositions]
 
 -- | The path-erased text of a subtype step: the subtype-side analogue of erasedStepText. The key and
 --   value steps of a map are named for the components of the entry pair that the term graph inserts
@@ -308,3 +311,43 @@ encodeTypeGraph = define "encodeTypeGraph" $
     PG._GraphSchema_edges>>: Maps.fromList (Lists.map
       ("e" ~> pair (project PG._EdgeType PG._EdgeType_label @@ var "e") (var "e"))
       (var "allEdgeTypes"))]
+
+-- | The positions of a type node that encodeTypeGraph does not represent, as printed paths below the given
+--   prefix: function and universally quantified types, and occurrences of forall-bound variables. These are
+--   in the computation fragment, where values are quoted rather than encoded structurally (see #298).
+unsupportedPositions :: TypedTermDefinition (String -> TypeNode -> [String])
+unsupportedPositions = define "unsupportedPositions" $
+  doc "The printed paths of the positions of a type node that the schema derivation does not represent" $
+  "prefix" ~> "node" ~>
+  Lists.concat $ Lists.map
+    ("link" ~> match _TypeLink (var "link") Nothing [
+      _TypeLink_attribute>>: constant $ list ([] :: [TypedTerm String]),
+      _TypeLink_reference>>: "rl" ~>
+        match _TypeReference (project _TypeReferenceLink _TypeReferenceLink_target @@ var "rl") Nothing [
+          _TypeReference_nominal>>: constant $ list ([] :: [TypedTerm String]),
+          _TypeReference_variable>>: constant $ list [Strings.concat (list [
+            var "prefix", string "/", PrintPaths.subtypeStep @@ (project _TypeReferenceLink _TypeReferenceLink_step @@ var "rl")])]],
+      _TypeLink_subtype>>: "sl" ~> lets [
+        "here">: Strings.concat (list [
+          var "prefix", string "/", PrintPaths.subtypeStep @@ (project _SubtypeLink _SubtypeLink_step @@ var "sl")]),
+        "child">: project _SubtypeLink _SubtypeLink_child @@ var "sl"]
+        $ Logic.ifElse (isFunctionLikeType @@ (project _TypeNode _TypeNode_type @@ var "child"))
+            (list [var "here"])
+            (unsupportedPositions @@ var "here" @@ var "child")])
+    (project _TypeNode _TypeNode_links @@ var "node")
+
+-- | Like encodeTypeGraph, but fail fast: a type graph with any position that the derivation does not
+--   represent (see unsupportedPositions) is an error that lists those positions, instead of the positions
+--   being silently dropped from the schema.
+encodeTypeGraphChecked :: TypedTermDefinition (TypeGraph -> Either Error (PG.GraphSchema Type))
+encodeTypeGraphChecked = define "encodeTypeGraphChecked" $
+  doc "Derive a property-graph schema from a type graph, or fail listing the positions that cannot be represented" $
+  "tg" ~>
+  "unsupported" <~ Lists.concat (Lists.map
+    ("nt" ~> unsupportedPositions @@ (Core.unName $ Pairs.first (var "nt")) @@ Pairs.second (var "nt"))
+    (Maps.toList (project _TypeGraph _TypeGraph_roots @@ var "tg" :: TypedTerm (M.Map Name TypeNode)))) $
+  Logic.ifElse (Lists.isEmpty $ var "unsupported")
+    (right $ encodeTypeGraph @@ var "tg")
+    (left $ Error.errorOther $ Error.otherError $ Strings.concat2
+      (string "type graph has positions that the property-graph schema does not represent: ")
+      (Strings.join (string ", ") (var "unsupported")))
