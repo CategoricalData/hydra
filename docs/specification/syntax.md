@@ -289,18 +289,20 @@ term          ::= annotatedTerm | applicationTerm | caseTerm | doTerm | eitherTe
                 | operatorTerm   -- SUGAR (#811, parse-only): infix/prefix operator + pipeline
 
 annotatedTerm ::= term annot
-annot         ::= '@' term        -- postfix, abutting the left term (no space); payload
+annot         ::= '@' term        -- postfix; printed abutting the left term (whitespace
+                                  -- before '@' is accepted on input); payload
                                   -- parsed at tightest level, parenthesize larger
                                   -- payloads: t@(f x); common case: t@{description = "..."}.
                                   -- Chains left: x@m1@m2 =
                                   -- annotated(annotated(x, m1), m2)
 applicationTerm ::= term term     -- adjacency; left-associative: add 1 2
-caseTerm      ::= 'cases' '(' name ')' termFields   -- default handler, if present,
-                                                    -- appears LAST as the wildcard
-                                                    -- field '_'
-                | 'case' name term caseSugarFields  -- SUGAR (#809): applied form;
-                                                    -- desugars to the unapplied matcher
-                                                    -- applied to the scrutinee:
+caseTerm      ::= 'cases' '(' name ')' caseFields   -- the unapplied matcher; canonical.
+                                                    -- The default handler, if present,
+                                                    -- is the wildcard field '_', printed
+                                                    -- LAST
+                | 'cases' name caseFields           -- juxtaposed head (#857), accepted
+                | 'case' name term caseFields       -- applied form (#809); canonical for
+                                                    -- an applied matcher (#857 R3):
                                                     -- application(cases(name){…}) term
 doTerm        ::= 'do' monadTag '{' doClause (',' doClause)* '}'  -- SUGAR (#811), parse-only
 monadTag      ::= 'either' | 'list' | 'optional' | 'effect'
@@ -309,6 +311,7 @@ doClause      ::= name ':=' term | term   -- 'name := e' binds; a bare 'term' se
 eitherTerm    ::= 'left' term | 'right' term   -- argument at postfix precedence: 'left x',
                                                -- 'left (f x)'; 'left(x)' is the same form
 injectTerm    ::= 'inject' '(' name ')' termFields   -- exactly one field
+                | 'inject' name termFields           -- juxtaposed head (#857), accepted
                 | name sugarFields                   -- SUGAR (#809): one field;
                                                      -- disambiguated from a record
                                                      -- by the schema (union type)
@@ -334,20 +337,24 @@ letTerm       ::= 'let' binding (',' binding)* 'in' term
 listTerm      ::= '[' [term (',' term)*] ']'
 literalTerm   ::= literal
 mapTerm       ::= 'map' '{' [mapEntry (',' mapEntry)*] '}'
-                                               -- canonical (#857 R7); 'map{}' is the empty map
+                                               -- canonical (#857 R7); 'map{}' is the empty map;
+                                               -- a space before '{' is accepted
                 | '{' '=' '}' | '{' mapEntry (',' mapEntry)* '}'
                                                -- headless forms, still accepted; '{=}' is empty
 mapEntry      ::= term '=' term
 optionalTerm  ::= 'given' term | 'none'       -- argument at postfix precedence, as for 'left'
 pairTerm      ::= '(' term ',' term ')'
 projectTerm   ::= 'project' '(' name ')' '{' name '}'
+                | 'project' name name          -- juxtaposed form (#857), accepted
                 | name '[' name ']'            -- SUGAR (#809): Person[firstName]; canonical
                                                -- when name's local part is not capitalized
                 | name '/' name                -- SUGAR (#857 R13): Person/firstName; canonical
 recordTerm    ::= 'record' '(' name ')' termFields
+                | 'record' name termFields     -- juxtaposed head (#857), accepted
                 | name sugarFields             -- SUGAR (#809): Person{a = 1, b}
 setTerm       ::= 'set' '{' [term (',' term)*] '}'
-                                               -- canonical (#857 R7); 'set{}' is the empty set
+                                               -- canonical (#857 R7); 'set{}' is the empty set;
+                                               -- a space before '{' is accepted
                 | '{' [term (',' term)*] '}'   -- headless form, still accepted; '{}' is the
                                                -- empty set; '=' in entries means map
 typeApplicationTerm ::= term '⟨' type '⟩'      -- postfix
@@ -356,11 +363,14 @@ typeLambdaTerm ::= 'Λ' binderName (',' binderName)* '.' term
                                                -- multi-binder treatment as λ above.
 unitTerm      ::= 'unit'
 unwrapTerm    ::= 'unwrap' '(' name ')'
+                | 'unwrap' name                -- juxtaposed form (#857), accepted
                 | name '[' ']'                 -- SUGAR (#809): Meters[]; canonical
                                                -- when name's local part is not capitalized
                 | name '/'                     -- SUGAR (#857 R13): Meters/; canonical
 variableTerm  ::= name                         -- also primitive references
 wrapTerm      ::= 'wrap' '(' name ')' '{' term '}'
+                | 'wrap' name term             -- juxtaposed form (#857), accepted; the
+                                               -- term is at postfix precedence
                 | name '{' term '}'            -- SUGAR (#809): Meters{100:int32};
                                                -- the term must NOT be field-shaped
                                                -- (a lone name is a one-field record,
@@ -376,14 +386,15 @@ binding       ::= name [':' '(' typeScheme ')'] ':=' term
                 | pattern ':=' term             -- SUGAR, RESERVED (#811): destructuring
                                                 -- let; no type ascription on a pattern
 termFields    ::= '{' [termField (',' termField)*] '}'
-termField     ::= name '=' term
+termField     ::= fieldName '=' term
+fieldName     ::= bareName | '`' nameChars '`' -- a reserved word may be bare here (§2.7)
+caseFields    ::= '{' [caseField (',' caseField)*] '}'
+caseField     ::= fieldName [binderName] '=' term   -- a binder ⇒ handler λbinder.term,
+                | '_' '=' term                      --   else term as-is; '_' is the
+                                                    --   default (no binder)
 sugarFields   ::= '{' [sugarField (',' sugarField)*] '}'   -- #809; no whitespace
                                                            -- between name and '{'
-sugarField    ::= name '=' term | name        -- a bare 'name' ⇒ 'name = unit'
-caseSugarFields ::= '{' [caseSugarField (',' caseSugarField)*] '}'   -- #809 applied case
-caseSugarField ::= name [binderName] '=' term  -- variant branch; a binder ⇒ handler
-                 | '_' '=' term                --   λbinder.term, else term as-is;
-                                                --   '_' is the default (no binder)
+sugarField    ::= fieldName '=' term | name   -- a bare 'name' ⇒ 'name = unit'
 
 -- Destructuring patterns (SUGAR, #811 Wave 3, parse-only): a pattern stands for a single fresh
 -- parameter immediately taken apart by a 'let', e.g. 'λ(x,y).body' desugars to
@@ -480,21 +491,25 @@ wrapType      ::= 'wrap' type | 'wrap' '(' type ')'
 -- parenthesized. The angle-bracket forms are still accepted; the printer writes juxtaposition.
 
 typeFields    ::= '{' [typeField (',' typeField)*] '}'
-typeField     ::= name ':' type
+typeField     ::= fieldName ':' type
 
 -- Type schemes (distinct notation from forallType)
-typeScheme    ::= '∀' [binderName (',' binderName)*] '.'
-                  [schemeConstraints '⇒'] type [whereClause]
+typeScheme    ::= ['∀' [binderName (',' binderName)*] '.' [schemeConstraints '⇒']]
+                  type [whereClause]
                                                -- only '∀' opens a bare typeScheme's header;
                                                -- 'forall' there starts a forallType body (§2.3).
                                                -- In a type definition, the header's variables
                                                -- become a forallType chain instead (§6.1)
-                                               -- '∀.t' is a monomorphic scheme
+                                               -- '∀.t' and a bare 't' are the same
+                                               -- monomorphic scheme; the printer
+                                               -- omits the empty header
 schemeConstraints ::= '(' constraint (',' constraint)* ')'
 constraint    ::= className typeVariable       -- e.g. ordering a
 whereClause   ::= 'where' constraint (',' constraint)* [',']
                                                -- canonical (#857 D4): the printer writes
-                                               -- constraints here, not in a '(…) ⇒' header
+                                               -- constraints here, not in a '(…) ⇒' header;
+                                               -- each constrained variable must be bound
+                                               -- by the header
 
 -- Term signatures (hydra.core.typing.TermSignature; distinct from typeScheme):
 -- the notation for a term or primitive definition's ': <signature>' ascription.
@@ -502,9 +517,10 @@ whereClause   ::= 'where' constraint (',' constraint)* [',']
 -- general 'type' production above and has no meaning outside this position
 -- (#800) -- a bare type (a let-binding's ascription, a type alias, etc.) never
 -- carries 'lazy'.
-termSignature ::= ('∀' | 'forall') [binderName (',' binderName)*] '.'
-                  [schemeConstraints '⇒'] signatureArrow [whereClause]
-                                               -- the header is printed with '∀'
+termSignature ::= [('∀' | 'forall') [binderName (',' binderName)*] '.' [schemeConstraints '⇒']]
+                  signatureArrow [whereClause]
+                                               -- the header is printed with '∀', and
+                                               -- omitted when there are no variables
 signatureArrow ::= [lazy] type [positionAnnotation] '→' signatureArrow
                  | type [positionAnnotation]
                                                -- right-associative; 'lazy' may
@@ -529,6 +545,17 @@ Notes:
   `{}` is the empty set and `{=}` is the empty map.
   The printer always writes the headed forms `set{…}` and `map{…}` (#857 R7), whose head decides the kind.
 - Separators: bindings bind with `:=`; fields and map entries use `=`; type fields use `:`.
+- **Trailing commas (#857 R10).** A comma-separated list may end with one trailing comma
+  (`[1:int32, 2:int32,]`, `Person{age = 30:int32,}`) in record, injection, `cases` and `case` blocks,
+  `set{…}`/`map{…}` literals, list terms, `do` blocks, `let` bindings, binder lists, type fields, constraint
+  lists, and the parameter list of the `(…) : T` primitive form.
+  The headless `{…}` set and map forms, pairs, and record destructuring patterns do not accept one.
+  The printer never emits a trailing comma.
+- **Keyword heads (#857).** The keyword forms `cases`, `inject`, `record` and `unwrap` accept their type name
+  either parenthesized (`cases(Color){…}`) or juxtaposed (`cases Color {…}`), and `project` and `wrap` accept
+  `project Person firstName` and `wrap Meters x` alongside `project(Person){firstName}` and `wrap(Meters){x}`.
+  The juxtaposed forms are input only: the printer writes `cases(T){…}` for an unapplied matcher, the keyword
+  form `wrap(T){x}` for a wrapped variable, and nominal sugar for everything else (§4).
 - The kinded binder form `forall (f : * → *). τ` is reserved for the kind system (#226)
   and is not yet produced by any printer.
 - `termSignature`'s header (`∀` ... `⇒`) is identical to `typeScheme`'s; only the body differs,
@@ -581,17 +608,21 @@ Notes:
     projection, the field name is bare), and the bracket forms `Person[firstName]` and `Meters[]` otherwise.
   - The whitespace rule is load-bearing: `Name{…}` / `Name[…]` (abutting) are sugar; `Name {…}` /
     `Name […]` (with a space) are ordinary application of `Name` to a set/map/list.
-  - **Applied `case` (#809, Wave 2).** `case TypeName scrutinee { variant [binder] = body, …, _ = default }`
-    is the *applied* elimination sugar: it desugars to the unapplied matcher applied to the
-    scrutinee — `application(cases(TypeName){ variant = handler, …, _ = default }) scrutinee`. A branch
-    with a binder (`meters m = body`) gives the handler `λm. body` (the binder names the variant's
-    payload); a branch without a binder (`red = body`) keeps `body` as the handler as-is. The default
-    `_ = body` is the case-statement default handler (no payload binder). This is **parse-only**: there
-    is no new AST node, so the printer re-emits the desugared `cases(TypeName){…} scrutinee` form, not
-    the `case` spelling (a scoped carve-out of §1's round-trip contract, like #811's reserved sugar).
-    The scrutinee is parsed at postfix level, so a compound scrutinee must be parenthesized:
+  - **Applied `case` (#809, #857 R3).** `case TypeName scrutinee { variant [binder] = body, …, _ = default }`
+    is the *applied* elimination form: it denotes the unapplied matcher applied to the
+    scrutinee — `application(cases(TypeName){ variant = handler, …, _ = default }) scrutinee`. There is no
+    separate AST node; the parser builds that application, and the printer writes any application whose
+    function is a `cases` term in the `case` form (further arguments follow the closing brace), so the form
+    round-trips exactly.
+    The scrutinee is parsed and printed at postfix level, so a compound scrutinee is parenthesized:
     `case T (f y) {…}`. `cases` (plural) remains the unapplied matcher; `case` (singular) is this
     applied form.
+  - **Branch binders (#857 R4).** In a `cases` or `case` block, a branch with a binder
+    (`meters m = body`) gives the handler `λm. body` (the binder names the variant's payload);
+    a branch without a binder (`red = body`) keeps `body` as the handler as-is, so a handler may be any
+    function-valued term. The default `_ = body` takes no binder.
+    The printer moves the first binder of a handler into the label when the handler is a lambda with no
+    domain type and no annotation: the handler `λm. m` prints as `meters m = m`.
   - **Monadic `do` sugar (#811), parse-only.** `do <tag> { c1, c2, … , cn }` is Haskell-style monadic
     sequencing over one of four monads named by `<tag>` (`either`, `list`, `optional`, `effect`). Each
     clause is `name := term` (a bind) or a bare `term`; the **last** clause is the result, and no
@@ -611,7 +642,7 @@ Notes:
 - **Operator and destructuring sugar (#811), parse-only.** `operatorTerm` (Wave 2) and `pattern`
   destructuring in `lambdaTerm`/`letTerm` (Wave 3) have LANDED, alongside the monadic `do`-block
   (Wave 1). All are **parse-only**: the parser desugars each immediately to the existing
-  primitive-application / `let` / `λ` / `cases` forms shown above, with no new `Term` AST node, and
+  primitive-application / `let` / `λ` forms shown above, with no new `Term` AST node, and
   the printer does not re-emit the sugared spelling — a scoped carve-out of §1's round-trip contract
   (parallel to the `ModuleDependency` alias carve-out, §6.4): the grammar describes what the parser
   accepts, not a new printed canonical form.
@@ -739,14 +770,20 @@ localName     ::= segment | '`' nameChars '`'     -- unqualified; qualified unde
 -- parameters are NAMED directly in the signature rather than left as a bare arrow chain, and
 -- parameter/result descriptions move into defDoc as '@param'/'@return' lines (§6.2) instead of
 -- living in the signature itself.
-primitiveSig  ::= ':' [('∀' | 'forall') binderName (',' binderName)* '.']
+primitiveSig  ::= ':' [primitiveHeader]
                   (curriedParam '→')* type [positionAnnotation] [whereClause]
-                                                  -- canonical (#857 D3)
-                | [('∀' | 'forall') binderName (',' binderName)* '.' [schemeConstraints '⇒']]
+                                                  -- canonical (#857 D3); the result
+                                                  -- position is never named or lazy
+                | [primitiveHeader]
                   '(' [primitiveParam (',' primitiveParam)*] ')' ':' type [positionAnnotation]
-                                                  -- the #837 form, still accepted
+                  [whereClause]                   -- the #837 form, still accepted
+primitiveHeader ::= ('∀' | 'forall') binderName (',' binderName)* '.' [schemeConstraints '⇒']
+                                                  -- printed as '∀', and only for a
+                                                  -- polymorphic primitive
 curriedParam  ::= '(' primitiveParam ')' | [lazy] type [positionAnnotation]
-                                                  -- a parameter is named only in parentheses
+                                                  -- a parameter is named only in parentheses;
+                                                  -- an unnamed one parses, but primitive
+                                                  -- validation rejects it
 primitiveParam ::= name ':' [lazy] type [positionAnnotation]
                                                   -- positionAnnotation: §3 (#857); a '@param' or
                                                   -- '@return' line overrides its description
