@@ -65,6 +65,12 @@ cd heads/haskell
 ./bin/update-json-kernel.sh
 ```
 
+`update-json-kernel` does not yet write byte-identical output to `update-json-main`, the canonical Phase 1 writer:
+it infers a different form of `printRegex`'s type in four `print` regex modules
+([#875](https://github.com/CategoricalData/hydra/issues/875)).
+After running it, restore those files as described in
+[troubleshooting](../troubleshooting.md#verify-hydra-sourcessh-reports-a-difference).
+
 ### Export all packages to JSON
 
 ```bash

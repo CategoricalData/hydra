@@ -258,6 +258,17 @@ bin/verify-hydra-sources.sh --flip
 `bin/reprint-hydra-sources.sh` calls the guard and has the same problem.
 `print-hydra-sources.sh` builds its own executable, so it is not affected.
 
+**Four `print` regex modules differ ([#875](https://github.com/CategoricalData/hydra/issues/875))**:
+`update-json-kernel` and `update-json-main` infer different (alias-equivalent) types for `printRegex`,
+so after anything runs `update-json-kernel` (by hand, or `sync-haskell.sh`'s drift reconcile) the guard fails on
+`hydra/core/print/{regex,emacs/regex,pcre/regex,posix/regex}.json`.
+If your change does not touch regex printing, restore `main`'s copies and leave them out of the commit:
+
+```sh
+git checkout origin/main -- dist/json/hydra-kernel/src/main/json/hydra/core/print/regex.json \
+  dist/json/hydra-kernel/src/main/json/hydra/core/print/{emacs,pcre,posix}/regex.json
+```
+
 ## Python issues
 
 ### Naming collisions with reserved words
