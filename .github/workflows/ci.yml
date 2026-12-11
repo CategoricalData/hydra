@@ -419,6 +419,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '11.0.19'
+      # #902: the sync resolves the published hydra-* host jars (hostVersion in hydra.json) through
+      # gradle in the target-driver compile. Concurrent CI runs re-downloading them from Maven
+      # Central drew HTTP 429 (run 48751900076), so cache the downloads (same key as the haskell job,
+      # whose cache this job restores).
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('heads/java/target-driver/build.gradle') }}
+          restore-keys: gradle-
       - uses: actions/cache@v4
         with:
           path: ~/.stack
