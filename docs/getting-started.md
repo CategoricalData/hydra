@@ -18,6 +18,7 @@ There is no CLI to invoke; you are integrating Hydra into your own application.
 
 > **Reference project.** A real downstream consumer lives outside this repo and is a good place to learn from:
 > [HydraPop](https://github.com/CategoricalData/HydraPop) (Java + Python, TinkerPop validation).
+> It currently builds against Hydra 0.17.3, so some names in it differ from the 0.18 examples below.
 
 ---
 
@@ -68,63 +69,95 @@ The `hydra-kernel` jar bundles the kernel JSON modules as a classpath resource (
 can load the kernel without a separate download; see
 [downstream-codegen.md](recipes/downstream-codegen.md).
 
-> Earlier releases (0.13, 0.14) shipped a single rolled-up `hydra-ext` artifact. HydraPop still depends on it
-> at `0.14.1`; that bundle is no longer published in 0.15+. Downstream projects on 0.14 will need to switch to
-> the per-package artifacts when they upgrade.
+> Earlier releases (0.13, 0.14) shipped a single rolled-up `hydra-ext` Java artifact.
+> That bundle is no longer published for Java in 0.15+, and Java artifacts for 0.16 and earlier live under the
+> older `net.fortytwo.hydra` group.
+> Downstream projects on 0.14 will need to switch to the per-package artifacts when they upgrade.
 
 ### Construct a schema and validate a graph
 
-The Java DSL helpers in `hydra.pg.overlay.java.dsl.Graphs` provide a fluent builder for schemas and values:
+The Java DSL helpers in `hydra.pg.overlay.java.dsl.Graphs` provide fluent builders for schemas and graphs,
+and `hydra.pg.validate.Model.validateGraph` checks a graph against a schema.
+This complete program needs only the `hydra-kernel` and `hydra-pg` artifacts:
 
 ```java
-import hydra.core.model.LiteralType;
 import hydra.core.model.Literal;
+import hydra.core.model.LiteralType;
 import hydra.core.overlay.java.dsl.LiteralTypes;
 import hydra.core.overlay.java.dsl.Literals;
-import hydra.pg.overlay.java.dsl.Graphs;
-import hydra.pg.model.GraphSchema;
+import hydra.core.overlay.java.util.Optional;
+import hydra.core.validation.ValidationResult;
+import hydra.pg.error.model.InvalidGraphError;
+import hydra.pg.error.model.InvalidValueError;
 import hydra.pg.model.Graph;
+import hydra.pg.model.GraphSchema;
+import hydra.pg.overlay.java.dsl.Graphs;
 
-GraphSchema<LiteralType> schema = Graphs.graphSchema(
-    java.util.List.of(
-        Graphs.vertexType("Person", LiteralTypes.string())
-            .property("name", LiteralTypes.string())
-            .property("age", LiteralTypes.int32())
-            .build()),
-    java.util.List.of(
-        Graphs.edgeType("knows", LiteralTypes.string(), "Person", "Person")
-            .build()));
+import java.util.Collections;
+import java.util.List;
 
-Graph<Literal> graph = Graphs.graph(
-    java.util.List.of(
-        Graphs.<Literal>vertex("Person", Literals.string("p1"))
-            .property("name", Literals.string("Alice"))
-            .property("age", Literals.int32(30))
-            .build(),
-        Graphs.<Literal>vertex("Person", Literals.string("p2"))
-            .property("name", Literals.string("Bob"))
-            .property("age", Literals.int32(28))
-            .build()),
-    java.util.List.of(
-        Graphs.<Literal>edge("knows", Literals.string("e1"), Literals.string("p1"), Literals.string("p2"))
-            .build()));
+public class ValidateExample {
+    public static void main(String[] args) {
+        // Property types take a key, a type, and whether the property is required.
+        GraphSchema<LiteralType> schema = Graphs.schema(
+            List.of(
+                Graphs.vertexType("Person", LiteralTypes.string())
+                    .property("name", LiteralTypes.string(), true)
+                    .property("age", LiteralTypes.int32(), false)
+                    .build()),
+            List.of(
+                Graphs.edgeType("knows", LiteralTypes.string(), "Person", "Person")
+                    .build()));
+
+        Graph<Literal> graph = Graphs.graph(
+            List.of(
+                Graphs.<Literal>vertex("Person", Literals.string("p1"))
+                    .property("name", Literals.string("Alice"))
+                    .property("age", Literals.int32(30))
+                    .build(),
+                Graphs.<Literal>vertex("Person", Literals.string("p2"))
+                    .property("name", Literals.string("Bob"))
+                    .property("age", Literals.int32(28))
+                    .build()),
+            List.of(
+                Graphs.<Literal>edge("knows", Literals.string("e1"), Literals.string("p1"), Literals.string("p2"))
+                    .build()));
+
+        // The caller supplies the value checker; this one wraps the kernel's literal type check.
+        ValidationResult<InvalidGraphError<Literal>> result = hydra.pg.validate.Model.validateGraph(
+            hydra.pg.validate.Model.defaultPgProfile(),
+            new ValidationResult<>(Collections.emptyList(), Collections.emptyList()),
+            (LiteralType type) -> (Literal value) ->
+                hydra.core.validate.Model.checkLiteral(type, value).isGiven()
+                    ? Optional.given(new InvalidValueError(
+                        hydra.core.print.Model.literalType(type), hydra.core.print.Model.literal(value)))
+                    : Optional.<InvalidValueError>none(),
+            schema,
+            graph);
+
+        System.out.println(result.errors.isEmpty() ? "VALID" : "INVALID: " + result.errors.get(0));
+    }
+}
 ```
 
-Validation uses `hydra.pg.validate.Model.validateGraph`. The `checkValue` callback is supplied by the caller —
-a small adapter that bridges the kernel's typed `InvalidLiteralError` to the stringified `InvalidValueError`
-that `validateGraph` returns in its accumulator. See
-[`demos/src/main/java/hydra/demos/validatepg/ValidateDemo.java`](../demos/src/main/java/hydra/demos/validatepg/ValidateDemo.java)
-for a complete worked example.
-
-For a project that wraps this further into a one-call `Validate.validate(schema, gremlinGraph)` API,
-read [HydraPop's `Validate.java`](https://github.com/CategoricalData/HydraPop/blob/main/src/main/java/net/fortytwo/hydra/hydrapop/Validate.java).
+This prints `VALID`.
+Change Bob's age to `Literals.string("28")` and it prints an `INVALID` result naming vertex `p2` and property `age`.
+The default profile stops at the first error; `result.errors` holds the typed `InvalidGraphError` findings.
 
 ---
 
 ## Python
 
-Hydra publishes one package per Hydra package (`hydra-kernel`, `hydra-python`, `hydra-pg`, `hydra-rdf`)
-to both conda-forge and PyPI.
+Hydra publishes one Python distribution per Hydra package.
+`hydra-kernel`, `hydra-pg`, `hydra-rdf`, and `hydra-python` are on both PyPI and conda-forge;
+`hydra-build` and `hydra-ext` are on PyPI only.
+All of them require Python 3.12 or newer.
+
+### pip
+
+```bash
+pip install hydra-kernel hydra-pg
+```
 
 ### conda
 
@@ -136,52 +169,10 @@ After install, the packages expose `hydra.core.model`, `hydra.pg.model`, `hydra.
 `hydra.pg.validate.model`,
 `hydra.core.print.model`, `hydra.core.error.model`, `hydra.pg.error.model`, etc.
 
-### Local install from the repo
+### Check a literal type
 
-For active development against an unreleased version, work directly in the repo:
-
-```bash
-git clone https://github.com/CategoricalData/hydra
-cd hydra/heads/python
-uv venv --python 3.12
-source .venv/bin/activate
-uv sync
-```
-
-The `pyproject.toml` declares `dist/python/<pkg>/src/main/python` paths under `pytest.ini_options.pythonpath`,
-so once `uv sync` finishes you can import all the kernel modules.
-
-### Construct a schema and validate a graph
-
-[HydraPop](https://github.com/CategoricalData/HydraPop) provides a one-call validation API on top of Hydra-PG.
-It exposes `hydrapop.dsl.pg` for schema construction and `hydrapop.validate.validate(schema, g)` for validation:
-
-```python
-from hydrapop.dsl.pg import edge_type, graph_schema, int32, string, vertex_type
-from hydrapop.validate import validate
-
-schema = graph_schema(
-    vertex_types=[
-        vertex_type("Person", string())
-            .property("name", string())
-            .property("age", int32()),
-    ],
-    edge_types=[
-        edge_type("knows", string(), out_label="Person", in_label="Person"),
-    ],
-)
-
-# `g` is a gremlinpython GraphTraversalSource connected to a Gremlin Server.
-result = validate(schema, g)
-if result.is_valid:
-    print("VALID")
-else:
-    print(result.error)
-```
-
-For low-level access without HydraPop, import the kernel directly. The DSL helpers in
-`hydra.core.overlay.python.dsl.literal_types` and `hydra.core.overlay.python.dsl.literals` provide convenience
-constructors:
+The DSL helpers in `hydra.core.overlay.python.dsl.literal_types` and `hydra.core.overlay.python.dsl.literals`
+provide convenience constructors:
 
 ```python
 from hydra.core.overlay.python.dsl import literal_types, literals
@@ -193,22 +184,101 @@ result = check_literal(literal_types.string(), literals.int32(42))
 assert is_given(result)
 ```
 
+### Construct a schema and validate a graph
+
+There is no fluent builder DSL for property graphs in Python yet, so this example builds the `hydra.pg.model`
+records directly.
+It is the same schema, graph, and validation call as the Java example above:
+
+```python
+from hydra.core.overlay.python.dsl import literal_types as lt, literals as lit
+from hydra.core.overlay.python.dsl.python import NONE_
+from hydra.core.overlay.python.lib import maps
+from hydra.core.overlay.python.lib.optionals import given, is_given
+from hydra.core.overlay.python.util import ConsList
+from hydra.core.validation import ValidationResult
+import hydra.core.print.model as printer
+import hydra.core.validate.model as core_validate
+import hydra.pg.validate.model as pg_validate
+from hydra.pg.error.model import InvalidValueError
+from hydra.pg.model import (Edge, EdgeLabel, EdgeType, Graph, GraphSchema, PropertyKey, PropertyType,
+                            Vertex, VertexLabel, VertexType)
+
+def vertex_type(label, props):
+    return VertexType(VertexLabel(label), lt.string(),
+                      ConsList.of(*[PropertyType(PropertyKey(k), t, required) for k, t, required in props]))
+
+def vertex(label, id_, props):
+    return Vertex(VertexLabel(label), lit.string(id_),
+                  maps.from_list([(PropertyKey(k), v) for k, v in props]))
+
+schema = GraphSchema(
+    maps.from_list([(VertexLabel("Person"),
+                     vertex_type("Person", [("name", lt.string(), True), ("age", lt.int32(), False)]))]),
+    maps.from_list([(EdgeLabel("knows"),
+                     EdgeType(EdgeLabel("knows"), lt.string(), VertexLabel("Person"), VertexLabel("Person"),
+                              ConsList.of()))]))
+
+vertices = [vertex("Person", "p1", [("name", lit.string("Alice")), ("age", lit.int32(30))]),
+            vertex("Person", "p2", [("name", lit.string("Bob")), ("age", lit.int32(28))])]
+edge = Edge(EdgeLabel("knows"), lit.string("e1"), lit.string("p1"), lit.string("p2"), maps.from_list([]))
+graph = Graph(maps.from_list([(v.id, v) for v in vertices]), maps.from_list([(edge.id, edge)]))
+
+# The caller supplies the value checker; this one wraps the kernel's literal type check.
+def check_value(typ, value):
+    if is_given(core_validate.check_literal(typ, value)):
+        return given(InvalidValueError(printer.literal_type(typ), printer.literal(value)))
+    return NONE_
+
+result = pg_validate.validate_graph(pg_validate.default_pg_profile(),
+                                    ValidationResult(ConsList.of(), ConsList.of()),
+                                    check_value, schema, graph)
+print("VALID" if not result.errors else f"INVALID: {result.errors[0]}")
+```
+
+To validate a live TinkerPop graph instead, see [HydraPop](https://github.com/CategoricalData/HydraPop),
+which bridges Gremlin graphs to `hydra.pg.model` in both Java and Python.
+
+### Local install from the repo
+
+For active development against an unreleased version, work directly in the repo.
+The generated Python sources under `dist/python/` are not checked in, so generate them first;
+this needs the [contributor toolchain](contributor-setup.md):
+
+```bash
+git clone https://github.com/CategoricalData/hydra
+cd hydra
+bin/sync-python.sh
+cd heads/python
+uv sync
+```
+
+The `pyproject.toml` declares `dist/python/<pkg>/src/main/python` paths under `pytest.ini_options.pythonpath`,
+so `uv run pytest` from `heads/python` can import all the kernel modules.
+
 ---
 
 ## Haskell
 
-Hydra-Haskell is on Hackage as `hydra`. From a stack project:
+Hydra's Haskell packages are on [Hackage](https://hackage.haskell.org/package/hydra-kernel), one per Hydra package.
+`hydra-kernel` holds the kernel modules (`Hydra.Core.*`); the `hydra` umbrella package re-exports the kernel API
+from a single `Hydra` module and adds the Haskell coder.
+Depend on `hydra-kernel` directly when you import kernel modules by name, as below.
+Hydra's packages are not in Stackage, so a stack project lists them under `extra-deps`;
+the resolver Hydra itself builds with is a known-good choice:
 
 ```yaml
 # stack.yaml
+resolver: lts-24.7
 extra-deps:
-  - hydra-0.18.1
+  - hydra-kernel-0.18.1
 ```
 
 ```yaml
 # package.yaml
 dependencies:
-  - hydra
+  - base
+  - hydra-kernel
 ```
 
 ### Check a literal type
@@ -285,7 +355,9 @@ see the [Scala DSL guide](dsl-guide-scala.md).
 ## Lisp dialects (Clojure, Common Lisp, Emacs Lisp, Scheme)
 
 The four Lisp targets are complete implementations but are not yet published to a package
-registry (e.g. Clojars); consume them from the repository's generated `dist/<dialect>/` trees.
+registry (e.g. Clojars).
+To use one, clone the repository and generate its `dist/<dialect>/` tree (for example with `bin/sync-clojure.sh`),
+which needs the [contributor toolchain](contributor-setup.md); generated trees are not checked in.
 See [packages/hydra-lisp/README.md](../packages/hydra-lisp/README.md) for build and test
 instructions per dialect.
 
@@ -302,7 +374,7 @@ A handful of module names you'll touch most often as a library user:
 | `hydra.core.validate.model` | Validators that return typed errors (e.g. `checkLiteral`, `checkTerm`). |
 | `hydra.core.error.model` | The `InvalidTermError` / `InvalidTypeError` / `InvalidLiteralError` union types. |
 | `hydra.pg.model` | Property-graph schema and value types (`GraphSchema`, `Graph`, `Vertex`, `Edge`). |
-| `hydra.pg.overlay.java.dsl` | Fluent builders for constructing schemas and graphs (Java only at present; Python users typically use HydraPop's `hydrapop.dsl.pg`). |
+| `hydra.pg.overlay.java.dsl` | Fluent builders for constructing schemas and graphs (Java only at present; in Python, construct the `hydra.pg.model` records directly). |
 | `hydra.pg.validate.model` | Property-graph validation against a schema. |
 | `hydra.pg.error.model` | Property-graph validation errors. |
 | `hydra.core.lib.maps`, `hydra.core.lib.lists`, etc. | Stdlib-style helpers, generic over host stdlib. |
