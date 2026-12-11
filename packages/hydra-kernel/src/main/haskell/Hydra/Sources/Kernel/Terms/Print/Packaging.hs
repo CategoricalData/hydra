@@ -593,9 +593,6 @@ typeDefinition = define "typeDefinition" $
       var "headStr", string "\n",
       Serialization.customIndent @@ Serialization.doubleSpace @@
         (Strings.concat $ list [Strings.join (string "\n") (PrintCore.commentLinesOf @@ var "c"), string "\n", var "typeStr"])]) $
-  "withDescDoc" <~ Optionals.match (var "mdesc")
-    (var "declStr")
-    ("d" ~> Strings.concat $ list [Strings.join (string "\n") (docCommentLinesOf @@ var "d"), string "\n", var "declStr"]) $
   withDescribedDefinitionDoc @@ var "mdesc" @@ (Packaging.typeDefinitionMetadata $ var "td") @@ var "declStr"
 
 -- | Show a term definition: 'term name [: <typeScheme>] = <term>', with its doc-comment block
@@ -670,9 +667,6 @@ termDefinition = define "termDefinition" $
        var "headStr",
        string "\n",
        Serialization.customIndent @@ Serialization.doubleSpace @@ (Serialization.printExpr @@ var "blockBodyExpr")]) $
-  "withDescDoc" <~ Optionals.match (var "mdesc")
-    (var "declStr")
-    ("d" ~> Strings.concat $ list [Strings.join (string "\n") (docCommentLinesOf @@ var "d"), string "\n", var "declStr"]) $
   withDescribedDefinitionDoc @@ var "mdesc" @@ (Packaging.termDefinitionMetadata $ var "td") @@ var "declStr"
 
 -- | Leave out none-valued fields in a definition's term-bearing bodies, per the type env (#877).
