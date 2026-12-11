@@ -603,9 +603,11 @@ Notes:
     (`Meters[]`). Both are unambiguous from syntax alone (no schema needed): `[` cannot occur inside
     a name, so there is no collision with qualified variable names.
   - The path forms `Person/firstName` (projection) and `Meters/` (unwrap) are accepted too (#857 R13).
-    Every token of a path abuts, and the name before `/` must be a capitalized type name, so `a/b` stays
-    division. A space after `Meters/` is needed before an argument (`Meters/ x`), since `Meters/x` projects
-    field `x`. Chained paths (`Name/f1/f2`) are rejected for now.
+    Every token of a path abuts, and the name before `/` must be a capitalized type name.
+    Paths therefore never collide with division: `a / b` is division (§3), and the abutting `a/b` is
+    neither a path nor an operator expression.
+    A space after `Meters/` is needed before an argument (`Meters/ x`), since `Meters/x` projects field `x`.
+    Chained paths (`Name/f1/f2`) are rejected for now.
     The printer emits `Person/firstName` and `Meters/` when the type's local name is capitalized (and, for a
     projection, the field name is bare), and the bracket forms `Person[firstName]` and `Meters[]` otherwise.
   - The whitespace rule is load-bearing: `Name{…}` / `Name[…]` (abutting) are sugar; `Name {…}` /
@@ -884,8 +886,12 @@ or an aliased import.
 A body reference to an imported name is written bare (`cos`), fully qualified (`hydra.core.lib.math.cos`),
 or qualified by the import's alias (`m.cos` after `import hydra.core.lib.math as m`).
 A shortened prefix is not an alias: after a bare `import hydra.core.lib.math`, `math.cos` is read as the
-absolute name `math.cos`, which names nothing and fails later as an undefined reference.
+absolute name `math.cos`, not as a reference into the imported module.
+When no module in scope declares that absolute name, and its prefix matches the trailing segment(s) of a
+bare import's module name, parsing fails with
+``math.cos: no binding; did you mean `import hydra.core.lib.math as math`?`` (#884).
 To write `math.cos`, import the module `as math`.
+(If a module named `math` is itself in scope, `math.cos` resolves as an absolute name and is not flagged.)
 
 Every module a file actually depends on gets its own `import` line — bare or aliased — regardless
 of whether any BODY reference to it ends up printed unqualified (§6.4); an import line is never
