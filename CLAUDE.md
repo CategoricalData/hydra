@@ -4,10 +4,10 @@ This document orients an LLM assistant (or human reader) to the Hydra project.
 It provides just enough context to begin working, then links to detailed documentation.
 Prefer consulting linked docs over relying on summaries here.
 
-**Fleet session or outside contributor?** Run `git rev-parse --git-common-dir`.
+**Fleet session or external contributor?** Run `git rev-parse --git-common-dir`.
 If it ends in `hydra.git`, you are a session in the maintainers' fleet (the bare repo plus worktrees layout):
 everything below applies.
-Otherwise you are in an ordinary clone, working for an outside contributor: follow
+Otherwise you are in an ordinary clone, working for an external contributor: follow
 [CONTRIBUTING.md](CONTRIBUTING.md), and skip [Session procedures](#session-procedures),
 [Working with the fleet](#working-with-the-fleet), the hydra-agents rows of
 [Where to look up X](#where-to-look-up-x), and the fleet-only commands `/issues`, `/save` and `/save-and-compact`.

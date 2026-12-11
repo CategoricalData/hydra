@@ -30,14 +30,13 @@ Core expectations:
 
 ## Picking an issue
 
-Issues labelled `good first issue` or `help wanted` are open to outside contributors.
+Issues labelled `good first issue` or `help wanted` are open to external contributors.
 Issues in a later release cycle than the current one are usually safe to take,
 because the maintainers' agents work on the current cycle.
 Comment on the issue before you start, so that nobody else duplicates your work.
 
 You are welcome to open new issues.
-A maintainer triages each one; it becomes part of a release when a maintainer adds it as a sub-issue
-of a release issue (or of one of that issue's sub-issues).
+A maintainer triages each one; it becomes part of a release when a maintainer assigns it a release milestone.
 Until then it is a proposal, whatever its title or body says.
 
 ## Building and testing your change
