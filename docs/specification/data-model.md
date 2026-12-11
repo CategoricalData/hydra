@@ -121,14 +121,14 @@ special-value encoding are in [syntax.md](syntax.md) / [json-format.md](json-for
 
 The homogeneous containers, each with a matching type variant:
 
-- `list<t>` — an ordered, possibly-repeating sequence; every element has type `t`.
-- `set<t>` — an unordered collection of **distinct** elements of type `t`. `t` MUST be comparable
+- `list t` — an ordered, possibly-repeating sequence; every element has type `t`.
+- `set t` — an unordered collection of **distinct** elements of type `t`. `t` MUST be comparable
   ([classes.md](classes.md#comparable-types): no function, effect, or quantified type anywhere inside it,
   looking through named types); a `set` over a non-comparable element type is non-conforming
   ([validation.md](validation.md)).
-- `map<k,v>` — a finite association of keys of type `k` to values of type `v`; keys are distinct. `k`
+- `map k v` — a finite association of keys of type `k` to values of type `v`; keys are distinct. `k`
   MUST be comparable in the same sense. `v` may be any type.
-- `optional<t>` — zero or one element of type `t` (`none`, or one present value).
+- `optional t` — zero or one element of type `t` (`none`, or one present value).
 
 Distinctness of set elements and map keys is by structural equality.
 **[HYDRA-DM-COLLECTION-CANONICAL-ORDER]** Sets and maps iterate in the canonical total order defined in
@@ -139,8 +139,8 @@ order does not conform.
 
 The anonymous (structural) products and sums — anonymous because, unlike §8, they carry no type name:
 
-- `pair<t1,t2>` — the **binary product**: one term of type `t1` and one of type `t2`.
-- `either<t1,t2>` — the **binary sum**: exactly one of a `t1` (left) or a `t2` (right), never both and
+- `(t1, t2)` (pair) — the **binary product**: one term of type `t1` and one of type `t2`.
+- `either t1 t2` — the **binary sum**: exactly one of a `t1` (left) or a `t2` (right), never both and
   never neither.
 - `unit` — the **nullary product**: a single value with no components; its type has exactly one
   inhabitant.
@@ -167,8 +167,11 @@ coder or serialization that drops a nominal term's type name does not conform.
 
 - **Records** — type `record` (a named product of fields, each a name and a type); terms `record` and
   `project`. **[HYDRA-DM-RECORD-FIELDS-EXACT]** A `record` term names its type and supplies a term for
-  exactly the type's fields — a missing or extra field is non-conforming. A `project` names the type
-  and a field that must be declared in it.
+  exactly the type's fields — a missing or extra field is non-conforming.
+  (This concerns the term itself. The textual syntax may leave out a field whose value is `none`;
+  a reader with the record type fills it back in, so the parsed term still supplies every field —
+  [syntax.md](syntax.md) §4, #877.)
+  A `project` names the type and a field that must be declared in it.
 - **Unions** — type `union` (a named sum of variants, each a name and a type); terms `inject` and
   `cases`. An `inject` names the type and one declared variant. **[HYDRA-DM-CASES-EXHAUSTIVE]** A `cases`
   term names the type and provides handlers; it must cover every variant of the named union unless it
@@ -186,7 +189,7 @@ term over a name bound to a `union`) is non-conforming ([validation.md](validati
   polymorphism. A type `variable` occurs conformingly only within the scope of a `forall` (or graph
   type binding) that binds it.
 - type-level `application` — application of a type to a type argument.
-- `effect<t>` (type) — the type of an effectful computation producing a `t`; the effect model is
+- `effect t` (type) — the type of an effectful computation producing a `t`; the effect model is
   specified in its own chapter.
 
 Inference is Hindley-Milner over System F: it computes a type scheme — a `forall` over the free type
