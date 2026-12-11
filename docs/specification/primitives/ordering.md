@@ -24,7 +24,7 @@ Usage: `compare x y`
 
 Compare two values of an ordered type.
 Returns `lessThan` if `x` precedes `y`, `greaterThan` if `y` precedes `x`, and `equalTo`
-otherwise (the values of [Comparison](../types/util.md#hydracoreutilcomparison)), under the total order
+otherwise (the values of [Comparison](../types/util.md#comparison)), under the total order
 defined for the type `t` in [ordering-and-equality.md](../ordering-and-equality.md).
 `compare x y` is `equalTo` exactly when `hydra.core.lib.equality.equal x y` is `true`.
 Defined for all pairs of values of any type admitted by the `ordering` constraint,
