@@ -19,7 +19,7 @@ or GitHub authoring.
 |------|--------|------------------|
 | **Kernel** | Haskell host (plus system Python for build scripts) | `stack test`, `heads/haskell/bin/sync-haskell.sh` (Phase 1) |
 | **Triad** | Kernel + Java + Python | `/sync-default`, `/bootstrap` default, `/test` default |
-| **Full matrix** | Triad + Scala + Node + four Lisp dialects | `/sync` (all × all), `/bootstrap all`, all 8 host toolchains (TypeScript, the ninth host, syncs as a kernel-only target — no separate toolchain) |
+| **Full matrix** | Triad + Scala + Node + four Lisp dialects | `/sync` (all × all), `/bootstrap all`, `/test all` (Node runs the TypeScript tests) |
 | **Go bud** | Optional Go target | `/sync-go` |
 | **Authoring** | Optional ops tools | Issue/PR interaction, releases |
 
@@ -69,11 +69,23 @@ With this you can edit kernel DSL sources, regenerate the Haskell kernel, and ru
   - macOS / Linux: usually preinstalled; otherwise install from your package manager.
   - Verify: `python3 --version`; for the 3.12+ check, `uv python list` after installing uv.
 
+- **A JDK** (≥ 11, see [Tier 2](#tier-2--triad-haskell--java--python)), with `JAVA_HOME` set, on a fresh clone.
+  The generated Haskell kernel under `dist/haskell/` is not checked in, and `bin/sync.sh` seeds it from the
+  checked-in `dist/json/` using the published Java host before anything Haskell can compile.
+
 ### Test it
+
+On a fresh clone, generate `dist/haskell/` first; this also builds the Haskell head and runs `stack test`:
+
+```bash
+(cd heads/haskell && stack setup --install-ghc)   # one-time; downloads GHC 9.10.2 if absent (~700 MB)
+bin/sync.sh --hosts haskell --targets haskell     # seeds dist/haskell/, builds, runs the kernel tests
+```
+
+After that, you can iterate directly in the Haskell head:
 
 ```bash
 cd heads/haskell
-stack setup --install-ghc      # one-time; downloads GHC 9.10.2 if absent (~700 MB)
 stack build hydra:lib          # first run also compiles Hackage dependencies (~5 GB on disk total, ~20 min)
 stack test                     # full kernel test suite, once the library compiles
 ```
@@ -128,8 +140,9 @@ Python 3 from Tier 1 covers both pipeline helpers and the Python target itself; 
 ./bin/sync-default.sh
 ```
 
-This regenerates the Haskell, Java, and Python distributions and runs the Haskell test suite.
-Target-language tests run via `./bin/test.sh` (default scope is the triad).
+This regenerates the Java and Python distributions; it does not run any test suite.
+Target-language tests run via `./bin/test.sh`, whose default scope is Java and Python
+(Haskell is opt-in: `./bin/test.sh haskell,java,python`).
 
 ## Tier 3 — Full matrix (8 host toolchains; 9 fully-hosting languages)
 
@@ -200,7 +213,7 @@ Required for `/sync` with `--hosts all --targets all`, `/bootstrap all`, and iss
 
 ```bash
 ./bin/sync.sh --hosts all --targets all
-./bin/test.sh haskell,java,python,scala,clojure,common-lisp,emacs-lisp,scheme
+./bin/test.sh all
 ```
 
 The full matrix takes much longer than the triad — the issue #409 discussion estimates ~64× longer
