@@ -182,7 +182,10 @@ Two tools enforce and support the dual-edit rule, one per direction:
   module — only writes the file if that second print is identical to the first (a genuine
   print → parse → print fixpoint), so a printer/parser mismatch is reported and left unwritten
   rather than silently corrupting the committed `.hydra` corpus. Run it after any DSL-side edit,
-  before committing, and include its output in the same commit:
+  before syncing and before committing, and include its output in the same commit.
+  The order matters for syncing: `sync-haskell.sh` exports the kernel from the `.hydra` files, not the DSL.
+  A stale `.hydra` therefore rewrites the module's JSON from the old code, and verify-json-kernel then
+  reports drift against the DSL and falls back to a full-kernel reconcile:
   ```sh
   heads/haskell/bin/print-hydra-sources.sh hydra.core.parse.packaging
   ```
