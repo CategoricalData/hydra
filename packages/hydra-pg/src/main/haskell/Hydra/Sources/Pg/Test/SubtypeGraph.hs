@@ -18,6 +18,7 @@ import qualified Hydra.Core.Dsl.Lib.Logic                         as Logic
 import qualified Hydra.Core.Dsl.Lib.Lists                         as Lists
 import qualified Hydra.Core.Dsl.Lib.Literals                      as Literals
 import qualified Hydra.Core.Dsl.Lib.Maps                          as Maps
+import qualified Hydra.Core.Dsl.Lib.Optionals                      as Optionals
 import qualified Hydra.Core.Dsl.Lib.Strings                       as Strings
 import qualified Hydra.Core.Dsl.Lib.Sets                          as Sets
 import qualified Hydra.Core.Dsl.Paths                             as Paths
@@ -58,7 +59,8 @@ allTests = define "allTests" $
     supergroup "subtypeGraph" [
       helperGroup,
       schemaGroup,
-      conformanceGroup]
+      conformanceGroup,
+      checkedGroup]
 
 nm :: String -> TypedTerm Name
 nm s = Core.name (string s)
@@ -111,14 +113,11 @@ pointTerm x y = Core.termRecord $ Core.record (nm "Point") (list [
   Core.field (nm "y") (int32Term y)])
 
 -- | Data for `lineSchema`: one binding `l = Line{from = Point{1, 2}, to = Point{3, 4}}`. The named types
---   are in boundTypes as well as schemaTypes, because graphToTermGraph reads its schema from boundTypes.
+--   are in schemaTypes, from which graphToTermGraph resolves them (#883).
 lineDataGraph :: TypedTerm Graph
 lineDataGraph = Graph.graph
     (Maps.fromList (list [pair (nm "l") lineTerm]))
-    (Maps.fromList (list [
-      pair (nm "l") (scheme $ Core.typeVariable $ nm "Line"),
-      pair (nm "Point") (scheme pointType),
-      pair (nm "Line") (scheme lineType)]))
+    (Maps.fromList (list [pair (nm "l") (scheme $ Core.typeVariable $ nm "Line")]))
     Maps.empty
     Sets.empty
     Maps.empty
@@ -132,6 +131,12 @@ lineDataGraph = Graph.graph
     lineTerm = Core.termRecord $ Core.record (nm "Line") (list [
       Core.field (nm "from") (pointTerm 1 2),
       Core.field (nm "to") (pointTerm 3 4)])
+
+-- | `Fn = record{f: int32 -> int32}`: a function-typed position, which the derivation does not represent
+fnSchema :: TypedTerm (M.Map Name Type)
+fnSchema = Maps.fromList (list [
+  pair (nm "Fn") (Core.typeRecord $ list [
+    fld "f" (Core.typeFunction $ Core.functionType int32Type int32Type)])])
 
 -- | Build the type graph for a fixture, assuming the build succeeds (a precondition failure here is a
 --   fixture bug, not something under test).
@@ -173,6 +178,35 @@ conformanceGroup = subgroup "conformance (encodeTermGraph conforms to encodeType
         ("l" ~> Logic.not (Maps.member (wrap PG._VertexLabel $ var "l") schemaVertices))
         instanceVertexLabels)
       (Literals.printInt32 $ int32 0),
+    universalCase "line data: every edge's endpoints carry the labels of its edge type"
+      (Literals.printInt32 $ Lists.length $ Lists.filter
+        ("e" ~> Optionals.match
+          (Maps.lookup (wrap PG._EdgeLabel $ unwrap PG._EdgeLabel @@ (project PG._Edge PG._Edge_label @@ var "e")) schemaEdges)
+          true
+          ("et" ~> Logic.not $ Logic.and
+            (Equality.equal
+              (vertexLabelOf $ project PG._Edge PG._Edge_out @@ var "e")
+              (unwrap PG._VertexLabel @@ (project PG._EdgeType PG._EdgeType_out @@ var "et")))
+            (Equality.equal
+              (vertexLabelOf $ project PG._Edge PG._Edge_in @@ var "e")
+              (unwrap PG._VertexLabel @@ (project PG._EdgeType PG._EdgeType_in @@ var "et")))))
+        (Maps.elems instanceEdges))
+      (Literals.printInt32 $ int32 0),
+    universalCase "line data: every plain property key of a vertex is a property type of its vertex type"
+      (Literals.printInt32 $ Lists.length $ Lists.concat $ Lists.map
+        ("v" ~> Lists.filter
+          ("k" ~> Logic.and
+            (Equality.equal (Lists.length $ Strings.splitOn (string "@") (var "k")) (int32 1))
+            (Logic.not $ Lists.member (var "k") $ Optionals.match
+              (Maps.lookup (project PG._Vertex PG._Vertex_label @@ var "v") schemaVertices)
+              (list ([] :: [TypedTerm String]))
+              ("vt" ~> Lists.map
+                ("pt" ~> unwrap PG._PropertyKey @@ (project PG._PropertyType PG._PropertyType_key @@ var "pt"))
+                (project PG._VertexType PG._VertexType_properties @@ var "vt"))))
+          (Lists.map ("pk" ~> unwrap PG._PropertyKey @@ var "pk")
+            (Maps.keys (project PG._Vertex PG._Vertex_properties @@ var "v" :: TypedTerm (M.Map PG.PropertyKey Term)))))
+        (Maps.elems instanceVertices))
+      (Literals.printInt32 $ int32 0),
     universalCase "line data: two edges"
       (Literals.printInt32 $ Lists.length $ Maps.elems instanceEdges)
       (Literals.printInt32 $ int32 2),
@@ -183,6 +217,9 @@ conformanceGroup = subgroup "conformance (encodeTermGraph conforms to encodeType
       (Literals.printInt32 $ int32 0)]
   where
     joinSorted xs = Strings.join (string ",") (Lists.sort xs)
+    -- The label of the instance vertex with the given id; the empty string if there is none.
+    vertexLabelOf vid = Optionals.match (Maps.lookup vid instanceVertices) (string "")
+      ("v" ~> unwrap PG._VertexLabel @@ (project PG._Vertex PG._Vertex_label @@ var "v"))
     termGraph = Eithers.either
       (lambda "e" (Paths.termGraph Maps.empty))
       (lambda "tg" (var "tg"))
@@ -199,6 +236,21 @@ conformanceGroup = subgroup "conformance (encodeTermGraph conforms to encodeType
     schema = SubtypeGraphEncoder.encodeTypeGraph @@ (typeGraphOf lineSchema)
     schemaVertices = (project PG._GraphSchema PG._GraphSchema_vertices @@ schema) :: TypedTerm (M.Map PG.VertexLabel (PG.VertexType Type))
     schemaEdges = (project PG._GraphSchema PG._GraphSchema_edges @@ schema) :: TypedTerm (M.Map PG.EdgeLabel (PG.EdgeType Type))
+
+-- | The fail-fast derivation: a position that is not represented is an error, not a silent omission.
+checkedGroup :: TypedTerm TestGroup
+checkedGroup = subgroup "encodeTypeGraphChecked" [
+    universalCase "a function-typed field is rejected"
+      (verdict fnSchema)
+      (string "left"),
+    universalCase "a schema of records and named references is accepted"
+      (verdict lineSchema)
+      (string "right")]
+  where
+    verdict s = Eithers.either
+      (lambda "e" (string "left"))
+      (lambda "g" (string "right"))
+      (SubtypeGraphEncoder.encodeTypeGraphChecked @@ (typeGraphOf s))
 
 helperGroup :: TypedTerm TestGroup
 helperGroup = subgroup "helpers" [
