@@ -254,6 +254,8 @@ Both scripts:
 
 Use these when you have edited the Java, Python, or Scala DSL sources and need to
 refresh `dist/json/` from them.
+A Python coder edit needs further syncs to reach `dist/python/`; see
+[Propagating a Python coder change](syncing-python.md#propagating-a-python-coder-change-to-distpython).
 
 > See [bin/update-java-json.md](../../bin/update-java-json.md) and
 > [bin/update-python-json.md](../../bin/update-python-json.md) for
