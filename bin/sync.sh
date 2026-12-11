@@ -328,16 +328,14 @@ if [ "$HOST_MODE" != "local" ] \
     # The fast path generates through the Java host (generators.default). When that host has no published version
     # (hostOverrides["java"] = "local"), it is the local build, which compiles the dist/java kernel and coder trees
     # themselves (packages/hydra-java/build.gradle, main source set), so it cannot regenerate them from nothing. A
-    # cold or partial dist/java then takes the normal path, where the Haskell host seeds it (#672).
+    # cold, partial or stale dist/java then takes the normal path, where the Haskell host seeds it (#672). Stale
+    # matters as much as missing: trees generated before a kernel type change build a host that emits the old
+    # constructors, and the run fails in compileJava after minutes of generation.
     if ! python3 "$HYDRA_ROOT/bin/lib/hydra-packages.py" host-version hydra-java >/dev/null 2>&1; then
-        for _pkg in hydra-kernel hydra-haskell hydra-jvm hydra-java hydra-python hydra-scala hydra-lisp \
-                    hydra-typescript hydra-build; do
-            if [ -z "$(find "$HYDRA_ROOT/dist/java/$_pkg/src/main/java" -name '*.java' -print -quit 2>/dev/null)" ]; then
-                echo "dist/java/$_pkg is missing and the Java host is local: not taking the Haskell-free fast path."
-                HASKELL_FREE_FAST_PATH=false
-                break
-            fi
-        done
+        if ! _why="$("$HYDRA_ROOT/bin/lib/check-local-java-host-fresh.sh" --root "$HYDRA_ROOT")"; then
+            echo "$_why and the Java host is local: not taking the Haskell-free fast path."
+            HASKELL_FREE_FAST_PATH=false
+        fi
     fi
 fi
 

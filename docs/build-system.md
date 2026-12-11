@@ -1340,9 +1340,12 @@ target-driver rather than Haskell (see "Seeding `hydra-build`" under [the genuin
 fast path regenerates it like any other package.
 A sync that includes Go also takes the full path, because Go is generated only by the Haskell host
 (`heads/go/bin/assemble-distribution.sh`).
-One cold case still takes the full path: while the Java host is built locally (`hostOverrides["java"]` is
-`"local"`), the fast path requires every `dist/java` kernel and coder tree that build compiles.
-The local build compiles those trees itself, so it cannot regenerate them from nothing; the Haskell host seeds them.
+One more case takes the full path: while the Java host is built locally (`hostOverrides["java"]` is
+`"local"`), the fast path requires every `dist/java` kernel and coder tree that build compiles to exist and to be
+current with its `dist/json` (`bin/lib/check-local-java-host-fresh.sh`, the read-only digest probe).
+The local build compiles those trees itself, so it cannot regenerate them from nothing, and a tree generated before a
+kernel type change builds a host that emits the old constructors; the Haskell host seeds them instead.
+`sync.sh` prints the first missing or stale tree when it declines the fast path for this reason.
 Likewise, `bin/test.sh` and `demos/bootstrapping/bin/bootstrap-all.sh` take the build slot only when Haskell is
 in scope; other work reaches GHC only through `bin/sync.sh`, which decides for itself.
 
