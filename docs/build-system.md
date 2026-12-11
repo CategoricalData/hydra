@@ -204,6 +204,29 @@ print tool regenerates each `.hydra` from its DSL, two safeguards (`bin/guard-hy
   `"textualSources"`). The print and reprint tools skip those modules entirely (the file is restored untouched).
   `hydra-kernel` seeds it with `hydra.core.query` and `hydra.core.test.query`.
 
+**Adding a `.hydra`-only main module** (a module with no DSL definitions at all, such as `hydra.core.testdoc`, #891):
+
+1. Write `packages/<pkg>/src/main/hydra/<path>.hydra`.
+   List the module under `"hydraAuthored"` in the package's `package.json`.
+2. Register the module in the Haskell universe with an empty placeholder, as in
+   `Kernel/Terms/Testdoc.hs`, added to `Terms/All.hs`: the package owns a module only if it is in that universe,
+   and `update-json-main` fails with "modules the package does not own" otherwise.
+3. Nothing else is needed for `verify-json-kernel` and `update-json-kernel` (#867).
+   Like `update-json-main`, they replace each module a package lists in `"textualSources"` with the module
+   parsed from its `.hydra` file before comparing or writing.
+   The placeholder is therefore never compared, and its JSON is written from the `.hydra`.
+
+Two traps follow from the digests, which record a module's hash rather than its source files:
+if any run has already seen the placeholder with no definitions, the kernel JSON digest
+(`dist/json/<pkg>/build/main/digest.json`) and each target's output digest
+(for example `dist/java/<pkg>/build/main/digest.json`) hold the empty module as clean.
+Later syncs then report "Cache hit ... skipping writes" and keep emitting nothing for it.
+Remove that module's entries from both digests (or delete the output digest) and re-export the JSON with
+`heads/haskell/bin/sync-haskell.sh`.
+A Java-only sync takes the Haskell-free fast path (#773) and never re-exports JSON.
+Also, a Java head driver that references the new module's generated class cannot compile until that class exists,
+yet generating the class needs the head to compile: break the cycle once with a local, uncommitted edit of the driver.
+
 On the verify side, `bin/verify-hydra-sources.sh --dsl` lists `.hydra`-only definitions as `hydra-only: N definitions`
 instead of failing, while still failing when a shared definition differs or only the DSL defines something
 (`bin/compare-dist-json-dsl.py`). Fixture tests: `bin/test-guard-hydra-print.sh`, `bin/test-compare-dist-json-dsl.sh`.

@@ -40,6 +40,12 @@ generated artifacts.
    to specific kernel modules while iterating on a single page, e.g.
    `bin/regenerate-spec.sh --module hydra.core.lib.lists`.
 
+   A full run also regenerates the kernel test pages under `docs/specification/tests/` (#891), one per
+   `hydra.core.test.*` module that has an `allTests` group, plus `tests/index.md`.
+   `bin/regenerate-spec.sh --tests` regenerates only those pages, and is what CI runs to check they are current.
+   The pages need `dist/java` and `dist/json` to be current, so run `/sync-java` first after changing a test module
+   or `hydra.core.testdoc`.
+
 3. Inspect the diff. Each regenerated page should show the expected
    changes (new/changed doc strings, signatures, provisions). Surprises
    are usually a sign the sync wasn't run or the kernel change isn't
