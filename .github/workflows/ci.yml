@@ -243,6 +243,16 @@ jobs:
           path: ~/.stack
           key: stack-${{ hashFiles('heads/haskell/stack.yaml', 'heads/haskell/package.yaml') }}
           restore-keys: stack-
+      # The sync compiles the target driver against the published hydra-* jars. Without a cache, every run resolves
+      # them from Maven Central, which answered HTTP 429 when several runs overlapped (runs 48751900076, 48786668547).
+      # Same key as the cold-clone job, so this job restores the jars that job already fetched.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('heads/java/target-driver/build.gradle') }}
+          restore-keys: gradle-
       # Regenerate dist/json/ from DSL sources (Phase 1, batch mode)
       # and dist/<lang>/ for every target from the JSON (Phase 2,
       # per-package). Any drift from the committed dist/json/ or
