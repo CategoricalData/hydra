@@ -153,10 +153,42 @@ def _is_lib_def_or_registry_file(p_slash):
     return m is not None
 
 
+def _replace_in_string_literals(s, prefix, new):
+    """Replace every occurrence of prefix that lies inside a double-quoted string literal.
+
+    Lines are scanned independently (generated string literals never span lines), so a stray quote can only
+    misjudge its own line.
+    """
+    out_lines = []
+    for line in s.split("\n"):
+        parts = []
+        in_str = False
+        i = 0
+        n = len(line)
+        while i < n:
+            c = line[i]
+            if in_str and c == "\\" and i + 1 < n:
+                parts.append(line[i:i + 2])
+                i += 2
+            elif c == '"':
+                in_str = not in_str
+                parts.append(c)
+                i += 1
+            elif in_str and line.startswith(prefix, i):
+                parts.append(new)
+                i += len(prefix)
+            else:
+                parts.append(c)
+                i += 1
+        out_lines.append("".join(parts))
+    return "\n".join(out_lines)
+
+
 def _redirect_dotted(s, lang_seg, subs):
-    """Dotted-language redirect (python/scala/clojure), protecting quoted primitive-NAME strings."""
+    """Dotted-language redirect (python/scala/clojure), protecting library names inside string literals."""
     sentinel = "@@HYDRA_LIB_NAME@@"  # improbable token; never appears in generated source
-    out = s.replace('"hydra.core.lib.', '"' + sentinel)
+    # A name anywhere inside a string literal is data, not a code reference (e.g. an expected error message).
+    out = _replace_in_string_literals(s, "hydra.core.lib.", sentinel)
     for sub in subs:
         old = "hydra.core.lib." + sub
         new = "hydra.core." + lang_seg + ".lib." + sub
