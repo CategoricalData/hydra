@@ -4,8 +4,9 @@ This package contains the **Python coder DSL sources**: Python modules that desc
 how to translate Hydra modules into Python source code. The runnable Python head
 (hand-written primitives, DSL runtime, pyproject.toml, test runner) lives in
 [`heads/python/`](https://github.com/CategoricalData/hydra/tree/main/heads/python).
-The generated Python kernel lives in
-[`dist/python/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/dist/python/hydra-kernel).
+The generated Python kernel lives in `dist/python/hydra-kernel/`,
+which is not checked in;
+`bin/sync-python.sh` generates it (see [Phase 2](#phase-2-regenerate-distpython-from-the-json)).
 
 Hydra is a type-aware data transformation toolkit which aims to be highly flexible and portable.
 It has its roots in graph databases and type theory, and provides APIs in Haskell, Java, Python, Scala, TypeScript, and Lisp.
@@ -134,7 +135,7 @@ Hydra's Python code is split across three locations
   — bootstrap layer above the kernel (`bootstrap.py`, `generation.py`, the `hydra.python` coder
   package). `pyproject.toml` lives in `heads/python/`.
 
-- **Generated Python kernel** ([`dist/python/hydra-kernel/src/main/python/`](https://github.com/CategoricalData/hydra/tree/main/dist/python/hydra-kernel/src/main/python))
+- **Generated Python kernel** (`dist/python/hydra-kernel/src/main/python/`)
   - `hydra/core/model.py` — core types (Term, Type, Literal, ...)
   - `hydra/core/graph.py`, `hydra/core/packaging.py` — graph and packaging structures
   - `hydra/core/coders.py` — type adapters and coder framework

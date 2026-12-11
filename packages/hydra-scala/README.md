@@ -97,7 +97,7 @@ In 0.15, Hydra's Scala code is split across three locations
     ([`overlay/scala/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/overlay/scala/hydra-kernel),
     namespace `hydra.core.overlay.scala.*`, #434/#501) and are copied into `dist/scala/` at assemble time
 
-- **Generated Scala kernel** ([`dist/scala/hydra-kernel/src/main/scala/`](https://github.com/CategoricalData/hydra/tree/main/dist/scala/hydra-kernel/src/main/scala))
+- **Generated Scala kernel** (`dist/scala/hydra-kernel/src/main/scala/`; generated, not checked in)
   - `hydra/core/model.scala`, `hydra/core/graph.scala`, `hydra/core/packaging.scala`, ... — generated kernel modules
 
 ## Design notes

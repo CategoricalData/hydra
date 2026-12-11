@@ -42,15 +42,15 @@ for the full picture.
   - `Generation.hs` / `ExtGeneration.hs` / `Haskell/Generation.hs` — code-generation drivers
   - `Minimal.hs`, `Tools/` — runtime helpers
 
-- **Generated Haskell kernel** ([`dist/haskell/hydra-kernel/src/main/haskell/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-kernel/src/main/haskell))
+- **Generated Haskell kernel** (`dist/haskell/hydra-kernel/src/main/haskell/`; generated, not checked in)
   - `Hydra/Core/Model.hs`, `Hydra/Core/Graph.hs`, etc. — generated from the kernel DSL sources
 
-- **Generated coder output** — per-package directories under `dist/haskell/`
-  - [`dist/haskell/hydra-haskell/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-haskell/src/main/haskell) — Haskell coder
-  - [`dist/haskell/hydra-java/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-java/src/main/haskell), [`hydra-python/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-python/src/main/haskell), [`hydra-scala/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-scala/src/main/haskell), [`hydra-lisp/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-lisp/src/main/haskell) — per-target coders
-  - [`dist/haskell/hydra-pg/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-pg/src/main/haskell), [`hydra-rdf/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-rdf/src/main/haskell) — domain coders (property graphs, RDF/SHACL)
-  - [`dist/haskell/hydra-ext/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-ext/src/main/haskell) — long-tail coders (Avro, Protobuf, GraphQL, Cpp, Csharp, Go, Rust, Yaml, ...)
-  - [`dist/haskell/hydra-coq/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-coq/src/main/haskell), [`hydra-typescript/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-typescript/src/main/haskell), [`hydra-wasm/`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-wasm/src/main/haskell) — additional targets
+- **Generated coder output** — per-package directories under `dist/haskell/` (generated, not checked in)
+  - `dist/haskell/hydra-haskell/` — Haskell coder
+  - `dist/haskell/hydra-java/`, `hydra-python/`, `hydra-scala/`, `hydra-lisp/` — per-target coders
+  - `dist/haskell/hydra-pg/`, `hydra-rdf/` — domain coders (property graphs, RDF/SHACL)
+  - `dist/haskell/hydra-ext/` — long-tail coders (Avro, Protobuf, GraphQL, Cpp, Csharp, Go, Rust, Yaml, ...)
+  - `dist/haskell/hydra-coq/`, `hydra-typescript/`, `hydra-wasm/` — additional targets
 
 The Haskell head is the **bootstrapping implementation**: the DSL sources in `packages/`
 are compiled through it to generate code for Java, Python, Scala, Lisp, and other languages.
@@ -94,7 +94,7 @@ Haskell is Hydra's **bootstrapping language**, and the runnable head lives in
 - **Primitive registration**:
   [`Libraries.hs`](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Libraries.hs)
 - **Generated Haskell kernel**:
-  [`dist/haskell/hydra-kernel/src/main/haskell`](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-kernel/src/main/haskell)
+  `dist/haskell/hydra-kernel/src/main/haskell`
 
 The DSL sources are also used to generate Java, Python, Scala, Lisp, and other
 implementations, ensuring parity across each Hydra language variant.
@@ -234,9 +234,9 @@ Some of the fundamental types in Hydra are:
 These are defined in
 [Hydra/Sources/Kernel/Types](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel/src/main/haskell/Hydra/Sources/Kernel/Types)
 and code-generated into
-[`Hydra.Core.Model`](https://github.com/CategoricalData/hydra/blob/main/dist/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Model.hs),
-[`Hydra.Core.Graph`](https://github.com/CategoricalData/hydra/blob/main/dist/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Graph.hs), and
-[`Hydra.Core.Packaging`](https://github.com/CategoricalData/hydra/blob/main/dist/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Packaging.hs).
+`Hydra.Core.Model`,
+`Hydra.Core.Graph`, and
+`Hydra.Core.Packaging`.
 
 See [Concepts](https://github.com/CategoricalData/hydra/wiki/Concepts) for detailed explanations.
 
@@ -305,7 +305,7 @@ safeFn = lambda "x" (Strings.toUpper (var "x"))  -- Type-checked at compile time
 ```
 
 **Library DSLs**
-([Hydra/Core/Dsl/Lib](https://github.com/CategoricalData/hydra/tree/main/dist/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Dsl/Lib)) -
+(`dist/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Dsl/Lib/`) -
 Wrappers for primitive functions:
 ```haskell
 import Hydra.Core.Dsl.Lib.Lists as Lists

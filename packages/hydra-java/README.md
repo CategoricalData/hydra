@@ -153,7 +153,7 @@ Hydra's Java code is split across three locations
     from the Java DSL sources in this package (see [Generate Java code](#generate-java-code))
   - `hydra/json/` — JSON I/O glue
 
-- **Generated Java kernel** ([`dist/java/hydra-kernel/src/main/java/`](https://github.com/CategoricalData/hydra/tree/main/dist/java/hydra-kernel/src/main/java))
+- **Generated Java kernel** (`dist/java/hydra-kernel/src/main/java/`; generated, not checked in)
   — code-generated from the kernel DSL sources
   - type modules become packages with one class per type:
     `hydra/core/model/`, `hydra/core/graph/`, `hydra/core/packaging/`, `hydra/core/coders/`, `hydra/core/typing/`, ...
@@ -287,9 +287,9 @@ public class Vertex<V> {
 ```
 
 See
-[Vertex.java](https://github.com/CategoricalData/hydra/blob/main/dist/java/hydra-kernel/src/main/java/hydra/pg/model/Vertex.java)
+`hydra/pg/model/Vertex.java` (generated into `dist/java/hydra-pg/`)
 for the complete class, as well as the `Vertex` type in
-[Pg/Model.hs](https://github.com/CategoricalData/hydra/blob/main/dist/haskell/hydra-pg/src/main/haskell/Hydra/Pg/Model.hs)
+`Hydra/Pg/Model.hs` (generated into `dist/haskell/hydra-pg/`)
 for comparison.
 Both files were generated from the property graph model defined
 [here](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Model.hs).
@@ -367,16 +367,16 @@ public abstract class Element<V> {
 ```
 
 See
-[Element.java](https://github.com/CategoricalData/hydra/blob/main/dist/java/hydra-kernel/src/main/java/hydra/pg/model/Element.java)
+`hydra/pg/model/Element.java` (generated into `dist/java/hydra-pg/`)
 for the complete class.
 The `Visitor` class is for pattern matching over the alternatives,
 and `PartialVisitor` is a convenient extension which allows supplying a default value
 for alternatives not matched explicitly.
 
 The
-[Rewriting](https://github.com/CategoricalData/hydra/blob/main/dist/java/hydra-kernel/src/main/java/hydra/rewriting/Rewriting.java)
+`hydra.core.Rewriting`
 and
-[Reduction](https://github.com/CategoricalData/hydra/blob/main/dist/java/hydra-kernel/src/main/java/hydra/reduction/Reduction.java)
+`hydra.core.Reduction`
 classes are good examples of pattern matching in action, and there are simpler examples in
 [VisitorTest.java](https://github.com/CategoricalData/hydra/blob/main/heads/java/src/test/java/hydra/VisitorTest.java).
 
