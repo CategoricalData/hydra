@@ -756,7 +756,10 @@ aliased, not the syntax of an import line). Produced and consumed by the
 module        ::= moduleDoc? moduleHeader importDecl* definition*
                                                   -- the printer opens every module with the
                                                   -- comment line '# hydra-syntax: 2' (#857 R11),
-                                                  -- naming the syntax version it was written in
+                                                  -- naming the syntax version it was written in,
+                                                  -- before the moduleDoc; it is an ordinary '#'
+                                                  -- comment, which the parser skips and does
+                                                  -- not check
 
 moduleHeader  ::= 'module' moduleName
 moduleName    ::= name                          -- dotted; read greedily per §2.4
@@ -839,22 +842,27 @@ A `@seeAlso` line's payload is one of `type <Name>`, `term <name>`,
 `type-expr <text>`, naming the kind of thing referenced. Order among the `@key` lines themselves
 is not semantically significant, but the printer's fixed order keeps output deterministic.
 
-A `primitive` definition's `defDoc` additionally admits two more `@key` lines, appearing after the
-five above: `@param <name>: <description>` (one per named parameter, in signature order; 439
-occurrences across the kernel) and `@return <description>` (11 occurrences) (#837 card 87). Each
-attaches its description to the matching `primitiveParam`/result in `primitiveSig` (§6.1) rather
-than to the signature text itself — unlike the five module/definition-level keys above, `@param`/
-`@return` are primitive-only. For example:
+A `primitive` definition's `defDoc` additionally admits two more `@key` lines:
+`@param <name>: <description>` (one per described named parameter, in signature order) and
+`@return <description>` (#837 card 87). Each attaches its description to the matching named parameter
+or the result in `primitiveSig` (§6.1) rather than to the signature text itself — unlike the
+module/definition-level keys above, `@param`/`@return` are primitive-only.
+Like every `@key` line, they are recognized only in a section that starts with a `@key` line, so a
+blank `##` line must separate them from the description; without it they read as description text.
+The printer emits them as the block's last section, after a blank `##` line.
+For example:
 
 ```
 ## Test whether a character is alphabetic.
+##
 ## @param char: the character to test, as a Unicode code point
 ## @return true if the character is alphabetic
-primitive isAlpha (char: int32) : boolean
+primitive isAlpha : (char: int32) → boolean
 ```
 
-A polymorphic primitive prints its `∀` header directly before the parameter list, e.g.
-`primitive ifElse ∀x.(p: boolean, t: lazy x, f: lazy x) : x`.
+A polymorphic primitive prints its `∀` header after the colon and its constraints as a trailing `where`
+clause, e.g. `primitive ifElse : ∀x. (p: boolean) → (t: lazy x) → (f: lazy x) → x` and
+`primitive compare : ∀x. (x: x) → (y: x) → Comparison where ordering x`.
 
 Record and union fields (§3) carry only a description: one or more `##` lines directly above the
 field, joined with newlines, so a bare `##` line is a paragraph break, as in a definition's
@@ -915,6 +923,16 @@ declared-name set (supplied to the parser by its caller; see `hydra.core.parse.p
 the file's own import list. An unresolved or ambiguous bare name (declared by zero or more than
 one of the file's own imports) is a hard parse error — the parser never guesses.
 
+When the reader also has a type environment (`parseModuleWithTypes`, which `parseModules` uses; §6.5),
+a module is read in this order:
+the text is parsed, and each one-field record over one of the module's own union types becomes an injection;
+each `T{x}` over a wrapper type becomes `wrap(T){x}` (§3, #887);
+bare names are resolved;
+each one-field record over an imported union type becomes an injection;
+and omitted optional record fields are filled with `none` (§4, #877).
+Because the wrapper correction comes before name resolution, the wrapped variable is resolved like any other
+bare name.
+
 This specification states the *syntax* an import line may take (§6.3) and the fact that a body
 reference may be qualified or bare; the collision-resolution and bareness-decision algorithms
 themselves are implementation details of the printer/parser pair, not part of the grammar.
@@ -931,13 +949,26 @@ and `hydra.core.lib.*` is sourced textually like every other kernel module.
 To read several such files back into modules, use `hydra.core.parse.packaging.parseModules(depModules, sources)`,
 the multi-file entry point (see [downstream-codegen.md](../recipes/downstream-codegen.md)).
 
+**Two-stage name resolution (#842, #887).** `parseModules` reads its sources in two stages.
+It first parses every source without resolving names, which is enough to learn the names each file declares.
+It then parses each source again, against a universe and a type environment built from the dependency modules
+together with the stage-one modules.
+So a bare reference in one file may name a definition that exists only in another file of the same call,
+just as it may name one in a dependency module, and the type-directed steps of §3 and §4 (wrapper and
+injection correction, filling in omitted optional fields) see the types of every file.
+A module name that occurs twice across the sources, or that also names a dependency module, is an error.
+Errors are prefixed with the path of the source they occur in.
+The kernel's build loads all of its textually sourced modules with a single `parseModules` call, which is why a
+definition that exists only in `.hydra` (with no Haskell DSL copy) is visible to every other `.hydra` file.
+
 ### Notes
 
 - Reserved words: `module`, `import`, `as`, `from`, `type`, `term`, `primitive`, `impure`,
   `partial` are reserved globally (§2.7), not only at their own syntactic position, so that a
   definition's trailing type or term cannot swallow the next definition's keyword as an argument.
-- `impure`/`partial` default to absent, meaning pure and total respectively; both prefix keywords
-  are printed only when `false`, and `impure` precedes `partial` when both are present.
+- `impure`/`partial` default to absent, meaning pure and total respectively; each prefix keyword
+  is printed only for a primitive that is impure or partial, and `impure` precedes `partial` when both are
+  present.
 - A `term` definition's `: termSignature` ascription is the term-signature notation of §3
   (`∀` header, `lazy` parameters), not a plain `type`; a `type` definition's own `=` right-hand
   side is always a `typeScheme`, never a `termSignature`. A `primitive` definition uses its own
@@ -986,7 +1017,7 @@ the multi-file entry point (see [downstream-codegen.md](../recipes/downstream-co
   separate annotation path). For a `term`, any OTHER annotation keys alongside `description` are
   left in a (still-present) trailing `@{...}` suffix; only `description` is hoisted (e.g. `term
   charAt = impl@{availableSince = "0.17.6"}`). The parser still accepts a trailing
-  `@{description=...}` on a definition body as general annotation syntax (§13) — that acceptance
+  `@{description=...}` on a definition body as general annotation syntax (§3) — that acceptance
   is not removed, only never produced by the canonical printer. The parser reconstructs
   `EntityMetadata` from a leading `##` block
   (§6.2) for the module header and every `type`/`term`/`primitive` definition, storing it on the
