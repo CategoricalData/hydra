@@ -145,7 +145,7 @@ The backticked form admits any name, including names that cannot be written bare
 
 **The general escaping rule: the natural structural reading always wins,
 and a name is backtick-escaped exactly when its bare spelling would interfere with that reading.**
-`λv:t0.body` binds `v` of type `t0` in `body`, with no marks.
+`λv:t0. body` binds `v` of type `t0` in `body`, with no marks.
 The interference cases, and therefore the situations in which the canonical printer escapes a name, are:
 
 1. the name contains characters outside the bare alphabet;
@@ -577,7 +577,7 @@ Notes:
   remain valid — this is additive sugar.
   - `Name sugarFields` (e.g. `Person{firstName = "Alice", age = 30:int32}`) is **record**
     construction; a bare field `contactInfo` abbreviates `contactInfo = unit`.
-    A field whose type is `optional<…>` may be left out: when the reader has the record type in its
+    A field whose type is `optional T` may be left out: when the reader has the record type in its
     type environment (the module's own types, or the universe passed to the module parser), it fills
     each missing optional field with `none`, as the JSON format does
     ([json-format.md § Optional fields](json-format.md#optional-fields)).
@@ -669,14 +669,22 @@ and confirmed by the cross-host formatting tests.
   after a parenthesized keyword argument annotates the whole application. Collections carry their head:
   `set{…}`, `map{…}` (R7); an annotation map is the exception and stays headless, `x@{k = v}`.
 - Canonical spacing: a single space around `:=`, `=`, `→`, and between adjacent
-  applications (`f x`); a space after `,` everywhere, including inside a `λ`/`Λ`/`∀`
+  applications (`f x`); a space after `,` everywhere, including inside a `λ`/`Λ`/`∀`/`forall`
   binder list (`λa, b.`, `Λa, b.`, `∀x, y.`); no space after `λ`/`Λ`/`∀` before the first
-  binder, or after the final binder's `.` before the body (`λa, b.body`); no space
-  around `:`, `.`, `@`, `⟨⟩`, or inside brackets, except the space after `,` noted above.
+  binder (`forall` is a word and is followed by one space); one space after the final binder's
+  `.` before the body (`λa, b. a`, `Λt. x`, `∀x. list x`, `forall a. a`).
+  A `:` has no space around it in a lambda domain (`λa:int32. a`), a literal suffix (`42:int32`) and
+  a binding's ascription (`x:(∀t. t) := …`), and is followed by one space in a type field
+  (`record{name: string}`), a named primitive parameter (`(x: int32)`), and a definition's
+  signature (`primitive not : (p: boolean) → boolean`).
+  There is no space around `.` in a qualified name, around `⟨⟩`, or inside brackets, except
+  the space after `,` noted above.
+  An annotation abuts what it annotates (`x@{k = v}`), except a parameter or result annotation in a
+  signature, which follows a space (`int32 @{description = "the input"} → string`; §3).
 
   `=` is spaced everywhere a field/entry separator can occur — record and injection
-  fields (`Person{age = 30:int32}`), map entries and `cases` branches (`cases(T){a = x,
-  `_` = y}`), and annotation maps (`x@{tag = "t"}`) are all written the same way.
+  fields (`Person{age = 30:int32}`), map entries and `cases` branches (`cases(T){a x = x,
+  _ = y}`), and annotation maps (`x@{tag = "t"}`) are all written the same way.
 - **Layout.** The module printer aims for a 120-column budget
   (`hydra.core.serialization.maxLineWidth`).
   A `term` definition whose body does not fit after `term name =` breaks after `=` and
@@ -698,15 +706,20 @@ and confirmed by the cross-host formatting tests.
   one of the three interference cases of §2.4 holds.
 - **[HYDRA-SYN-CANONICAL-NOMINAL-SUGAR]** The canonical printer emits the nominal sugar (#809), not
   the keyword wrapper, for record (`Name{…}`), injection (`Name{…}`), projection (`Name/field`, or
-  `Name[field]` when the path form does not apply; see §3), and unwrap (`Name/`, or `Name[]`). Record/injection fields print `name = term`, with a unit-valued field
-  abbreviated bareword `name`. Wrap prints `Name{term}` except when the wrapped body is a bare
+  `Name[field]` when the path form does not apply; see §3), and unwrap (`Name/`, or `Name[]`).
+  Record/injection fields print `name = term`, with a unit-valued field abbreviated bareword `name`
+  (backticked when it is a reserved word; §2.7). Wrap prints `Name{term}` except when the wrapped body is a bare
   variable, which would reparse as a one-field record; that single case prints the keyword form
   `wrap(Name){x}`. Because injection is distinguished from a one-field record only by the schema,
   round-tripping an injection through `print → parse` reproduces the injection only when the reader
   has the same type environment; parsed without a schema, the printed `Name{field}` reads back as a
   one-field record (the canonical string is identical either way).
+- **[HYDRA-SYN-CANONICAL-CASE]** A `cases` term applied to an argument prints as `case Name x {…}`, and an
+  unapplied one as `cases(Name){…}` (#857 R3).
+  A branch whose handler is a lambda with no domain type and no annotation prints with the lambda's first
+  binder in its label (`meters m = m`, #857 R4); the default branch prints last, as a bare `_ = t`.
 - **[HYDRA-SYN-CANONICAL-OMIT-NONE-FIELDS]** The module printer, given a type environment, leaves out
-  a record field whose value is a bare `none` when the field's type is `optional<T>` for a `T` that
+  a record field whose value is a bare `none` when the field's type is `optional T` for a `T` that
   is not itself optional (the fields the JSON format omits). A `none` with an annotation is kept, and
   so are empty lists, sets and maps. The reader fills the omitted fields back in, so the compact form
   round-trips against the same type environment. The full form, which prints every field, is also
