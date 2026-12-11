@@ -1,5 +1,10 @@
 ># hydra-syntax: 2
-#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
+#^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.definition.comment.hydra
+# ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#  ^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra keyword.other.directive.hydra
+#              ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.separator.key-value.hydra
+#               ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#                ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra constant.numeric.integer.hydra
 >## Primitives in the hydra.core.lib.ordering module.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -116,9 +121,9 @@
 #                                                    ^ source.hydra
 #                                                     ^^^^^ source.hydra keyword.control.hydra
 #                                                          ^ source.hydra
-#                                                           ^^^^^^^^ source.hydra variable.other.hydra
+#                                                           ^^^^^^^^ source.hydra support.class.hydra
 #                                                                   ^ source.hydra
-#                                                                    ^ source.hydra variable.other.hydra
+#                                                                    ^ source.hydra variable.parameter.type.hydra
 >
 >## Check whether the first value is greater than the second.
 #^^ source.hydra comment.block.documentation.hydra
@@ -191,9 +196,9 @@
 #                                            ^ source.hydra
 #                                             ^^^^^ source.hydra keyword.control.hydra
 #                                                  ^ source.hydra
-#                                                   ^^^^^^^^ source.hydra variable.other.hydra
+#                                                   ^^^^^^^^ source.hydra support.class.hydra
 #                                                           ^ source.hydra
-#                                                            ^ source.hydra variable.other.hydra
+#                                                            ^ source.hydra variable.parameter.type.hydra
 >
 >## Check whether the first value is greater than or equal to the second.
 #^^ source.hydra comment.block.documentation.hydra
@@ -266,9 +271,9 @@
 #                                             ^ source.hydra
 #                                              ^^^^^ source.hydra keyword.control.hydra
 #                                                   ^ source.hydra
-#                                                    ^^^^^^^^ source.hydra variable.other.hydra
+#                                                    ^^^^^^^^ source.hydra support.class.hydra
 #                                                            ^ source.hydra
-#                                                             ^ source.hydra variable.other.hydra
+#                                                             ^ source.hydra variable.parameter.type.hydra
 >
 >## Check whether the first value is less than the second.
 #^^ source.hydra comment.block.documentation.hydra
@@ -341,9 +346,9 @@
 #                                            ^ source.hydra
 #                                             ^^^^^ source.hydra keyword.control.hydra
 #                                                  ^ source.hydra
-#                                                   ^^^^^^^^ source.hydra variable.other.hydra
+#                                                   ^^^^^^^^ source.hydra support.class.hydra
 #                                                           ^ source.hydra
-#                                                            ^ source.hydra variable.other.hydra
+#                                                            ^ source.hydra variable.parameter.type.hydra
 >
 >## Check whether the first value is less than or equal to the second.
 #^^ source.hydra comment.block.documentation.hydra
@@ -416,9 +421,9 @@
 #                                             ^ source.hydra
 #                                              ^^^^^ source.hydra keyword.control.hydra
 #                                                   ^ source.hydra
-#                                                    ^^^^^^^^ source.hydra variable.other.hydra
+#                                                    ^^^^^^^^ source.hydra support.class.hydra
 #                                                            ^ source.hydra
-#                                                             ^ source.hydra variable.other.hydra
+#                                                             ^ source.hydra variable.parameter.type.hydra
 >
 >## Return the maximum of two values.
 #^^ source.hydra comment.block.documentation.hydra
@@ -491,9 +496,9 @@
 #                                       ^ source.hydra
 #                                        ^^^^^ source.hydra keyword.control.hydra
 #                                             ^ source.hydra
-#                                              ^^^^^^^^ source.hydra variable.other.hydra
+#                                              ^^^^^^^^ source.hydra support.class.hydra
 #                                                      ^ source.hydra
-#                                                       ^ source.hydra variable.other.member.hydra
+#                                                       ^ source.hydra variable.parameter.type.hydra
 #                                                        ^ source.hydra
 #                                                         ^ source.hydra keyword.operator.equals.hydra
 #                                                          ^ source.hydra
@@ -587,9 +592,9 @@
 #                                       ^ source.hydra
 #                                        ^^^^^ source.hydra keyword.control.hydra
 #                                             ^ source.hydra
-#                                              ^^^^^^^^ source.hydra variable.other.hydra
+#                                              ^^^^^^^^ source.hydra support.class.hydra
 #                                                      ^ source.hydra
-#                                                       ^ source.hydra variable.other.member.hydra
+#                                                       ^ source.hydra variable.parameter.type.hydra
 #                                                        ^ source.hydra
 #                                                         ^ source.hydra keyword.operator.equals.hydra
 #                                                          ^ source.hydra

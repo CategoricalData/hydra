@@ -1,5 +1,10 @@
 ># hydra-syntax: 2
-#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
+#^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.definition.comment.hydra
+# ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#  ^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra keyword.other.directive.hydra
+#              ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.separator.key-value.hydra
+#               ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#                ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra constant.numeric.integer.hydra
 >## Canonical printer for Hydra's translingual regular-expression syntax (docs/specification/regex.md): hydra.core.regex AST -> canonical text. Escapes minimally (a character is escaped only where it is special in its context), so that print.regex . parse.regex is idempotent on well-formed input. Per-dialect renderers (hydra.core.print.<dialect>.regex) build on this. See issue #567.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra

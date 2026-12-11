@@ -1,5 +1,10 @@
 ># hydra-syntax: 2
-#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
+#^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.definition.comment.hydra
+# ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#  ^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra keyword.other.directive.hydra
+#              ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.separator.key-value.hydra
+#               ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#                ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra constant.numeric.integer.hydra
 >## Primitives in the hydra.core.lib.maps module.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -111,13 +116,13 @@
 #                            ^^ source.hydra
 #                              ^^^^^^^^ source.hydra support.type.hydra
 #                                      ^ source.hydra
-#                                       ^ source.hydra variable.other.hydra
+#                                       ^ source.hydra entity.name.type.hydra
 #                                        ^ source.hydra
 #                                         ^ source.hydra keyword.control.arrow.hydra
 #                                          ^ source.hydra
 #                                           ^^^^^^^^ source.hydra support.type.hydra
 #                                                   ^ source.hydra
-#                                                    ^ source.hydra variable.other.hydra
+#                                                    ^ source.hydra entity.name.type.hydra
 #                                                     ^^^ source.hydra
 #                                                        ^ source.hydra keyword.control.arrow.hydra
 #                                                         ^^ source.hydra
@@ -133,23 +138,23 @@
 #                                                                      ^ source.hydra
 #                                                                       ^^^ source.hydra support.type.hydra
 #                                                                          ^ source.hydra
-#                                                                           ^ source.hydra variable.other.hydra
+#                                                                           ^ source.hydra entity.name.type.hydra
 #                                                                            ^ source.hydra
-#                                                                             ^ source.hydra variable.other.hydra
+#                                                                             ^ source.hydra entity.name.type.hydra
 #                                                                              ^^ source.hydra
 #                                                                                ^ source.hydra keyword.control.arrow.hydra
 #                                                                                 ^ source.hydra
 #                                                                                  ^^^ source.hydra support.type.hydra
 #                                                                                     ^ source.hydra
-#                                                                                      ^ source.hydra variable.other.hydra
+#                                                                                      ^ source.hydra entity.name.type.hydra
 #                                                                                       ^ source.hydra
-#                                                                                        ^ source.hydra variable.other.hydra
+#                                                                                        ^ source.hydra entity.name.type.hydra
 #                                                                                         ^ source.hydra
 #                                                                                          ^^^^^ source.hydra keyword.control.hydra
 #                                                                                               ^ source.hydra
-#                                                                                                ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                                        ^ source.hydra
-#                                                                                                         ^ source.hydra variable.other.member.hydra
+#                                                                                                         ^ source.hydra variable.parameter.type.hydra
 #                                                                                                          ^ source.hydra
 #                                                                                                           ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                            ^ source.hydra
@@ -288,27 +293,28 @@
 #                                                                          ^ source.hydra
 #                                                                           ^^^ source.hydra support.type.hydra
 #                                                                              ^ source.hydra
-#                                                                               ^^ source.hydra variable.other.hydra
+#                                                                               ^^ source.hydra entity.name.type.hydra
 #                                                                                 ^ source.hydra
-#                                                                                  ^^ source.hydra variable.other.hydra
+#                                                                                  ^^ source.hydra entity.name.type.hydra
 #                                                                                    ^^ source.hydra
 #                                                                                      ^ source.hydra keyword.control.arrow.hydra
 #                                                                                       ^ source.hydra
 #                                                                                        ^^^ source.hydra support.type.hydra
 #                                                                                           ^ source.hydra
-#                                                                                            ^^ source.hydra variable.other.hydra
+#                                                                                            ^^ source.hydra entity.name.type.hydra
 #                                                                                              ^ source.hydra
-#                                                                                               ^^ source.hydra variable.other.hydra
+#                                                                                               ^^ source.hydra entity.name.type.hydra
 #                                                                                                 ^ source.hydra
 #                                                                                                  ^^^^^ source.hydra keyword.control.hydra
 #                                                                                                       ^ source.hydra
-#                                                                                                        ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                        ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                                                ^ source.hydra
-#                                                                                                                 ^^ source.hydra variable.other.hydra
-#                                                                                                                   ^^ source.hydra
-#                                                                                                                     ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                                 ^^ source.hydra variable.parameter.type.hydra
+#                                                                                                                   ^ source.hydra punctuation.separator.constraint.hydra
+#                                                                                                                    ^ source.hydra
+#                                                                                                                     ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                                                             ^ source.hydra
-#                                                                                                                              ^^ source.hydra variable.other.member.hydra
+#                                                                                                                              ^^ source.hydra variable.parameter.type.hydra
 #                                                                                                                                ^ source.hydra
 #                                                                                                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                                  ^ source.hydra
@@ -414,23 +420,23 @@
 #                                      ^ source.hydra
 #                                       ^^^ source.hydra support.type.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra variable.other.hydra
+#                                           ^ source.hydra entity.name.type.hydra
 #                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra entity.name.type.hydra
 #                                              ^^ source.hydra
 #                                                ^ source.hydra keyword.control.arrow.hydra
 #                                                 ^ source.hydra
 #                                                  ^^^ source.hydra support.type.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra entity.name.type.hydra
 #                                                       ^ source.hydra
-#                                                        ^ source.hydra variable.other.hydra
+#                                                        ^ source.hydra entity.name.type.hydra
 #                                                         ^ source.hydra
 #                                                          ^^^^^ source.hydra keyword.control.hydra
 #                                                               ^ source.hydra
-#                                                                ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                ^^^^^^^^ source.hydra support.class.hydra
 #                                                                        ^ source.hydra
-#                                                                         ^ source.hydra variable.other.hydra
+#                                                                         ^ source.hydra variable.parameter.type.hydra
 >
 >## Compute the difference of two maps by key.
 #^^ source.hydra comment.block.documentation.hydra
@@ -495,9 +501,9 @@
 #                                  ^ source.hydra
 #                                   ^^^ source.hydra support.type.hydra
 #                                      ^ source.hydra
-#                                       ^ source.hydra variable.other.hydra
+#                                       ^ source.hydra entity.name.type.hydra
 #                                        ^ source.hydra
-#                                         ^ source.hydra variable.other.hydra
+#                                         ^ source.hydra entity.name.type.hydra
 #                                          ^^ source.hydra
 #                                            ^ source.hydra keyword.control.arrow.hydra
 #                                             ^^ source.hydra
@@ -506,23 +512,23 @@
 #                                                  ^ source.hydra
 #                                                   ^^^ source.hydra support.type.hydra
 #                                                      ^ source.hydra
-#                                                       ^ source.hydra variable.other.hydra
+#                                                       ^ source.hydra entity.name.type.hydra
 #                                                        ^ source.hydra
-#                                                         ^ source.hydra variable.other.hydra
+#                                                         ^ source.hydra entity.name.type.hydra
 #                                                          ^^ source.hydra
 #                                                            ^ source.hydra keyword.control.arrow.hydra
 #                                                             ^ source.hydra
 #                                                              ^^^ source.hydra support.type.hydra
 #                                                                 ^ source.hydra
-#                                                                  ^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra entity.name.type.hydra
 #                                                                   ^ source.hydra
-#                                                                    ^ source.hydra variable.other.hydra
+#                                                                    ^ source.hydra entity.name.type.hydra
 #                                                                     ^ source.hydra
 #                                                                      ^^^^^ source.hydra keyword.control.hydra
 #                                                                           ^ source.hydra
-#                                                                            ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                    ^ source.hydra
-#                                                                                     ^ source.hydra variable.other.hydra
+#                                                                                     ^ source.hydra variable.parameter.type.hydra
 >
 >## Return the values of a map (in key order).
 #^^ source.hydra comment.block.documentation.hydra
@@ -579,21 +585,21 @@
 #                            ^ source.hydra
 #                             ^^^ source.hydra support.type.hydra
 #                                ^ source.hydra
-#                                 ^ source.hydra variable.other.hydra
+#                                 ^ source.hydra entity.name.type.hydra
 #                                  ^ source.hydra
-#                                   ^ source.hydra variable.other.hydra
+#                                   ^ source.hydra entity.name.type.hydra
 #                                    ^^ source.hydra
 #                                      ^ source.hydra keyword.control.arrow.hydra
 #                                       ^ source.hydra
 #                                        ^^^^ source.hydra support.type.hydra
 #                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra entity.name.type.hydra
 #                                              ^ source.hydra
 #                                               ^^^^^ source.hydra keyword.control.hydra
 #                                                    ^ source.hydra
-#                                                     ^^^^^^^^ source.hydra variable.other.hydra
+#                                                     ^^^^^^^^ source.hydra support.class.hydra
 #                                                             ^ source.hydra
-#                                                              ^ source.hydra variable.other.hydra
+#                                                              ^ source.hydra variable.parameter.type.hydra
 >
 >## The empty map.
 #^^ source.hydra comment.block.documentation.hydra
@@ -635,15 +641,15 @@
 #                        ^ source.hydra
 #                         ^^^ source.hydra support.type.hydra
 #                            ^ source.hydra
-#                             ^ source.hydra variable.other.hydra
+#                             ^ source.hydra entity.name.type.hydra
 #                              ^ source.hydra
-#                               ^ source.hydra variable.other.hydra
+#                               ^ source.hydra entity.name.type.hydra
 #                                ^ source.hydra
 #                                 ^^^^^ source.hydra keyword.control.hydra
 #                                      ^ source.hydra
-#                                       ^^^^^^^^ source.hydra variable.other.hydra
+#                                       ^^^^^^^^ source.hydra support.class.hydra
 #                                               ^ source.hydra
-#                                                ^ source.hydra variable.other.hydra
+#                                                ^ source.hydra variable.parameter.type.hydra
 >
 >## Filter a map by value.
 #^^ source.hydra comment.block.documentation.hydra
@@ -716,23 +722,23 @@
 #                                                  ^ source.hydra
 #                                                   ^^^ source.hydra support.type.hydra
 #                                                      ^ source.hydra
-#                                                       ^ source.hydra variable.other.hydra
+#                                                       ^ source.hydra entity.name.type.hydra
 #                                                        ^ source.hydra
-#                                                         ^ source.hydra variable.other.hydra
+#                                                         ^ source.hydra entity.name.type.hydra
 #                                                          ^^ source.hydra
 #                                                            ^ source.hydra keyword.control.arrow.hydra
 #                                                             ^ source.hydra
 #                                                              ^^^ source.hydra support.type.hydra
 #                                                                 ^ source.hydra
-#                                                                  ^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra entity.name.type.hydra
 #                                                                   ^ source.hydra
-#                                                                    ^ source.hydra variable.other.hydra
+#                                                                    ^ source.hydra entity.name.type.hydra
 #                                                                     ^ source.hydra
 #                                                                      ^^^^^ source.hydra keyword.control.hydra
 #                                                                           ^ source.hydra
-#                                                                            ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                    ^ source.hydra
-#                                                                                     ^ source.hydra variable.other.member.hydra
+#                                                                                     ^ source.hydra variable.parameter.type.hydra
 #                                                                                      ^ source.hydra
 #                                                                                       ^ source.hydra keyword.operator.equals.hydra
 #                                                                                        ^ source.hydra
@@ -837,23 +843,23 @@
 #                                                             ^ source.hydra
 #                                                              ^^^ source.hydra support.type.hydra
 #                                                                 ^ source.hydra
-#                                                                  ^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra entity.name.type.hydra
 #                                                                   ^ source.hydra
-#                                                                    ^ source.hydra variable.other.hydra
+#                                                                    ^ source.hydra entity.name.type.hydra
 #                                                                     ^^ source.hydra
 #                                                                       ^ source.hydra keyword.control.arrow.hydra
 #                                                                        ^ source.hydra
 #                                                                         ^^^ source.hydra support.type.hydra
 #                                                                            ^ source.hydra
-#                                                                             ^ source.hydra variable.other.hydra
+#                                                                             ^ source.hydra entity.name.type.hydra
 #                                                                              ^ source.hydra
-#                                                                               ^ source.hydra variable.other.hydra
+#                                                                               ^ source.hydra entity.name.type.hydra
 #                                                                                ^ source.hydra
 #                                                                                 ^^^^^ source.hydra keyword.control.hydra
 #                                                                                      ^ source.hydra
-#                                                                                       ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                       ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                               ^ source.hydra
-#                                                                                                ^ source.hydra variable.other.member.hydra
+#                                                                                                ^ source.hydra variable.parameter.type.hydra
 #                                                                                                 ^ source.hydra
 #                                                                                                  ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                   ^ source.hydra
@@ -963,9 +969,9 @@
 #                                                               ^ source.hydra
 #                                                                ^^^ source.hydra support.type.hydra
 #                                                                   ^ source.hydra
-#                                                                    ^ source.hydra variable.other.hydra
+#                                                                    ^ source.hydra entity.name.type.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra variable.other.hydra
+#                                                                      ^ source.hydra entity.name.type.hydra
 #                                                                       ^^ source.hydra
 #                                                                         ^ source.hydra keyword.control.arrow.hydra
 #                                                                          ^ source.hydra
@@ -973,9 +979,9 @@
 #                                                                            ^ source.hydra
 #                                                                             ^^^^^ source.hydra keyword.control.hydra
 #                                                                                  ^ source.hydra
-#                                                                                   ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                   ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                           ^ source.hydra
-#                                                                                            ^ source.hydra variable.other.member.hydra
+#                                                                                            ^ source.hydra variable.parameter.type.hydra
 #                                                                                             ^ source.hydra
 #                                                                                              ^ source.hydra keyword.operator.equals.hydra
 #                                                                                               ^ source.hydra
@@ -1068,15 +1074,15 @@
 #                                               ^ source.hydra
 #                                                ^^^ source.hydra support.type.hydra
 #                                                   ^ source.hydra
-#                                                    ^ source.hydra variable.other.hydra
+#                                                    ^ source.hydra entity.name.type.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra entity.name.type.hydra
 #                                                       ^ source.hydra
 #                                                        ^^^^^ source.hydra keyword.control.hydra
 #                                                             ^ source.hydra
-#                                                              ^^^^^^^^ source.hydra variable.other.hydra
+#                                                              ^^^^^^^^ source.hydra support.class.hydra
 #                                                                      ^ source.hydra
-#                                                                       ^ source.hydra variable.other.hydra
+#                                                                       ^ source.hydra variable.parameter.type.hydra
 >
 >## Insert a key-value pair into a map.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1152,23 +1158,23 @@
 #                                               ^ source.hydra
 #                                                ^^^ source.hydra support.type.hydra
 #                                                   ^ source.hydra
-#                                                    ^ source.hydra variable.other.hydra
+#                                                    ^ source.hydra entity.name.type.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra entity.name.type.hydra
 #                                                       ^^ source.hydra
 #                                                         ^ source.hydra keyword.control.arrow.hydra
 #                                                          ^ source.hydra
 #                                                           ^^^ source.hydra support.type.hydra
 #                                                              ^ source.hydra
-#                                                               ^ source.hydra variable.other.hydra
+#                                                               ^ source.hydra entity.name.type.hydra
 #                                                                ^ source.hydra
-#                                                                 ^ source.hydra variable.other.hydra
+#                                                                 ^ source.hydra entity.name.type.hydra
 #                                                                  ^ source.hydra
 #                                                                   ^^^^^ source.hydra keyword.control.hydra
 #                                                                        ^ source.hydra
-#                                                                         ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                         ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                 ^ source.hydra
-#                                                                                  ^ source.hydra variable.other.hydra
+#                                                                                  ^ source.hydra variable.parameter.type.hydra
 >
 >## Compute the intersection of two maps by key.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1233,9 +1239,9 @@
 #                                    ^ source.hydra
 #                                     ^^^ source.hydra support.type.hydra
 #                                        ^ source.hydra
-#                                         ^ source.hydra variable.other.hydra
+#                                         ^ source.hydra entity.name.type.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra variable.other.hydra
+#                                           ^ source.hydra entity.name.type.hydra
 #                                            ^^ source.hydra
 #                                              ^ source.hydra keyword.control.arrow.hydra
 #                                               ^^ source.hydra
@@ -1244,23 +1250,23 @@
 #                                                    ^ source.hydra
 #                                                     ^^^ source.hydra support.type.hydra
 #                                                        ^ source.hydra
-#                                                         ^ source.hydra variable.other.hydra
+#                                                         ^ source.hydra entity.name.type.hydra
 #                                                          ^ source.hydra
-#                                                           ^ source.hydra variable.other.hydra
+#                                                           ^ source.hydra entity.name.type.hydra
 #                                                            ^^ source.hydra
 #                                                              ^ source.hydra keyword.control.arrow.hydra
 #                                                               ^ source.hydra
 #                                                                ^^^ source.hydra support.type.hydra
 #                                                                   ^ source.hydra
-#                                                                    ^ source.hydra variable.other.hydra
+#                                                                    ^ source.hydra entity.name.type.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra variable.other.hydra
+#                                                                      ^ source.hydra entity.name.type.hydra
 #                                                                       ^ source.hydra
 #                                                                        ^^^^^ source.hydra keyword.control.hydra
 #                                                                             ^ source.hydra
-#                                                                              ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                              ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                      ^ source.hydra
-#                                                                                       ^ source.hydra variable.other.hydra
+#                                                                                       ^ source.hydra variable.parameter.type.hydra
 >
 >## Test whether a map is empty.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1312,9 +1318,9 @@
 #                              ^ source.hydra
 #                               ^^^ source.hydra support.type.hydra
 #                                  ^ source.hydra
-#                                   ^ source.hydra variable.other.hydra
+#                                   ^ source.hydra entity.name.type.hydra
 #                                    ^ source.hydra
-#                                     ^ source.hydra variable.other.hydra
+#                                     ^ source.hydra entity.name.type.hydra
 #                                      ^^ source.hydra
 #                                        ^ source.hydra keyword.control.arrow.hydra
 #                                         ^ source.hydra
@@ -1322,9 +1328,9 @@
 #                                                 ^ source.hydra
 #                                                  ^^^^^ source.hydra keyword.control.hydra
 #                                                       ^ source.hydra
-#                                                        ^^^^^^^^ source.hydra variable.other.hydra
+#                                                        ^^^^^^^^ source.hydra support.class.hydra
 #                                                                ^ source.hydra
-#                                                                 ^ source.hydra variable.other.hydra
+#                                                                 ^ source.hydra variable.parameter.type.hydra
 >
 >## Return the keys of a map (in key order).
 #^^ source.hydra comment.block.documentation.hydra
@@ -1381,21 +1387,21 @@
 #                           ^ source.hydra
 #                            ^^^ source.hydra support.type.hydra
 #                               ^ source.hydra
-#                                ^ source.hydra variable.other.hydra
+#                                ^ source.hydra entity.name.type.hydra
 #                                 ^ source.hydra
-#                                  ^ source.hydra variable.other.hydra
+#                                  ^ source.hydra entity.name.type.hydra
 #                                   ^^ source.hydra
 #                                     ^ source.hydra keyword.control.arrow.hydra
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra support.type.hydra
 #                                           ^ source.hydra
-#                                            ^ source.hydra variable.other.hydra
+#                                            ^ source.hydra entity.name.type.hydra
 #                                             ^ source.hydra
 #                                              ^^^^^ source.hydra keyword.control.hydra
 #                                                   ^ source.hydra
-#                                                    ^^^^^^^^ source.hydra variable.other.hydra
+#                                                    ^^^^^^^^ source.hydra support.class.hydra
 #                                                            ^ source.hydra
-#                                                             ^ source.hydra variable.other.hydra
+#                                                             ^ source.hydra variable.parameter.type.hydra
 >
 >## Look up a value in a map by key, returning none if absent.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1464,21 +1470,21 @@
 #                                      ^ source.hydra
 #                                       ^^^ source.hydra support.type.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra variable.other.hydra
+#                                           ^ source.hydra entity.name.type.hydra
 #                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra entity.name.type.hydra
 #                                              ^^ source.hydra
 #                                                ^ source.hydra keyword.control.arrow.hydra
 #                                                 ^ source.hydra
 #                                                  ^^^^^^^^ source.hydra support.type.hydra
 #                                                          ^ source.hydra
-#                                                           ^ source.hydra variable.other.hydra
+#                                                           ^ source.hydra entity.name.type.hydra
 #                                                            ^ source.hydra
 #                                                             ^^^^^ source.hydra keyword.control.hydra
 #                                                                  ^ source.hydra
-#                                                                   ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                   ^^^^^^^^ source.hydra support.class.hydra
 #                                                                           ^ source.hydra
-#                                                                            ^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra variable.parameter.type.hydra
 >
 >## Map a function over the values of a map.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1554,23 +1560,23 @@
 #                                                ^ source.hydra
 #                                                 ^^^ source.hydra support.type.hydra
 #                                                    ^ source.hydra
-#                                                     ^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra entity.name.type.hydra
 #                                                      ^ source.hydra
-#                                                       ^^ source.hydra variable.other.hydra
+#                                                       ^^ source.hydra entity.name.type.hydra
 #                                                         ^^ source.hydra
 #                                                           ^ source.hydra keyword.control.arrow.hydra
 #                                                            ^ source.hydra
 #                                                             ^^^ source.hydra support.type.hydra
 #                                                                ^ source.hydra
-#                                                                 ^ source.hydra variable.other.hydra
+#                                                                 ^ source.hydra entity.name.type.hydra
 #                                                                  ^ source.hydra
-#                                                                   ^^ source.hydra variable.other.hydra
+#                                                                   ^^ source.hydra entity.name.type.hydra
 #                                                                     ^ source.hydra
 #                                                                      ^^^^^ source.hydra keyword.control.hydra
 #                                                                           ^ source.hydra
-#                                                                            ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                            ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                    ^ source.hydra
-#                                                                                     ^ source.hydra variable.other.member.hydra
+#                                                                                     ^ source.hydra variable.parameter.type.hydra
 #                                                                                      ^ source.hydra
 #                                                                                       ^ source.hydra keyword.operator.equals.hydra
 #                                                                                        ^ source.hydra
@@ -1678,27 +1684,28 @@
 #                                                    ^ source.hydra
 #                                                     ^^^ source.hydra support.type.hydra
 #                                                        ^ source.hydra
-#                                                         ^^ source.hydra variable.other.hydra
+#                                                         ^^ source.hydra entity.name.type.hydra
 #                                                           ^ source.hydra
-#                                                            ^ source.hydra variable.other.hydra
+#                                                            ^ source.hydra entity.name.type.hydra
 #                                                             ^^ source.hydra
 #                                                               ^ source.hydra keyword.control.arrow.hydra
 #                                                                ^ source.hydra
 #                                                                 ^^^ source.hydra support.type.hydra
 #                                                                    ^ source.hydra
-#                                                                     ^^ source.hydra variable.other.hydra
+#                                                                     ^^ source.hydra entity.name.type.hydra
 #                                                                       ^ source.hydra
-#                                                                        ^ source.hydra variable.other.hydra
+#                                                                        ^ source.hydra entity.name.type.hydra
 #                                                                         ^ source.hydra
 #                                                                          ^^^^^ source.hydra keyword.control.hydra
 #                                                                               ^ source.hydra
-#                                                                                ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                        ^ source.hydra
-#                                                                                         ^^ source.hydra variable.other.hydra
-#                                                                                           ^^ source.hydra
-#                                                                                             ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                         ^^ source.hydra variable.parameter.type.hydra
+#                                                                                           ^ source.hydra punctuation.separator.constraint.hydra
+#                                                                                            ^ source.hydra
+#                                                                                             ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                                     ^ source.hydra
-#                                                                                                      ^^ source.hydra variable.other.member.hydra
+#                                                                                                      ^^ source.hydra variable.parameter.type.hydra
 #                                                                                                        ^ source.hydra
 #                                                                                                         ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                          ^ source.hydra
@@ -1799,9 +1806,9 @@
 #                                      ^ source.hydra
 #                                       ^^^ source.hydra support.type.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra variable.other.hydra
+#                                           ^ source.hydra entity.name.type.hydra
 #                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra entity.name.type.hydra
 #                                              ^^ source.hydra
 #                                                ^ source.hydra keyword.control.arrow.hydra
 #                                                 ^ source.hydra
@@ -1809,9 +1816,9 @@
 #                                                         ^ source.hydra
 #                                                          ^^^^^ source.hydra keyword.control.hydra
 #                                                               ^ source.hydra
-#                                                                ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                ^^^^^^^^ source.hydra support.class.hydra
 #                                                                        ^ source.hydra
-#                                                                         ^ source.hydra variable.other.hydra
+#                                                                         ^ source.hydra variable.parameter.type.hydra
 >
 >## Construct a map with a single key-value pair.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1879,15 +1886,15 @@
 #                                              ^ source.hydra
 #                                               ^^^ source.hydra support.type.hydra
 #                                                  ^ source.hydra
-#                                                   ^ source.hydra variable.other.hydra
+#                                                   ^ source.hydra entity.name.type.hydra
 #                                                    ^ source.hydra
-#                                                     ^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra entity.name.type.hydra
 #                                                      ^ source.hydra
 #                                                       ^^^^^ source.hydra keyword.control.hydra
 #                                                            ^ source.hydra
-#                                                             ^^^^^^^^ source.hydra variable.other.hydra
+#                                                             ^^^^^^^^ source.hydra support.class.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra variable.other.hydra
+#                                                                      ^ source.hydra variable.parameter.type.hydra
 >
 >## Return the number of key-value pairs in a map.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1939,9 +1946,9 @@
 #                           ^ source.hydra
 #                            ^^^ source.hydra support.type.hydra
 #                               ^ source.hydra
-#                                ^ source.hydra variable.other.hydra
+#                                ^ source.hydra entity.name.type.hydra
 #                                 ^ source.hydra
-#                                  ^ source.hydra variable.other.hydra
+#                                  ^ source.hydra entity.name.type.hydra
 #                                   ^^ source.hydra
 #                                     ^ source.hydra keyword.control.arrow.hydra
 #                                      ^ source.hydra
@@ -1949,9 +1956,9 @@
 #                                            ^ source.hydra
 #                                             ^^^^^ source.hydra keyword.control.hydra
 #                                                  ^ source.hydra
-#                                                   ^^^^^^^^ source.hydra variable.other.hydra
+#                                                   ^^^^^^^^ source.hydra support.class.hydra
 #                                                           ^ source.hydra
-#                                                            ^ source.hydra variable.other.hydra
+#                                                            ^ source.hydra variable.parameter.type.hydra
 >
 >## Convert a map to a list of key-value pairs (in key order).
 #^^ source.hydra comment.block.documentation.hydra
@@ -2008,9 +2015,9 @@
 #                             ^ source.hydra
 #                              ^^^ source.hydra support.type.hydra
 #                                 ^ source.hydra
-#                                  ^ source.hydra variable.other.hydra
+#                                  ^ source.hydra entity.name.type.hydra
 #                                   ^ source.hydra
-#                                    ^ source.hydra variable.other.hydra
+#                                    ^ source.hydra entity.name.type.hydra
 #                                     ^^ source.hydra
 #                                       ^ source.hydra keyword.control.arrow.hydra
 #                                        ^ source.hydra
@@ -2022,9 +2029,9 @@
 #                                                   ^^ source.hydra
 #                                                     ^^^^^ source.hydra keyword.control.hydra
 #                                                          ^ source.hydra
-#                                                           ^^^^^^^^ source.hydra variable.other.hydra
+#                                                           ^^^^^^^^ source.hydra support.class.hydra
 #                                                                   ^ source.hydra
-#                                                                    ^ source.hydra variable.other.hydra
+#                                                                    ^ source.hydra variable.parameter.type.hydra
 >
 >## Compute the union of two maps; the first map's bindings take precedence on key collision.
 #^^ source.hydra comment.block.documentation.hydra
@@ -2086,9 +2093,9 @@
 #                             ^ source.hydra
 #                              ^^^ source.hydra support.type.hydra
 #                                 ^ source.hydra
-#                                  ^ source.hydra variable.other.hydra
+#                                  ^ source.hydra entity.name.type.hydra
 #                                   ^ source.hydra
-#                                    ^ source.hydra variable.other.hydra
+#                                    ^ source.hydra entity.name.type.hydra
 #                                     ^^ source.hydra
 #                                       ^ source.hydra keyword.control.arrow.hydra
 #                                        ^^ source.hydra
@@ -2097,23 +2104,23 @@
 #                                             ^ source.hydra
 #                                              ^^^ source.hydra support.type.hydra
 #                                                 ^ source.hydra
-#                                                  ^ source.hydra variable.other.hydra
+#                                                  ^ source.hydra entity.name.type.hydra
 #                                                   ^ source.hydra
-#                                                    ^ source.hydra variable.other.hydra
+#                                                    ^ source.hydra entity.name.type.hydra
 #                                                     ^^ source.hydra
 #                                                       ^ source.hydra keyword.control.arrow.hydra
 #                                                        ^ source.hydra
 #                                                         ^^^ source.hydra support.type.hydra
 #                                                            ^ source.hydra
-#                                                             ^ source.hydra variable.other.hydra
+#                                                             ^ source.hydra entity.name.type.hydra
 #                                                              ^ source.hydra
-#                                                               ^ source.hydra variable.other.hydra
+#                                                               ^ source.hydra entity.name.type.hydra
 #                                                                ^ source.hydra
 #                                                                 ^^^^^ source.hydra keyword.control.hydra
 #                                                                      ^ source.hydra
-#                                                                       ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                       ^^^^^^^^ source.hydra support.class.hydra
 #                                                                               ^ source.hydra
-#                                                                                ^ source.hydra variable.other.hydra
+#                                                                                ^ source.hydra variable.parameter.type.hydra
 >
 >## Compute the left-biased union of a list of maps.
 #^^ source.hydra comment.block.documentation.hydra
@@ -2175,20 +2182,20 @@
 #                                   ^^ source.hydra
 #                                     ^^^ source.hydra support.type.hydra
 #                                        ^ source.hydra
-#                                         ^ source.hydra variable.other.hydra
+#                                         ^ source.hydra entity.name.type.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra variable.other.hydra
+#                                           ^ source.hydra entity.name.type.hydra
 #                                            ^^^ source.hydra
 #                                               ^ source.hydra keyword.control.arrow.hydra
 #                                                ^ source.hydra
 #                                                 ^^^ source.hydra support.type.hydra
 #                                                    ^ source.hydra
-#                                                     ^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra entity.name.type.hydra
 #                                                      ^ source.hydra
-#                                                       ^ source.hydra variable.other.hydra
+#                                                       ^ source.hydra entity.name.type.hydra
 #                                                        ^ source.hydra
 #                                                         ^^^^^ source.hydra keyword.control.hydra
 #                                                              ^ source.hydra
-#                                                               ^^^^^^^^ source.hydra variable.other.hydra
+#                                                               ^^^^^^^^ source.hydra support.class.hydra
 #                                                                       ^ source.hydra
-#                                                                        ^ source.hydra variable.other.hydra
+#                                                                        ^ source.hydra variable.parameter.type.hydra

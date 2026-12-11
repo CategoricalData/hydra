@@ -1,5 +1,10 @@
 ># hydra-syntax: 2
-#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
+#^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.definition.comment.hydra
+# ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#  ^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra keyword.other.directive.hydra
+#              ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.separator.key-value.hydra
+#               ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#                ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra constant.numeric.integer.hydra
 >## Idempotence tests for type inference: infer(infer(e)) == infer(e). A curated corpus covering lambdas, let-polymorphism, primitives, and phantom type variables -- the term shapes most likely to exercise the re-inference cases (inferTypeOfTypeApplication, inferTypeOfTypeLambda) named in #611.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra

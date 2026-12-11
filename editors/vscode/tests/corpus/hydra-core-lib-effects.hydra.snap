@@ -1,5 +1,10 @@
 ># hydra-syntax: 2
-#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
+#^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.definition.comment.hydra
+# ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#  ^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra keyword.other.directive.hydra
+#              ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.separator.key-value.hydra
+#               ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#                ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra constant.numeric.integer.hydra
 >## Primitives in the hydra.core.lib.effects module.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -102,13 +107,13 @@
 #                                                           ^ source.hydra
 #                                                            ^^^^^^ source.hydra support.type.hydra
 #                                                                  ^ source.hydra
-#                                                                   ^ source.hydra variable.other.hydra
+#                                                                   ^ source.hydra entity.name.type.hydra
 #                                                                    ^^ source.hydra
 #                                                                      ^ source.hydra keyword.control.arrow.hydra
 #                                                                       ^ source.hydra
 #                                                                        ^^^^^^ source.hydra support.type.hydra
 #                                                                              ^ source.hydra
-#                                                                               ^ source.hydra variable.other.hydra
+#                                                                               ^ source.hydra entity.name.type.hydra
 >
 >## Sequence two effectful computations.
 #^^ source.hydra comment.block.documentation.hydra
@@ -169,7 +174,7 @@
 #                                  ^ source.hydra
 #                                   ^^^^^^ source.hydra support.type.hydra
 #                                         ^ source.hydra
-#                                          ^ source.hydra variable.other.hydra
+#                                          ^ source.hydra entity.name.type.hydra
 #                                           ^^ source.hydra
 #                                             ^ source.hydra keyword.control.arrow.hydra
 #                                              ^^ source.hydra
@@ -182,13 +187,13 @@
 #                                                       ^ source.hydra
 #                                                        ^^^^^^ source.hydra support.type.hydra
 #                                                              ^ source.hydra
-#                                                               ^ source.hydra variable.other.hydra
+#                                                               ^ source.hydra entity.name.type.hydra
 #                                                                ^^^ source.hydra
 #                                                                   ^ source.hydra keyword.control.arrow.hydra
 #                                                                    ^ source.hydra
 #                                                                     ^^^^^^ source.hydra support.type.hydra
 #                                                                           ^ source.hydra
-#                                                                            ^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra entity.name.type.hydra
 >
 >## Kleisli composition for effects.
 #^^ source.hydra comment.block.documentation.hydra
@@ -253,7 +258,7 @@
 #                                             ^ source.hydra
 #                                              ^^^^^^ source.hydra support.type.hydra
 #                                                    ^ source.hydra
-#                                                     ^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra entity.name.type.hydra
 #                                                      ^^^ source.hydra
 #                                                         ^ source.hydra keyword.control.arrow.hydra
 #                                                          ^^ source.hydra
@@ -266,7 +271,7 @@
 #                                                                   ^ source.hydra
 #                                                                    ^^^^^^ source.hydra support.type.hydra
 #                                                                          ^ source.hydra
-#                                                                           ^ source.hydra variable.other.hydra
+#                                                                           ^ source.hydra entity.name.type.hydra
 #                                                                            ^^^ source.hydra
 #                                                                               ^ source.hydra keyword.control.arrow.hydra
 #                                                                                ^^ source.hydra
@@ -279,7 +284,7 @@
 #                                                                                         ^ source.hydra
 #                                                                                          ^^^^^^ source.hydra support.type.hydra
 #                                                                                                ^ source.hydra
-#                                                                                                 ^ source.hydra variable.other.hydra
+#                                                                                                 ^ source.hydra entity.name.type.hydra
 >
 >## Left-fold over a list with an effect-returning function.
 #^^ source.hydra comment.block.documentation.hydra
@@ -353,7 +358,7 @@
 #                                               ^ source.hydra
 #                                                ^^^^^^ source.hydra support.type.hydra
 #                                                      ^ source.hydra
-#                                                       ^ source.hydra variable.other.hydra
+#                                                       ^ source.hydra entity.name.type.hydra
 #                                                        ^^^ source.hydra
 #                                                           ^ source.hydra keyword.control.arrow.hydra
 #                                                            ^^ source.hydra
@@ -369,13 +374,13 @@
 #                                                                             ^ source.hydra
 #                                                                              ^^^^ source.hydra support.type.hydra
 #                                                                                  ^ source.hydra
-#                                                                                   ^ source.hydra variable.other.hydra
+#                                                                                   ^ source.hydra entity.name.type.hydra
 #                                                                                    ^^ source.hydra
 #                                                                                      ^ source.hydra keyword.control.arrow.hydra
 #                                                                                       ^ source.hydra
 #                                                                                        ^^^^^^ source.hydra support.type.hydra
 #                                                                                              ^ source.hydra
-#                                                                                               ^ source.hydra variable.other.hydra
+#                                                                                               ^ source.hydra entity.name.type.hydra
 >
 >## Map a pure function over the result of an effect.
 #^^ source.hydra comment.block.documentation.hydra
@@ -442,13 +447,13 @@
 #                                                ^ source.hydra
 #                                                 ^^^^^^ source.hydra support.type.hydra
 #                                                       ^ source.hydra
-#                                                        ^ source.hydra variable.other.hydra
+#                                                        ^ source.hydra entity.name.type.hydra
 #                                                         ^^ source.hydra
 #                                                           ^ source.hydra keyword.control.arrow.hydra
 #                                                            ^ source.hydra
 #                                                             ^^^^^^ source.hydra support.type.hydra
 #                                                                   ^ source.hydra
-#                                                                    ^ source.hydra variable.other.hydra
+#                                                                    ^ source.hydra entity.name.type.hydra
 >
 >## Map an effect-returning function over a list.
 #^^ source.hydra comment.block.documentation.hydra
@@ -510,7 +515,7 @@
 #                                          ^ source.hydra
 #                                           ^^^^^^ source.hydra support.type.hydra
 #                                                 ^ source.hydra
-#                                                  ^ source.hydra variable.other.hydra
+#                                                  ^ source.hydra entity.name.type.hydra
 #                                                   ^^^ source.hydra
 #                                                      ^ source.hydra keyword.control.arrow.hydra
 #                                                       ^^ source.hydra
@@ -519,7 +524,7 @@
 #                                                            ^ source.hydra
 #                                                             ^^^^ source.hydra support.type.hydra
 #                                                                 ^ source.hydra
-#                                                                  ^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra entity.name.type.hydra
 #                                                                   ^^ source.hydra
 #                                                                     ^ source.hydra keyword.control.arrow.hydra
 #                                                                      ^ source.hydra
@@ -527,7 +532,7 @@
 #                                                                             ^^ source.hydra
 #                                                                               ^^^^ source.hydra support.type.hydra
 #                                                                                   ^ source.hydra
-#                                                                                    ^ source.hydra variable.other.hydra
+#                                                                                    ^ source.hydra entity.name.type.hydra
 #                                                                                     ^^ source.hydra
 >
 >## Map an effect-returning function over an optional.
@@ -590,7 +595,7 @@
 #                                              ^ source.hydra
 #                                               ^^^^^^ source.hydra support.type.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra entity.name.type.hydra
 #                                                       ^^^ source.hydra
 #                                                          ^ source.hydra keyword.control.arrow.hydra
 #                                                           ^^ source.hydra
@@ -599,7 +604,7 @@
 #                                                               ^ source.hydra
 #                                                                ^^^^^^^^ source.hydra support.type.hydra
 #                                                                        ^ source.hydra
-#                                                                         ^ source.hydra variable.other.hydra
+#                                                                         ^ source.hydra entity.name.type.hydra
 #                                                                          ^^ source.hydra
 #                                                                            ^ source.hydra keyword.control.arrow.hydra
 #                                                                             ^ source.hydra
@@ -607,7 +612,7 @@
 #                                                                                    ^^ source.hydra
 #                                                                                      ^^^^^^^^ source.hydra support.type.hydra
 #                                                                                              ^ source.hydra
-#                                                                                               ^ source.hydra variable.other.hydra
+#                                                                                               ^ source.hydra entity.name.type.hydra
 #                                                                                                ^^ source.hydra
 >
 >## Lift a pure value into an effect.
@@ -657,4 +662,4 @@
 #                                    ^ source.hydra
 #                                     ^^^^^^ source.hydra support.type.hydra
 #                                           ^ source.hydra
-#                                            ^ source.hydra variable.other.hydra
+#                                            ^ source.hydra entity.name.type.hydra

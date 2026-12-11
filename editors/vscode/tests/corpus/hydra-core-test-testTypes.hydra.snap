@@ -1,5 +1,10 @@
 ># hydra-syntax: 2
-#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
+#^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.definition.comment.hydra
+# ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#  ^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra keyword.other.directive.hydra
+#              ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.separator.key-value.hydra
+#               ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#                ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra constant.numeric.integer.hydra
 >## Type definitions for the test suite
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -73,13 +78,13 @@
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                        ^ source.hydra keyword.operator.annotation.hydra
-#                                                         ^ source.hydra
+#                                                         ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                          ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                        ^ source.hydra
 #                                                                         ^ source.hydra keyword.operator.equals.hydra
 #                                                                          ^ source.hydra
 #                                                                           ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                               ^^ source.hydra
+#                                                                               ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term concatType =
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -183,13 +188,13 @@
 #                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                            ^ source.hydra keyword.operator.annotation.hydra
-#                             ^ source.hydra
+#                             ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                              ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                            ^ source.hydra
 #                                             ^ source.hydra keyword.operator.equals.hydra
 #                                              ^ source.hydra
 #                                               ^^^^ source.hydra constant.language.boolean.hydra
-#                                                   ^^ source.hydra
+#                                                   ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term eitherStringOrInt8Type =
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -287,13 +292,13 @@
 #                                                                                                        ^ source.hydra
 #                                                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                          ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                                           ^ source.hydra
+#                                                                                                           ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                                            ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                                          ^ source.hydra
 #                                                                                                                           ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                            ^ source.hydra
 #                                                                                                                             ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                                 ^^ source.hydra
+#                                                                                                                                 ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term eitherStringOrInt8TypeName = Name{"EitherStringOrInt8"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -364,13 +369,13 @@
 #                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                        ^ source.hydra keyword.operator.annotation.hydra
-#                                                         ^ source.hydra
+#                                                         ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                          ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                        ^ source.hydra
 #                                                                         ^ source.hydra keyword.operator.equals.hydra
 #                                                                          ^ source.hydra
 #                                                                           ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                               ^^ source.hydra
+#                                                                               ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term listOfInt16sType = Type{list = Type{literal = LiteralType{integer = IntegerType{`int16`}}}}@{firstClassType = true}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -407,13 +412,13 @@
 #                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                                 ^ source.hydra
+#                                                                                                 ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                                  ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                                ^ source.hydra
 #                                                                                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                  ^ source.hydra
 #                                                                                                                   ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                       ^^ source.hydra
+#                                                                                                                       ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term listOfInt8sType = Type{list = Type{literal = LiteralType{integer = IntegerType{`int8`}}}}@{firstClassType = true}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -450,13 +455,13 @@
 #                                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                              ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                               ^ source.hydra
+#                                                                                               ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                                ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                              ^ source.hydra
 #                                                                                                               ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                ^ source.hydra
 #                                                                                                                 ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                     ^^ source.hydra
+#                                                                                                                     ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term listOfListsOfStringsType = Type{list = Type{list = Type{literal = LiteralType{`string`}}}}@{firstClassType = true}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -493,13 +498,13 @@
 #                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                               ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                                ^ source.hydra
+#                                                                                                ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                                 ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                               ^ source.hydra
 #                                                                                                                ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                 ^ source.hydra
 #                                                                                                                  ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                      ^^ source.hydra
+#                                                                                                                      ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term listOfSetOfStringsType = Type{list = Type{set = Type{literal = LiteralType{`string`}}}}@{firstClassType = true}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -536,13 +541,13 @@
 #                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                            ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                             ^ source.hydra
+#                                                                                             ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                              ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                            ^ source.hydra
 #                                                                                                             ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                              ^ source.hydra
 #                                                                                                               ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                   ^^ source.hydra
+#                                                                                                                   ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term listOfStringsType = Type{list = Type{literal = LiteralType{`string`}}}@{firstClassType = true}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -572,13 +577,13 @@
 #                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                           ^ source.hydra keyword.operator.annotation.hydra
-#                                                                            ^ source.hydra
+#                                                                            ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                             ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                           ^ source.hydra
 #                                                                                            ^ source.hydra keyword.operator.equals.hydra
 #                                                                                             ^ source.hydra
 #                                                                                              ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                  ^^ source.hydra
+#                                                                                                  ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term mapOfStringsToIntsType =
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -647,13 +652,13 @@
 #                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                            ^ source.hydra keyword.operator.annotation.hydra
-#                                                                             ^ source.hydra
+#                                                                             ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                              ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                            ^ source.hydra
 #                                                                                             ^ source.hydra keyword.operator.equals.hydra
 #                                                                                              ^ source.hydra
 #                                                                                               ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                   ^^ source.hydra
+#                                                                                                   ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term optionalInt16Type =
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -691,13 +696,13 @@
 #                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                              ^ source.hydra keyword.operator.annotation.hydra
-#                                                                               ^ source.hydra
+#                                                                               ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                              ^ source.hydra
 #                                                                                               ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                ^ source.hydra
 #                                                                                                 ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                     ^^ source.hydra
+#                                                                                                     ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term optionalInt8Type =
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -735,13 +740,13 @@
 #                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                             ^ source.hydra keyword.operator.annotation.hydra
-#                                                                              ^ source.hydra
+#                                                                              ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                               ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                             ^ source.hydra
 #                                                                                              ^ source.hydra keyword.operator.equals.hydra
 #                                                                                               ^ source.hydra
 #                                                                                                ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                    ^^ source.hydra
+#                                                                                                    ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term optionalStringType = Type{optional = Type{literal = LiteralType{`string`}}}@{firstClassType = true}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -771,13 +776,13 @@
 #                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                 ^ source.hydra
+#                                                                                 ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                  ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                ^ source.hydra
 #                                                                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                  ^ source.hydra
 #                                                                                                   ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                       ^^ source.hydra
+#                                                                                                       ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term setOfStringsType = Type{set = Type{literal = LiteralType{`string`}}}@{firstClassType = true}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -807,13 +812,13 @@
 #                                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                         ^ source.hydra keyword.operator.annotation.hydra
-#                                                                          ^ source.hydra
+#                                                                          ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                           ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                         ^ source.hydra
 #                                                                                          ^ source.hydra keyword.operator.equals.hydra
 #                                                                                           ^ source.hydra
 #                                                                                            ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                ^^ source.hydra
+#                                                                                                ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term stringOrIntName = Name{"StringOrInt"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -925,13 +930,13 @@
 #                                                                                                         ^ source.hydra
 #                                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                           ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                                            ^ source.hydra
+#                                                                                                            ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                                             ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                                           ^ source.hydra
 #                                                                                                                            ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                             ^ source.hydra
 #                                                                                                                              ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                                  ^^ source.hydra
+#                                                                                                                                  ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeBox =
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -1014,13 +1019,13 @@
 #                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                  ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                                   ^ source.hydra
+#                                                                                                   ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                                    ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                                  ^ source.hydra
 #                                                                                                                   ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                    ^ source.hydra
 #                                                                                                                     ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                         ^^ source.hydra
+#                                                                                                                         ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeBoxName = Name{"Box"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -1203,13 +1208,13 @@
 #                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                               ^ source.hydra keyword.operator.annotation.hydra
-#                                                                ^ source.hydra
+#                                                                ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                 ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                               ^ source.hydra
 #                                                                                ^ source.hydra keyword.operator.equals.hydra
 #                                                                                 ^ source.hydra
 #                                                                                  ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                      ^^ source.hydra
+#                                                                                      ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeBuddyListAName = Name{"BuddyListA"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -1392,13 +1397,13 @@
 #                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                               ^ source.hydra keyword.operator.annotation.hydra
-#                                                                ^ source.hydra
+#                                                                ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                 ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                               ^ source.hydra
 #                                                                                ^ source.hydra keyword.operator.equals.hydra
 #                                                                                 ^ source.hydra
 #                                                                                  ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                      ^^ source.hydra
+#                                                                                      ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeBuddyListBName = Name{"BuddyListB"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -1517,13 +1522,13 @@
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                  ^ source.hydra keyword.operator.annotation.hydra
-#                                                                   ^ source.hydra
+#                                                                   ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                    ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                  ^ source.hydra
 #                                                                                   ^ source.hydra keyword.operator.equals.hydra
 #                                                                                    ^ source.hydra
 #                                                                                     ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                         ^^ source.hydra
+#                                                                                         ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeComparisonName = Name{"Comparison"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -1690,13 +1695,13 @@
 #                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                      ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                       ^ source.hydra
+#                                                                                       ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                        ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                      ^ source.hydra
 #                                                                                                       ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                        ^ source.hydra
 #                                                                                                         ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                             ^^ source.hydra
+#                                                                                                             ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeEitherName = Name{"Either"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -1801,13 +1806,13 @@
 #                                                                                    ^ source.hydra
 #                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                      ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                       ^ source.hydra
+#                                                                                       ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                        ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                      ^ source.hydra
 #                                                                                                       ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                        ^ source.hydra
 #                                                                                                         ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                             ^^ source.hydra
+#                                                                                                             ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeHydraLiteralTypeName = Name{"HydraLiteralType"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -1902,13 +1907,13 @@
 #                                                                                   ^ source.hydra
 #                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                     ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                      ^ source.hydra
+#                                                                                      ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                       ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                       ^ source.hydra
 #                                                                                                        ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                            ^^ source.hydra
+#                                                                                                            ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeHydraTypeName = Name{"HydraType"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -2022,13 +2027,13 @@
 #                                                                                                  ^ source.hydra
 #                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                    ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                                     ^ source.hydra
+#                                                                                                     ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                                      ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                                    ^ source.hydra
 #                                                                                                                     ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                      ^ source.hydra
 #                                                                                                                       ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                           ^^ source.hydra
+#                                                                                                                           ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeIntListName = Name{"IntList"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -2147,13 +2152,13 @@
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                       ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                                        ^ source.hydra
+#                                                                                                        ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                                         ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                                       ^ source.hydra
 #                                                                                                                        ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                         ^ source.hydra
 #                                                                                                                          ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                              ^^ source.hydra
+#                                                                                                                              ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeLatLonName = Name{"LatLon"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -2289,13 +2294,13 @@
 #                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                              ^ source.hydra keyword.operator.annotation.hydra
-#                                                                               ^ source.hydra
+#                                                                               ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                              ^ source.hydra
 #                                                                                               ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                ^ source.hydra
 #                                                                                                 ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                     ^^ source.hydra
+#                                                                                                     ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeLatLonPolyName = Name{"LatLonPoly"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -2476,13 +2481,13 @@
 #                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                               ^ source.hydra keyword.operator.annotation.hydra
-#                                                                ^ source.hydra
+#                                                                ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                 ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                               ^ source.hydra
 #                                                                                ^ source.hydra keyword.operator.equals.hydra
 #                                                                                 ^ source.hydra
 #                                                                                  ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                      ^^ source.hydra
+#                                                                                      ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeListName = Name{"List"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -2641,13 +2646,13 @@
 #                                   ^ source.hydra
 #                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                     ^ source.hydra keyword.operator.annotation.hydra
-#                                      ^ source.hydra
+#                                      ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                       ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                     ^ source.hydra
 #                                                      ^ source.hydra keyword.operator.equals.hydra
 #                                                       ^ source.hydra
 #                                                        ^^^^ source.hydra constant.language.boolean.hydra
-#                                                            ^^ source.hydra
+#                                                            ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeNestedTypeApplicationName = Name{"NestedTypeApplication"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -2766,13 +2771,13 @@
 #                                                                                                       ^ source.hydra
 #                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                         ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                                          ^ source.hydra
+#                                                                                                          ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                                           ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                                         ^ source.hydra
 #                                                                                                                          ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                           ^ source.hydra
 #                                                                                                                            ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                                ^^ source.hydra
+#                                                                                                                                ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeNumberName = Name{"Number"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -2919,13 +2924,13 @@
 #                                                                                                       ^ source.hydra
 #                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                         ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                                          ^ source.hydra
+#                                                                                                          ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                                           ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                                         ^ source.hydra
 #                                                                                                                          ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                           ^ source.hydra
 #                                                                                                                            ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                                ^^ source.hydra
+#                                                                                                                                ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypePersonName = Name{"Person"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -3056,13 +3061,13 @@
 #                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                 ^ source.hydra
+#                                                                                 ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                  ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                ^ source.hydra
 #                                                                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                  ^ source.hydra
 #                                                                                                   ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                       ^^ source.hydra
+#                                                                                                       ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypePersonOrSomethingName = Name{"PersonOrSomething"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -3181,13 +3186,13 @@
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                       ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                                        ^ source.hydra
+#                                                                                                        ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                                         ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                                       ^ source.hydra
 #                                                                                                                        ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                         ^ source.hydra
 #                                                                                                                          ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                              ^^ source.hydra
+#                                                                                                                              ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypePointName = Name{"Point"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -3265,13 +3270,13 @@
 #                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                               ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                                                ^ source.hydra
+#                                                                                                                ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                                                 ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                                               ^ source.hydra
 #                                                                                                                                ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                                 ^ source.hydra
 #                                                                                                                                  ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                                      ^^ source.hydra
+#                                                                                                                                      ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypePolymorphicWrapperName = Name{"PolymorphicWrapper"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -3390,13 +3395,13 @@
 #                                                                                                       ^ source.hydra
 #                                                                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                                         ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                                          ^ source.hydra
+#                                                                                                          ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                                           ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                                         ^ source.hydra
 #                                                                                                                          ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                                           ^ source.hydra
 #                                                                                                                            ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                                ^^ source.hydra
+#                                                                                                                                ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeSimpleNumberName = Name{"SimpleNumber"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -3440,13 +3445,13 @@
 #                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                             ^ source.hydra keyword.operator.annotation.hydra
-#                                                                              ^ source.hydra
+#                                                                              ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                               ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                             ^ source.hydra
 #                                                                                              ^ source.hydra keyword.operator.equals.hydra
 #                                                                                               ^ source.hydra
 #                                                                                                ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                    ^^ source.hydra
+#                                                                                                    ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeStringAliasName = Name{"StringAlias"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -3672,13 +3677,13 @@
 #                                            ^ source.hydra punctuation.definition.fields.end.hydra
 #                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                              ^ source.hydra keyword.operator.annotation.hydra
-#                                               ^ source.hydra
+#                                               ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                              ^ source.hydra
 #                                                               ^ source.hydra keyword.operator.equals.hydra
 #                                                                ^ source.hydra
 #                                                                 ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                     ^^ source.hydra
+#                                                                     ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeSymmetricTripleName = Name{"SymmetricTriple"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -3790,13 +3795,13 @@
 #                                                                                  ^ source.hydra
 #                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                    ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                     ^ source.hydra
+#                                                                                     ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                      ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                    ^ source.hydra
 #                                                                                                     ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                      ^ source.hydra
 #                                                                                                       ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                           ^^ source.hydra
+#                                                                                                           ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeTimestampName = Name{"Timestamp"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -4029,13 +4034,13 @@
 #                                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                            ^ source.hydra keyword.operator.annotation.hydra
-#                                                                                             ^ source.hydra
+#                                                                                             ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                                              ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                                                            ^ source.hydra
 #                                                                                                             ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                              ^ source.hydra
 #                                                                                                               ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                                                   ^^ source.hydra
+#                                                                                                                   ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeTripleName = Name{"Triple"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -4168,13 +4173,13 @@
 #                                                         ^ source.hydra
 #                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                           ^ source.hydra keyword.operator.annotation.hydra
-#                                                            ^ source.hydra
+#                                                            ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                             ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                           ^ source.hydra
 #                                                                            ^ source.hydra keyword.operator.equals.hydra
 #                                                                             ^ source.hydra
 #                                                                              ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                  ^^ source.hydra
+#                                                                                  ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeUnionMonomorphicName = Name{"UnionMonomorphic"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -4383,13 +4388,13 @@
 #                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                            ^ source.hydra keyword.operator.annotation.hydra
-#                                                             ^ source.hydra
+#                                                             ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                              ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                            ^ source.hydra
 #                                                                             ^ source.hydra keyword.operator.equals.hydra
 #                                                                              ^ source.hydra
 #                                                                               ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                   ^^ source.hydra
+#                                                                                   ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeUnionPolymorphicRecursiveListWrapped =
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -4558,13 +4563,13 @@
 #                                                             ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                               ^ source.hydra keyword.operator.annotation.hydra
-#                                                                ^ source.hydra
+#                                                                ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                                                 ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                                               ^ source.hydra
 #                                                                                ^ source.hydra keyword.operator.equals.hydra
 #                                                                                 ^ source.hydra
 #                                                                                  ^^^^ source.hydra constant.language.boolean.hydra
-#                                                                                      ^^ source.hydra
+#                                                                                      ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeUnionPolymorphicRecursiveListWrappedName = Name{"UnionPolymorphicRecursiveListWrapped"}
 #^^^^ source.hydra keyword.other.definition.hydra
@@ -4611,13 +4616,13 @@
 #                                   ^ source.hydra
 #                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                     ^ source.hydra keyword.operator.annotation.hydra
-#                                      ^ source.hydra
+#                                      ^ source.hydra punctuation.definition.annotation.begin.hydra
 #                                       ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #                                                     ^ source.hydra
 #                                                      ^ source.hydra keyword.operator.equals.hydra
 #                                                       ^ source.hydra
 #                                                        ^^^^ source.hydra constant.language.boolean.hydra
-#                                                            ^^ source.hydra
+#                                                            ^ source.hydra punctuation.definition.annotation.end.hydra
 >
 >term testTypeUnitName = Name{"Unit"}
 #^^^^ source.hydra keyword.other.definition.hydra

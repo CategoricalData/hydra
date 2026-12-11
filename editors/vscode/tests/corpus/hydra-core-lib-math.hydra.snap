@@ -1,5 +1,10 @@
 ># hydra-syntax: 2
-#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
+#^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.definition.comment.hydra
+# ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#  ^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra keyword.other.directive.hydra
+#              ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.separator.key-value.hydra
+#               ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#                ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra constant.numeric.integer.hydra
 >## Primitives in the hydra.core.lib.math module.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -97,9 +102,9 @@
 #                              ^ source.hydra
 #                               ^^^^^ source.hydra keyword.control.hydra
 #                                    ^ source.hydra
-#                                     ^^^^^^^ source.hydra variable.other.hydra
+#                                     ^^^^^^^ source.hydra support.class.hydra
 #                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra variable.parameter.type.hydra
 >
 >## The arc cosine of a floating-point number.
 #^^ source.hydra comment.block.documentation.hydra
@@ -278,9 +283,9 @@
 #                                       ^ source.hydra
 #                                        ^^^^^ source.hydra keyword.control.hydra
 #                                             ^ source.hydra
-#                                              ^^^^^^^ source.hydra variable.other.hydra
+#                                              ^^^^^^^ source.hydra support.class.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra variable.parameter.type.hydra
 >
 >## Floating-point addition.
 #^^ source.hydra comment.block.documentation.hydra
@@ -834,13 +839,13 @@
 #                                     ^ source.hydra
 #                                      ^^^^^^^^ source.hydra support.type.hydra
 #                                              ^ source.hydra
-#                                               ^ source.hydra variable.other.hydra
+#                                               ^ source.hydra entity.name.type.hydra
 #                                                ^ source.hydra
 #                                                 ^^^^^ source.hydra keyword.control.hydra
 #                                                      ^ source.hydra
-#                                                       ^^^^^^^^ source.hydra variable.other.hydra
+#                                                       ^^^^^^^^ source.hydra support.class.hydra
 #                                                               ^ source.hydra
-#                                                                ^ source.hydra variable.other.hydra
+#                                                                ^ source.hydra variable.parameter.type.hydra
 >
 >## Floating-point division.
 #^^ source.hydra comment.block.documentation.hydra
@@ -918,9 +923,9 @@
 #                                          ^ source.hydra
 #                                           ^^^^^ source.hydra keyword.control.hydra
 #                                                ^ source.hydra
-#                                                 ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                 ^^^^^^^^^^ source.hydra support.class.hydra
 #                                                           ^ source.hydra
-#                                                            ^ source.hydra variable.other.hydra
+#                                                            ^ source.hydra variable.parameter.type.hydra
 >
 >## Euler's constant (the base of the natural logarithm).
 #^^ source.hydra comment.block.documentation.hydra
@@ -1008,9 +1013,9 @@
 #                                     ^ source.hydra
 #                                      ^^^^^ source.hydra keyword.control.hydra
 #                                           ^ source.hydra
-#                                            ^^^^^^^^ source.hydra variable.other.hydra
+#                                            ^^^^^^^^ source.hydra support.class.hydra
 #                                                    ^ source.hydra
-#                                                     ^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra variable.parameter.type.hydra
 >
 >## The exponential function.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1300,13 +1305,13 @@
 #                                     ^ source.hydra
 #                                      ^^^^^^^^ source.hydra support.type.hydra
 #                                              ^ source.hydra
-#                                               ^ source.hydra variable.other.hydra
+#                                               ^ source.hydra entity.name.type.hydra
 #                                                ^ source.hydra
 #                                                 ^^^^^ source.hydra keyword.control.hydra
 #                                                      ^ source.hydra
-#                                                       ^^^^^^^^ source.hydra variable.other.hydra
+#                                                       ^^^^^^^^ source.hydra support.class.hydra
 #                                                               ^ source.hydra
-#                                                                ^ source.hydra variable.other.hydra
+#                                                                ^ source.hydra variable.parameter.type.hydra
 >
 >## Numeric multiplication.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1381,9 +1386,9 @@
 #                                       ^ source.hydra
 #                                        ^^^^^ source.hydra keyword.control.hydra
 #                                             ^ source.hydra
-#                                              ^^^^^^^ source.hydra variable.other.hydra
+#                                              ^^^^^^^ source.hydra support.class.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra variable.parameter.type.hydra
 >
 >## Floating-point multiplication.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1508,9 +1513,9 @@
 #                                 ^ source.hydra
 #                                  ^^^^^ source.hydra keyword.control.hydra
 #                                       ^ source.hydra
-#                                        ^^^^^^^ source.hydra variable.other.hydra
+#                                        ^^^^^^^ source.hydra support.class.hydra
 #                                               ^ source.hydra
-#                                                ^ source.hydra variable.other.hydra
+#                                                ^ source.hydra variable.parameter.type.hydra
 >
 >## Negate a floating-point number.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1612,9 +1617,9 @@
 #                                    ^ source.hydra
 #                                     ^^^^^ source.hydra keyword.control.hydra
 #                                          ^ source.hydra
-#                                           ^^^^^^^^ source.hydra variable.other.hydra
+#                                           ^^^^^^^^ source.hydra support.class.hydra
 #                                                   ^ source.hydra
-#                                                    ^ source.hydra variable.other.member.hydra
+#                                                    ^ source.hydra variable.parameter.type.hydra
 #                                                     ^ source.hydra
 #                                                      ^ source.hydra keyword.operator.equals.hydra
 #                                                       ^ source.hydra
@@ -1863,13 +1868,13 @@
 #                                     ^ source.hydra
 #                                      ^^^^^^^^ source.hydra support.type.hydra
 #                                              ^ source.hydra
-#                                               ^ source.hydra variable.other.hydra
+#                                               ^ source.hydra entity.name.type.hydra
 #                                                ^ source.hydra
 #                                                 ^^^^^ source.hydra keyword.control.hydra
 #                                                      ^ source.hydra
-#                                                       ^^^^^^^^ source.hydra variable.other.hydra
+#                                                       ^^^^^^^^ source.hydra support.class.hydra
 #                                                               ^ source.hydra
-#                                                                ^ source.hydra variable.other.hydra
+#                                                                ^ source.hydra variable.parameter.type.hydra
 >
 >## Round a floating-point number to the nearest integer-valued float.
 #^^ source.hydra comment.block.documentation.hydra
@@ -2112,9 +2117,9 @@
 #                                 ^ source.hydra
 #                                  ^^^^^ source.hydra keyword.control.hydra
 #                                       ^ source.hydra
-#                                        ^^^^^^^ source.hydra variable.other.hydra
+#                                        ^^^^^^^ source.hydra support.class.hydra
 #                                               ^ source.hydra
-#                                                ^ source.hydra variable.other.hydra
+#                                                ^ source.hydra variable.parameter.type.hydra
 >
 >## The sine of a floating-point number.
 #^^ source.hydra comment.block.documentation.hydra
@@ -2339,9 +2344,9 @@
 #                                       ^ source.hydra
 #                                        ^^^^^ source.hydra keyword.control.hydra
 #                                             ^ source.hydra
-#                                              ^^^^^^^ source.hydra variable.other.hydra
+#                                              ^^^^^^^ source.hydra support.class.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra variable.parameter.type.hydra
 >
 >## Floating-point subtraction.
 #^^ source.hydra comment.block.documentation.hydra

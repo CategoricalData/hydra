@@ -1,5 +1,10 @@
 ># hydra-syntax: 2
-#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
+#^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.definition.comment.hydra
+# ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#  ^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra keyword.other.directive.hydra
+#              ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.separator.key-value.hydra
+#               ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#                ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra constant.numeric.integer.hydra
 >## Primitives in the hydra.core.lib.lists module.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -125,13 +130,13 @@
 #                                                  ^ source.hydra
 #                                                   ^^^^ source.hydra support.type.hydra
 #                                                       ^ source.hydra
-#                                                        ^ source.hydra variable.other.hydra
+#                                                        ^ source.hydra entity.name.type.hydra
 #                                                         ^^ source.hydra
 #                                                           ^ source.hydra keyword.control.arrow.hydra
 #                                                            ^ source.hydra
 #                                                             ^^^^ source.hydra support.type.hydra
 #                                                                 ^ source.hydra
-#                                                                  ^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra entity.name.type.hydra
 >
 >## Return the element at the given index, or none if out of bounds.
 #^^ source.hydra comment.block.documentation.hydra
@@ -197,13 +202,13 @@
 #                                    ^ source.hydra
 #                                     ^^^^ source.hydra support.type.hydra
 #                                         ^ source.hydra
-#                                          ^ source.hydra variable.other.hydra
+#                                          ^ source.hydra entity.name.type.hydra
 #                                           ^^ source.hydra
 #                                             ^ source.hydra keyword.control.arrow.hydra
 #                                              ^ source.hydra
 #                                               ^^^^^^^^ source.hydra support.type.hydra
 #                                                       ^ source.hydra
-#                                                        ^ source.hydra variable.other.hydra
+#                                                        ^ source.hydra entity.name.type.hydra
 >
 >## Apply a function that returns lists to each element and flatten the results.
 #^^ source.hydra comment.block.documentation.hydra
@@ -262,7 +267,7 @@
 #                            ^ source.hydra
 #                             ^^^^ source.hydra support.type.hydra
 #                                 ^ source.hydra
-#                                  ^ source.hydra variable.other.hydra
+#                                  ^ source.hydra entity.name.type.hydra
 #                                   ^^ source.hydra
 #                                     ^ source.hydra keyword.control.arrow.hydra
 #                                      ^^ source.hydra
@@ -275,7 +280,7 @@
 #                                               ^ source.hydra
 #                                                ^^^^ source.hydra support.type.hydra
 #                                                    ^ source.hydra
-#                                                     ^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra entity.name.type.hydra
 #                                                      ^^^ source.hydra
 #                                                         ^ source.hydra keyword.control.arrow.hydra
 #                                                          ^ source.hydra
@@ -370,7 +375,7 @@
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra support.type.hydra
 #                                           ^ source.hydra
-#                                            ^ source.hydra variable.other.hydra
+#                                            ^ source.hydra entity.name.type.hydra
 #                                             ^^^ source.hydra
 #                                                ^ source.hydra keyword.control.arrow.hydra
 #                                                 ^^ source.hydra
@@ -383,7 +388,7 @@
 #                                                          ^ source.hydra
 #                                                           ^^^^ source.hydra support.type.hydra
 #                                                               ^ source.hydra
-#                                                                ^ source.hydra variable.other.hydra
+#                                                                ^ source.hydra entity.name.type.hydra
 #                                                                 ^^^ source.hydra
 #                                                                    ^ source.hydra keyword.control.arrow.hydra
 #                                                                     ^^ source.hydra
@@ -469,13 +474,13 @@
 #                                 ^^ source.hydra
 #                                   ^^^^ source.hydra support.type.hydra
 #                                       ^ source.hydra
-#                                        ^ source.hydra variable.other.hydra
+#                                        ^ source.hydra entity.name.type.hydra
 #                                         ^^^ source.hydra
 #                                            ^ source.hydra keyword.control.arrow.hydra
 #                                             ^ source.hydra
 #                                              ^^^^ source.hydra support.type.hydra
 #                                                  ^ source.hydra
-#                                                   ^ source.hydra variable.other.hydra
+#                                                   ^ source.hydra entity.name.type.hydra
 >
 >## Concatenate two lists.
 #^^ source.hydra comment.block.documentation.hydra
@@ -531,7 +536,7 @@
 #                            ^ source.hydra
 #                             ^^^^ source.hydra support.type.hydra
 #                                 ^ source.hydra
-#                                  ^ source.hydra variable.other.hydra
+#                                  ^ source.hydra entity.name.type.hydra
 #                                   ^^ source.hydra
 #                                     ^ source.hydra keyword.control.arrow.hydra
 #                                      ^^ source.hydra
@@ -540,13 +545,13 @@
 #                                           ^ source.hydra
 #                                            ^^^^ source.hydra support.type.hydra
 #                                                ^ source.hydra
-#                                                 ^ source.hydra variable.other.hydra
+#                                                 ^ source.hydra entity.name.type.hydra
 #                                                  ^^ source.hydra
 #                                                    ^ source.hydra keyword.control.arrow.hydra
 #                                                     ^ source.hydra
 #                                                      ^^^^ source.hydra support.type.hydra
 #                                                          ^ source.hydra
-#                                                           ^ source.hydra variable.other.hydra
+#                                                           ^ source.hydra entity.name.type.hydra
 >
 >## Prepend a value to a list.
 #^^ source.hydra comment.block.documentation.hydra
@@ -604,13 +609,13 @@
 #                                  ^ source.hydra
 #                                   ^^^^ source.hydra support.type.hydra
 #                                       ^ source.hydra
-#                                        ^ source.hydra variable.other.hydra
+#                                        ^ source.hydra entity.name.type.hydra
 #                                         ^^ source.hydra
 #                                           ^ source.hydra keyword.control.arrow.hydra
 #                                            ^ source.hydra
 #                                             ^^^^ source.hydra support.type.hydra
 #                                                 ^ source.hydra
-#                                                  ^ source.hydra variable.other.hydra
+#                                                  ^ source.hydra entity.name.type.hydra
 >
 >## Remove duplicate elements from a list.
 #^^ source.hydra comment.block.documentation.hydra
@@ -667,19 +672,19 @@
 #                             ^ source.hydra
 #                              ^^^^ source.hydra support.type.hydra
 #                                  ^ source.hydra
-#                                   ^ source.hydra variable.other.hydra
+#                                   ^ source.hydra entity.name.type.hydra
 #                                    ^^ source.hydra
 #                                      ^ source.hydra keyword.control.arrow.hydra
 #                                       ^ source.hydra
 #                                        ^^^^ source.hydra support.type.hydra
 #                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra entity.name.type.hydra
 #                                              ^ source.hydra
 #                                               ^^^^^ source.hydra keyword.control.hydra
 #                                                    ^ source.hydra
-#                                                     ^^^^^^^^ source.hydra variable.other.hydra
+#                                                     ^^^^^^^^ source.hydra support.class.hydra
 #                                                             ^ source.hydra
-#                                                              ^ source.hydra variable.other.hydra
+#                                                              ^ source.hydra variable.parameter.type.hydra
 >
 >## Drop the first n elements from a list.
 #^^ source.hydra comment.block.documentation.hydra
@@ -742,13 +747,13 @@
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra support.type.hydra
 #                                           ^ source.hydra
-#                                            ^ source.hydra variable.other.hydra
+#                                            ^ source.hydra entity.name.type.hydra
 #                                             ^^ source.hydra
 #                                               ^ source.hydra keyword.control.arrow.hydra
 #                                                ^ source.hydra
 #                                                 ^^^^ source.hydra support.type.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra entity.name.type.hydra
 >
 >## Drop elements from the beginning of a list while the predicate is true.
 #^^ source.hydra comment.block.documentation.hydra
@@ -810,7 +815,7 @@
 #                                                   ^ source.hydra
 #                                                    ^^^^ source.hydra support.type.hydra
 #                                                        ^ source.hydra
-#                                                         ^ source.hydra variable.other.hydra
+#                                                         ^ source.hydra entity.name.type.hydra
 #                                                          ^^ source.hydra
 #                                                            ^ source.hydra keyword.control.arrow.hydra
 #                                                             ^ source.hydra
@@ -901,7 +906,7 @@
 #                                                ^ source.hydra
 #                                                 ^^^^ source.hydra support.type.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra entity.name.type.hydra
 #                                                       ^^ source.hydra
 #                                                         ^ source.hydra keyword.control.arrow.hydra
 #                                                          ^ source.hydra
@@ -1008,7 +1013,7 @@
 #                                              ^ source.hydra
 #                                               ^^^^ source.hydra support.type.hydra
 #                                                   ^ source.hydra
-#                                                    ^ source.hydra variable.other.hydra
+#                                                    ^ source.hydra entity.name.type.hydra
 #                                                     ^^ source.hydra
 #                                                       ^ source.hydra keyword.control.arrow.hydra
 #                                                        ^ source.hydra
@@ -1116,7 +1121,7 @@
 #                                        ^ source.hydra
 #                                         ^^^^ source.hydra support.type.hydra
 #                                             ^ source.hydra
-#                                              ^ source.hydra variable.other.hydra
+#                                              ^ source.hydra entity.name.type.hydra
 #                                               ^^^ source.hydra
 #                                                  ^ source.hydra keyword.control.arrow.hydra
 #                                                   ^^ source.hydra
@@ -1132,7 +1137,7 @@
 #                                                                    ^ source.hydra
 #                                                                     ^^^^ source.hydra support.type.hydra
 #                                                                         ^ source.hydra
-#                                                                          ^ source.hydra variable.other.hydra
+#                                                                          ^ source.hydra entity.name.type.hydra
 #                                                                           ^^ source.hydra
 #                                                                             ^ source.hydra keyword.control.arrow.hydra
 #                                                                              ^ source.hydra
@@ -1266,7 +1271,7 @@
 #                                                            ^ source.hydra
 #                                                             ^^^^ source.hydra support.type.hydra
 #                                                                 ^ source.hydra
-#                                                                  ^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra entity.name.type.hydra
 #                                                                   ^^ source.hydra
 #                                                                     ^ source.hydra keyword.control.arrow.hydra
 #                                                                      ^ source.hydra
@@ -1356,7 +1361,7 @@
 #                                                            ^ source.hydra
 #                                                             ^^^^ source.hydra support.type.hydra
 #                                                                 ^ source.hydra
-#                                                                  ^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra entity.name.type.hydra
 #                                                                   ^^ source.hydra
 #                                                                     ^ source.hydra keyword.control.arrow.hydra
 #                                                                      ^ source.hydra
@@ -1414,7 +1419,7 @@
 #                          ^ source.hydra
 #                           ^^^^ source.hydra support.type.hydra
 #                               ^ source.hydra
-#                                ^ source.hydra variable.other.hydra
+#                                ^ source.hydra entity.name.type.hydra
 #                                 ^^ source.hydra
 #                                   ^ source.hydra keyword.control.arrow.hydra
 #                                    ^ source.hydra
@@ -1422,13 +1427,13 @@
 #                                         ^^ source.hydra
 #                                           ^^^^ source.hydra support.type.hydra
 #                                               ^ source.hydra
-#                                                ^ source.hydra variable.other.hydra
+#                                                ^ source.hydra entity.name.type.hydra
 #                                                 ^^ source.hydra
 #                                                   ^^^^^ source.hydra keyword.control.hydra
 #                                                        ^ source.hydra
-#                                                         ^^^^^^^^ source.hydra variable.other.hydra
+#                                                         ^^^^^^^^ source.hydra support.class.hydra
 #                                                                 ^ source.hydra
-#                                                                  ^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra variable.parameter.type.hydra
 >
 >## Return the first element, or none if the list is empty.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1482,13 +1487,13 @@
 #                         ^ source.hydra
 #                          ^^^^ source.hydra support.type.hydra
 #                              ^ source.hydra
-#                               ^ source.hydra variable.other.hydra
+#                               ^ source.hydra entity.name.type.hydra
 #                                ^^ source.hydra
 #                                  ^ source.hydra keyword.control.arrow.hydra
 #                                   ^ source.hydra
 #                                    ^^^^^^^^ source.hydra support.type.hydra
 #                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra entity.name.type.hydra
 >
 >## Return all elements except the last, or none if the list is empty.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1542,7 +1547,7 @@
 #                         ^ source.hydra
 #                          ^^^^ source.hydra support.type.hydra
 #                              ^ source.hydra
-#                               ^ source.hydra variable.other.hydra
+#                               ^ source.hydra entity.name.type.hydra
 #                                ^^ source.hydra
 #                                  ^ source.hydra keyword.control.arrow.hydra
 #                                   ^ source.hydra
@@ -1550,7 +1555,7 @@
 #                                            ^^ source.hydra
 #                                              ^^^^ source.hydra support.type.hydra
 #                                                  ^ source.hydra
-#                                                   ^ source.hydra variable.other.hydra
+#                                                   ^ source.hydra entity.name.type.hydra
 #                                                    ^^ source.hydra
 >
 >## Intersperse a value between consecutive elements of a list.
@@ -1614,13 +1619,13 @@
 #                                           ^ source.hydra
 #                                            ^^^^ source.hydra support.type.hydra
 #                                                ^ source.hydra
-#                                                 ^ source.hydra variable.other.hydra
+#                                                 ^ source.hydra entity.name.type.hydra
 #                                                  ^^ source.hydra
 #                                                    ^ source.hydra keyword.control.arrow.hydra
 #                                                     ^ source.hydra
 #                                                      ^^^^ source.hydra support.type.hydra
 #                                                          ^ source.hydra
-#                                                           ^ source.hydra variable.other.hydra
+#                                                           ^ source.hydra entity.name.type.hydra
 >
 >## Test whether a list is empty.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1666,7 +1671,7 @@
 #                            ^ source.hydra
 #                             ^^^^ source.hydra support.type.hydra
 #                                 ^ source.hydra
-#                                  ^ source.hydra variable.other.hydra
+#                                  ^ source.hydra entity.name.type.hydra
 #                                   ^^ source.hydra
 #                                     ^ source.hydra keyword.control.arrow.hydra
 #                                      ^ source.hydra
@@ -1729,7 +1734,7 @@
 #                          ^ source.hydra
 #                           ^^^^ source.hydra support.type.hydra
 #                               ^ source.hydra
-#                                ^ source.hydra variable.other.hydra
+#                                ^ source.hydra entity.name.type.hydra
 #                                 ^^ source.hydra
 #                                   ^ source.hydra keyword.control.arrow.hydra
 #                                    ^^ source.hydra
@@ -1740,13 +1745,13 @@
 #                                               ^^ source.hydra
 #                                                 ^^^^ source.hydra support.type.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra entity.name.type.hydra
 #                                                       ^^^ source.hydra
 #                                                          ^ source.hydra keyword.control.arrow.hydra
 #                                                           ^ source.hydra
 #                                                            ^^^^ source.hydra support.type.hydra
 #                                                                ^ source.hydra
-#                                                                 ^ source.hydra variable.other.hydra
+#                                                                 ^ source.hydra entity.name.type.hydra
 >
 >## Return the last element, or none if the list is empty.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1800,13 +1805,13 @@
 #                         ^ source.hydra
 #                          ^^^^ source.hydra support.type.hydra
 #                              ^ source.hydra
-#                               ^ source.hydra variable.other.hydra
+#                               ^ source.hydra entity.name.type.hydra
 #                                ^^ source.hydra
 #                                  ^ source.hydra keyword.control.arrow.hydra
 #                                   ^ source.hydra
 #                                    ^^^^^^^^ source.hydra support.type.hydra
 #                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra entity.name.type.hydra
 >
 >## Return the length of a list.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1855,7 +1860,7 @@
 #                           ^ source.hydra
 #                            ^^^^ source.hydra support.type.hydra
 #                                ^ source.hydra
-#                                 ^ source.hydra variable.other.hydra
+#                                 ^ source.hydra entity.name.type.hydra
 #                                  ^^ source.hydra
 #                                    ^ source.hydra keyword.control.arrow.hydra
 #                                     ^ source.hydra
@@ -1929,13 +1934,13 @@
 #                                          ^ source.hydra
 #                                           ^^^^ source.hydra support.type.hydra
 #                                               ^ source.hydra
-#                                                ^ source.hydra variable.other.hydra
+#                                                ^ source.hydra entity.name.type.hydra
 #                                                 ^^ source.hydra
 #                                                   ^ source.hydra keyword.control.arrow.hydra
 #                                                    ^ source.hydra
 #                                                     ^^^^ source.hydra support.type.hydra
 #                                                         ^ source.hydra
-#                                                          ^ source.hydra variable.other.hydra
+#                                                          ^ source.hydra entity.name.type.hydra
 >
 >## Map a partial function over a list, keeping only the present results.
 #^^ source.hydra comment.block.documentation.hydra
@@ -1983,7 +1988,7 @@
 #                                     ^ source.hydra
 #                                      ^^^^^^^^ source.hydra support.type.hydra
 #                                              ^ source.hydra
-#                                               ^ source.hydra variable.other.hydra
+#                                               ^ source.hydra entity.name.type.hydra
 #                                                ^^^ source.hydra
 #                                                   ^ source.hydra keyword.control.arrow.hydra
 #                                                    ^^ source.hydra
@@ -1992,7 +1997,7 @@
 #                                                         ^ source.hydra
 #                                                          ^^^^ source.hydra support.type.hydra
 #                                                              ^ source.hydra
-#                                                               ^ source.hydra variable.other.hydra
+#                                                               ^ source.hydra entity.name.type.hydra
 #                                                                ^^ source.hydra
 #                                                                  ^ source.hydra keyword.control.arrow.hydra
 #                                                                   ^ source.hydra
@@ -2074,7 +2079,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^ source.hydra support.type.hydra
 #                                        ^ source.hydra
-#                                         ^ source.hydra variable.other.hydra
+#                                         ^ source.hydra entity.name.type.hydra
 #                                          ^^^ source.hydra
 #                                             ^ source.hydra keyword.control.arrow.hydra
 #                                              ^^ source.hydra
@@ -2083,7 +2088,7 @@
 #                                                   ^ source.hydra
 #                                                    ^^^^ source.hydra support.type.hydra
 #                                                        ^ source.hydra
-#                                                         ^ source.hydra variable.other.hydra
+#                                                         ^ source.hydra entity.name.type.hydra
 #                                                          ^^ source.hydra
 #                                                            ^ source.hydra keyword.control.arrow.hydra
 #                                                             ^ source.hydra
@@ -2091,7 +2096,7 @@
 #                                                                  ^^ source.hydra
 #                                                                    ^^^^ source.hydra support.type.hydra
 #                                                                        ^ source.hydra
-#                                                                         ^ source.hydra variable.other.hydra
+#                                                                         ^ source.hydra entity.name.type.hydra
 #                                                                          ^^ source.hydra
 #                                                                            ^ source.hydra keyword.operator.equals.hydra
 #                                                                             ^ source.hydra
@@ -2188,7 +2193,7 @@
 #                                       ^ source.hydra
 #                                        ^^^^ source.hydra support.type.hydra
 #                                            ^ source.hydra
-#                                             ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra entity.name.type.hydra
 #                                              ^^^ source.hydra
 #                                                 ^ source.hydra keyword.control.arrow.hydra
 #                                                  ^^ source.hydra
@@ -2197,7 +2202,7 @@
 #                                                      ^ source.hydra
 #                                                       ^^^^^^^^ source.hydra support.type.hydra
 #                                                               ^ source.hydra
-#                                                                ^ source.hydra variable.other.hydra
+#                                                                ^ source.hydra entity.name.type.hydra
 #                                                                 ^^ source.hydra
 #                                                                   ^ source.hydra keyword.control.arrow.hydra
 #                                                                    ^ source.hydra
@@ -2205,7 +2210,7 @@
 #                                                                         ^^ source.hydra
 #                                                                           ^^^^^^^^ source.hydra support.type.hydra
 #                                                                                   ^ source.hydra
-#                                                                                    ^ source.hydra variable.other.hydra
+#                                                                                    ^ source.hydra entity.name.type.hydra
 #                                                                                     ^^ source.hydra
 #                                                                                       ^ source.hydra keyword.operator.equals.hydra
 #                                                                                        ^ source.hydra
@@ -2295,7 +2300,7 @@
 #                                  ^ source.hydra
 #                                   ^^^^ source.hydra support.type.hydra
 #                                       ^ source.hydra
-#                                        ^ source.hydra variable.other.hydra
+#                                        ^ source.hydra entity.name.type.hydra
 #                                         ^^^ source.hydra
 #                                            ^ source.hydra keyword.control.arrow.hydra
 #                                             ^^ source.hydra
@@ -2304,7 +2309,7 @@
 #                                                 ^ source.hydra
 #                                                  ^^^ source.hydra support.type.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra entity.name.type.hydra
 #                                                       ^^ source.hydra
 #                                                         ^ source.hydra keyword.control.arrow.hydra
 #                                                          ^ source.hydra
@@ -2312,17 +2317,18 @@
 #                                                               ^^ source.hydra
 #                                                                 ^^^ source.hydra support.type.hydra
 #                                                                    ^ source.hydra
-#                                                                     ^ source.hydra variable.other.hydra
+#                                                                     ^ source.hydra entity.name.type.hydra
 #                                                                      ^^ source.hydra
 #                                                                        ^^^^^ source.hydra keyword.control.hydra
 #                                                                             ^ source.hydra
-#                                                                              ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                              ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                      ^ source.hydra
-#                                                                                       ^ source.hydra variable.other.hydra
-#                                                                                        ^^ source.hydra
-#                                                                                          ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                       ^ source.hydra variable.parameter.type.hydra
+#                                                                                        ^ source.hydra punctuation.separator.constraint.hydra
+#                                                                                         ^ source.hydra
+#                                                                                          ^^^^^^^^ source.hydra support.class.hydra
 #                                                                                                  ^ source.hydra
-#                                                                                                   ^ source.hydra variable.other.member.hydra
+#                                                                                                   ^ source.hydra variable.parameter.type.hydra
 #                                                                                                    ^ source.hydra
 #                                                                                                     ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                      ^ source.hydra
@@ -2453,7 +2459,7 @@
 #                                    ^ source.hydra
 #                                     ^^^^ source.hydra support.type.hydra
 #                                         ^ source.hydra
-#                                          ^ source.hydra variable.other.hydra
+#                                          ^ source.hydra entity.name.type.hydra
 #                                           ^^ source.hydra
 #                                             ^ source.hydra keyword.control.arrow.hydra
 #                                              ^ source.hydra
@@ -2461,9 +2467,9 @@
 #                                                      ^ source.hydra
 #                                                       ^^^^^ source.hydra keyword.control.hydra
 #                                                            ^ source.hydra
-#                                                             ^^^^^^^^ source.hydra variable.other.hydra
+#                                                             ^^^^^^^^ source.hydra support.class.hydra
 #                                                                     ^ source.hydra
-#                                                                      ^ source.hydra variable.other.hydra
+#                                                                      ^ source.hydra variable.parameter.type.hydra
 >
 >## Partition a list into elements that satisfy a predicate and those that do not.
 #^^ source.hydra comment.block.documentation.hydra
@@ -2530,17 +2536,17 @@
 #                                                   ^ source.hydra
 #                                                    ^^^^ source.hydra support.type.hydra
 #                                                        ^ source.hydra
-#                                                         ^ source.hydra variable.other.hydra
+#                                                         ^ source.hydra entity.name.type.hydra
 #                                                          ^^ source.hydra
 #                                                            ^ source.hydra keyword.control.arrow.hydra
 #                                                             ^^ source.hydra
 #                                                               ^^^^ source.hydra support.type.hydra
 #                                                                   ^ source.hydra
-#                                                                    ^ source.hydra variable.other.hydra
+#                                                                    ^ source.hydra entity.name.type.hydra
 #                                                                     ^^ source.hydra
 #                                                                       ^^^^ source.hydra support.type.hydra
 #                                                                           ^ source.hydra
-#                                                                            ^ source.hydra variable.other.hydra
+#                                                                            ^ source.hydra entity.name.type.hydra
 #                                                                             ^^ source.hydra
 #                                                                               ^ source.hydra keyword.operator.equals.hydra
 #                                                                                ^ source.hydra
@@ -2652,7 +2658,7 @@
 #                                               ^ source.hydra
 #                                                ^^^^ source.hydra support.type.hydra
 #                                                    ^ source.hydra
-#                                                     ^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra entity.name.type.hydra
 >
 >## Reverse a list.
 #^^ source.hydra comment.block.documentation.hydra
@@ -2698,13 +2704,13 @@
 #                            ^ source.hydra
 #                             ^^^^ source.hydra support.type.hydra
 #                                 ^ source.hydra
-#                                  ^ source.hydra variable.other.hydra
+#                                  ^ source.hydra entity.name.type.hydra
 #                                   ^^ source.hydra
 #                                     ^ source.hydra keyword.control.arrow.hydra
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra support.type.hydra
 #                                           ^ source.hydra
-#                                            ^ source.hydra variable.other.hydra
+#                                            ^ source.hydra entity.name.type.hydra
 >
 >## Construct a single-element list.
 #^^ source.hydra comment.block.documentation.hydra
@@ -2757,7 +2763,7 @@
 #                                  ^ source.hydra
 #                                   ^^^^ source.hydra support.type.hydra
 #                                       ^ source.hydra
-#                                        ^ source.hydra variable.other.hydra
+#                                        ^ source.hydra entity.name.type.hydra
 >
 >## Sort a list.
 #^^ source.hydra comment.block.documentation.hydra
@@ -2806,19 +2812,19 @@
 #                         ^ source.hydra
 #                          ^^^^ source.hydra support.type.hydra
 #                              ^ source.hydra
-#                               ^ source.hydra variable.other.hydra
+#                               ^ source.hydra entity.name.type.hydra
 #                                ^^ source.hydra
 #                                  ^ source.hydra keyword.control.arrow.hydra
 #                                   ^ source.hydra
 #                                    ^^^^ source.hydra support.type.hydra
 #                                        ^ source.hydra
-#                                         ^ source.hydra variable.other.hydra
+#                                         ^ source.hydra entity.name.type.hydra
 #                                          ^ source.hydra
 #                                           ^^^^^ source.hydra keyword.control.hydra
 #                                                ^ source.hydra
-#                                                 ^^^^^^^^ source.hydra variable.other.hydra
+#                                                 ^^^^^^^^ source.hydra support.class.hydra
 #                                                         ^ source.hydra
-#                                                          ^ source.hydra variable.other.hydra
+#                                                          ^ source.hydra variable.parameter.type.hydra
 >
 >## Sort a list using a key-extraction function.
 #^^ source.hydra comment.block.documentation.hydra
@@ -2894,19 +2900,19 @@
 #                                             ^ source.hydra
 #                                              ^^^^ source.hydra support.type.hydra
 #                                                  ^ source.hydra
-#                                                   ^ source.hydra variable.other.hydra
+#                                                   ^ source.hydra entity.name.type.hydra
 #                                                    ^^ source.hydra
 #                                                      ^ source.hydra keyword.control.arrow.hydra
 #                                                       ^ source.hydra
 #                                                        ^^^^ source.hydra support.type.hydra
 #                                                            ^ source.hydra
-#                                                             ^ source.hydra variable.other.hydra
+#                                                             ^ source.hydra entity.name.type.hydra
 #                                                              ^ source.hydra
 #                                                               ^^^^^ source.hydra keyword.control.hydra
 #                                                                    ^ source.hydra
-#                                                                     ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                     ^^^^^^^^ source.hydra support.class.hydra
 #                                                                             ^ source.hydra
-#                                                                              ^ source.hydra variable.other.hydra
+#                                                                              ^ source.hydra variable.parameter.type.hydra
 >
 >## Split a list at the first element where the predicate fails.
 #^^ source.hydra comment.block.documentation.hydra
@@ -2968,17 +2974,17 @@
 #                                              ^ source.hydra
 #                                               ^^^^ source.hydra support.type.hydra
 #                                                   ^ source.hydra
-#                                                    ^ source.hydra variable.other.hydra
+#                                                    ^ source.hydra entity.name.type.hydra
 #                                                     ^^ source.hydra
 #                                                       ^ source.hydra keyword.control.arrow.hydra
 #                                                        ^^ source.hydra
 #                                                          ^^^^ source.hydra support.type.hydra
 #                                                              ^ source.hydra
-#                                                               ^ source.hydra variable.other.hydra
+#                                                               ^ source.hydra entity.name.type.hydra
 #                                                                ^^ source.hydra
 #                                                                  ^^^^ source.hydra support.type.hydra
 #                                                                      ^ source.hydra
-#                                                                       ^ source.hydra variable.other.hydra
+#                                                                       ^ source.hydra entity.name.type.hydra
 #                                                                        ^^ source.hydra
 #                                                                          ^ source.hydra keyword.operator.equals.hydra
 #                                                                           ^ source.hydra
@@ -3100,7 +3106,7 @@
 #                         ^ source.hydra
 #                          ^^^^ source.hydra support.type.hydra
 #                              ^ source.hydra
-#                               ^ source.hydra variable.other.hydra
+#                               ^ source.hydra entity.name.type.hydra
 #                                ^^ source.hydra
 #                                  ^ source.hydra keyword.control.arrow.hydra
 #                                   ^ source.hydra
@@ -3108,7 +3114,7 @@
 #                                            ^^ source.hydra
 #                                              ^^^^ source.hydra support.type.hydra
 #                                                  ^ source.hydra
-#                                                   ^ source.hydra variable.other.hydra
+#                                                   ^ source.hydra entity.name.type.hydra
 #                                                    ^^ source.hydra
 >
 >## Take the first n elements of a list.
@@ -3172,13 +3178,13 @@
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra support.type.hydra
 #                                           ^ source.hydra
-#                                            ^ source.hydra variable.other.hydra
+#                                            ^ source.hydra entity.name.type.hydra
 #                                             ^^ source.hydra
 #                                               ^ source.hydra keyword.control.arrow.hydra
 #                                                ^ source.hydra
 #                                                 ^^^^ source.hydra support.type.hydra
 #                                                     ^ source.hydra
-#                                                      ^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra entity.name.type.hydra
 >
 >## Take elements from the beginning of a list while a predicate holds.
 #^^ source.hydra comment.block.documentation.hydra
@@ -3238,7 +3244,7 @@
 #                                                   ^ source.hydra
 #                                                    ^^^^ source.hydra support.type.hydra
 #                                                        ^ source.hydra
-#                                                         ^ source.hydra variable.other.hydra
+#                                                         ^ source.hydra entity.name.type.hydra
 #                                                          ^^ source.hydra
 #                                                            ^ source.hydra keyword.control.arrow.hydra
 #                                                             ^ source.hydra
@@ -3310,7 +3316,7 @@
 #                                    ^^ source.hydra
 #                                      ^^^^ source.hydra support.type.hydra
 #                                          ^ source.hydra
-#                                           ^ source.hydra variable.other.hydra
+#                                           ^ source.hydra entity.name.type.hydra
 #                                            ^^^ source.hydra
 #                                               ^ source.hydra keyword.control.arrow.hydra
 #                                                ^ source.hydra
@@ -3318,7 +3324,7 @@
 #                                                     ^^ source.hydra
 #                                                       ^^^^ source.hydra support.type.hydra
 #                                                           ^ source.hydra
-#                                                            ^ source.hydra variable.other.hydra
+#                                                            ^ source.hydra entity.name.type.hydra
 #                                                             ^^ source.hydra
 >
 >## Decompose a list into its head and tail, or none if empty.
@@ -3370,7 +3376,7 @@
 #                           ^ source.hydra
 #                            ^^^^ source.hydra support.type.hydra
 #                                ^ source.hydra
-#                                 ^ source.hydra variable.other.hydra
+#                                 ^ source.hydra entity.name.type.hydra
 #                                  ^^ source.hydra
 #                                    ^ source.hydra keyword.control.arrow.hydra
 #                                     ^ source.hydra
@@ -3380,7 +3386,7 @@
 #                                                 ^^ source.hydra
 #                                                   ^^^^ source.hydra support.type.hydra
 #                                                       ^ source.hydra
-#                                                        ^ source.hydra variable.other.hydra
+#                                                        ^ source.hydra entity.name.type.hydra
 #                                                         ^^ source.hydra
 >
 >## Zip two lists element-wise into pairs.
@@ -3440,7 +3446,7 @@
 #                           ^ source.hydra
 #                            ^^^^ source.hydra support.type.hydra
 #                                ^ source.hydra
-#                                 ^ source.hydra variable.other.hydra
+#                                 ^ source.hydra entity.name.type.hydra
 #                                  ^^ source.hydra
 #                                    ^ source.hydra keyword.control.arrow.hydra
 #                                     ^^ source.hydra
@@ -3449,7 +3455,7 @@
 #                                          ^ source.hydra
 #                                           ^^^^ source.hydra support.type.hydra
 #                                               ^ source.hydra
-#                                                ^ source.hydra variable.other.hydra
+#                                                ^ source.hydra entity.name.type.hydra
 #                                                 ^^ source.hydra
 #                                                   ^ source.hydra keyword.control.arrow.hydra
 #                                                    ^ source.hydra
@@ -3540,7 +3546,7 @@
 #                                                     ^ source.hydra
 #                                                      ^^^^ source.hydra support.type.hydra
 #                                                          ^ source.hydra
-#                                                           ^ source.hydra variable.other.hydra
+#                                                           ^ source.hydra entity.name.type.hydra
 #                                                            ^^ source.hydra
 #                                                              ^ source.hydra keyword.control.arrow.hydra
 #                                                               ^^ source.hydra
@@ -3549,10 +3555,10 @@
 #                                                                    ^ source.hydra
 #                                                                     ^^^^ source.hydra support.type.hydra
 #                                                                         ^ source.hydra
-#                                                                          ^ source.hydra variable.other.hydra
+#                                                                          ^ source.hydra entity.name.type.hydra
 #                                                                           ^^ source.hydra
 #                                                                             ^ source.hydra keyword.control.arrow.hydra
 #                                                                              ^ source.hydra
 #                                                                               ^^^^ source.hydra support.type.hydra
 #                                                                                   ^ source.hydra
-#                                                                                    ^ source.hydra variable.other.hydra
+#                                                                                    ^ source.hydra entity.name.type.hydra

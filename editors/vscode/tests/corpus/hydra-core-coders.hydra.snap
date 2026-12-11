@@ -1,5 +1,10 @@
 ># hydra-syntax: 2
-#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
+#^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.definition.comment.hydra
+# ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#  ^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra keyword.other.directive.hydra
+#              ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.separator.key-value.hydra
+#               ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#                ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra constant.numeric.integer.hydra
 >## Abstractions for paired transformations between languages
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -392,9 +397,9 @@
 #              ^ source.hydra
 #               ^^^^^^ source.hydra support.type.hydra
 #                     ^ source.hydra
-#                      ^ source.hydra variable.other.hydra
+#                      ^ source.hydra entity.name.type.hydra
 #                       ^ source.hydra
-#                        ^^ source.hydra variable.other.hydra
+#                        ^^ source.hydra entity.name.type.hydra
 #                          ^^ source.hydra
 >
 >  ## A function which decodes a codomain value to a domain value, with the possibility of failure
@@ -412,9 +417,9 @@
 #              ^ source.hydra
 #               ^^^^^^ source.hydra support.type.hydra
 #                     ^ source.hydra
-#                      ^ source.hydra variable.other.hydra
+#                      ^ source.hydra entity.name.type.hydra
 #                       ^ source.hydra
-#                        ^^ source.hydra variable.other.hydra
+#                        ^^ source.hydra entity.name.type.hydra
 #                          ^^ source.hydra
 >
 >## Indicates either the 'out' or the 'in' direction of a coder

@@ -1,5 +1,10 @@
 ># hydra-syntax: 2
-#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
+#^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.definition.comment.hydra
+# ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#  ^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra keyword.other.directive.hydra
+#              ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.separator.key-value.hydra
+#               ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#                ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra constant.numeric.integer.hydra
 >## A model for simple graphs as adjacency lists
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -52,13 +57,13 @@
 #         ^ source.hydra
 #          ^^^^ source.hydra support.type.hydra
 #              ^ source.hydra
-#               ^ source.hydra variable.other.hydra
+#               ^ source.hydra entity.name.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.arrow.hydra
 #                  ^ source.hydra
 #                   ^^^^ source.hydra support.type.hydra
 #                       ^ source.hydra
-#                        ^ source.hydra variable.other.hydra
+#                        ^ source.hydra entity.name.type.hydra
 #                         ^^ source.hydra
 >
 >  ## Mapping from target ordering to source ordering
@@ -72,13 +77,13 @@
 #         ^ source.hydra
 #          ^^^^ source.hydra support.type.hydra
 #              ^ source.hydra
-#               ^ source.hydra variable.other.hydra
+#               ^ source.hydra entity.name.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.arrow.hydra
 #                  ^ source.hydra
 #                   ^^^^ source.hydra support.type.hydra
 #                       ^ source.hydra
-#                        ^ source.hydra variable.other.hydra
+#                        ^ source.hydra entity.name.type.hydra
 #                         ^^ source.hydra
 >
 >## State carried by Tarjan's strongly connected components algorithm during a depth-first traversal

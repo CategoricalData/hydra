@@ -1,5 +1,10 @@
 ># hydra-syntax: 2
-#^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
+#^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.definition.comment.hydra
+# ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#  ^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra keyword.other.directive.hydra
+#              ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.separator.key-value.hydra
+#               ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#                ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra constant.numeric.integer.hydra
 >## Primitives in the hydra.core.lib.equality module.
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -119,9 +124,9 @@
 #                                               ^ source.hydra
 #                                                ^^^^^ source.hydra keyword.control.hydra
 #                                                     ^ source.hydra
-#                                                      ^^^^^^^^ source.hydra variable.other.hydra
+#                                                      ^^^^^^^^ source.hydra support.class.hydra
 #                                                              ^ source.hydra
-#                                                               ^ source.hydra variable.other.hydra
+#                                                               ^ source.hydra variable.parameter.type.hydra
 >
 >## Check whether two values are unequal.
 #^^ source.hydra comment.block.documentation.hydra
@@ -193,9 +198,9 @@
 #                                                  ^ source.hydra
 #                                                   ^^^^^ source.hydra keyword.control.hydra
 #                                                        ^ source.hydra
-#                                                         ^^^^^^^^ source.hydra variable.other.hydra
+#                                                         ^^^^^^^^ source.hydra support.class.hydra
 #                                                                 ^ source.hydra
-#                                                                  ^ source.hydra variable.other.member.hydra
+#                                                                  ^ source.hydra variable.parameter.type.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
 #                                                                     ^ source.hydra
