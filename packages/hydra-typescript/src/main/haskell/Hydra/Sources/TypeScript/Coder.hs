@@ -1159,6 +1159,8 @@ encodeType = def "encodeType" $
                       (list [var "encArg"])])],
       _Type_forall>>: lambda "fa" $
         encodeType @@ var "cx" @@ var "g" @@ var "currentNs" @@ Core.forallTypeBody (var "fa"),
+      _Type_effect>>: constant $
+        left (Error.errorOther $ Error.otherError (string "unsupported type: effect")),
       _Type_unit>>: constant $
         right (inject TS._TypeExpression TS._TypeExpression_void unit),
       _Type_void>>: constant $
@@ -1992,15 +1994,15 @@ moduleToTypeScript = def "moduleToTypeScript" $
     "renderItem" <~ ("docAndItem" ~>
       "mdoc" <~ Pairs.first (var "docAndItem") $
       "item" <~ Pairs.second (var "docAndItem") $
-      "itemText" <~ (printModuleItem @@ var "item") $
-      Optionals.match (var "mdoc")
+      "itemText" <<~ (printModuleItem @@ var "item") $
+      right (Optionals.match (var "mdoc")
         (var "itemText")
         (lambda "d" $ Strings.concat (list [
           TypeScriptSerdeSource.toTypeScriptComments @@ var "d" @@ (list ([] :: [TypedTerm TS.DocumentationTag])),
           string "\n",
-          var "itemText"]))) $
-    "body" <~ (Strings.join (string "\n\n")
-      (Lists.map (var "renderItem") (var "allItems"))) $
+          var "itemText"])))) $
+    "renderedItems" <<~ (Eithers.mapList (var "renderItem") (var "allItems")) $
+    "body" <~ (Strings.join (string "\n\n") (var "renderedItems")) $
     "filePath" <~ (Names.moduleNameToFilePath
       @@ Util.caseConventionCamel
       @@ wrap _FileExtension (string "ts")
@@ -2070,18 +2072,18 @@ printLiteral = def "printLiteral" $
 -- output the type encoder already knows about). Statement/import/export
 -- arms delegate to Serde + Serialization.printExpr — the same pipeline the
 -- other coders use, giving proper indentation and newlines for terms.
-printModuleItem :: TypedTermDefinition (TS.ModuleItem -> String)
+printModuleItem :: TypedTermDefinition (TS.ModuleItem -> Either Error String)
 printModuleItem = def "printModuleItem" $
   doc "Render a top-level module item" $
-  lambda "mi" $ match TS._ModuleItem (var "mi") (Just $ string "") [
-    TS._ModuleItem_interface>>: asTerm printInterfaceDeclaration,
-    TS._ModuleItem_typeAlias>>: asTerm printTypeAliasDeclaration,
+  lambda "mi" $ match TS._ModuleItem (var "mi") Nothing [
+    TS._ModuleItem_interface>>: lambda "d" $ right (printInterfaceDeclaration @@ var "d"),
+    TS._ModuleItem_typeAlias>>: lambda "d" $ right (printTypeAliasDeclaration @@ var "d"),
     TS._ModuleItem_statement>>: lambda "_s" $
-      Serialization.printExpr @@ (TypeScriptSerdeSource.moduleItemToExpr @@ var "mi"),
+      Eithers.map (asTerm Serialization.printExpr) (TypeScriptSerdeSource.moduleItemToExpr @@ var "mi"),
     TS._ModuleItem_import>>: lambda "_i" $
-      Serialization.printExpr @@ (TypeScriptSerdeSource.moduleItemToExpr @@ var "mi"),
+      Eithers.map (asTerm Serialization.printExpr) (TypeScriptSerdeSource.moduleItemToExpr @@ var "mi"),
     TS._ModuleItem_export>>: lambda "_e" $
-      Serialization.printExpr @@ (TypeScriptSerdeSource.moduleItemToExpr @@ var "mi")]
+      Eithers.map (asTerm Serialization.printExpr) (TypeScriptSerdeSource.moduleItemToExpr @@ var "mi")]
 
 -- =============================================================================
 -- Topological sort of term definitions

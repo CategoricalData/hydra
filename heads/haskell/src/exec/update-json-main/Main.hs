@@ -148,17 +148,9 @@ kernelExemptTermNames = S.fromList
   , Core.Name "hydra.core.print.errors.error"
   , Core.Name "hydra.rdf.utils.encodeLiteral"
   , Core.Name "hydra.core.reduction.betaReduceType"
-  , Core.Name "hydra.rust.coder.encodeLiteral"
-  , Core.Name "hydra.rust.coder.encodeLiteralType"
-  , Core.Name "hydra.rust.coder.encodeType"
   , Core.Name "hydra.rdf.shacl.coder.encodeLiteralType"
   , Core.Name "hydra.rdf.shacl.coder.withType"
   , Core.Name "hydra.core.templates.instantiateTemplate"
-  , Core.Name "hydra.typescript.coder.encodeType"
-  , Core.Name "hydra.typescript.serde.moduleItemToExpr"
-  , Core.Name "hydra.typescript.serde.typeExpressionToString"
-  , Core.Name "hydra.wasm.coder.encodeLiteral"
-  , Core.Name "hydra.wasm.coder.encodeLiteralType"
   , Core.Name "hydra.ext.yaml.coder.literalYamlCoder"
   ]
 

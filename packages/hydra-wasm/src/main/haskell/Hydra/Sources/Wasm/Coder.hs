@@ -638,12 +638,16 @@ encodeCases = def "encodeCases" $
 -- =============================================================================
 
 -- | Encode a Hydra literal value as a WASM const instruction
-encodeLiteral :: TypedTermDefinition (Literal -> W.Instruction)
+encodeLiteral :: TypedTermDefinition (Literal -> Either Error W.Instruction)
 encodeLiteral = def "encodeLiteral" $
   doc "Encode a Hydra literal value as a WASM const instruction" $
   lambda "lit" $ match _Literal (var "lit") Nothing [
+    _Literal_binary>>: constant $
+      left (Error.errorOther $ Error.otherError (string "unsupported literal: binary")),
+    _Literal_decimal>>: constant $
+      left (Error.errorOther $ Error.otherError (string "unsupported literal: decimal")),
     _Literal_boolean>>: lambda "b" $
-      inject W._Instruction W._Instruction_const $
+      right $ inject W._Instruction W._Instruction_const $
         inject W._ConstValue W._ConstValue_i32 $
           Logic.ifElse (var "b") (int32 1) (int32 0),
     _Literal_string>>: lambda "_s" $
@@ -652,43 +656,43 @@ encodeLiteral = def "encodeLiteral" $
       -- A full implementation would allocate memory and return a (pointer, length) pair.
       -- NOTE: we deliberately do not embed the string value as a comment, since the
       -- underlying string may contain raw newlines which would break WAT parsing.
-      inject W._Instruction W._Instruction_const $
+      right $ inject W._Instruction W._Instruction_const $
         inject W._ConstValue W._ConstValue_i32 (int32 0),
     -- Under the uniform 1-i32-value-per-term placeholder convention, non-i32 literals
     -- (f32, f64, i64) would push a value of the wrong type for enclosing blocks declared
     -- `(result i32)`. Emit `i32.const 0` for all non-i32 literals to maintain uniformity.
     -- Runtime semantic correctness is deferred.
     _Literal_float>>: lambda "_fv" $
-      inject W._Instruction W._Instruction_const $
+      right $ inject W._Instruction W._Instruction_const $
         inject W._ConstValue W._ConstValue_i32 (int32 0),
     _Literal_integer>>: lambda "iv" $
       match _IntegerValue (var "iv") Nothing [
         _IntegerValue_int8>>: lambda "i" $
-          inject W._Instruction W._Instruction_const $
+          right $ inject W._Instruction W._Instruction_const $
             inject W._ConstValue W._ConstValue_i32 (Literals.bigintToInt32 (Literals.int8ToBigint (var "i"))),
         _IntegerValue_int16>>: lambda "i" $
-          inject W._Instruction W._Instruction_const $
+          right $ inject W._Instruction W._Instruction_const $
             inject W._ConstValue W._ConstValue_i32 (Literals.bigintToInt32 (Literals.int16ToBigint (var "i"))),
         _IntegerValue_int32>>: lambda "i" $
-          inject W._Instruction W._Instruction_const $
+          right $ inject W._Instruction W._Instruction_const $
             inject W._ConstValue W._ConstValue_i32 (var "i"),
         _IntegerValue_int64>>: lambda "_i" $
-          inject W._Instruction W._Instruction_const $
+          right $ inject W._Instruction W._Instruction_const $
             inject W._ConstValue W._ConstValue_i32 (int32 0),
         _IntegerValue_uint8>>: lambda "i" $
-          inject W._Instruction W._Instruction_const $
+          right $ inject W._Instruction W._Instruction_const $
             inject W._ConstValue W._ConstValue_i32 (Literals.bigintToInt32 (Literals.uint8ToBigint (var "i"))),
         _IntegerValue_uint16>>: lambda "i" $
-          inject W._Instruction W._Instruction_const $
+          right $ inject W._Instruction W._Instruction_const $
             inject W._ConstValue W._ConstValue_i32 (Literals.bigintToInt32 (Literals.uint16ToBigint (var "i"))),
         _IntegerValue_uint32>>: lambda "i" $
-          inject W._Instruction W._Instruction_const $
+          right $ inject W._Instruction W._Instruction_const $
             inject W._ConstValue W._ConstValue_i32 (Literals.bigintToInt32 (Literals.uint32ToBigint (var "i"))),
         _IntegerValue_uint64>>: lambda "_i" $
-          inject W._Instruction W._Instruction_const $
+          right $ inject W._Instruction W._Instruction_const $
             inject W._ConstValue W._ConstValue_i32 (int32 0),
         _IntegerValue_bigint>>: lambda "_i" $
-          inject W._Instruction W._Instruction_const $
+          right $ inject W._Instruction W._Instruction_const $
             inject W._ConstValue W._ConstValue_i32 (int32 0)]]
 
 
@@ -697,31 +701,33 @@ encodeLiteral = def "encodeLiteral" $
 -- =============================================================================
 
 -- | Encode a Hydra literal type as a WASM value type
-encodeLiteralType :: TypedTermDefinition (LiteralType -> W.ValType)
+encodeLiteralType :: TypedTermDefinition (LiteralType -> Either Error W.ValType)
 encodeLiteralType = def "encodeLiteralType" $
   doc "Encode a Hydra literal type as a WASM value type" $
   lambda "lt" $ match _LiteralType (var "lt") Nothing [
     _LiteralType_binary>>: constant $
-      inject W._ValType W._ValType_i32 unit, -- pointer to memory
+      right $ inject W._ValType W._ValType_i32 unit, -- pointer to memory
     _LiteralType_boolean>>: constant $
-      inject W._ValType W._ValType_i32 unit, -- 0 or 1
+      right $ inject W._ValType W._ValType_i32 unit, -- 0 or 1
+    _LiteralType_decimal>>: constant $
+      left (Error.errorOther $ Error.otherError (string "unsupported literal type: decimal")),
     _LiteralType_float>>: lambda "ft" $
       match _FloatType (var "ft") Nothing [
-        _FloatType_float32>>: constant $ inject W._ValType W._ValType_f32 unit,
-        _FloatType_float64>>: constant $ inject W._ValType W._ValType_f64 unit],
+        _FloatType_float32>>: constant $ right $ inject W._ValType W._ValType_f32 unit,
+        _FloatType_float64>>: constant $ right $ inject W._ValType W._ValType_f64 unit],
     _LiteralType_integer>>: lambda "it" $
       match _IntegerType (var "it") Nothing [
-        _IntegerType_bigint>>: constant $ inject W._ValType W._ValType_i64 unit,
-        _IntegerType_int8>>: constant $ inject W._ValType W._ValType_i32 unit,
-        _IntegerType_int16>>: constant $ inject W._ValType W._ValType_i32 unit,
-        _IntegerType_int32>>: constant $ inject W._ValType W._ValType_i32 unit,
-        _IntegerType_int64>>: constant $ inject W._ValType W._ValType_i64 unit,
-        _IntegerType_uint8>>: constant $ inject W._ValType W._ValType_i32 unit,
-        _IntegerType_uint16>>: constant $ inject W._ValType W._ValType_i32 unit,
-        _IntegerType_uint32>>: constant $ inject W._ValType W._ValType_i32 unit,
-        _IntegerType_uint64>>: constant $ inject W._ValType W._ValType_i64 unit],
+        _IntegerType_bigint>>: constant $ right $ inject W._ValType W._ValType_i64 unit,
+        _IntegerType_int8>>: constant $ right $ inject W._ValType W._ValType_i32 unit,
+        _IntegerType_int16>>: constant $ right $ inject W._ValType W._ValType_i32 unit,
+        _IntegerType_int32>>: constant $ right $ inject W._ValType W._ValType_i32 unit,
+        _IntegerType_int64>>: constant $ right $ inject W._ValType W._ValType_i64 unit,
+        _IntegerType_uint8>>: constant $ right $ inject W._ValType W._ValType_i32 unit,
+        _IntegerType_uint16>>: constant $ right $ inject W._ValType W._ValType_i32 unit,
+        _IntegerType_uint32>>: constant $ right $ inject W._ValType W._ValType_i32 unit,
+        _IntegerType_uint64>>: constant $ right $ inject W._ValType W._ValType_i64 unit],
     _LiteralType_string>>: constant $
-      inject W._ValType W._ValType_i32 unit] -- pointer to memory
+      right $ inject W._ValType W._ValType_i32 unit] -- pointer to memory
 
 
 -- =============================================================================
@@ -996,7 +1002,7 @@ encodeTerm = def "encodeTerm" $
        -- literal kinds (i32, bool, placeholder-emitted floats/i64/etc.) go through
        -- encodeLiteral unchanged.
        match _Literal (var "lit") (Just $
-         right (list [encodeLiteral @@ var "lit"])) [
+         Eithers.map (lambda "i" $ list [var "i"]) (encodeLiteral @@ var "lit")) [
          _Literal_string>>: lambda "s" $
            Optionals.match
              (Maps.lookup (var "s") (var "stringOffsets" :: TypedTerm (M.Map String Int)))
@@ -1395,7 +1401,7 @@ encodeType = def "encodeType" $
      _Type_void>>: constant $
        right (list ([] :: [TypedTerm W.ValType])),
      _Type_literal>>: lambda "lt" $
-       right (list [encodeLiteralType @@ var "lt"]),
+       Eithers.map (lambda "v" $ list [var "v"]) (encodeLiteralType @@ var "lt"),
      _Type_forall>>: lambda "fa" $
        encodeType @@ var "cx" @@ var "g" @@ Core.forallTypeBody (var "fa")]
 
@@ -1449,7 +1455,7 @@ encodeValType = def "encodeValType" $
      _Type_application>>: lambda "at" $
        encodeValType @@ var "cx" @@ var "g" @@ Core.applicationTypeFunction (var "at"),
      _Type_literal>>: lambda "lt" $
-       right (encodeLiteralType @@ var "lt"),
+       encodeLiteralType @@ var "lt",
      _Type_unit>>: constant $
        right (inject W._ValType W._ValType_i32 unit),
      _Type_void>>: constant $

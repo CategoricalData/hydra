@@ -131,26 +131,30 @@ encodeEnumVariant = def "encodeEnumVariant" $
 -- =============================================================================
 
 -- | Encode a Hydra literal value as a Rust expression
-encodeLiteral :: TypedTermDefinition (Literal -> R.Expression)
+encodeLiteral :: TypedTermDefinition (Literal -> Either Error R.Expression)
 encodeLiteral = def "encodeLiteral" $
   doc "Encode a Hydra literal value as a Rust expression" $
   lambda "lit" $ match _Literal (var "lit") Nothing [
+    _Literal_binary>>: constant $
+      left (Error.errorOther $ Error.otherError (string "unsupported literal: binary")),
+    _Literal_decimal>>: constant $
+      left (Error.errorOther $ Error.otherError (string "unsupported literal: decimal")),
     _Literal_boolean>>: lambda "b" $
-      inject R._Expression R._Expression_literal $
+      right $ inject R._Expression R._Expression_literal $
         inject R._Literal R._Literal_bool (var "b"),
     _Literal_string>>: lambda "s" $
-      inject R._Expression R._Expression_literal $
+      right $ inject R._Expression R._Expression_literal $
         inject R._Literal R._Literal_string (var "s"),
     _Literal_float>>: lambda "fv" $
       match _FloatValue (var "fv") Nothing [
         _FloatValue_float32>>: lambda "f" $
-          inject R._Expression R._Expression_literal $
+          right $ inject R._Expression R._Expression_literal $
             inject R._Literal R._Literal_float $
               record R._FloatLiteral [
                 R._FloatLiteral_value>>: Literals.float32ToFloat64 (var "f"),
                 R._FloatLiteral_suffix>>: just (string "f32")],
         _FloatValue_float64>>: lambda "f" $
-          inject R._Expression R._Expression_literal $
+          right $ inject R._Expression R._Expression_literal $
             inject R._Literal R._Literal_float $
               record R._FloatLiteral [
                 R._FloatLiteral_value>>: var "f",
@@ -158,55 +162,55 @@ encodeLiteral = def "encodeLiteral" $
     _Literal_integer>>: lambda "iv" $
       match _IntegerValue (var "iv") Nothing [
         _IntegerValue_int8>>: lambda "i" $
-          inject R._Expression R._Expression_literal $
+          right $ inject R._Expression R._Expression_literal $
             inject R._Literal R._Literal_integer $
               record R._IntegerLiteral [
                 R._IntegerLiteral_value>>: Literals.int8ToBigint (var "i"),
                 R._IntegerLiteral_suffix>>: just (string "i8")],
         _IntegerValue_int16>>: lambda "i" $
-          inject R._Expression R._Expression_literal $
+          right $ inject R._Expression R._Expression_literal $
             inject R._Literal R._Literal_integer $
               record R._IntegerLiteral [
                 R._IntegerLiteral_value>>: Literals.int16ToBigint (var "i"),
                 R._IntegerLiteral_suffix>>: just (string "i16")],
         _IntegerValue_int32>>: lambda "i" $
-          inject R._Expression R._Expression_literal $
+          right $ inject R._Expression R._Expression_literal $
             inject R._Literal R._Literal_integer $
               record R._IntegerLiteral [
                 R._IntegerLiteral_value>>: Literals.int32ToBigint (var "i"),
                 R._IntegerLiteral_suffix>>: just (string "i32")],
         _IntegerValue_int64>>: lambda "i" $
-          inject R._Expression R._Expression_literal $
+          right $ inject R._Expression R._Expression_literal $
             inject R._Literal R._Literal_integer $
               record R._IntegerLiteral [
                 R._IntegerLiteral_value>>: Literals.int64ToBigint (var "i"),
                 R._IntegerLiteral_suffix>>: just (string "i64")],
         _IntegerValue_uint8>>: lambda "i" $
-          inject R._Expression R._Expression_literal $
+          right $ inject R._Expression R._Expression_literal $
             inject R._Literal R._Literal_integer $
               record R._IntegerLiteral [
                 R._IntegerLiteral_value>>: Literals.uint8ToBigint (var "i"),
                 R._IntegerLiteral_suffix>>: just (string "u8")],
         _IntegerValue_uint16>>: lambda "i" $
-          inject R._Expression R._Expression_literal $
+          right $ inject R._Expression R._Expression_literal $
             inject R._Literal R._Literal_integer $
               record R._IntegerLiteral [
                 R._IntegerLiteral_value>>: Literals.uint16ToBigint (var "i"),
                 R._IntegerLiteral_suffix>>: just (string "u16")],
         _IntegerValue_uint32>>: lambda "i" $
-          inject R._Expression R._Expression_literal $
+          right $ inject R._Expression R._Expression_literal $
             inject R._Literal R._Literal_integer $
               record R._IntegerLiteral [
                 R._IntegerLiteral_value>>: Literals.uint32ToBigint (var "i"),
                 R._IntegerLiteral_suffix>>: just (string "u32")],
         _IntegerValue_uint64>>: lambda "i" $
-          inject R._Expression R._Expression_literal $
+          right $ inject R._Expression R._Expression_literal $
             inject R._Literal R._Literal_integer $
               record R._IntegerLiteral [
                 R._IntegerLiteral_value>>: Literals.uint64ToBigint (var "i"),
                 R._IntegerLiteral_suffix>>: just (string "u64")],
         _IntegerValue_bigint>>: lambda "i" $
-          inject R._Expression R._Expression_literal $
+          right $ inject R._Expression R._Expression_literal $
             inject R._Literal R._Literal_integer $
               record R._IntegerLiteral [
                 R._IntegerLiteral_value>>: var "i",
@@ -217,31 +221,33 @@ encodeLiteral = def "encodeLiteral" $
 -- =============================================================================
 
 -- | Encode a Hydra literal type as a Rust type
-encodeLiteralType :: TypedTermDefinition (LiteralType -> R.Type)
+encodeLiteralType :: TypedTermDefinition (LiteralType -> Either Error R.Type)
 encodeLiteralType = def "encodeLiteralType" $
   doc "Encode a Hydra literal type as a Rust type" $
   lambda "lt" $ match _LiteralType (var "lt") Nothing [
     _LiteralType_binary>>: constant $
-      rustApply1 @@ string "Vec" @@ (rustPath @@ string "u8"),
+      right $ rustApply1 @@ string "Vec" @@ (rustPath @@ string "u8"),
     _LiteralType_boolean>>: constant $
-      rustPath @@ string "bool",
+      right $ rustPath @@ string "bool",
+    _LiteralType_decimal>>: constant $
+      left (Error.errorOther $ Error.otherError (string "unsupported literal type: decimal")),
     _LiteralType_float>>: lambda "ft" $
       match _FloatType (var "ft") Nothing [
-        _FloatType_float32>>: constant $ rustPath @@ string "f32",
-        _FloatType_float64>>: constant $ rustPath @@ string "f64"],
+        _FloatType_float32>>: constant $ right $ rustPath @@ string "f32",
+        _FloatType_float64>>: constant $ right $ rustPath @@ string "f64"],
     _LiteralType_integer>>: lambda "it" $
       match _IntegerType (var "it") Nothing [
-        _IntegerType_bigint>>: constant $ rustPathSegmented @@ list [string "num", string "BigInt"],
-        _IntegerType_int8>>: constant $ rustPath @@ string "i8",
-        _IntegerType_int16>>: constant $ rustPath @@ string "i16",
-        _IntegerType_int32>>: constant $ rustPath @@ string "i32",
-        _IntegerType_int64>>: constant $ rustPath @@ string "i64",
-        _IntegerType_uint8>>: constant $ rustPath @@ string "u8",
-        _IntegerType_uint16>>: constant $ rustPath @@ string "u16",
-        _IntegerType_uint32>>: constant $ rustPath @@ string "u32",
-        _IntegerType_uint64>>: constant $ rustPath @@ string "u64"],
+        _IntegerType_bigint>>: constant $ right $ rustPathSegmented @@ list [string "num", string "BigInt"],
+        _IntegerType_int8>>: constant $ right $ rustPath @@ string "i8",
+        _IntegerType_int16>>: constant $ right $ rustPath @@ string "i16",
+        _IntegerType_int32>>: constant $ right $ rustPath @@ string "i32",
+        _IntegerType_int64>>: constant $ right $ rustPath @@ string "i64",
+        _IntegerType_uint8>>: constant $ right $ rustPath @@ string "u8",
+        _IntegerType_uint16>>: constant $ right $ rustPath @@ string "u16",
+        _IntegerType_uint32>>: constant $ right $ rustPath @@ string "u32",
+        _IntegerType_uint64>>: constant $ right $ rustPath @@ string "u64"],
     _LiteralType_string>>: constant $
-      rustPath @@ string "String"]
+      right $ rustPath @@ string "String"]
 
 -- =============================================================================
 -- Literal value encoding
@@ -335,7 +341,7 @@ encodeTerm = def "encodeTerm" $
            list [inject R._Expression R._Expression_array $
              inject R._ArrayExpr R._ArrayExpr_elements (var "sels")]),
      _Term_literal>>: lambda "lit" $
-       right (encodeLiteral @@ var "lit"),
+       encodeLiteral @@ var "lit",
      _Term_map>>: lambda "m" $
        "pairs" <<~ (Eithers.mapList
          (lambda "entry" $
@@ -454,12 +460,14 @@ encodeType = def "encodeType" $
         encodeType @@ var "cx" @@ var "g" @@ Core.annotatedTypeBody (var "at"),
       _Type_application>>: lambda "at" $
         encodeType @@ var "cx" @@ var "g" @@ Core.applicationTypeFunction (var "at"),
+      _Type_effect>>: constant $
+        left (Error.errorOther $ Error.otherError (string "unsupported type: effect")),
       _Type_unit>>: constant $
         right (asTerm rustUnit),
       _Type_void>>: constant $
         right (asTerm rustUnit),
       _Type_literal>>: lambda "lt" $
-        right (encodeLiteralType @@ var "lt"),
+        encodeLiteralType @@ var "lt",
       _Type_list>>: lambda "inner" $
         Eithers.map (lambda "enc" $ rustApply1 @@ string "Vec" @@ var "enc")
           (encodeType @@ var "cx" @@ var "g" @@ var "inner"),
