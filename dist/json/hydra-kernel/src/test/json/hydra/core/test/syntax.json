@@ -48,6 +48,7 @@
                         {"variable": "hydra.core.test.syntax.lambdaMultiBinderGroup"},
                         {"variable": "hydra.core.test.syntax.lazyParameterRoundtripGroup"},
                         {"variable": "hydra.core.test.syntax.mapSetLiteralGroup"},
+                        {"variable": "hydra.core.test.syntax.missingImportAliasGroup"},
                         {"variable": "hydra.core.test.syntax.moduleAliasGroup"},
                         {"variable": "hydra.core.test.syntax.multiLineDocCommentGroup"},
                         {"variable": "hydra.core.test.syntax.nominalSugarGroup"},
@@ -9733,6 +9734,308 @@
                 {
                   "key": {"variable": "description"},
                   "value": {"literal": {"string": "Empty-map vs. empty-set literal printing/round-trip (#711/#842)"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.syntax.missingImportAliasGroup",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.testing.TestGroup"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "record": {
+                "typeName": "hydra.core.testing.TestGroup",
+                "fields": [
+                  {"name": "name", "term": {"literal": {"string": "missing import alias"}}},
+                  {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                  {
+                    "name": "subgroups",
+                    "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                  {
+                    "name": "cases",
+                    "term": {
+                      "list": [
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {
+                                "name": "name",
+                                "term": {"literal": {"string": "a bare import does not make its last segment an alias: the error names the missing alias"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {
+                                                              "function": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "typeApplication": {
+                                                                      "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"literal": "string"}}},
+                                                                      "type": {"variable": "hydra.core.packaging.Module"}}},
+                                                                  "type": {"literal": "string"}}},
+                                                              "argument": {"lambda": {"parameter": "e", "domain": {"literal": "string"}, "body": {"variable": "e"}}}}},
+                                                          "argument": {
+                                                            "lambda": {"parameter": "m", "domain": {"variable": "hydra.core.packaging.Module"}, "body": {"literal": {"string": "ok"}}}}}},
+                                                      "argument": {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {
+                                                              "function": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.core.parse.packaging.parseModuleWith"},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {
+                                                                          "body": {
+                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.maps.fromList"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                          "type": {"set": {"variable": "hydra.core.model.Name"}}}},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {
+                                                                                    "pair": {
+                                                                                      "first": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "hydra.core.lib.math"}}}},
+                                                                                      "second": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                          "argument": {"list": [{"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.lib.math.cos"}}}}]}}}}},
+                                                                                  "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                              "type": {"set": {"variable": "hydra.core.model.Name"}}}},
+                                                                          {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {
+                                                                                    "pair": {
+                                                                                      "first": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "math"}}}},
+                                                                                      "second": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                          "argument": {"list": [{"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "math.cos"}}}}]}}}}},
+                                                                                  "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                              "type": {"set": {"variable": "hydra.core.model.Name"}}}}]}}}}},
+                                                              "argument": {"typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.core.model.Name"}}}}},
+                                                          "argument": {"literal": {"string": "module test.alias\n\nimport hydra.core.lib.math\n\nterm foo = math.cos\n"}}}}}}}}},
+                                            {
+                                              "name": "expected",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {"literal": {"string": "math.cos: no binding; did you mean `import hydra.core.lib.math as math`?"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "an 'as math' import still resolves math.cos"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {
+                                                              "function": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "typeApplication": {
+                                                                      "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"literal": "string"}}},
+                                                                      "type": {"variable": "hydra.core.packaging.Module"}}},
+                                                                  "type": {"literal": "string"}}},
+                                                              "argument": {"lambda": {"parameter": "e", "domain": {"literal": "string"}, "body": {"variable": "e"}}}}},
+                                                          "argument": {
+                                                            "lambda": {"parameter": "m", "domain": {"variable": "hydra.core.packaging.Module"}, "body": {"literal": {"string": "ok"}}}}}},
+                                                      "argument": {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {
+                                                              "function": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.core.parse.packaging.parseModuleWith"},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {
+                                                                          "body": {
+                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.maps.fromList"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                          "type": {"set": {"variable": "hydra.core.model.Name"}}}},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {
+                                                                                    "pair": {
+                                                                                      "first": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "hydra.core.lib.math"}}}},
+                                                                                      "second": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                          "argument": {"list": [{"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.lib.math.cos"}}}}]}}}}},
+                                                                                  "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                              "type": {"set": {"variable": "hydra.core.model.Name"}}}},
+                                                                          {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {
+                                                                                    "pair": {
+                                                                                      "first": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "math"}}}},
+                                                                                      "second": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                          "argument": {"list": [{"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "math.cos"}}}}]}}}}},
+                                                                                  "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                              "type": {"set": {"variable": "hydra.core.model.Name"}}}}]}}}}},
+                                                              "argument": {"typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.core.model.Name"}}}}},
+                                                          "argument": {"literal": {"string": "module test.alias\n\nimport hydra.core.lib.math as math\n\nterm foo = math.cos\n"}}}}}}}}},
+                                            {"name": "expected", "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "ok"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "an absolute name that resolves in a module in scope is not flagged"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {
+                                                              "function": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "typeApplication": {
+                                                                      "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"literal": "string"}}},
+                                                                      "type": {"variable": "hydra.core.packaging.Module"}}},
+                                                                  "type": {"literal": "string"}}},
+                                                              "argument": {"lambda": {"parameter": "e", "domain": {"literal": "string"}, "body": {"variable": "e"}}}}},
+                                                          "argument": {
+                                                            "lambda": {"parameter": "m", "domain": {"variable": "hydra.core.packaging.Module"}, "body": {"literal": {"string": "ok"}}}}}},
+                                                      "argument": {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {
+                                                              "function": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.core.parse.packaging.parseModuleWith"},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {
+                                                                          "body": {
+                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.maps.fromList"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                          "type": {"set": {"variable": "hydra.core.model.Name"}}}},
+                                                                      "argument": {
+                                                                        "list": [
+                                                                          {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {
+                                                                                    "pair": {
+                                                                                      "first": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "hydra.core.lib.math"}}}},
+                                                                                      "second": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                          "argument": {"list": [{"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.lib.math.cos"}}}}]}}}}},
+                                                                                  "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                              "type": {"set": {"variable": "hydra.core.model.Name"}}}},
+                                                                          {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {
+                                                                                    "pair": {
+                                                                                      "first": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "math"}}}},
+                                                                                      "second": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                          "argument": {"list": [{"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "math.cos"}}}}]}}}}},
+                                                                                  "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                              "type": {"set": {"variable": "hydra.core.model.Name"}}}}]}}}}},
+                                                              "argument": {"typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.core.model.Name"}}}}},
+                                                          "argument": {"literal": {"string": "module test.alias\n\nimport hydra.core.lib.math\nimport math\n\nterm foo = math.cos\n"}}}}}}}}},
+                                            {"name": "expected", "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "ok"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "A dotted name that needs an import alias fails with an error naming the alias (#884)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.test.syntax.moduleAliasGroup",
