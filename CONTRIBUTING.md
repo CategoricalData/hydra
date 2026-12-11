@@ -54,6 +54,8 @@ Or use the repository's devcontainer, which provisions the toolchain for you
    Later runs reuse the caches and regenerate only what your change affects.
 2. If you changed Haskell source (`packages/*/src/main/haskell/`, `heads/haskell/`),
    also run `stack test` in `heads/haskell/`, and do that first.
+   In a fresh clone, run `bin/sync.sh --hosts haskell --targets haskell` instead:
+   `stack test` alone fails there, because the generated `dist/haskell/` it compiles is not checked in.
 3. If you changed a particular host or target, add it: for example `bin/test.sh java,python,scala`.
 
 Pull-request CI runs the kernel test suite on all nine hosts.
