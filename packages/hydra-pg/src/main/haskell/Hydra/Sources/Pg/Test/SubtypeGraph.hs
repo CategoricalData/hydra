@@ -138,6 +138,11 @@ fnSchema = Maps.fromList (list [
   pair (nm "Fn") (Core.typeRecord $ list [
     fld "f" (Core.typeFunction $ Core.functionType int32Type int32Type)])])
 
+-- | `F = int32 -> int32`: a function-typed NAMED type, whose own children are both int32
+fnNamedSchema :: TypedTerm (M.Map Name Type)
+fnNamedSchema = Maps.fromList (list [
+  pair (nm "F") (Core.typeFunction $ Core.functionType int32Type int32Type)])
+
 -- | Build the type graph for a fixture, assuming the build succeeds (a precondition failure here is a
 --   fixture bug, not something under test).
 typeGraphOf :: TypedTerm (M.Map Name Type) -> TypedTerm TypeGraph
@@ -242,6 +247,9 @@ checkedGroup :: TypedTerm TestGroup
 checkedGroup = subgroup "encodeTypeGraphChecked" [
     universalCase "a function-typed field is rejected"
       (verdict fnSchema)
+      (string "left"),
+    universalCase "a function-typed named type is rejected"
+      (verdict fnNamedSchema)
       (string "left"),
     universalCase "a schema of records and named references is accepted"
       (verdict lineSchema)

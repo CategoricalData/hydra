@@ -64,15 +64,19 @@ A map type MUST have the edge type `<map>.mapEntry`, with an `index` property, t
 its entry pair `pair<K, V>`; the keys and values of the map are the `pairFirst` and `pairSecond` children of that pair,
 as in the term graph.
 
+## Checked derivation
+
+**HYDRA-PG-SUBTYPE-GRAPH-ENCODE-TYPE-GRAPH-CHECKED** (requirement).
+`encodeTypeGraphChecked` MUST return the same schema as `encodeTypeGraph` when the type graph has no unsupported position,
+and otherwise MUST fail with an error that lists each such position, so that a position is never dropped silently.
+An unsupported position is a function type or a universally quantified type,
+whether it is the type of a root (reported by the root's name) or an inline subtype (reported by its printed path),
+and an occurrence of a forall-bound variable.
+
 ## Limits
 
 - **Computation fragment.** Function types, universally quantified types and forall-bound variable references
-  produce no schema elements in `encodeTypeGraph`.
-
-**HYDRA-PG-SUBTYPE-GRAPH-ENCODE-TYPE-GRAPH-CHECKED** (requirement).
-`encodeTypeGraphChecked` MUST return the same schema as `encodeTypeGraph` when no such position occurs,
-and otherwise MUST fail with an error that lists the printed path of each such position,
-so that a position is never dropped silently.
+  produce no schema elements in `encodeTypeGraph`; `encodeTypeGraphChecked` rejects them instead.
 - **Unions.** The schema does not say that exactly one case of a union is present.
 - **Edges.** `EdgeType` has no multiplicity, so a required entity-valued field is not distinguishable from an optional one.
 - **Annotations.** Schema-level annotations have no home in `hydra.pg.model` and are dropped.

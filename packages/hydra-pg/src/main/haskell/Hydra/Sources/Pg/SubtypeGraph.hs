@@ -337,14 +337,16 @@ unsupportedPositions = define "unsupportedPositions" $
     (project _TypeNode _TypeNode_links @@ var "node")
 
 -- | Like encodeTypeGraph, but fail fast: a type graph with any position that the derivation does not
---   represent (see unsupportedPositions) is an error that lists those positions, instead of the positions
+--   represent (see unsupportedPositions), including a root whose own type is function-like, is an error that lists those positions, instead of the positions
 --   being silently dropped from the schema.
 encodeTypeGraphChecked :: TypedTermDefinition (TypeGraph -> Either Error (PG.GraphSchema Type))
 encodeTypeGraphChecked = define "encodeTypeGraphChecked" $
   doc "Derive a property-graph schema from a type graph, or fail listing the positions that cannot be represented" $
   "tg" ~>
   "unsupported" <~ Lists.concat (Lists.map
-    ("nt" ~> unsupportedPositions @@ (Core.unName $ Pairs.first (var "nt")) @@ Pairs.second (var "nt"))
+    ("nt" ~> Logic.ifElse (isFunctionLikeType @@ (project _TypeNode _TypeNode_type @@ Pairs.second (var "nt")))
+      (list [Core.unName $ Pairs.first (var "nt")])
+      (unsupportedPositions @@ (Core.unName $ Pairs.first (var "nt")) @@ Pairs.second (var "nt")))
     (Maps.toList (project _TypeGraph _TypeGraph_roots @@ var "tg" :: TypedTerm (M.Map Name TypeNode)))) $
   Logic.ifElse (Lists.isEmpty $ var "unsupported")
     (right $ encodeTypeGraph @@ var "tg")
