@@ -37,6 +37,7 @@ term allTests =
       lambdaMultiBinderGroup,
       lazyParameterRoundtripGroup,
       mapSetLiteralGroup,
+      missingImportAliasGroup,
       moduleAliasGroup,
       multiLineDocCommentGroup,
       nominalSugarGroup,
@@ -1844,6 +1845,64 @@ term mapSetLiteralGroup =
                   (parseTerm
                     (model.term Term{set = sets.empty})),
             expected = λ_. model.term Term{set = sets.empty}}},
+        tags = [],
+        provisions = []}]}
+
+## A dotted name that needs an import alias fails with an error naming the alias (#884)
+term missingImportAliasGroup =
+  TestGroup{
+    name = "missing import alias",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "a bare import does not make its last segment an alias: the error names the missing alias",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. "ok")
+                  (parseModuleWith
+                    (maps.fromList
+                      [
+                        (ModuleName{"hydra.core.lib.math"}, sets.fromList [Name{"hydra.core.lib.math.cos"}]),
+                        (ModuleName{"math"}, sets.fromList [Name{"math.cos"}])])
+                    sets.empty
+                    "module test.alias\n\nimport hydra.core.lib.math\n\nterm foo = math.cos\n"),
+            expected = λ_. "math.cos: no binding; did you mean `import hydra.core.lib.math as math`?"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "an 'as math' import still resolves math.cos",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. "ok")
+                  (parseModuleWith
+                    (maps.fromList
+                      [
+                        (ModuleName{"hydra.core.lib.math"}, sets.fromList [Name{"hydra.core.lib.math.cos"}]),
+                        (ModuleName{"math"}, sets.fromList [Name{"math.cos"}])])
+                    sets.empty
+                    "module test.alias\n\nimport hydra.core.lib.math as math\n\nterm foo = math.cos\n"),
+            expected = λ_. "ok"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "an absolute name that resolves in a module in scope is not flagged",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. "ok")
+                  (parseModuleWith
+                    (maps.fromList
+                      [
+                        (ModuleName{"hydra.core.lib.math"}, sets.fromList [Name{"hydra.core.lib.math.cos"}]),
+                        (ModuleName{"math"}, sets.fromList [Name{"math.cos"}])])
+                    sets.empty
+                    "module test.alias\n\nimport hydra.core.lib.math\nimport math\n\nterm foo = math.cos\n"),
+            expected = λ_. "ok"}},
         tags = [],
         provisions = []}]}
 

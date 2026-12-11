@@ -800,6 +800,37 @@ term keywordCapturingComments = λkw. parsers.bind
                             (λcs. given (strings.fromList cs))
                             (parsers.many (parsers.satisfy (λc. not (equal c 10:int32))))))))))))
 
+## The imported modules a dotted name's prefix may have been meant to alias (#884): those whose trailing segments equal the prefix, provided the prefix is not itself a module in scope and the full name is declared by none
+term missingAliasCandidates = λmodName, universe, n.
+  let prefixSegs := optionals.withDefault
+      []
+      (lists.init (strings.splitOn "." (Name/ n))) in
+  let prefix := strings.join "." prefixSegs in
+  let endsWithPrefix := λentry.
+      let keySegs := strings.splitOn
+          "."
+          (ModuleName/ (first entry))
+      in equal
+        (lists.drop
+          (sub
+            (lists.length keySegs)
+            (lists.length prefixSegs))
+          keySegs)
+        prefixSegs in
+  ifElse
+    (or
+      (equal prefix (ModuleName/ modName))
+      (or
+        (maps.member wrap(ModuleName){prefix} universe)
+        (lists.foldl
+          (λacc, entry. or acc (sets.member n (second entry)))
+          false
+          (maps.toList universe))))
+    []
+    (lists.map
+      (λentry. first entry)
+      (lists.filter endsWithPrefix (maps.toList universe)))
+
 ## Parse the module header: 'module' followed by a dotted module name
 term moduleHeader = parsers.bind (keyword "module") (λ_. token moduleName)
 
@@ -1606,7 +1637,22 @@ term resolveNameRefWith = λmodName, ownNames, universe, n.
   let s := Name/ n
   in ifElse
     (not (equal (lists.length (strings.splitOn "." s)) 1:int32))
-    (right n)
+    (let candidates := missingAliasCandidates modName universe n
+    in ifElse
+      (lists.isEmpty candidates)
+      (right n)
+      (let candidate := ModuleName/
+          (optionals.withDefault
+            modName
+            (lists.head candidates))
+      in left (strings.concat
+        [
+          s,
+          ": no binding; did you mean `import ",
+          candidate,
+          " as ",
+          strings.join "." (optionals.withDefault [] (lists.init (strings.splitOn "." s))),
+          "`?"])))
     (ifElse
       (sets.member s ownNames)
       (right (qname modName s))
