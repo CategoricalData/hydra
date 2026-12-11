@@ -7,7 +7,10 @@ module Main where
 
 import Hydra.Kernel
 import Hydra.Core.Packaging (_Module)
-import Hydra.Sources.All (kernelModules)
+import Hydra.Sources.All (kernelModules, kernelEncodingSourceModules)
+import Hydra.Sources.Ext (extRoutingInput)
+import Hydra.PackageRouting (buildRoutingMap, namespaceToPackageMaybeIn)
+import Hydra.TextualSources (substituteTextualSources)
 import Hydra.Generation (modulesToGraph)
 import Hydra.Core.Codegen (moduleNameToPath)
 import qualified Hydra.Core.Json.Model as Json
@@ -117,6 +120,16 @@ main = do
 
   let basePath = "../../dist/json/hydra-kernel/src/main/json"
 
+  -- #837: compare against the modules as the sync sources them, i.e. with each package's "textualSources"
+  -- modules parsed from their .hydra files. Comparing against the compiled DSL reports any .hydra-only
+  -- definition as drift, and the reconcile that follows would then erase it from the JSON.
+  -- The .hydra sources are parsed against the universe of the modules passed in, and some reference modules outside
+  -- the kernel list (hydra.core.yaml.*, in kernelEncodingSourceModules), so substitute over both and pick the kernel list.
+  sourced <- substituteTextualSources (namespaceToPackageMaybeIn (buildRoutingMap extRoutingInput)) "../../packages"
+    (kernelModules ++ kernelEncodingSourceModules)
+  let sourcedByName = M.fromList [(moduleName m, m) | m <- sourced]
+      kernelMods = [M.findWithDefault m (moduleName m) sourcedByName | m <- kernelModules]
+
   -- Load the per-module cache up front. On a no-op sync, every module's
   -- JSON hash matches its recorded entry and the verify loop short-
   -- circuits each module in microseconds (just a hash + map lookup).
@@ -125,7 +138,7 @@ main = do
 
   flushPut "Building graph from kernel modules..."
   -- Build the graph from all kernel modules - this provides the type info
-  let graph = modulesToGraph kernelModules kernelModules
+  let graph = modulesToGraph kernelMods kernelMods
 
   flushPut "Building schema map for JSON decoding..."
   let schemaMap = buildSchemaMap graph
@@ -136,7 +149,7 @@ main = do
   flushPut "Using TypeVariable for Module type (decoder will resolve it)."
 
   flushPut "Counting modules..."
-  let numModules = length kernelModules
+  let numModules = length kernelMods
   flushPut $ "Verifying " ++ show numModules ++ " kernel modules..."
   putStrLn ""
 
@@ -144,7 +157,7 @@ main = do
   -- Returns (ok, ns, newHashOrEmpty) — newHash is the current file's hash if
   -- verification succeeded (so we can record it), empty string on failure or
   -- file-not-found.
-  results <- forM kernelModules $ \origMod -> do
+  results <- forM kernelMods $ \origMod -> do
     let ns = moduleName origMod
         nsStr = unModuleName ns
         filePath = basePath </> moduleNameToPath ns ++ ".json"
@@ -206,7 +219,7 @@ main = do
 
   when (cacheHits > 0) $
     flushPut $ "\nPer-module cache: " ++ show cacheHits
-        ++ " hits / " ++ show (length kernelModules) ++ " modules (skipped decode+compare)."
+        ++ " hits / " ++ show (length kernelMods) ++ " modules (skipped decode+compare)."
 
   putStrLn ""
   if null failures

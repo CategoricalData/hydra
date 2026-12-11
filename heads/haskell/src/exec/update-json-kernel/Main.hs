@@ -2,11 +2,15 @@ module Main where
 
 import Hydra.Generation (writeModulesJson, generateEncoderModules, generateDecoderModules)
 import Hydra.Sources.All (kernelModules, kernelEncodingSourceModules)
+import Hydra.Sources.Ext (extRoutingInput)
+import Hydra.PackageRouting (buildRoutingMap, namespaceToPackageMaybeIn)
+import Hydra.TextualSources (substituteTextualSources)
 import qualified Hydra.Kernel as Kernel
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
 import Control.Exception (catch, SomeException)
 import qualified Data.List as L
+import qualified Data.Map as M
 import qualified Data.Set as S
 
 
@@ -30,7 +34,17 @@ main = do
 
   -- The write set is exactly the kernel modules; this driver is the
   -- authoritative writer for dist/json/hydra-kernel/.../ .
-  let writeMods = kernelModules
+  -- #837: as in update-json-main, modules a package declares in package.json "textualSources" are sourced
+  -- from their .hydra files, so that .hydra-only definitions are written rather than erased.
+  -- The .hydra sources are parsed against the universe of the modules passed in, and they reference modules
+  -- outside either list alone (the encoding sources use hydra.core.lib.*, the kernel modules use hydra.core.yaml.*).
+  -- So substitute once over both lists together, then pick each list from the result by module name.
+  let owner = namespaceToPackageMaybeIn (buildRoutingMap extRoutingInput)
+  sourced <- substituteTextualSources owner "../../packages" (dedupByNamespace (kernelModules ++ kernelEncodingSourceModules))
+  let sourcedByName = M.fromList [(Kernel.moduleName m, m) | m <- sourced]
+      sourcedOf ms = [M.findWithDefault m (Kernel.moduleName m) sourcedByName | m <- ms]
+      writeMods = sourcedOf kernelModules
+      encodingSourceMods = sourcedOf kernelEncodingSourceModules
 
   -- The INFERENCE universe must additionally include the synthesized
   -- hydra.core.encode.*/hydra.core.decode.* modules. Several kernel modules reference
@@ -49,9 +63,9 @@ main = do
   -- so pass kernelModules ++ kernelEncodingSourceModules (deduped) as the
   -- synthesizer universe, otherwise encoder synthesis fails with e.g.
   -- "no such element: hydra.core.yaml.model.Node".
-  let synthUniverse = dedupByNamespace (writeMods ++ kernelEncodingSourceModules)
-  encMods <- generateEncoderModules synthUniverse kernelEncodingSourceModules
-  decMods <- generateDecoderModules synthUniverse kernelEncodingSourceModules
+  let synthUniverse = dedupByNamespace (writeMods ++ encodingSourceMods)
+  encMods <- generateEncoderModules synthUniverse encodingSourceMods
+  decMods <- generateDecoderModules synthUniverse encodingSourceMods
   let synthesizedEncodeDecode = dedupByNamespace (encMods ++ decMods)
       universe = dedupByNamespace (synthUniverse ++ synthesizedEncodeDecode)
 
