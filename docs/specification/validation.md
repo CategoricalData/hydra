@@ -126,6 +126,9 @@ undefinedTypeVariable (bound by an enclosing `∀`/`forall`) · voidInNonBottomP
 field, pair component, or container element; see [data-model.md](data-model.md)) · nonComparableMapKeyType /
 nonComparableSetElementType (key/element types are comparable — see
 [ordering-and-equality.md](ordering-and-equality.md)).
+The annotation terms of a type definition are terms, so they are validated as terms too: a variable in one must
+resolve in the graph's global environment, and an error is reported against the type definition
+([data-model.md](data-model.md) §10).
 
 **Packages and modules.** duplicate module names · duplicate definition names · conflictingModuleNames
 (no lowercased collision) · conflictingVariantNames · definition-name prefixing (every definition name
