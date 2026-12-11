@@ -253,6 +253,16 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('heads/java/target-driver/build.gradle') }}
           restore-keys: gradle-
+      # #902: warm the head's own build products (~930 generated modules) so Phase 0's
+      # `stack build` and the Phase 1 rebuild recompile only what changed. GHC decides by
+      # content hash, so the fresh checkout's new mtimes do not force a rebuild. A unique key
+      # per commit saves the newest state each run; restore-keys picks up the latest earlier one.
+      - uses: actions/cache@v4
+        with:
+          path: heads/haskell/.stack-work
+          key: stack-work-${{ hashFiles('heads/haskell/stack.yaml', 'heads/haskell/package.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            stack-work-${{ hashFiles('heads/haskell/stack.yaml', 'heads/haskell/package.yaml') }}-
       # Regenerate dist/json/ from DSL sources (Phase 1, batch mode)
       # and dist/<lang>/ for every target from the JSON (Phase 2,
       # per-package). Any drift from the committed dist/json/ or
