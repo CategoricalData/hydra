@@ -1,0 +1,355 @@
+## Generation of Markdown documentation pages from the kernel's test modules
+module hydra.core.testdoc
+
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.math as math
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs as pairs
+import hydra.core.lib.strings as strings
+import hydra.core.markdown
+import hydra.core.model
+import hydra.core.packaging
+import hydra.core.print.model
+import hydra.core.print.packaging
+import hydra.core.strip
+
+## Generate a hydra.core.markdown Document describing the test groups of a test module, from the term of its allTests definition; each case shows its name, description, provisions, and actual and expected terms in .hydra syntax, printed with the module's own import aliases. Fails if the module has no allTests definition or any test term is not of the expected shape
+term generateTestDoc =
+  λmod.
+    let defs := testModuleDefs mod in
+    let modName := ModuleName/ (Module/name mod) in
+    let aliases := moduleAliases mod in
+    let declaredByModule := maps.fromList
+        (lists.map (λd. (ModuleDependency/module d, d)) (Module/dependencies mod)) in
+    let usedDeps := lists.map
+        (λnm. maps.findWithDefault ModuleDependency{module = nm} nm declaredByModule)
+        (lists.filter (λnm. not (equal nm (Module/name mod))) (maps.keys aliases)) in
+    let importStrs := lists.map (importDecl aliases) usedDeps in
+    let sourcePath := strings.concat
+        ["packages/hydra-kernel/src/main/hydra/", strings.join "/" (strings.splitOn "." modName), ".hydra"] in
+    optionals.match
+      (maps.lookup (strings.concat2 modName ".allTests") defs)
+      (left (strings.concat ["test module ", modName, " has no allTests definition"]))
+      (λroot. eithers.map
+        (λsections. Document{
+          title = modName,
+          content = lists.concat
+              [
+                [
+                  Block{
+                    paragraph = Paragraph{
+                      content = [
+                        Inline{text = "Generated from the kernel test module "},
+                        Inline{code = modName},
+                        Inline{text = " ("},
+                        Inline{code = sourcePath},
+                        Inline{text = "), which is the normative source."}],
+                      anchor = none}}],
+                ifElse
+                  (lists.isEmpty importStrs)
+                  []
+                  [
+                    Block{
+                      paragraph = Paragraph{
+                        content = [Inline{text = "Names in the cases below are printed using these imports:"}],
+                        anchor = none}},
+                    Block{codeBlock = CodeBlock{language = none, content = strings.join "\n" importStrs}}],
+                lists.map (λs. Block{section = s}) sections]})
+        (testGroupSections aliases defs 2:int32 root))
+
+## Generate a hydra.core.markdown Document indexing the generated test pages of the given test modules: a table of every test module with its number of cases and of cases that confirm a provision, and the list of modules without a provision (spec gaps). Modules without an allTests definition are not test groups and are left out
+term generateTestIndex =
+  λmods.
+    eithers.bind
+      (eithers.mapList
+        (λm. eithers.map
+          (λost. optionals.map (λst. (ModuleName/ (Module/name m), st)) ost)
+          (testModuleStats m))
+        mods)
+      (λmaybeEntries.
+        let entries := lists.sortBy (λe. pairs.first e) (optionals.givens maybeEntries) in
+        let pageLink := λname. Inline{
+              link = Link{
+                text = [Inline{text = name}],
+                target = strings.concat
+                    [optionals.withDefault name (lists.last (strings.splitOn "hydra.core.test." name)), ".md"]}} in
+        let gaps := lists.filter
+            (λe. and
+                (lt 0:int32 (pairs.first (pairs.second e)))
+                (equal 0:int32 (pairs.second (pairs.second e))))
+            entries in
+        right Document{
+          title = "Kernel test cases",
+          content = [
+            Block{
+              paragraph = Paragraph{
+                content = [
+                  Inline{
+                    text = "The kernel's test cases are normative: this index and the per-module pages are generated from the .hydra test modules under packages/hydra-kernel/src/main/hydra/hydra/core/test/, which remain the source of truth."}],
+                anchor = none}},
+            Block{
+              section = Section{
+                heading = Heading{level = 2:int32, content = [Inline{text = "Test modules"}], anchor = none},
+                content = [
+                  Block{
+                    table = Table{
+                      header = TableRow{
+                        [
+                          TableCell{[Inline{text = "Test module"}]},
+                          TableCell{[Inline{text = "Cases"}]},
+                          TableCell{[Inline{text = "Cases with a provision"}]}]},
+                      rows = lists.map
+                          (λe. TableRow{
+                              [
+                                TableCell{[pageLink (pairs.first e)]},
+                                TableCell{[Inline{text = printInt32 (pairs.first (pairs.second e))}]},
+                                TableCell{[Inline{text = printInt32 (pairs.second (pairs.second e))}]}]})
+                          entries}}]}},
+            Block{
+              section = Section{
+                heading = Heading{
+                  level = 2:int32,
+                  content = [Inline{text = "Modules without a provision"}],
+                  anchor = none},
+                content = [
+                  Block{
+                    paragraph = Paragraph{
+                      content = [
+                        Inline{
+                          text = "Test modules with cases, none of which confirms a provision. These are spec gaps: behavior that is tested but not yet stated as a requirement."}],
+                      anchor = none}},
+                  Block{
+                    list = List{
+                      ordered = false,
+                      items = lists.map
+                          (λe. ListItem{[Block{paragraph = Paragraph{content = [pageLink (pairs.first e)], anchor = none}}]})
+                          gaps}}]}}]})
+
+## Render one test case term (a TestCaseWithMetadata record) as a section at the given level. Fails if the case lacks a name, description, provisions, case, actual, or expected, or if actual or expected is not a thunk
+term testCaseSection =
+  λaliases, defs, level, ct.
+    eithers.bind
+      (testRecordFields (testResolve defs ct))
+      (λfs. eithers.bind
+        (testStringField "name" fs)
+        (λcaseName. eithers.bind
+          (testOptionalStringField "description" fs)
+          (λcaseDescription. eithers.bind
+            (testListField "provisions" fs)
+            (λprovisions. eithers.bind
+              (testFieldRequired "case" fs)
+              (λcaseTerm. eithers.bind
+                (case Term (deannotateTerm caseTerm) {
+                  inject i = right (Field/term (Injection/field i)),
+                  _ = left (strings.concat2 "expected a TestCase injection, found " (`term` caseTerm))})
+                (λpayload. eithers.bind
+                  (testRecordFields (deannotateTerm payload))
+                  (λpfs. eithers.bind
+                    (eithers.bind (testFieldRequired "actual" pfs) testThunkBody)
+                    (λactualBody. eithers.bind
+                      (eithers.bind (testFieldRequired "expected" pfs) testThunkBody)
+                      (λexpectedBody. right Section{
+                        heading = Heading{level = level, content = [Inline{text = caseName}], anchor = none},
+                        content = lists.concat
+                            [
+                              lists.map
+                                (λd. Block{paragraph = Paragraph{content = [Inline{text = d}], anchor = none}})
+                                (optionals.toList caseDescription),
+                              ifElse
+                                (lists.isEmpty provisions)
+                                []
+                                [
+                                  Block{
+                                    paragraph = Paragraph{
+                                      content = lists.cons
+                                          (Inline{strong = [Inline{text = "Provisions"}]})
+                                          (lists.cons
+                                            (Inline{text = ": "})
+                                            (lists.intersperse
+                                              (Inline{text = ", "})
+                                              (lists.map (λp. Inline{code = termAliased aliases p}) provisions))),
+                                      anchor = none}}],
+                              [
+                                Block{
+                                  codeBlock = CodeBlock{
+                                    language = none,
+                                    content = strings.concat
+                                        [
+                                          "actual: ",
+                                          termAliased aliases actualBody,
+                                          "\nexpected: ",
+                                          termAliased aliases expectedBody]}}]]})))))))))
+
+## A required field of a record term's fields, or an error naming it
+term testFieldRequired =
+  λname, fs.
+    optionals.match
+      (maps.lookup name fs)
+      (left (strings.concat ["missing field ", name]))
+      (λt. right t)
+
+## Render a test group term (a TestGroup record) and its subgroups as sections, with the group at the given heading level. A reference to another module's allTests group (as in the aggregating "all" modules) is rendered as a link to that module's page; any other unresolved reference, or a term that is not a TestGroup record, is an error
+term testGroupSections =
+  λaliases, defs, level, gt.
+    let resolved := testResolve defs gt in
+    case Term resolved {
+      record _ = eithers.bind
+        (testRecordFields resolved)
+        (λfs. eithers.bind
+          (testStringField "name" fs)
+          (λgroupName. eithers.bind
+            (testOptionalStringField "description" fs)
+            (λgroupDescription. eithers.bind
+              (testListField "subgroups" fs)
+              (λsubgroupTerms. eithers.bind
+                (testListField "cases" fs)
+                (λcaseTerms. eithers.bind
+                  (eithers.mapList
+                    (λsg. testGroupSections aliases defs (math.add level 1:int32) sg)
+                    subgroupTerms)
+                  (λnested. eithers.map
+                    (λcaseSections. [
+                      Section{
+                        heading = Heading{level = level, content = [Inline{text = groupName}], anchor = none},
+                        content = lists.concat
+                            [
+                              lists.map
+                                (λd. Block{paragraph = Paragraph{content = [Inline{text = d}], anchor = none}})
+                                (optionals.toList groupDescription),
+                              lists.map (λs. Block{section = s}) caseSections,
+                              lists.map (λs. Block{section = s}) (lists.concat nested)]}])
+                    (eithers.mapList
+                      (λc. testCaseSection aliases defs (math.add level 1:int32) c)
+                      caseTerms))))))),
+      variable n = ifElse
+        (testIsGroupReference n)
+        (let moduleOf := optionals.withDefault (Name/ n) (lists.head (strings.splitOn ".allTests" (Name/ n))) in
+        right [
+          Section{
+            heading = Heading{
+              level = level,
+              content = [
+                Inline{
+                  link = Link{
+                    text = [Inline{text = moduleOf}],
+                    target = strings.concat
+                        [optionals.withDefault moduleOf (lists.last (strings.splitOn "hydra.core.test." moduleOf)), ".md"]}}],
+              anchor = none},
+            content = []}])
+        (left (strings.concat2 "unresolved test group reference " (Name/ n))),
+      _ = left (strings.concat2 "expected a TestGroup record or a reference to one, found " (`term` resolved))}
+
+## The number of cases of a test group, and how many of them confirm at least one provision, counting its subgroups. A reference to another module's allTests group counts as (0, 0): those cases are counted on that module's own page. Any other unresolved reference, or a term that is not a TestGroup record, is an error
+term testGroupStats =
+  λdefs, gt.
+    let resolved := testResolve defs gt in
+    case Term resolved {
+      record _ = eithers.bind
+        (testRecordFields resolved)
+        (λfs. eithers.bind
+          (testListField "subgroups" fs)
+          (λsubgroupTerms. eithers.bind
+            (testListField "cases" fs)
+            (λcaseTerms. eithers.bind
+              (eithers.mapList (testGroupStats defs) subgroupTerms)
+              (λsubStats. eithers.map
+                (λflags. (
+                  math.add (lists.length caseTerms) (lists.foldl math.add 0:int32 (lists.map pairs.first subStats)),
+                  math.add
+                    (lists.length (lists.filter (λb. b) flags))
+                    (lists.foldl math.add 0:int32 (lists.map pairs.second subStats))))
+                (eithers.mapList (testHasProvision defs) caseTerms))))),
+      variable n = ifElse
+        (testIsGroupReference n)
+        (right (0:int32, 0:int32))
+        (left (strings.concat2 "unresolved test group reference " (Name/ n))),
+      _ = left (strings.concat2 "expected a TestGroup record or a reference to one, found " (`term` resolved))}
+
+## Whether a test case term lists at least one provision
+term testHasProvision =
+  λdefs, c.
+    eithers.bind
+      (testRecordFields (testResolve defs c))
+      (λfs. eithers.map (λps. not (lists.isEmpty ps)) (testListField "provisions" fs))
+
+## Whether a name refers to the allTests group of another test module, i.e. ends in ".allTests"
+term testIsGroupReference =
+  λn.
+    let parts := strings.splitOn ".allTests" (Name/ n)
+    in and
+      (equal (lists.length parts) 2:int32)
+      (equal "" (optionals.withDefault "?" (lists.last parts)))
+
+## The elements of a list term, or an error if the term is not a list
+term testListElements =
+  λt. case Term (deannotateTerm t) {
+    list ts = right ts,
+    _ = left (strings.concat2 "expected a list term, found " (`term` t))}
+
+## The elements of a required list-valued field
+term testListField = λname, fs. eithers.bind (testFieldRequired name fs) testListElements
+
+## The term definitions of a test module, keyed by name, with annotations stripped
+term testModuleDefs =
+  λmod. maps.fromList
+    (lists.concat
+      (lists.map
+        (λd. case Definition d {
+            term td = [(Name/ (TermDefinition/name td), deannotateTerm (TermDefinition/body td))],
+            _ = []})
+        (Module/definitions mod)))
+
+## The case statistics of a test module's allTests group, or none if the module has no allTests group
+term testModuleStats =
+  λmod.
+    let defs := testModuleDefs mod
+    in optionals.match
+      (maps.lookup (strings.concat2 (ModuleName/ (Module/name mod)) ".allTests") defs)
+      (right none)
+      (λroot. eithers.map (λst. given st) (testGroupStats defs root))
+
+## The string value of an optional string term, if present; an error if the term is not an optional string
+term testOptionalString =
+  λt. case Term (deannotateTerm t) {
+    optional m = optionals.match m (right none) (λx. eithers.map (λs. given s) (testString x)),
+    _ = left (strings.concat2 "expected an optional string term, found " (`term` t))}
+
+## A required optional-string-valued field
+term testOptionalStringField = λname, fs. eithers.bind (testFieldRequired name fs) testOptionalString
+
+## The named fields of a record term, keyed by field name, or an error if the term is not a record
+term testRecordFields =
+  λt. case Term t {
+    record r = right (maps.fromList (lists.map (λf. (Name/ (Field/name f), Field/term f)) (Record/fields r))),
+    _ = left (strings.concat2 "expected a record term, found " (`term` t))}
+
+## Resolve a reference to a definition of the test module, stripping annotations; a reference that is not a definition of the module is returned unchanged
+term testResolve =
+  λdefs, t.
+    let t1 := deannotateTerm t
+    in case Term t1 {
+      variable n = optionals.withDefault t1 (maps.lookup (Name/ n) defs),
+      _ = t1}
+
+## The string value of a string literal term, or an error if the term is not one
+term testString =
+  λt. case Term (deannotateTerm t) {
+    literal l = case Literal l {
+      string s = right s,
+      _ = left (strings.concat2 "expected a string literal, found " (`term` t))},
+    _ = left (strings.concat2 "expected a string literal, found " (`term` t))}
+
+## A required string-valued field
+term testStringField = λname, fs. eithers.bind (testFieldRequired name fs) testString
+
+## The body of a thunk (a lambda over unit), or an error if the term is not a lambda
+term testThunkBody =
+  λt. case Term (deannotateTerm t) {
+    lambda l = right (Lambda/body l),
+    _ = left (strings.concat2 "expected a thunk (a lambda), found " (`term` t))}

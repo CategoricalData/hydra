@@ -12,6 +12,7 @@ import qualified Hydra.Sources.Kernel.Terms.Bootstrap        as Bootstrap
 import qualified Hydra.Sources.Kernel.Terms.Checking        as Checking
 import qualified Hydra.Sources.Kernel.Terms.Classes         as Classes
 import qualified Hydra.Sources.Kernel.Terms.Generation      as Generation
+import qualified Hydra.Sources.Kernel.Terms.Testdoc         as Testdoc
 import qualified Hydra.Sources.Kernel.Terms.Constants       as Constants
 import qualified Hydra.Sources.Kernel.Terms.Decoding        as Decoding
 import qualified Hydra.Sources.Kernel.Terms.Dependencies    as Dependencies
@@ -106,6 +107,7 @@ kernelPrimaryTermsModules = [
   Checking.module_,
   Classes.module_,
   Generation.module_,
+  Testdoc.module_,
   Constants.module_,
   Decoding.module_,
   Dependencies.module_,
