@@ -233,15 +233,22 @@ local_heads_extras_compile() {
 # tail is printed on failure, so an unresolvable classpath can be told apart from a real compile error.
 PUBLISHED_COMPILE_LOG=$(mktemp)
 trap 'rm -f "$PUBLISHED_COMPILE_LOG"' EXIT
+# Retries only resolution failures (Maven Central answers 429 when several CI runs resolve the same artifacts at
+# once), with backoff; a compile error fails at once.
 published_target_driver_classes() {
-    local attempt
-    for attempt in 1 2; do
+    local attempt delay
+    for attempt in 1 2 3 4; do
         if ./gradlew --quiet "${GRADLE_HOST_PROP[@]}" -p target-driver classes >"$PUBLISHED_COMPILE_LOG" 2>&1; then
             return 0
         fi
-        [ "$attempt" = 1 ] && sleep 10
+        grep -qE 'Could not (resolve|GET|get resource)|status code (429|5[0-9][0-9])|timed out' "$PUBLISHED_COMPILE_LOG" \
+            || break
+        [ "$attempt" = 4 ] && break
+        delay=$((30 * attempt * attempt))
+        echo "transform-json-to-target.sh: published-host resolution failed (attempt $attempt); retrying in ${delay}s." >&2
+        sleep "$delay"
     done
-    echo "transform-json-to-target.sh: target-driver compile against the published host failed twice; gradle output:" >&2
+    echo "transform-json-to-target.sh: target-driver compile against the published host failed; gradle output:" >&2
     tail -40 "$PUBLISHED_COMPILE_LOG" >&2
     return 1
 }
