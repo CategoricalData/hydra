@@ -15,6 +15,7 @@
     "scheme"
   ],
   "dependencies": ["hydra-kernel"],
+  "textualSources": "all",
   "modules": {
     "list": {
       "main": [
