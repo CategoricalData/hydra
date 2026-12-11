@@ -133,6 +133,7 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('heads/java/target-driver/build.gradle') }}
           restore-keys: gradle-
+      - uses: ./.github/actions/gradle-central-mirror
       - name: Resolve registry hostVersion (ignoring local hostOverrides)
         id: host_version
         run: |
@@ -253,6 +254,7 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('heads/java/target-driver/build.gradle') }}
           restore-keys: gradle-
+      - uses: ./.github/actions/gradle-central-mirror
       # #902: warm the head's own build products (~930 generated modules) so Phase 0's
       # `stack build` and the Phase 1 rebuild recompile only what changed. GHC decides by
       # content hash, so the fresh checkout's new mtimes do not force a rebuild. A unique key
@@ -430,6 +432,7 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('heads/java/target-driver/build.gradle') }}
           restore-keys: gradle-
+      - uses: ./.github/actions/gradle-central-mirror
       - uses: actions/cache@v4
         with:
           path: ~/.stack
@@ -610,6 +613,7 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('heads/java/target-driver/build.gradle') }}
           restore-keys: gradle-
+      - uses: ./.github/actions/gradle-central-mirror
       # #703: dist/haskell/ is untracked (gitignored), so a fresh checkout has
       # no generated kernel tree — bin/test-regressions.sh's stack build fails
       # with GHC-87110 "Could not find module 'Hydra.Typing'" etc. Cold-seed it
@@ -744,6 +748,7 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('heads/java/target-driver/build.gradle') }}
           restore-keys: gradle-
+      - uses: ./.github/actions/gradle-central-mirror
       - name: Confirm dist/haskell is absent on a fresh checkout
         run: |
           if [ -d dist/haskell ]; then
@@ -839,6 +844,7 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ hashFiles('**/*.gradle', 'heads/java/gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: gradle-
+      - uses: ./.github/actions/gradle-central-mirror
       - name: Download dist/java built by Haskell job
         uses: actions/download-artifact@v4
         with:

@@ -1,0 +1,16 @@
+// CI-only Gradle init script (#902): try a Maven Central mirror before Maven Central itself.
+// GitHub's shared runner IPs get throttled (HTTP 429) by Maven Central when several runs resolve the
+// published hydra-* host jars at once. The mirror is added as the FIRST repository of every project,
+// leaving the project's own repositories in place behind it, so an artifact the mirror lacks (404, or a
+// very fresh release) still resolves from Maven Central. Installed into $GRADLE_USER_HOME/init.d by
+// the .github/actions/gradle-central-mirror composite action; no repository mode in any settings.gradle
+// is touched (none uses dependencyResolutionManagement), and a project that declares no repositories gets
+// the mirror only.
+allprojects {
+    def mirror = repositories.maven {
+        name = 'ciMavenCentralMirror'
+        url = uri('https://maven-central.storage-download.googleapis.com/maven2/')
+    }
+    repositories.remove(mirror)
+    repositories.addFirst(mirror)
+}

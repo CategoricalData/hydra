@@ -1,0 +1,14 @@
+name: Gradle Maven Central mirror
+description: Install a Gradle init script that tries a Maven Central mirror before Maven Central (#902).
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -euo pipefail
+        # Maven Central rate-limits (HTTP 429) GitHub's shared runner IPs when several runs resolve the
+        # published hydra-* jars at once. Init scripts in $GRADLE_USER_HOME/init.d apply to every
+        # gradle invocation in the job, including the ones the sync scripts make.
+        mkdir -p "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
+        cp "$GITHUB_ACTION_PATH/../../gradle/maven-central-mirror.init.gradle" \
+           "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/"
