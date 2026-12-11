@@ -67,8 +67,12 @@ as in the term graph.
 ## Limits
 
 - **Computation fragment.** Function types, universally quantified types and forall-bound variable references
-  produce no schema elements.
-  A conforming implementation SHOULD reject them instead; this is a known gap.
+  produce no schema elements in `encodeTypeGraph`.
+
+**HYDRA-PG-SUBTYPE-GRAPH-ENCODE-TYPE-GRAPH-CHECKED** (requirement).
+`encodeTypeGraphChecked` MUST return the same schema as `encodeTypeGraph` when no such position occurs,
+and otherwise MUST fail with an error that lists the printed path of each such position,
+so that a position is never dropped silently.
 - **Unions.** The schema does not say that exactly one case of a union is present.
 - **Edges.** `EdgeType` has no multiplicity, so a required entity-valued field is not distinguishable from an optional one.
 - **Annotations.** Schema-level annotations have no home in `hydra.pg.model` and are dropped.
