@@ -37,15 +37,15 @@
 #   copy of this script take no ticket; they are found through /proc and placed by start time (see the wait loop).
 #
 # BUILD LANES
-#   There are two slots ("lanes"), so two Haskell builds can run at once. Lane A
-#   is the original slot on the shared ~/.stack. Lane B uses its own STACK_ROOT
-#   (~/.stack-laneB; programs/ is a symlink to ~/.stack/programs, so GHC itself is
+#   There are three slots ("lanes"), so three Haskell builds can run at once. Lane A
+#   is the original slot on the shared ~/.stack. Lanes B and C each use their own STACK_ROOT
+#   (~/.stack-laneB, ~/.stack-laneC; programs/ is a symlink to ~/.stack/programs, so GHC itself is
 #   shared read-only), so the two lanes never write the same package database --
 #   the race this wrapper exists to prevent (#730). Each worktree is pinned to one
 #   lane (default A; see --assign) because its heads/haskell/.stack-work is built
 #   against that lane's snapshot database: moving a worktree to the other lane
-#   costs one full rebuild. Lane B is the yielding lane: it needs more free memory
-#   to start (HYDRA_STACK_SLOT_MEM_B, default 9216 MB, vs 6144 MB for lane A), and
+#   costs one full rebuild. Lanes B and C are yielding lanes: each needs more free memory
+#   to start (HYDRA_STACK_SLOT_MEM_B / _MEM_C, default 9216 MB, vs 6144 MB for lane A), and
 #   while it runs a guard pauses its build (SIGSTOP) when available memory drops
 #   below HYDRA_STACK_SLOT_PAUSE_MB (2560), resumes it above
 #   HYDRA_STACK_SLOT_RESUME_MB (5120), and kills it if memory falls below
@@ -92,6 +92,8 @@ LOCKFILE="${HYDRA_STACK_SLOT_LOCK:-$HOME/.hydra-stack-slot.lock}"
 LOCKFILE_A="$HOME/.hydra-stack-slot.lock"
 LOCKFILE_B="${HYDRA_STACK_SLOT_LOCK_B:-$HOME/.hydra-stack-slot-b.lock}"
 STACK_ROOT_B="${HYDRA_STACK_ROOT_B:-$HOME/.stack-laneB}"
+LOCKFILE_C="${HYDRA_STACK_SLOT_LOCK_C:-$HOME/.hydra-stack-slot-c.lock}"
+STACK_ROOT_C="${HYDRA_STACK_ROOT_C:-$HOME/.stack-laneC}"
 LANES_FILE="${HYDRA_STACK_LANES:-$HOME/.hydra-stack-lanes}"
 LOCK_OVERRIDE=0
 [ -n "${HYDRA_STACK_SLOT_LOCK:-}" ] && LOCK_OVERRIDE=1
@@ -107,11 +109,16 @@ ASSIGN_WT=""
 ASSIGN_LANE=""
 SHOW_LANES=0
 
-# lane_of <worktree>: prints A or B.
+# lane_of <worktree>: prints A, B or C.
 lane_of() {
-  if [ -r "$LANES_FILE" ] && grep -qx "${1} B" "$LANES_FILE"; then echo B; else echo A; fi
+  if [ -r "$LANES_FILE" ] && grep -qx "${1} B" "$LANES_FILE"; then echo B
+  elif [ -r "$LANES_FILE" ] && grep -qx "${1} C" "$LANES_FILE"; then echo C
+  else echo A; fi
 }
-lockfile_of_lane() { if [ "$1" = B ]; then echo "$LOCKFILE_B"; else echo "$LOCKFILE_A"; fi; }
+lockfile_of_lane() {
+  case "$1" in B) echo "$LOCKFILE_B" ;; C) echo "$LOCKFILE_C" ;; *) echo "$LOCKFILE_A" ;; esac
+}
+stack_root_of_lane() { case "$1" in B) echo "$STACK_ROOT_B" ;; C) echo "$STACK_ROOT_C" ;; esac; }
 
 # ---- FIFO queue helpers (used by the wait loop and by --lanes) ---------------
 # Each waiter owns a ticket file in <lockfile>.queue.d named <tier>.<key>.<pid>: tier 0 = priority, 1 = ordinary;
@@ -230,7 +237,7 @@ while [ $# -gt 0 ]; do
     --unboost) UNBOOST="${2:?--unboost needs a worktree name}"; shift 2 ;;
     --pin)     PIN="${2:?--pin needs a worktree name}"; shift 2 ;;
     --unpin)   UNPIN="${2:?--unpin needs a worktree name}"; shift 2 ;;
-    --assign)  ASSIGN_WT="${2:?--assign needs a worktree name}"; ASSIGN_LANE="${3:?--assign needs A or B}"; shift 3 ;;
+    --assign)  ASSIGN_WT="${2:?--assign needs a worktree name}"; ASSIGN_LANE="${3:?--assign needs A, B or C}"; shift 3 ;;
     --lanes)   SHOW_LANES=1; shift ;;
     --lockfile) LOCKFILE="${2:?--lockfile needs a value}"; LOCK_OVERRIDE=1; shift 2 ;;
     --lockfile=*) LOCKFILE="${1#*=}"; LOCK_OVERRIDE=1; shift ;;
@@ -266,16 +273,16 @@ fi
 
 # ---- coordinator lane commands (no command) ---------------------------------
 if [ -n "$ASSIGN_WT" ]; then
-  case "$ASSIGN_LANE" in A|B) ;; *) echo "with-stack-slot: --assign lane must be A or B" >&2; exit 125 ;; esac
+  case "$ASSIGN_LANE" in A|B|C) ;; *) echo "with-stack-slot: --assign lane must be A, B or C" >&2; exit 125 ;; esac
   touch "$LANES_FILE"
-  grep -vx "${ASSIGN_WT} B" "$LANES_FILE" > "${LANES_FILE}.tmp" || true
-  [ "$ASSIGN_LANE" = B ] && echo "${ASSIGN_WT} B" >> "${LANES_FILE}.tmp"
+  grep -vx -e "${ASSIGN_WT} B" -e "${ASSIGN_WT} C" "$LANES_FILE" > "${LANES_FILE}.tmp" || true
+  [ "$ASSIGN_LANE" != A ] && echo "${ASSIGN_WT} ${ASSIGN_LANE}" >> "${LANES_FILE}.tmp"
   mv "${LANES_FILE}.tmp" "$LANES_FILE"
   echo "with-stack-slot: ${ASSIGN_WT} -> lane ${ASSIGN_LANE} (its next Haskell build in the new lane is a full rebuild)." >&2
   exit 0
 fi
 if [ "$SHOW_LANES" = 1 ]; then
-  for l in A B; do
+  for l in A B C; do
     lf="$(lockfile_of_lane "$l")"
     [ "$LOCK_OVERRIDE" = 1 ] && [ "$l" = A ] && lf="$LOCKFILE"
     h="$(sed -n 's/.*worktree=\([^ ]*\).*started=\([^ ]*\).*/\1 since \2/p' "${lf}.holder" 2>/dev/null | head -1 || true)"
@@ -304,6 +311,7 @@ if [ "$SHOW_LANES" = 1 ]; then
     [ "$n" = 0 ] && echo "  (no waiters)"
   done
   echo "lane B worktrees: $(awk '$2=="B"{printf "%s ", $1}' "$LANES_FILE" 2>/dev/null || true)"
+  echo "lane C worktrees: $(awk '$2=="C"{printf "%s ", $1}' "$LANES_FILE" 2>/dev/null || true)"
   awk '/^MemAvailable:/{printf "memory available: %d MB\n", $2/1024}' /proc/meminfo 2>/dev/null || true
   exit 0
 fi
@@ -396,11 +404,12 @@ WORKTREE="$(git rev-parse --show-toplevel 2>/dev/null | sed 's#.*/worktrees/##' 
 
 # Pick this worktree's lane (an explicit --lockfile / HYDRA_STACK_SLOT_LOCK wins).
 LANE=A
-if [ "$LOCK_OVERRIDE" = 0 ] && [ "$(lane_of "$WORKTREE")" = B ]; then
-  LANE=B
-  LOCKFILE="$LOCKFILE_B"
-  if [ ! -d "$STACK_ROOT_B" ]; then
-    echo "with-stack-slot: lane B STACK_ROOT $STACK_ROOT_B does not exist; set it up (see BUILD LANES) or --assign ${WORKTREE} A." >&2
+if [ "$LOCK_OVERRIDE" = 0 ] && [ "$(lane_of "$WORKTREE")" != A ]; then
+  LANE="$(lane_of "$WORKTREE")"
+  LOCKFILE="$(lockfile_of_lane "$LANE")"
+  LANE_STACK_ROOT="$(stack_root_of_lane "$LANE")"
+  if [ ! -d "$LANE_STACK_ROOT" ]; then
+    echo "with-stack-slot: lane $LANE STACK_ROOT $LANE_STACK_ROOT does not exist; set it up (see BUILD LANES) or --assign ${WORKTREE} A." >&2
     exit 125
   fi
 fi
@@ -638,7 +647,7 @@ MEM_CHECK_LIB="$(git rev-parse --show-toplevel 2>/dev/null)/../../external/agent
 if [ -r "$MEM_CHECK_LIB" ]; then
   # shellcheck disable=SC1090
   . "$MEM_CHECK_LIB"
-  if [ "$LANE" = B ]; then mem_needed="${HYDRA_STACK_SLOT_MEM_B:-9216}"; else mem_needed=6144; fi
+  case "$LANE" in B) mem_needed="${HYDRA_STACK_SLOT_MEM_B:-9216}" ;; C) mem_needed="${HYDRA_STACK_SLOT_MEM_C:-9216}" ;; *) mem_needed=6144 ;; esac
   if ! ha_wait_mem_headroom "$mem_needed" 3600 60; then
     exit 1
   fi
@@ -651,10 +660,10 @@ fi
 # Export the reentrancy marker so nested wrappers pass through instead of deadlocking.
 export HYDRA_STACK_SLOT_HELD="$HOLDER_DESC"
 
-# ---- lane B: own STACK_ROOT + runtime memory guard -------------------------
+# ---- lanes B and C: own STACK_ROOT + runtime memory guard ------------------
 GUARD_PID=""
-if [ "$LANE" = B ]; then
-  export STACK_ROOT="$STACK_ROOT_B"
+if [ "$LANE" != A ]; then
+  export STACK_ROOT="$(stack_root_of_lane "$LANE")"
   if [ -r /proc/meminfo ]; then
     PAUSE_MB="${HYDRA_STACK_SLOT_PAUSE_MB:-2560}"
     RESUME_MB="${HYDRA_STACK_SLOT_RESUME_MB:-5120}"
@@ -677,15 +686,15 @@ if [ "$LANE" = B ]; then
     }
     (
       me="$BASHPID"; paused=0
-      log() { echo "with-stack-slot[lane B guard] $(date -u +%H:%M:%S): $*" >&2; }
+      log() { echo "with-stack-slot[lane $LANE guard] $(date -u +%H:%M:%S): $*" >&2; }
       while kill -0 "$$" 2>/dev/null; do
         avail=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo)
         if [ "$paused" = 0 ] && [ "$avail" -lt "$PAUSE_MB" ]; then
-          log "only ${avail} MB available (< ${PAUSE_MB}); pausing this lane-B build"
+          log "only ${avail} MB available (< ${PAUSE_MB}); pausing this lane-$LANE build"
           for p in $(descendants "$$" "$me"); do kill -STOP "$p" 2>/dev/null; done
           paused=1
         elif [ "$paused" = 1 ] && [ "$avail" -lt "$KILL_MB" ]; then
-          log "only ${avail} MB available while paused (< ${KILL_MB}); killing this lane-B build to protect the machine"
+          log "only ${avail} MB available while paused (< ${KILL_MB}); killing this lane-$LANE build to protect the machine"
           for p in $(descendants "$$" "$me"); do kill -TERM "$p" 2>/dev/null; kill -CONT "$p" 2>/dev/null; done
           sleep 10
           for p in $(descendants "$$" "$me"); do kill -KILL "$p" 2>/dev/null; done
