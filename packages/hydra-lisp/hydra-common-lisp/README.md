@@ -1,9 +1,11 @@
 # Hydra-Common-Lisp
 
-> **Note:** In the 0.15 layout, Hydra-Common-Lisp's hand-written runtime lives at
-> [`heads/lisp/common-lisp/`](https://github.com/CategoricalData/hydra/tree/main/heads/lisp/common-lisp),
-> and generated code lives at
-> [`dist/common-lisp/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/dist/common-lisp/hydra-kernel).
+> **Note:** Hydra-Common-Lisp's hand-written runtime lives at
+> [`overlay/common-lisp/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/overlay/common-lisp/hydra-kernel),
+> and its generation driver and test runner at
+> [`heads/lisp/common-lisp/`](https://github.com/CategoricalData/hydra/tree/main/heads/lisp/common-lisp).
+> Generated code goes to `dist/common-lisp/hydra-kernel/`, which is not checked in;
+> `bin/sync-common-lisp.sh` produces it.
 > This directory is a stub kept for historical path compatibility.
 
 Common Lisp is one of four Lisp dialects supported by

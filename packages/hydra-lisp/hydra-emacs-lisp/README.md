@@ -1,9 +1,11 @@
 # Hydra-Emacs-Lisp
 
-> **Note:** In the 0.15 layout, Hydra-Emacs-Lisp's hand-written runtime lives at
-> [`heads/lisp/emacs-lisp/`](https://github.com/CategoricalData/hydra/tree/main/heads/lisp/emacs-lisp),
-> and generated code lives at
-> [`dist/emacs-lisp/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/dist/emacs-lisp/hydra-kernel).
+> **Note:** Hydra-Emacs-Lisp's hand-written runtime lives at
+> [`overlay/emacs-lisp/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/overlay/emacs-lisp/hydra-kernel),
+> and its generation driver and test runner at
+> [`heads/lisp/emacs-lisp/`](https://github.com/CategoricalData/hydra/tree/main/heads/lisp/emacs-lisp).
+> Generated code goes to `dist/emacs-lisp/hydra-kernel/`, which is not checked in;
+> `bin/sync-emacs-lisp.sh` produces it.
 > This directory is a stub kept for historical path compatibility.
 
 Emacs Lisp is one of four Lisp dialects supported by

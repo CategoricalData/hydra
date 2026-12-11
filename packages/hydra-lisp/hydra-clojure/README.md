@@ -1,9 +1,11 @@
 # Hydra-Clojure
 
-> **Note:** In the 0.15 layout, Hydra-Clojure's hand-written runtime lives at
-> [`heads/lisp/clojure/`](https://github.com/CategoricalData/hydra/tree/main/heads/lisp/clojure),
-> and generated code lives at
-> [`dist/clojure/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/dist/clojure/hydra-kernel).
+> **Note:** Hydra-Clojure's hand-written runtime lives at
+> [`overlay/clojure/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/overlay/clojure/hydra-kernel),
+> and its generation driver and test runner at
+> [`heads/lisp/clojure/`](https://github.com/CategoricalData/hydra/tree/main/heads/lisp/clojure).
+> Generated code goes to `dist/clojure/hydra-kernel/`, which is not checked in;
+> `bin/sync-clojure.sh` produces it.
 > This directory is a stub kept for historical path compatibility.
 
 Clojure is one of four Lisp dialects supported by

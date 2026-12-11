@@ -10,12 +10,17 @@ In the 0.15 layout:
 
 - **Lisp coder DSL sources** (this package):
   [`packages/hydra-lisp/src/main/haskell/Hydra/Sources/Lisp/`](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-lisp/src/main/haskell/Hydra/Sources/Lisp).
-- **Hand-written primitives and test infrastructure** for each dialect:
+- **Hand-written primitives and runtime** for each dialect, copied onto the generated distribution:
+  [`overlay/clojure/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/overlay/clojure/hydra-kernel),
+  [`overlay/scheme/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/overlay/scheme/hydra-kernel),
+  [`overlay/common-lisp/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/overlay/common-lisp/hydra-kernel),
+  [`overlay/emacs-lisp/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/overlay/emacs-lisp/hydra-kernel).
+- **Generation drivers and test infrastructure** for each dialect:
   [`heads/lisp/clojure/`](https://github.com/CategoricalData/hydra/tree/main/heads/lisp/clojure),
   [`heads/lisp/scheme/`](https://github.com/CategoricalData/hydra/tree/main/heads/lisp/scheme),
   [`heads/lisp/common-lisp/`](https://github.com/CategoricalData/hydra/tree/main/heads/lisp/common-lisp),
   [`heads/lisp/emacs-lisp/`](https://github.com/CategoricalData/hydra/tree/main/heads/lisp/emacs-lisp).
-- **Generated kernel and tests** per dialect:
+- **Generated kernel and tests** per dialect (not checked in; see [Code generation](#code-generation)):
   `dist/clojure/hydra-kernel/`, `dist/scheme/hydra-kernel/`,
   `dist/common-lisp/hydra-kernel/`, `dist/emacs-lisp/hydra-kernel/`.
 - **Shared test runner script** (used by all four dialects):
@@ -48,7 +53,8 @@ Set `HYDRA_BENCHMARK_OUTPUT` to a file path to produce benchmark JSON output.
 
 ## Code generation
 
-Lisp code is generated from the Haskell head. To regenerate all four dialects:
+The generated `dist/<dialect>/` trees are not checked in; generate them before running the tests.
+To regenerate all four dialects:
 
 ```bash
 bin/sync.sh --hosts lisp --targets lisp

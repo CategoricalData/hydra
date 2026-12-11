@@ -1,9 +1,11 @@
 # Hydra-Scheme
 
-> **Note:** In the 0.15 layout, Hydra-Scheme's hand-written runtime lives at
-> [`heads/lisp/scheme/`](https://github.com/CategoricalData/hydra/tree/main/heads/lisp/scheme),
-> and generated code lives at
-> [`dist/scheme/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/dist/scheme/hydra-kernel).
+> **Note:** Hydra-Scheme's hand-written runtime lives at
+> [`overlay/scheme/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/overlay/scheme/hydra-kernel),
+> and its generation driver and test runner at
+> [`heads/lisp/scheme/`](https://github.com/CategoricalData/hydra/tree/main/heads/lisp/scheme).
+> Generated code goes to `dist/scheme/hydra-kernel/`, which is not checked in;
+> `bin/sync-scheme.sh` produces it.
 > This directory is a stub kept for historical path compatibility.
 
 Scheme is one of four Lisp dialects supported by
