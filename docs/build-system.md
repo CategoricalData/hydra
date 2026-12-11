@@ -376,6 +376,29 @@ those are `.hydra`-sourced too, so break the loop with a regeneration from the D
 (remove the `textualSources` field from `packages/hydra-kernel/package.json` for that one sync;
 an empty list would trip the zero-substitution failure), then rebuild, then restore it.
 
+### Editing a DSL twin in a cold worktree
+
+`print-hydra-sources.sh` builds its executable with `stack build`, so it needs a built head, and a cold worktree
+(no `dist/haskell`) must be seeded first with `bin/sync.sh --hosts haskell --targets haskell`.
+If the seed runs while the DSL edit is in place, `sync-haskell.sh`'s `verify-json-kernel` sees the edit as drift and
+reconciles the whole kernel with `update-json-kernel`, which runs with a 10 GB heap cap and also rewrites the four
+`printRegex` files ([#875](troubleshooting.md#verify-hydra-sourcessh-reports-a-difference)).
+It also writes the test JSON from the not-yet-reprinted test `.hydra` files.
+To avoid both, seed with the DSL temporarily matching `main`:
+
+```sh
+git commit -m "WIP: DSL edits" -- <edited DSL files>    # keep the edits safe
+git checkout origin/main -- <edited DSL files>          # DSL now matches main's .hydra twins
+bin/sync.sh --hosts haskell --targets haskell            # cold seed, no drift
+git checkout HEAD -- <edited DSL files>                 # restore the edits
+heads/haskell/bin/print-hydra-sources.sh <module-name>...
+heads/haskell/bin/update-json-test.sh                    # test JSON from the reprinted .hydra
+bin/sync.sh --hosts haskell --targets haskell            # regenerate main JSON from the edits
+```
+
+Whatever the order, run `update-json-test.sh` after the print: test JSON written before it comes from the stale test
+`.hydra`, and `bin/verify-hydra-sources.sh --flip` then fails on that test module.
+
 ## Package modules and generation profiles
 
 Each `packages/<pkg>/package.json` declares which modules the package has and which derived modules are generated
