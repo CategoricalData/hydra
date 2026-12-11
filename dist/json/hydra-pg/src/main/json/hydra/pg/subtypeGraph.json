@@ -515,6 +515,142 @@
                       "string": "Derive a property-graph schema from a type graph: the subtype-graph analogue of hydra.pg.subtermGraph.encodeTermGraph"}}}]}}}}},
     {
       "term": {
+        "name": "hydra.pg.subtypeGraph.encodeTypeGraphChecked",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.paths.TypeGraph"}, "isLazy": false}],
+          "result": {
+            "type": {
+              "either": {
+                "left": {"variable": "hydra.core.errors.Error"},
+                "right": {
+                  "application": {"function": {"variable": "hydra.pg.model.GraphSchema"}, "argument": {"variable": "hydra.core.model.Type"}}}}}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "tg",
+                "domain": {"variable": "hydra.core.paths.TypeGraph"},
+                "body": {
+                  "let": {
+                    "bindings": [
+                      {
+                        "name": "unsupported",
+                        "term": {
+                          "application": {
+                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat"}, "type": {"literal": "string"}}},
+                            "argument": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "typeApplication": {
+                                            "body": {"variable": "hydra.core.lib.lists.map"},
+                                            "type": {"pair": {"first": {"variable": "hydra.core.model.Name"}, "second": {"variable": "hydra.core.paths.TypeNode"}}}}},
+                                        "type": {"list": {"literal": "string"}}}},
+                                    "argument": {
+                                      "lambda": {
+                                        "parameter": "nt",
+                                        "domain": {"pair": {"first": {"variable": "hydra.core.model.Name"}, "second": {"variable": "hydra.core.paths.TypeNode"}}},
+                                        "body": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {"variable": "hydra.pg.subtypeGraph.unsupportedPositions"},
+                                                "argument": {
+                                                  "application": {
+                                                    "function": {"unwrap": "hydra.core.model.Name"},
+                                                    "argument": {
+                                                      "application": {
+                                                        "function": {
+                                                          "typeApplication": {
+                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                            "type": {"variable": "hydra.core.paths.TypeNode"}}},
+                                                        "argument": {"variable": "nt"}}}}}}},
+                                            "argument": {
+                                              "application": {
+                                                "function": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                    "type": {"variable": "hydra.core.paths.TypeNode"}}},
+                                                "argument": {"variable": "nt"}}}}}}}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {
+                                      "typeApplication": {
+                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.toList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                        "type": {"variable": "hydra.core.paths.TypeNode"}}},
+                                    "argument": {
+                                      "application": {
+                                        "function": {"project": {"typeName": "hydra.core.paths.TypeGraph", "fieldName": "roots"}},
+                                        "argument": {"variable": "tg"}}}}}}}}},
+                        "typeScheme": {"variables": [], "body": {"list": {"literal": "string"}}, "constraints": []}}],
+                    "body": {
+                      "application": {
+                        "function": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "typeApplication": {
+                                    "body": {"variable": "hydra.core.lib.logic.ifElse"},
+                                    "type": {
+                                      "either": {
+                                        "left": {"variable": "hydra.core.errors.Error"},
+                                        "right": {
+                                          "application": {"function": {"variable": "hydra.pg.model.GraphSchema"}, "argument": {"variable": "hydra.core.model.Type"}}}}}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.isEmpty"}, "type": {"literal": "string"}}},
+                                    "argument": {"variable": "unsupported"}}}}},
+                            "argument": {
+                              "typeApplication": {
+                                "body": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "either": {
+                                        "right": {"application": {"function": {"variable": "hydra.pg.subtypeGraph.encodeTypeGraph"}, "argument": {"variable": "tg"}}}}},
+                                    "type": {"variable": "hydra.core.errors.Error"}}},
+                                "type": {
+                                  "application": {"function": {"variable": "hydra.pg.model.GraphSchema"}, "argument": {"variable": "hydra.core.model.Type"}}}}}}},
+                        "argument": {
+                          "typeApplication": {
+                            "body": {
+                              "typeApplication": {
+                                "body": {
+                                  "either": {
+                                    "left": {
+                                      "inject": {
+                                        "typeName": "hydra.core.errors.Error",
+                                        "field": {
+                                          "name": "other",
+                                          "term": {
+                                            "wrap": {
+                                              "typeName": "hydra.core.errors.OtherError",
+                                              "body": {
+                                                "application": {
+                                                  "function": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.core.lib.strings.concat2"},
+                                                      "argument": {"literal": {"string": "type graph has positions that the property-graph schema does not represent: "}}}},
+                                                  "argument": {
+                                                    "application": {
+                                                      "function": {"application": {"function": {"variable": "hydra.core.lib.strings.join"}, "argument": {"literal": {"string": ", "}}}},
+                                                      "argument": {"variable": "unsupported"}}}}}}}}}}}},
+                                "type": {"variable": "hydra.core.errors.Error"}}},
+                            "type": {
+                              "application": {"function": {"variable": "hydra.pg.model.GraphSchema"}, "argument": {"variable": "hydra.core.model.Type"}}}}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {"string": "Derive a property-graph schema from a type graph, or fail listing the positions that cannot be represented"}}}]}}}}},
+    {
+      "term": {
         "name": "hydra.pg.subtypeGraph.encodeTypeNode",
         "signature": {
           "typeParameters": [],
@@ -2312,4 +2448,161 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Whether a subtype step corresponds to an indexed term step (list or set element)"}}}]}}}}}]}
+                  "value": {"literal": {"string": "Whether a subtype step corresponds to an indexed term step (list or set element)"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.pg.subtypeGraph.unsupportedPositions",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"literal": "string"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.paths.TypeNode"}, "isLazy": false}],
+          "result": {"type": {"list": {"literal": "string"}}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "prefix",
+                "domain": {"literal": "string"},
+                "body": {
+                  "lambda": {
+                    "parameter": "node",
+                    "domain": {"variable": "hydra.core.paths.TypeNode"},
+                    "body": {
+                      "application": {
+                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat"}, "type": {"literal": "string"}}},
+                        "argument": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.paths.TypeLink"}}},
+                                    "type": {"list": {"literal": "string"}}}},
+                                "argument": {
+                                  "lambda": {
+                                    "parameter": "link",
+                                    "domain": {"variable": "hydra.core.paths.TypeLink"},
+                                    "body": {
+                                      "application": {
+                                        "function": {
+                                          "cases": {
+                                            "typeName": "hydra.core.paths.TypeLink",
+                                            "cases": [
+                                              {
+                                                "name": "attribute",
+                                                "handler": {
+                                                  "lambda": {
+                                                    "parameter": "_",
+                                                    "domain": {"variable": "hydra.core.paths.TypeAttributeLink"},
+                                                    "body": {"typeApplication": {"body": {"list": []}, "type": {"literal": "string"}}}}}},
+                                              {
+                                                "name": "reference",
+                                                "handler": {
+                                                  "lambda": {
+                                                    "parameter": "rl",
+                                                    "domain": {"variable": "hydra.core.paths.TypeReferenceLink"},
+                                                    "body": {
+                                                      "application": {
+                                                        "function": {
+                                                          "cases": {
+                                                            "typeName": "hydra.core.paths.TypeReference",
+                                                            "cases": [
+                                                              {
+                                                                "name": "nominal",
+                                                                "handler": {
+                                                                  "lambda": {
+                                                                    "parameter": "_",
+                                                                    "domain": {"variable": "hydra.core.paths.NominalTypeReference"},
+                                                                    "body": {"typeApplication": {"body": {"list": []}, "type": {"literal": "string"}}}}}},
+                                                              {
+                                                                "name": "variable",
+                                                                "handler": {
+                                                                  "lambda": {
+                                                                    "parameter": "_",
+                                                                    "domain": {"variable": "hydra.core.paths.TypeVariableReference"},
+                                                                    "body": {
+                                                                      "list": [
+                                                                        {
+                                                                          "application": {
+                                                                            "function": {"variable": "hydra.core.lib.strings.concat"},
+                                                                            "argument": {
+                                                                              "list": [
+                                                                                {"variable": "prefix"},
+                                                                                {"literal": {"string": "/"}},
+                                                                                {
+                                                                                  "application": {
+                                                                                    "function": {"variable": "hydra.core.print.paths.subtypeStep"},
+                                                                                    "argument": {
+                                                                                      "application": {
+                                                                                        "function": {"project": {"typeName": "hydra.core.paths.TypeReferenceLink", "fieldName": "step"}},
+                                                                                        "argument": {"variable": "rl"}}}}}]}}}]}}}}]}},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {"project": {"typeName": "hydra.core.paths.TypeReferenceLink", "fieldName": "target"}},
+                                                            "argument": {"variable": "rl"}}}}}}}},
+                                              {
+                                                "name": "subtype",
+                                                "handler": {
+                                                  "lambda": {
+                                                    "parameter": "sl",
+                                                    "domain": {"variable": "hydra.core.paths.SubtypeLink"},
+                                                    "body": {
+                                                      "let": {
+                                                        "bindings": [
+                                                          {
+                                                            "name": "here",
+                                                            "term": {
+                                                              "application": {
+                                                                "function": {"variable": "hydra.core.lib.strings.concat"},
+                                                                "argument": {
+                                                                  "list": [
+                                                                    {"variable": "prefix"},
+                                                                    {"literal": {"string": "/"}},
+                                                                    {
+                                                                      "application": {
+                                                                        "function": {"variable": "hydra.core.print.paths.subtypeStep"},
+                                                                        "argument": {
+                                                                          "application": {
+                                                                            "function": {"project": {"typeName": "hydra.core.paths.SubtypeLink", "fieldName": "step"}},
+                                                                            "argument": {"variable": "sl"}}}}}]}}},
+                                                            "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}},
+                                                          {
+                                                            "name": "child",
+                                                            "term": {
+                                                              "application": {
+                                                                "function": {"project": {"typeName": "hydra.core.paths.SubtypeLink", "fieldName": "child"}},
+                                                                "argument": {"variable": "sl"}}},
+                                                            "typeScheme": {"variables": [], "body": {"variable": "hydra.core.paths.TypeNode"}, "constraints": []}}],
+                                                        "body": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "application": {
+                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"list": {"literal": "string"}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"variable": "hydra.pg.subtypeGraph.isFunctionLikeType"},
+                                                                        "argument": {
+                                                                          "application": {
+                                                                            "function": {"project": {"typeName": "hydra.core.paths.TypeNode", "fieldName": "type"}},
+                                                                            "argument": {"variable": "child"}}}}}}},
+                                                                "argument": {"list": [{"variable": "here"}]}}},
+                                                            "argument": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "application": {"function": {"variable": "hydra.pg.subtypeGraph.unsupportedPositions"}, "argument": {"variable": "here"}}},
+                                                                "argument": {"variable": "child"}}}}}}}}}}]}},
+                                        "argument": {"variable": "link"}}}}}}},
+                            "argument": {
+                              "application": {
+                                "function": {"project": {"typeName": "hydra.core.paths.TypeNode", "fieldName": "links"}},
+                                "argument": {"variable": "node"}}}}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {"string": "The printed paths of the positions of a type node that the schema derivation does not represent"}}}]}}}}}]}
