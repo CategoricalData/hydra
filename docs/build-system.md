@@ -399,6 +399,22 @@ bin/sync.sh --hosts haskell --targets haskell            # regenerate main JSON 
 Whatever the order, run `update-json-test.sh` after the print: test JSON written before it comes from the stale test
 `.hydra`, and `bin/verify-hydra-sources.sh --flip` then fails on that test module.
 
+### Head changes that use new kernel symbols
+
+The Haskell head (`heads/haskell/src/main/haskell/`, for example `Hydra/TextualSources.hs`) compiles against the
+generated `dist/haskell/hydra-kernel`.
+A head change that calls a kernel definition added in the same change therefore needs two passes:
+
+1. Add the kernel definition (`.hydra` file and DSL twin), keep the head files at their `main` versions, and sync,
+   so that `dist/json` and `dist/haskell` gain the new symbol.
+2. Restore the head changes, rebuild, and sync again.
+
+Commit the regenerated `dist/json` with the change.
+A cold seed builds `dist/haskell` from the committed `dist/json`
+([seeding](#the-genuinely-cold-case-seeding-disthaskellhydra-kernel-with-no-host-built-anywhere-yet)), so a head that
+uses a symbol missing from it fails to compile in CI's cold jobs and the land chain's cold step, even when a warm
+worktree builds.
+
 ## Package modules and generation profiles
 
 Each `packages/<pkg>/package.json` declares which modules the package has and which derived modules are generated
