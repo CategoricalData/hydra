@@ -13,8 +13,10 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Regenerates docs/specification/{primitives,types}/*.md from the kernel via
@@ -28,7 +30,10 @@ import java.util.Map;
  * module.
  *
  * Usage:
- *   java hydra.RegenerateSpec [--module <namespace>]...
+ *   java hydra.RegenerateSpec [--tests] [--module <namespace>]...
+ *
+ * --tests regenerates only the tests/ pages (one per kernel test module, plus tests/index.md), for the
+ * CI freshness check (#891).
  *
  * With no --module flags, regenerates every page listed in PAGE_MODULES. One
  * or more --module flags scope regeneration to pages whose module list
@@ -47,6 +52,13 @@ public class RegenerateSpec {
     // contract) -- so a Block.raw notice inside Document.content would land after the title.
     private static final String GENERATED_FILE_NOTICE =
             "<!-- Note: this is an automatically generated file. Do not edit. -->\n\n";
+
+    /**
+     * A generated test page larger than this many bytes is split into one page per second-level group, with the
+     * module page reduced to an index of the parts (#891). GitHub stops rendering Markdown near 512 KB, so the
+     * threshold leaves headroom. Splitting never drops a case.
+     */
+    private static final int TEST_PAGE_SPLIT_THRESHOLD_BYTES = 400 * 1024;
 
     /** page path (relative to docs/specification/) -> backing module namespaces. */
     private static final Map<String, List<String>> PAGE_MODULES = buildPageModules();
@@ -73,11 +85,14 @@ public class RegenerateSpec {
 
     public static void main(String[] args) throws Exception {
         List<String> moduleFilters = new ArrayList<>();
+        boolean testsOnly = false;
         for (int i = 0; i < args.length; i++) {
-            if ("--module".equals(args[i]) && i + 1 < args.length) {
+            if ("--tests".equals(args[i])) {
+                testsOnly = true;
+            } else if ("--module".equals(args[i]) && i + 1 < args.length) {
                 moduleFilters.add(args[++i]);
             } else {
-                System.err.println("Usage: hydra.RegenerateSpec [--module <namespace>]...");
+                System.err.println("Usage: hydra.RegenerateSpec [--tests] [--module <namespace>]...");
                 System.exit(1);
             }
         }
@@ -106,7 +121,7 @@ public class RegenerateSpec {
         for (Map.Entry<String, List<String>> entry : PAGE_MODULES.entrySet()) {
             String page = entry.getKey();
             List<String> namespaces = entry.getValue();
-            if (!moduleFilters.isEmpty() && !containsAny(namespaces, moduleFilters)) {
+            if (testsOnly || (!moduleFilters.isEmpty() && !containsAny(namespaces, moduleFilters))) {
                 continue;
             }
 
@@ -131,6 +146,86 @@ public class RegenerateSpec {
             System.err.println("Wrote " + written + " page: " + page);
         }
 
+        // tests/ -- one page per kernel test module, generated from its allTests definition (#891).
+        String kernelTestDir = worktreeRoot
+                + File.separator + "dist" + File.separator + "json"
+                + File.separator + "hydra-kernel" + File.separator + "src"
+                + File.separator + "test" + File.separator + "json";
+        List<ModuleName> testNs = Generation.readManifestField(kernelMainDir, "testModules");
+        List<Module> documentedTestMods = new ArrayList<>();
+        java.util.Set<String> writtenTestPages = new java.util.HashSet<>();
+        boolean allTestModulesSelected = moduleFilters.isEmpty();
+        if (!allTestModulesSelected) {
+            allTestModulesSelected = true;
+            for (ModuleName tns : testNs) {
+                allTestModulesSelected &= moduleFilters.contains(tns.value);
+            }
+        }
+        for (ModuleName tns : testNs) {
+            if (!moduleFilters.isEmpty() && !moduleFilters.contains(tns.value)) {
+                continue;
+            }
+            List<Module> testMods = Generation.loadModulesFromJson(
+                    kernelTestDir, schemaMap, Arrays.asList(tns));
+            // Helper modules (testGraph, testTerms, ...) define no allTests group: nothing to document.
+            if (!hasAllTests(testMods.get(0))) {
+                System.err.println("Skipped (no allTests): " + tns.value);
+                continue;
+            }
+            documentedTestMods.add(testMods.get(0));
+            Document testDoc = orFail(hydra.core.Testdoc.generateTestDoc(testMods.get(0)), tns.value);
+            String suffix = tns.value.replaceFirst("^hydra\\.core\\.test\\.", "");
+            for (Map.Entry<String, String> part : renderTestPage(suffix, testDoc).entrySet()) {
+                java.nio.file.Path outPath = Paths.get(worktreeRoot, "docs", "specification", "tests", part.getKey());
+                Files.createDirectories(outPath.getParent());
+                try (PrintWriter pw = new PrintWriter(outPath.toFile())) {
+                    pw.print(part.getValue());
+                }
+                writtenTestPages.add(part.getKey());
+                written++;
+                System.err.println("Wrote " + written + " page: tests/" + part.getKey());
+            }
+        }
+
+        // The index lists every documented test module, so it is only written when all of them were processed.
+        if (allTestModulesSelected && !documentedTestMods.isEmpty()) {
+            String rendered = renderPage(Arrays.asList(orFail(hydra.core.Testdoc.generateTestIndex(documentedTestMods), "tests/index.md")));
+            java.nio.file.Path outPath = Paths.get(worktreeRoot, "docs", "specification", "tests", "index.md");
+            Files.createDirectories(outPath.getParent());
+            try (PrintWriter pw = new PrintWriter(outPath.toFile())) {
+                pw.print(rendered);
+            }
+            writtenTestPages.add("index.md");
+            written++;
+            System.err.println("Wrote " + written + " page: tests/index.md");
+            // A full run owns the whole tests/ directory: drop pages of modules that no longer have a test group.
+            java.nio.file.Path testsDir = Paths.get(worktreeRoot, "docs", "specification", "tests");
+            List<java.nio.file.Path> existing = new ArrayList<>();
+            try (java.util.stream.Stream<java.nio.file.Path> all = Files.walk(testsDir)) {
+                all.filter(f -> Files.isRegularFile(f) && f.getFileName().toString().endsWith(".md")).forEach(existing::add);
+            }
+            for (java.nio.file.Path f : existing) {
+                String rel = testsDir.relativize(f).toString().replace(File.separatorChar, '/');
+                if (!writtenTestPages.contains(rel)) {
+                    Files.delete(f);
+                    System.err.println("Removed stale page: tests/" + rel);
+                }
+            }
+            // Drop part directories left empty by the removals (a module that is no longer split).
+            try (java.util.stream.Stream<java.nio.file.Path> dirs = Files.walk(testsDir)) {
+                List<java.nio.file.Path> sub = new ArrayList<>();
+                dirs.filter(d -> Files.isDirectory(d) && !d.equals(testsDir)).forEach(sub::add);
+                sub.sort((a, b) -> b.getNameCount() - a.getNameCount());
+                for (java.nio.file.Path d : sub) {
+                    try (java.util.stream.Stream<java.nio.file.Path> kids = Files.list(d)) {
+                        if (!kids.findAny().isPresent()) {
+                            Files.delete(d);
+                        }
+                    }
+                }
+            }
+        }
+
         if (written == 0) {
             System.err.println("ERROR: no pages matched the given --module filter(s): " + moduleFilters);
             System.exit(2);
@@ -153,6 +248,132 @@ public class RegenerateSpec {
         }
         sb.append("\n");
         return sb.toString();
+    }
+
+    /**
+     * Renders one test page, as a map of file name (relative to tests/) to content. A page over
+     * TEST_PAGE_SPLIT_THRESHOLD_BYTES is split: each group nested directly under a top-level group becomes its own
+     * page under tests/<suffix>/, and the module page keeps the preface and a list of links to the parts.
+     */
+    private static Map<String, String> renderTestPage(String suffix, Document doc) {
+        Map<String, String> out = new LinkedHashMap<>();
+        String whole = renderPage(Arrays.asList(doc));
+        if (whole.getBytes(java.nio.charset.StandardCharsets.UTF_8).length <= TEST_PAGE_SPLIT_THRESHOLD_BYTES) {
+            out.put(suffix + ".md", whole);
+            return out;
+        }
+        List<hydra.core.markdown.Block> preface = new ArrayList<>();
+        List<hydra.core.markdown.Block> indexBlocks = new ArrayList<>();
+        Map<String, String> parts = new LinkedHashMap<>();
+        Set<String> usedSlugs = new LinkedHashSet<>();
+        for (hydra.core.markdown.Block b : doc.content) {
+            if (!(b instanceof hydra.core.markdown.Block.Section)) {
+                preface.add(b);
+            }
+        }
+        indexBlocks.addAll(preface);
+        for (hydra.core.markdown.Block b : doc.content) {
+            if (!(b instanceof hydra.core.markdown.Block.Section)) {
+                continue;
+            }
+            hydra.core.markdown.Section group = ((hydra.core.markdown.Block.Section) b).value;
+            List<hydra.core.markdown.Block> own = new ArrayList<>();
+            List<hydra.core.markdown.Section> kids = new ArrayList<>();
+            for (hydra.core.markdown.Block c : group.content) {
+                if (c instanceof hydra.core.markdown.Block.Section) {
+                    kids.add(((hydra.core.markdown.Block.Section) c).value);
+                } else {
+                    own.add(c);
+                }
+            }
+            if (kids.isEmpty()) {
+                indexBlocks.add(b);
+                continue;
+            }
+            List<hydra.core.markdown.ListItem> items = new ArrayList<>();
+            for (hydra.core.markdown.Section kid : kids) {
+                String title = headingText(kid.heading);
+                String slug = uniqueSlug(title, usedSlugs);
+                String file = suffix + "/" + slug + ".md";
+                List<hydra.core.markdown.Block> partBlocks = new ArrayList<>();
+                partBlocks.add(paragraphOf(
+                        new hydra.core.markdown.Inline.Text("Part of "),
+                        new hydra.core.markdown.Inline.Link(new hydra.core.markdown.Link(
+                                Arrays.<hydra.core.markdown.Inline>asList(new hydra.core.markdown.Inline.Text(doc.title)),
+                                "../" + suffix + ".md")),
+                        new hydra.core.markdown.Inline.Text(".")));
+                partBlocks.addAll(preface);
+                partBlocks.add(new hydra.core.markdown.Block.Section(kid));
+                parts.put(file, renderPage(Arrays.asList(new Document(doc.title + " / " + title, partBlocks))));
+                items.add(new hydra.core.markdown.ListItem(Arrays.<hydra.core.markdown.Block>asList(paragraphOf(
+                        new hydra.core.markdown.Inline.Link(new hydra.core.markdown.Link(
+                                Arrays.<hydra.core.markdown.Inline>asList(new hydra.core.markdown.Inline.Text(title)),
+                                file))))));
+            }
+            List<hydra.core.markdown.Block> groupBlocks = new ArrayList<>(own);
+            groupBlocks.add(new hydra.core.markdown.Block.List(new hydra.core.markdown.List(false, items)));
+            indexBlocks.add(new hydra.core.markdown.Block.Section(
+                    new hydra.core.markdown.Section(group.heading, groupBlocks, group.anchor)));
+        }
+        if (parts.isEmpty()) {
+            System.err.println("WARNING: tests/" + suffix + ".md exceeds " + TEST_PAGE_SPLIT_THRESHOLD_BYTES
+                    + " bytes but has no nested groups to split on; writing it whole.");
+            out.put(suffix + ".md", whole);
+            return out;
+        }
+        out.put(suffix + ".md", renderPage(Arrays.asList(new Document(doc.title, indexBlocks))));
+        out.putAll(parts);
+        return out;
+    }
+
+    private static hydra.core.markdown.Block paragraphOf(hydra.core.markdown.Inline... inlines) {
+        return new hydra.core.markdown.Block.Paragraph(new hydra.core.markdown.Paragraph(
+                Arrays.asList(inlines), hydra.core.overlay.java.util.Optional.<String>none()));
+    }
+
+    private static String headingText(hydra.core.markdown.Heading h) {
+        StringBuilder sb = new StringBuilder();
+        for (hydra.core.markdown.Inline i : h.content) {
+            if (i instanceof hydra.core.markdown.Inline.Text) {
+                sb.append(((hydra.core.markdown.Inline.Text) i).value);
+            } else if (i instanceof hydra.core.markdown.Inline.Code) {
+                sb.append(((hydra.core.markdown.Inline.Code) i).value);
+            }
+        }
+        return sb.toString();
+    }
+
+    /** A file-name-safe, unique slug for a group title. */
+    private static String uniqueSlug(String title, Set<String> used) {
+        String base = title.replaceAll("[^A-Za-z0-9]+", "-").replaceAll("^-+|-+$", "");
+        if (base.isEmpty()) {
+            base = "group";
+        }
+        String slug = base;
+        for (int n = 2; !used.add(slug); n++) {
+            slug = base + "-" + n;
+        }
+        return slug;
+    }
+
+    /** The Right value of a result of hydra.core.testdoc, or an exception naming what could not be rendered. */
+    private static <R> R orFail(hydra.core.overlay.java.util.Either<String, R> result, String what) {
+        if (result instanceof hydra.core.overlay.java.util.Either.Left) {
+            throw new IllegalStateException("Cannot render " + what + ": "
+                    + ((hydra.core.overlay.java.util.Either.Left<String, R>) result).value);
+        }
+        return ((hydra.core.overlay.java.util.Either.Right<String, R>) result).value;
+    }
+
+    private static boolean hasAllTests(Module mod) {
+        String allTests = mod.name.value + ".allTests";
+        for (hydra.core.packaging.Definition d : mod.definitions) {
+            if (d instanceof hydra.core.packaging.Definition.Term
+                    && ((hydra.core.packaging.Definition.Term) d).value.name.value.equals(allTests)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean containsAny(List<String> namespaces, List<String> filters) {

@@ -847,6 +847,17 @@ jobs:
           path: dist/java/
       - working-directory: heads/java
         run: ./gradlew :hydra-java:test
+      # #891: the spec's test-case pages are generated from the kernel's .hydra test modules. Regenerate them
+      # (Java host, against the dist/java just downloaded) and fail if the committed pages are stale, missing, or
+      # have extra files; `git status` rather than `git diff` so that untracked new pages count too.
+      - name: Check generated test spec pages are up to date (#891)
+        run: |
+          ./bin/regenerate-spec.sh --tests
+          if [ -n "$(git status --porcelain -- docs/specification/tests)" ]; then
+            echo "docs/specification/tests is out of date with the kernel test modules. Run bin/regenerate-spec.sh --tests and commit." >&2
+            git status --porcelain -- docs/specification/tests >&2
+            exit 1
+          fi
       # Self-containment gate: publish the per-package jars to a temp Maven repo
       # and resolve them from an offline consumer, so a published artifact that
       # is missing classes its API needs (or whose POM references a sibling not

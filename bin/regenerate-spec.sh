@@ -11,11 +11,14 @@ set -euo pipefail
 # is the thin Java driver + I/O shell around it, invoking hydra.RegenerateSpec.
 #
 # Usage:
-#   ./bin/regenerate-spec.sh [--module <name>]...
+#   ./bin/regenerate-spec.sh [--tests] [--module <name>]...
 #
 # With no --module flags, regenerates every kernel module that has a
 # committed page under docs/specification/{primitives,types}/ (the page-name
 # mapping is config-driven inside hydra.RegenerateSpec, not this script).
+# --tests regenerates only docs/specification/tests/ (one page per kernel test module plus index.md,
+# generated from the .hydra test modules; #891). CI runs it and fails if the committed pages differ.
+#
 # One or more --module flags scope regeneration to specific kernel modules
 # (e.g. --module hydra.core.lib.lists), for iterating on a single page.
 #
@@ -35,7 +38,8 @@ MODULE_ARGS=()
 while [ $# -gt 0 ]; do
     case "$1" in
         --module) MODULE_ARGS+=(--module "$2"); shift 2 ;;
-        *) echo "Usage: $0 [--module <name>]..." >&2; exit 1 ;;
+        --tests) MODULE_ARGS+=(--tests); shift ;;
+        *) echo "Usage: $0 [--tests] [--module <name>]..." >&2; exit 1 ;;
     esac
 done
 
