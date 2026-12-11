@@ -65,8 +65,13 @@ term bq = lists.map (Length/) xs, Foo/`type` v
 #                           ^ source.hydra
 #                                     ^^^^^^ variable.other.member.hydra
 term cw : ∀x, y. x -> y -> boolean where equality x, ordering y = f
-#                                                    ^^^^^^^^ variable.other.hydra
 #                                  ^^^^^ keyword.control.hydra
+#                                        ^^^^^^^^ support.class.hydra
+#                                                 ^ variable.parameter.type.hydra
+#                                                  ^ punctuation.separator.constraint.hydra
+#                                                    ^^^^^^^^ support.class.hydra
+#                                                             ^ variable.parameter.type.hydra
+#                                                               ^ keyword.operator.equals.hydra
 term uw = Length/ len
 #         ^^^^^^ entity.name.type.nominal.hydra
 #               ^ punctuation.definition.projection.hydra
@@ -118,3 +123,29 @@ term rv = λd. case Definition d {
   primitive pd = 2}
 # ^^^^^^^^^ variable.other.member.hydra
 #           ^^ variable.parameter.hydra
+
+# 0.18.2: annotation maps on parameters, and the syntax-version marker.
+primitive len : (s: string @{minLength = 1:int32}) -> int32
+#                          ^ keyword.operator.annotation.hydra
+#                           ^ punctuation.definition.annotation.begin.hydra
+#                            ^^^^^^^^^ variable.other.member.hydra
+#                                               ^ punctuation.definition.annotation.end.hydra
+primitive div : ∀x. (x: x) -> (y: x) -> optional x where integral x
+#                                                        ^^^^^^^^ support.class.hydra
+#                                                                 ^ variable.parameter.type.hydra
+
+# 0.18.2 juxtaposed type arguments, and non-finite literals after a comma.
+primitive union : ∀k, v. (m1: map k v) -> (xs: list (list v)) -> either string v where ordering k
+#                             ^^^ support.type.hydra
+#                                 ^ entity.name.type.hydra
+#                                   ^ entity.name.type.hydra
+#                                              ^^^^ support.type.hydra
+#                                                                       ^^^^^^ support.type.hydra
+#                                                                              ^ entity.name.type.hydra
+term nf = [1.0:float64, NaN:float64, Infinity:float32]
+#                       ^^^ constant.numeric.float.hydra
+#                                    ^^^^^^^^ constant.numeric.float.hydra
+term mm = λt. case Type t {map mt = mt, list lt = lt}
+#                          ^^^ variable.other.member.hydra
+#                              ^^ variable.parameter.hydra
+#                                       ^^^^ variable.other.member.hydra

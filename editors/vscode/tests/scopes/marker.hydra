@@ -1,0 +1,9 @@
+# SYNTAX TEST "source.hydra" "the 0.18.2 syntax-version marker"
+# hydra-syntax: 2
+# <- punctuation.definition.comment.hydra
+# ^^^^^^^^^^^^ keyword.other.directive.hydra
+#             ^ punctuation.separator.key-value.hydra
+#               ^ constant.numeric.integer.hydra
+#^^^^^^^^^^^^^^^^ meta.directive.syntax-version.hydra
+# An ordinary comment that mentions hydra-syntax: 2 is not the marker.
+# ^^^^^^^^^^^^^ comment.line.number-sign.hydra - meta.directive.syntax-version.hydra

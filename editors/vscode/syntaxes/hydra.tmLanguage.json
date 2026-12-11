@@ -21,12 +21,15 @@
         { "include": "#strings" },
         { "include": "#literals" },
         { "include": "#backtick-name" },
+        { "include": "#annotation-block" },
         { "include": "#binder-head" },
         { "include": "#type-application-ascii" },
         { "include": "#type-brackets" },
         { "include": "#projection-path" },
+        { "include": "#where-constraints" },
         { "include": "#case-branch" },
         { "include": "#field-name-leading" },
+        { "include": "#type-juxtaposed-args" },
         { "include": "#keywords-reserved" },
         { "include": "#field-name" },
         { "include": "#operators-unicode" },
@@ -94,6 +97,17 @@
 
     "comments": {
       "patterns": [
+        {
+          "comment": "The syntax-version marker '# hydra-syntax: 2' (0.18.2, #857): a line comment the parser reads, so its key and version are picked out.",
+          "match": "^(#)\\s*(hydra-syntax)\\s*(:)\\s*([0-9]+)\\s*$",
+          "name": "comment.line.number-sign.hydra meta.directive.syntax-version.hydra",
+          "captures": {
+            "1": { "name": "punctuation.definition.comment.hydra" },
+            "2": { "name": "keyword.other.directive.hydra" },
+            "3": { "name": "punctuation.separator.key-value.hydra" },
+            "4": { "name": "constant.numeric.integer.hydra" }
+          }
+        },
         {
           "comment": "Doc comment (§6.2): '## ...' or a bare '##' separator line. Structured EntityMetadata, distinct from the whitespace-class '#' line comment. Must precede the plain-comment rule so '##' is not eaten as '#'.",
           "name": "comment.block.documentation.hydra",
@@ -394,6 +408,38 @@
       ]
     },
 
+    "where-constraints": {
+      "comment": "A class-constraint list after 'where' in a primitive signature (0.18.2, #857 R11): 'where ordering k, equality v = …'. Each constraint is a class name and a type variable. The region ends before the definition's '=' or at the end of the line.",
+      "begin": "\\b(where)\\b(?=\\s+[A-Za-z_])",
+      "end": "(?=\\s*=(?![=>]))|(?=\\s*[)\\]}])|$",
+      "beginCaptures": { "1": { "name": "keyword.control.hydra" } },
+      "patterns": [
+        {
+          "match": "\\b((?:[A-Za-z_][A-Za-z0-9_]*\\.)*[A-Za-z_][A-Za-z0-9_]*)\\s+([a-z_][A-Za-z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "support.class.hydra" },
+            "2": { "name": "variable.parameter.type.hydra" }
+          }
+        },
+        { "match": ",", "name": "punctuation.separator.constraint.hydra" }
+      ]
+    },
+    "annotation-block": {
+      "comment": "An annotation map '@{key = value, …}' on a parameter, result or term (0.18.2). The keys are members (via the field-name rules) and the braces are punctuation.",
+      "begin": "(@)(\\{)",
+      "end": "\\}",
+      "beginCaptures": {
+        "1": { "name": "keyword.operator.annotation.hydra" },
+        "2": { "name": "punctuation.definition.annotation.begin.hydra" }
+      },
+      "endCaptures": { "0": { "name": "punctuation.definition.annotation.end.hydra" } },
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#sugar-field-value" },
+        { "include": "#balanced-groups" },
+        { "include": "#expression" }
+      ]
+    },
     "case-branch": {
       "comment": "#857 R3/R4: a match branch with a binder, 'variant x = body' inside 'case T x { … }'. The variant is a member, the binder a parameter. A reserved word is allowed as the variant (R1: field positions need no backticks), so an indented 'type td = …' or 'forall ft = …' is a branch. Definitions start in column 0.",
       "match": "(?:^(?=\\s)|(?<=[{,(]))\\s*\\b(?!(?:in|case|import|module|where|equality|ordering|numeric)\\b)([A-Za-z_][A-Za-z0-9_]*)\\s+([A-Za-z_][A-Za-z0-9_]*)(?=\\s*=(?![=>]))",
@@ -527,9 +573,30 @@
       ]
     },
 
+    "type-juxtaposed-args": {
+      "comment": "0.18.2 juxtaposed type constructors (#857): 'list v', 'map k v', 'either e a', 'optional T'. A name argument of a type keyword is a type, as it was inside the old '<…>'. Type keywords keep #keywords-reserved; a parenthesised argument is scoped as usual. A name followed by '=' or ':' is a field or branch, never an argument.",
+      "patterns": [
+        {
+          "match": "(?<![.\\w`])\\b(map|either)\\s+(?:(?!(?:bigint|binary|boolean|decimal|effect|either|float32|float64|forall|int8|int16|int32|int64|list|map|optional|record|set|string|uint8|uint16|uint32|uint64|union|unit|void|wrap|where|in|let|lazy|case)\\b)((?:[A-Za-z_][A-Za-z0-9_]*\\.)*[A-Za-z_][A-Za-z0-9_]*)|(bigint|binary|boolean|decimal|effect|either|float32|float64|forall|int8|int16|int32|int64|list|map|optional|record|set|string|uint8|uint16|uint32|uint64|union|unit|void|wrap))\\s+(?!(?:bigint|binary|boolean|decimal|effect|either|float32|float64|forall|int8|int16|int32|int64|list|map|optional|record|set|string|uint8|uint16|uint32|uint64|union|unit|void|wrap|where|in|let|lazy|case)\\b)((?:[A-Za-z_][A-Za-z0-9_]*\\.)*[A-Za-z_][A-Za-z0-9_]*)\\b(?!\\s*(?:=(?![=>])|:(?!=)))",
+          "captures": {
+            "1": { "name": "support.type.hydra" },
+            "2": { "name": "entity.name.type.hydra" },
+            "3": { "name": "support.type.hydra" },
+            "4": { "name": "entity.name.type.hydra" }
+          }
+        },
+        {
+          "match": "(?<![.\\w`])\\b(list|set|optional|effect|map|either)\\s+(?!(?:bigint|binary|boolean|decimal|effect|either|float32|float64|forall|int8|int16|int32|int64|list|map|optional|record|set|string|uint8|uint16|uint32|uint64|union|unit|void|wrap|where|in|let|lazy|case)\\b)((?:[A-Za-z_][A-Za-z0-9_]*\\.)*[A-Za-z_][A-Za-z0-9_]*)\\b(?!\\s*(?:=(?![=>])|:(?!=)))",
+          "captures": {
+            "1": { "name": "support.type.hydra" },
+            "2": { "name": "entity.name.type.hydra" }
+          }
+        }
+      ]
+    },
     "field-name-leading": {
       "comment": "#857 R1: a field name in field position (after '{', ',' or '(' or at the start of a line) needs no backticks even when it is a reserved word ('left = …', 'type: Type', '(e: effect x)'). Runs before #keywords-reserved; anywhere else a reserved word stays a keyword, so ': boolean = …' is unaffected.",
-      "match": "(?:^|(?<=[{,(]))\\s*\\b(?!_\\b)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*(?::(?!=)|=(?![=>])))",
+      "match": "(?:^|(?<=[{,(]))\\s*\\b(?!(?:_|NaN|Infinity)\\b)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*(?::(?!=)|=(?![=>])))",
       "captures": { "1": { "name": "variable.other.member.hydra" } }
     },
 
@@ -538,7 +605,7 @@
       "patterns": [
         {
           "comment": "Field/variant name before ':' (type field) — e.g. 'brackets: Brackets', 'name: string'.",
-          "match": "\\b(?!_\\b)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*:(?!=))",
+          "match": "\\b(?!(?:_|NaN|Infinity)\\b)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*:(?!=))",
           "name": "variable.other.member.hydra"
         },
         {
