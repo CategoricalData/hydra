@@ -145,11 +145,11 @@ term testCaseSection =
             (λprovisions. eithers.bind
               (testFieldRequired "case" fs)
               (λcaseTerm. eithers.bind
-                (case Term (deannotateTerm caseTerm) {
+                (case Term (deannotateAndDetypeTerm caseTerm) {
                   inject i = right (Field/term (Injection/field i)),
                   _ = left (strings.concat2 "expected a TestCase injection, found " (`term` caseTerm))})
                 (λpayload. eithers.bind
-                  (testRecordFields (deannotateTerm payload))
+                  (testRecordFields (deannotateAndDetypeTerm payload))
                   (λpfs. eithers.bind
                     (eithers.bind (testFieldRequired "actual" pfs) testThunkBody)
                     (λactualBody. eithers.bind
@@ -288,7 +288,7 @@ term testIsGroupReference =
 
 ## The elements of a list term, or an error if the term is not a list
 term testListElements =
-  λt. case Term (deannotateTerm t) {
+  λt. case Term (deannotateAndDetypeTerm t) {
     list ts = right ts,
     _ = left (strings.concat2 "expected a list term, found " (`term` t))}
 
@@ -301,7 +301,7 @@ term testModuleDefs =
     (lists.concat
       (lists.map
         (λd. case Definition d {
-            term td = [(Name/ (TermDefinition/name td), deannotateTerm (TermDefinition/body td))],
+            term td = [(Name/ (TermDefinition/name td), deannotateAndDetypeTerm (TermDefinition/body td))],
             _ = []})
         (Module/definitions mod)))
 
@@ -316,30 +316,30 @@ term testModuleStats =
 
 ## The string value of an optional string term, if present; an error if the term is not an optional string
 term testOptionalString =
-  λt. case Term (deannotateTerm t) {
+  λt. case Term (deannotateAndDetypeTerm t) {
     optional m = optionals.match m (right none) (λx. eithers.map (λs. given s) (testString x)),
     _ = left (strings.concat2 "expected an optional string term, found " (`term` t))}
 
 ## A required optional-string-valued field
 term testOptionalStringField = λname, fs. eithers.bind (testFieldRequired name fs) testOptionalString
 
-## The named fields of a record term, keyed by field name, or an error if the term is not a record
+## The named fields of a record term, keyed by field name, or an error if the term is not a record. Annotations, type applications and type lambdas around the term are stripped first, as the parsed test modules carry them (e.g. an optional none wrapped as none<string>)
 term testRecordFields =
-  λt. case Term t {
+  λt. case Term (deannotateAndDetypeTerm t) {
     record r = right (maps.fromList (lists.map (λf. (Name/ (Field/name f), Field/term f)) (Record/fields r))),
     _ = left (strings.concat2 "expected a record term, found " (`term` t))}
 
 ## Resolve a reference to a definition of the test module, stripping annotations; a reference that is not a definition of the module is returned unchanged
 term testResolve =
   λdefs, t.
-    let t1 := deannotateTerm t
+    let t1 := deannotateAndDetypeTerm t
     in case Term t1 {
       variable n = optionals.withDefault t1 (maps.lookup (Name/ n) defs),
       _ = t1}
 
 ## The string value of a string literal term, or an error if the term is not one
 term testString =
-  λt. case Term (deannotateTerm t) {
+  λt. case Term (deannotateAndDetypeTerm t) {
     literal l = case Literal l {
       string s = right s,
       _ = left (strings.concat2 "expected a string literal, found " (`term` t))},
@@ -350,6 +350,6 @@ term testStringField = λname, fs. eithers.bind (testFieldRequired name fs) test
 
 ## The body of a thunk (a lambda over unit), or an error if the term is not a lambda
 term testThunkBody =
-  λt. case Term (deannotateTerm t) {
+  λt. case Term (deannotateAndDetypeTerm t) {
     lambda l = right (Lambda/body l),
     _ = left (strings.concat2 "expected a thunk (a lambda), found " (`term` t))}
