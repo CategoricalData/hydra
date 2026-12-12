@@ -70,16 +70,16 @@ isExpectedLibraryGroup :: TypedTerm TestGroup
 isExpectedLibraryGroup = subgroup "isExpectedLibrary" [
     universalCase "a registered sub (chars)"
       (showBool (BuildLibraries.isExpectedLibrary @@ Phantoms.string "chars"))
-      (showBool Phantoms.true),
+      (Phantoms.string "true"),
     universalCase "a registered effectful sub (hashing)"
       (showBool (BuildLibraries.isExpectedLibrary @@ Phantoms.string "hashing"))
-      (showBool Phantoms.true),
+      (Phantoms.string "true"),
     universalCase "an unregistered sub (defaults is deliberately excluded)"
       (showBool (BuildLibraries.isExpectedLibrary @@ Phantoms.string "defaults"))
-      (showBool Phantoms.false),
+      (Phantoms.string "false"),
     universalCase "a made-up sub"
       (showBool (BuildLibraries.isExpectedLibrary @@ Phantoms.string "notasub"))
-      (showBool Phantoms.false),
+      (Phantoms.string "false"),
     universalCase "the empty string"
       (showBool (BuildLibraries.isExpectedLibrary @@ Phantoms.string ""))
-      (showBool Phantoms.false)]
+      (Phantoms.string "false")]

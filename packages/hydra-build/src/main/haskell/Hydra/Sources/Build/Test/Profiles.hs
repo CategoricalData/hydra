@@ -131,16 +131,16 @@ moduleNameMatchesGroup :: TypedTerm TestGroup
 moduleNameMatchesGroup = subgroup "moduleNameMatches" [
     universalCase "prefix pattern matches a submodule"
       (showBool (Profiles.moduleNameMatches @@ Phantoms.string "a.b.lib.*" @@ modName "a.b.lib.one"))
-      (showBool Phantoms.true),
+      (Phantoms.string "true"),
     universalCase "prefix pattern does not match a sibling with the same leading characters"
       (showBool (Profiles.moduleNameMatches @@ Phantoms.string "a.b.lib.*" @@ modName "a.b.library"))
-      (showBool Phantoms.false),
+      (Phantoms.string "false"),
     universalCase "exact pattern matches itself"
       (showBool (Profiles.moduleNameMatches @@ Phantoms.string "a.b.model" @@ modName "a.b.model"))
-      (showBool Phantoms.true),
+      (Phantoms.string "true"),
     universalCase "exact pattern does not match a submodule"
       (showBool (Profiles.moduleNameMatches @@ Phantoms.string "a.b.model" @@ modName "a.b.model.x"))
-      (showBool Phantoms.false)]
+      (Phantoms.string "false")]
 
 partitionScannedModulesGroup :: TypedTerm TestGroup
 partitionScannedModulesGroup = subgroup "partitionScannedModules" [
