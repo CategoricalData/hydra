@@ -414,6 +414,16 @@ jobs:
           path: ~/.stack
           key: stack-${{ hashFiles('heads/haskell/stack.yaml', 'heads/haskell/package.yaml') }}
           restore-keys: stack-
+      # The on-demand regeneration compiles the target driver against the published hydra-* jars too; without a
+      # cache, Maven Central's rate limit (HTTP 429) fails it when runs overlap (run 48864659267). Same key as the
+      # other jobs, so it restores the jars they already fetched.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('heads/java/target-driver/build.gradle') }}
+          restore-keys: gradle-
       - name: Download dist/ built by Haskell job
         uses: actions/download-artifact@v4
         with:
