@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# Identity guard for textual sources (#837): regenerate hydra-kernel's dist/json from the .hydra sources into a
+# Identity guard for textual sources (#837): regenerate a package's dist/json from the .hydra sources into a
 # SCRATCH dist root with update-json-main (the bounded-memory per-package pipeline) and diff the result against
 # the real dist/json. Passes iff there is no difference.
 #
 # Usage (run under bin/with-stack-slot.sh; needs a built update-json-main):
-#   bin/verify-hydra-sources.sh [--flip | --dsl] [--keep] [--heap 10g] [--min-mb 14000]
-# --flip  temporarily sets "textualSources": "all" in packages/hydra-kernel/package.json for the run (restored on
+#   bin/verify-hydra-sources.sh [--package NAME] [--flip | --dsl] [--keep] [--heap 10g] [--min-mb 14000]
+# --package  which packages/<NAME>/package.json to check (default hydra-kernel, for backward compatibility).
+#            update-json-main always regenerates every package in the universe; this only scopes which package's
+#            dist/json/<NAME>/ subtree is flipped/compared.
+# --flip  temporarily sets "textualSources": "all" in packages/<NAME>/package.json for the run (restored on
 #         exit); without it the package.json flag decides.
 # --dsl   the OTHER direction of the dual-edit check: temporarily removes the "textualSources" fields so Phase 1
 #         regenerates from the Haskell DSL modules, and diffs that against the committed dist/json (which came from
@@ -19,14 +22,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PKG_JSON="$ROOT/packages/hydra-kernel/package.json"
-if ! grep -q '"textualSources"' "$PKG_JSON"; then
-  echo "verify-hydra-sources: $PKG_JSON is missing textualSources — a previous --flip/--dsl run" >&2
-  echo "verify-hydra-sources: was interrupted before its cleanup trap could restore it. Fix:" >&2
-  echo "verify-hydra-sources:   git checkout -- packages/hydra-kernel/package.json" >&2
-  echo "verify-hydra-sources: then re-run." >&2
-  exit 2
-fi
+PACKAGE=hydra-kernel
 HEAP=10g
 MIN_MB=7000
 FLIP=0
@@ -34,6 +30,7 @@ DSL=0
 KEEP=0
 while [ $# -gt 0 ]; do
   case "$1" in
+    --package) PACKAGE="$2"; shift ;;
     --flip) FLIP=1 ;;
     --dsl) DSL=1 ;;
     --keep) KEEP=1 ;;
@@ -43,6 +40,18 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+PKG_JSON="$ROOT/packages/$PACKAGE/package.json"
+if [ ! -f "$PKG_JSON" ]; then
+  echo "verify-hydra-sources: no such package: $PKG_JSON" >&2
+  exit 2
+fi
+if ! grep -q '"textualSources"' "$PKG_JSON"; then
+  echo "verify-hydra-sources: $PKG_JSON is missing textualSources — a previous --flip/--dsl run" >&2
+  echo "verify-hydra-sources: was interrupted before its cleanup trap could restore it. Fix:" >&2
+  echo "verify-hydra-sources:   git checkout -- packages/$PACKAGE/package.json" >&2
+  echo "verify-hydra-sources: then re-run." >&2
+  exit 2
+fi
 
 AVAIL_MB=$(free -m | awk '/^Mem:/ {print $7}')
 if [ "$AVAIL_MB" -lt "$MIN_MB" ]; then
@@ -125,17 +134,17 @@ if [ -n "$STRAY" ]; then
   exit 3
 fi
 
-echo "verify-hydra-sources: comparing hydra-kernel JSON ..."
+echo "verify-hydra-sources: comparing $PACKAGE JSON ..."
 RC=0
 # --dsl compares structurally so .hydra-only definitions are tolerated; --flip/default stay byte-identical.
 same_tree() {
   if [ "$DSL" = 1 ]; then python3 "$ROOT/bin/compare-dist-json-dsl.py" "$1" "$2"; else diff -r -q "$1" "$2"; fi
 }
-if same_tree "$ROOT/dist/json/hydra-kernel/src/main/json" "$SCRATCH/json/hydra-kernel/src/main/json"; then
+if same_tree "$ROOT/dist/json/$PACKAGE/src/main/json" "$SCRATCH/json/$PACKAGE/src/main/json"; then
   if [ "$DSL" = 1 ]; then echo "verify-hydra-sources: main modules OK (no drift from the DSL twins)"; else echo "verify-hydra-sources: main modules OK (byte-identical to dist/json)"; fi
 else
   echo "verify-hydra-sources: FAILED: main modules differ (see above)" >&2
-  report_diffs "$ROOT/dist/json/hydra-kernel/src/main/json" "$SCRATCH/json/hydra-kernel/src/main/json"
+  report_diffs "$ROOT/dist/json/$PACKAGE/src/main/json" "$SCRATCH/json/$PACKAGE/src/main/json"
   RC=1
 fi
 
@@ -147,11 +156,13 @@ if [ -n "$STRAY" ]; then
   echo "$STRAY" >&2
   exit 3
 fi
-if same_tree "$ROOT/dist/json/hydra-kernel/src/test/json" "$SCRATCH/json/hydra-kernel/src/test/json"; then
+if [ ! -d "$ROOT/dist/json/$PACKAGE/src/test/json" ]; then
+  echo "verify-hydra-sources: $PACKAGE has no test modules; skipping test-module comparison"
+elif same_tree "$ROOT/dist/json/$PACKAGE/src/test/json" "$SCRATCH/json/$PACKAGE/src/test/json"; then
   if [ "$DSL" = 1 ]; then echo "verify-hydra-sources: test modules OK (no drift from the DSL twins)"; else echo "verify-hydra-sources: test modules OK (byte-identical to dist/json)"; fi
 else
   echo "verify-hydra-sources: FAILED: test modules differ (see above)" >&2
-  report_diffs "$ROOT/dist/json/hydra-kernel/src/test/json" "$SCRATCH/json/hydra-kernel/src/test/json"
+  report_diffs "$ROOT/dist/json/$PACKAGE/src/test/json" "$SCRATCH/json/$PACKAGE/src/test/json"
   RC=1
 fi
 if [ "$RC" = 0 ]; then
