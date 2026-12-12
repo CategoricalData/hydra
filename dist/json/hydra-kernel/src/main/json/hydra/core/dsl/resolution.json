@@ -19,6 +19,7 @@
     {"module": "hydra.core.lib.math"},
     {"module": "hydra.core.lib.optionals"},
     {"module": "hydra.core.lib.pairs"},
+    {"module": "hydra.core.lib.sets"},
     {"module": "hydra.core.lib.strings"},
     {"module": "hydra.core.model"},
     {"module": "hydra.core.names"},

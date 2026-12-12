@@ -230,7 +230,8 @@
             "type": {
               "application": {
                 "function": {"variable": "hydra.core.typed.TypedTerm"},
-                "argument": {"optional": {"variable": "hydra.core.model.TypeScheme"}}}}}},
+                "argument": {
+                  "either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"optional": {"variable": "hydra.core.model.TypeScheme"}}}}}}}},
         "body": {
           "annotated": {
             "body": {
@@ -1797,7 +1798,8 @@
             "type": {
               "application": {
                 "function": {"variable": "hydra.core.typed.TypedTerm"},
-                "argument": {"optional": {"variable": "hydra.core.model.Term"}}}}}},
+                "argument": {
+                  "either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"optional": {"variable": "hydra.core.model.Term"}}}}}}}},
         "body": {
           "annotated": {
             "body": {
