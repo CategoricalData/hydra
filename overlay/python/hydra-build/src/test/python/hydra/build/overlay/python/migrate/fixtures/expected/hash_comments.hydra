@@ -1,0 +1,9 @@
+# hydra-syntax: 2
+## Hash comments.
+module test.migrate.hash
+
+# a plain comment before a definition
+## Doc.
+term x = 1:int32
+
+# last

@@ -1,0 +1,7 @@
+# hydra-syntax: 2
+## Forall forms.
+module test.migrate.forall
+
+type Box = ∀a. record{value: a}
+
+term idf : forall a. a → a = λx. x

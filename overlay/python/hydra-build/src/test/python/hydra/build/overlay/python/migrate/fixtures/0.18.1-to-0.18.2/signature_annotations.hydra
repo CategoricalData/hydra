@@ -1,0 +1,5 @@
+# hydra-syntax: 2
+## Signature annotations.
+module test.migrate.sigs
+
+term f : int32@{tag = "x"} → string = λx. "s"

@@ -1,0 +1,10 @@
+# hydra-syntax: 2
+## A module.
+module test.migrate.docs
+
+## Compute something.
+##
+## @comment The second paragraph was a comment in 0.18.1.
+## @comment It spans two lines.
+## @availableSince 0.15
+term thing = 1:int32

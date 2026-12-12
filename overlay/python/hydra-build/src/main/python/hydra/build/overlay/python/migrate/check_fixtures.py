@@ -1,0 +1,36 @@
+"""Acceptance test: for each fixture, the migrated module equals the module the target parses from the migrated text.
+
+Usage: check_fixtures.py FROM_PYTHON TO_PYTHONPATH FIXTURE_DIR...
+Runs the CLI's own pipeline (to_json in the source environment, the JSON migrations, from_json in the target
+environment), reparses the output under the target, and compares the modules (cli.reparses_same).
+"""
+import argparse
+import os
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cli  # noqa: E402
+
+
+def main(from_py, to_path, dirs):
+    args = argparse.Namespace(from_version="0.18.1", to_version="0.18.2", to_path=to_path)
+    tgt = cli.target_cmd(args, None)
+    failed = 0
+    for d in dirs:
+        for name in sorted(n for n in os.listdir(d) if n.endswith(".hydra")):
+            with tempfile.TemporaryDirectory() as tmp:
+                try:
+                    _text, migrated, out, j3 = cli.migrate_text(os.path.join(d, name), args, from_py, tgt, tmp)
+                    ok = cli.reparses_same(tgt, out, j3, migrated, tmp)
+                except RuntimeError as e:
+                    print(f"FAIL {name}: {e}")
+                    failed += 1
+                    continue
+            print(("ok   " if ok else "FAIL ") + name)
+            failed += not ok
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2], sys.argv[3:])

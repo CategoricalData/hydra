@@ -1,0 +1,10 @@
+# hydra-syntax: 2
+## Reserved words as variable names.
+module test.migrate.reserved
+
+import hydra.core.lib.strings as strings
+
+## Binds a variable called kind.
+term describe = λ`kind`. strings.cat2 "kind: " `kind`
+
+term pick = λ`case`, x. `case`
