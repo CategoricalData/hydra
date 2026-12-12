@@ -471,11 +471,6 @@ term termDefinition = λaliases, td.
           body
       in strings.concat
         [headStr, "\n", customIndent doubleSpace (printExpr blockBodyExpr)]) in
-  let withDescDoc := optionals.match
-      mdesc
-      declStr
-      (λd. strings.concat
-          [strings.join "\n" (docCommentLinesOf d), "\n", declStr]) in
   (λwddDesc, wddMeta, wddDecl.
     let wddMerged := optionals.match
         wddDesc
@@ -538,11 +533,6 @@ term typeDefinition = λaliases, td.
       (strings.concat [headStr, " ", typeStr])
       (λc. strings.concat
           [headStr, "\n", customIndent doubleSpace (strings.concat [strings.join "\n" (commentLinesOf c), "\n", typeStr])]) in
-  let withDescDoc := optionals.match
-      mdesc
-      declStr
-      (λd. strings.concat
-          [strings.join "\n" (docCommentLinesOf d), "\n", declStr]) in
   (λwddDesc, wddMeta, wddDecl.
     let wddMerged := optionals.match
         wddDesc

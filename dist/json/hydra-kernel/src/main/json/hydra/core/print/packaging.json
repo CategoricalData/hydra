@@ -4287,176 +4287,142 @@
                                                                                   "application": {"function": {"variable": "hydra.core.serialization.printExpr"}, "argument": {"variable": "blockBodyExpr"}}}}}]}}}}}}},
                                                             "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
                                                         "body": {
-                                                          "let": {
-                                                            "bindings": [
-                                                              {
-                                                                "name": "withDescDoc",
-                                                                "term": {
-                                                                  "application": {
-                                                                    "function": {
-                                                                      "application": {
-                                                                        "function": {
-                                                                          "application": {
-                                                                            "function": {
-                                                                              "typeApplication": {
-                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"literal": "string"}}},
-                                                                                "type": {"literal": "string"}}},
-                                                                            "argument": {"variable": "mdesc"}}},
-                                                                        "argument": {"variable": "declStr"}}},
-                                                                    "argument": {
-                                                                      "lambda": {
-                                                                        "parameter": "d",
-                                                                        "domain": {"literal": "string"},
-                                                                        "body": {
-                                                                          "application": {
-                                                                            "function": {"variable": "hydra.core.lib.strings.concat"},
-                                                                            "argument": {
-                                                                              "list": [
-                                                                                {
-                                                                                  "application": {
-                                                                                    "function": {"application": {"function": {"variable": "hydra.core.lib.strings.join"}, "argument": {"literal": {"string": "\n"}}}},
-                                                                                    "argument": {
-                                                                                      "application": {"function": {"variable": "hydra.core.print.packaging.docCommentLinesOf"}, "argument": {"variable": "d"}}}}},
-                                                                                {"literal": {"string": "\n"}},
-                                                                                {"variable": "declStr"}]}}}}}}},
-                                                                "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
-                                                            "body": {
+                                                          "application": {
+                                                            "function": {
                                                               "application": {
                                                                 "function": {
                                                                   "application": {
                                                                     "function": {
-                                                                      "application": {
-                                                                        "function": {
+                                                                      "lambda": {
+                                                                        "parameter": "wddDesc",
+                                                                        "domain": {"optional": {"literal": "string"}},
+                                                                        "body": {
                                                                           "lambda": {
-                                                                            "parameter": "wddDesc",
-                                                                            "domain": {"optional": {"literal": "string"}},
+                                                                            "parameter": "wddMeta",
+                                                                            "domain": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}},
                                                                             "body": {
                                                                               "lambda": {
-                                                                                "parameter": "wddMeta",
-                                                                                "domain": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}},
+                                                                                "parameter": "wddDecl",
+                                                                                "domain": {"literal": "string"},
                                                                                 "body": {
-                                                                                  "lambda": {
-                                                                                    "parameter": "wddDecl",
-                                                                                    "domain": {"literal": "string"},
-                                                                                    "body": {
-                                                                                      "let": {
-                                                                                        "bindings": [
-                                                                                          {
-                                                                                            "name": "wddMerged",
-                                                                                            "term": {
+                                                                                  "let": {
+                                                                                    "bindings": [
+                                                                                      {
+                                                                                        "name": "wddMerged",
+                                                                                        "term": {
+                                                                                          "application": {
+                                                                                            "function": {
                                                                                               "application": {
                                                                                                 "function": {
                                                                                                   "application": {
                                                                                                     "function": {
-                                                                                                      "application": {
-                                                                                                        "function": {
-                                                                                                          "typeApplication": {
-                                                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"literal": "string"}}},
-                                                                                                            "type": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}}}},
-                                                                                                        "argument": {"variable": "wddDesc"}}},
-                                                                                                    "argument": {"variable": "wddMeta"}}},
-                                                                                                "argument": {
-                                                                                                  "lambda": {
-                                                                                                    "parameter": "wddD",
-                                                                                                    "domain": {"literal": "string"},
-                                                                                                    "body": {
-                                                                                                      "optional": {
+                                                                                                      "typeApplication": {
+                                                                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"literal": "string"}}},
+                                                                                                        "type": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}}}},
+                                                                                                    "argument": {"variable": "wddDesc"}}},
+                                                                                                "argument": {"variable": "wddMeta"}}},
+                                                                                            "argument": {
+                                                                                              "lambda": {
+                                                                                                "parameter": "wddD",
+                                                                                                "domain": {"literal": "string"},
+                                                                                                "body": {
+                                                                                                  "optional": {
+                                                                                                    "application": {
+                                                                                                      "function": {
                                                                                                         "application": {
                                                                                                           "function": {
                                                                                                             "application": {
                                                                                                               "function": {
-                                                                                                                "application": {
-                                                                                                                  "function": {
-                                                                                                                    "typeApplication": {
-                                                                                                                      "body": {
-                                                                                                                        "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.core.packaging.EntityMetadata"}}},
-                                                                                                                      "type": {"variable": "hydra.core.packaging.EntityMetadata"}}},
-                                                                                                                  "argument": {"variable": "wddMeta"}}},
-                                                                                                              "argument": {
-                                                                                                                "record": {
-                                                                                                                  "typeName": "hydra.core.packaging.EntityMetadata",
-                                                                                                                  "fields": [
-                                                                                                                    {"name": "description", "term": {"optional": {"variable": "wddD"}}},
-                                                                                                                    {"name": "comments", "term": {"typeApplication": {"body": {"list": []}, "type": {"literal": "string"}}}},
-                                                                                                                    {
-                                                                                                                      "name": "seeAlso",
-                                                                                                                      "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.EntityReference"}}}},
-                                                                                                                    {
-                                                                                                                      "name": "lifecycle",
-                                                                                                                      "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.packaging.LifecycleInfo"}}}},
-                                                                                                                    {
-                                                                                                                      "name": "provisions",
-                                                                                                                      "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.Provision"}}}}]}}}},
+                                                                                                                "typeApplication": {
+                                                                                                                  "body": {
+                                                                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.core.packaging.EntityMetadata"}}},
+                                                                                                                  "type": {"variable": "hydra.core.packaging.EntityMetadata"}}},
+                                                                                                              "argument": {"variable": "wddMeta"}}},
                                                                                                           "argument": {
-                                                                                                            "lambda": {
-                                                                                                              "parameter": "wddEm",
-                                                                                                              "domain": {"variable": "hydra.core.packaging.EntityMetadata"},
-                                                                                                              "body": {
-                                                                                                                "record": {
-                                                                                                                  "typeName": "hydra.core.packaging.EntityMetadata",
-                                                                                                                  "fields": [
-                                                                                                                    {
-                                                                                                                      "name": "description",
-                                                                                                                      "term": {
-                                                                                                                        "optional": {
+                                                                                                            "record": {
+                                                                                                              "typeName": "hydra.core.packaging.EntityMetadata",
+                                                                                                              "fields": [
+                                                                                                                {"name": "description", "term": {"optional": {"variable": "wddD"}}},
+                                                                                                                {"name": "comments", "term": {"typeApplication": {"body": {"list": []}, "type": {"literal": "string"}}}},
+                                                                                                                {
+                                                                                                                  "name": "seeAlso",
+                                                                                                                  "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.EntityReference"}}}},
+                                                                                                                {
+                                                                                                                  "name": "lifecycle",
+                                                                                                                  "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.packaging.LifecycleInfo"}}}},
+                                                                                                                {
+                                                                                                                  "name": "provisions",
+                                                                                                                  "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.Provision"}}}}]}}}},
+                                                                                                      "argument": {
+                                                                                                        "lambda": {
+                                                                                                          "parameter": "wddEm",
+                                                                                                          "domain": {"variable": "hydra.core.packaging.EntityMetadata"},
+                                                                                                          "body": {
+                                                                                                            "record": {
+                                                                                                              "typeName": "hydra.core.packaging.EntityMetadata",
+                                                                                                              "fields": [
+                                                                                                                {
+                                                                                                                  "name": "description",
+                                                                                                                  "term": {
+                                                                                                                    "optional": {
+                                                                                                                      "application": {
+                                                                                                                        "function": {
                                                                                                                           "application": {
                                                                                                                             "function": {
                                                                                                                               "application": {
                                                                                                                                 "function": {
+                                                                                                                                  "typeApplication": {
+                                                                                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"literal": "string"}}},
+                                                                                                                                    "type": {"literal": "string"}}},
+                                                                                                                                "argument": {
                                                                                                                                   "application": {
-                                                                                                                                    "function": {
-                                                                                                                                      "typeApplication": {
-                                                                                                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"literal": "string"}}},
-                                                                                                                                        "type": {"literal": "string"}}},
-                                                                                                                                    "argument": {
-                                                                                                                                      "application": {
-                                                                                                                                        "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "description"}},
-                                                                                                                                        "argument": {"variable": "wddEm"}}}}},
-                                                                                                                                "argument": {"variable": "wddD"}}},
-                                                                                                                            "argument": {
-                                                                                                                              "lambda": {
-                                                                                                                                "parameter": "wddDesc2",
-                                                                                                                                "domain": {"literal": "string"},
-                                                                                                                                "body": {
-                                                                                                                                  "application": {
-                                                                                                                                    "function": {"variable": "hydra.core.lib.strings.concat"},
-                                                                                                                                    "argument": {"list": [{"variable": "wddD"}, {"literal": {"string": "\n\n"}}, {"variable": "wddDesc2"}]}}}}}}}}},
-                                                                                                                    {
-                                                                                                                      "name": "comments",
-                                                                                                                      "term": {
-                                                                                                                        "application": {
-                                                                                                                          "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "comments"}},
-                                                                                                                          "argument": {"variable": "wddEm"}}}},
-                                                                                                                    {
-                                                                                                                      "name": "seeAlso",
-                                                                                                                      "term": {
-                                                                                                                        "application": {
-                                                                                                                          "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "seeAlso"}},
-                                                                                                                          "argument": {"variable": "wddEm"}}}},
-                                                                                                                    {
-                                                                                                                      "name": "lifecycle",
-                                                                                                                      "term": {
-                                                                                                                        "application": {
-                                                                                                                          "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "lifecycle"}},
-                                                                                                                          "argument": {"variable": "wddEm"}}}},
-                                                                                                                    {
-                                                                                                                      "name": "provisions",
-                                                                                                                      "term": {
-                                                                                                                        "application": {
-                                                                                                                          "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "provisions"}},
-                                                                                                                          "argument": {"variable": "wddEm"}}}}]}}}}}}}}}}},
-                                                                                            "typeScheme": {"variables": [], "body": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}}, "constraints": []}}],
-                                                                                        "body": {
-                                                                                          "application": {
-                                                                                            "function": {
-                                                                                              "application": {"function": {"variable": "hydra.core.print.packaging.withDefinitionDoc"}, "argument": {"variable": "wddMerged"}}},
-                                                                                            "argument": {"variable": "wddDecl"}}}}}}}}}}},
-                                                                        "argument": {"variable": "mdesc"}}},
-                                                                    "argument": {
-                                                                      "application": {
-                                                                        "function": {"project": {"typeName": "hydra.core.packaging.TermDefinition", "fieldName": "metadata"}},
-                                                                        "argument": {"variable": "td"}}}}},
-                                                                "argument": {"variable": "declStr"}}}}}}}}}}}}}}}}}}}}}}}}}}},
+                                                                                                                                    "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "description"}},
+                                                                                                                                    "argument": {"variable": "wddEm"}}}}},
+                                                                                                                            "argument": {"variable": "wddD"}}},
+                                                                                                                        "argument": {
+                                                                                                                          "lambda": {
+                                                                                                                            "parameter": "wddDesc2",
+                                                                                                                            "domain": {"literal": "string"},
+                                                                                                                            "body": {
+                                                                                                                              "application": {
+                                                                                                                                "function": {"variable": "hydra.core.lib.strings.concat"},
+                                                                                                                                "argument": {"list": [{"variable": "wddD"}, {"literal": {"string": "\n\n"}}, {"variable": "wddDesc2"}]}}}}}}}}},
+                                                                                                                {
+                                                                                                                  "name": "comments",
+                                                                                                                  "term": {
+                                                                                                                    "application": {
+                                                                                                                      "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "comments"}},
+                                                                                                                      "argument": {"variable": "wddEm"}}}},
+                                                                                                                {
+                                                                                                                  "name": "seeAlso",
+                                                                                                                  "term": {
+                                                                                                                    "application": {
+                                                                                                                      "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "seeAlso"}},
+                                                                                                                      "argument": {"variable": "wddEm"}}}},
+                                                                                                                {
+                                                                                                                  "name": "lifecycle",
+                                                                                                                  "term": {
+                                                                                                                    "application": {
+                                                                                                                      "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "lifecycle"}},
+                                                                                                                      "argument": {"variable": "wddEm"}}}},
+                                                                                                                {
+                                                                                                                  "name": "provisions",
+                                                                                                                  "term": {
+                                                                                                                    "application": {
+                                                                                                                      "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "provisions"}},
+                                                                                                                      "argument": {"variable": "wddEm"}}}}]}}}}}}}}}}},
+                                                                                        "typeScheme": {"variables": [], "body": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}}, "constraints": []}}],
+                                                                                    "body": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "application": {"function": {"variable": "hydra.core.print.packaging.withDefinitionDoc"}, "argument": {"variable": "wddMerged"}}},
+                                                                                        "argument": {"variable": "wddDecl"}}}}}}}}}}},
+                                                                    "argument": {"variable": "mdesc"}}},
+                                                                "argument": {
+                                                                  "application": {
+                                                                    "function": {"project": {"typeName": "hydra.core.packaging.TermDefinition", "fieldName": "metadata"}},
+                                                                    "argument": {"variable": "td"}}}}},
+                                                            "argument": {"variable": "declStr"}}}}}}}}}}}}}}}}}}}}}}}}},
             "annotation": {
               "map": [
                 {
@@ -4842,176 +4808,142 @@
                                                                                                                     {"variable": "typeStr"}]}}}}}]}}}}}}},
                                                                                         "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
                                                                                     "body": {
-                                                                                      "let": {
-                                                                                        "bindings": [
-                                                                                          {
-                                                                                            "name": "withDescDoc",
-                                                                                            "term": {
-                                                                                              "application": {
-                                                                                                "function": {
-                                                                                                  "application": {
-                                                                                                    "function": {
-                                                                                                      "application": {
-                                                                                                        "function": {
-                                                                                                          "typeApplication": {
-                                                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"literal": "string"}}},
-                                                                                                            "type": {"literal": "string"}}},
-                                                                                                        "argument": {"variable": "mdesc"}}},
-                                                                                                    "argument": {"variable": "declStr"}}},
-                                                                                                "argument": {
-                                                                                                  "lambda": {
-                                                                                                    "parameter": "d",
-                                                                                                    "domain": {"literal": "string"},
-                                                                                                    "body": {
-                                                                                                      "application": {
-                                                                                                        "function": {"variable": "hydra.core.lib.strings.concat"},
-                                                                                                        "argument": {
-                                                                                                          "list": [
-                                                                                                            {
-                                                                                                              "application": {
-                                                                                                                "function": {"application": {"function": {"variable": "hydra.core.lib.strings.join"}, "argument": {"literal": {"string": "\n"}}}},
-                                                                                                                "argument": {
-                                                                                                                  "application": {"function": {"variable": "hydra.core.print.packaging.docCommentLinesOf"}, "argument": {"variable": "d"}}}}},
-                                                                                                            {"literal": {"string": "\n"}},
-                                                                                                            {"variable": "declStr"}]}}}}}}},
-                                                                                            "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
-                                                                                        "body": {
+                                                                                      "application": {
+                                                                                        "function": {
                                                                                           "application": {
                                                                                             "function": {
                                                                                               "application": {
                                                                                                 "function": {
-                                                                                                  "application": {
-                                                                                                    "function": {
+                                                                                                  "lambda": {
+                                                                                                    "parameter": "wddDesc",
+                                                                                                    "domain": {"optional": {"literal": "string"}},
+                                                                                                    "body": {
                                                                                                       "lambda": {
-                                                                                                        "parameter": "wddDesc",
-                                                                                                        "domain": {"optional": {"literal": "string"}},
+                                                                                                        "parameter": "wddMeta",
+                                                                                                        "domain": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}},
                                                                                                         "body": {
                                                                                                           "lambda": {
-                                                                                                            "parameter": "wddMeta",
-                                                                                                            "domain": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}},
+                                                                                                            "parameter": "wddDecl",
+                                                                                                            "domain": {"literal": "string"},
                                                                                                             "body": {
-                                                                                                              "lambda": {
-                                                                                                                "parameter": "wddDecl",
-                                                                                                                "domain": {"literal": "string"},
-                                                                                                                "body": {
-                                                                                                                  "let": {
-                                                                                                                    "bindings": [
-                                                                                                                      {
-                                                                                                                        "name": "wddMerged",
-                                                                                                                        "term": {
+                                                                                                              "let": {
+                                                                                                                "bindings": [
+                                                                                                                  {
+                                                                                                                    "name": "wddMerged",
+                                                                                                                    "term": {
+                                                                                                                      "application": {
+                                                                                                                        "function": {
                                                                                                                           "application": {
                                                                                                                             "function": {
                                                                                                                               "application": {
                                                                                                                                 "function": {
-                                                                                                                                  "application": {
-                                                                                                                                    "function": {
-                                                                                                                                      "typeApplication": {
-                                                                                                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"literal": "string"}}},
-                                                                                                                                        "type": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}}}},
-                                                                                                                                    "argument": {"variable": "wddDesc"}}},
-                                                                                                                                "argument": {"variable": "wddMeta"}}},
-                                                                                                                            "argument": {
-                                                                                                                              "lambda": {
-                                                                                                                                "parameter": "wddD",
-                                                                                                                                "domain": {"literal": "string"},
-                                                                                                                                "body": {
-                                                                                                                                  "optional": {
+                                                                                                                                  "typeApplication": {
+                                                                                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"literal": "string"}}},
+                                                                                                                                    "type": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}}}},
+                                                                                                                                "argument": {"variable": "wddDesc"}}},
+                                                                                                                            "argument": {"variable": "wddMeta"}}},
+                                                                                                                        "argument": {
+                                                                                                                          "lambda": {
+                                                                                                                            "parameter": "wddD",
+                                                                                                                            "domain": {"literal": "string"},
+                                                                                                                            "body": {
+                                                                                                                              "optional": {
+                                                                                                                                "application": {
+                                                                                                                                  "function": {
                                                                                                                                     "application": {
                                                                                                                                       "function": {
                                                                                                                                         "application": {
                                                                                                                                           "function": {
-                                                                                                                                            "application": {
-                                                                                                                                              "function": {
-                                                                                                                                                "typeApplication": {
-                                                                                                                                                  "body": {
-                                                                                                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.core.packaging.EntityMetadata"}}},
-                                                                                                                                                  "type": {"variable": "hydra.core.packaging.EntityMetadata"}}},
-                                                                                                                                              "argument": {"variable": "wddMeta"}}},
-                                                                                                                                          "argument": {
-                                                                                                                                            "record": {
-                                                                                                                                              "typeName": "hydra.core.packaging.EntityMetadata",
-                                                                                                                                              "fields": [
-                                                                                                                                                {"name": "description", "term": {"optional": {"variable": "wddD"}}},
-                                                                                                                                                {"name": "comments", "term": {"typeApplication": {"body": {"list": []}, "type": {"literal": "string"}}}},
-                                                                                                                                                {
-                                                                                                                                                  "name": "seeAlso",
-                                                                                                                                                  "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.EntityReference"}}}},
-                                                                                                                                                {
-                                                                                                                                                  "name": "lifecycle",
-                                                                                                                                                  "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.packaging.LifecycleInfo"}}}},
-                                                                                                                                                {
-                                                                                                                                                  "name": "provisions",
-                                                                                                                                                  "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.Provision"}}}}]}}}},
+                                                                                                                                            "typeApplication": {
+                                                                                                                                              "body": {
+                                                                                                                                                "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.core.packaging.EntityMetadata"}}},
+                                                                                                                                              "type": {"variable": "hydra.core.packaging.EntityMetadata"}}},
+                                                                                                                                          "argument": {"variable": "wddMeta"}}},
                                                                                                                                       "argument": {
-                                                                                                                                        "lambda": {
-                                                                                                                                          "parameter": "wddEm",
-                                                                                                                                          "domain": {"variable": "hydra.core.packaging.EntityMetadata"},
-                                                                                                                                          "body": {
-                                                                                                                                            "record": {
-                                                                                                                                              "typeName": "hydra.core.packaging.EntityMetadata",
-                                                                                                                                              "fields": [
-                                                                                                                                                {
-                                                                                                                                                  "name": "description",
-                                                                                                                                                  "term": {
-                                                                                                                                                    "optional": {
+                                                                                                                                        "record": {
+                                                                                                                                          "typeName": "hydra.core.packaging.EntityMetadata",
+                                                                                                                                          "fields": [
+                                                                                                                                            {"name": "description", "term": {"optional": {"variable": "wddD"}}},
+                                                                                                                                            {"name": "comments", "term": {"typeApplication": {"body": {"list": []}, "type": {"literal": "string"}}}},
+                                                                                                                                            {
+                                                                                                                                              "name": "seeAlso",
+                                                                                                                                              "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.EntityReference"}}}},
+                                                                                                                                            {
+                                                                                                                                              "name": "lifecycle",
+                                                                                                                                              "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.packaging.LifecycleInfo"}}}},
+                                                                                                                                            {
+                                                                                                                                              "name": "provisions",
+                                                                                                                                              "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.Provision"}}}}]}}}},
+                                                                                                                                  "argument": {
+                                                                                                                                    "lambda": {
+                                                                                                                                      "parameter": "wddEm",
+                                                                                                                                      "domain": {"variable": "hydra.core.packaging.EntityMetadata"},
+                                                                                                                                      "body": {
+                                                                                                                                        "record": {
+                                                                                                                                          "typeName": "hydra.core.packaging.EntityMetadata",
+                                                                                                                                          "fields": [
+                                                                                                                                            {
+                                                                                                                                              "name": "description",
+                                                                                                                                              "term": {
+                                                                                                                                                "optional": {
+                                                                                                                                                  "application": {
+                                                                                                                                                    "function": {
                                                                                                                                                       "application": {
                                                                                                                                                         "function": {
                                                                                                                                                           "application": {
                                                                                                                                                             "function": {
+                                                                                                                                                              "typeApplication": {
+                                                                                                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"literal": "string"}}},
+                                                                                                                                                                "type": {"literal": "string"}}},
+                                                                                                                                                            "argument": {
                                                                                                                                                               "application": {
-                                                                                                                                                                "function": {
-                                                                                                                                                                  "typeApplication": {
-                                                                                                                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"literal": "string"}}},
-                                                                                                                                                                    "type": {"literal": "string"}}},
-                                                                                                                                                                "argument": {
-                                                                                                                                                                  "application": {
-                                                                                                                                                                    "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "description"}},
-                                                                                                                                                                    "argument": {"variable": "wddEm"}}}}},
-                                                                                                                                                            "argument": {"variable": "wddD"}}},
-                                                                                                                                                        "argument": {
-                                                                                                                                                          "lambda": {
-                                                                                                                                                            "parameter": "wddDesc2",
-                                                                                                                                                            "domain": {"literal": "string"},
-                                                                                                                                                            "body": {
-                                                                                                                                                              "application": {
-                                                                                                                                                                "function": {"variable": "hydra.core.lib.strings.concat"},
-                                                                                                                                                                "argument": {"list": [{"variable": "wddD"}, {"literal": {"string": "\n\n"}}, {"variable": "wddDesc2"}]}}}}}}}}},
-                                                                                                                                                {
-                                                                                                                                                  "name": "comments",
-                                                                                                                                                  "term": {
-                                                                                                                                                    "application": {
-                                                                                                                                                      "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "comments"}},
-                                                                                                                                                      "argument": {"variable": "wddEm"}}}},
-                                                                                                                                                {
-                                                                                                                                                  "name": "seeAlso",
-                                                                                                                                                  "term": {
-                                                                                                                                                    "application": {
-                                                                                                                                                      "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "seeAlso"}},
-                                                                                                                                                      "argument": {"variable": "wddEm"}}}},
-                                                                                                                                                {
-                                                                                                                                                  "name": "lifecycle",
-                                                                                                                                                  "term": {
-                                                                                                                                                    "application": {
-                                                                                                                                                      "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "lifecycle"}},
-                                                                                                                                                      "argument": {"variable": "wddEm"}}}},
-                                                                                                                                                {
-                                                                                                                                                  "name": "provisions",
-                                                                                                                                                  "term": {
-                                                                                                                                                    "application": {
-                                                                                                                                                      "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "provisions"}},
-                                                                                                                                                      "argument": {"variable": "wddEm"}}}}]}}}}}}}}}}},
-                                                                                                                        "typeScheme": {"variables": [], "body": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}}, "constraints": []}}],
-                                                                                                                    "body": {
-                                                                                                                      "application": {
-                                                                                                                        "function": {
-                                                                                                                          "application": {"function": {"variable": "hydra.core.print.packaging.withDefinitionDoc"}, "argument": {"variable": "wddMerged"}}},
-                                                                                                                        "argument": {"variable": "wddDecl"}}}}}}}}}}},
-                                                                                                    "argument": {"variable": "mdesc"}}},
-                                                                                                "argument": {
-                                                                                                  "application": {
-                                                                                                    "function": {"project": {"typeName": "hydra.core.packaging.TypeDefinition", "fieldName": "metadata"}},
-                                                                                                    "argument": {"variable": "td"}}}}},
-                                                                                            "argument": {"variable": "declStr"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}},
+                                                                                                                                                                "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "description"}},
+                                                                                                                                                                "argument": {"variable": "wddEm"}}}}},
+                                                                                                                                                        "argument": {"variable": "wddD"}}},
+                                                                                                                                                    "argument": {
+                                                                                                                                                      "lambda": {
+                                                                                                                                                        "parameter": "wddDesc2",
+                                                                                                                                                        "domain": {"literal": "string"},
+                                                                                                                                                        "body": {
+                                                                                                                                                          "application": {
+                                                                                                                                                            "function": {"variable": "hydra.core.lib.strings.concat"},
+                                                                                                                                                            "argument": {"list": [{"variable": "wddD"}, {"literal": {"string": "\n\n"}}, {"variable": "wddDesc2"}]}}}}}}}}},
+                                                                                                                                            {
+                                                                                                                                              "name": "comments",
+                                                                                                                                              "term": {
+                                                                                                                                                "application": {
+                                                                                                                                                  "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "comments"}},
+                                                                                                                                                  "argument": {"variable": "wddEm"}}}},
+                                                                                                                                            {
+                                                                                                                                              "name": "seeAlso",
+                                                                                                                                              "term": {
+                                                                                                                                                "application": {
+                                                                                                                                                  "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "seeAlso"}},
+                                                                                                                                                  "argument": {"variable": "wddEm"}}}},
+                                                                                                                                            {
+                                                                                                                                              "name": "lifecycle",
+                                                                                                                                              "term": {
+                                                                                                                                                "application": {
+                                                                                                                                                  "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "lifecycle"}},
+                                                                                                                                                  "argument": {"variable": "wddEm"}}}},
+                                                                                                                                            {
+                                                                                                                                              "name": "provisions",
+                                                                                                                                              "term": {
+                                                                                                                                                "application": {
+                                                                                                                                                  "function": {"project": {"typeName": "hydra.core.packaging.EntityMetadata", "fieldName": "provisions"}},
+                                                                                                                                                  "argument": {"variable": "wddEm"}}}}]}}}}}}}}}}},
+                                                                                                                    "typeScheme": {"variables": [], "body": {"optional": {"variable": "hydra.core.packaging.EntityMetadata"}}, "constraints": []}}],
+                                                                                                                "body": {
+                                                                                                                  "application": {
+                                                                                                                    "function": {
+                                                                                                                      "application": {"function": {"variable": "hydra.core.print.packaging.withDefinitionDoc"}, "argument": {"variable": "wddMerged"}}},
+                                                                                                                    "argument": {"variable": "wddDecl"}}}}}}}}}}},
+                                                                                                "argument": {"variable": "mdesc"}}},
+                                                                                            "argument": {
+                                                                                              "application": {
+                                                                                                "function": {"project": {"typeName": "hydra.core.packaging.TypeDefinition", "fieldName": "metadata"}},
+                                                                                                "argument": {"variable": "td"}}}}},
+                                                                                        "argument": {"variable": "declStr"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}},
             "annotation": {
               "map": [
                 {
