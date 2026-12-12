@@ -197,7 +197,7 @@
                                                               "domain": "unit",
                                                               "body": {
                                                                 "literal": {
-                                                                  "string": "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`∀a.identity(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}}}}}]}}}}}},
+                                                                  "string": "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`term identity : ∀a. a → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}}}}}]}}}}}},
                                           {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                           {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                                           {
@@ -429,7 +429,7 @@
                                                               "domain": "unit",
                                                               "body": {
                                                                 "literal": {
-                                                                  "string": "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`∀a.identity(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`\n\n## identity2\n\n*(undocumented)*\n\n`∀a.identity2(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}}}}}]}}}}}},
+                                                                  "string": "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`term identity : ∀a. a → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`\n\n## identity2\n\n*(undocumented)*\n\n`term identity2 : ∀a. a → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}}}}}]}}}}}},
                                           {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                           {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                                           {
@@ -565,7 +565,7 @@
                                                               "domain": "unit",
                                                               "body": {
                                                                 "literal": {
-                                                                  "string": "# hydra.testInput.prim\n\n## example\n\nA trivial constant primitive\n\n`example : string`\n\n**[HYDRA-TEST-INPUT-PRIM-EXAMPLE-CONSTANT-VALUE] (requirement)** This primitive always returns the same string value."}}}}}]}}}}}},
+                                                                  "string": "# hydra.testInput.prim\n\n## example\n\nA trivial constant primitive\n\n`primitive example : string`\n\n**[HYDRA-TEST-INPUT-PRIM-EXAMPLE-CONSTANT-VALUE] (requirement)** This primitive always returns the same string value."}}}}}]}}}}}},
                                           {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                           {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                                           {
@@ -816,7 +816,7 @@
                                                               "domain": "unit",
                                                               "body": {
                                                                 "literal": {
-                                                                  "string": "# hydra.testInput.undoc\n\n## identity\n\n*(undocumented)*\n\n`∀a.identity(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}}}}}]}}}}}},
+                                                                  "string": "# hydra.testInput.undoc\n\n## identity\n\n*(undocumented)*\n\n`term identity : ∀a. a → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}}}}}]}}}}}},
                                           {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                                           {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                                           {

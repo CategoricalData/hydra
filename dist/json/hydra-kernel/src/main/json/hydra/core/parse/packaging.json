@@ -16194,79 +16194,96 @@
                                                         "parameter": "at",
                                                         "domain": {"variable": "hydra.core.model.AnnotatedType"},
                                                         "body": {
-                                                          "let": {
-                                                            "bindings": [
-                                                              {
-                                                                "name": "anns",
-                                                                "term": {
-                                                                  "application": {
-                                                                    "function": {"variable": "hydra.core.annotations.getAnnotationMap"},
-                                                                    "argument": {
-                                                                      "application": {
-                                                                        "function": {"project": {"typeName": "hydra.core.model.AnnotatedType", "fieldName": "annotation"}},
-                                                                        "argument": {"variable": "at"}}}}},
-                                                                "typeScheme": {
-                                                                  "variables": [],
-                                                                  "body": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}},
-                                                                  "constraints": []}}],
-                                                            "body": {
-                                                              "let": {
-                                                                "bindings": [
+                                                          "application": {
+                                                            "function": {
+                                                              "cases": {
+                                                                "typeName": "hydra.core.model.Term",
+                                                                "default": {"variable": "rewritten"},
+                                                                "cases": [
                                                                   {
-                                                                    "name": "stripped",
-                                                                    "term": {
-                                                                      "application": {
-                                                                        "function": {
-                                                                          "application": {
-                                                                            "function": {
-                                                                              "typeApplication": {
-                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.delete"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                                                "type": {"variable": "hydra.core.model.Term"}}},
-                                                                            "argument": {"variable": "hydra.core.positions.keyComment"}}},
-                                                                        "argument": {"variable": "anns"}}},
-                                                                    "typeScheme": {
-                                                                      "variables": [],
-                                                                      "body": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}},
-                                                                      "constraints": []}}],
-                                                                "body": {
-                                                                  "application": {
-                                                                    "function": {
-                                                                      "application": {
-                                                                        "function": {
-                                                                          "application": {
-                                                                            "function": {
-                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.core.model.Type"}}},
-                                                                            "argument": {
-                                                                              "application": {
-                                                                                "function": {
-                                                                                  "typeApplication": {
-                                                                                    "body": {
-                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.maps.isEmpty"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                                                    "type": {"variable": "hydra.core.model.Term"}}},
-                                                                                "argument": {"variable": "stripped"}}}}},
-                                                                        "argument": {
-                                                                          "application": {
-                                                                            "function": {"project": {"typeName": "hydra.core.model.AnnotatedType", "fieldName": "body"}},
-                                                                            "argument": {"variable": "at"}}}}},
-                                                                    "argument": {
-                                                                      "inject": {
-                                                                        "typeName": "hydra.core.model.Type",
-                                                                        "field": {
-                                                                          "name": "annotated",
-                                                                          "term": {
-                                                                            "record": {
-                                                                              "typeName": "hydra.core.model.AnnotatedType",
-                                                                              "fields": [
-                                                                                {
-                                                                                  "name": "body",
-                                                                                  "term": {
-                                                                                    "application": {
-                                                                                      "function": {"project": {"typeName": "hydra.core.model.AnnotatedType", "fieldName": "body"}},
-                                                                                      "argument": {"variable": "at"}}}},
-                                                                                {
-                                                                                  "name": "annotation",
-                                                                                  "term": {
-                                                                                    "application": {"function": {"variable": "hydra.core.annotations.wrapAnnotationMap"}, "argument": {"variable": "stripped"}}}}]}}}}}}}}}}}}}}]}},
+                                                                    "name": "map",
+                                                                    "handler": {
+                                                                      "lambda": {
+                                                                        "parameter": "_",
+                                                                        "domain": {"map": {"keys": {"variable": "hydra.core.model.Term"}, "values": {"variable": "hydra.core.model.Term"}}},
+                                                                        "body": {
+                                                                          "let": {
+                                                                            "bindings": [
+                                                                              {
+                                                                                "name": "anns",
+                                                                                "term": {
+                                                                                  "application": {
+                                                                                    "function": {"variable": "hydra.core.annotations.getAnnotationMap"},
+                                                                                    "argument": {
+                                                                                      "application": {
+                                                                                        "function": {"project": {"typeName": "hydra.core.model.AnnotatedType", "fieldName": "annotation"}},
+                                                                                        "argument": {"variable": "at"}}}}},
+                                                                                "typeScheme": {
+                                                                                  "variables": [],
+                                                                                  "body": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}},
+                                                                                  "constraints": []}}],
+                                                                            "body": {
+                                                                              "let": {
+                                                                                "bindings": [
+                                                                                  {
+                                                                                    "name": "stripped",
+                                                                                    "term": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "application": {
+                                                                                            "function": {
+                                                                                              "typeApplication": {
+                                                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.delete"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                            "argument": {"variable": "hydra.core.positions.keyComment"}}},
+                                                                                        "argument": {"variable": "anns"}}},
+                                                                                    "typeScheme": {
+                                                                                      "variables": [],
+                                                                                      "body": {"map": {"keys": {"variable": "hydra.core.model.Name"}, "values": {"variable": "hydra.core.model.Term"}}},
+                                                                                      "constraints": []}}],
+                                                                                "body": {
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "application": {
+                                                                                            "function": {
+                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                            "argument": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "typeApplication": {
+                                                                                                    "body": {
+                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.maps.isEmpty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                    "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                "argument": {"variable": "stripped"}}}}},
+                                                                                        "argument": {
+                                                                                          "application": {
+                                                                                            "function": {"project": {"typeName": "hydra.core.model.AnnotatedType", "fieldName": "body"}},
+                                                                                            "argument": {"variable": "at"}}}}},
+                                                                                    "argument": {
+                                                                                      "inject": {
+                                                                                        "typeName": "hydra.core.model.Type",
+                                                                                        "field": {
+                                                                                          "name": "annotated",
+                                                                                          "term": {
+                                                                                            "record": {
+                                                                                              "typeName": "hydra.core.model.AnnotatedType",
+                                                                                              "fields": [
+                                                                                                {
+                                                                                                  "name": "body",
+                                                                                                  "term": {
+                                                                                                    "application": {
+                                                                                                      "function": {"project": {"typeName": "hydra.core.model.AnnotatedType", "fieldName": "body"}},
+                                                                                                      "argument": {"variable": "at"}}}},
+                                                                                                {
+                                                                                                  "name": "annotation",
+                                                                                                  "term": {
+                                                                                                    "application": {"function": {"variable": "hydra.core.annotations.wrapAnnotationMap"}, "argument": {"variable": "stripped"}}}}]}}}}}}}}}}}}}}]}},
+                                                            "argument": {
+                                                              "application": {
+                                                                "function": {"project": {"typeName": "hydra.core.model.AnnotatedType", "fieldName": "annotation"}},
+                                                                "argument": {"variable": "at"}}}}}}}}]}},
                                             "argument": {"variable": "rewritten"}}}}}}}}}}},
                         "typeScheme": {
                           "variables": ["t0"],
