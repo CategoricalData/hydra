@@ -158,30 +158,41 @@ chooseUniqueName = define "chooseUniqueName" $
       (var "candidate")) $
   var "tryName" @@ (int32 1)
 
-dereferenceSchemaType :: TypedTermDefinition (Name -> M.Map Name TypeScheme -> Maybe TypeScheme)
+dereferenceSchemaType :: TypedTermDefinition (Name -> M.Map Name TypeScheme -> Either Error (Maybe TypeScheme))
 dereferenceSchemaType = define "dereferenceSchemaType" $
-  doc "Resolve a schema type through a chain of zero or more typedefs" $
+  doc "Resolve a schema type through a chain of zero or more typedefs, failing if the typedefs form a cycle" $
   "name" ~> "types" ~>
-  "forType" <~ ("t" ~> match _Type (var "t")
-    (Just (just (Core.typeScheme (list ([] :: [TypedTerm Name])) (var "t") Maps.empty))) [
-    _Type_annotated>>: "at" ~> var "forType" @@ (Core.annotatedTypeBody (var "at")),
-    _Type_forall>>: "ft" ~> Optionals.map
-      ("ts" ~> Core.typeScheme
-        -- Note: no alpha-renaming of type variables
-        (Lists.cons (Core.forallTypeParameter (var "ft")) (Core.typeSchemeVariables (var "ts")))
-        (Core.typeSchemeBody (var "ts"))
-        (Core.typeSchemeConstraints (var "ts")))
-      (var "forType" @@ (Core.forallTypeBody (var "ft"))),
-    _Type_variable>>: "v" ~> dereferenceSchemaType @@ var "v" @@ var "types"]) $
-  Optionals.bind
-    (Maps.lookup (var "name" :: TypedTerm Name) (var "types"))
-    ("ts" ~> Optionals.map
-      ("ts2" ~> Core.typeScheme
-        -- Note: no alpha-renaming of type variables
-        (Lists.concat2 (Core.typeSchemeVariables (var "ts")) (Core.typeSchemeVariables (var "ts2")))
-        (Core.typeSchemeBody (var "ts2"))
-        (Core.typeSchemeConstraints (var "ts2")))
-      (var "forType" @@ (Core.typeSchemeBody (var "ts"))))
+  "go" <~ ("visited" ~> "n" ~>
+    Logic.ifElse (Sets.member (var "n" :: TypedTerm Name) (var "visited"))
+      (left (Error.errorResolution $ Error.resolutionErrorOther $ Error.otherResolutionError (Strings.concat2 (string "cyclic reference through ") (Core.unName (var "n")))))
+      (Optionals.match (Maps.lookup (var "n" :: TypedTerm Name) (var "types"))
+        (right nothing)
+        ("ts" ~>
+          "visited'" <~ Sets.insert (var "n" :: TypedTerm Name) (var "visited") $
+          "forType" <~ ("t" ~> match _Type (var "t")
+            (Just (right (just (Core.typeScheme (list ([] :: [TypedTerm Name])) (var "t") Maps.empty)))) [
+            _Type_annotated>>: "at" ~> var "forType" @@ (Core.annotatedTypeBody (var "at")),
+            _Type_forall>>: "ft" ~> Eithers.map
+              ("mts" ~> Optionals.map
+                ("ts1" ~> Core.typeScheme
+                  -- Note: no alpha-renaming of type variables
+                  (Lists.cons (Core.forallTypeParameter (var "ft")) (Core.typeSchemeVariables (var "ts1")))
+                  (Core.typeSchemeBody (var "ts1"))
+                  (Core.typeSchemeConstraints (var "ts1")))
+                (var "mts"))
+              (var "forType" @@ (Core.forallTypeBody (var "ft"))),
+            _Type_variable>>: "v" ~> var "go" @@ var "visited'" @@ var "v"]) $
+          Eithers.map
+            ("mts2" ~> Optionals.map
+              ("ts2" ~> Core.typeScheme
+                -- Note: no alpha-renaming of type variables
+                (Lists.concat2 (Core.typeSchemeVariables (var "ts")) (Core.typeSchemeVariables (var "ts2")))
+                (Core.typeSchemeBody (var "ts2"))
+                (Core.typeSchemeConstraints (var "ts2")))
+              (var "mts2"))
+            (var "forType" @@ (Core.typeSchemeBody (var "ts")))))) $
+  var "go" @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ var "name"
+
 
 dereferenceVariable :: TypedTermDefinition (Graph -> Name -> Either Error Binding)
 dereferenceVariable = define "dereferenceVariable" $
@@ -292,23 +303,27 @@ matchRecord = define "matchRecord" $
 -- requires the map type to be pinned. See #467.
 matchUnion :: forall b. TypedTermDefinition (Graph -> Name -> [(Name, Term -> Either Error b)] -> Term -> Either Error b)
 matchUnion = define "matchUnion" $
-  doc "Match a term against a union type, dispatching on the injected variant to the appropriate decoder. Variable terms are dereferenced through the graph before matching." $
+  doc "Match a term against a union type, dispatching on the injected variant to the appropriate decoder. Variable terms are dereferenced through the graph before matching; a cycle of variable references is an error." $
   "graph" ~> "tname" ~> "pairs" ~> "term" ~>
-  "stripped" <~ Strip.deannotateAndDetypeTerm @@ var "term" $
   "mapping" <~ (Maps.fromList (var "pairs") :: TypedTerm (M.Map Name (Term -> Either Error b))) $
-  match _Term (var "stripped")
-    (Just (left (Error.errorResolution $ Error.resolutionErrorUnexpectedShape $ Error.unexpectedShapeError (Strings.concat2 (string "injection for type ") (Core.unName (var "tname"))) (PrintCore.term @@ var "stripped")))) [
-    _Term_variable>>: "name" ~>
-      "el" <<~ requireBinding @@ var "graph" @@ var "name" $
-      matchUnion @@ var "graph" @@ var "tname" @@ var "pairs" @@ (Core.bindingTerm (var "el")),
-    _Term_inject>>: "injection" ~>
-      "exp" <~ (
-        "fname" <~ Core.fieldName (Core.injectionField (var "injection")) $
-        "val" <~ Core.fieldTerm (Core.injectionField (var "injection")) $
-        Optionals.match (Maps.lookup (var "fname" :: TypedTerm Name) (var "mapping")) (left (Error.errorResolution $ Error.resolutionErrorNoMatchingField $ Error.noMatchingFieldError (var "fname"))) ("f" ~> var "f" @@ var "val")) $
-      Logic.ifElse (Core.equalName_ (Core.injectionTypeName (var "injection")) (var "tname"))
-        (var "exp")
-        (left (Error.errorResolution $ Error.resolutionErrorUnexpectedShape $ Error.unexpectedShapeError (Strings.concat2 (string "injection for type ") (Core.unName (var "tname"))) (PrintCore.term @@ var "term")))]
+  "go" <~ ("visited" ~> "t" ~>
+    "stripped" <~ Strip.deannotateAndDetypeTerm @@ var "t" $
+    match _Term (var "stripped")
+      (Just (left (Error.errorResolution $ Error.resolutionErrorUnexpectedShape $ Error.unexpectedShapeError (Strings.concat2 (string "injection for type ") (Core.unName (var "tname"))) (PrintCore.term @@ var "stripped")))) [
+      _Term_variable>>: "name" ~>
+        Logic.ifElse (Sets.member (var "name" :: TypedTerm Name) (var "visited"))
+          (left (Error.errorResolution $ Error.resolutionErrorOther $ Error.otherResolutionError (Strings.concat2 (string "cyclic reference through ") (Core.unName (var "name")))))
+          ("el" <<~ requireBinding @@ var "graph" @@ var "name" $
+           var "go" @@ (Sets.insert (var "name" :: TypedTerm Name) (var "visited")) @@ (Core.bindingTerm (var "el"))),
+      _Term_inject>>: "injection" ~>
+        "exp" <~ (
+          "fname" <~ Core.fieldName (Core.injectionField (var "injection")) $
+          "val" <~ Core.fieldTerm (Core.injectionField (var "injection")) $
+          Optionals.match (Maps.lookup (var "fname" :: TypedTerm Name) (var "mapping")) (left (Error.errorResolution $ Error.resolutionErrorNoMatchingField $ Error.noMatchingFieldError (var "fname"))) ("f" ~> var "f" @@ var "val")) $
+        Logic.ifElse (Core.equalName_ (Core.injectionTypeName (var "injection")) (var "tname"))
+          (var "exp")
+          (left (Error.errorResolution $ Error.resolutionErrorUnexpectedShape $ Error.unexpectedShapeError (Strings.concat2 (string "injection for type ") (Core.unName (var "tname"))) (PrintCore.term @@ var "t")))]) $
+  var "go" @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ var "term"
 
 matchUnitField :: TypedTermDefinition (Name -> y -> (Name, x -> Either Error y))
 matchUnitField = define "matchUnitField" $
@@ -350,43 +365,57 @@ requirePrimitiveType = define "requirePrimitiveType" $
 
 requireTerm :: TypedTermDefinition (Graph -> Name -> Either Error Term)
 requireTerm = define "requireTerm" $
-  doc "Resolve a name to a term in the graph, following variable references, and fail if the name is not bound" $
+  doc "Resolve a name to a term in the graph, following variable references, and fail if the name is not bound or the references form a cycle" $
   "graph" ~> "name" ~>
-  Optionals.match (resolveTerm @@ var "graph" @@ var "name") (left (Error.errorResolution $ Error.resolutionErrorNoSuchBinding $ Error.noSuchBindingError (var "name"))) (reify right)
+  Eithers.bind (resolveTerm @@ var "graph" @@ var "name")
+    ("mt" ~> Optionals.match (var "mt") (left (Error.errorResolution $ Error.resolutionErrorNoSuchBinding $ Error.noSuchBindingError (var "name"))) (reify right))
 
-resolveTerm :: TypedTermDefinition (Graph -> Name -> Maybe Term)
+resolveTerm :: TypedTermDefinition (Graph -> Name -> Either Error (Maybe Term))
 resolveTerm = define "resolveTerm" $
   doc "TODO: distinguish between lambda-bound and let-bound variables" $
   "graph" ~> "name" ~>
-  "recurse" <~ ("term" ~>
-    "stripped" <~ Strip.deannotateTerm @@ var "term" $
-    match _Term (var "stripped")
-      (Just (just (var "term"))) [
-      _Term_variable>>: "name'" ~> resolveTerm @@ var "graph" @@ var "name'"]) $
-  Optionals.match (lookupTerm @@ var "graph" @@ var "name") nothing (var "recurse")
+  "go" <~ ("visited" ~> "n" ~>
+    Logic.ifElse (Sets.member (var "n" :: TypedTerm Name) (var "visited"))
+      (left (Error.errorResolution $ Error.resolutionErrorOther $ Error.otherResolutionError (Strings.concat2 (string "cyclic reference through ") (Core.unName (var "n")))))
+      (Optionals.match (lookupTerm @@ var "graph" @@ var "n")
+        (right nothing)
+        ("term" ~>
+          "stripped" <~ Strip.deannotateTerm @@ var "term" $
+          match _Term (var "stripped")
+            (Just (right (just (var "term")))) [
+            _Term_variable>>: "name'" ~> var "go" @@ (Sets.insert (var "n" :: TypedTerm Name) (var "visited")) @@ var "name'"]))) $
+  var "go" @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ var "name"
 
 stripAndDereferenceTerm :: TypedTermDefinition (Graph -> Term -> Either Error Term)
 stripAndDereferenceTerm = define "stripAndDereferenceTerm" $
-  doc "Strip annotations and type lambdas/applications from a term, then follow variable references through the graph until a non-variable term is reached" $
+  doc "Strip annotations and type lambdas/applications from a term, then follow variable references through the graph until a non-variable term is reached; a cycle of variable references is an error" $
   "graph" ~> "term" ~>
-  "stripped" <~ Strip.deannotateAndDetypeTerm @@ var "term" $
-  match _Term (var "stripped")
-    (Just (right (var "stripped"))) [
-    _Term_variable>>: "v" ~>
-      Eithers.bind (requireTerm @@ var "graph" @@ var "v") (
-        "t" ~> stripAndDereferenceTerm @@ var "graph" @@ var "t")]
+  "go" <~ ("visited" ~> "t" ~>
+    "stripped" <~ Strip.deannotateAndDetypeTerm @@ var "t" $
+    match _Term (var "stripped")
+      (Just (right (var "stripped"))) [
+      _Term_variable>>: "v" ~>
+        Logic.ifElse (Sets.member (var "v" :: TypedTerm Name) (var "visited"))
+          (left (Error.errorResolution $ Error.resolutionErrorOther $ Error.otherResolutionError (Strings.concat2 (string "cyclic reference through ") (Core.unName (var "v")))))
+          (Eithers.bind (requireTerm @@ var "graph" @@ var "v") (
+            "t'" ~> var "go" @@ (Sets.insert (var "v" :: TypedTerm Name) (var "visited")) @@ var "t'"))]) $
+  var "go" @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ var "term"
 
 stripAndDereferenceTermEither :: TypedTermDefinition (Graph -> Term -> Either Error Term)
 stripAndDereferenceTermEither = define "stripAndDereferenceTermEither" $
-  doc "Strip annotations and dereference variables, returning Either an error or the resolved term" $
+  doc "Strip annotations and dereference variables, returning Either an error or the resolved term; a cycle of variable references is an error" $
   "graph" ~> "term" ~>
-  "stripped" <~ Strip.deannotateAndDetypeTerm @@ var "term" $
-  match _Term (var "stripped")
-    (Just (right (var "stripped"))) [
-    _Term_variable>>: "v" ~>
-      Eithers.either
-        left_  -- propagate error
-        ("binding" ~> stripAndDereferenceTermEither @@ var "graph" @@ (Core.bindingTerm (var "binding")))
-        (dereferenceVariable @@ var "graph" @@ var "v")]
+  "go" <~ ("visited" ~> "t" ~>
+    "stripped" <~ Strip.deannotateAndDetypeTerm @@ var "t" $
+    match _Term (var "stripped")
+      (Just (right (var "stripped"))) [
+      _Term_variable>>: "v" ~>
+        Logic.ifElse (Sets.member (var "v" :: TypedTerm Name) (var "visited"))
+          (left (Error.errorResolution $ Error.resolutionErrorOther $ Error.otherResolutionError (Strings.concat2 (string "cyclic reference through ") (Core.unName (var "v")))))
+          (Eithers.either
+            left_  -- propagate error
+            ("binding" ~> var "go" @@ (Sets.insert (var "v" :: TypedTerm Name) (var "visited")) @@ (Core.bindingTerm (var "binding")))
+            (dereferenceVariable @@ var "graph" @@ var "v"))]) $
+  var "go" @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ var "term"
 
 

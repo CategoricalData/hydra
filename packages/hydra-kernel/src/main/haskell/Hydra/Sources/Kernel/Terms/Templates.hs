@@ -88,8 +88,7 @@ instantiateTemplate = define "instantiateTemplate" $
     <> " If the minimal flag is set, the smallest possible term is produced; otherwise, exactly one subterm"
     <> " is produced for constructors which do not otherwise require one, e.g. in lists and optionals."
     <> " The name parameter provides the element name for nominal type construction.") $
-  "cx" ~> "minimal" ~> "schema" ~> "tname" ~> "t" ~>
-  "inst" <~ ("tn" ~> instantiateTemplate @@ var "cx" @@ var "minimal" @@ var "schema" @@ var "tn") $
+  "cx" ~> "minimal" ~> "schema" ~> "tname0" ~> "t0" ~>
   "noPoly" <~ left (Error.errorExtraction $ Error.extractionErrorUnexpectedShape $ Error.unexpectedShapeError (string "non-polymorphic type") (string "polymorphic or function type")) $
   "forFloat" <~ ("ft" ~> match _FloatType (var "ft")
     Nothing [
@@ -114,6 +113,9 @@ instantiateTemplate = define "instantiateTemplate" $
     _LiteralType_integer>>: "it" ~> Core.literalInteger (var "forInteger" @@ var "it"),
     _LiteralType_float>>: "ft" ~> Core.literalFloat (var "forFloat" @@ var "ft"),
     _LiteralType_string>>: constant (Core.literalString (string ""))]) $
+  -- The visited set holds the type names being expanded on the current path; revisiting one is a cycle.
+  "go" <~ ("visited" ~> "tname" ~> "t" ~>
+  "inst" <~ ("tn" ~> var "go" @@ var "visited" @@ var "tn") $
   match _Type (var "t")
     Nothing [
     _Type_annotated>>: "at" ~> var "inst" @@ var "tname" @@ (Core.annotatedTypeBody (var "at")),
@@ -149,8 +151,11 @@ instantiateTemplate = define "instantiateTemplate" $
       (Eithers.bind (var "inst" @@ var "tname" @@ var "et") (
         "e" ~> right (Core.termSet (Sets.fromList (list [var "e"]))))),
     _Type_variable>>: "vname" ~>
-      Optionals.match (Maps.lookup (var "vname" :: TypedTerm Name) (var "schema")) (left (Error.errorResolution $ Error.resolutionErrorUnexpectedShape $ Error.unexpectedShapeError (string "bound type variable") (Strings.concat2 (string "unbound variable ") (Core.unName (var "vname"))))) (var "inst" @@ var "vname"),
+      Logic.ifElse (Sets.member (var "vname" :: TypedTerm Name) (var "visited"))
+        (left (Error.errorResolution $ Error.resolutionErrorOther $ Error.otherResolutionError (Strings.concat2 (string "cyclic type reference through ") (Core.unName (var "vname")))))
+        (Optionals.match (Maps.lookup (var "vname" :: TypedTerm Name) (var "schema")) (left (Error.errorResolution $ Error.resolutionErrorUnexpectedShape $ Error.unexpectedShapeError (string "bound type variable") (Strings.concat2 (string "unbound variable ") (Core.unName (var "vname"))))) (var "go" @@ (Sets.insert (var "vname" :: TypedTerm Name) (var "visited")) @@ var "vname")),
     _Type_wrap>>: "wt" ~>
       Eithers.bind (var "inst" @@ var "tname" @@ var "wt") (
-        "e" ~> right (Core.termWrap (Core.wrappedTerm (var "tname") (var "e"))))]
+        "e" ~> right (Core.termWrap (Core.wrappedTerm (var "tname") (var "e"))))]) $
+  var "go" @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ var "tname0" @@ var "t0"
 

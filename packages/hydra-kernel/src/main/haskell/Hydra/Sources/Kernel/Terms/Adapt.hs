@@ -152,7 +152,7 @@ adaptDataGraph = define "adaptDataGraph" $
       (Core.bindingName $ var "el")
       (var "transformTerm" @@ var "g" @@ (Core.bindingTerm $ var "el"))
       (Core.bindingTypeScheme $ var "el")) $
-  "litmap" <~ adaptLiteralTypesMap @@ var "constraints" $
+  "litmap" <<~ adaptLiteralTypesMap @@ var "constraints" $
   "prims0" <~ Graph.graphPrimitives (var "graph0") $
   "schemaTypes0" <~ Graph.graphSchemaTypes (var "graph0") $
   -- Adapt schema types
@@ -205,19 +205,25 @@ adaptDataGraph = define "adaptDataGraph" $
 -- for all other variants, returns the term unchanged.
 -- This is a top-level function (not inline) so the Python code generator can emit match statements.
 
-adaptFloatType :: TypedTermDefinition (LanguageConstraints -> FloatType -> Maybe FloatType)
+adaptFloatType :: TypedTermDefinition (LanguageConstraints -> FloatType -> Prelude.Either Error (Maybe FloatType))
 adaptFloatType = define "adaptFloatType" $
-  doc "Attempt to adapt a floating-point type using the given language constraints" $
-  "constraints" ~> "ft" ~>
-  "supported" <~ Sets.member (var "ft") (Coders.languageConstraintsFloatTypes $ var "constraints") $
-  "alt" <~ (adaptFloatType @@ var "constraints") $
-  "forUnsupported" <~ ("ft" ~> match _FloatType (var "ft")
-    Nothing [
-    _FloatType_float32>>: constant $ var "alt" @@ Core.floatTypeFloat64,
-    _FloatType_float64>>: constant $ var "alt" @@ Core.floatTypeFloat32]) $
-  Logic.ifElse (var "supported")
-    (just $ var "ft")
-    (var "forUnsupported" @@ var "ft")
+  doc "Attempt to adapt a floating-point type using the given language constraints; a cycle of alternatives is an error" $
+  "constraints" ~> "ft0" ~>
+  "go" <~ ("visited" ~> "ft" ~>
+    Logic.ifElse (Sets.member (var "ft" :: TypedTerm FloatType) (var "visited"))
+      (left $ Error.errorOther $ Error.otherError $ string "cyclic adaptation of a floating-point type: no alternative is supported")
+      ("visited'" <~ Sets.insert (var "ft" :: TypedTerm FloatType) (var "visited") $
+       "supported" <~ Sets.member (var "ft") (Coders.languageConstraintsFloatTypes $ var "constraints") $
+       "alt" <~ (var "go" @@ var "visited'") $
+       "forUnsupported" <~ ("ft" ~> match _FloatType (var "ft")
+         Nothing [
+         _FloatType_float32>>: constant $ var "alt" @@ Core.floatTypeFloat64,
+         _FloatType_float64>>: constant $ var "alt" @@ Core.floatTypeFloat32]) $
+       Logic.ifElse (var "supported")
+         (right $ just $ var "ft")
+         (var "forUnsupported" @@ var "ft"))) $
+  var "go" @@ (Sets.empty :: TypedTerm (S.Set FloatType)) @@ var "ft0"
+
 adaptGraphSchema :: TypedTermDefinition (LanguageConstraints -> M.Map LiteralType LiteralType -> M.Map Name Type -> Prelude.Either Error (M.Map Name Type))
 adaptGraphSchema = define "adaptGraphSchema" $
   doc "Adapt a schema graph to the given language constraints" $
@@ -229,26 +235,31 @@ adaptGraphSchema = define "adaptGraphSchema" $
     right $ pair (var "name") (var "typ1")) $
   "pairs" <<~ Eithers.mapList (var "mapPair") (Maps.toList (var "types0" :: TypedTerm (M.Map Name Type))) $
   right (Maps.fromList (var "pairs") :: TypedTerm (M.Map Name Type))
-adaptIntegerType :: TypedTermDefinition (LanguageConstraints -> IntegerType -> Maybe IntegerType)
+adaptIntegerType :: TypedTermDefinition (LanguageConstraints -> IntegerType -> Prelude.Either Error (Maybe IntegerType))
 adaptIntegerType = define "adaptIntegerType" $
-  doc "Attempt to adapt an integer type using the given language constraints" $
-  "constraints" ~> "it" ~>
-  "supported" <~ Sets.member (var "it") (Coders.languageConstraintsIntegerTypes $ var "constraints") $
-  "alt" <~ (adaptIntegerType @@ var "constraints") $
-  "forUnsupported" <~ ("it" ~> match _IntegerType (var "it")
-    Nothing [
-    _IntegerType_bigint>>: constant nothing,
-    _IntegerType_int8>>: constant $ var "alt" @@ Core.integerTypeUint16,
-    _IntegerType_int16>>: constant $ var "alt" @@ Core.integerTypeUint32,
-    _IntegerType_int32>>: constant $ var "alt" @@ Core.integerTypeUint64,
-    _IntegerType_int64>>: constant $ var "alt" @@ Core.integerTypeBigint,
-    _IntegerType_uint8>>: constant $ var "alt" @@ Core.integerTypeInt16,
-    _IntegerType_uint16>>: constant $ var "alt" @@ Core.integerTypeInt32,
-    _IntegerType_uint32>>: constant $ var "alt" @@ Core.integerTypeInt64,
-    _IntegerType_uint64>>: constant $ var "alt" @@ Core.integerTypeBigint]) $
-  Logic.ifElse (var "supported")
-    (just $ var "it")
-    (var "forUnsupported" @@ var "it")
+  doc "Attempt to adapt an integer type using the given language constraints; a cycle of alternatives is an error" $
+  "constraints" ~> "it0" ~>
+  "go" <~ ("visited" ~> "it" ~>
+    Logic.ifElse (Sets.member (var "it" :: TypedTerm IntegerType) (var "visited"))
+      (left $ Error.errorOther $ Error.otherError $ string "cyclic adaptation of an integer type: no alternative is supported")
+      ("visited'" <~ Sets.insert (var "it" :: TypedTerm IntegerType) (var "visited") $
+       "supported" <~ Sets.member (var "it") (Coders.languageConstraintsIntegerTypes $ var "constraints") $
+       "alt" <~ (var "go" @@ var "visited'") $
+       "forUnsupported" <~ ("it" ~> match _IntegerType (var "it")
+         Nothing [
+         _IntegerType_bigint>>: constant $ right nothing,
+         _IntegerType_int8>>: constant $ var "alt" @@ Core.integerTypeUint16,
+         _IntegerType_int16>>: constant $ var "alt" @@ Core.integerTypeUint32,
+         _IntegerType_int32>>: constant $ var "alt" @@ Core.integerTypeUint64,
+         _IntegerType_int64>>: constant $ var "alt" @@ Core.integerTypeBigint,
+         _IntegerType_uint8>>: constant $ var "alt" @@ Core.integerTypeInt16,
+         _IntegerType_uint16>>: constant $ var "alt" @@ Core.integerTypeInt32,
+         _IntegerType_uint32>>: constant $ var "alt" @@ Core.integerTypeInt64,
+         _IntegerType_uint64>>: constant $ var "alt" @@ Core.integerTypeBigint]) $
+       Logic.ifElse (var "supported")
+         (right $ just $ var "it")
+         (var "forUnsupported" @@ var "it"))) $
+  var "go" @@ (Sets.empty :: TypedTerm (S.Set IntegerType)) @@ var "it0"
 
 -- | Rewrite callback for adapting lambda domains in a term.
 -- Dispatches on Term variants: for TermLambda, adapts the lambda domain type;
@@ -312,32 +323,35 @@ adaptLiteral = define "adaptLiteral" $
       _LiteralType_integer>>: "it" ~> Core.literalInteger $
         Literals.bigintToIntegerValue @@ var "it" @@ (Literals.integerValueToBigint @@ var "i")]]
 
-adaptLiteralType :: TypedTermDefinition (LanguageConstraints -> LiteralType -> Maybe LiteralType)
+adaptLiteralType :: TypedTermDefinition (LanguageConstraints -> LiteralType -> Prelude.Either Error (Maybe LiteralType))
 adaptLiteralType = define "adaptLiteralType" $
   doc "Attempt to adapt a literal type using the given language constraints" $
   "constraints" ~> "lt" ~>
   "forUnsupported" <~ ("lt" ~> match _LiteralType (var "lt")
-    (Just nothing) [
-    _LiteralType_binary>>: constant $ just Core.literalTypeString,
-    _LiteralType_boolean>>: constant $ Optionals.map (reify Core.literalTypeInteger) $
+    (Just $ right nothing) [
+    _LiteralType_binary>>: constant $ right $ just Core.literalTypeString,
+    _LiteralType_boolean>>: constant $ Eithers.map ("m" ~> Optionals.map (reify Core.literalTypeInteger) (var "m")) $
       adaptIntegerType @@ var "constraints" @@ Core.integerTypeInt8,
-    _LiteralType_decimal>>: constant $ just $ Core.literalTypeFloat Core.floatTypeFloat64,
-    _LiteralType_float>>: "ft" ~> Optionals.map (reify Core.literalTypeFloat) $
+    _LiteralType_decimal>>: constant $ right $ just $ Core.literalTypeFloat Core.floatTypeFloat64,
+    _LiteralType_float>>: "ft" ~> Eithers.map ("m" ~> Optionals.map (reify Core.literalTypeFloat) (var "m")) $
       adaptFloatType @@ var "constraints" @@ var "ft",
-    _LiteralType_integer>>: "it" ~> Optionals.map (reify Core.literalTypeInteger) $
+    _LiteralType_integer>>: "it" ~> Eithers.map ("m" ~> Optionals.map (reify Core.literalTypeInteger) (var "m")) $
       adaptIntegerType @@ var "constraints" @@ var "it"]) $
   Logic.ifElse (literalTypeSupported @@ var "constraints" @@ var "lt")
-    nothing
+    (right nothing)
     (var "forUnsupported" @@ var "lt")
 
-adaptLiteralTypesMap :: TypedTermDefinition (LanguageConstraints -> M.Map LiteralType LiteralType)
+adaptLiteralTypesMap :: TypedTermDefinition (LanguageConstraints -> Prelude.Either Error (M.Map LiteralType LiteralType))
 adaptLiteralTypesMap = define "adaptLiteralTypesMap" $
   doc "Derive a map of adapted literal types for the given language constraints" $
   "constraints" ~>
-  "tryType" <~ ("lt" ~> optCases (adaptLiteralType @@ var "constraints" @@ var "lt")
-    nothing
-    ("lt2" ~> just $ pair (var "lt") (var "lt2"))) $
-  (Maps.fromList (Optionals.givens $ Lists.map (var "tryType") (asTerm Reflect.literalTypes)) :: TypedTerm (M.Map LiteralType LiteralType))
+  "tryType" <~ ("lt" ~> Eithers.map
+    ("mlt" ~> optCases (var "mlt")
+      nothing
+      ("lt2" ~> just $ pair (var "lt") (var "lt2")))
+    (adaptLiteralType @@ var "constraints" @@ var "lt")) $
+  Eithers.map ("pairs" ~> (Maps.fromList (Optionals.givens $ var "pairs") :: TypedTerm (M.Map LiteralType LiteralType)))
+    (Eithers.mapList (var "tryType") (asTerm Reflect.literalTypes))
 
 adaptLiteralValue :: TypedTermDefinition (M.Map LiteralType LiteralType -> LiteralType -> Literal -> Literal)
 adaptLiteralValue = define "adaptLiteralValue" $
@@ -405,29 +419,33 @@ adaptTerm = define "adaptTerm" $
         right $ just $ Logic.ifElse (literalTypeSupported @@ var "constraints" @@ var "lt")
           (var "term")
           (Core.termLiteral $ adaptLiteralValue @@ var "litmap" @@ var "lt" @@ var "l")]),
-    "forUnsupported">: ("term" ~> lets [
+    "forUnsupported">: ("visited" ~> "term" ~> lets [
       "tryAlts">: ("alts" ~>
         Optionals.match (Lists.uncons $ var "alts") (right nothing) ("uc" ~>
-            "mterm" <<~ var "tryTerm" @@ (Pairs.first $ var "uc") $
+            "mterm" <<~ var "tryTerm" @@ var "visited" @@ (Pairs.first $ var "uc") $
             optCases (var "mterm")
               (var "tryAlts" @@ (Pairs.second $ var "uc"))
               ("t" ~> right $ just $ var "t")))] $
       "alts0" <<~ termAlternatives @@ var "cx" @@ var "graph" @@ var "term" $
       var "tryAlts" @@ var "alts0"),
-    "tryTerm">: ("term" ~>
-      "supportedVariant" <~ Sets.member
-        (Reflect.termVariant @@ var "term")
-        (Coders.languageConstraintsTermVariants $ var "constraints") $
-      Logic.ifElse (var "supportedVariant")
-        (var "forSupported" @@ var "term")
-        (var "forUnsupported" @@ var "term"))] $
+    -- The visited set holds the terms already tried on the current chain of alternatives; revisiting one is a cycle.
+    "tryTerm">: ("visited" ~> "term" ~>
+      Logic.ifElse (Sets.member (var "term" :: TypedTerm Term) (var "visited"))
+        (left $ Error.errorOther $ Error.otherError $ (string "cyclic term alternatives for: ") ++ (PrintCore.term @@ var "term"))
+        ("visited'" <~ Sets.insert (var "term" :: TypedTerm Term) (var "visited") $
+         "supportedVariant" <~ Sets.member
+           (Reflect.termVariant @@ var "term")
+           (Coders.languageConstraintsTermVariants $ var "constraints") $
+         Logic.ifElse (var "supportedVariant")
+           (var "forSupported" @@ var "term")
+           (var "forUnsupported" @@ var "visited'" @@ var "term")))] $
     "term1" <<~ var "recurse" @@ var "term0" $
     -- Type application/lambda wrappers pass through unconditionally.
     -- fsub already recursed into their bodies; we must not strip the wrappers
     -- because they carry type information needed by typeOf in the coders.
     match _Term (var "term1")
       (Just $
-        "mterm" <<~ var "tryTerm" @@ var "term1" $
+        "mterm" <<~ var "tryTerm" @@ (Sets.empty :: TypedTerm (S.Set Term)) @@ var "term1" $
         optCases (var "mterm")
           (left $ Error.errorOther $ Error.otherError $ (string "no alternatives for term: ") ++ (PrintCore.term @@ var "term1"))
           ("term2" ~> right $ var "term2"))
@@ -445,7 +463,7 @@ adaptTermForLanguage = define "adaptTermForLanguage" $
   doc "Adapt a term using the constraints of a given language" $
   "lang" ~> "cx" ~> "g" ~> "term" ~>
   "constraints" <~ Coders.languageConstraints (var "lang") $
-  "litmap" <~ adaptLiteralTypesMap @@ var "constraints" $
+  "litmap" <<~ adaptLiteralTypesMap @@ var "constraints" $
   adaptTerm @@ var "constraints" @@ var "litmap" @@ var "cx" @@ var "g" @@ var "term"
 
 adaptTermSignature :: TypedTermDefinition (LanguageConstraints -> M.Map LiteralType LiteralType -> TermSignature -> Prelude.Either Error TermSignature)
@@ -486,24 +504,30 @@ adaptType = define "adaptType" $
       (optCases (Maps.lookup (var "lt" :: TypedTerm LiteralType) (var "litmap"))
         (just $ Core.typeLiteral Core.literalTypeString)
         ("lt2" ~> just $ Core.typeLiteral $ var "lt2"))]),
-  "forUnsupported">: ("typ" ~>
+  "forUnsupported">: ("visited" ~> "typ" ~>
     "tryAlts" <~ ("alts" ~>
-      Optionals.bind (Lists.uncons $ var "alts") $
-        "uc" ~> optCases (var "tryType" @@ (Pairs.first $ var "uc"))
+      Optionals.match (Lists.uncons $ var "alts") (right nothing) ("uc" ~>
+        "mtype" <<~ var "tryType" @@ var "visited" @@ (Pairs.first $ var "uc") $
+        optCases (var "mtype")
           (var "tryAlts" @@ (Pairs.second $ var "uc"))
-          ("t" ~> just $ var "t")) $
+          ("t" ~> right $ just $ var "t"))) $
     "alts0" <~ typeAlternatives @@ var "typ" $
     var "tryAlts" @@ var "alts0"),
-  "tryType">: ("typ" ~>
-    "supportedVariant" <~ Sets.member
-      (Reflect.typeVariant @@ var "typ")
-      (Coders.languageConstraintsTypeVariants $ var "constraints") $
-    Logic.ifElse (var "supportedVariant")
-      (var "forSupported" @@ var "typ")
-      (var "forUnsupported" @@ var "typ"))] $
+  -- The visited set holds the types already tried on the current chain of alternatives; revisiting one is a cycle.
+  "tryType">: ("visited" ~> "typ" ~>
+    Logic.ifElse (Sets.member (var "typ" :: TypedTerm Type) (var "visited"))
+      (left $ Error.errorOther $ Error.otherError $ (string "cyclic type alternatives for: ") ++ (PrintCore.type_ @@ var "typ"))
+      ("visited'" <~ Sets.insert (var "typ" :: TypedTerm Type) (var "visited") $
+       "supportedVariant" <~ Sets.member
+         (Reflect.typeVariant @@ var "typ")
+         (Coders.languageConstraintsTypeVariants $ var "constraints") $
+       Logic.ifElse (var "supportedVariant")
+         (right $ var "forSupported" @@ var "typ")
+         (var "forUnsupported" @@ var "visited'" @@ var "typ")))] $
   "rewrite" <~ ("recurse" ~> "typ" ~>
     "type1" <<~ var "recurse" @@ var "typ" $
-    optCases (var "tryType" @@ var "type1")
+    "mtype1" <<~ var "tryType" @@ (Sets.empty :: TypedTerm (S.Set Type)) @@ var "type1" $
+    optCases (var "mtype1")
       (left $ Error.errorOther $ Error.otherError $ (string "no alternatives for type: ") ++ (PrintCore.type_ @@ var "typ"))
       ("type2" ~> right $ var "type2")) $
   Rewriting.rewriteTypeM @@ var "rewrite" @@ var "type0"
@@ -513,7 +537,7 @@ adaptTypeForLanguage = define "adaptTypeForLanguage" $
   doc "Adapt a type using the constraints of a given language" $
   "lang" ~> "typ" ~>
   "constraints" <~ Coders.languageConstraints (var "lang") $
-  "litmap" <~ adaptLiteralTypesMap @@ var "constraints" $
+  "litmap" <<~ adaptLiteralTypesMap @@ var "constraints" $
   adaptType @@ var "constraints" @@ var "litmap" @@ var "typ"
 
 adaptTypeScheme :: TypedTermDefinition (LanguageConstraints -> M.Map LiteralType LiteralType -> TypeScheme -> Prelude.Either Error TypeScheme)
@@ -1001,7 +1025,7 @@ schemaGraphToDefinitions = define "schemaGraphToDefinitions" $
     <> " adapt the graph to the language constraints,"
     <> " then return a corresponding type definition for each element name.") $
   "constraints" ~> "graph" ~> "nameLists" ~> "cx" ~>
-  "litmap" <~ adaptLiteralTypesMap @@ var "constraints" $
+  "litmap" <<~ adaptLiteralTypesMap @@ var "constraints" $
   "tmap0" <<~ Eithers.bimap formatDecodingError ("x" ~> var "x") (Environment.graphAsTypes @@ var "graph" @@ (Lexical.graphToBindings @@ var "graph")) $
   "tmap1" <<~ adaptGraphSchema @@ var "constraints" @@ var "litmap" @@ var "tmap0" $
   "toDef" <~ ("pair" ~> Packaging.typeDefinition (Pairs.first $ var "pair") nothing (Core.typeScheme (list ([] :: [TypedTerm Name])) (Pairs.second $ var "pair") Maps.empty)) $
@@ -1021,7 +1045,7 @@ simpleLanguageAdapter = define "simpleLanguageAdapter" $
   doc "Given a target language and a source type, produce an adapter which rewrites the type and its terms according to the language's constraints. The encode direction adapts terms; the decode direction is identity." $
   "lang" ~> "cx" ~> "g" ~> "typ" ~>
   "constraints" <~ Coders.languageConstraints (var "lang") $
-  "litmap" <~ adaptLiteralTypesMap @@ var "constraints" $
+  "litmap" <<~ adaptLiteralTypesMap @@ var "constraints" $
   "adaptedType" <<~ adaptType @@ var "constraints" @@ var "litmap" @@ var "typ" $
   right $ Coders.adapter
     false

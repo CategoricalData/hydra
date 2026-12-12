@@ -23,7 +23,12 @@ import Hydra.Core.Testing
 
 import qualified Hydra.Sources.Kernel.Terms.Print.Core as PrintCore
 import qualified Hydra.Sources.Kernel.Terms.Dependencies as Dependencies
+import qualified Hydra.Sources.Kernel.Terms.Adapt as Adapt
 import qualified Hydra.Sources.Kernel.Terms.Constants as Constants
+import qualified Hydra.Sources.Kernel.Terms.Lexical as Lexical
+import qualified Hydra.Sources.Kernel.Terms.Resolution as Resolution
+import qualified Hydra.Sources.Kernel.Terms.Templates as Templates
+import qualified Hydra.Core.Dsl.Lib.Eithers as Eithers
 import qualified Hydra.Core.Dsl.Lib.Maps as Maps
 import qualified Hydra.Core.Dsl.Lib.Pairs as Pairs
 import qualified Hydra.Core.Dsl.Lib.Strings as Strings
@@ -36,7 +41,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([PrintCore.ns, Dependencies.ns, TestGraph.ns] ++ kernelTypesModuleNames),
+            moduleDependencies = unqualifiedDep <$> ([Adapt.ns, Lexical.ns, PrintCore.ns, Dependencies.ns, Resolution.ns, Templates.ns, TestGraph.ns] ++ kernelTypesModuleNames),
             moduleMetadata = descriptionMetadata ((Just "Test cases for dependency analysis and let-term transformations"))}
   where
     definitions = [Phantoms.toDefinition allTests]
@@ -70,7 +75,8 @@ allTests = define "allTests" $
       simplifyTermGroup,
       flattenLetTermsGroup,
       liftLambdaAboveLetGroup,
-      topologicalSortBindingsGroup]
+      topologicalSortBindingsGroup,
+      cycleGuardsGroup]
 
 -- Helper to build an empty annotation map
 emptyAnnMap :: TypedTerm (M.Map Name Term)
@@ -422,3 +428,129 @@ topologicalSortBindingsGroup = subgroup "topologicalSortBindings" [
 annotatedStringWithTypeKey :: TypedTerm Term -> TypedTerm Term
 annotatedStringWithTypeKey subject =
   annots (Phantoms.map (M.fromList [(Phantoms.asTerm Constants.keyType, string "someType")])) subject
+
+-- | Render an Either Error value as "error" on failure, or via the given function on success
+showResult :: (TypedTerm a -> TypedTerm String) -> TypedTerm (Either Error a) -> TypedTerm String
+showResult showFn result = Eithers.either
+  (Phantoms.constant (Phantoms.string "error"))
+  (Phantoms.lambda "v" (showFn (Phantoms.var "v")))
+  result
+
+-- | A fixed marker for successful results whose exact value is not under test
+okResult :: TypedTerm a -> TypedTerm String
+okResult _ = Phantoms.string "ok"
+
+showType :: TypedTerm Type -> TypedTerm String
+showType t = PrintCore.type_ @@ t
+
+-- | A graph whose bound terms are the given (name, term) pairs
+graphOf :: [(String, TypedTerm Term)] -> TypedTerm Graph
+graphOf bindings = graphOfWithSchema [] bindings
+
+-- | A graph with the given schema types and bound terms
+graphOfWithSchema :: [(String, TypedTerm Type)] -> [(String, TypedTerm Term)] -> TypedTerm Graph
+graphOfWithSchema schema bindings = Lexical.elementsToGraph
+  @@ Phantoms.asTerm Lexical.emptyGraph
+  @@ Phantoms.map (M.fromList [(nm n, monoScheme t) | (n, t) <- schema])
+  @@ Phantoms.list [Core.binding (nm n) t Phantoms.nothing | (n, t) <- bindings]
+
+monoScheme :: TypedTerm Type -> TypedTerm TypeScheme
+monoScheme t = Core.typeScheme (Phantoms.list ([] :: [TypedTerm Name])) t (Phantoms.map M.empty)
+
+-- | Two aliases that refer to each other
+cyclicAliases :: [(String, TypedTerm Type)]
+cyclicAliases = [("A", T.var "B"), ("B", T.var "A")]
+
+-- | Two bindings whose bodies are variables referring to each other
+cyclicBindings :: [(String, TypedTerm Term)]
+cyclicBindings = [("x", var "y"), ("y", var "x")]
+
+-- | Test cases for the visited-set guards: a cycle is an error rather than non-termination
+cycleGuardsGroup :: TypedTerm TestGroup
+cycleGuardsGroup = subgroup "cycle guards" [
+    universalCase "inlineType: cyclic aliases are an error"
+      (showResult showType (Dependencies.inlineType @@ Phantoms.map (M.fromList [(nm n, t) | (n, t) <- cyclicAliases]) @@ T.var "A"))
+      (Phantoms.string "error"),
+
+    universalCase "inlineType: an acyclic alias is inlined"
+      (showResult showType (Dependencies.inlineType @@ Phantoms.map (M.fromList [(nm "A", T.int32)]) @@ T.var "A"))
+      (showType T.int32),
+
+    universalCase "replaceTypedefs: cyclic aliases are an error"
+      (showResult showType (Dependencies.replaceTypedefs @@ Phantoms.map (M.fromList [(nm n, monoScheme t) | (n, t) <- cyclicAliases]) @@ T.var "A"))
+      (Phantoms.string "error"),
+
+    universalCase "replaceTypedefs: an acyclic alias is replaced"
+      (showResult showType (Dependencies.replaceTypedefs @@ Phantoms.map (M.fromList [(nm "A", monoScheme T.int32)]) @@ T.list (T.var "A")))
+      (showType (T.list T.int32)),
+
+    universalCase "stripAndDereferenceTerm: cyclic variables are an error"
+      (showResult showTerm (Lexical.stripAndDereferenceTerm @@ graphOf cyclicBindings @@ var "x"))
+      (Phantoms.string "error"),
+
+    universalCase "stripAndDereferenceTerm: an acyclic chain is followed"
+      (showResult showTerm (Lexical.stripAndDereferenceTerm @@ graphOf [("x", var "y"), ("y", int32 1)] @@ var "x"))
+      (showTerm (int32 1)),
+
+    universalCase "stripAndDereferenceTermEither: cyclic variables are an error"
+      (showResult showTerm (Lexical.stripAndDereferenceTermEither @@ graphOf cyclicBindings @@ var "x"))
+      (Phantoms.string "error"),
+
+    universalCase "stripAndDereferenceTermEither: an acyclic chain is followed"
+      (showResult showTerm (Lexical.stripAndDereferenceTermEither @@ graphOf [("x", var "y"), ("y", int32 1)] @@ var "x"))
+      (showTerm (int32 1)),
+
+    universalCase "resolveTerm: cyclic variables are an error"
+      (showResult okResult (Lexical.resolveTerm @@ graphOf cyclicBindings @@ nm "x"))
+      (Phantoms.string "error"),
+
+    universalCase "resolveTerm: an acyclic chain resolves"
+      (showResult okResult (Lexical.resolveTerm @@ graphOf [("x", var "y"), ("y", int32 1)] @@ nm "x"))
+      (Phantoms.string "ok"),
+
+    universalCase "dereferenceSchemaType: cyclic aliases are an error"
+      (showResult okResult (Lexical.dereferenceSchemaType @@ nm "A" @@ Phantoms.map (M.fromList [(nm n, monoScheme t) | (n, t) <- cyclicAliases])))
+      (Phantoms.string "error"),
+
+    universalCase "dereferenceSchemaType: an acyclic alias resolves"
+      (showResult okResult (Lexical.dereferenceSchemaType @@ nm "A" @@ Phantoms.map (M.fromList [(nm "A", monoScheme T.int32)])))
+      (Phantoms.string "ok"),
+
+    universalCase "matchUnion: cyclic variables are an error"
+      (showResult showTerm (Lexical.matchUnion
+        @@ graphOf cyclicBindings
+        @@ nm "T"
+        @@ Phantoms.list ([] :: [TypedTerm (Name, Term -> Either Error Term)])
+        @@ var "x"))
+      (Phantoms.string "error"),
+
+    universalCase "fieldTypes: cyclic type references are an error"
+      (showResult okResult (Resolution.fieldTypes
+        @@ Phantoms.asTerm Lexical.emptyInferenceContext
+        @@ graphOfWithSchema cyclicAliases []
+        @@ T.var "A"))
+      (Phantoms.string "error"),
+
+    universalCase "instantiateTemplate: a self-referential type is an error"
+      (showResult okResult (Templates.instantiateTemplate
+        @@ Phantoms.asTerm Lexical.emptyInferenceContext
+        @@ Phantoms.boolean True
+        @@ Phantoms.map (M.fromList [(nm "A", T.var "A")])
+        @@ nm "A"
+        @@ T.var "A"))
+      (Phantoms.string "error"),
+
+    universalCase "adaptFloatType: an unsupported type with no supported alternative is an error"
+      (showResult okResult (Adapt.adaptFloatType
+        @@ noFloatConstraints
+        @@ Core.floatTypeFloat32))
+      (Phantoms.string "error")]
+  where
+    noFloatConstraints :: TypedTerm LanguageConstraints
+    noFloatConstraints = Phantoms.record _LanguageConstraints [
+      _LanguageConstraints_literalVariants Phantoms.>>: Phantoms.set ([] :: [TypedTerm LiteralVariant]),
+      _LanguageConstraints_floatTypes Phantoms.>>: Phantoms.set ([] :: [TypedTerm FloatType]),
+      _LanguageConstraints_integerTypes Phantoms.>>: Phantoms.set ([] :: [TypedTerm IntegerType]),
+      _LanguageConstraints_termVariants Phantoms.>>: Phantoms.set ([] :: [TypedTerm TermVariant]),
+      _LanguageConstraints_typeVariants Phantoms.>>: Phantoms.set ([] :: [TypedTerm TypeVariant]),
+      _LanguageConstraints_types Phantoms.>>: Phantoms.constant (Phantoms.boolean True)]

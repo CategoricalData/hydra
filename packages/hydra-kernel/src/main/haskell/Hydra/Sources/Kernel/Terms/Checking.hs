@@ -182,6 +182,18 @@ applyTypeArgumentsToType = define "applyTypeArgumentsToType" $
   Optionals.match (Lists.uncons $ var "typeArgs") (right $ var "t") ("uc" ~>
       "ah" <~ Pairs.first (var "uc") $
       "at" <~ Pairs.second (var "uc") $
+      -- Substitute the first type argument for the forall parameter and recurse on the remaining arguments only,
+      -- so every recursive call is on a strict suffix of typeArgs (including the dereferenced-schema case below).
+      "applyForall" <~ ("ft" ~>
+        "v" <~ Core.forallTypeParameter (var "ft") $
+        "tbody" <~ Core.forallTypeBody (var "ft") $
+        applyTypeArgumentsToType
+          @@ var "cx"
+          @@ var "tx"
+          @@ (var "at")
+          @@ (Substitution.substInType
+            @@ (Typing.typeSubst $ Maps.singleton (var "v") (var "ah"))
+            @@ (var "tbody"))) $
       match _Type (var "t")
         (Just $ left (Error.errorExtraction $ Error.extractionErrorUnexpectedShape $ Error.unexpectedShapeError (string "forall type") (Strings.concat $ list [
           PrintCore.type_ @@ var "t",
@@ -192,16 +204,7 @@ applyTypeArgumentsToType = define "applyTypeArgumentsToType" $
           string ". Context has vars: {",
           Strings.join (string ", ") (Lists.map (reify $ Core.unName) $ Maps.keys $ Graph.graphBoundTypes $ var "tx"),
           string "}"]))) [
-        _Type_forall>>: "ft" ~>
-          "v" <~ Core.forallTypeParameter (var "ft") $
-          "tbody" <~ Core.forallTypeBody (var "ft") $
-          applyTypeArgumentsToType
-            @@ var "cx"
-            @@ var "tx"
-            @@ (var "at")
-            @@ (Substitution.substInType
-              @@ (Typing.typeSubst $ Maps.singleton (var "v") (var "ah"))
-              @@ (var "tbody")),
+        _Type_forall>>: "ft" ~> var "applyForall" @@ var "ft",
         -- A nominal type whose schema is non-polymorphic (no forall parameters)
         -- is already saturated: type arguments applied to it are vacuous. This
         -- arises when a coder reconstructs the type of a term-encoded value of a
@@ -226,8 +229,7 @@ applyTypeArgumentsToType = define "applyTypeArgumentsToType" $
                 -- Non-forall schema: saturated nominal type; arguments are vacuous.
                 (Just $ right $ var "t") [
                 -- Polymorphic schema: substitute the args into the resolved forall.
-                _Type_forall>>: "_" ~>
-                  applyTypeArgumentsToType @@ var "cx" @@ var "tx" @@ var "typeArgs" @@ var "schemaBody"])
+                _Type_forall>>: "ft2" ~> var "applyForall" @@ var "ft2"])
             (Resolution.requireSchemaType @@ var "cx" @@ (Graph.graphSchemaTypes $ var "tx") @@ var "tname")])
 
 checkForUnboundTypeVariables :: TypedTermDefinition (InferenceContext -> Graph -> Term -> Prelude.Either Error ())
@@ -277,7 +279,8 @@ checkSameType = define "checkSameType" $
   doc "Ensure all types in a list are equal and return the common type" $
   "cx" ~> "tx" ~> "desc" ~> "types" ~>
   "unequalErr" <~ (left (Error.errorChecking $ ErrorsChecking.checkingErrorUnequalTypes $ ErrorsChecking.unequalTypesError (var "types") (var "desc"))) $
-  Logic.ifElse (typesAllEffectivelyEqual @@ var "tx" @@ var "types")
+  "allEqual" <<~ typesAllEffectivelyEqual @@ var "tx" @@ var "types" $
+  Logic.ifElse (var "allEqual")
     (Optionals.match (Lists.head $ var "types") (var "unequalErr") ("t" ~> right $ var "t"))
     (var "unequalErr")
 
@@ -295,11 +298,13 @@ checkTypeSubst = define "checkTypeSubst" $
     _Type_record>>: constant true,
     _Type_union>>: constant true,
     _Type_wrap>>: constant true]) $
-  "badVars" <~ Sets.fromList (Lists.filter
-    ("v" ~> Optionals.match
-      (Lexical.dereferenceSchemaType @@ var "v" @@ (Graph.graphSchemaTypes $ var "tx"))
-      false (var "isNominal"))
-    (Sets.toList (var "suspectVars" :: TypedTerm (S.Set Name)))) $
+  "nominalFlags" <<~ Eithers.mapList
+    ("v" ~> Eithers.map
+      ("mts" ~> pair (var "v") (Optionals.match (var "mts") false (var "isNominal")))
+      (Lexical.dereferenceSchemaType @@ var "v" @@ (Graph.graphSchemaTypes $ var "tx")))
+    (Sets.toList (var "suspectVars" :: TypedTerm (S.Set Name))) $
+  "badVars" <~ Sets.fromList (Lists.map (reify Pairs.first)
+    (Lists.filter ("p" ~> Pairs.second $ var "p") (var "nominalFlags"))) $
   "badPairs" <~ Lists.filter ("p" ~> Sets.member (Pairs.first $ var "p") (var "badVars" :: TypedTerm (S.Set Name))) (Maps.toList (var "s" :: TypedTerm (M.Map Name Type))) $
   "printPair" <~ ("p" ~> (Core.unName $ Pairs.first $ var "p") ++ (string " --> ") ++ (PrintCore.type_ @@ Pairs.second (var "p"))) $
   Logic.ifElse (Sets.isEmpty (var "badVars" :: TypedTerm (S.Set Name)))
@@ -339,14 +344,15 @@ toFContext = define "toFContext" $
   doc "Get the bound types from a graph as a type environment" $
   "cx" ~> Maps.map (asTerm Scoping.typeSchemeToFType) $ Graph.graphBoundTypes $ var "cx"
 
-typeListsEffectivelyEqual :: TypedTermDefinition (Graph -> [Type] -> [Type] -> Bool)
+typeListsEffectivelyEqual :: TypedTermDefinition (Graph -> [Type] -> [Type] -> Prelude.Either Error Bool)
 typeListsEffectivelyEqual = define "typeListsEffectivelyEqual" $
   doc "Check whether two lists of types are effectively equal, disregarding type aliases" $
   "tx" ~> "tlist1" ~> "tlist2" ~>
   Logic.ifElse (Equality.equal (Lists.length (var "tlist1")) (Lists.length (var "tlist2")))
-    (Lists.foldl (reify2 Logic.and) true $
-      Lists.zipWith (typesEffectivelyEqual @@ var "tx") (var "tlist1") (var "tlist2"))
-    false
+    (Eithers.map ("bs" ~> Lists.foldl (reify2 Logic.and) true (var "bs")) $
+      Eithers.mapList ("p" ~> typesEffectivelyEqual @@ var "tx" @@ Pairs.first (var "p") @@ Pairs.second (var "p"))
+        (Lists.zip (var "tlist1") (var "tlist2")))
+    (right false)
 
 -- Old typeOf* variant functions removed; typeOf now uses Either-based typeOfE
 typeOf :: TypedTermDefinition (InferenceContext -> Graph -> [Type] -> Term -> Prelude.Either Error (Type, InferenceContext))
@@ -396,7 +402,8 @@ typeOfApplication = define "typeOfApplication" $
     _Type_function>>: "ft" ~>
       "dom" <~ Core.functionTypeDomain (var "ft") $
       "cod" <~ Core.functionTypeCodomain (var "ft") $
-      Logic.ifElse (typesEffectivelyEqual @@ var "tx" @@ var "dom" @@ var "targ")
+      "domEqual" <<~ typesEffectivelyEqual @@ var "tx" @@ var "dom" @@ var "targ" $
+      Logic.ifElse (var "domEqual")
         (right $ pair (var "cod") (var "cx0"))
         (left (Error.errorChecking $ ErrorsChecking.checkingErrorTypeMismatch $ ErrorsChecking.typeMismatchError (var "dom") (var "targ"))),
     _Type_variable>>: "v" ~>
@@ -856,7 +863,7 @@ typeOfWrappedTerm = define "typeOfWrappedTerm" $
   "cx2" <~ Pairs.second (var "result") $
   right $ pair (Resolution.nominalApplication @@ var "tname" @@ var "typeArgs") (var "cx2")
 
-typesAllEffectivelyEqual :: TypedTermDefinition (Graph -> [Type] -> Bool)
+typesAllEffectivelyEqual :: TypedTermDefinition (Graph -> [Type] -> Prelude.Either Error Bool)
 typesAllEffectivelyEqual = define "typesAllEffectivelyEqual" $
   doc ("Check whether a list of types are effectively equal, disregarding type aliases and free type variable naming."
     <> " Also treats free type variables (not in schema) as wildcards, since inference has already verified consistency.") $
@@ -868,21 +875,23 @@ typesAllEffectivelyEqual = define "typesAllEffectivelyEqual" $
     Logic.not $ Sets.isEmpty $ Sets.difference (var "allVars" :: TypedTerm (S.Set Name)) (var "schemaNames" :: TypedTerm (S.Set Name))) $
   "anyContainsFreeVar" <~ Lists.foldl ("acc" ~> "t" ~> Logic.or (var "acc") (var "containsFreeVar" @@ var "t")) false (var "tlist") $
   Logic.ifElse (var "anyContainsFreeVar")
-    true
+    (right true)
     (Logic.ifElse (allEqual @@ (Lists.map ("t" ~> normalizeTypeFreeVars @@ var "t") (var "tlist")))
-      true
-      (allEqual @@ (Lists.map ("t" ~> normalizeTypeFreeVars @@ (Strip.deannotateTypeRecursive @@ (Dependencies.replaceTypedefs @@ var "types" @@ var "t"))) (var "tlist"))))
+      (right true)
+      (Eithers.map
+        ("replaced" ~> allEqual @@ (Lists.map ("t" ~> normalizeTypeFreeVars @@ (Strip.deannotateTypeRecursive @@ var "t")) (var "replaced")))
+        (Eithers.mapList ("t" ~> Dependencies.replaceTypedefs @@ var "types" @@ var "t") (var "tlist"))))
 
 -- | Check if a type contains any type variable that's in scope (from graphTypeVariables)
 
-typesEffectivelyEqual :: TypedTermDefinition (Graph -> Type -> Type -> Bool)
+typesEffectivelyEqual :: TypedTermDefinition (Graph -> Type -> Type -> Prelude.Either Error Bool)
 typesEffectivelyEqual = define "typesEffectivelyEqual" $
   doc "Check whether two types are effectively equal, disregarding type aliases, forall quantifiers, and treating in-scope type variables as wildcards. Paper: inference.tex, 'Checking the witness' (effective equality, the type-level analogue of the referential-transparency equality of terms)." $
   "tx" ~> "t1" ~> "t2" ~>
   -- If either type contains in-scope type variables, treat them as matching
   -- This handles the case where fresh type variables from instantiation haven't been substituted
-  Logic.or (containsInScopeTypeVars @@ var "tx" @@ var "t1") $
-  Logic.or (containsInScopeTypeVars @@ var "tx" @@ var "t2") $
+  Logic.ifElse (containsInScopeTypeVars @@ var "tx" @@ var "t1") (right true) $
+  Logic.ifElse (containsInScopeTypeVars @@ var "tx" @@ var "t2") (right true) $
   typesAllEffectivelyEqual @@ var "tx" @@ list [
     Resolution.fullyStripAndNormalizeType @@ var "t1",
     Resolution.fullyStripAndNormalizeType @@ var "t2"]

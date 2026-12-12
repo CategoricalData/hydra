@@ -152,24 +152,29 @@ fieldTypeMap = define "fieldTypeMap" $
 
 fieldTypes :: TypedTermDefinition (InferenceContext -> Graph -> Type -> Either Error (M.Map Name Type))
 fieldTypes = define "fieldTypes" $
-  doc "Get field types from a record or union type (Either version)" $
-  "cx" ~> "graph" ~> "t" ~>
+  doc "Get field types from a record or union type (Either version); a cycle of type-variable references is an error" $
+  "cx" ~> "graph" ~> "t0" ~>
   "toMap" <~ ("fields" ~> (Maps.fromList (Lists.map
     ("ft" ~> pair (Core.fieldTypeName (var "ft")) (Core.fieldTypeType (var "ft")))
     (var "fields")) :: TypedTerm (M.Map Name Type))) $
-  cases _Type (Just (left (Error.errorResolution $ Error.resolutionErrorUnexpectedShape $
-    Error.unexpectedShapeError (string "record or union type") (PrintCore.type_ @@ var "t")))) [
-    _Type_forall>>: "ft" ~> fieldTypes @@ var "cx" @@ var "graph" @@ Core.forallTypeBody (var "ft"),
-    _Type_record>>: "rt" ~> right (var "toMap" @@ var "rt"),
-    _Type_union>>: "rt" ~> right (var "toMap" @@ var "rt"),
-    _Type_variable>>: "name" ~>
-      -- Try graphSchemaTypes first (type definitions), then fall back to graphBoundTerms (legacy)
-      Optionals.match (Maps.lookup (var "name") (Graph.graphSchemaTypes $ var "graph")) (Eithers.bind (Lexical.requireBinding @@ var "graph" @@ var "name") (
-          "el" ~>
-          Eithers.bind (Eithers.bimap ("_e" ~> Error.errorResolution $ Error.resolutionErrorUnexpectedShape $ Error.unexpectedShapeError (string "type") (unwrap _DecodingError @@ var "_e")) ("_a" ~> var "_a")
-              (decoderFor _Type @@ var "graph" @@ Core.bindingTerm (var "el"))) (
-            "decodedType" ~> fieldTypes @@ var "cx" @@ var "graph" @@ var "decodedType"))) ("ts" ~> fieldTypes @@ var "cx" @@ var "graph" @@ Core.typeSchemeBody (var "ts"))]
-  @@ (Strip.deannotateType @@ var "t")
+  "go" <~ ("visited" ~> "t" ~>
+    cases _Type (Just (left (Error.errorResolution $ Error.resolutionErrorUnexpectedShape $
+      Error.unexpectedShapeError (string "record or union type") (PrintCore.type_ @@ var "t")))) [
+      _Type_forall>>: "ft" ~> var "go" @@ var "visited" @@ Core.forallTypeBody (var "ft"),
+      _Type_record>>: "rt" ~> right (var "toMap" @@ var "rt"),
+      _Type_union>>: "rt" ~> right (var "toMap" @@ var "rt"),
+      _Type_variable>>: "name" ~>
+        Logic.ifElse (Sets.member (var "name" :: TypedTerm Name) (var "visited"))
+          (left (Error.errorResolution $ Error.resolutionErrorOther $ Error.otherResolutionError (Strings.concat2 (string "cyclic reference through ") (Core.unName (var "name")))))
+          ("visited'" <~ Sets.insert (var "name" :: TypedTerm Name) (var "visited") $
+           -- Try graphSchemaTypes first (type definitions), then fall back to graphBoundTerms (legacy)
+           Optionals.match (Maps.lookup (var "name") (Graph.graphSchemaTypes $ var "graph")) (Eithers.bind (Lexical.requireBinding @@ var "graph" @@ var "name") (
+              "el" ~>
+              Eithers.bind (Eithers.bimap ("_e" ~> Error.errorResolution $ Error.resolutionErrorUnexpectedShape $ Error.unexpectedShapeError (string "type") (unwrap _DecodingError @@ var "_e")) ("_a" ~> var "_a")
+                  (decoderFor _Type @@ var "graph" @@ Core.bindingTerm (var "el"))) (
+                "decodedType" ~> var "go" @@ var "visited'" @@ var "decodedType"))) ("ts" ~> var "go" @@ var "visited'" @@ Core.typeSchemeBody (var "ts")))]
+    @@ (Strip.deannotateType @@ var "t")) $
+  var "go" @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ var "t0"
 
 findFieldType :: TypedTermDefinition (InferenceContext -> Name -> [FieldType] -> Either Error Type)
 findFieldType = define "findFieldType" $

@@ -184,16 +184,20 @@ flattenLetTerms = define "flattenLetTerms" $
 
 inlineType :: TypedTermDefinition (M.Map Name Type -> Type -> Prelude.Either Error Type)
 inlineType = define "inlineType" $
-  doc "Inline all type variables in a type using the provided schema (Either version). Note: this function is only appropriate for nonrecursive type definitions" $
+  doc "Inline all type variables in a type using the provided schema (Either version). Note: this function is only appropriate for nonrecursive type definitions; a cycle of type references is an error" $
   "schema" ~> "typ" ~>
-  "f" <~ ("recurse" ~> "typ" ~>
-    "afterRecurse" <~ ("tr" ~> match _Type (var "tr")
-      (Just $ right $ var "tr") [
-      _Type_variable>>: "v" ~>
-        Optionals.match (Maps.lookup (var "v" :: TypedTerm Name) (var "schema")) (left $ Error.errorOther $ Error.otherError $ Strings.concat2 (string "No such type in schema: ") (unwrap _Name @@ var "v")) (inlineType @@ var "schema")]) $
-    "tr" <<~ var "recurse" @@ var "typ" $
-    var "afterRecurse" @@ var "tr") $
-  Rewriting.rewriteTypeM @@ var "f" @@ var "typ"
+  "go" <~ ("visited" ~> "t0" ~>
+    "f" <~ ("recurse" ~> "typ" ~>
+      "afterRecurse" <~ ("tr" ~> match _Type (var "tr")
+        (Just $ right $ var "tr") [
+        _Type_variable>>: "v" ~>
+          Logic.ifElse (Sets.member (var "v" :: TypedTerm Name) (var "visited"))
+            (left $ Error.errorOther $ Error.otherError $ Strings.concat2 (string "cyclic type reference through ") (unwrap _Name @@ var "v"))
+            (Optionals.match (Maps.lookup (var "v" :: TypedTerm Name) (var "schema")) (left $ Error.errorOther $ Error.otherError $ Strings.concat2 (string "No such type in schema: ") (unwrap _Name @@ var "v")) (var "go" @@ (Sets.insert (var "v" :: TypedTerm Name) (var "visited"))))]) $
+      "tr" <<~ var "recurse" @@ var "typ" $
+      var "afterRecurse" @@ var "tr") $
+    Rewriting.rewriteTypeM @@ var "f" @@ var "t0") $
+  var "go" @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ var "typ"
 
 isLambda :: TypedTermDefinition (Term -> Bool)
 isLambda = define "isLambda" $
@@ -258,38 +262,45 @@ pruneLet = define "pruneLet" $
     (var "prunedBindings")
     (Core.letBody $ var "l")
 
-replaceTypedefs :: TypedTermDefinition (M.Map Name TypeScheme -> Type -> Type)
+replaceTypedefs :: TypedTermDefinition (M.Map Name TypeScheme -> Type -> Prelude.Either Error Type)
 replaceTypedefs = define "replaceTypedefs" $
-  doc "Replace all occurrences of simple typedefs (type aliases) with the aliased types, recursively" $
+  doc "Replace all occurrences of simple typedefs (type aliases) with the aliased types, recursively; a cycle of aliases is an error" $
   "types" ~> "typ0" ~>
-  "rewrite" <~ ("recurse" ~> "typ" ~>
-    -- Note: dflt (recurse @@ typ) is NOT bound as a let here, because in strict languages (Java, Python)
-    -- this would eagerly recurse into Record/Union/Wrap fields, causing infinite recursion on recursive types.
-    -- Instead, we inline (recurse @@ typ) only where needed.
-    match _Type (var "typ")
-      (Just $ var "recurse" @@ var "typ") [
---      _Type_forall>>: "ft" ~> ... -- TODO: shadowing via forall-bound variables
-      _Type_annotated>>: "at" ~> Core.typeAnnotated $ Core.annotatedType
-        (var "rewrite" @@ var "recurse" @@ (Core.annotatedTypeBody $ var "at"))
-        (Core.annotatedTypeAnnotation $ var "at"),
-      _Type_record>>: constant $ var "typ",
-      _Type_union>>: constant $ var "typ",
-      _Type_variable>>: "v" ~>
-        "forMono" <~ ("t" ~> match _Type (var "t")
-          (Just $ var "rewrite" @@ var "recurse" @@ var "t") [
-          _Type_record>>: constant $ var "typ",
-          _Type_union>>: constant $ var "typ",
-          _Type_wrap>>: constant $ var "typ"]) $
-        "forTypeScheme" <~ ("ts" ~>
-          "t" <~ Core.typeSchemeBody (var "ts") $
-          Logic.ifElse (Lists.isEmpty $ Core.typeSchemeVariables $ var "ts")
-            (var "forMono" @@ var "t")
-            (var "typ")) $ -- TODO: this may be too simple
-        optCases (Maps.lookup (var "v" :: TypedTerm Name) (var "types"))
-        (var "typ")
-        ("ts" ~> var "forTypeScheme" @@ var "ts"),
-      _Type_wrap>>: constant $ var "typ"]) $
-  Rewriting.rewriteType @@ var "rewrite" @@ var "typ0"
+  "go" <~ ("visited" ~> "t0" ~>
+    "rewrite" <~ ("recurse" ~> "typ" ~>
+      -- Note: dflt (recurse @@ typ) is NOT bound as a let here, because in strict languages (Java, Python)
+      -- this would eagerly recurse into Record/Union/Wrap fields, causing infinite recursion on recursive types.
+      -- Instead, we inline (recurse @@ typ) only where needed.
+      match _Type (var "typ")
+        (Just $ var "recurse" @@ var "typ") [
+  --      _Type_forall>>: "ft" ~> ... -- TODO: shadowing via forall-bound variables
+        _Type_annotated>>: "at" ~>
+          "body" <<~ var "rewrite" @@ var "recurse" @@ (Core.annotatedTypeBody $ var "at") $
+          right $ Core.typeAnnotated $ Core.annotatedType
+            (var "body")
+            (Core.annotatedTypeAnnotation $ var "at"),
+        _Type_record>>: constant $ right $ var "typ",
+        _Type_union>>: constant $ right $ var "typ",
+        _Type_variable>>: "v" ~>
+          "forMono" <~ ("t" ~> match _Type (var "t")
+            (Just $
+              Logic.ifElse (Sets.member (var "v" :: TypedTerm Name) (var "visited"))
+                (left $ Error.errorOther $ Error.otherError $ Strings.concat2 (string "cyclic type alias through ") (unwrap _Name @@ var "v"))
+                (var "go" @@ (Sets.insert (var "v" :: TypedTerm Name) (var "visited")) @@ var "t")) [
+            _Type_record>>: constant $ right $ var "typ",
+            _Type_union>>: constant $ right $ var "typ",
+            _Type_wrap>>: constant $ right $ var "typ"]) $
+          "forTypeScheme" <~ ("ts" ~>
+            "t" <~ Core.typeSchemeBody (var "ts") $
+            Logic.ifElse (Lists.isEmpty $ Core.typeSchemeVariables $ var "ts")
+              (var "forMono" @@ var "t")
+              (right $ var "typ")) $ -- TODO: this may be too simple
+          optCases (Maps.lookup (var "v" :: TypedTerm Name) (var "types"))
+          (right $ var "typ")
+          ("ts" ~> var "forTypeScheme" @@ var "ts"),
+        _Type_wrap>>: constant $ right $ var "typ"]) $
+    Rewriting.rewriteTypeM @@ var "rewrite" @@ var "t0") $
+  var "go" @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ var "typ0"
 
 simplifyTerm :: TypedTermDefinition (Term -> Term)
 simplifyTerm = define "simplifyTerm" $
