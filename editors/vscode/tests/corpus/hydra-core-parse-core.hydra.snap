@@ -1156,7 +1156,7 @@
 >## Parse a term-level or type-level '@' annotation suffix
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term annot = parsers.bind (lexeme (parsers.char 64:int32)) (λ_. postfixTerm)
+>term annot = parsers.bind (lexeme (parsers.char 64:int32)) (λ_. atomicTerm)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^ source.hydra entity.name.function.hydra
@@ -1177,8 +1177,8 @@
 #                                                             ^ source.hydra variable.parameter.hydra
 #                                                              ^ source.hydra punctuation.separator.binder.hydra
 #                                                               ^ source.hydra
-#                                                                ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                           ^^ source.hydra
+#                                                                ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                          ^^ source.hydra
 >
 >## Parse a tightest-level term: any construct other than application, annotation, or type application
 #^^ source.hydra comment.block.documentation.hydra
@@ -22558,98 +22558,37 @@
 #                                                                        ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
 #                                                                         ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                          ^^^ source.hydra
->          parsers.bind
+>          parsers.bind (typeKeyword "wrap") (λ_. parsers.map (λt. Type{wrap = t}) arg),
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->            (typeKeyword "wrap")
-#^^^^^^^^^^^^^ source.hydra
-#             ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                        ^ source.hydra
-#                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                          ^^^^ source.hydra string.quoted.double.hydra
-#                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                               ^^ source.hydra
->            (λ_. parsers.map
-#^^^^^^^^^^^^^ source.hydra
-#             ^ source.hydra storage.type.function.lambda.hydra
-#              ^ source.hydra variable.parameter.hydra
-#               ^ source.hydra punctuation.separator.binder.hydra
-#                ^ source.hydra
-#                 ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                (λt. Type{wrap = t})
-#^^^^^^^^^^^^^^^^^ source.hydra
-#                 ^ source.hydra storage.type.function.lambda.hydra
-#                  ^ source.hydra variable.parameter.hydra
-#                   ^ source.hydra punctuation.separator.binder.hydra
-#                    ^ source.hydra
-#                     ^^^^ source.hydra entity.name.type.nominal.hydra
-#                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                          ^^^^ source.hydra variable.other.member.hydra
-#                              ^ source.hydra
-#                               ^ source.hydra keyword.operator.equals.hydra
-#                                ^ source.hydra
-#                                 ^ source.hydra variable.other.hydra
-#                                  ^ source.hydra punctuation.definition.fields.end.hydra
-#                                   ^^ source.hydra
->                (parsers.alt
-#^^^^^^^^^^^^^^^^^ source.hydra
-#                 ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                  (parsers.try
-#^^^^^^^^^^^^^^^^^^^ source.hydra
-#                   ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                    (parsers.bind
-#^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                     ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                      (typeKeyword "(")
-#^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                       ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                    ^ source.hydra string.quoted.double.hydra
-#                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                      ^^ source.hydra
->                      (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ")") (λ_. parsers.pure t)))))
-#^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
-#                         ^ source.hydra punctuation.separator.binder.hydra
-#                          ^ source.hydra
-#                           ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                       ^^ source.hydra
-#                                         ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                     ^^ source.hydra
-#                                                       ^ source.hydra storage.type.function.lambda.hydra
-#                                                        ^ source.hydra variable.parameter.hydra
-#                                                         ^ source.hydra punctuation.separator.binder.hydra
-#                                                          ^ source.hydra
-#                                                           ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
-#                                                            ^^^^ source.hydra variable.other.escaped.hydra
-#                                                                ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.end.hydra
-#                                                                 ^^^^ source.hydra
-#                                                                     ^ source.hydra storage.type.function.lambda.hydra
-#                                                                      ^ source.hydra variable.parameter.hydra
-#                                                                       ^ source.hydra punctuation.separator.binder.hydra
-#                                                                        ^ source.hydra
-#                                                                         ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                                     ^^ source.hydra
-#                                                                                       ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                  ^ source.hydra
-#                                                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                                                                    ^ source.hydra string.quoted.double.hydra
-#                                                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                                      ^^^ source.hydra
-#                                                                                                         ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                                          ^ source.hydra variable.parameter.hydra
-#                                                                                                           ^ source.hydra punctuation.separator.binder.hydra
-#                                                                                                            ^ source.hydra
-#                                                                                                             ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                                                                         ^ source.hydra
-#                                                                                                                          ^ source.hydra variable.other.hydra
-#                                                                                                                           ^^^^^^ source.hydra
->                  arg)),
-#^^^^^^^^^^^^^^^^^^ source.hydra
-#                  ^^^ source.hydra variable.other.hydra
-#                     ^^^^ source.hydra
+#                      ^^ source.hydra
+#                        ^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                   ^ source.hydra
+#                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                     ^^^^ source.hydra string.quoted.double.hydra
+#                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                          ^^^ source.hydra
+#                                             ^ source.hydra storage.type.function.lambda.hydra
+#                                              ^ source.hydra variable.parameter.hydra
+#                                               ^ source.hydra punctuation.separator.binder.hydra
+#                                                ^ source.hydra
+#                                                 ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                            ^^ source.hydra
+#                                                              ^ source.hydra storage.type.function.lambda.hydra
+#                                                               ^ source.hydra variable.parameter.hydra
+#                                                                ^ source.hydra punctuation.separator.binder.hydra
+#                                                                 ^ source.hydra
+#                                                                  ^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                      ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                                       ^^^^ source.hydra variable.other.member.hydra
+#                                                                           ^ source.hydra
+#                                                                            ^ source.hydra keyword.operator.equals.hydra
+#                                                                             ^ source.hydra
+#                                                                              ^ source.hydra variable.other.hydra
+#                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                ^^ source.hydra
+#                                                                                  ^^^ source.hydra variable.other.hydra
+#                                                                                     ^^^ source.hydra
 >          parsers.bind
 #^^^^^^^^^^ source.hydra
 #          ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra

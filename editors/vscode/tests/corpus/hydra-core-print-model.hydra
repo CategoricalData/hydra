@@ -23,21 +23,8 @@ import hydra.core.typing
 
 ## Print an annotation payload (after '@'): a nonempty map prints headless as '{k = v, ...}', anything else as a term (#857 R7)
 term annotationExpr = λbudget, aliases, ann.
-  let asTerm := termExprAtPrecBudget budget aliases 3:int32 ann
+  let asTerm := termExprAtPrecBudget budget aliases 4:int32 ann
   in case Term ann {
-    annotated pat = ifx
-        Op{
-          symbol = sym "@",
-          padding = Padding{
-            left = Ws{`none`},
-            right = Ws{`none`}},
-          precedence = Precedence{0:int32},
-          associativity = Associativity{`none`}}
-        (annotationExpr budget aliases (AnnotatedTerm/body pat))
-        (annotationExpr
-          budget
-          aliases
-          (AnnotatedTerm/annotation pat)),
     map m = ifElse
         (maps.isEmpty m)
         asTerm
@@ -442,9 +429,12 @@ term isBareName = λs.
   let segs := strings.splitOn "." s
   in and (not (lists.isEmpty segs)) (lists.foldl (λacc, seg. and acc (isBareSegment seg)) true segs)
 
-## True iff a name segment is a nonempty sequence of alphanumeric characters (the bare alphabet).
+## True iff a name segment is a nonempty sequence of alphanumeric characters (the bare alphabet) starting with a letter other than 'λ' or 'Λ' (#897).
 term isBareSegment = λseg. and
-    (not (strings.isEmpty seg))
+    (optionals.match
+      (lists.head (strings.toList seg))
+      false
+      (λc. and (isAlpha c) (not (lists.member c [955:int32, 923:int32]))))
     (lists.foldl (λacc, c. and acc (isAlphaNum c)) true (strings.toList seg))
 
 ## True iff a term is a let or lambda (a binder-introducing construct, for #711 chained-binder line breaking)

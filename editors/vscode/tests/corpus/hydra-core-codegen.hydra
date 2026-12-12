@@ -103,51 +103,17 @@ term escapeControlCharsInJson = λinput.
 
 ## Format a primitive for the lexicon
 term formatPrimitive = λprim.
-  let name := Name/ (PrimitiveDefinition/name (Primitive/definition prim))
+  let pd := Primitive/definition prim
   in strings.concat2
     "  "
-    (let typeParams := TermSignature/typeParameters
-        (PrimitiveDefinition/signature (Primitive/definition prim)) in
-    let params := TermSignature/parameters
-        (PrimitiveDefinition/signature (Primitive/definition prim)) in
-    let varNames := lists.map (λtp. printBinderName (TypeParameter/name tp)) typeParams in
-    let constraintClassName := λc. case TypeClassConstraint c {simple n = Name/ n} in
-    let constraintsOf := λtp.
-        let v := TypeParameter/name tp
-        in lists.map
-          (λc. strings.concat [constraintClassName c, " ", Name/ v])
-          (lists.sortBy constraintClassName (TypeParameter/constraints tp)) in
-    let tc := lists.concat (lists.map constraintsOf typeParams) in
-    let header := ifElse
-        (lists.isEmpty varNames)
-        ""
-        (strings.concat
-          [
-            "∀",
-            strings.join ", " varNames,
-            ".",
-            ifElse (lists.isEmpty tc) "" (strings.concat ["(", strings.join ", " tc, ") ⇒ "])]) in
-    let paramStr := λi, p. strings.concat
-          [
-            optionals.withDefault (strings.concat2 "arg" (printInt32 i)) (optionals.map (λn. Name/ n) (Parameter/name p)),
-            ": ",
-            ifElse (Parameter/isLazy p) "lazy " "",
-            `type` (Parameter/type p)] in
-    let resultStr := `type`
-        (Result/type
-          (TermSignature/result
-            (PrimitiveDefinition/signature (Primitive/definition prim)))) in
-    ifElse
-      (lists.isEmpty params)
-      (strings.concat [header, name, " : ", resultStr])
-      (strings.concat
-        [
-          header,
-          name,
-          "(",
-          strings.join ", " (lists.zipWith paramStr (math.range 0:int32 (lists.length params)) params),
-          ") → ",
-          resultStr]))
+    (strings.concat
+      [
+        ifElse (PrimitiveDefinition/isPure pd) "" "impure ",
+        ifElse (PrimitiveDefinition/isTotal pd) "" "partial ",
+        "primitive ",
+        Name/ (PrimitiveDefinition/name pd),
+        " ",
+        primitiveSignatureAliased maps.empty (PrimitiveDefinition/signature pd)])
 
 ## Format a term binding for the lexicon
 term formatTermBinding = λbinding.
@@ -279,52 +245,14 @@ term generateModuleDoc = λmod.
                 (PrimitiveDefinition/metadata pd)
                 (λem. EntityMetadata/description em) in
             let psig := PrimitiveDefinition/signature pd in
-            let sig := let typeParams := TermSignature/typeParameters psig in
-              let params := TermSignature/parameters psig in
-              let varNames := lists.map
-                  (λtp. printBinderName (TypeParameter/name tp))
-                  typeParams in
-              let constraintClassName := λc. case TypeClassConstraint c {
-                    simple n = Name/ n} in
-              let constraintsOf := λtp.
-                  let v := TypeParameter/name tp
-                  in lists.map
-                    (λc. strings.concat
-                        [constraintClassName c, " ", Name/ v])
-                    (lists.sortBy
-                      constraintClassName
-                      (TypeParameter/constraints tp)) in
-              let tc := lists.concat
-                  (lists.map constraintsOf typeParams) in
-              let header := ifElse
-                  (lists.isEmpty varNames)
-                  ""
-                  (strings.concat
-                    [
-                      "∀",
-                      strings.join ", " varNames,
-                      ".",
-                      ifElse (lists.isEmpty tc) "" (strings.concat ["(", strings.join ", " tc, ") ⇒ "])]) in
-              let paramStr := λi, p. strings.concat
-                    [
-                      optionals.withDefault (strings.concat2 "arg" (printInt32 i)) (optionals.map (λn. Name/ n) (Parameter/name p)),
-                      ": ",
-                      ifElse (Parameter/isLazy p) "lazy " "",
-                      `type` (Parameter/type p)] in
-              let resultStr := `type`
-                  (Result/type (TermSignature/result psig)) in
-              ifElse
-                (lists.isEmpty params)
-                (strings.concat
-                  [header, localNameOf (PrimitiveDefinition/name pd), " : ", resultStr])
-                (strings.concat
-                  [
-                    header,
-                    localNameOf (PrimitiveDefinition/name pd),
-                    "(",
-                    strings.join ", " (lists.zipWith paramStr (math.range 0:int32 (lists.length params)) params),
-                    ") → ",
-                    resultStr]) in
+            let sig := strings.concat
+                [
+                  ifElse (PrimitiveDefinition/isPure pd) "" "impure ",
+                  ifElse (PrimitiveDefinition/isTotal pd) "" "partial ",
+                  "primitive ",
+                  localNameOf (PrimitiveDefinition/name pd),
+                  " ",
+                  primitiveSignatureAliased maps.empty (PrimitiveDefinition/signature pd)] in
             let provisions := optionals.withDefault
                 []
                 (optionals.map
@@ -420,53 +348,38 @@ term generateModuleDoc = λmod.
             let sig := optionals.match
                 msig
                 "?"
-                (λts.
-                  let typeParams := TermSignature/typeParameters ts in
-                  let params := TermSignature/parameters ts in
-                  let varNames := lists.map
-                      (λtp. printBinderName (TypeParameter/name tp))
-                      typeParams in
-                  let constraintClassName := λc. case TypeClassConstraint c {
-                        simple n = Name/ n} in
-                  let constraintsOf := λtp.
-                      let v := TypeParameter/name tp
-                      in lists.map
-                        (λc. strings.concat
-                            [constraintClassName c, " ", Name/ v])
-                        (lists.sortBy
-                          constraintClassName
-                          (TypeParameter/constraints tp)) in
-                  let tc := lists.concat
-                      (lists.map constraintsOf typeParams) in
-                  let header := ifElse
-                      (lists.isEmpty varNames)
-                      ""
-                      (strings.concat
-                        [
-                          "∀",
-                          strings.join ", " varNames,
-                          ".",
-                          ifElse (lists.isEmpty tc) "" (strings.concat ["(", strings.join ", " tc, ") ⇒ "])]) in
-                  let paramStr := λi, p. strings.concat
-                        [
-                          optionals.withDefault (strings.concat2 "arg" (printInt32 i)) (optionals.map (λn. Name/ n) (Parameter/name p)),
-                          ": ",
-                          ifElse (Parameter/isLazy p) "lazy " "",
-                          `type` (Parameter/type p)] in
-                  let resultStr := `type`
-                      (Result/type (TermSignature/result ts)) in
-                  ifElse
-                    (lists.isEmpty params)
-                    (strings.concat
-                      [header, localNameOf (TermDefinition/name td), " : ", resultStr])
-                    (strings.concat
-                      [
-                        header,
-                        localNameOf (TermDefinition/name td),
-                        "(",
-                        strings.join ", " (lists.zipWith paramStr (math.range 0:int32 (lists.length params)) params),
-                        ") → ",
-                        resultStr])) in
+                (λts. strings.concat
+                    [
+                      "term ",
+                      localNameOf (TermDefinition/name td),
+                      " : ",
+                      termSignature
+                        TermSignature{
+                          typeParameters = TermSignature/typeParameters
+                              TermSignature{
+                                typeParameters = TermSignature/typeParameters ts,
+                                parameters = lists.map
+                                    (λp. Parameter{
+                                        name = Parameter/name p,
+                                        type = Parameter/type p,
+                                        isLazy = Parameter/isLazy p,
+                                        annotations = Parameter/annotations p})
+                                    (TermSignature/parameters ts),
+                                result = TermSignature/result ts},
+                          parameters = TermSignature/parameters
+                              TermSignature{
+                                typeParameters = TermSignature/typeParameters ts,
+                                parameters = lists.map
+                                    (λp. Parameter{
+                                        name = Parameter/name p,
+                                        type = Parameter/type p,
+                                        isLazy = Parameter/isLazy p,
+                                        annotations = Parameter/annotations p})
+                                    (TermSignature/parameters ts),
+                                result = TermSignature/result ts},
+                          result = Result{
+                            type = Result/type (TermSignature/result ts),
+                            annotations = Result/annotations (TermSignature/result ts)}}]) in
             let extra := optionals.match
                 msig
                 []

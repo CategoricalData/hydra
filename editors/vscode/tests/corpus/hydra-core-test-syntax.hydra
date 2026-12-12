@@ -5323,8 +5323,8 @@ term primitiveSignatureSyntaxGroup =
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "module test.alpha\n\n## Test whether a character is alphabetic.\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha (char: int32) : boolean"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.alpha\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\n## Test whether a character is alphabetic.\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha : (char: int32) → boolean"}},
+                    "module test.alpha\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha (char: int32) : boolean"),
+            expected = λ_. "# hydra-syntax: 2\nmodule test.alpha\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha : (char: int32) → boolean"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -5349,6 +5349,29 @@ term primitiveSignatureSyntaxGroup =
                   (parseModule
                     "module test.noparam\n\nprimitive currentTime () : int32"),
             expected = λ_. "# hydra-syntax: 2\nmodule test.noparam\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive currentTime : int32"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a primitive's '@param' doc line sets the parameter's description",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. optionals.match
+                      (lists.head (Module/definitions m))
+                      "no definitions"
+                      (λd. case Definition d {
+                          primitive pd = optionals.withDefault
+                              "no description"
+                              (optionals.bind
+                                (lists.head
+                                  (TermSignature/parameters
+                                    (PrimitiveDefinition/signature pd)))
+                                (λp. Parameter/description p)),
+                          _ = "not a primitive"}))
+                  (parseModule
+                    "module test.alpha\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\nprimitive isAlpha : (char: int32) → boolean"),
+            expected = λ_. "the character to test, as a Unicode code point"}},
         tags = [],
         provisions = []}]}
 
@@ -6011,6 +6034,77 @@ term syntaxRevisionGroup =
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
+        name = "#897: a digit-leading variable prints backticked",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. model.term Term{variable = Name{"0abc"}},
+            expected = λ_. "`0abc`"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "#897: an exponent-like variable prints backticked",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. model.term Term{variable = Name{"7e5"}},
+            expected = λ_. "`7e5`"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "#897: a letter-leading alphanumeric variable prints bare",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. model.term
+                  Term{variable = Name{"abc123"}},
+            expected = λ_. "abc123"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "#897: digit-leading variables round-trip",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm
+                    (model.term
+                      Term{variable = Name{"4ep2x"}})),
+            expected = λ_. model.term
+                  Term{variable = Name{"4ep2x"}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "#897: a variable starting with 'λ' prints backticked",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. model.term Term{variable = Name{"λx"}},
+            expected = λ_. "`λx`"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "#897: a variable starting with 'λ' round-trips",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm
+                    (model.term Term{variable = Name{"λx"}})),
+            expected = λ_. model.term Term{variable = Name{"λx"}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "#897: a variable starting with 'Λ' round-trips",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm
+                    (model.term Term{variable = Name{"Λt"}})),
+            expected = λ_. model.term Term{variable = Name{"Λt"}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
         name = "R2: lambda",
         case = TestCase{
           universal = UniversalTestCase{
@@ -6543,6 +6637,87 @@ term syntaxRevisionGroup =
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
+        name = "stacked term annotations chain left",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. case Term t {
+                      annotated at = model.term (AnnotatedTerm/body at),
+                      _ = "not annotated"})
+                  (parseTerm
+                    "x@{inner = \"i\"}@{outer = \"o\"}"),
+            expected = λ_. "x@{inner = \"i\"}"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "stacked type annotations chain left",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. case Type t {
+                      annotated at = model.type (AnnotatedType/body at),
+                      _ = "not annotated"})
+                  (parseType
+                    "string@{inner = \"i\"}@{outer = \"o\"}"),
+            expected = λ_. "string@{inner = \"i\"}"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "an annotated annotation payload is parenthesized",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. model.term
+                  Term{
+                    annotated = AnnotatedTerm{
+                      body = Term{
+                        variable = Name{"x"}},
+                      annotation = Term{
+                        annotated = AnnotatedTerm{
+                          body = Term{
+                            variable = Name{"m"}},
+                          annotation = Term{
+                            map = maps.fromList
+                                [(Term{variable = Name{"tag"}}, Term{literal = Literal{string = "x"}})]}}}}},
+            expected = λ_. "x@(m@{tag = \"x\"})"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "an annotated annotation payload round-trips",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm
+                    (model.term
+                      Term{
+                        annotated = AnnotatedTerm{
+                          body = Term{
+                            variable = Name{"x"}},
+                          annotation = Term{
+                            annotated = AnnotatedTerm{
+                              body = Term{
+                                variable = Name{"m"}},
+                              annotation = Term{
+                                map = maps.fromList
+                                    [(Term{variable = Name{"tag"}}, Term{literal = Literal{string = "x"}})]}}}}})),
+            expected = λ_. model.term
+                  Term{
+                    annotated = AnnotatedTerm{
+                      body = Term{
+                        variable = Name{"x"}},
+                      annotation = Term{
+                        annotated = AnnotatedTerm{
+                          body = Term{
+                            variable = Name{"m"}},
+                          annotation = Term{
+                            map = maps.fromList
+                                [(Term{variable = Name{"tag"}}, Term{literal = Literal{string = "x"}})]}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
         name = "R8: list T",
         case = TestCase{
           universal = UniversalTestCase{
@@ -6642,6 +6817,22 @@ term syntaxRevisionGroup =
             expected = λ_. model.type
                   Type{
                     list = Type{
+                      literal = LiteralType{
+                        integer = IntegerType{
+                          `int32`}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "R8: wrap(T) still parses",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.type t2)
+                  (parseType "wrap(int32)"),
+            expected = λ_. model.type
+                  Type{
+                    wrap = Type{
                       literal = LiteralType{
                         integer = IntegerType{
                           `int32`}}}}}},
@@ -6874,6 +7065,57 @@ term syntaxRevisionGroup =
                         annotation = Term{
                           map = maps.fromList
                               [(Term{variable = Name{"tag"}}, Term{literal = Literal{string = "x"}})]}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "R8: an annotation after a parenthesized wrap argument annotates the argument",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.type t2)
+                  (parseType
+                    "wrap (list int32)@{tag = \"x\"}"),
+            expected = λ_. model.type
+                  Type{
+                    wrap = Type{
+                      annotated = AnnotatedType{
+                        body = Type{
+                          list = Type{
+                            literal = LiteralType{
+                              integer = IntegerType{
+                                `int32`}}}},
+                        annotation = Term{
+                          map = maps.fromList
+                              [(Term{variable = Name{"tag"}}, Term{literal = Literal{string = "x"}})]}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "R8: an annotation after a parenthesized wrap argument leaves the wrap unannotated",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. case Type t {
+                      annotated at = model.type (AnnotatedType/body at),
+                      _ = "not annotated"})
+                  (parseType
+                    "wrap (list int32)@{tag = \"x\"}"),
+            expected = λ_. "not annotated"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "R8: an annotation after a parenthesized wrap annotates the wrap",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. case Type t {
+                      annotated at = model.type (AnnotatedType/body at),
+                      _ = "not annotated"})
+                  (parseType
+                    "(wrap (list int32))@{tag = \"x\"}"),
+            expected = λ_. "wrap (list int32)"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{

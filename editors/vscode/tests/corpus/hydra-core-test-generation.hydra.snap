@@ -454,7 +454,7 @@
 #                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                           ^ source.hydra
 #                                                                            ^^ source.hydra
->                expected = λ_. "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`∀a.identity(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}},
+>                expected = λ_. "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`term identity : ∀a. a → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}},
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
 #                        ^ source.hydra
@@ -474,20 +474,20 @@
 #                                                                        ^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                                             ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
 #                                                                                               ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                           ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                             ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                               ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                             ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                               ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                 ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                                               ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                 ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                   ^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                            ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                              ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                              ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                  ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                                                ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                  ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                    ^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                                                                     ^^ source.hydra
+#                                                                                                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                                                                                      ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^ source.hydra variable.other.member.hydra
@@ -1000,7 +1000,7 @@
 #                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                           ^ source.hydra
 #                                                                            ^^ source.hydra
->                expected = λ_. "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`∀a.identity(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`\n\n## identity2\n\n*(undocumented)*\n\n`∀a.identity2(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}},
+>                expected = λ_. "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`term identity : ∀a. a → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`\n\n## identity2\n\n*(undocumented)*\n\n`term identity2 : ∀a. a → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}},
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
 #                        ^ source.hydra
@@ -1020,38 +1020,38 @@
 #                                                                        ^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                                             ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
 #                                                                                               ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                           ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                             ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                               ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                             ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                               ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                 ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                                               ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                 ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                   ^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                                                                  ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                                    ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                                      ^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                                                                                  ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                                                    ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                                                                                                      ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                                                                        ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                                                                                                                                     ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                            ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                              ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                              ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                  ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                                                ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                  ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                    ^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                                                                   ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                                     ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                                       ^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                                                                                   ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                                                     ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                                                       ^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                                                                                                       ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                                                                         ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                                                                                                                                                                                                       ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                                                                                                         ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                                                                                                                                                       ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                                                                                                         ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                                                                                                           ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                                                                                                                                                                                                                         ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                                                                                                                           ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                                                                                                                                                                         ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                                                                                                                           ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                                                                                                                                                                                                                                           ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                                                                                                                                                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                                                                                                                                                                                                                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                                                                                                                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                                                                                                                                                                                               ^^ source.hydra
+#                                                                                                                                                                                                                                                                                             ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                                                                                                                                               ^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                                                                                                                                                                                              ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                                                                                                                                                                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                                                                                                                                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                                                                                                                                                                                                                 ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^ source.hydra variable.other.member.hydra
@@ -1332,7 +1332,7 @@
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                  ^ source.hydra
 #                                                   ^^ source.hydra
->                expected = λ_. "# hydra.testInput.prim\n\n## example\n\nA trivial constant primitive\n\n`example : string`\n\n**[HYDRA-TEST-INPUT-PRIM-EXAMPLE-CONSTANT-VALUE] (requirement)** This primitive always returns the same string value."}},
+>                expected = λ_. "# hydra.testInput.prim\n\n## example\n\nA trivial constant primitive\n\n`primitive example : string`\n\n**[HYDRA-TEST-INPUT-PRIM-EXAMPLE-CONSTANT-VALUE] (requirement)** This primitive always returns the same string value."}},
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
 #                        ^ source.hydra
@@ -1352,14 +1352,14 @@
 #                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                                                    ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
 #                                                                                                      ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                        ^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                          ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                            ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                                                                                                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                                                                                                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                                                                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                                                                                                                                      ^^ source.hydra
+#                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                    ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                      ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                                                                                                                                             ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                                                                                                                                                                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                                                                                                                                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                                                                                                                                                                ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^ source.hydra variable.other.member.hydra
@@ -1889,7 +1889,7 @@
 #                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                           ^ source.hydra
 #                                                                            ^^ source.hydra
->                expected = λ_. "# hydra.testInput.undoc\n\n## identity\n\n*(undocumented)*\n\n`∀a.identity(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}},
+>                expected = λ_. "# hydra.testInput.undoc\n\n## identity\n\n*(undocumented)*\n\n`term identity : ∀a. a → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"}},
 #^^^^^^^^^^^^^^^^ source.hydra
 #                ^^^^^^^^ source.hydra variable.other.member.hydra
 #                        ^ source.hydra
@@ -1909,20 +1909,20 @@
 #                                                                          ^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
 #                                                                                          ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
 #                                                                                            ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                        ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                          ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                            ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                          ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                            ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                              ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                                            ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                              ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                                                                                                                                ^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
-#                                                                                                                                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                                                                                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                         ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                           ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                             ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                           ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                             ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                               ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                                             ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                               ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
+#                                                                                                                                                                 ^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                                                                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                                                                                                                                                  ^^ source.hydra
+#                                                                                                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                                                                                                   ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^ source.hydra variable.other.member.hydra

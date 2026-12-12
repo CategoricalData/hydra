@@ -144,7 +144,7 @@ term andLevel =
             (parsers.pure a)))
 
 ## Parse a term-level or type-level '@' annotation suffix
-term annot = parsers.bind (lexeme (parsers.char 64:int32)) (λ_. postfixTerm)
+term annot = parsers.bind (lexeme (parsers.char 64:int32)) (λ_. atomicTerm)
 
 ## Parse a tightest-level term: any construct other than application, annotation, or type application
 term atomicTerm =
@@ -2519,16 +2519,7 @@ term typeAtomWith = λarg. parsers.map
                           (λ_. parsers.pure flds))))),
           parsers.bind (typeKeyword "unit") (λ_. parsers.pure Type{`unit`}),
           parsers.bind (typeKeyword "void") (λ_. parsers.pure Type{`void`}),
-          parsers.bind
-            (typeKeyword "wrap")
-            (λ_. parsers.map
-                (λt. Type{wrap = t})
-                (parsers.alt
-                  (parsers.try
-                    (parsers.bind
-                      (typeKeyword "(")
-                      (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ")") (λ_. parsers.pure t)))))
-                  arg)),
+          parsers.bind (typeKeyword "wrap") (λ_. parsers.map (λt. Type{wrap = t}) arg),
           parsers.bind
             (typeKeyword "(")
             (λ_. parsers.bind

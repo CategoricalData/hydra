@@ -182,15 +182,18 @@ term spanToTerm = λspan.
 ## Remove the 'comment' annotation key from a term and its subterms, wherever present (#842)
 term stripComments = λ`term`. rewriteTerm
     (λrecurse, t. case Term t {
-        annotated at = let anns := getAnnotationMap (AnnotatedTerm/annotation at) in
-          let stripped := maps.delete keyComment anns in
-          ifElse
-            (maps.isEmpty stripped)
-            (recurse (AnnotatedTerm/body at))
-            Term{
-              annotated = AnnotatedTerm{
-                body = recurse (AnnotatedTerm/body at),
-                annotation = wrapAnnotationMap stripped}},
+        annotated at = case Term (AnnotatedTerm/annotation at) {
+            map _ = let anns := getAnnotationMap
+                  (AnnotatedTerm/annotation at) in
+              let stripped := maps.delete keyComment anns in
+              ifElse
+                (maps.isEmpty stripped)
+                (recurse (AnnotatedTerm/body at))
+                Term{
+                  annotated = AnnotatedTerm{
+                    body = recurse (AnnotatedTerm/body at),
+                    annotation = wrapAnnotationMap stripped}},
+            _ = recurse t},
         _ = recurse t})
     `term`
 

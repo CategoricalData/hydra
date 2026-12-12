@@ -2156,16 +2156,18 @@ term stripCommentsInType = λtyp.
   let remove := λrecurse, typ.
       let rewritten := recurse typ
       in case Type rewritten {
-        annotated at = let anns := getAnnotationMap
-              (AnnotatedType/annotation at) in
-          let stripped := maps.delete keyComment anns in
-          ifElse
-            (maps.isEmpty stripped)
-            (AnnotatedType/body at)
-            Type{
-              annotated = AnnotatedType{
-                body = AnnotatedType/body at,
-                annotation = wrapAnnotationMap stripped}},
+        annotated at = case Term (AnnotatedType/annotation at) {
+            map _ = let anns := getAnnotationMap
+                  (AnnotatedType/annotation at) in
+              let stripped := maps.delete keyComment anns in
+              ifElse
+                (maps.isEmpty stripped)
+                (AnnotatedType/body at)
+                Type{
+                  annotated = AnnotatedType{
+                    body = AnnotatedType/body at,
+                    annotation = wrapAnnotationMap stripped}},
+            _ = rewritten},
         _ = rewritten}
   in rewriteType remove typ
 
