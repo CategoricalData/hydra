@@ -28,6 +28,7 @@ and serves as a reference for adding other constructs like pairs, sum types, etc
   - [Step 11: Final Verification](#step-11-final-verification)
   - [Step 11.5: Update Language Support](#step-115-update-language-support-optional)
   - [Step 12: Add tests](#step-12-add-tests)
+  - [Step 13: Ship a JSON migration](#step-13-ship-a-json-migration)
 - [Common Pitfalls](#common-pitfalls)
 - [Tips for Success](#tips-for-success)
 - [File Modification Checklist](#file-modification-checklist)
@@ -857,6 +858,24 @@ ulimit -n 4096; stack test
 ```
 
 **Expected Result:** All tests pass (e.g., 2278 examples, 0 failures)
+
+### Step 13: Ship a JSON migration
+
+A change to a kernel type's representation that makes the previous release's module JSON decode differently
+(or not at all) is a **breaking kernel change**.
+Every breaking kernel change ships, in the same release, a JSON-to-JSON migration from the old representation to the new,
+so that projects can move their `.hydra` sources and module JSON with
+[`hydra-migrate`](../../overlay/python/hydra-build/src/main/python/hydra/build/overlay/python/migrate/README.md).
+
+1. Add the migration to `migrations.py` in that directory, identified by (from-version, to-version, change).
+   Migrations compose in order; keep each one small and named for the change.
+2. Add a fixture under `fixtures/<from>-to-<to>/` that exercises the changed shape, and regenerate `fixtures/expected/`.
+3. Run `check_fixtures.py`: each fixture's migrated module must equal the module the new version parses from the
+   migrated text (print, reparse, compare).
+4. List the migration in the release notes and the version's migration guide.
+
+Migrations are Python for now; the target is Hydra code (JSON to JSON), so that every host gets them
+and the build can migrate committed JSON before decoding it with an older published host.
 
 ---
 
