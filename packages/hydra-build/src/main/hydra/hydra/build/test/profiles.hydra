@@ -1,0 +1,331 @@
+# hydra-syntax: 2
+## Test cases for the generation-profile evaluator in hydra.build.profiles
+module hydra.build.test.profiles
+
+import hydra.build.format
+import hydra.build.profiles
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.logic
+import hydra.core.model
+import hydra.core.packaging
+import hydra.core.print.model
+import hydra.core.testing
+
+## Test cases for the generation-profile evaluator in hydra.build.profiles
+term allTests =
+  TestGroup{
+    name = "build.profiles",
+    subgroups = [
+      TestGroup{
+        name = "filterModuleNames",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "include minus exclude, in input order",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λn. ModuleName/ n)
+                      (filterModuleNames
+                        ModuleFilter{
+                          include = given ["a.b.lib.*", "a.b.model"],
+                          exclude = given ["a.b.lib.two"]}
+                        [
+                          ModuleName{"a.b.lib.one"},
+                          ModuleName{"a.b.lib.two"},
+                          ModuleName{"a.b.model"},
+                          ModuleName{"a.b.terms"},
+                          ModuleName{"a.b.util"}]),
+                expected = λ_. `list`
+                      (λn. ModuleName/ n)
+                      [ModuleName{"a.b.lib.one"}, ModuleName{"a.b.model"}]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "no include patterns pass nothing",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λn. ModuleName/ n)
+                      (filterModuleNames
+                        ModuleFilter{}
+                        [
+                          ModuleName{"a.b.lib.one"},
+                          ModuleName{"a.b.lib.two"},
+                          ModuleName{"a.b.model"},
+                          ModuleName{"a.b.terms"},
+                          ModuleName{"a.b.util"}]),
+                expected = λ_. `list` (λn. ModuleName/ n) []}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "moduleNameMatches",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "prefix pattern matches a submodule",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. ifElse
+                      (moduleNameMatches
+                        "a.b.lib.*"
+                        ModuleName{"a.b.lib.one"})
+                      "true"
+                      "false",
+                expected = λ_. "true"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "prefix pattern does not match a sibling with the same leading characters",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. ifElse
+                      (moduleNameMatches
+                        "a.b.lib.*"
+                        ModuleName{"a.b.library"})
+                      "true"
+                      "false",
+                expected = λ_. "false"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "exact pattern matches itself",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. ifElse
+                      (moduleNameMatches
+                        "a.b.model"
+                        ModuleName{"a.b.model"})
+                      "true"
+                      "false",
+                expected = λ_. "true"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "exact pattern does not match a submodule",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. ifElse
+                      (moduleNameMatches
+                        "a.b.model"
+                        ModuleName{"a.b.model.x"})
+                      "true"
+                      "false",
+                expected = λ_. "false"}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "partitionScannedModules",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "test filter splits main from test, both sorted",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. pair
+                      (λxs. `list` (λn. ModuleName/ n) xs)
+                      (λys. `list` (λn. ModuleName/ n) ys)
+                      (partitionScannedModules
+                        ModuleScan{
+                          test = given ModuleFilter{
+                              include = given ["x.core.test.*"],
+                              exclude = given ["x.core.test.utils"]}}
+                        [ModuleName{"x.core.test.utils"}, ModuleName{"x.core.model"}, ModuleName{"x.core.test.suite"}]),
+                expected = λ_. pair
+                      (λxs. `list` (λn. ModuleName/ n) xs)
+                      (λys. `list` (λn. ModuleName/ n) ys)
+                      ([ModuleName{"x.core.model"}, ModuleName{"x.core.test.utils"}], [ModuleName{"x.core.test.suite"}])}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "no test filter means no test modules",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. pair
+                      (λxs. `list` (λn. ModuleName/ n) xs)
+                      (λys. `list` (λn. ModuleName/ n) ys)
+                      (partitionScannedModules
+                        ModuleScan{}
+                        [ModuleName{"x.b"}, ModuleName{"x.a"}]),
+                expected = λ_. pair
+                      (λxs. `list` (λn. ModuleName/ n) xs)
+                      (λys. `list` (λn. ModuleName/ n) ys)
+                      ([ModuleName{"x.a"}, ModuleName{"x.b"}], [])}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "selectFamilyModules",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "none selects nothing",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "left")
+                      (λr. `list` (λn. ModuleName/ n) r)
+                      (selectFamilyModules
+                        FamilySelection{
+                          select = ModuleSelector{
+                            `none`}}
+                        [
+                          ModuleName{"a.b.lib.one"},
+                          ModuleName{"a.b.lib.two"},
+                          ModuleName{"a.b.model"},
+                          ModuleName{"a.b.terms"},
+                          ModuleName{"a.b.util"}]
+                        [ModuleName{"a.b.model"}, ModuleName{"a.b.util"}]),
+                expected = λ_. `list` (λn. ModuleName/ n) []}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "types selects the type-defining modules",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "left")
+                      (λr. `list` (λn. ModuleName/ n) r)
+                      (selectFamilyModules
+                        FamilySelection{
+                          select = ModuleSelector{
+                            types}}
+                        [
+                          ModuleName{"a.b.lib.one"},
+                          ModuleName{"a.b.lib.two"},
+                          ModuleName{"a.b.model"},
+                          ModuleName{"a.b.terms"},
+                          ModuleName{"a.b.util"}]
+                        [ModuleName{"a.b.model"}, ModuleName{"a.b.util"}]),
+                expected = λ_. `list`
+                      (λn. ModuleName/ n)
+                      [ModuleName{"a.b.model"}, ModuleName{"a.b.util"}]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "all selects every main module",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "left")
+                      (λr. `list` (λn. ModuleName/ n) r)
+                      (selectFamilyModules
+                        FamilySelection{
+                          select = ModuleSelector{
+                            all}}
+                        [
+                          ModuleName{"a.b.lib.one"},
+                          ModuleName{"a.b.lib.two"},
+                          ModuleName{"a.b.model"},
+                          ModuleName{"a.b.terms"},
+                          ModuleName{"a.b.util"}]
+                        [ModuleName{"a.b.model"}, ModuleName{"a.b.util"}]),
+                expected = λ_. `list`
+                      (λn. ModuleName/ n)
+                      [
+                        ModuleName{"a.b.lib.one"},
+                        ModuleName{"a.b.lib.two"},
+                        ModuleName{"a.b.model"},
+                        ModuleName{"a.b.terms"},
+                        ModuleName{"a.b.util"}]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "include adds and exclude removes, sorted",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "left")
+                      (λr. `list` (λn. ModuleName/ n) r)
+                      (selectFamilyModules
+                        FamilySelection{
+                          select = ModuleSelector{
+                            types},
+                          include = given ["a.b.lib.*"],
+                          exclude = given ["a.b.lib.two"]}
+                        [
+                          ModuleName{"a.b.lib.one"},
+                          ModuleName{"a.b.lib.two"},
+                          ModuleName{"a.b.model"},
+                          ModuleName{"a.b.terms"},
+                          ModuleName{"a.b.util"}]
+                        [ModuleName{"a.b.model"}, ModuleName{"a.b.util"}]),
+                expected = λ_. `list`
+                      (λn. ModuleName/ n)
+                      [ModuleName{"a.b.lib.one"}, ModuleName{"a.b.model"}, ModuleName{"a.b.util"}]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "exclude wins over include",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "left")
+                      (λr. `list` (λn. ModuleName/ n) r)
+                      (selectFamilyModules
+                        FamilySelection{
+                          select = ModuleSelector{
+                            `none`},
+                          include = given ["a.b.terms"],
+                          exclude = given ["a.b.terms"]}
+                        [
+                          ModuleName{"a.b.lib.one"},
+                          ModuleName{"a.b.lib.two"},
+                          ModuleName{"a.b.model"},
+                          ModuleName{"a.b.terms"},
+                          ModuleName{"a.b.util"}]
+                        [ModuleName{"a.b.model"}, ModuleName{"a.b.util"}]),
+                expected = λ_. `list` (λn. ModuleName/ n) []}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "an include pattern matching no main module is an error",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "left")
+                      (λr. `list` (λn. ModuleName/ n) r)
+                      (selectFamilyModules
+                        FamilySelection{
+                          select = ModuleSelector{
+                            `none`},
+                          include = given ["a.b.missing"]}
+                        [
+                          ModuleName{"a.b.lib.one"},
+                          ModuleName{"a.b.lib.two"},
+                          ModuleName{"a.b.model"},
+                          ModuleName{"a.b.terms"},
+                          ModuleName{"a.b.util"}]
+                        [ModuleName{"a.b.model"}, ModuleName{"a.b.util"}]),
+                expected = λ_. "left"}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "typeDefiningModuleNames",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "modules without type definitions are dropped",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λn. ModuleName/ n)
+                      (typeDefiningModuleNames
+                        [
+                          Module{
+                            name = ModuleName{"a.types"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                type = TypeDefinition{
+                                  name = Name{"a.types.T"},
+                                  body = TypeScheme{
+                                    variables = [],
+                                    body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                    constraints = map{}}}}]},
+                          Module{name = ModuleName{"a.empty"}, dependencies = [], definitions = []}]),
+                expected = λ_. `list`
+                      (λn. ModuleName/ n)
+                      [ModuleName{"a.types"}]}},
+            tags = [],
+            provisions = []}]}],
+    cases = []}

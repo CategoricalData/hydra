@@ -1,0 +1,63 @@
+# hydra-syntax: 2
+## Publish-set dependency-closure guard and leaves-first ordering, shared by the publish drivers
+module hydra.build.publishsets
+
+import hydra.core.lib.eithers
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.sets
+import hydra.core.packaging
+import hydra.core.sorting
+
+## The packages that need no coders loaded during JSON->target transform (hydra-kernel, hydra-haskell)
+term coderBaselinePackages = [PackageName{"hydra-kernel"}, PackageName{"hydra-haskell"}]
+
+## Whether the publish set is dependency-closed given the externally-satisfied set
+term isPublishSetClosed = λpackages, publishSet, externallySatisfied. lists.isEmpty
+    (strandedDeps
+      packages
+      publishSet
+      externallySatisfied)
+
+## The names of a package's direct dependencies
+term packageDepNames = λpkg. lists.map (λd. PackageDependency/name d) (Package/dependencies pkg)
+
+## The publish set in leaves-first topological order
+term publishSetTopoOrder = λpackages, publishSet. `either`
+    (λ`_cycles`. publishSet)
+    (λsorted. sorted)
+    (topologicalSort
+      (lists.map
+        (λpkg. (Package/name pkg, lists.filter (λdep. lists.member dep publishSet) (packageDepNames pkg)))
+        (lists.filter
+          (λpkg. lists.member (Package/name pkg) publishSet)
+          packages)))
+
+## Whether a package needs coders loaded during JSON->target transform (all but the baseline packages)
+term requiresCoders = λpkg. not (lists.member pkg coderBaselinePackages)
+
+## Every package that transitively depends on the root (including the root), sorted
+term reverseDepClosure = λpackages, root.
+  let dependents := λname. fromList
+        (lists.map
+          (λpkg. Package/name pkg)
+          (lists.filter
+            (λpkg. lists.member name (packageDepNames pkg))
+            packages))
+  in lists.sortBy
+    (λn. PackageName/ n)
+    (toList (findReachableNodes dependents root))
+
+## The (member, missingDep) pairs stranded by publishing the set (empty = closed)
+term strandedDeps = λpackages, publishSet, externallySatisfied. lists.concat
+    (lists.map
+      (λpkg. lists.map
+          (λdep. (Package/name pkg, dep))
+          (lists.filter
+            (λdep. and
+                (not (lists.member dep publishSet))
+                (not (lists.member dep externallySatisfied)))
+            (packageDepNames pkg)))
+      (lists.filter
+        (λpkg. lists.member (Package/name pkg) publishSet)
+        packages))

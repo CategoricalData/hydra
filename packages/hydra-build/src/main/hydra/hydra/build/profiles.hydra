@@ -1,0 +1,87 @@
+# hydra-syntax: 2
+## Evaluation of package generation profiles: which source modules are main or test modules, and which main modules get each family of derived modules. See https://github.com/CategoricalData/hydra/issues/851
+module hydra.build.profiles
+
+import hydra.build.format
+import hydra.build.modules
+import hydra.core.errors
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.math
+import hydra.core.lib.optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.packaging
+
+## The module names which match some include pattern of a module filter and no exclude pattern, in input order
+term filterModuleNames = λflt, names.
+  let include := withDefault [] (ModuleFilter/include flt) in
+  let exclude := withDefault [] (ModuleFilter/exclude flt) in
+  lists.filter
+    (λn. and (moduleNameMatchesAny include n) (not (moduleNameMatchesAny exclude n)))
+    names
+
+## Whether a module-name pattern (an exact name, or "prefix.*") matches a module name
+term moduleNameMatches = λpat, mn.
+  let name := ModuleName/ mn in
+  let patChars := strings.toList pat in
+  let patLen := lists.length patChars in
+  let isPrefixPattern := and
+      (gte patLen 2:int32)
+      (equal
+        (strings.fromList (lists.drop (sub patLen 2:int32) patChars))
+        ".*") in
+  let prefix := strings.fromList (lists.take (sub patLen 1:int32) patChars) in
+  ifElse
+    isPrefixPattern
+    (equal
+      (strings.fromList (lists.take (strings.length prefix) (strings.toList name)))
+      prefix)
+    (equal pat name)
+
+## Whether any of a list of module-name patterns matches a module name
+term moduleNameMatchesAny = λpats, mn. not (lists.isEmpty (lists.filter (λp. moduleNameMatches p mn) pats))
+
+## Partition scanned module names into sorted (main, test) lists per a module scan's test filter
+term partitionScannedModules = λscan, names.
+  let sorted := lists.sort (lists.distinct names) in
+  let test := match
+      (ModuleScan/test scan)
+      []
+      (λflt. filterModuleNames flt sorted) in
+  let testSet := sets.fromList test in
+  (lists.filter (λn. not (sets.member n testSet)) sorted, test)
+
+## The main modules selected by a family selection, given the package's main modules and its type-defining modules; fails if an include pattern matches no main module
+term selectFamilyModules = λsel, main, typeMods.
+  let include := withDefault [] (FamilySelection/include sel) in
+  let exclude := withDefault [] (FamilySelection/exclude sel) in
+  let typeSet := sets.fromList typeMods in
+  let base := case ModuleSelector (FamilySelection/select sel) {
+      none _ = [],
+      types _ = lists.filter
+          (λn. sets.member n typeSet)
+          main,
+      all _ = main} in
+  let unmatched := lists.filter
+      (λp. lists.isEmpty
+          (lists.filter (λn. moduleNameMatches p n) main))
+      include in
+  let included := lists.filter
+      (λn. moduleNameMatchesAny include n)
+      main in
+  match
+    (lists.head unmatched)
+    (right (lists.sort
+      (lists.distinct
+        (lists.filter
+          (λn. not (moduleNameMatchesAny exclude n))
+          (lists.concat2 base included)))))
+    (λp. left Error{
+        other = OtherError{strings.concat
+          ["generation profile: include pattern ", p, " matches no main module of the package"]}})
+
+## The names of the modules containing at least one type definition, in input order
+term typeDefiningModuleNames = λmods. lists.map (λm. Module/name m) (filterTypeModules mods)

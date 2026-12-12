@@ -1,0 +1,41 @@
+# hydra-syntax: 2
+## The pure assembly-plan derivation: the ordered overlay-copy entries and keep-paths for a distribution package
+module hydra.build.assemblyplan
+
+import hydra.core.lib.lists
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+
+## The full assembly plan (entries, keepPaths) for a (package, language) pair
+term deriveAssemblyPlan = λpkg, lang, availableTrees, treeFiles. (overlayEntries pkg lang availableTrees, keepPathsFor pkg lang treeFiles)
+
+## The (sourceSetDir, relPath) keep-paths for a package's copied overlay files
+term keepPathsFor = λpkg, lang, treeFiles. `map` (λtf. (remapDest pkg lang (first tf), second tf)) treeFiles
+
+## The ordered (sourceTree, destTree, merge) overlay-copy entries for a package's available trees
+term overlayEntries = λpkg, lang, availableTrees. `map`
+    (λsubdir. (
+        sourceSetSubdir (strings.concat ["overlay/", lang, "/", pkg]) subdir,
+        (sourceSetSubdir (strings.concat ["dist/", lang, "/", pkg]) subdir, "merge")))
+    availableTrees
+
+## Remap an overlay source-set subdir to its dist/<lang>/<pkg>/<subdir> destination
+term remapDest = λpkg, lang, subdir. sourceSetSubdir (strings.concat ["dist/", lang, "/", pkg]) subdir
+
+## Join a package root and a source-set subdirectory with a / separator
+term sourceSetSubdir = λroot, subdir. strings.concat [root, "/", subdir]
+
+## The TypeScript cross-package symlink graph as (sourceTree, destTree, kind) triples
+term typescriptImportGraph = let kernelMain := "dist/typescript/hydra-kernel/src/main/typescript/hydra" in
+let kernelTest := "dist/typescript/hydra-kernel/src/test/typescript/hydra" in
+let rdfMain := "dist/typescript/hydra-rdf/src/main/typescript/hydra" in
+let pgMain := "dist/typescript/hydra-pg/src/main/typescript/hydra" in
+let buildMain := "dist/typescript/hydra-build/src/main/typescript/hydra" in
+let buildTest := "dist/typescript/hydra-build/src/test/typescript/hydra" in
+[
+  (kernelMain, (rdfMain, "symlinkTree")),
+  (kernelMain, (pgMain, "symlinkTree")),
+  (rdfMain, (pgMain, "symlinkTree")),
+  (kernelMain, (buildMain, "symlinkTree")),
+  (buildTest, (kernelTest, "symlinkTree")),
+  (strings.concat [buildMain, "/build"], (strings.concat [kernelMain, "/build"], "symlinkDir"))]

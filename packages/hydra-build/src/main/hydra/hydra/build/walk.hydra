@@ -1,0 +1,33 @@
+# hydra-syntax: 2
+## Pure directory-traversal decision helpers: deterministic ordering and basename matching over observed paths
+module hydra.build.walk
+
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.strings
+
+## The final /-separated segment of a path (its file name)
+term baseName = λpath. match (lists.last (splitOn "/" path)) path (λseg. seg)
+
+## The extension of a path (after the final . in its file name), or empty if none
+term extensionOf = λpath.
+  let dotParts := splitOn "." (baseName path)
+  in ifElse (gt (lists.length dotParts) 1:int32) (match (lists.last dotParts) "" (λext. ext)) ""
+
+## Paths whose file name equals the given name, sorted deterministically
+term filterByBaseName = λname, paths. sortPaths (lists.filter (λpath. matchesBaseName name path) paths)
+
+## Paths whose extension equals the given extension, sorted deterministically
+term filterByExtension = λext, paths. sortPaths (lists.filter (λpath. matchesExtension ext path) paths)
+
+## Whether a path's file name equals the given name
+term matchesBaseName = λname, path. equal (baseName path) name
+
+## Whether a path's extension equals the given extension
+term matchesExtension = λext, path. equal (extensionOf path) ext
+
+## Sort a list of paths into a deterministic ascending order
+term sortPaths = λpaths. lists.sort paths

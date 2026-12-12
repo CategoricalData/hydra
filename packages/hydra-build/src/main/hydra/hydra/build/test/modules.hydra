@@ -1,0 +1,881 @@
+# hydra-syntax: 2
+## Test cases for the pure module-list utilities in hydra.build.modules
+module hydra.build.test.modules
+
+import hydra.build.modules
+import hydra.core.lib.optionals
+import hydra.core.lib.strings
+import hydra.core.model
+import hydra.core.packaging
+import hydra.core.print.model
+import hydra.core.scoping
+import hydra.core.testing
+
+## Test cases for the pure module-list utilities in hydra.build.modules
+term allTests =
+  TestGroup{
+    name = "build.modules",
+    subgroups = [
+      TestGroup{
+        name = "dedupPreservingOrder",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "empty",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λs. s)
+                      (dedupPreservingOrder []),
+                expected = λ_. `list` (λs. s) []}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "no duplicates unchanged",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λs. s)
+                      (dedupPreservingOrder ["a", "b", "c"]),
+                expected = λ_. `list` (λs. s) ["a", "b", "c"]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "duplicates dropped, first-occurrence order kept",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λs. s)
+                      (dedupPreservingOrder
+                        ["b", "a", "b", "c", "a"]),
+                expected = λ_. `list` (λs. s) ["b", "a", "c"]}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "filterKernelModules",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "hydra.* dropped, non-hydra kept",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      (filterKernelModules
+                        [
+                          Module{
+                            name = ModuleName{"hydra.core.model"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                type = TypeDefinition{
+                                  name = Name{"hydra.core.model.Foo"},
+                                  body = TypeScheme{
+                                    variables = [],
+                                    body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                    constraints = map{}}}}]},
+                          Module{
+                            name = ModuleName{"example.foo"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                type = TypeDefinition{
+                                  name = Name{"example.foo.Bar"},
+                                  body = TypeScheme{
+                                    variables = [],
+                                    body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                    constraints = map{}}}}]}]),
+                expected = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      [
+                        Module{
+                          name = ModuleName{"example.foo"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              type = TypeDefinition{
+                                name = Name{"example.foo.Bar"},
+                                body = TypeScheme{
+                                  variables = [],
+                                  body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                  constraints = map{}}}}]}]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "hydra.core.json.yaml.* dropped",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      (filterKernelModules
+                        [
+                          Module{
+                            name = ModuleName{"hydra.core.json.yaml.model"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                type = TypeDefinition{
+                                  name = Name{"hydra.core.json.yaml.model.X"},
+                                  body = TypeScheme{
+                                    variables = [],
+                                    body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                    constraints = map{}}}}]},
+                          Module{
+                            name = ModuleName{"other.pkg"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                type = TypeDefinition{
+                                  name = Name{"other.pkg.Y"},
+                                  body = TypeScheme{
+                                    variables = [],
+                                    body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                    constraints = map{}}}}]}]),
+                expected = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      [
+                        Module{
+                          name = ModuleName{"other.pkg"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              type = TypeDefinition{
+                                name = Name{"other.pkg.Y"},
+                                body = TypeScheme{
+                                  variables = [],
+                                  body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                  constraints = map{}}}}]}]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "a name merely containing hydra is kept",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      (filterKernelModules
+                        [
+                          Module{
+                            name = ModuleName{"myhydra.x"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                type = TypeDefinition{
+                                  name = Name{"myhydra.x.Z"},
+                                  body = TypeScheme{
+                                    variables = [],
+                                    body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                    constraints = map{}}}}]}]),
+                expected = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      [
+                        Module{
+                          name = ModuleName{"myhydra.x"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              type = TypeDefinition{
+                                name = Name{"myhydra.x.Z"},
+                                body = TypeScheme{
+                                  variables = [],
+                                  body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                  constraints = map{}}}}]}]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "empty input",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      (filterKernelModules []),
+                expected = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      []}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "filterTypeModules",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "type-def module kept",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      (filterTypeModules
+                        [
+                          Module{
+                            name = ModuleName{"a.types"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                type = TypeDefinition{
+                                  name = Name{"a.types.T"},
+                                  body = TypeScheme{
+                                    variables = [],
+                                    body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                    constraints = map{}}}}]}]),
+                expected = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      [
+                        Module{
+                          name = ModuleName{"a.types"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              type = TypeDefinition{
+                                name = Name{"a.types.T"},
+                                body = TypeScheme{
+                                  variables = [],
+                                  body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                  constraints = map{}}}}]}]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "term-only module dropped",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      (filterTypeModules
+                        [
+                          Module{
+                            name = ModuleName{"a.terms"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"a.terms.f"},
+                                  body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}]}]),
+                expected = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      []}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "empty module dropped",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      (filterTypeModules
+                        [Module{name = ModuleName{"a.empty"}, dependencies = [], definitions = []}]),
+                expected = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      []}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "mixed module (type + term) kept",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      (filterTypeModules
+                        [
+                          Module{
+                            name = ModuleName{"a.mixed"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"a.mixed.f"},
+                                  body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}},
+                              Definition{
+                                type = TypeDefinition{
+                                  name = Name{"a.mixed.T"},
+                                  body = TypeScheme{
+                                    variables = [],
+                                    body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                    constraints = map{}}}}]}]),
+                expected = λ_. `list`
+                      (λm. ModuleName/ (Module/name m))
+                      [
+                        Module{
+                          name = ModuleName{"a.mixed"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"a.mixed.f"},
+                                body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}},
+                            Definition{
+                              type = TypeDefinition{
+                                name = Name{"a.mixed.T"},
+                                body = TypeScheme{
+                                  variables = [],
+                                  body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                  constraints = map{}}}}]}]}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "secondLevelDir",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "two segments plus file",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `optional`
+                      (λs. s)
+                      (secondLevelDir "hydra/java/coder.json"),
+                expected = λ_. `optional`
+                      (λs. s)
+                      (given "hydra/java")}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "deep path keeps only first two",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `optional`
+                      (λs. s)
+                      (secondLevelDir
+                        "hydra/python/model/core.json"),
+                expected = λ_. `optional`
+                      (λs. s)
+                      (given "hydra/python")}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "exactly two segments",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `optional`
+                      (λs. s)
+                      (secondLevelDir "hydra/java"),
+                expected = λ_. `optional`
+                      (λs. s)
+                      (given "hydra/java")}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "one segment is nothing",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `optional`
+                      (λs. s)
+                      (secondLevelDir "hydra"),
+                expected = λ_. `optional` (λs. s) none}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "empty string is nothing",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `optional` (λs. s) (secondLevelDir ""),
+                expected = λ_. `optional` (λs. s) none}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "trailing separator kept (Python semantics)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `optional`
+                      (λs. s)
+                      (secondLevelDir "hydra/"),
+                expected = λ_. `optional` (λs. s) (given "hydra/")}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "stripAllTermTypes",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "empty list",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λm. concat
+                          [
+                            ModuleName/ (Module/name m),
+                            "|",
+                            `list`
+                              (λd. case Definition d {
+                                  type td = concat ["type:", Name/ (TypeDefinition/name td)],
+                                  primitive pd = concat ["prim:", Name/ (PrimitiveDefinition/name pd)],
+                                  term td = concat
+                                      ["term:", Name/ (TermDefinition/name td), ":sig=", match (TermDefinition/signature td) "no" (λ_. "yes")]})
+                              (Module/definitions m)])
+                      (stripAllTermTypes []),
+                expected = λ_. `list`
+                      (λm. concat
+                          [
+                            ModuleName/ (Module/name m),
+                            "|",
+                            `list`
+                              (λd. case Definition d {
+                                  type td = concat ["type:", Name/ (TypeDefinition/name td)],
+                                  primitive pd = concat ["prim:", Name/ (PrimitiveDefinition/name pd)],
+                                  term td = concat
+                                      ["term:", Name/ (TermDefinition/name td), ":sig=", match (TermDefinition/signature td) "no" (λ_. "yes")]})
+                              (Module/definitions m)])
+                      []}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "each module's term signatures cleared",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λm. concat
+                          [
+                            ModuleName/ (Module/name m),
+                            "|",
+                            `list`
+                              (λd. case Definition d {
+                                  type td = concat ["type:", Name/ (TypeDefinition/name td)],
+                                  primitive pd = concat ["prim:", Name/ (PrimitiveDefinition/name pd)],
+                                  term td = concat
+                                      ["term:", Name/ (TermDefinition/name td), ":sig=", match (TermDefinition/signature td) "no" (λ_. "yes")]})
+                              (Module/definitions m)])
+                      (stripAllTermTypes
+                        [
+                          Module{
+                            name = ModuleName{"a.terms"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"a.terms.f"},
+                                  signature = given (typeSchemeToTermSignature
+                                      TypeScheme{
+                                        variables = [],
+                                        body = Type{
+                                          literal = LiteralType{
+                                            integer = IntegerType{
+                                              `int32`}}},
+                                        constraints = map{}}),
+                                  body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}]},
+                          Module{
+                            name = ModuleName{"b.mixed"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"b.mixed.g"},
+                                  signature = given (typeSchemeToTermSignature
+                                      TypeScheme{
+                                        variables = [],
+                                        body = Type{
+                                          literal = LiteralType{
+                                            integer = IntegerType{
+                                              `int32`}}},
+                                        constraints = map{}}),
+                                  body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}},
+                              Definition{
+                                type = TypeDefinition{
+                                  name = Name{"b.mixed.T"},
+                                  body = TypeScheme{
+                                    variables = [],
+                                    body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                    constraints = map{}}}}]}]),
+                expected = λ_. `list`
+                      (λm. concat
+                          [
+                            ModuleName/ (Module/name m),
+                            "|",
+                            `list`
+                              (λd. case Definition d {
+                                  type td = concat ["type:", Name/ (TypeDefinition/name td)],
+                                  primitive pd = concat ["prim:", Name/ (PrimitiveDefinition/name pd)],
+                                  term td = concat
+                                      ["term:", Name/ (TermDefinition/name td), ":sig=", match (TermDefinition/signature td) "no" (λ_. "yes")]})
+                              (Module/definitions m)])
+                      [
+                        Module{
+                          name = ModuleName{"a.terms"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"a.terms.f"},
+                                body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}]},
+                        Module{
+                          name = ModuleName{"b.mixed"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"b.mixed.g"},
+                                body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}},
+                            Definition{
+                              type = TypeDefinition{
+                                name = Name{"b.mixed.T"},
+                                body = TypeScheme{
+                                  variables = [],
+                                  body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                  constraints = map{}}}}]}]}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "stripTermTypes",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "term signature cleared, body preserved",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. concat
+                      [
+                        ModuleName/
+                          (Module/name
+                            (stripTermTypes
+                              Module{
+                                name = ModuleName{"a.terms"},
+                                dependencies = [],
+                                definitions = [
+                                  Definition{
+                                    term = TermDefinition{
+                                      name = Name{"a.terms.f"},
+                                      signature = given (typeSchemeToTermSignature
+                                          TypeScheme{
+                                            variables = [],
+                                            body = Type{
+                                              literal = LiteralType{
+                                                integer = IntegerType{
+                                                  `int32`}}},
+                                            constraints = map{}}),
+                                      body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}]})),
+                        "|",
+                        `list`
+                          (λd. case Definition d {
+                              type td = concat ["type:", Name/ (TypeDefinition/name td)],
+                              primitive pd = concat ["prim:", Name/ (PrimitiveDefinition/name pd)],
+                              term td = concat
+                                  ["term:", Name/ (TermDefinition/name td), ":sig=", match (TermDefinition/signature td) "no" (λ_. "yes")]})
+                          (Module/definitions
+                            (stripTermTypes
+                              Module{
+                                name = ModuleName{"a.terms"},
+                                dependencies = [],
+                                definitions = [
+                                  Definition{
+                                    term = TermDefinition{
+                                      name = Name{"a.terms.f"},
+                                      signature = given (typeSchemeToTermSignature
+                                          TypeScheme{
+                                            variables = [],
+                                            body = Type{
+                                              literal = LiteralType{
+                                                integer = IntegerType{
+                                                  `int32`}}},
+                                            constraints = map{}}),
+                                      body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}]}))],
+                expected = λ_. concat
+                      [
+                        ModuleName/
+                          (Module/name
+                            Module{
+                              name = ModuleName{"a.terms"},
+                              dependencies = [],
+                              definitions = [
+                                Definition{
+                                  term = TermDefinition{
+                                    name = Name{"a.terms.f"},
+                                    body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}]}),
+                        "|",
+                        `list`
+                          (λd. case Definition d {
+                              type td = concat ["type:", Name/ (TypeDefinition/name td)],
+                              primitive pd = concat ["prim:", Name/ (PrimitiveDefinition/name pd)],
+                              term td = concat
+                                  ["term:", Name/ (TermDefinition/name td), ":sig=", match (TermDefinition/signature td) "no" (λ_. "yes")]})
+                          (Module/definitions
+                            Module{
+                              name = ModuleName{"a.terms"},
+                              dependencies = [],
+                              definitions = [
+                                Definition{
+                                  term = TermDefinition{
+                                    name = Name{"a.terms.f"},
+                                    body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}]})]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "type definition passes through unchanged",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. concat
+                      [
+                        ModuleName/
+                          (Module/name
+                            (stripTermTypes
+                              Module{
+                                name = ModuleName{"a.types"},
+                                dependencies = [],
+                                definitions = [
+                                  Definition{
+                                    type = TypeDefinition{
+                                      name = Name{"a.types.T"},
+                                      body = TypeScheme{
+                                        variables = [],
+                                        body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                        constraints = map{}}}}]})),
+                        "|",
+                        `list`
+                          (λd. case Definition d {
+                              type td = concat ["type:", Name/ (TypeDefinition/name td)],
+                              primitive pd = concat ["prim:", Name/ (PrimitiveDefinition/name pd)],
+                              term td = concat
+                                  ["term:", Name/ (TermDefinition/name td), ":sig=", match (TermDefinition/signature td) "no" (λ_. "yes")]})
+                          (Module/definitions
+                            (stripTermTypes
+                              Module{
+                                name = ModuleName{"a.types"},
+                                dependencies = [],
+                                definitions = [
+                                  Definition{
+                                    type = TypeDefinition{
+                                      name = Name{"a.types.T"},
+                                      body = TypeScheme{
+                                        variables = [],
+                                        body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                        constraints = map{}}}}]}))],
+                expected = λ_. concat
+                      [
+                        ModuleName/
+                          (Module/name
+                            Module{
+                              name = ModuleName{"a.types"},
+                              dependencies = [],
+                              definitions = [
+                                Definition{
+                                  type = TypeDefinition{
+                                    name = Name{"a.types.T"},
+                                    body = TypeScheme{
+                                      variables = [],
+                                      body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                      constraints = map{}}}}]}),
+                        "|",
+                        `list`
+                          (λd. case Definition d {
+                              type td = concat ["type:", Name/ (TypeDefinition/name td)],
+                              primitive pd = concat ["prim:", Name/ (PrimitiveDefinition/name pd)],
+                              term td = concat
+                                  ["term:", Name/ (TermDefinition/name td), ":sig=", match (TermDefinition/signature td) "no" (λ_. "yes")]})
+                          (Module/definitions
+                            Module{
+                              name = ModuleName{"a.types"},
+                              dependencies = [],
+                              definitions = [
+                                Definition{
+                                  type = TypeDefinition{
+                                    name = Name{"a.types.T"},
+                                    body = TypeScheme{
+                                      variables = [],
+                                      body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                      constraints = map{}}}}]})]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "mixed module: term stripped, type kept",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. concat
+                      [
+                        ModuleName/
+                          (Module/name
+                            (stripTermTypes
+                              Module{
+                                name = ModuleName{"a.mixed"},
+                                dependencies = [],
+                                definitions = [
+                                  Definition{
+                                    term = TermDefinition{
+                                      name = Name{"a.mixed.f"},
+                                      signature = given (typeSchemeToTermSignature
+                                          TypeScheme{
+                                            variables = [],
+                                            body = Type{
+                                              literal = LiteralType{
+                                                integer = IntegerType{
+                                                  `int32`}}},
+                                            constraints = map{}}),
+                                      body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}},
+                                  Definition{
+                                    type = TypeDefinition{
+                                      name = Name{"a.mixed.T"},
+                                      body = TypeScheme{
+                                        variables = [],
+                                        body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                        constraints = map{}}}}]})),
+                        "|",
+                        `list`
+                          (λd. case Definition d {
+                              type td = concat ["type:", Name/ (TypeDefinition/name td)],
+                              primitive pd = concat ["prim:", Name/ (PrimitiveDefinition/name pd)],
+                              term td = concat
+                                  ["term:", Name/ (TermDefinition/name td), ":sig=", match (TermDefinition/signature td) "no" (λ_. "yes")]})
+                          (Module/definitions
+                            (stripTermTypes
+                              Module{
+                                name = ModuleName{"a.mixed"},
+                                dependencies = [],
+                                definitions = [
+                                  Definition{
+                                    term = TermDefinition{
+                                      name = Name{"a.mixed.f"},
+                                      signature = given (typeSchemeToTermSignature
+                                          TypeScheme{
+                                            variables = [],
+                                            body = Type{
+                                              literal = LiteralType{
+                                                integer = IntegerType{
+                                                  `int32`}}},
+                                            constraints = map{}}),
+                                      body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}},
+                                  Definition{
+                                    type = TypeDefinition{
+                                      name = Name{"a.mixed.T"},
+                                      body = TypeScheme{
+                                        variables = [],
+                                        body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                        constraints = map{}}}}]}))],
+                expected = λ_. concat
+                      [
+                        ModuleName/
+                          (Module/name
+                            Module{
+                              name = ModuleName{"a.mixed"},
+                              dependencies = [],
+                              definitions = [
+                                Definition{
+                                  term = TermDefinition{
+                                    name = Name{"a.mixed.f"},
+                                    body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}},
+                                Definition{
+                                  type = TypeDefinition{
+                                    name = Name{"a.mixed.T"},
+                                    body = TypeScheme{
+                                      variables = [],
+                                      body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                      constraints = map{}}}}]}),
+                        "|",
+                        `list`
+                          (λd. case Definition d {
+                              type td = concat ["type:", Name/ (TypeDefinition/name td)],
+                              primitive pd = concat ["prim:", Name/ (PrimitiveDefinition/name pd)],
+                              term td = concat
+                                  ["term:", Name/ (TermDefinition/name td), ":sig=", match (TermDefinition/signature td) "no" (λ_. "yes")]})
+                          (Module/definitions
+                            Module{
+                              name = ModuleName{"a.mixed"},
+                              dependencies = [],
+                              definitions = [
+                                Definition{
+                                  term = TermDefinition{
+                                    name = Name{"a.mixed.f"},
+                                    body = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}},
+                                Definition{
+                                  type = TypeDefinition{
+                                    name = Name{"a.mixed.T"},
+                                    body = TypeScheme{
+                                      variables = [],
+                                      body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                      constraints = map{}}}}]})]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "primitive definition passes through unchanged",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. concat
+                      [
+                        ModuleName/
+                          (Module/name
+                            (stripTermTypes
+                              Module{
+                                name = ModuleName{"a.prims"},
+                                dependencies = [],
+                                definitions = [
+                                  Definition{
+                                    primitive = PrimitiveDefinition{
+                                      name = Name{"a.prims.p"},
+                                      signature = typeSchemeToTermSignature
+                                          TypeScheme{
+                                            variables = [],
+                                            body = Type{
+                                              literal = LiteralType{
+                                                integer = IntegerType{
+                                                  `int32`}}},
+                                            constraints = map{}},
+                                      isPure = true,
+                                      isTotal = true}}]})),
+                        "|",
+                        `list`
+                          (λd. case Definition d {
+                              type td = concat ["type:", Name/ (TypeDefinition/name td)],
+                              primitive pd = concat ["prim:", Name/ (PrimitiveDefinition/name pd)],
+                              term td = concat
+                                  ["term:", Name/ (TermDefinition/name td), ":sig=", match (TermDefinition/signature td) "no" (λ_. "yes")]})
+                          (Module/definitions
+                            (stripTermTypes
+                              Module{
+                                name = ModuleName{"a.prims"},
+                                dependencies = [],
+                                definitions = [
+                                  Definition{
+                                    primitive = PrimitiveDefinition{
+                                      name = Name{"a.prims.p"},
+                                      signature = typeSchemeToTermSignature
+                                          TypeScheme{
+                                            variables = [],
+                                            body = Type{
+                                              literal = LiteralType{
+                                                integer = IntegerType{
+                                                  `int32`}}},
+                                            constraints = map{}},
+                                      isPure = true,
+                                      isTotal = true}}]}))],
+                expected = λ_. concat
+                      [
+                        ModuleName/
+                          (Module/name
+                            Module{
+                              name = ModuleName{"a.prims"},
+                              dependencies = [],
+                              definitions = [
+                                Definition{
+                                  primitive = PrimitiveDefinition{
+                                    name = Name{"a.prims.p"},
+                                    signature = typeSchemeToTermSignature
+                                        TypeScheme{
+                                          variables = [],
+                                          body = Type{
+                                            literal = LiteralType{
+                                              integer = IntegerType{
+                                                `int32`}}},
+                                          constraints = map{}},
+                                    isPure = true,
+                                    isTotal = true}}]}),
+                        "|",
+                        `list`
+                          (λd. case Definition d {
+                              type td = concat ["type:", Name/ (TypeDefinition/name td)],
+                              primitive pd = concat ["prim:", Name/ (PrimitiveDefinition/name pd)],
+                              term td = concat
+                                  ["term:", Name/ (TermDefinition/name td), ":sig=", match (TermDefinition/signature td) "no" (λ_. "yes")]})
+                          (Module/definitions
+                            Module{
+                              name = ModuleName{"a.prims"},
+                              dependencies = [],
+                              definitions = [
+                                Definition{
+                                  primitive = PrimitiveDefinition{
+                                    name = Name{"a.prims.p"},
+                                    signature = typeSchemeToTermSignature
+                                        TypeScheme{
+                                          variables = [],
+                                          body = Type{
+                                            literal = LiteralType{
+                                              integer = IntegerType{
+                                                `int32`}}},
+                                          constraints = map{}},
+                                    isPure = true,
+                                    isTotal = true}}]})]}},
+            tags = [],
+            provisions = []}]}],
+    cases = []}

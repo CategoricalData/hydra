@@ -1,0 +1,33 @@
+# hydra-syntax: 2
+## Pure sync-matrix (package, target) planning core shared by the sync driver
+module hydra.build.syncmatrix
+
+import hydra.build.langexpansion as langexpansion
+import hydra.build.registry
+import hydra.core.lib.equality
+import hydra.core.lib.lists
+import hydra.core.lib.logic
+
+## Rule 3: (hydra-target, host) for every (host, target) with host /= haskell
+term crossHostCells = λhosts, targets. concat
+    (`map`
+      (λhost. `map` (λtarget. (packageForLanguage target, host)) targets)
+      (filter (λhost. not (equal host "haskell")) hosts))
+
+## Rule 1: (hydra-kernel, L) for every L in (hosts union targets)
+term kernelCells = λlangUnion. `map` (λlang. ("hydra-kernel", lang)) langUnion
+
+## The distribution package for a language's coder, read from the registry (data-driven; corrects the former hydra-<lang> rule for the Lisp dialects, which all share hydra-lisp)
+term packageForLanguage = λlang. coderPackageFor lang
+
+## Rule 2: (hydra-L, <rootCoderHost>) for every L in (hosts union targets) — the root coder host is read from the registry, not hardcoded
+term rootCoderCells = λlangUnion. `map` (λlang. (packageForLanguage lang, rootCoderHost)) langUnion
+
+## The full (package, target) sync matrix for a (hosts, targets) request
+term syncMatrix = λhosts, targets.
+  let expandedHosts := langexpansion.expandLangs hosts in
+  let expandedTargets := langexpansion.expandLangs targets in
+  let `union` := langexpansion.langUnion hosts targets in
+  distinct
+    (concat
+      [kernelCells `union`, rootCoderCells `union`, crossHostCells expandedHosts expandedTargets])

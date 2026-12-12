@@ -1,0 +1,412 @@
+# hydra-syntax: 2
+## Type-level specifications of the JSON formats used by Hydra's build system: the repository descriptor (hydra.json), per-package descriptors (package.json), per-source-set input and output digests (digest.json), generated-source manifests (manifest.json), per-package module membership and generation profiles, and per-package validation configuration. Each on-disk file is the canonical JSON encoding of the corresponding type. Overlay build configuration (overlay/<lang>/<pkg>/build.json) is specified separately, by hydra.java.gradle and hydra.python.pyproject. See https://github.com/CategoricalData/hydra/issues/512
+module hydra.build.format
+
+import hydra.core.packaging
+
+## Configuration for the definition-name-convention check
+type DefinitionNameConventionProfile = record{
+
+  ## How a finding of this check is treated
+  severity: Severity,
+
+  ## Whether underscores are permitted in definition names
+  allowUnderscores: boolean}
+
+## Validation rules applying to individual definitions within a module. Absent fields mean the corresponding check is not configured.
+type DefinitionValidationProfile = record{
+
+  ## Configuration for the definition-documentation check
+  hasDescription: optional DocumentationProfile,
+
+  ## Whether definitions must appear in alphabetical order
+  ordering: optional Severity,
+
+  ## Configuration for the definition-name-convention check
+  nameConvention: optional DefinitionNameConventionProfile,
+
+  ## Whether a definition name may duplicate part of its module name
+  notInModuleName: optional Severity,
+
+  ## Whether duplicate definition names within a module are reported
+  duplicateName: optional Severity}
+
+## One file's classification and content hash within a digest
+type DigestEntry = record{
+
+  ## The kind of artifact recorded
+  kind: DigestKind,
+
+  ## The SHA-256 hash of the file content
+  hash: Sha256Hash}
+
+## The kind of artifact recorded in a digest entry. Lets a single digest mix typed entries without losing the discriminator.
+type DigestKind = union{
+
+  ## A DSL source file under a package's src/main source tree
+  dslSource: unit,
+
+  ## A JSON file under dist/json/
+  jsonFile: unit,
+
+  ## A generated source file under dist/<lang>/
+  targetFile: unit,
+
+  ## A hand-written runtime support file copied into the distribution
+  runtimeFile: unit,
+
+  ## Anything else (escape hatch; unknown kinds round-trip as this variant)
+  other: unit}
+
+## Configuration for the definition-documentation check
+type DocumentationProfile = record{
+
+  ## How a finding of this check is treated
+  severity: Severity,
+
+  ## Whether deprecated definitions are exempt from the documentation requirement
+  exemptDeprecated: boolean}
+
+## The selection of a package's main modules for which one family of derived modules (DSL wrappers, encoders, or decoders) is generated. The selected modules are (base ∪ include) − exclude, sorted and distinct, where base is determined by the selector. Patterns are exact module names or "prefix.*"; an include pattern which matches no main module is an error.
+type FamilySelection = record{
+
+  ## The base set of selected modules
+  select: ModuleSelector,
+
+  ## Patterns for additional modules to select
+  include: optional (list string),
+
+  ## Patterns for modules to remove from the selection, applied after include
+  exclude: optional (list string)}
+
+## A structured generation-provenance record for generated artifacts, separating gating identity from informational provenance. Only generatorId gates cache freshness; it is host-independent by design, since self-hosting requires every host to produce byte-identical output. All other fields are informational and must not gate. Invariant: a shim-mode generation has a revision (a shim has no release version, so the working-tree revision is its only precise identity).
+type Generation = record{
+
+  ## The gating cache key identifying the generator that produced the outputs
+  generatorId: string,
+
+  ## Whether the artifact was produced by a published host or a locally-built migration shim
+  mode: GenerationMode,
+
+  ## The producing host language (informational)
+  host: LanguageName,
+
+  ## The release version of the producing host (informational; omitted for shim builds)
+  hydraVersion: optional Version,
+
+  ## The producing worktree's revision, as <short-sha> with "-dirty" appended when the tree has uncommitted changes (informational; required for shim builds)
+  revision: optional string,
+
+  ## The ISO-8601 UTC time of generation (informational; non-deterministic across byte-identical rebuilds)
+  timestamp: optional string}
+
+## The provenance class of a generated artifact
+type GenerationMode = union{
+
+  ## Produced by a published, versioned host
+  published: unit,
+
+  ## Produced by a locally-built migration shim, ahead of any published host
+  shim: unit}
+
+## A package's generation profile: for each family of derived modules, the main modules for which that family is generated. An absent family is generated for no module, so every family is opt-in.
+type GenerationProfile = record{
+
+  ## The modules for which DSL wrapper modules (hydra.<pkg>.dsl.*) are generated
+  dsl: optional FamilySelection,
+
+  ## The modules for which term encoder modules (hydra.<pkg>.encode.*) are generated
+  encode: optional FamilySelection,
+
+  ## The modules for which term decoder modules (hydra.<pkg>.decode.*) are generated
+  decode: optional FamilySelection}
+
+## An override of the default published-host consumption for one host language: either force a local from-source build, or pin a specific published version.
+type HostOverride = union{
+
+  ## Build and consume the host locally from source rather than from the package registry
+  local: unit,
+
+  ## Pin the host to a specific published version
+  version: Version}
+
+## A per-package, per-source-set input digest (dist/json/<pkg>/build/<set>/digest.json): Merkle-style hashes of the package's DSL sources, recorded when the package's JSON is written and consumed by downstream freshness checks. The selfHash summarizes the package's own module hashes; dependencyHashes captures the selfHash of each declared dependency package at write time, giving transitive invalidation.
+type InputDigest = record{
+
+  ## The version of this digest file's own schema
+  digestFormatVersion: int32,
+
+  ## The version of the JSON encoding of the sibling module files
+  moduleFormatVersion: int32,
+
+  ## A deterministic hash over all of the package's per-module hashes (absent in legacy digests)
+  selfHash: optional Sha256Hash,
+
+  ## For each declared dependency package, that package's selfHash as recorded at write time
+  dependencyHashes: map PackageName Sha256Hash,
+
+  ## The hash of each module's source, keyed by module name
+  moduleHashes: map ModuleName Sha256Hash}
+
+## The name of a source or target language in Hydra's build system, e.g. "haskell", "java", or "python"
+type LanguageName = wrap string
+
+## The build identity of a source/target language: how the build system treats it. See https://github.com/CategoricalData/hydra/issues/559
+type LanguageProfile = record{
+
+  ## The canonical language token, e.g. "haskell", "java", "clojure"
+  name: string,
+
+  ## The distribution package the language's coder lives in (the four Lisp dialects share hydra-lisp)
+  coderPackage: string,
+
+  ## The build-treatment group the language belongs to, e.g. "jvm", "python", "lisp" (an open string: adding a host must not edit a type)
+  family: string}
+
+## A filter over module names: a module passes if it matches some include pattern and no exclude pattern. Patterns are exact module names or "prefix.*".
+type ModuleFilter = record{
+
+  ## Patterns for the modules which pass the filter
+  include: optional (list string),
+
+  ## Patterns for modules which fail the filter even if they match an include pattern
+  exclude: optional (list string)}
+
+## Explicit lists of a package's source modules, for packages authored in a host-language DSL. Derived modules (encoders, decoders, DSL wrappers) are not listed.
+type ModuleLists = record{
+
+  ## The package's main source modules
+  main: list ModuleName,
+
+  ## The package's test source modules
+  test: list ModuleName}
+
+## Module membership by directory scan: every .hydra file under the package's src/main/hydra tree is a module, named after its path.
+type ModuleScan = record{
+
+  ## The scanned modules which are test modules; the others are main modules. When absent, there are no test modules.
+  test: optional ModuleFilter}
+
+## The base set of a family selection
+type ModuleSelector = union{
+
+  ## No modules
+  none: unit,
+
+  ## The main modules which contain at least one type definition
+  types: unit,
+
+  ## All main modules
+  all: unit}
+
+## How a package's source modules are determined
+type ModuleSource = union{
+
+  ## By scanning the package's .hydra source tree
+  scan: ModuleScan,
+
+  ## By explicit lists, for packages authored in a host-language DSL
+  list: ModuleLists}
+
+## Validation rules applying to a module as a whole. Absent fields mean the corresponding check is not configured.
+type ModuleValidationProfile = record{
+
+  ## Validation rules applying to the module's individual definitions
+  definitions: optional DefinitionValidationProfile,
+
+  ## Whether module names must follow naming conventions
+  nameConvention: optional Severity,
+
+  ## Whether union variant names conflicting across the module are reported
+  conflictingVariantName: optional Severity}
+
+## A per-package, per-source-set output digest for one target language (dist/<lang>/<pkg>/build/<set>/digest.json), recording every input file whose content determines the generated output, every output file the generation step is responsible for, and the identity of the generator. A generation step is fresh exactly when all input hashes, all output hashes, the generator identity, and the recorded package and dependency hashes match.
+type OutputDigest = record{
+
+  ## The version of this digest file's own schema
+  digestFormatVersion: int32,
+
+  ## The version of the JSON encoding of the module files this digest governs
+  moduleFormatVersion: int32,
+
+  ## The flat gating generator identity (a compatibility duplicate of generation.generatorId)
+  generator: string,
+
+  ## The structured generation-provenance record
+  generation: Generation,
+
+  ## The input package's selfHash as recorded at refresh time (absent in legacy digests)
+  selfHash: optional Sha256Hash,
+
+  ## For each declared dependency package, that package's selfHash as recorded at refresh time
+  dependencyHashes: map PackageName Sha256Hash,
+
+  ## Every input file's kind and hash, keyed by worktree-relative path
+  inputs: map string DigestEntry,
+
+  ## Every output file's kind and hash, keyed by path relative to the output directory
+  outputs: map string DigestEntry}
+
+## A package descriptor (packages/<pkg>/package.json): the source-of-truth declaration of a Hydra package's name, source language, dependencies, and optional per-package configuration.
+type PackageDescriptor = record{
+
+  ## The version of this descriptor file's schema
+  packageFormatVersion: int32,
+
+  ## The unique name of the package, e.g. "hydra-kernel"
+  name: PackageName,
+
+  ## A concise human-readable summary of the package
+  description: string,
+
+  ## The language in which the package's DSL sources are authored
+  sourceLanguage: LanguageName,
+
+  ## The target languages for which distributions of this package are generated. When absent, the default target set applies.
+  targetLanguages: optional (list LanguageName),
+
+  ## The package registries (by host language) to which the package is published. When absent, the default registries apply.
+  registries: optional (list LanguageName),
+
+  ## The names of the packages this package depends upon
+  dependencies: list PackageName,
+
+  ## Whether the package is published. When absent, the package is published.
+  publishable: optional boolean,
+
+  ## Which of the package's modules are sourced from .hydra files. When absent, none are.
+  textualSources: optional TextualSources,
+
+  ## Module-name prefixes which stay DSL-sourced even when textualSources selects them
+  textualSourcesExclude: optional (list string),
+
+  ## How the package's source modules are determined
+  modules: optional ModuleSource,
+
+  ## Which derived modules are generated from the package's main modules. When absent, none are.
+  generation: optional GenerationProfile,
+
+  ## Optional per-package validation configuration. When absent, the validation engine's defaults apply.
+  validation: optional PackageValidationConfiguration}
+
+## A generated-source manifest (dist/<lang>/<pkg>/src/<set>/<lang>/manifest.json): the list of modules generated into a distribution package, partitioned by role.
+type PackageManifest = record{
+
+  ## The version of this manifest file's schema
+  manifestFormatVersion: int32,
+
+  ## The version of the JSON encoding of the sibling module files
+  moduleFormatVersion: int32,
+
+  ## The name of the package this manifest describes
+  package: PackageName,
+
+  ## All main-source-set modules in the package
+  mainModules: list ModuleName,
+
+  ## All test-source-set modules in the package
+  testModules: list ModuleName,
+
+  ## The subset of main modules which give rise to generated DSL wrapper modules
+  mainDslModules: list ModuleName,
+
+  ## The subset of main modules for which encoding and decoding modules are generated
+  mainEncodingModules: list ModuleName}
+
+## The full, opt-in validation configuration for a package, as declared in its package descriptor. Every field cascades optional; an absent field means the corresponding rule family is not configured and the validation engine's defaults apply.
+type PackageValidationConfiguration = record{
+
+  ## Validation rules applying to the package as a whole
+  package: optional PackageValidationProfile,
+
+  ## Validation rules applying to each module
+  module: optional ModuleValidationProfile,
+
+  ## Validation rules applying to type-definition bodies
+  type: optional TypeValidationProfile,
+
+  ## Validation rules applying to term-definition bodies
+  term: optional TermValidationProfile}
+
+## Validation rules applying to a package as a whole. Absent fields mean the corresponding check is not configured.
+type PackageValidationProfile = record{
+
+  ## Whether module names conflicting across the package are reported
+  conflictingModuleName: optional Severity,
+
+  ## Whether duplicate module names within the package are reported
+  duplicateModuleName: optional Severity,
+
+  ## Whether package names must follow naming conventions
+  nameConvention: optional Severity}
+
+## The repository descriptor (hydra.json at the repository root): release and host versions, host consumption overrides, publication metadata, and the list of source packages.
+type RepositoryDescriptor = record{
+
+  ## The version currently under development
+  currentVersion: Version,
+
+  ## The published host version consumed by default when generating code
+  hostVersion: Version,
+
+  ## Per-host-language overrides of the default published-host consumption
+  hostOverrides: map LanguageName HostOverride,
+
+  ## The group identifier under which artifacts are published, e.g. a Maven group id
+  group: string,
+
+  ## The author attribution for published artifacts
+  author: string,
+
+  ## The URL of the project
+  url: string,
+
+  ## The license identifier for published artifacts, e.g. "Apache-2.0"
+  license: string,
+
+  ## The names of the repository's source packages
+  packages: list PackageName}
+
+## How a validation finding is treated
+type Severity = union{
+  error: unit,
+  warning: unit}
+
+## A SHA-256 hash in lowercase hexadecimal notation
+type Sha256Hash = wrap string
+
+## Validation rules applying to term-definition bodies. Absent fields mean the corresponding check is not configured.
+type TermValidationProfile = record{
+
+  ## Whether duplicate let bindings are reported
+  duplicateBinding: optional Severity,
+
+  ## Whether empty term annotations are reported
+  emptyTermAnnotation: optional Severity,
+
+  ## Whether references to undefined variables are reported
+  undefinedVariable: optional Severity}
+
+## Which of a package's modules are sourced from .hydra files rather than from a host-language DSL
+type TextualSources = union{
+
+  ## Every module of the package which has a .hydra file
+  all: unit,
+
+  ## Like all, but excluding the hydra.core.test.* test modules
+  main: unit,
+
+  ## Only the listed modules
+  only: list ModuleName}
+
+## Validation rules applying to type-definition bodies. Absent fields mean the corresponding check is not configured.
+type TypeValidationProfile = record{
+
+  ## Whether empty type annotations are reported
+  emptyAnnotation: optional Severity,
+
+  ## Whether duplicate field names within a record or union are reported
+  duplicateField: optional Severity,
+
+  ## Whether single-variant unions are reported
+  singleVariantUnion: optional Severity}

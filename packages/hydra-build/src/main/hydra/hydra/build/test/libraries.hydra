@@ -1,0 +1,108 @@
+# hydra-syntax: 2
+## Test cases for the translingual expected-libraries registry
+module hydra.build.test.libraries
+
+import hydra.build.libraries
+import hydra.core.lib.logic
+import hydra.core.print.model
+import hydra.core.testing
+
+## Test cases for the translingual expected-libraries registry
+term allTests =
+  TestGroup{
+    name = "build.libraries",
+    subgroups = [
+      TestGroup{
+        name = "expectedLibraries",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "the full 20-entry registry, in alphabetical order",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list` (λs. s) expectedLibraries,
+                expected = λ_. `list`
+                      (λs. s)
+                      [
+                        "chars",
+                        "effects",
+                        "eithers",
+                        "equality",
+                        "files",
+                        "functions",
+                        "hashing",
+                        "lists",
+                        "literals",
+                        "logic",
+                        "maps",
+                        "math",
+                        "optionals",
+                        "ordering",
+                        "pairs",
+                        "regex",
+                        "sets",
+                        "strings",
+                        "system",
+                        "text"]}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "isExpectedLibrary",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "a registered sub (chars)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. ifElse
+                      (isExpectedLibrary "chars")
+                      "true"
+                      "false",
+                expected = λ_. "true"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "a registered effectful sub (hashing)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. ifElse
+                      (isExpectedLibrary "hashing")
+                      "true"
+                      "false",
+                expected = λ_. "true"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "an unregistered sub (defaults is deliberately excluded)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. ifElse
+                      (isExpectedLibrary "defaults")
+                      "true"
+                      "false",
+                expected = λ_. "false"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "a made-up sub",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. ifElse
+                      (isExpectedLibrary "notasub")
+                      "true"
+                      "false",
+                expected = λ_. "false"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "the empty string",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. ifElse
+                      (isExpectedLibrary "")
+                      "true"
+                      "false",
+                expected = λ_. "false"}},
+            tags = [],
+            provisions = []}]}],
+    cases = []}

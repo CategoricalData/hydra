@@ -1,0 +1,29 @@
+# hydra-syntax: 2
+## Version-consistency pure logic (file/format manifest + per-format version extraction) shared by the release/bump drivers
+module hydra.build.versionconsistency
+
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.strings
+
+## The substring between the first open delimiter and the next close delimiter
+term betweenDelimiters = λopen, close, s.
+  let afterParts := splitOn open s
+  in ifElse
+    (lt (lists.length afterParts) 2:int32)
+    none
+    (optionals.bind
+      (lists.at 1:int32 afterParts)
+      (λafter. let closeParts := splitOn close after in lists.at 0:int32 closeParts))
+
+## The version token following a bare marker prefix on a line
+term versionAfterMarker = λmarker, s.
+  let parts := splitOn marker s
+  in ifElse
+    (lt (lists.length parts) 2:int32)
+    none
+    (optionals.bind
+      (lists.at 1:int32 parts)
+      (λrest. lists.at 0:int32 (splitOn " " rest)))

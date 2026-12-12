@@ -1,0 +1,94 @@
+# hydra-syntax: 2
+## Pure module-list utilities shared by the code-generation drivers
+module hydra.build.modules
+
+import hydra.core.codegen
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+import hydra.core.packaging
+import hydra.core.strip
+
+## Deduplicate a list of strings, preserving first-occurrence order
+term dedupPreservingOrder = λxs. lists.distinct xs
+
+## Keep only modules outside the hydra.* and hydra.core.json.yaml.* namespaces
+term filterKernelModules = λmods.
+  let startsWith := λprefix, s.
+      let parts := strings.splitOn prefix s
+      in match
+        (lists.uncons parts)
+        false
+        (λuc. and
+            (strings.isEmpty (first uc))
+            (not (lists.isEmpty (second uc))))
+  in lists.filter
+    (λm.
+      let name := ModuleName/ (Module/name m)
+      in and
+        (not (startsWith "hydra." name))
+        (not (startsWith "hydra.core.json.yaml." name)))
+    mods
+
+## Keep only modules containing at least one type-defining binding
+term filterTypeModules = λmods. lists.filter
+    (λm. lists.foldl
+        (λacc, d. or acc (case Definition d {type _ = true, _ = false}))
+        false
+        (Module/definitions m))
+    mods
+
+## Whether a module is one of the hydra.core.lib.* primitive-registry modules
+term isLibModule = λm.
+  let name := ModuleName/ (Module/name m) in
+  let parts := strings.splitOn "hydra.core.lib." name in
+  match
+    (lists.uncons parts)
+    false
+    (λuc. and (strings.isEmpty (first uc)) (not (lists.isEmpty (second uc))))
+
+## Lower hydra.core.lib.* modules and partition (lowered lib mods, full lowered universe)
+term partitionLibModules = λallMainMods, modsToGenerate.
+  let libMods := lists.map
+      (λm. lowerPrimitiveDefinitions m)
+      (lists.filter
+        (λm. isLibModule m)
+        modsToGenerate) in
+  let libUniverse := lists.map
+      (λm. ifElse
+          (isLibModule m)
+          (lowerPrimitiveDefinitions m)
+          m)
+      allMainMods in
+  (libMods, libUniverse)
+
+## The first two forward-slash-separated segments of a relative path, joined by /
+term secondLevelDir = λrel.
+  let parts := strings.splitOn "/" rel
+  in ifElse
+    (lt (lists.length parts) 2:int32)
+    none
+    (given (strings.join "/" (lists.take 2:int32 parts)))
+
+## Strip System F type annotations from every module in a list
+term stripAllTermTypes = λmods. lists.map (λm. stripTermTypes m) mods
+
+## Strip System F type annotations from all term bodies in a module
+term stripTermTypes = λm. Module{
+    name = Module/name m,
+    metadata = Module/metadata m,
+    dependencies = Module/dependencies m,
+    definitions = lists.map
+        (λd. case Definition d {
+            type td = Definition{type = td},
+            primitive pd = Definition{primitive = pd},
+            term td = Definition{
+              term = TermDefinition{
+                name = TermDefinition/name td,
+                metadata = TermDefinition/metadata td,
+                body = removeTypesFromTerm
+                    (TermDefinition/body td)}}})
+        (Module/definitions m)}

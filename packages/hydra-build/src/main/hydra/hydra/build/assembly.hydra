@@ -1,0 +1,51 @@
+# hydra-syntax: 2
+## Type-level model of a distribution package's assembly plan: the ordered copy/symlink entries and keep-paths that a host-native executor realizes on disk when merging overlay source onto a generated distribution package. Factors the copy(overlay/<lang>/<pkg>/) half of the governing equation into data, so the per-host copy scripts share one translingual description. See https://github.com/CategoricalData/hydra/issues/416
+module hydra.build.assembly
+
+## A single copy-or-link operation in an assembly plan: realize a source tree at a destination tree by the given kind, optionally excluding matching relative paths.
+type AssemblyEntry = record{
+
+  ## The source tree to realize, as a worktree-relative path (e.g. overlay/<lang>/<pkg>/src)
+  sourceTree: string,
+
+  ## The destination tree, as a worktree-relative path (e.g. dist/<lang>/<pkg>/src)
+  destTree: string,
+
+  ## How the source tree is realized at the destination
+  kind: AssemblyEntryKind,
+
+  ## Relative path fragments to exclude when realizing the entry (e.g. __pycache__); empty means copy everything
+  exclude: list string}
+
+## How an assembly entry's source tree is realized at its destination. The distinction gates the host-native executor's dispatch (merge-copy vs. wipe-then-copy vs. symlink).
+type AssemblyEntryKind = union{
+
+  ## Merge-copy the source tree's files into the destination, leaving pre-existing files intact
+  merge: unit,
+
+  ## Remove the destination tree entirely, then copy the source tree (an exact-mirror replacement)
+  wipeThenCopy: unit,
+
+  ## Symlink each of the source tree's files into the destination (per-file links; own real files win)
+  symlinkTree: unit,
+
+  ## Symlink the source directory itself into the destination as a single directory link
+  symlinkDir: unit}
+
+## The complete assembly plan for one distribution package in one target language: the ordered copy/symlink entries to realize and the keep-paths a pruning consumer must protect. Entries are ordered because realization order can matter (e.g. a package that links its own subtree back into an already-assembled dependency's tree).
+type AssemblyPlan = record{
+
+  ## The copy/symlink entries to realize, in application order
+  entries: list AssemblyEntry,
+
+  ## The files this plan is responsible for, recorded so a prune-stale pass does not delete them
+  keepPaths: list KeepPathEntry}
+
+## One protected path in a keep-paths manifest: a source-set directory paired with a file's path relative to it. Serialized by the native executor as <sourceSetDir>\t<relPath>, bit-compatible with the prune-stale (#357) and digest-check --keep-paths-from consumers.
+type KeepPathEntry = record{
+
+  ## The source-set directory the file belongs to, as a worktree-relative path
+  sourceSetDir: string,
+
+  ## The file's path relative to its source-set directory
+  relPath: string}

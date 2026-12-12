@@ -1,0 +1,70 @@
+# hydra-syntax: 2
+## The pure orphan-reconcile decision: which generated files to delete
+module hydra.build.reconcile
+
+import hydra.core.codegen
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+
+## The extension of a relative path, or none if the filename has no '.'
+term extensionOf = λpath.
+  let segs := strings.splitOn "/" path
+  in optionals.match
+    (lists.last segs)
+    none
+    (λfileName.
+      let dotParts := strings.splitOn "." fileName
+      in ifElse (gt (lists.length dotParts) 1:int32) (lists.last dotParts) none)
+
+## Whether a relative path lies under at least one prefix, matched segment-wise
+term isUnderAnyPrefix = λprefixes, path.
+  let pathSegs := strings.splitOn "/" path
+  in lists.foldl
+    (λacc, prefix. or
+        acc
+        (let prefixSegs := strings.splitOn "/" prefix
+        in equal (lists.take (lists.length prefixSegs) pathSegs) prefixSegs))
+    false
+    (sets.toList prefixes)
+
+## The keep-set of relative JSON paths (moduleNameToPath(ns) ++ .json) for written modules
+term keepPathsForModules = λmods. sets.fromList (lists.map (λm. strings.concat [moduleNameToPath m, ".json"]) mods)
+
+## Whether a path's extension satisfies the optional extension restriction
+term matchesExts = λrestrictExts, path. optionals.match
+    restrictExts
+    true
+    (λexts. optionals.match (extensionOf path) false (λext. sets.member ext exts))
+
+## Whether a path satisfies the optional prefix restriction
+term matchesPrefixes = λrestrictPrefixes, path. optionals.match
+    restrictPrefixes
+    true
+    (λprefixes. isUnderAnyPrefix prefixes path)
+
+## The owned second-level prefixes (e.g. hydra/java) derived from written module names
+term ownedPrefixes = λmods. sets.fromList (optionals.mapOptional (λm. secondLevelDir (moduleNameToPath m)) mods)
+
+## The pure orphan-reconcile plan: which observed paths to delete
+term reconcilePlan = λkeepSet, protectSet, restrictExts, restrictPrefixes, observed. lists.filter
+    (λpath. and
+        (and
+          (matchesExts restrictExts path)
+          (matchesPrefixes restrictPrefixes path))
+        (and
+          (not (sets.member path keepSet))
+          (not (sets.member path protectSet))))
+    observed
+
+## The second-level directory of a '/'-separated path (e.g. hydra/java/coder -> hydra/java), or none
+term secondLevelDir = λpath.
+  let segs := strings.splitOn "/" path
+  in ifElse
+    (gte (lists.length segs) 2:int32)
+    (given (strings.join "/" (lists.take 2:int32 segs)))
+    none

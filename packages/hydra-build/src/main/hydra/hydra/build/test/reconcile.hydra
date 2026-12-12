@@ -1,0 +1,291 @@
+# hydra-syntax: 2
+## Test cases for the pure orphan-reconcile decision
+module hydra.build.test.reconcile
+
+import hydra.build.reconcile
+import hydra.core.lib.literals
+import hydra.core.lib.sets
+import hydra.core.packaging
+import hydra.core.print.model
+import hydra.core.testing
+
+## Test cases for the pure orphan-reconcile decision
+term allTests =
+  TestGroup{
+    name = "reconcile",
+    subgroups = [
+      TestGroup{
+        name = "prefix-scoped (Java/Python)",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "deletes only the stale owned .json file",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λxs. `list` (λs. printString s) xs)
+                      (reconcilePlan
+                        (fromList
+                          ["hydra/java/coder.json", "hydra/java/module.json"])
+                        (fromList ["manifest.json"])
+                        (given (fromList ["json"]))
+                        (given (fromList ["hydra/java"]))
+                        [
+                          "hydra/java/coder.json",
+                          "hydra/java/module.json",
+                          "hydra/java/stale.json",
+                          "hydra/dsl/java/coder.json",
+                          "manifest.json",
+                          "hydra/java/notes.txt"]),
+                expected = λ_. (λxs. `list` (λs. printString s) xs)
+                      ["hydra/java/stale.json"]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "empty keep-set with prefix restriction still deletes only owned .json",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λxs. `list` (λs. printString s) xs)
+                      (reconcilePlan
+                        (fromList [])
+                        (fromList ["manifest.json"])
+                        (given (fromList ["json"]))
+                        (given (fromList ["hydra/java"]))
+                        [
+                          "hydra/java/coder.json",
+                          "hydra/java/module.json",
+                          "hydra/java/stale.json",
+                          "hydra/dsl/java/coder.json",
+                          "manifest.json",
+                          "hydra/java/notes.txt"]),
+                expected = λ_. (λxs. `list` (λs. printString s) xs)
+                      ["hydra/java/coder.json", "hydra/java/module.json", "hydra/java/stale.json"]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "segment-wise prefix match rejects hydra/javax sibling",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λxs. `list` (λs. printString s) xs)
+                      (reconcilePlan
+                        (fromList ["hydra/java/coder.json"])
+                        (fromList [])
+                        (given (fromList ["json"]))
+                        (given (fromList ["hydra/java"]))
+                        ["hydra/javax/other.json", "hydra/java/stale.json"]),
+                expected = λ_. (λxs. `list` (λs. printString s) xs)
+                      ["hydra/java/stale.json"]}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "whole-tree (Haskell)",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "deletes every non-kept, non-protected file regardless of ext or prefix",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λxs. `list` (λs. printString s) xs)
+                      (reconcilePlan
+                        (fromList
+                          ["hydra/java/coder.json", "hydra/java/module.json"])
+                        (fromList ["manifest.json"])
+                        none
+                        none
+                        [
+                          "hydra/java/coder.json",
+                          "hydra/java/module.json",
+                          "hydra/java/stale.json",
+                          "hydra/dsl/java/coder.json",
+                          "manifest.json",
+                          "hydra/java/notes.txt"]),
+                expected = λ_. (λxs. `list` (λs. printString s) xs)
+                      ["hydra/java/stale.json", "hydra/dsl/java/coder.json", "hydra/java/notes.txt"]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "protected manifest survives even when absent from keep-set",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λxs. `list` (λs. printString s) xs)
+                      (reconcilePlan
+                        (fromList [])
+                        (fromList ["manifest.json"])
+                        none
+                        none
+                        ["manifest.json", "hydra/java/stale.json"]),
+                expected = λ_. (λxs. `list` (λs. printString s) xs)
+                      ["hydra/java/stale.json"]}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "edge cases",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "empty keep-set + prefix restriction yields empty plan when nothing observed under prefix",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λxs. `list` (λs. printString s) xs)
+                      (reconcilePlan
+                        (fromList [])
+                        (fromList [])
+                        (given (fromList ["json"]))
+                        (given (fromList ["hydra/java"]))
+                        ["hydra/scala/coder.json", "manifest.json"]),
+                expected = λ_. (λxs. `list` (λs. printString s) xs)
+                      []}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "protect exact-match: sibling with same basename in another dir is NOT protected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λxs. `list` (λs. printString s) xs)
+                      (reconcilePlan
+                        (fromList [])
+                        (fromList ["manifest.json"])
+                        none
+                        none
+                        ["manifest.json", "sub/manifest.json"]),
+                expected = λ_. (λxs. `list` (λs. printString s) xs)
+                      ["sub/manifest.json"]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "deep nesting no-op: everything kept => empty plan",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λxs. `list` (λs. printString s) xs)
+                      (reconcilePlan
+                        (fromList ["a/b/c/d/e/f.json"])
+                        (fromList [])
+                        none
+                        none
+                        ["a/b/c/d/e/f.json"]),
+                expected = λ_. (λxs. `list` (λs. printString s) xs)
+                      []}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "restriction contrast (none vs some-empty)",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "restrictPrefixes none deletes all non-protected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λxs. `list` (λs. printString s) xs)
+                      (reconcilePlan
+                        (fromList [])
+                        (fromList ["manifest.json"])
+                        none
+                        none
+                        ["hydra/java/a.json", "hydra/scala/b.txt", "manifest.json"]),
+                expected = λ_. (λxs. `list` (λs. printString s) xs)
+                      ["hydra/java/a.json", "hydra/scala/b.txt"]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "restrictPrefixes some-empty deletes nothing",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λxs. `list` (λs. printString s) xs)
+                      (reconcilePlan
+                        (fromList [])
+                        (fromList ["manifest.json"])
+                        none
+                        (given (fromList []))
+                        ["hydra/java/a.json", "hydra/scala/b.txt", "manifest.json"]),
+                expected = λ_. (λxs. `list` (λs. printString s) xs)
+                      []}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "restrictExts none admits all files",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λxs. `list` (λs. printString s) xs)
+                      (reconcilePlan
+                        (fromList [])
+                        (fromList [])
+                        none
+                        none
+                        ["a.json", "b.txt", "README"]),
+                expected = λ_. (λxs. `list` (λs. printString s) xs)
+                      ["a.json", "b.txt", "README"]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "restrictExts some-empty admits nothing",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λxs. `list` (λs. printString s) xs)
+                      (reconcilePlan
+                        (fromList [])
+                        (fromList [])
+                        (given (fromList []))
+                        none
+                        ["a.json", "b.txt", "README"]),
+                expected = λ_. (λxs. `list` (λs. printString s) xs)
+                      []}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "module-name helpers",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "keepPathsForModules maps each module to its .json path",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λs. `set` (λs. printString s) s)
+                      (keepPathsForModules
+                        [ModuleName{"hydra.java.coder"}, ModuleName{"hydra.java.module"}]),
+                expected = λ_. (λs. `set` (λs. printString s) s)
+                      (fromList
+                        ["hydra/java/coder.json", "hydra/java/module.json"])}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "keepPathsForModules [] => empty",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λs. `set` (λs. printString s) s)
+                      (keepPathsForModules []),
+                expected = λ_. (λs. `set` (λs. printString s) s)
+                      (fromList [])}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "ownedPrefixes derives second-level dirs, deduped",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λs. `set` (λs. printString s) s)
+                      (ownedPrefixes
+                        [ModuleName{"hydra.java.coder"}, ModuleName{"hydra.java.module"}, ModuleName{"hydra.python.coder"}]),
+                expected = λ_. (λs. `set` (λs. printString s) s)
+                      (fromList ["hydra/java", "hydra/python"])}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "ownedPrefixes [] => empty",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λs. `set` (λs. printString s) s)
+                      (ownedPrefixes []),
+                expected = λ_. (λs. `set` (λs. printString s) s)
+                      (fromList [])}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "ownedPrefixes drops single-segment modules (no second-level dir)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. (λs. `set` (λs. printString s) s)
+                      (ownedPrefixes
+                        [ModuleName{"hydra"}, ModuleName{"hydra.java.coder"}]),
+                expected = λ_. (λs. `set` (λs. printString s) s)
+                      (fromList ["hydra/java"])}},
+            tags = [],
+            provisions = []}]}],
+    cases = []}

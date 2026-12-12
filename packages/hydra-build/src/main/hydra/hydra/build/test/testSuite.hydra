@@ -1,0 +1,17 @@
+# hydra-syntax: 2
+## The test suite for hydra-build, combining its test groups.
+module hydra.build.test.testSuite
+
+import hydra.build.test.libraries as libraries
+import hydra.build.test.modules as modules
+import hydra.build.test.profiles as profiles
+import hydra.build.test.reconcile as reconcile
+import hydra.build.test.routing as routing
+import hydra.core.testing
+
+## The group of all hydra-build tests
+term allTests =
+  TestGroup{
+    name = "build",
+    subgroups = [libraries.allTests, modules.allTests, profiles.allTests, reconcile.allTests, routing.allTests],
+    cases = []}

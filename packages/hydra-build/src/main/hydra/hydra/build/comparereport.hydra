@@ -1,0 +1,45 @@
+# hydra-syntax: 2
+## Type-level model for the JSON snapshot compare-report: the per-module comparison record and the whole-report summary shared by the native generator drivers. See https://github.com/CategoricalData/hydra/issues/416
+module hydra.build.comparereport
+
+## The whole compare-report: per-module records plus the byte-identical tally
+type CompareReport = record{
+
+  ## One record per compared module
+  rows: list ModuleCompare,
+
+  ## How many modules were byte-identical
+  byteEqCount: int32,
+
+  ## How many modules were compared
+  total: int32}
+
+## The result of comparing one module's JSON on the two sides
+type CompareStatus = union{
+
+  ## The two sides are byte-identical
+  byteEq: unit,
+
+  ## Both sides exist but differ
+  differ: unit,
+
+  ## Our side is absent (the canonical side has the module, ours does not)
+  missing: unit}
+
+## One module's comparison record
+type ModuleCompare = record{
+
+  ## The module name (the JSON file's base name, without the .json suffix)
+  module: string,
+
+  ## The comparison status
+  status: CompareStatus,
+
+  ## The byte size of our (freshly generated) side, or 0 if missing
+  ourSize: int32,
+
+  ## The byte size of the canonical side
+  canonSize: int32,
+
+  ## The number of differing lines (0 when byte-identical)
+  diffLines: int32}

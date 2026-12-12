@@ -1,0 +1,60 @@
+# hydra-syntax: 2
+## The translingual language registry: per-language build identity (name, coder package, family) as LanguageProfile records, so the build drivers read language properties instead of hardcoding name literals. See https://github.com/CategoricalData/hydra/issues/416 and https://github.com/CategoricalData/hydra/issues/559
+module hydra.build.registry
+
+import hydra.build.format
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.optionals
+import hydra.core.lib.strings as strings
+
+## Every language name in the registry (the former ALL_LANGS constant)
+term allLanguageNames = lists.map (λp. LanguageProfile/name p) languageProfiles
+
+## Default bench scope (sync-bench.sh DEFAULT_HOSTS; the haskell/java/python triad)
+term benchDefaultNames = ["haskell", "java", "python"]
+
+## Hosts with a kernel benchmark suite (run-benchmark-tests.sh ALL_HOSTS)
+term benchHostNames = ["haskell", "java", "python", "clojure", "common-lisp", "emacs-lisp", "scheme"]
+
+## The distribution package for a language's coder (data-driven; hydra-<name> fallback)
+term coderPackageFor = λname. match
+    (lists.head (lists.filter (λp. equal (LanguageProfile/name p) name) languageProfiles))
+    (strings.concat2 "hydra-" name)
+    (λp. LanguageProfile/coderPackage p)
+
+## The build family of a language (jvm/python/lisp/haskell/typescript/go; empty for unknown)
+term familyFor = λname. match
+    (lists.head (lists.filter (λp. equal (LanguageProfile/name p) name) languageProfiles))
+    ""
+    (λp. LanguageProfile/family p)
+
+## Hosts with an inference benchmark (run-inference-bench.sh ALL_HOSTS; includes python-pypy pseudo-host)
+term inferenceBenchHostNames = ["haskell", "java", "python", "python-pypy", "common-lisp", "emacs-lisp"]
+
+## Whether a language's family is 'lisp' (data-driven Lisp-dialect membership)
+term isLispDialect = λname. equal (familyFor name) "lisp"
+
+## Per-language build identity as LanguageProfile records, in native ALL_LANGS order: the single source of language names
+term languageProfiles =
+  [
+    LanguageProfile{name = "haskell", coderPackage = "hydra-haskell", family = "haskell"},
+    LanguageProfile{name = "java", coderPackage = "hydra-java", family = "jvm"},
+    LanguageProfile{name = "python", coderPackage = "hydra-python", family = "python"},
+    LanguageProfile{name = "scala", coderPackage = "hydra-scala", family = "jvm"},
+    LanguageProfile{name = "go", coderPackage = "hydra-go", family = "go"},
+    LanguageProfile{name = "typescript", coderPackage = "hydra-typescript", family = "typescript"},
+    LanguageProfile{name = "clojure", coderPackage = "hydra-lisp", family = "lisp"},
+    LanguageProfile{name = "scheme", coderPackage = "hydra-lisp", family = "lisp"},
+    LanguageProfile{name = "common-lisp", coderPackage = "hydra-lisp", family = "lisp"},
+    LanguageProfile{name = "emacs-lisp", coderPackage = "hydra-lisp", family = "lisp"}]
+
+## The Lisp-dialect names in native 'lisp'-alias order (clojure, common-lisp, emacs-lisp, scheme)
+term lispDialectNames = ["clojure", "common-lisp", "emacs-lisp", "scheme"]
+
+## The single host that drives root-coder generation (the former hardcoded 'haskell')
+term rootCoderHost = "haskell"
+
+## Languages the kernel testSuite runs as targets (test.sh ALL_TARGETS; all except go)
+term testMatrixNames =
+  ["haskell", "java", "python", "scala", "typescript", "clojure", "scheme", "common-lisp", "emacs-lisp"]

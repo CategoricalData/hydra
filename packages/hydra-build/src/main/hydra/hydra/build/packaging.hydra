@@ -1,0 +1,34 @@
+# hydra-syntax: 2
+## Per-package packaging-validation policy: strict vs. doc-relaxed profile selection and native-owned exclusion
+module hydra.build.packaging
+
+import hydra.core.lib.lists
+import hydra.core.lib.logic
+import hydra.core.packaging
+import hydra.core.validate.packaging
+
+## Whether a package's dist/json is written by a separate native driver, so it is excluded from structural validation
+term isNativeOwned = λpkg. member (Package/name pkg) nativeOwnedPackagingPackages
+
+## Packages whose dist/json is written by a separate native driver, hence excluded from structural validation
+term nativeOwnedPackagingPackages = [PackageName{"hydra-jvm"}, PackageName{"hydra-java"}, PackageName{"hydra-python"}]
+
+## Select the packaging validation profile for a package: full-fatal for strict packages, doc-relaxed otherwise
+term packagingProfileFor = λpkg. ifElse
+    (member (Package/name pkg) strictPackagingPackages)
+    kernelDefaultPackagingProfile
+    kernelPackagingProfileWithDocWarnings
+
+## Packages held to the full, fatal-on-everything packaging profile
+term strictPackagingPackages =
+  [
+    PackageName{"hydra-kernel"},
+    PackageName{"hydra-build"},
+    PackageName{"hydra-haskell"},
+    PackageName{"hydra-go"},
+    PackageName{"hydra-lisp"},
+    PackageName{"hydra-wasm"},
+    PackageName{"hydra-typescript"},
+    PackageName{"hydra-rdf"},
+    PackageName{"hydra-pg"},
+    PackageName{"hydra-ext"}]

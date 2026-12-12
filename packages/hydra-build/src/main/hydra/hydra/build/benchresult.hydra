@@ -1,0 +1,54 @@
+# hydra-syntax: 2
+## Type-level model for benchmark result JSON: a typed result model whose generated codec replaces the hand-rolled JSON assembly in the bench drivers. See https://github.com/CategoricalData/hydra/issues/416
+module hydra.build.benchresult
+
+## Per-run metadata: timestamp and git context of a benchmark run
+type BenchMetadata = record{
+
+  ## ISO-8601 UTC timestamp of the run
+  timestamp: string,
+
+  ## The host language the benchmark ran on
+  language: string,
+
+  ## The git branch
+  branch: string,
+
+  ## The short git commit hash
+  commit: string,
+
+  ## The commit subject line
+  commitMessage: string}
+
+## A generator-benchmark result: target, run count, and per-host results
+type GenBenchResult = record{
+
+  ## The target language being generated
+  target: string,
+
+  ## The number of timed runs per (host, package)
+  runs: int32,
+
+  ## Per-host results, keyed by host language name
+  hosts: map string HostResult,
+
+  ## Optional run metadata
+  metadata: optional BenchMetadata}
+
+## One host's generator-benchmark result: setup time and per-package timings
+type HostResult = record{
+
+  ## Host setup/build time in milliseconds
+  setupMs: int32,
+
+  ## Per-package run statistics, keyed by package name
+  packages: map string RunStats}
+
+## Timing statistics for one (host, package): per-run elapsed times and the median
+type RunStats = record{
+
+  ## Each run's elapsed time in milliseconds
+  runsMs: list int32,
+
+  ## The median elapsed time in milliseconds
+  medianMs: int32}

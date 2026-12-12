@@ -1,0 +1,77 @@
+# hydra-syntax: 2
+## Pure snapshot-compare decision helpers: per-module status/diff-count and the whole-report tally, over content both sides already read
+module hydra.build.comparereportlogic
+
+import hydra.build.walk
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.math
+import hydra.core.lib.optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+
+## The whole compare-report (rows, byteEqCount, total) over enumerated module triples
+term buildReport = λinputs.
+  let rows := lists.map
+      (λt. compareModule (first t) (first (second t)) (second (second t)))
+      inputs in
+  let byteEqCount := lists.length
+      (lists.filter (λr. equal (first (second r)) "byteEq") rows) in
+  (rows, (byteEqCount, lists.length rows))
+
+## Compare one module (both sides pre-read) to a (name, statusTag, diffLines) triple
+term compareModule = λname, ourContent, canonContent. match
+    ourContent
+    (name, ("missing", 0:int32))
+    (λours. match
+        canonContent
+        (name, ("missing", 0:int32))
+        (λcanon. ifElse
+            (equal ours canon)
+            (name, ("byteEq", 0:int32))
+            (name, ("differ", diffLineCount ours canon))))
+
+## Symmetric count of lines present in one content but not the other
+term diffLineCount = λa, b.
+  let aLines := strings.splitOn "\n" a in
+  let bLines := strings.splitOn "\n" b in
+  let onlyA := lists.length (lists.filter (λx. not (lists.member x bLines)) aLines) in
+  let onlyB := lists.length (lists.filter (λy. not (lists.member y aLines)) bLines) in
+  add onlyA onlyB
+
+## The .json entries (sorted), with the .json suffix stripped, as module names
+term moduleNamesFromEntries = λentries. lists.map (λe. stripJsonSuffix e) (filterByExtension "json" entries)
+
+## The formatted per-module lines plus the byte-identical tally line
+term renderReport = λreport.
+  let rows := first report in
+  let byteEqCount := first (second report) in
+  let total := second (second report) in
+  let rowLines := lists.map (λr. renderRow r) rows in
+  let summary := strings.concat
+      [printInt32 byteEqCount, "/", printInt32 total, " byte-identical"] in
+  strings.join "\n" (lists.concat [rowLines, [summary]])
+
+## One report row rendered as a line: name: status[ (n lines differ)]
+term renderRow = λrow.
+  let name := first row in
+  let status := first (second row) in
+  let diffLines := second (second row) in
+  ifElse
+    (equal status "differ")
+    (strings.concat [name, ": ", status, " (", printInt32 diffLines, " lines differ)"])
+    (strings.concat [name, ": ", status])
+
+## Whether every compared module was byte-identical (byteEqCount == total)
+term reportPassed = λreport. equal (first (second report)) (second (second report))
+
+## Strip a trailing .json from an entry name, yielding the module name
+term stripJsonSuffix = λentry.
+  let parts := strings.splitOn "." entry
+  in ifElse
+    (gt (lists.length parts) 1:int32)
+    (strings.join "." (lists.take (sub (lists.length parts) 1:int32) parts))
+    entry

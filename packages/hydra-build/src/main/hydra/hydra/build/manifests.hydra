@@ -1,0 +1,23 @@
+# hydra-syntax: 2
+## Per-package manifest.json field-assembly and serialization logic shared by the code-generation drivers
+module hydra.build.manifests
+
+import hydra.core.json.model
+import hydra.core.lib.lists
+import hydra.core.lib.literals
+import hydra.core.packaging
+
+## The manifest.json contents for one package: field assembly + serialization, given the package name and its main/dsl/encoding/test module lists
+term packageManifestJson = λpkg, mainMods, dslMods, encMods, testMods. Value{
+    object = [
+      ("mainDslModules", sortedNamespaces dslMods),
+      ("mainEncodingModules", sortedNamespaces encMods),
+      ("mainModules", sortedNamespaces mainMods),
+      ("manifestFormatVersion", Value{number = bigintToDecimal 1:bigint}),
+      ("package", Value{string = pkg}),
+      ("testModules", sortedNamespaces testMods)]}
+
+## The sorted namespace strings of a list of modules, as a JSON string array
+term sortedNamespaces = λmods.
+  let names := sort (`map` (λm. ModuleName/ (Module/name m)) mods)
+  in Value{array = `map` (λn. Value{string = n}) names}

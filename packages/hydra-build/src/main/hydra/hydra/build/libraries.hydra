@@ -1,0 +1,32 @@
+# hydra-syntax: 2
+## The translingual expected-libraries registry: every hydra.lib.<sub> module name every self-hosting host must register, load, and test. See https://github.com/CategoricalData/hydra/issues/533
+module hydra.build.libraries
+
+import hydra.core.lib.lists
+
+## Every hydra.lib.<sub> module name every self-hosting host must register
+term expectedLibraries =
+  [
+    "chars",
+    "effects",
+    "eithers",
+    "equality",
+    "files",
+    "functions",
+    "hashing",
+    "lists",
+    "literals",
+    "logic",
+    "maps",
+    "math",
+    "optionals",
+    "ordering",
+    "pairs",
+    "regex",
+    "sets",
+    "strings",
+    "system",
+    "text"]
+
+## Whether a bare sub-namespace name is a member of expectedLibraries
+term isExpectedLibrary = λsub. member sub expectedLibraries

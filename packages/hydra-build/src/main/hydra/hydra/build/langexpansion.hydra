@@ -1,0 +1,29 @@
+# hydra-syntax: 2
+## Pure language/host list-expansion utilities shared by the sync/test/bench drivers
+module hydra.build.langexpansion
+
+import hydra.build.registry
+import hydra.core.lib.equality
+import hydra.core.lib.lists
+import hydra.core.lib.logic
+
+## The canonical set of all target languages, read from the registry (the language names, in registry order)
+term allLanguages = allLanguageNames
+
+## Expand a single language token: 'all' -> all languages, 'lisp' -> the dialects, else itself
+term expandLangAlias = λtok. ifElse (equal tok "all") allLanguages (ifElse (equal tok "lisp") lispDialects [tok])
+
+## Expand a list of language tokens (aliases resolved), preserving order, deduped
+term expandLangs = λtoks. distinct (concat (`map` (λtok. expandLangAlias tok) toks))
+
+## Whether a language token is a known target language
+term isKnownLang = λlang. member lang allLanguages
+
+## The expanded, deduped union of two token lists (hosts + targets)
+term langUnion = λhosts, targets. expandLangs (concat [hosts, targets])
+
+## The Lisp dialects the 'lisp' alias expands to, read from the registry (the family=lisp language names)
+term lispDialects = lispDialectNames
+
+## Validate a token list; return the unknown expanded tokens (empty = all valid)
+term validateLangs = λtoks. filter (λlang. not (isKnownLang lang)) (expandLangs toks)

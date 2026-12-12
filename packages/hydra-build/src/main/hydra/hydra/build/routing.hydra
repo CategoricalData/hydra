@@ -1,0 +1,69 @@
+# hydra-syntax: 2
+## Manifest-derived, fail-loud routing of modules to their owning packages
+module hydra.build.routing
+
+import hydra.core.decoding
+import hydra.core.dsls
+import hydra.core.encoding
+import hydra.core.errors
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.lists as lists
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+import hydra.core.packaging
+
+## Build a routing map from each package's declared modules
+term buildRoutingMap = λpkgs.
+  let declaredPairs := lists.concat
+      (lists.map (λp. lists.map (λm. (m, first p)) (second p)) pkgs) in
+  let derivedPairs := lists.concat
+      (lists.map
+        (λp. lists.concat
+            (lists.map
+              (λm. lists.map (λd. (d, first p)) (derivedNames m))
+              (second p)))
+        pkgs) in
+  maps.union (maps.fromList declaredPairs) (maps.fromList derivedPairs)
+
+## The derived module names produced from a source module name
+term derivedNames = λm.
+  let dsl := dslModuleName m in
+  let enc := encodeModuleName m in
+  let dec := decodeModuleName m in
+  [dsl, enc, dec, sourceWrapperName enc, sourceWrapperName dec]
+
+## Partition a list of modules by owning package, sorted by package name
+term groupByPackageIn = λrm, mods.
+  let step := λacc, m. eithers.bind
+        acc
+        (λgrouped. eithers.bind
+            (namespaceToPackageIn rm (Module/name m))
+            (λpkg. right (maps.alter
+                (λmods0. given (lists.cons m (withDefault [] mods0)))
+                pkg
+                grouped)))
+  in eithers.map
+    (λgrouped. maps.toList grouped)
+    (lists.foldl step (right maps.empty) mods)
+
+## Map a module name to the package that owns it, failing loudly if unrouted
+term namespaceToPackageIn = λrm, ns. match
+    (maps.lookup ns rm)
+    (left Error{
+      other = OtherError{strings.concat
+        [
+          "unrouted module: ",
+          ModuleName/ ns,
+          " is not declared in any package's manifest (RoutingMap). Add it to the owning package's Manifest.mainModules."]}})
+    (λp. right p)
+
+## The hydra.sources.<...> wrapper name for a derived encode/decode module name
+term sourceWrapperName = λns.
+  let parts := strings.splitOn "." (ModuleName/ ns) in
+  let fallback := ModuleName{strings.concat ["hydra.sources.", ModuleName/ ns]} in
+  match
+    (lists.uncons parts)
+    fallback
+    (λuc. ModuleName{strings.concat ["hydra.sources.", strings.join "." (second uc)]})

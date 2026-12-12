@@ -1,0 +1,282 @@
+# hydra-syntax: 2
+## Test cases for hydra.build.routing
+module hydra.build.test.routing
+
+import hydra.build.routing
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.lists
+import hydra.core.lib.maps as maps
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+import hydra.core.packaging
+import hydra.core.print.errors
+import hydra.core.print.model
+import hydra.core.testing
+
+## Test cases for hydra.build.routing
+term allTests =
+  TestGroup{
+    name = "routing",
+    subgroups = [
+      TestGroup{
+        name = "buildRoutingMap",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "declared modules route to their declared package",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λe. strings.concat2
+                          (strings.concat2
+                            (ModuleName/ (first e))
+                            " -> ")
+                          (second e))
+                      (sortBy
+                        (λe. ModuleName/ (first e))
+                        (maps.toList
+                          (buildRoutingMap
+                            [
+                              ("hydra-kernel", [ModuleName{"hydra.core.strip"}, ModuleName{"hydra.core.sorting"}]),
+                              ("hydra-ext", [ModuleName{"hydra.ext.avro.schema"}, ModuleName{"hydra.ext.dsl.avro.schema"}])]))),
+                expected = λ_. "[hydra.core.decode.sorting -> hydra-kernel, hydra.core.decode.strip -> hydra-kernel, hydra.core.dsl.sorting -> hydra-kernel, hydra.core.dsl.strip -> hydra-kernel, hydra.core.encode.sorting -> hydra-kernel, hydra.core.encode.strip -> hydra-kernel, hydra.core.sorting -> hydra-kernel, hydra.core.strip -> hydra-kernel, hydra.ext.avro.schema -> hydra-ext, hydra.ext.decode.avro.schema -> hydra-ext, hydra.ext.decode.dsl.avro.schema -> hydra-ext, hydra.ext.dsl.avro.schema -> hydra-ext, hydra.ext.dsl.dsl.avro.schema -> hydra-ext, hydra.ext.encode.avro.schema -> hydra-ext, hydra.ext.encode.dsl.avro.schema -> hydra-ext, hydra.sources.core.decode.sorting -> hydra-kernel, hydra.sources.core.decode.strip -> hydra-kernel, hydra.sources.core.encode.sorting -> hydra-kernel, hydra.sources.core.encode.strip -> hydra-kernel, hydra.sources.ext.decode.avro.schema -> hydra-ext, hydra.sources.ext.decode.dsl.avro.schema -> hydra-ext, hydra.sources.ext.encode.avro.schema -> hydra-ext, hydra.sources.ext.encode.dsl.avro.schema -> hydra-ext]"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "an empty package list produces an empty routing map",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λe. strings.concat2
+                          (strings.concat2
+                            (ModuleName/ (first e))
+                            " -> ")
+                          (second e))
+                      (sortBy
+                        (λe. ModuleName/ (first e))
+                        (maps.toList (buildRoutingMap []))),
+                expected = λ_. "[]"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "two packages declaring the same module name: the later package in the list wins",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `list`
+                      (λe. strings.concat2
+                          (strings.concat2
+                            (ModuleName/ (first e))
+                            " -> ")
+                          (second e))
+                      (sortBy
+                        (λe. ModuleName/ (first e))
+                        (maps.toList
+                          (buildRoutingMap
+                            [("hydra-first", [ModuleName{"hydra.shared"}]), ("hydra-second", [ModuleName{"hydra.shared"}])]))),
+                expected = λ_. "[hydra.shared -> hydra-second, hydra.shared.decode -> hydra-second, hydra.shared.dsl -> hydra-second, hydra.shared.encode -> hydra-second, hydra.sources.shared.decode -> hydra-second, hydra.sources.shared.encode -> hydra-second]"}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "namespaceToPackageIn",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "a declared module routes to its package",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. strings.concat2
+                          "left("
+                          (strings.concat2 (error e) ")"))
+                      (λs. strings.concat2
+                          "right("
+                          (strings.concat2 s ")"))
+                      (namespaceToPackageIn
+                        (buildRoutingMap
+                          [
+                            ("hydra-kernel", [ModuleName{"hydra.core.strip"}, ModuleName{"hydra.core.sorting"}]),
+                            ("hydra-ext", [ModuleName{"hydra.ext.avro.schema"}, ModuleName{"hydra.ext.dsl.avro.schema"}])])
+                        ModuleName{"hydra.core.strip"}),
+                expected = λ_. "right(hydra-kernel)"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "a derived DSL module routes to the source module's package",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. strings.concat2
+                          "left("
+                          (strings.concat2 (error e) ")"))
+                      (λs. strings.concat2
+                          "right("
+                          (strings.concat2 s ")"))
+                      (namespaceToPackageIn
+                        (buildRoutingMap
+                          [
+                            ("hydra-kernel", [ModuleName{"hydra.core.strip"}, ModuleName{"hydra.core.sorting"}]),
+                            ("hydra-ext", [ModuleName{"hydra.ext.avro.schema"}, ModuleName{"hydra.ext.dsl.avro.schema"}])])
+                        ModuleName{"hydra.core.dsl.strip"}),
+                expected = λ_. "right(hydra-kernel)"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "a derived encode module routes to the source module's package",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. strings.concat2
+                          "left("
+                          (strings.concat2 (error e) ")"))
+                      (λs. strings.concat2
+                          "right("
+                          (strings.concat2 s ")"))
+                      (namespaceToPackageIn
+                        (buildRoutingMap
+                          [
+                            ("hydra-kernel", [ModuleName{"hydra.core.strip"}, ModuleName{"hydra.core.sorting"}]),
+                            ("hydra-ext", [ModuleName{"hydra.ext.avro.schema"}, ModuleName{"hydra.ext.dsl.avro.schema"}])])
+                        ModuleName{"hydra.ext.encode.avro.schema"}),
+                expected = λ_. "right(hydra-ext)"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "a declared module that collides with another package's derived name wins as declared",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. strings.concat2
+                          "left("
+                          (strings.concat2 (error e) ")"))
+                      (λs. strings.concat2
+                          "right("
+                          (strings.concat2 s ")"))
+                      (namespaceToPackageIn
+                        (buildRoutingMap
+                          [
+                            ("hydra-kernel", [ModuleName{"hydra.core.strip"}, ModuleName{"hydra.core.sorting"}]),
+                            ("hydra-ext", [ModuleName{"hydra.ext.avro.schema"}, ModuleName{"hydra.ext.dsl.avro.schema"}])])
+                        ModuleName{"hydra.ext.dsl.avro.schema"}),
+                expected = λ_. "right(hydra-ext)"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "an unrouted module fails loudly instead of falling back to a default package",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. strings.concat2
+                          "left("
+                          (strings.concat2 (error e) ")"))
+                      (λs. strings.concat2
+                          "right("
+                          (strings.concat2 s ")"))
+                      (namespaceToPackageIn
+                        (buildRoutingMap
+                          [
+                            ("hydra-kernel", [ModuleName{"hydra.core.strip"}, ModuleName{"hydra.core.sorting"}]),
+                            ("hydra-ext", [ModuleName{"hydra.ext.avro.schema"}, ModuleName{"hydra.ext.dsl.avro.schema"}])])
+                        ModuleName{"hydra.nonexistent.module"}),
+                expected = λ_. "left(unrouted module: hydra.nonexistent.module is not declared in any package's manifest (RoutingMap). Add it to the owning package's Manifest.mainModules.)"}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "groupByPackageIn",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "an empty module list produces an empty grouping",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. strings.concat2
+                          "left("
+                          (strings.concat2 (error e) ")"))
+                      (λgroups. strings.concat2
+                          "right("
+                          (strings.concat2
+                            (`list`
+                              (λg. strings.concat2
+                                  (strings.concat2 (first g) ": ")
+                                  (`list`
+                                    (λm. ModuleName/ (Module/name m))
+                                    (sortBy
+                                      (λm. ModuleName/ (Module/name m))
+                                      (second g))))
+                              groups)
+                            ")"))
+                      (groupByPackageIn
+                        (buildRoutingMap
+                          [
+                            ("hydra-kernel", [ModuleName{"hydra.core.strip"}, ModuleName{"hydra.core.sorting"}]),
+                            ("hydra-ext", [ModuleName{"hydra.ext.avro.schema"}, ModuleName{"hydra.ext.dsl.avro.schema"}])])
+                        []),
+                expected = λ_. "right([])"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "modules are partitioned and sorted by owning package",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. strings.concat2
+                          "left("
+                          (strings.concat2 (error e) ")"))
+                      (λgroups. strings.concat2
+                          "right("
+                          (strings.concat2
+                            (`list`
+                              (λg. strings.concat2
+                                  (strings.concat2 (first g) ": ")
+                                  (`list`
+                                    (λm. ModuleName/ (Module/name m))
+                                    (sortBy
+                                      (λm. ModuleName/ (Module/name m))
+                                      (second g))))
+                              groups)
+                            ")"))
+                      (groupByPackageIn
+                        (buildRoutingMap
+                          [
+                            ("hydra-kernel", [ModuleName{"hydra.core.strip"}, ModuleName{"hydra.core.sorting"}]),
+                            ("hydra-ext", [ModuleName{"hydra.ext.avro.schema"}, ModuleName{"hydra.ext.dsl.avro.schema"}])])
+                        [
+                          Module{name = ModuleName{"hydra.core.sorting"}, dependencies = [], definitions = []},
+                          Module{name = ModuleName{"hydra.ext.avro.schema"}, dependencies = [], definitions = []},
+                          Module{name = ModuleName{"hydra.core.strip"}, dependencies = [], definitions = []}]),
+                expected = λ_. "right([hydra-ext: [hydra.ext.avro.schema], hydra-kernel: [hydra.core.sorting, hydra.core.strip]])"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "an unrouted module in the list fails the whole grouping loudly",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. strings.concat2
+                          "left("
+                          (strings.concat2 (error e) ")"))
+                      (λgroups. strings.concat2
+                          "right("
+                          (strings.concat2
+                            (`list`
+                              (λg. strings.concat2
+                                  (strings.concat2 (first g) ": ")
+                                  (`list`
+                                    (λm. ModuleName/ (Module/name m))
+                                    (sortBy
+                                      (λm. ModuleName/ (Module/name m))
+                                      (second g))))
+                              groups)
+                            ")"))
+                      (groupByPackageIn
+                        (buildRoutingMap
+                          [
+                            ("hydra-kernel", [ModuleName{"hydra.core.strip"}, ModuleName{"hydra.core.sorting"}]),
+                            ("hydra-ext", [ModuleName{"hydra.ext.avro.schema"}, ModuleName{"hydra.ext.dsl.avro.schema"}])])
+                        [
+                          Module{name = ModuleName{"hydra.core.strip"}, dependencies = [], definitions = []},
+                          Module{name = ModuleName{"hydra.nonexistent.module"}, dependencies = [], definitions = []}]),
+                expected = λ_. "left(unrouted module: hydra.nonexistent.module is not declared in any package's manifest (RoutingMap). Add it to the owning package's Manifest.mainModules.)"}},
+            tags = [],
+            provisions = []}]}],
+    cases = []}
