@@ -136,7 +136,8 @@ method, since the operators are ordinary Unicode code points.
 ### 2.4 Names
 
 A *bare* name is a nonempty sequence of dot-separated segments of alphanumeric characters,
-each segment beginning with a letter (so that a bare name never reads as a numeric literal).
+each segment beginning with a letter other than `λ` or `Λ`
+(so that a bare name never reads as a numeric literal, a lambda or a type lambda).
 Outside binder heads, bare dotted names are read greedily as qualified names
 (`hydra.core.model.Term` is one name).
 
@@ -149,7 +150,8 @@ and a name is backtick-escaped exactly when its bare spelling would interfere wi
 `λv:t0. body` binds `v` of type `t0` in `body`, with no marks.
 The interference cases, and therefore the situations in which the canonical printer escapes a name, are:
 
-1. the name contains characters outside the bare alphabet, or a segment that does not begin with a letter;
+1. the name contains characters outside the bare alphabet, or a segment that does not begin with a letter
+   or that begins with `λ` or `Λ`;
 2. the name is a reserved word (§2.7), outside a field position (§2.7);
 3. the name contains a dot in a position where the dot is structural.
 
@@ -160,6 +162,11 @@ and bare names are single dot-free segments.
 A dotted name there must be escaped: ``λx:`hydra.core.model.Term`.body``.
 Inside nested delimiters — `<…>`, `(…)`, or backticks — dotted names read greedily as usual:
 `λx:list<hydra.core.model.Term>.body` needs no escaping.
+
+> **Implementation note.** The current parser does not yet implement this binder-head rule for a lambda's domain
+> type: it reads the domain as an ordinary type, with dotted names read greedily, so `λv:t0.body` reads `t0.body`
+> as one name and fails. Until it does, a domain that ends in a name needs a space after the binder's final dot,
+> `λv:t0. body`, which is how the printer writes every binder.
 
 ### 2.5 Strings
 
@@ -266,9 +273,9 @@ Precedence, tightest to loosest:
    tighter than comparison, comparison tighter than boolean, pipeline loosest). `*` `/` `+` `-`
    and `|>` are left-associative; `&&` `||` are right-associative (matching `logic.and`/`or`'s
    short-circuit nesting). Every binary operator must be surrounded by whitespace on both sides
-   (`a / b`, `a < b`, `x |> f`): abutting forms are reserved for other syntax (#857 — `Person/name`
-   is projection, `f.<int32>` is an ASCII type application), so `a/b`, `a<b` and `a <b` are not operator
-   expressions. Prefix `!`/`¬` abuts its operand (`!a`).
+   (`a / b`, `a < b`, `x |> f`). Abutting `/` is reserved for projection paths (`Person/name`), and
+   #857 applies the same rule to every binary operator for uniformity, so `a/b`, `a<b` and `a <b`
+   are not operator expressions. Prefix `!`/`¬` abuts its operand (`!a`).
    The parser accepts these and desugars immediately to the
    `hydra.core.lib.*` primitive applications below; the printer emits the prefix form (parse-only,
    per §1's carve-out). Concat `++` is NOT yet included — it maps to two primitives
@@ -290,10 +297,10 @@ term          ::= annotatedTerm | applicationTerm | caseTerm | doTerm | eitherTe
                 | operatorTerm   -- SUGAR (#811, parse-only): infix/prefix operator + pipeline
 
 annotatedTerm ::= term annot
-annot         ::= '@' term        -- postfix; printed abutting the left term (whitespace
-                                  -- before '@' is accepted on input); payload
-                                  -- parsed at tightest level, parenthesize larger
-                                  -- payloads: t@(f x); common case: t@{description = "..."}.
+annot         ::= '@' atomicTerm  -- postfix; printed abutting the left term (whitespace
+                                  -- before '@' is accepted on input); the payload is atomic,
+                                  -- so a larger payload is parenthesized: t@(f x),
+                                  -- t@(m@{k = v}); common case: t@{description = "..."}.
                                   -- Chains left: x@m1@m2 =
                                   -- annotated(annotated(x, m1), m2)
 applicationTerm ::= term term     -- adjacency; left-associative: add 1 2
@@ -484,8 +491,8 @@ unionType     ::= 'union' typeFields
 unitType      ::= 'unit'
 variableType  ::= name
 voidType      ::= 'void'
-wrapType      ::= 'wrap' type | 'wrap' '(' type ')'
-                                               -- body type; no name at type level
+wrapType      ::= 'wrap' type                  -- body type; no name at type level. The old
+                                               -- 'wrap(T)' is this form with a parenthesized T
 
 -- Built-in type constructors apply by juxtaposition, like a named type (#857 R8): 'list int32',
 -- 'map string (list int32)'. Each argument is at postfix precedence, so a compound argument is
@@ -669,8 +676,9 @@ and confirmed by the cross-host formatting tests.
   Parenthesization beyond the minimum is grammatically valid input but is not canonical.
 - **[HYDRA-SYN-CANONICAL-KEYWORD-APPLICATION]** Keyword constructors apply by juxtaposition (#857 R5, R8):
   `left x`, `right x`, `given x`, and in types `list T`, `map K V`, `wrap T`, with a compound argument
-  parenthesized. An annotated argument is parenthesized too, `wrap ((list T)@{k = v})`, because a `@{…}`
-  after a parenthesized keyword argument annotates the whole application. Collections carry their head:
+  parenthesized. An annotated argument is parenthesized too, `wrap ((list T)@{k = v})`, an exception to minimal
+  parenthesization: `wrap (list T)@{k = v}` parses the same, since a `@{…}` after a keyword argument annotates
+  that argument, but reads like the annotated application `(wrap (list T))@{k = v}`. Collections carry their head:
   `set{…}`, `map{…}` (R7); an annotation map is the exception and stays headless, `x@{k = v}`.
 - Canonical spacing: a single space around `:=`, `=`, `→`, and between adjacent
   applications (`f x`); a space after `,` everywhere, including inside a `λ`/`Λ`/`∀`/`forall`
@@ -711,8 +719,9 @@ and confirmed by the cross-host formatting tests.
 - **[HYDRA-SYN-CANONICAL-NOMINAL-SUGAR]** The canonical printer emits the nominal sugar (#809), not
   the keyword wrapper, for record (`Name{…}`), injection (`Name{…}`), projection (`Name/field`, or
   `Name[field]` when the path form does not apply; see §3), and unwrap (`Name/`, or `Name[]`).
-  Record/injection fields print `name = term`, with a unit-valued field abbreviated bareword `name`
-  (backticked when it is a reserved word; §2.7). Wrap prints `Name{term}` except when the wrapped body is a bare
+  Record/injection fields print `name = term`, with a unit-valued field abbreviated bareword `name`.
+  A field name is backticked only when it is not a bare name; a reserved word stays bare in field position (§2.7).
+  Wrap prints `Name{term}` except when the wrapped body is a bare
   variable, which would reparse as a one-field record; that single case prints the keyword form
   `wrap(Name){x}`. Because injection is distinguished from a one-field record only by the schema,
   round-tripping an injection through `print → parse` reproduces the injection only when the reader

@@ -834,12 +834,12 @@ caseSugarField = define "caseSugarField" $
 -- | Parse the applied 'case' sugar (#809 Wave 2): 'case' name scrutinee '{' caseSugarField (','
 -- caseSugarField)* '}'. Desugars to the UNAPPLIED matcher applied to the scrutinee:
 -- 'application(cases(TypeName){ branch handlers }) scrutinee'. No new AST node -- this is pure
--- parser sugar producing an ordinary Application of a Term.cases (the printer re-emits the
--- 'cases(...)' applied form, not this spelling). The scrutinee is parsed at postfix level, so a
+-- parser sugar producing an ordinary Application of a Term.cases, which the printer writes back in this
+-- form (#857 R3). The scrutinee is parsed at postfix level, so a
 -- compound scrutinee must be parenthesized: 'case T (f y) {...}'. A trailing '_' field becomes the
--- caseStatement default handler, mirroring 'caseTerm'. The 'case' keyword is free (#810 renamed the
+-- caseStatement default handler, mirroring 'caseTerm'. 'case' is a reserved word (#810 renamed the
 -- raw case-statement keyword to 'cases'); this atom is tried after 'caseTerm' and under 'P.try' so
--- a variable merely beginning with 'case' (e.g. 'caseload', or a bare 'case') rewinds cleanly.
+-- a variable merely beginning with 'case' (e.g. 'caseload') rewinds cleanly.
 caseSugarTerm :: TypedTermDefinition (Parser Term)
 caseSugarTerm = define "caseSugarTerm" $
   doc "Parse applied case sugar: 'case' TypeName scrutinee '{' branches '}', desugaring to an applied cases (#809)" $
@@ -1365,7 +1365,7 @@ atomicTerm = define "atomicTerm" $
     P.try @@ (asTerm caseTerm),
     -- #809 Wave 2: applied 'case' sugar. Tried AFTER caseTerm (whose 'cases' keyword fails cleanly,
     -- zero-consumption, on 'case ...'), and under 'P.try' so a variable merely starting with 'case'
-    -- (e.g. 'caseload', or a bare 'case' — 'case' is unreserved) rewinds to the name fallback below.
+    -- (e.g. 'caseload') rewinds to the name fallback below.
     P.try @@ (asTerm caseSugarTerm),
     P.try @@ (asTerm doTerm),
     P.try @@ (asTerm eitherTerm),
@@ -1508,8 +1508,8 @@ afterTrivia = Parsing.parser ("input" ~>
       (string "binary operator must be surrounded by whitespace") (var "input"))))
 
 -- | Parse a binary operator token which must be surrounded by whitespace on both sides (#857): abutting
--- forms are reserved for other syntax ('Person/name' is projection, 'f<int32>' is type application), so
--- 'a/b' and 'a<b' never parse as operators. Under 'P.try', a token without the required whitespace fails
+-- '/' is reserved for projection paths ('Person/name'), and the same rule applies to every binary operator
+-- for uniformity, so 'a/b' and 'a<b' never parse as operators. Under 'P.try', a token without the required whitespace fails
 -- without consuming input, so the band simply ends there.
 binaryOp :: String -> TypedTerm (Parser String)
 binaryOp tok = P.try @@ (P.bind @@ afterTrivia @@ (constant $
@@ -1804,16 +1804,10 @@ typeAtomWith = define "typeAtomWith" $
             (P.lazy @@ (constant $ asTerm type_)))))
     recordT = P.bind @@ (typeKeyword @@ string "record") @@ (constant $ P.map @@ ("flds" ~> Core.typeRecord (var "flds")) @@ typeFieldsBlock)
     unionT = P.bind @@ (typeKeyword @@ string "union") @@ (constant $ P.map @@ ("flds" ~> Core.typeUnion (var "flds")) @@ typeFieldsBlock)
-    -- #857: 'wrap(T)' (old) or 'wrap T'. The parenthesized form is tried first so that a following
-    -- '@' annotation still applies to the wrap type, as before.
+    -- #857: 'wrap T', like 'list T'. The old 'wrap(T)' is the same form, its argument a parenthesized type, so a
+    -- following '@' annotates the argument: 'wrap (list X)@{a}' is wrap((list X)@{a}), as for 'list X@{a}'.
     wrapT = P.bind @@ (typeKeyword @@ string "wrap") @@ (constant $
-      P.map @@ ("t" ~> Core.typeWrap (var "t")) @@
-        (P.alt
-          @@ (P.try @@ (P.bind @@ (typeKeyword @@ string "(") @@ (constant $
-                P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("t" ~>
-                  P.bind @@ (typeKeyword @@ string ")") @@ (constant $
-                    P.pure @@ var "t")))))
-          @@ typeArg))
+      P.map @@ ("t" ~> Core.typeWrap (var "t")) @@ typeArg)
     parenOrPairType = P.bind @@ (typeKeyword @@ string "(") @@ (constant $
       P.bind @@ (P.lazy @@ (constant $ asTerm type_)) @@ ("t1" ~>
         P.alt
@@ -1955,14 +1949,14 @@ typeApplicationSuffix = define "typeApplicationSuffix" $
               P.bind @@ (lexeme @@ (P.char @@ int32 62)) @@ (constant $    -- '>'
                 P.pure @@ var "t"))))))
 
--- | Parse an '@' annotation suffix (shared by terms and types): '@' term. The payload is parsed
--- at the tightest (postfix) level, per syntax.md #3's note that larger payloads must be
--- parenthesized by the writer.
+-- | Parse an '@' annotation suffix (shared by terms and types): '@' term. The payload is an atomic term, per
+-- syntax.md #3's note that larger payloads must be parenthesized by the writer. It takes no '@' suffix of its own,
+-- so 'T@{a}@{b}' chains left as (T@{a})@{b} rather than annotating T with the payload '{a}@{b}' (#857).
 annotSuffix :: TypedTermDefinition (Parser Term)
 annotSuffix = define "annot" $
   doc "Parse a term-level or type-level '@' annotation suffix" $
   P.bind @@ (lexeme @@ (P.char @@ int32 64)) @@ (constant $    -- '@'
-    asTerm postfixTerm)
+    asTerm atomicTerm)
 
 -- | Parse a top-level type: the full function-arrow level.
 topType :: TypedTermDefinition (Parser Type)

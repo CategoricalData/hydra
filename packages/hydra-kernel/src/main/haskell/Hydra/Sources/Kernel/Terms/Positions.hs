@@ -312,14 +312,18 @@ stripComments = define "stripComments" $
   RewritingTerms.rewriteTerm
     @@ ("recurse" ~> "t" ~>
       match _Term (var "t") (Just (var "recurse" @@ var "t")) [
+        -- Only a map payload can hold a 'comment' key; any other payload (an annotated annotation, #857) is kept,
+        -- and searched like any other subterm.
         _Term_annotated>>: "at" ~>
-          "anns" <~ (AnnotationsTerms.getAnnotationMap @@ (Core.annotatedTermAnnotation $ var "at")) $
-          "stripped" <~ Maps.delete (asTerm keyComment) (var "anns" :: TypedTerm (M.Map Name Term)) $
-          Logic.ifElse (Maps.isEmpty (var "stripped" :: TypedTerm (M.Map Name Term)))
-            (var "recurse" @@ (Core.annotatedTermBody $ var "at"))
-            (Core.termAnnotated $ Core.annotatedTerm
-              (var "recurse" @@ (Core.annotatedTermBody $ var "at"))
-              (AnnotationsTerms.wrapAnnotationMap @@ var "stripped"))])
+          match _Term (Core.annotatedTermAnnotation $ var "at") (Just (var "recurse" @@ var "t")) [
+            _Term_map>>: constant $
+              "anns" <~ (AnnotationsTerms.getAnnotationMap @@ (Core.annotatedTermAnnotation $ var "at")) $
+              "stripped" <~ Maps.delete (asTerm keyComment) (var "anns" :: TypedTerm (M.Map Name Term)) $
+              Logic.ifElse (Maps.isEmpty (var "stripped" :: TypedTerm (M.Map Name Term)))
+                (var "recurse" @@ (Core.annotatedTermBody $ var "at"))
+                (Core.termAnnotated $ Core.annotatedTerm
+                  (var "recurse" @@ (Core.annotatedTermBody $ var "at"))
+                  (AnnotationsTerms.wrapAnnotationMap @@ var "stripped"))]])
     @@ var "term"
 
 -- | Remove every span annotation from a term

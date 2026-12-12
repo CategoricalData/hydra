@@ -1159,10 +1159,8 @@ resolveNameRefsInDefinitionWith = define "resolveNameRefsInDefinitionWith" $
 -- are never consulted even if 'universe' happens to contain them (an unrelated module sharing a
 -- local name poses no real ambiguity risk, since it was never relevant to the printer's bareness
 -- decision either). Zero or multiple declaring modules among the file's own imports is a hard
--- parse error -- never guess, per the spec. With an empty universe this is identical to
--- 'parseModule' (every bare name either resolves to 'ownNames' or is left untouched, since no
--- import's declared set is known to prove anything), matching
--- 'moduleAliases'/'moduleAliasesWith's own empty-map symmetry on the printer side. This function
+-- parse error -- never guess, per the spec. With an empty universe, a bare name that is not one of the
+-- module's own definitions is therefore an error: no import can be shown to declare it. This function
 -- is therefore SELF-CONTAINED given 'universe' -- unlike an earlier draft, it does not require the
 -- caller to separately narrow 'universe' down to "the original module's own imports" out of band
 -- (that context only exists while a non-textual source of truth is still around; after '.hydra'
@@ -2005,14 +2003,17 @@ stripCommentsInType = define "stripCommentsInType" $
     "rewritten" <~ var "recurse" @@ var "typ" $
     match _Type (var "rewritten")
       (Just $ var "rewritten") [
+      -- Only a map payload can hold a 'comment' key; any other payload is kept (#857).
       _Type_annotated>>: "at" ~>
-        "anns" <~ (KernelAnnotations.getAnnotationMap @@ (Core.annotatedTypeAnnotation $ var "at")) $
-        "stripped" <~ Maps.delete (asTerm Positions.keyComment) (var "anns" :: TypedTerm (M.Map Name Term)) $
-        Logic.ifElse (Maps.isEmpty (var "stripped" :: TypedTerm (M.Map Name Term)))
-          (Core.annotatedTypeBody $ var "at")
-          (Core.typeAnnotated $ Core.annotatedType
-            (Core.annotatedTypeBody $ var "at")
-            (KernelAnnotations.wrapAnnotationMap @@ var "stripped"))]) $
+        match _Term (Core.annotatedTypeAnnotation $ var "at") (Just $ var "rewritten") [
+          _Term_map>>: constant $
+            "anns" <~ (KernelAnnotations.getAnnotationMap @@ (Core.annotatedTypeAnnotation $ var "at")) $
+            "stripped" <~ Maps.delete (asTerm Positions.keyComment) (var "anns" :: TypedTerm (M.Map Name Term)) $
+            Logic.ifElse (Maps.isEmpty (var "stripped" :: TypedTerm (M.Map Name Term)))
+              (Core.annotatedTypeBody $ var "at")
+              (Core.typeAnnotated $ Core.annotatedType
+                (Core.annotatedTypeBody $ var "at")
+                (KernelAnnotations.wrapAnnotationMap @@ var "stripped"))]]) $
   Rewriting.rewriteType @@ var "remove" @@ var "typ"
 
 -- | Parse a complete module from a string, requiring the parse to consume all input (after

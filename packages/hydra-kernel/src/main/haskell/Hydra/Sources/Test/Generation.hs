@@ -294,18 +294,12 @@ generateModuleDocCase = universalCase
     expected
   where
     actual = PrintMarkdown.document # (Generation.generateModuleDoc # docExampleModule)
-    -- PrintCore.typeScheme renders the scheme's own quantifier as literal ASCII
-    -- "forall v1,v2. " (see Print/Core.hs's "fa" binding); only Type-level function
-    -- arrows and any NESTED Type-level foralls inside the scheme body render as
-    -- Unicode (confirmed against docs/hydra-lexicon.txt, e.g.
-    -- "hydra.core.lib.effects.apply : (forall x,y. (effect<(x → y)> → effect<x> → effect<y>))") --
-    -- so a simple `forall a. a -> a` scheme (no nested Type-level forall) renders
-    -- "(forall a. (a → a))", mixing ASCII (scheme header) and Unicode (body arrow).
+    -- The signature is the definition's declaration as it is written in a .hydra module (#857).
     expected = Phantoms.string $
       "# hydra.testInput.doc\n\n" ++
       "## identity\n\n" ++
       "The identity function\n\n" ++
-      "`∀a.identity(arg0: a) → a`\n\n" ++
+      "`term identity : ∀a. a → a`\n\n" ++
       "**Parameters**\n\n" ++
       "- `arg0` (`a`)\n\n" ++
       "**Returns** `a`"
@@ -345,7 +339,7 @@ undocumentedCase = universalCase
       "# hydra.testInput.undoc\n\n" ++
       "## identity\n\n" ++
       "*(undocumented)*\n\n" ++
-      "`∀a.identity(arg0: a) → a`\n\n" ++
+      "`term identity : ∀a. a → a`\n\n" ++
       "**Parameters**\n\n" ++
       "- `arg0` (`a`)\n\n" ++
       "**Returns** `a`"
@@ -412,7 +406,7 @@ primitiveDocCase = universalCase
       "# hydra.testInput.prim\n\n" ++
       "## example\n\n" ++
       "A trivial constant primitive\n\n" ++
-      "`example : string`\n\n" ++
+      "`primitive example : string`\n\n" ++
       "**[HYDRA-TEST-INPUT-PRIM-EXAMPLE-CONSTANT-VALUE] (requirement)** " ++
       "This primitive always returns the same string value."
 
@@ -494,13 +488,13 @@ multiDefinitionCase = universalCase
       "# hydra.testInput.doc\n\n" ++
       "## identity\n\n" ++
       "The identity function\n\n" ++
-      "`∀a.identity(arg0: a) → a`\n\n" ++
+      "`term identity : ∀a. a → a`\n\n" ++
       "**Parameters**\n\n" ++
       "- `arg0` (`a`)\n\n" ++
       "**Returns** `a`\n\n" ++
       "## identity2\n\n" ++
       "*(undocumented)*\n\n" ++
-      "`∀a.identity2(arg0: a) → a`\n\n" ++
+      "`term identity2 : ∀a. a → a`\n\n" ++
       "**Parameters**\n\n" ++
       "- `arg0` (`a`)\n\n" ++
       "**Returns** `a`"

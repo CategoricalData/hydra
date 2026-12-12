@@ -283,6 +283,7 @@ primitiveSignatureSyntaxTest = universalCase
     "module test.alpha",
     "",
     "## Test whether a character is alphabetic.",
+    "##",
     "## @param char: the character to test, as a Unicode code point",
     "## @return true if the character is alphabetic",
     "primitive isAlpha (char: int32) : boolean"]))
@@ -295,9 +296,33 @@ primitiveSignatureSyntaxTest = universalCase
     "import hydra.core.typing as typing",
     "",
     "## Test whether a character is alphabetic.",
+    "##",
     "## @param char: the character to test, as a Unicode code point",
     "## @return true if the character is alphabetic",
-    "primitive isAlpha : (char: int32) → boolean"]))
+    "primitive isAlpha : (char: int32) \8594 boolean"]))
+
+-- | The '@param' line of 'primitiveSignatureSyntaxTest' attaches to the parameter: a text round trip alone also
+-- passes when the line stays in the description, as it does without the blank '##' before the tag block (#857).
+primitiveParamDocAttachesTest :: TypedTerm TestCaseWithMetadata
+primitiveParamDocAttachesTest = universalCase
+  "a primitive's '@param' doc line sets the parameter's description"
+  (Eithers.either
+    (Phantoms.lambda "e" $ Phantoms.var "e")
+    (Phantoms.lambda "m" $ Optionals.match (Lists.head (Packaging.moduleDefinitions $ Phantoms.var "m"))
+      (Phantoms.string "no definitions")
+      ("d" ~> Phantoms.match _Definition (Phantoms.var "d") (Just $ Phantoms.string "not a primitive") [
+        _Definition_primitive>>: "pd" ~> Optionals.withDefault (Phantoms.string "no description")
+          (Optionals.bind
+            (Lists.head (Typing.termSignatureParameters (Packaging.primitiveDefinitionSignature $ Phantoms.var "pd")))
+            (Phantoms.lambda "p" $ Typing.parameterDescription $ Phantoms.var "p"))]))
+    (ParsePackaging.parseModule @@ Phantoms.string (L.intercalate "\n" [
+      "module test.alpha",
+      "",
+      "## Test whether a character is alphabetic.",
+      "##",
+      "## @param char: the character to test, as a Unicode code point",
+      "primitive isAlpha : (char: int32) \8594 boolean"])))
+  (Phantoms.string "the character to test, as a Unicode code point")
 
 -- | Card 87: a primitive with multiple named parameters, no doc comment at all -- confirms the
 -- signature syntax alone (no '@param'/'@return' lines) round-trips, and that multiple parameters
@@ -338,7 +363,8 @@ primitiveSignatureSyntaxGroup = define "primitiveSignatureSyntaxGroup" $
   Testing.testGroup (string "primitive signature syntax") nothing (list ([] :: [TypedTerm TestGroup])) (list [
     primitiveSignatureSyntaxTest,
     primitiveMultiParamSignatureTest,
-    primitiveNoParamSignatureTest])
+    primitiveNoParamSignatureTest,
+    primitiveParamDocAttachesTest])
 
 -- | Fixture: 'forall a. a' -- a single-binder forall, unaffected by the multi-binder collapsing
 -- (#711); the printer still emits exactly one binder before '.'.
@@ -1394,6 +1420,17 @@ caseSugarExpected = appT
     (Just (strT "c")))
   (varT "x")
 
+-- | Parse a term and print the body under its outermost annotation, or "not annotated". This checks which node a
+-- '@' suffix attached to: two parses can print alike while their trees differ (#857).
+termAnnotationBodyTest :: String -> String -> String -> TypedTerm TestCaseWithMetadata
+termAnnotationBodyTest testName input expectedBody = universalCase testName actual (Phantoms.string expectedBody)
+  where
+    actual = Eithers.either
+      (Phantoms.lambda "e" $ Phantoms.var "e")
+      (Phantoms.lambda "t" $ Phantoms.match _Term (Phantoms.var "t") (Just $ Phantoms.string "not annotated") [
+        _Term_annotated>>: "at" ~> PrintCore.term @@ Core.annotatedTermBody (Phantoms.var "at")])
+      (ParseCore.parseTerm @@ Phantoms.string input)
+
 -- | Parse a sugared input string and compare the PRINTED parse result against the printed form of an
 -- expected (hand-built, already-desugared) term. This is the test shape for #811 PARSE-ONLY sugar:
 -- the printer never emits these forms, so round-trip can't exercise them; instead we assert that
@@ -1670,7 +1707,7 @@ operatorSugarGroup = define "operatorSugarGroup" $
     termParseTest "pipeline chain: x |> f |> g -> g (f x)"
       "x |> f |> g" (appT (refT "g") (appT (refT "f") (refT "x"))),
     -- binary operators require surrounding whitespace (#857): abutting '/' is reserved for projection
-    -- ('Person/name') and abutting '<...>' for type application ('f<int32>')
+    -- ('Person/name'), and the same rule applies to every binary operator for uniformity
     termRejectTest "unspaced div: a/b is not division (#857)" "a/b",
     termRejectTest "unspaced lt: a<b is not a comparison (#857)" "a<b",
     termRejectTest "half-spaced: a <b is not a comparison (#857)" "a <b",
@@ -2257,6 +2294,17 @@ annotationRoundtripGroup = define "annotationRoundtripGroup" $
 -- unchanged AST; the printer emits the decided forms (R1 field names, R2 binder spacing, R3 'case',
 -- R4 branch binders).
 
+-- | Parse a type and print the body under its outermost annotation, or "not annotated"; the type counterpart of
+-- 'termAnnotationBodyTest'.
+typeAnnotationBodyTest :: String -> String -> String -> TypedTerm TestCaseWithMetadata
+typeAnnotationBodyTest testName input expectedBody = universalCase testName actual (Phantoms.string expectedBody)
+  where
+    actual = Eithers.either
+      (Phantoms.lambda "e" $ Phantoms.var "e")
+      (Phantoms.lambda "t" $ Phantoms.match _Type (Phantoms.var "t") (Just $ Phantoms.string "not annotated") [
+        _Type_annotated>>: "at" ~> PrintCore.type_ @@ Core.annotatedTypeBody (Phantoms.var "at")])
+      (ParseCore.parseType @@ Phantoms.string input)
+
 -- | Parse a type from text and compare its printed form to the printed form of an expected type.
 typeParseTest :: String -> String -> TypedTerm Type -> TypedTerm TestCaseWithMetadata
 typeParseTest testName input expectedType = universalCase testName
@@ -2359,6 +2407,10 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
     termPrintTest "#897: an exponent-like variable prints backticked" (varT "7e5") "`7e5`",
     termPrintTest "#897: a letter-leading alphanumeric variable prints bare" (varT "abc123") "abc123",
     termRoundtripTest "#897: digit-leading variables round-trip" (varT "4ep2x"),
+    -- 'λ' and 'Λ' are letters, but a segment starting with one would read back as a lambda or a type lambda
+    termPrintTest "#897: a variable starting with '\955' prints backticked" (varT "\955x") "`\955x`",
+    termRoundtripTest "#897: a variable starting with '\955' round-trips" (varT "\955x"),
+    termRoundtripTest "#897: a variable starting with '\923' round-trips" (varT "\923t"),
 
     -- R2: a space after the binder dot
     termPrintTest "R2: lambda" (lamT "x" (appT (varT "f") (varT "x"))) "λx. f x",
@@ -2402,6 +2454,15 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
       (Core.termOptional (just (annotatedTagT (appT (varT "f") (varT "x"))))),
     termPrintTest "R7: an annotation map prints without a head"
       (annotatedTagT (varT "x")) "x@{tag = \"x\"}",
+    -- Stacked annotations chain left: 'x@{a}@{b}' is (x@{a})@{b}, never x annotated with the payload '{a}@{b}'.
+    termAnnotationBodyTest "stacked term annotations chain left"
+      "x@{inner = \"i\"}@{outer = \"o\"}" "x@{inner = \"i\"}",
+    typeAnnotationBodyTest "stacked type annotations chain left"
+      "string@{inner = \"i\"}@{outer = \"o\"}" "string@{inner = \"i\"}",
+    termPrintTest "an annotated annotation payload is parenthesized"
+      (Core.termAnnotated $ Core.annotatedTerm (varT "x") (annotatedTagT (varT "m"))) "x@(m@{tag = \"x\"})",
+    termRoundtripTest "an annotated annotation payload round-trips"
+      (Core.termAnnotated $ Core.annotatedTerm (varT "x") (annotatedTagT (varT "m"))),
 
     -- R8: type application by juxtaposition for built-in type constructors
     typeParseTest "R8: list T" "list int32" (T.list T.int32),
@@ -2410,6 +2471,7 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
     typeParseTest "R8: optional (set T)" "optional (set string)" (T.optional (T.set T.string)),
     typeParseTest "R8: wrap T" "wrap int32" (Core.typeWrap T.int32),
     typeParseTest "R8: list<T> still parses" "list<int32>" (T.list T.int32),
+    typeParseTest "R8: wrap(T) still parses" "wrap(int32)" (Core.typeWrap T.int32),
     typePrintTest "R8: list prints by juxtaposition" (T.list T.int32) "list int32",
     typePrintTest "R8: a compound argument is parenthesized" (T.map T.string (T.list T.int32)) "map string (list int32)",
     typePrintTest "R8: wrap prints by juxtaposition" (Core.typeWrap T.int32) "wrap int32",
@@ -2418,8 +2480,7 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
       "optional (set string) \8594 either string int32",
     typeRoundtripTest "R8: nested constructors round-trip"
       (T.map (T.either_ T.string (T.list T.int32)) (T.optional (Core.typeWrap T.string))),
-    -- An annotated keyword argument is parenthesized: the parser attaches the '@{...}' of 'wrap (list int32)@{...}'
-    -- to the whole 'wrap', so without the parentheses a type definition's '##' doc no longer hoists on reprint.
+    -- An annotated keyword argument is parenthesized, so that it cannot be mistaken for an annotated application.
     typePrintTest "R8: an annotated argument is parenthesized"
       (Core.typeWrap (annotatedT "tag" "x" (T.list T.int32))) "wrap ((list int32)@{tag = \"x\"})",
     typeRoundtripTest "R8: an annotated argument round-trips"
@@ -2428,6 +2489,13 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
       (annotatedT "tag" "x" (Core.typeWrap (T.list T.int32))),
     typeRoundtripTest "R8: an annotated variable argument round-trips"
       (T.list (annotatedT "tag" "x" (T.variable "a"))),
+    -- A '@' after a parenthesized keyword argument annotates that argument, for 'wrap' as for every other keyword.
+    typeParseTest "R8: an annotation after a parenthesized wrap argument annotates the argument"
+      "wrap (list int32)@{tag = \"x\"}" (Core.typeWrap (annotatedT "tag" "x" (T.list T.int32))),
+    typeAnnotationBodyTest "R8: an annotation after a parenthesized wrap argument leaves the wrap unannotated"
+      "wrap (list int32)@{tag = \"x\"}" "not annotated",
+    typeAnnotationBodyTest "R8: an annotation after a parenthesized wrap annotates the wrap"
+      "(wrap (list int32))@{tag = \"x\"}" "wrap (list int32)",
     typeDefinitionPrintTest "R8: a leading forall chain prints as declared parameters"
       (typeDefOf "Pair" (Core.typeForall (Core.forallType (nm "a") (Core.typeForall (Core.forallType (nm "b")
         (T.pair (T.variable "a") (T.variable "b")))))))

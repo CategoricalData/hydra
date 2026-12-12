@@ -61,7 +61,7 @@ If the step is indexed, the edge type MUST have the property type `index` of typ
 
 **HYDRA-PG-SUBTYPE-GRAPH-MAP-ENTRY** (requirement).
 A map type MUST have the edge type `<map>.mapEntry`, with an `index` property, to the vertex type of
-its entry pair `pair<K, V>`; the keys and values of the map are the `pairFirst` and `pairSecond` children of that pair,
+its entry pair `(K, V)`; the keys and values of the map are the `pairFirst` and `pairSecond` children of that pair,
 as in the term graph.
 
 ## Checked derivation

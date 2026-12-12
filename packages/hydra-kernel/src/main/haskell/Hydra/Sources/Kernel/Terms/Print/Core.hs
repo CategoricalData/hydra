@@ -159,6 +159,7 @@ define :: String -> TypedTerm a -> TypedTermDefinition a
 define = definitionInModule module_
 
 -- Precedence levels, tightest (highest) to loosest (0), per docs/specification/syntax.md #3:
+--   4: keyword-constructor arguments and annotation payloads (see precKeywordArg)
 --   3: postfix (@ annotation, <T> type application) -- also used for "must be atomic" contexts
 --   2: application (adjacency, left-associative) -- also used for function-type domains
 --   1: -> (right-associative)
@@ -166,14 +167,13 @@ define = definitionInModule module_
 --
 -- Every term/type constructor has an "own precedence": the loosest level at which it can be
 -- printed without parentheses. Binder-shaped constructs (lambda, type-lambda, let, forall) are
--- 0; application (term or type) is 1; function types are 1; every other, self-delimited
+-- 0; application (term or type) is 2; function types are 1; every other, self-delimited
 -- construct (brackets or keywords) is 3 and is never parenthesized. A construct is wrapped in
 -- parentheses exactly when its own precedence is looser than the minimum precedence required by
 -- the position it is printed in (the "context").
--- | The context of a keyword constructor's argument ('list T', 'given x'; #857 R5, R8), one level tighter than
--- postfix so that an annotated argument is parenthesized: the parser attaches a '@{...}' that follows a
--- parenthesized keyword argument to the whole application, so 'wrap (list X)@{a = 1:int32}' would reparse as an
--- annotated 'wrap'.
+-- | The context of a keyword constructor's argument ('list T', 'given x'; #857 R5, R8) and of an annotation payload,
+-- one level tighter than postfix so that an annotated argument is parenthesized: 'wrap ((list X)@{a = 1:int32})'
+-- reads as the annotated list it is, where 'wrap (list X)@{a = 1:int32}' would look like an annotated 'wrap'.
 precKeywordArg :: Int
 precKeywordArg = 4
 
@@ -218,18 +218,10 @@ annotationExpr :: TypedTermDefinition (Int -> M.Map ModuleName String -> Term ->
 annotationExpr = define "annotationExpr" $
   doc "Print an annotation payload (after '@'): a nonempty map prints headless as '{k = v, ...}', anything else as a term (#857 R7)" $
   "budget" ~> "aliases" ~> "ann" ~>
-  "asTerm" <~ termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precPostfix @@ var "ann" $
+  -- The payload is an atomic term, so anything looser, including an annotated payload, is parenthesized:
+  -- 'x@({a = 1:int32}@{b = 2:int32})', since 'x@{a}@{b}' chains left.
+  "asTerm" <~ termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precKeywordArg @@ var "ann" $
   match _Term (var "ann") (Just $ var "asTerm") [
-    -- The parser reads 'T@{a}@{b}' as T annotated with the payload '{a}@{b}', so an annotated payload prints both
-    -- of its sides as payloads, keeping each map headless.
-    _Term_annotated>>: "pat" ~>
-      Serialization.ifx @@ (Ast.op
-        (Serialization.sym @@ string "@")
-        (Ast.padding Ast.wsNone Ast.wsNone)
-        (Ast.precedence $ int32 0)
-        Ast.associativityNone)
-        @@ (annotationExpr @@ var "budget" @@ var "aliases" @@ (Core.annotatedTermBody $ var "pat"))
-        @@ (annotationExpr @@ var "budget" @@ var "aliases" @@ (Core.annotatedTermAnnotation $ var "pat")),
     _Term_map>>: "m" ~> Logic.ifElse (Maps.isEmpty (var "m" :: TypedTerm (M.Map Term Term)))
       (var "asTerm")
       (mapTermExpr @@ var "budget" @@ var "aliases" @@ false @@ var "m")]
@@ -818,13 +810,16 @@ isBareName = define "isBareName" $
       (var "segs"))
 
 -- | True iff every character of a name segment is alphanumeric (the bare alphabet of #2.4), and
--- the segment is nonempty and starts with a letter, so it cannot read back as a number (#897).
+-- the segment is nonempty and starts with a letter, so it cannot read back as a number (#897). The letters
+-- 'λ' and 'Λ' cannot start a bare segment either, since they would read back as a lambda or a type lambda.
 isBareSegment :: TypedTermDefinition (String -> Bool)
 isBareSegment = define "isBareSegment" $
-  doc "True iff a name segment is a nonempty sequence of alphanumeric characters (the bare alphabet) starting with a letter (#897)." $
+  doc "True iff a name segment is a nonempty sequence of alphanumeric characters (the bare alphabet) starting with a letter other than 'λ' or 'Λ' (#897)." $
   "seg" ~>
   Logic.and
-    (Optionals.match (Lists.head (Strings.toList $ var "seg")) false ("c" ~> Chars.isAlpha (var "c")))
+    (Optionals.match (Lists.head (Strings.toList $ var "seg")) false ("c" ~> Logic.and
+      (Chars.isAlpha (var "c"))
+      (Logic.not (Lists.member (var "c") (list [int32 955, int32 923])))))    -- 'λ', 'Λ'
     (Lists.foldl
       ("acc" ~> "c" ~> Logic.and (var "acc") (Chars.isAlphaNum (var "c")))
       true

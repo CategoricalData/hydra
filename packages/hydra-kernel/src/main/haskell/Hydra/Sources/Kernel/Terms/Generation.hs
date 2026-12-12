@@ -201,13 +201,13 @@ escapeControlCharsInJson = define "escapeControlCharsInJson" $
 -- | Decode a single module from a JSON value.
 -- Given a bootstrap graph, universe modules, and a JSON value, decodes it to a Packaging.
 -- This is the pure core of the JSON module loading pipeline.
--- | Format a primitive for the lexicon: "  name(param: type, ...) → result" (named signature, as on the spec pages)
+-- | Format a primitive for the lexicon: "  primitive name : signature", its declaration as on the spec pages
 formatPrimitive :: TypedTermDefinition (Primitive -> String)
 formatPrimitive = define "formatPrimitive" $
   doc "Format a primitive for the lexicon" $
   "prim" ~>
-  "name" <~ Core.unName (Packaging.primitiveDefinitionName $ Graph.primitiveDefinition $ var "prim") $
-  (string "  ") ++ namedSignature (var "name") (Packaging.primitiveDefinitionSignature $ Graph.primitiveDefinition $ var "prim")
+  "pd" <~ Graph.primitiveDefinition (var "prim") $
+  (string "  ") ++ primitiveDeclaration (Core.unName (Packaging.primitiveDefinitionName $ var "pd")) (var "pd")
 
 -- | Format a type binding for the lexicon: "  name = type"
 -- | Format a term binding for the lexicon: "  name : typeScheme"
@@ -316,46 +316,27 @@ mdNamedItem name typ mdesc =
     (list [mdCode name, mdText (string " ("), mdCode typ, mdText (string ")")])
     (Optionals.toList (Optionals.map ("d" ~> mdText (string ": " ++ var "d")) mdesc))
 
--- | Render a term signature with parameter names, e.g. `∀a, b.map(f: a → b, xs: list<a>) → list<b>`:
--- the quantifier/constraint header is printed exactly as 'PrintCore.termSignature' prints it, the
--- parameters as `name: type` (with a 'lazy ' marker, #800), and a monomorphic signature has no
--- '∀.' header at all (G1).
-namedSignature :: TypedTerm String -> TypedTerm TermSignature -> TypedTerm String
-namedSignature lname sig =
-  "typeParams" <~ Typing.termSignatureTypeParameters sig $
-  "params" <~ Typing.termSignatureParameters sig $
-  "varNames" <~ Lists.map ("tp" ~> PrintCore.printBinderName @@ (Typing.typeParameterName $ var "tp")) (var "typeParams") $
-  "constraintClassName" <~ ("c" ~>
-    cases _TypeClassConstraint Nothing [
-      _TypeClassConstraint_simple>>: "n" ~> Core.unName (var "n")] @@ (var "c")) $
-  "constraintsOf" <~ ("tp" ~> "v" <~ Typing.typeParameterName (var "tp") $
-    Lists.map ("c" ~> Strings.concat $ list [
-      var "constraintClassName" @@ var "c", string " ", Core.unName (var "v")]) $
-    Lists.sortBy (var "constraintClassName") (Typing.typeParameterConstraints $ var "tp")) $
-  "tc" <~ Lists.concat (Lists.map (var "constraintsOf") (var "typeParams")) $
-  "header" <~ Logic.ifElse (Lists.isEmpty $ var "varNames")
-    (string "")
-    (Strings.concat $ list [
-      string "∀",
-      Strings.join (string ", ") (var "varNames"),
-      string ".",
-      Logic.ifElse (Lists.isEmpty $ var "tc")
-        (string "")
-        (Strings.concat $ list [string "(", Strings.join (string ", ") (var "tc"), string ") ⇒ "])]) $
-  -- An unnamed parameter is shown by its position, as arg0, arg1, ...
-  "paramStr" <~ ("i" ~> "p" ~>
-    Strings.concat $ list [
-      Optionals.withDefault (Strings.concat2 (string "arg") (Literals.printInt32 $ var "i")) (Optionals.map ("n" ~> Core.unName $ var "n") (Typing.parameterName $ var "p")),
-      string ": ",
-      Logic.ifElse (Typing.parameterIsLazy $ var "p") (string "lazy ") (string ""),
-      PrintCore.type_ @@ (Typing.parameterType $ var "p")]) $
-  "resultStr" <~ (PrintCore.type_ @@ (Typing.resultType $ Typing.termSignatureResult sig)) $
-  Logic.ifElse (Lists.isEmpty $ var "params")
-    (Strings.concat $ list [var "header", lname, string " : ", var "resultStr"])
-    (Strings.concat $ list [
-      var "header", lname, string "(",
-      Strings.join (string ", ") (Lists.zipWith (var "paramStr") (Math.range (int32 0) (Lists.length $ var "params")) (var "params")),
-      string ") → ", var "resultStr"])
+-- | A primitive's declaration exactly as it is written in a .hydra module, e.g.
+-- `primitive map : ∀x, y. (f: x → y) → (xs: list x) → list y`, with its impure/partial prefixes and any constraints
+-- as a trailing `where` clause (#857). Parameter and result descriptions are not part of the declaration; the page
+-- lists them separately.
+primitiveDeclaration :: TypedTerm String -> TypedTerm PrimitiveDefinition -> TypedTerm String
+primitiveDeclaration lname pd = Strings.concat $ list [
+  Logic.ifElse (Packaging.primitiveDefinitionIsPure pd) (string "") (string "impure "),
+  Logic.ifElse (Packaging.primitiveDefinitionIsTotal pd) (string "") (string "partial "),
+  string "primitive ", lname, string " ",
+  PrintCore.primitiveSignatureAliased @@ Maps.empty @@ Packaging.primitiveDefinitionSignature pd]
+
+-- | A term's declaration with its signature, as it is written in a .hydra module, e.g.
+-- `term ifElse : ∀x. boolean → lazy x → lazy x → x` (#857). Parameter and result descriptions are left out, as the
+-- page lists them separately.
+termDeclaration :: TypedTerm String -> TypedTerm TermSignature -> TypedTerm String
+termDeclaration lname sig = Strings.concat $ list [
+  string "term ", lname, string " : ",
+  PrintCore.termSignature @@ Typing.termSignatureWithResult
+    (Typing.termSignatureWithParameters sig
+      (Lists.map ("p" ~> Typing.parameterWithDescription (var "p") nothing) (Typing.termSignatureParameters sig)))
+    (Typing.resultWithDescription (Typing.termSignatureResult sig) nothing)]
 
 -- | The "Parameters" list and "Returns" line for a term signature (G1): one bullet per parameter
 -- (`name` (`type`): description) and a Returns paragraph carrying the result type and description.
@@ -405,7 +386,7 @@ definitionToSection d = match _Definition d Nothing [
     "mdoc" <~ Optionals.bind (Packaging.primitiveDefinitionMetadata $ var "pd")
       ("em" ~> Packaging.entityMetadataDescription (var "em")) $
     "psig" <~ Packaging.primitiveDefinitionSignature (var "pd") $
-    "sig" <~ namedSignature (Names.localNameOf @@ Packaging.primitiveDefinitionName (var "pd")) (var "psig") $
+    "sig" <~ primitiveDeclaration (Names.localNameOf @@ Packaging.primitiveDefinitionName (var "pd")) (var "pd") $
     "provisions" <~ Optionals.withDefault (list ([] :: [TypedTerm Provision]))
       (Optionals.map ("em" ~> Packaging.entityMetadataProvisions (var "em")) (Packaging.primitiveDefinitionMetadata $ var "pd")) $
     "comments" <~ Optionals.withDefault (list ([] :: [TypedTerm String]))
@@ -420,7 +401,7 @@ definitionToSection d = match _Definition d Nothing [
     "msig" <~ Packaging.termDefinitionSignature (var "td") $
     "sig" <~ optCases (var "msig")
       (string "?")
-      ("ts" ~> namedSignature (Names.localNameOf @@ Packaging.termDefinitionName (var "td")) (var "ts")) $
+      ("ts" ~> termDeclaration (Names.localNameOf @@ Packaging.termDefinitionName (var "td")) (var "ts")) $
     "extra" <~ optCases (var "msig") (list ([] :: [TypedTerm Term])) ("ts" ~> parameterBlocks (var "ts")) $
     "provisions" <~ Optionals.withDefault (list ([] :: [TypedTerm Provision]))
       (Optionals.map ("em" ~> Packaging.entityMetadataProvisions (var "em")) (Packaging.termDefinitionMetadata $ var "td")) $
