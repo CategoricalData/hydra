@@ -356,6 +356,14 @@ The scope is a property of the package, in its `package.json`:
   gained a textual form).
 
 So the whole kernel, including `hydra.core.lib.*`, is `.hydra`-sourced.
+
+**`hydra-bench` is a deliberate, permanent exception** (#711): it stays Haskell-DSL-authored and is excluded by
+name from `print-hydra-sources`' DSL universe. Three of its modules (`FanOut`, `LinearChain`, `PolymorphicChain`)
+generate hundreds of definitions each (400-800) from a Haskell list comprehension over an integer range, by
+design, to produce benchmark workloads of a chosen size; `.hydra`'s static text has no loop or generator
+construct, so there is no way to express these modules textually without hand-writing hundreds of near-identical
+definitions. `hydra-bench` is opt-in (excluded from the default sync scope) and not on any critical path, so this
+is not a gap to close, just a case the textual-sources model does not cover.
 Every package with textual sources logs a line such as
 `textual sources: hydra-kernel: <N> modules from .hydra (0 excluded) under ../../packages`,
 and a package that declares textual sources but substitutes no module fails the sync.
