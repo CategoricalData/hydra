@@ -10,7 +10,7 @@ The optional type is a monad, and this module provides the full monad row -- giv
 
 Applicative apply for optionals: combine an optional function and an optional argument.
 
-`∀x, y.apply(mf: optional (x → y), mx: optional x) → optional y`
+`primitive apply : ∀x, y. (mf: optional (x → y)) → (mx: optional x) → optional y`
 
 **Parameters**
 
@@ -33,7 +33,7 @@ Total. Corresponds to Haskell's (<*>) :: Maybe (a -> b) -> Maybe a -> Maybe b.
 
 Monadic bind for optionals.
 
-`∀x, y.bind(m: optional x, f: x → optional y) → optional y`
+`primitive bind : ∀x, y. (m: optional x) → (f: (x → optional y)) → optional y`
 
 **Parameters**
 
@@ -56,7 +56,7 @@ Total. Corresponds to Haskell's (>>=) :: Maybe a -> (a -> Maybe b) -> Maybe b.
 
 Kleisli composition for optionals.
 
-`∀x, y, z.compose(f: x → optional y, g: y → optional z, x: x) → optional z`
+`primitive compose : ∀x, y, z. (f: (x → optional y)) → (g: (y → optional z)) → (x: x) → optional z`
 
 **Parameters**
 
@@ -80,7 +80,7 @@ Total. Corresponds to Haskell's Kleisli composition for Maybe, (>=>) :: (a -> Ma
 
 Left-fold over a list with an optional-returning function, short-circuiting on none.
 
-`∀x, y.foldList(f: x → y → optional x, acc: x, xs: list y) → optional x`
+`primitive foldList : ∀x, y. (f: (x → y → optional x)) → (acc: x) → (xs: list y) → optional x`
 
 **Parameters**
 
@@ -102,7 +102,7 @@ Total. Corresponds to a short-circuiting foldM specialised to optional.
 
 Wrap a value in given.
 
-`∀x.given(x: x) → optional x`
+`primitive given : ∀x. (x: x) → optional x`
 
 **Parameters**
 
@@ -124,7 +124,7 @@ Total. Corresponds to Haskell's Just :: a -> Maybe a.
 
 Concatenate optionals, keeping only the present values.
 
-`∀x.givens(xs: list (optional x)) → list x`
+`primitive givens : ∀x. (xs: list (optional x)) → list x`
 
 **Parameters**
 
@@ -146,7 +146,7 @@ Renamed from hydra.lib.optionals.cat.
 
 Test whether an optional is present (given).
 
-`∀x.isGiven(m: optional x) → boolean`
+`primitive isGiven : ∀x. (m: optional x) → boolean`
 
 **Parameters**
 
@@ -166,7 +166,7 @@ Total. Corresponds to Haskell's Data.Maybe.isJust :: Maybe a -> Bool.
 
 Test whether an optional is absent (none).
 
-`∀x.isNone(m: optional x) → boolean`
+`primitive isNone : ∀x. (m: optional x) → boolean`
 
 **Parameters**
 
@@ -186,7 +186,7 @@ Total. Corresponds to Haskell's Data.Maybe.isNothing :: Maybe a -> Bool.
 
 Map a function over an optional.
 
-`∀x, y.map(f: x → y, m: optional x) → optional y`
+`primitive map : ∀x, y. (f: (x → y)) → (m: optional x) → optional y`
 
 **Parameters**
 
@@ -209,7 +209,7 @@ Total. Corresponds to Haskell's fmap :: (a -> b) -> Maybe a -> Maybe b.
 
 Traverse a list in the optional monad.
 
-`∀x, y.mapList(f: x → optional y, xs: list x) → optional (list y)`
+`primitive mapList : ∀x, y. (f: (x → optional y)) → (xs: list x) → optional (list y)`
 
 **Parameters**
 
@@ -228,7 +228,7 @@ Total. Corresponds to Haskell's traverse :: (a -> Maybe b) -> [a] -> Maybe [b].
 
 Map a partial function over a list, keeping only the present results.
 
-`∀x, y.mapOptional(f: x → optional y, xs: list x) → list y`
+`primitive mapOptional : ∀x, y. (f: (x → optional y)) → (xs: list x) → list y`
 
 **Parameters**
 
@@ -251,7 +251,7 @@ Deprecated since 0.18. Use: hydra.core.lib.lists.mapGivens.
 
 Traverse a set in the optional monad.
 
-`∀x, y.(ordering x, ordering y) ⇒ mapSet(f: x → optional y, s: set x) → optional (set y)`
+`primitive mapSet : ∀x, y. (f: (x → optional y)) → (s: set x) → optional (set y) where ordering x, ordering y`
 
 **Parameters**
 
@@ -272,7 +272,7 @@ Total. Corresponds to a traverse-style operation specialised to Set in the Maybe
 
 The fundamental eliminator for the optional type, scrutinee-first.
 
-`∀x, y.match(m: optional x, def: lazy y, f: x → y) → y`
+`primitive match : ∀x, y. (m: optional x) → (def: lazy y) → (f: (x → y)) → y`
 
 **Parameters**
 
@@ -296,7 +296,7 @@ Total. Argument order is (m, def, f) rather than Haskell's maybe :: (def, f, m).
 
 Convert an optional to a list: given x maps to [x], none to [].
 
-`∀x.toList(m: optional x) → list x`
+`primitive toList : ∀x. (m: optional x) → list x`
 
 **Parameters**
 
@@ -316,7 +316,7 @@ Total. Corresponds to Haskell's Data.Maybe.maybeToList :: Maybe a -> [a].
 
 Return the value contained in an optional, falling back to a default if absent.
 
-`∀x.withDefault(def: lazy x, m: optional x) → x`
+`primitive withDefault : ∀x. (def: lazy x) → (m: optional x) → x`
 
 **Parameters**
 

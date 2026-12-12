@@ -61,7 +61,7 @@ actual: markdown.document
                 domain = none⟨model.Type⟩,
                 body = model.Term{
                   variable = model.Name{"x"}}}}}}]})
-expected: "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`∀a.identity(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"
+expected: "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`term identity : ∀a. a → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"
 ```
 
 #### generateModuleDoc renders multiple definitions as separate sections in declaration order
@@ -119,7 +119,7 @@ actual: markdown.document
                 domain = none⟨model.Type⟩,
                 body = model.Term{
                   variable = model.Name{"x"}}}}}}]})
-expected: "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`∀a.identity(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`\n\n## identity2\n\n*(undocumented)*\n\n`∀a.identity2(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"
+expected: "# hydra.testInput.doc\n\n## identity\n\nThe identity function\n\n`term identity : ∀a. a → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`\n\n## identity2\n\n*(undocumented)*\n\n`term identity2 : ∀a. a → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"
 ```
 
 #### generateModuleDoc renders a primitive's monomorphic signature (no forall clause) and its provision
@@ -155,7 +155,7 @@ actual: markdown.document
             isPure = true,
             isTotal = true,
             defaultImplementation = none⟨model.Term⟩}}]})
-expected: "# hydra.testInput.prim\n\n## example\n\nA trivial constant primitive\n\n`example : string`\n\n**[HYDRA-TEST-INPUT-PRIM-EXAMPLE-CONSTANT-VALUE] (requirement)** This primitive always returns the same string value."
+expected: "# hydra.testInput.prim\n\n## example\n\nA trivial constant primitive\n\n`primitive example : string`\n\n**[HYDRA-TEST-INPUT-PRIM-EXAMPLE-CONSTANT-VALUE] (requirement)** This primitive always returns the same string value."
 ```
 
 #### generateModuleDoc renders a type definition's body directly, with no Optional unwrap
@@ -216,7 +216,7 @@ actual: markdown.document
                 domain = none⟨model.Type⟩,
                 body = model.Term{
                   variable = model.Name{"x"}}}}}}]})
-expected: "# hydra.testInput.undoc\n\n## identity\n\n*(undocumented)*\n\n`∀a.identity(arg0: a) → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"
+expected: "# hydra.testInput.undoc\n\n## identity\n\n*(undocumented)*\n\n`term identity : ∀a. a → a`\n\n**Parameters**\n\n- `arg0` (`a`)\n\n**Returns** `a`"
 ```
 
 ### inferModulesGiven

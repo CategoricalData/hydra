@@ -10,7 +10,7 @@ Hashing is pure: both primitives are ordinary total functions of their input byt
 
 Compute the SHA-256 digest of a sequence of bytes.
 
-`sha256(bytes: binary) → binary`
+`primitive sha256 : (bytes: binary) → binary`
 
 **Parameters**
 
@@ -30,7 +30,7 @@ Pairs with hydra.core.lib.files.readFile, which returns raw bytes, to hash file 
 
 Compute the SHA-256 digest of a sequence of bytes as a lowercase hex string.
 
-`sha256Hex(bytes: binary) → string`
+`primitive sha256Hex : (bytes: binary) → string`
 
 **Parameters**
 

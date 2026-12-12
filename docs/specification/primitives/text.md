@@ -12,7 +12,7 @@ Both text primitives are pure: file and other byte-oriented I/O is performed sep
 
 Decode a sequence of bytes as UTF-8 text.
 
-`decodeUtf8(bytes: binary) → either string string`
+`primitive decodeUtf8 : (bytes: binary) → either string string`
 
 **Parameters**
 
@@ -34,7 +34,7 @@ Pairs with hydra.core.lib.files.readFile, which returns raw bytes.
 
 Encode text as a sequence of UTF-8 bytes.
 
-`encodeUtf8(text: string) → binary`
+`primitive encodeUtf8 : (text: string) → binary`
 
 **Parameters**
 

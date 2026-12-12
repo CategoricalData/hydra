@@ -12,7 +12,7 @@ findAll, replaceAll, and split operate on non-overlapping matches, found left to
 
 Find the first regex match within a string, returning the matched substring if any.
 
-`find(pat: string, s: string) → optional string`
+`primitive find : (pat: string) → (s: string) → optional string`
 
 **Parameters**
 
@@ -37,7 +37,7 @@ Total; a pattern that does not parse under the Hydra regex grammar is treated as
 
 Find all non-overlapping regex matches within a string.
 
-`findAll(pat: string, s: string) → list string`
+`primitive findAll : (pat: string) → (s: string) → list string`
 
 **Parameters**
 
@@ -62,7 +62,7 @@ Total; an unparseable pattern yields the empty list, the same as a well-formed p
 
 Test whether a regex matches an entire string.
 
-`matches(pat: string, s: string) → boolean`
+`primitive matches : (pat: string) → (s: string) → boolean`
 
 **Parameters**
 
@@ -91,7 +91,7 @@ Total; an unparseable pattern yields false, the same as a well-formed pattern wi
 
 Replace the first regex match in a string with a replacement string.
 
-`replace(pat: string, repl: string, s: string) → string`
+`primitive replace : (pat: string) → (repl: string) → (s: string) → string`
 
 **Parameters**
 
@@ -119,7 +119,7 @@ Total; an unparseable pattern leaves s unchanged, the same as a well-formed patt
 
 Replace all non-overlapping regex matches in a string with a replacement string.
 
-`replaceAll(pat: string, repl: string, s: string) → string`
+`primitive replaceAll : (pat: string) → (repl: string) → (s: string) → string`
 
 **Parameters**
 
@@ -147,7 +147,7 @@ Total; an unparseable pattern leaves s unchanged, the same as a well-formed patt
 
 Split a string by occurrences of a regex pattern.
 
-`split(pat: string, s: string) → list string`
+`primitive split : (pat: string) → (s: string) → list string`
 
 **Parameters**
 

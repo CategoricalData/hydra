@@ -6,7 +6,7 @@
 
 Compute the logical AND of two boolean values.
 
-`and(p: boolean, q: lazy boolean) → boolean`
+`primitive and : (p: boolean) → (q: lazy boolean) → boolean`
 
 **Parameters**
 
@@ -29,7 +29,7 @@ Total. Corresponds to Haskell's (&&) :: Bool -> Bool -> Bool.
 
 Compute a conditional expression.
 
-`∀x.ifElse(p: boolean, t: lazy x, f: lazy x) → x`
+`primitive ifElse : ∀x. (p: boolean) → (t: lazy x) → (f: lazy x) → x`
 
 **Parameters**
 
@@ -53,7 +53,7 @@ Total. Corresponds to Haskell's if/then/else.
 
 Compute the logical NOT of a boolean value.
 
-`not(p: boolean) → boolean`
+`primitive not : (p: boolean) → boolean`
 
 **Parameters**
 
@@ -73,7 +73,7 @@ Total. Corresponds to Haskell's not :: Bool -> Bool.
 
 Compute the logical OR of two boolean values.
 
-`or(p: boolean, q: lazy boolean) → boolean`
+`primitive or : (p: boolean) → (q: lazy boolean) → boolean`
 
 **Parameters**
 

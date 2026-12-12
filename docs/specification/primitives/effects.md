@@ -16,7 +16,7 @@ effect<t> is total: a leaf effect always completes and yields a value (for hydra
 
 Applicative apply for effects.
 
-`∀x, y.apply(ef: effect (x → y), ex: effect x) → effect y`
+`impure primitive apply : ∀x, y. (ef: effect (x → y)) → (ex: effect x) → effect y`
 
 **Parameters**
 
@@ -35,7 +35,7 @@ apply(ef, ex) describes an effectful computation which first interprets ef to pr
 
 Sequence two effectful computations.
 
-`∀x, y.bind(e: effect x, f: x → effect y) → effect y`
+`impure primitive bind : ∀x, y. (e: effect x) → (f: (x → effect y)) → effect y`
 
 **Parameters**
 
@@ -58,7 +58,7 @@ Host interpreters provide the operational meaning; Hydra uses the type effect<t>
 
 Kleisli composition for effects.
 
-`∀x, y, z.compose(f: x → effect y, g: y → effect z, x: x) → effect z`
+`impure primitive compose : ∀x, y, z. (f: (x → effect y)) → (g: (y → effect z)) → (x: x) → effect z`
 
 **Parameters**
 
@@ -78,7 +78,7 @@ compose(f, g, x) describes an effectful computation equivalent to bind(f(x), g).
 
 Left-fold over a list with an effect-returning function.
 
-`∀x, y.foldList(f: x → y → effect x, acc0: x, xs: list y) → effect x`
+`impure primitive foldList : ∀x, y. (f: (x → y → effect x)) → (acc0: x) → (xs: list y) → effect x`
 
 **Parameters**
 
@@ -102,7 +102,7 @@ Renamed from hydra.lib.effects.foldl.
 
 Map a pure function over the result of an effect.
 
-`∀x, y.map(f: x → y, e: effect x) → effect y`
+`impure primitive map : ∀x, y. (f: (x → y)) → (e: effect x) → effect y`
 
 **Parameters**
 
@@ -123,7 +123,7 @@ Equivalent to bind(e, \x -> pure(f x)).
 
 Map an effect-returning function over a list.
 
-`∀x, y.mapList(f: x → effect y, xs: list x) → effect (list y)`
+`impure primitive mapList : ∀x, y. (f: (x → effect y)) → (xs: list x) → effect (list y)`
 
 **Parameters**
 
@@ -144,7 +144,7 @@ mapList(f, xs) describes an effectful computation which applies f to each elemen
 
 Map an effect-returning function over an optional.
 
-`∀x, y.mapOptional(f: x → effect y, m: optional x) → effect (optional y)`
+`impure primitive mapOptional : ∀x, y. (f: (x → effect y)) → (m: optional x) → effect (optional y)`
 
 **Parameters**
 
@@ -165,7 +165,7 @@ mapOptional(f, m) describes an effectful computation which returns none when m i
 
 Lift a pure value into an effect.
 
-`∀x.pure(x: x) → effect x`
+`impure primitive pure : ∀x. (x: x) → effect x`
 
 **Parameters**
 

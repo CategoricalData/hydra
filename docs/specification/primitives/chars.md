@@ -14,7 +14,7 @@ Case mapping (toLower/toUpper) is the simple (one-to-one) single-code-point Unic
 
 Check whether a character is alphabetic.
 
-`isAlpha(char: int32) → boolean`
+`primitive isAlpha : (char: int32) → boolean`
 
 **Parameters**
 
@@ -36,7 +36,7 @@ Total. Corresponds to Haskell's Data.Char.isAlpha :: Char -> Bool.
 
 Check whether a character is alphanumeric.
 
-`isAlphaNum(char: int32) → boolean`
+`primitive isAlphaNum : (char: int32) → boolean`
 
 **Parameters**
 
@@ -62,7 +62,7 @@ Total. Corresponds to Haskell's Data.Char.isAlphaNum :: Char -> Bool.
 
 Check whether a character is an ASCII decimal digit.
 
-`isDigit(char: int32) → boolean`
+`primitive isDigit : (char: int32) → boolean`
 
 **Parameters**
 
@@ -82,7 +82,7 @@ Total. Corresponds to Haskell's Data.Char.isDigit :: Char -> Bool.
 
 Check whether a character is lowercase.
 
-`isLower(char: int32) → boolean`
+`primitive isLower : (char: int32) → boolean`
 
 **Parameters**
 
@@ -108,7 +108,7 @@ Total. Corresponds to Haskell's Data.Char.isLower :: Char -> Bool.
 
 Check whether a character is a whitespace character.
 
-`isSpace(char: int32) → boolean`
+`primitive isSpace : (char: int32) → boolean`
 
 **Parameters**
 
@@ -132,7 +132,7 @@ Total. Corresponds to Haskell's Data.Char.isSpace :: Char -> Bool.
 
 Check whether a character is uppercase.
 
-`isUpper(char: int32) → boolean`
+`primitive isUpper : (char: int32) → boolean`
 
 **Parameters**
 
@@ -158,7 +158,7 @@ Total. Corresponds to Haskell's Data.Char.isUpper :: Char -> Bool.
 
 Convert a character to lowercase.
 
-`toLower(char: int32) → int32`
+`primitive toLower : (char: int32) → int32`
 
 **Parameters**
 
@@ -184,7 +184,7 @@ Total. Corresponds to Haskell's Data.Char.toLower :: Char -> Char.
 
 Convert a character to uppercase.
 
-`toUpper(char: int32) → int32`
+`primitive toUpper : (char: int32) → int32`
 
 **Parameters**
 

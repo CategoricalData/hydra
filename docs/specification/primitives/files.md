@@ -8,7 +8,7 @@ Every primitive in this module is effectful: it describes a computation against 
 
 Append bytes to the end of a file.
 
-`appendFile(path: hydra.core.file.FilePath, contents: binary) → effect (either hydra.core.error.file.FileError unit)`
+`impure primitive appendFile : (path: hydra.core.file.FilePath) → (contents: binary) → effect (either hydra.core.error.file.FileError unit)`
 
 **Parameters**
 
@@ -27,7 +27,7 @@ appendFile(path, contents) describes an effectful computation which attempts to 
 
 Copy a file, or a directory tree, to a destination path.
 
-`copy(recursive: boolean, source: hydra.core.file.FilePath, destination: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError unit)`
+`impure primitive copy : (recursive: boolean) → (source: hydra.core.file.FilePath) → (destination: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError unit)`
 
 **Parameters**
 
@@ -53,7 +53,7 @@ Deprecated since 0.18. Use: copyFile.
 
 Create a directory.
 
-`createDirectory(recursive: boolean, path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError unit)`
+`impure primitive createDirectory : (recursive: boolean) → (path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError unit)`
 
 **Parameters**
 
@@ -74,7 +74,7 @@ createDirectory(recursive, path) describes an effectful computation which attemp
 
 Create a symbolic link.
 
-`createSymlink(target: hydra.core.file.FilePath, link: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError unit)`
+`impure primitive createSymlink : (target: hydra.core.file.FilePath) → (link: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError unit)`
 
 **Parameters**
 
@@ -99,7 +99,7 @@ createSymlink(target, link) describes an effectful computation which attempts to
 
 Test whether a path exists.
 
-`exists(path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError boolean)`
+`impure primitive exists : (path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError boolean)`
 
 **Parameters**
 
@@ -119,7 +119,7 @@ exists(path) describes an effectful computation which reports whether anything e
 
 List the immediate entries of a directory.
 
-`listDirectory(path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError (list hydra.core.file.FilePath))`
+`impure primitive listDirectory : (path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError (list hydra.core.file.FilePath))`
 
 **Parameters**
 
@@ -137,7 +137,7 @@ listDirectory(path) describes an effectful computation which returns the immedia
 
 Read the complete contents of a file as raw bytes.
 
-`readFile(path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError binary)`
+`impure primitive readFile : (path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError binary)`
 
 **Parameters**
 
@@ -155,7 +155,7 @@ readFile(path) describes an effectful computation which attempts to read the ent
 
 Read the target of a symbolic link.
 
-`readSymlink(path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError hydra.core.file.FilePath)`
+`impure primitive readSymlink : (path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError hydra.core.file.FilePath)`
 
 **Parameters**
 
@@ -175,7 +175,7 @@ readSymlink(path) describes an effectful computation which attempts to read the 
 
 Remove a directory.
 
-`removeDirectory(recursive: boolean, path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError unit)`
+`impure primitive removeDirectory : (recursive: boolean) → (path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError unit)`
 
 **Parameters**
 
@@ -200,7 +200,7 @@ removeDirectory(recursive, path) describes an effectful computation which attemp
 
 Remove a file.
 
-`removeFile(path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError unit)`
+`impure primitive removeFile : (path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError unit)`
 
 **Parameters**
 
@@ -218,7 +218,7 @@ removeFile(path) describes an effectful computation which attempts to remove the
 
 Rename or move a file or directory.
 
-`rename(source: hydra.core.file.FilePath, destination: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError unit)`
+`impure primitive rename : (source: hydra.core.file.FilePath) → (destination: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError unit)`
 
 **Parameters**
 
@@ -237,7 +237,7 @@ rename(source, destination) describes an effectful computation which attempts to
 
 Retrieve metadata about a file or directory.
 
-`status(followLinks: boolean, path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError hydra.core.file.FileStatus)`
+`impure primitive status : (followLinks: boolean) → (path: hydra.core.file.FilePath) → effect (either hydra.core.error.file.FileError hydra.core.file.FileStatus)`
 
 **Parameters**
 
@@ -260,7 +260,7 @@ status(followLinks, path) describes an effectful computation which retrieves met
 
 Write raw bytes as the complete contents of a file.
 
-`writeFile(path: hydra.core.file.FilePath, contents: binary) → effect (either hydra.core.error.file.FileError unit)`
+`impure primitive writeFile : (path: hydra.core.file.FilePath) → (contents: binary) → effect (either hydra.core.error.file.FileError unit)`
 
 **Parameters**
 

@@ -10,7 +10,7 @@ Every primitive in this module is effectful: it describes a computation against 
 
 Run a program to completion and capture its result.
 
-`execute(command: hydra.core.system.Command) → effect (either hydra.core.error.system.SystemError hydra.core.system.ProcessResult)`
+`impure primitive execute : (command: hydra.core.system.Command) → effect (either hydra.core.error.system.SystemError hydra.core.system.ProcessResult)`
 
 **Parameters**
 
@@ -36,7 +36,7 @@ execute(command) describes an effectful computation which runs the program descr
 
 Terminate the current process with a status code.
 
-`exit(code: hydra.core.system.StatusCode) → effect unit`
+`impure primitive exit : (code: hydra.core.system.StatusCode) → effect unit`
 
 **Parameters**
 
@@ -52,7 +52,7 @@ exit(code) describes an effectful computation which terminates the current proce
 
 Get the full set of environment variables.
 
-`getEnvironment : effect (map hydra.core.system.EnvironmentVariable string)`
+`impure primitive getEnvironment : effect (map hydra.core.system.EnvironmentVariable string)`
 
 *Since: 0.17.*
 
@@ -64,7 +64,7 @@ getEnvironment describes an effectful computation which returns the entire envir
 
 Look up a single environment variable by name.
 
-`getEnvironmentVariable(name: hydra.core.system.EnvironmentVariable) → effect (optional string)`
+`impure primitive getEnvironmentVariable : (name: hydra.core.system.EnvironmentVariable) → effect (optional string)`
 
 **Parameters**
 
@@ -82,7 +82,7 @@ getEnvironmentVariable(name) describes an effectful computation which returns th
 
 Get the current wall-clock time.
 
-`getTime : effect hydra.core.time.Timespec`
+`impure primitive getTime : effect hydra.core.time.Timespec`
 
 *Since: 0.17.*
 
@@ -98,7 +98,7 @@ getTime describes an effectful computation which returns the current wall-clock 
 
 Get the current working directory.
 
-`getWorkingDirectory : effect (either hydra.core.error.system.SystemError hydra.core.file.FilePath)`
+`impure primitive getWorkingDirectory : effect (either hydra.core.error.system.SystemError hydra.core.file.FilePath)`
 
 *Since: 0.17.*
 
@@ -110,7 +110,7 @@ getWorkingDirectory describes an effectful computation which returns the absolut
 
 Read the complete contents of standard input as raw bytes.
 
-`readStdin : effect (either hydra.core.error.system.SystemError binary)`
+`impure primitive readStdin : effect (either hydra.core.error.system.SystemError binary)`
 
 *Since: 0.17.6.*
 
@@ -120,7 +120,7 @@ readStdin describes an effectful computation which reads standard input (POSIX f
 
 Write raw bytes to standard error.
 
-`writeStderr(bytes: binary) → effect (either hydra.core.error.system.SystemError unit)`
+`impure primitive writeStderr : (bytes: binary) → effect (either hydra.core.error.system.SystemError unit)`
 
 **Parameters**
 
@@ -136,7 +136,7 @@ writeStderr(bytes) describes an effectful computation which writes bytes to stan
 
 Write raw bytes to standard output.
 
-`writeStdout(bytes: binary) → effect (either hydra.core.error.system.SystemError unit)`
+`impure primitive writeStdout : (bytes: binary) → effect (either hydra.core.error.system.SystemError unit)`
 
 **Parameters**
 

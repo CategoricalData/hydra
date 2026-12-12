@@ -5773,8 +5773,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule
-    "module test.alpha\n\n## Test whether a character is alphabetic.\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha (char: int32) : boolean")
-expected: "# hydra-syntax: 2\nmodule test.alpha\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\n## Test whether a character is alphabetic.\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha : (char: int32) → boolean"
+    "module test.alpha\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha (char: int32) : boolean")
+expected: "# hydra-syntax: 2\nmodule test.alpha\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha : (char: int32) → boolean"
 ```
 
 #### a primitive's multi-parameter named signature round-trips with no doc comment (#837 card 87)
@@ -5795,6 +5795,29 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule "module test.noparam\n\nprimitive currentTime () : int32")
 expected: "# hydra-syntax: 2\nmodule test.noparam\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive currentTime : int32"
+```
+
+#### a primitive's '@param' doc line sets the parameter's description
+
+```
+actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
+  (λe:string. e)
+  (λm:packaging.Module. optionals.match⟨packaging.Definition⟩⟨string⟩
+      (lists.head⟨packaging.Definition⟩ (packaging.Module/definitions m))
+      "no definitions"
+      (λd:packaging.Definition. case packaging.Definition d {
+          primitive = λpd:packaging.PrimitiveDefinition. optionals.withDefault⟨string⟩
+                "no description"
+                (optionals.bind⟨typing.Parameter⟩⟨string⟩
+                  (lists.head⟨typing.Parameter⟩
+                    (typing.TermSignature/parameters
+                      (packaging.PrimitiveDefinition/signature
+                        pd)))
+                  (λp:typing.Parameter. typing.Parameter/description p)),
+          _ = "not a primitive"}))
+  (parse.packaging.parseModule
+    "module test.alpha\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\nprimitive isAlpha : (char: int32) → boolean")
+expected: "the character to test, as a Unicode code point"
 ```
 
 ### source spans
@@ -6386,6 +6409,64 @@ actual: print.model.term
 expected: "λ_. x"
 ```
 
+#### #897: a digit-leading variable prints backticked
+
+```
+actual: print.model.term model.Term{variable = model.Name{"0abc"}}
+expected: "`0abc`"
+```
+
+#### #897: an exponent-like variable prints backticked
+
+```
+actual: print.model.term model.Term{variable = model.Name{"7e5"}}
+expected: "`7e5`"
+```
+
+#### #897: a letter-leading alphanumeric variable prints bare
+
+```
+actual: print.model.term model.Term{variable = model.Name{"abc123"}}
+expected: "abc123"
+```
+
+#### #897: digit-leading variables round-trip
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λt2:model.Term. print.model.term t2)
+  (core.parseTerm (print.model.term model.Term{variable = model.Name{"4ep2x"}}))
+expected: print.model.term model.Term{variable = model.Name{"4ep2x"}}
+```
+
+#### #897: a variable starting with 'λ' prints backticked
+
+```
+actual: print.model.term model.Term{variable = model.Name{"λx"}}
+expected: "`λx`"
+```
+
+#### #897: a variable starting with 'λ' round-trips
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λt2:model.Term. print.model.term t2)
+  (core.parseTerm (print.model.term model.Term{variable = model.Name{"λx"}}))
+expected: print.model.term model.Term{variable = model.Name{"λx"}}
+```
+
+#### #897: a variable starting with 'Λ' round-trips
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λt2:model.Term. print.model.term t2)
+  (core.parseTerm (print.model.term model.Term{variable = model.Name{"Λt"}}))
+expected: print.model.term model.Term{variable = model.Name{"Λt"}}
+```
+
 #### R2: lambda
 
 ```
@@ -6960,6 +7041,81 @@ actual: print.model.term
 expected: "x@{tag = \"x\"}"
 ```
 
+#### stacked term annotations chain left
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λt:model.Term. case model.Term t {
+      annotated = λat:model.AnnotatedTerm. print.model.term (model.AnnotatedTerm/body at),
+      _ = "not annotated"})
+  (core.parseTerm "x@{inner = \"i\"}@{outer = \"o\"}")
+expected: "x@{inner = \"i\"}"
+```
+
+#### stacked type annotations chain left
+
+```
+actual: eithers.either⟨string⟩⟨model.Type⟩⟨string⟩
+  (λe:string. e)
+  (λt:model.Type. case model.Type t {
+      annotated = λat:model.AnnotatedType. print.model.type (model.AnnotatedType/body at),
+      _ = "not annotated"})
+  (core.parseType "string@{inner = \"i\"}@{outer = \"o\"}")
+expected: "string@{inner = \"i\"}"
+```
+
+#### an annotated annotation payload is parenthesized
+
+```
+actual: print.model.term
+  model.Term{
+    annotated = model.AnnotatedTerm{
+      body = model.Term{variable = model.Name{"x"}},
+      annotation = model.Term{
+        annotated = model.AnnotatedTerm{
+          body = model.Term{
+            variable = model.Name{"m"}},
+          annotation = model.Term{
+            map = maps.fromList⟨model.Term⟩⟨model.Term⟩
+                [
+                  (model.Term{variable = model.Name{"tag"}}, model.Term{literal = model.Literal{string = "x"}})⟨model.Term⟩⟨model.Term⟩]}}}}}
+expected: "x@(m@{tag = \"x\"})"
+```
+
+#### an annotated annotation payload round-trips
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λt2:model.Term. print.model.term t2)
+  (core.parseTerm
+    (print.model.term
+      model.Term{
+        annotated = model.AnnotatedTerm{
+          body = model.Term{variable = model.Name{"x"}},
+          annotation = model.Term{
+            annotated = model.AnnotatedTerm{
+              body = model.Term{
+                variable = model.Name{"m"}},
+              annotation = model.Term{
+                map = maps.fromList⟨model.Term⟩⟨model.Term⟩
+                    [
+                      (model.Term{variable = model.Name{"tag"}}, model.Term{literal = model.Literal{string = "x"}})⟨model.Term⟩⟨model.Term⟩]}}}}}))
+expected: print.model.term
+  model.Term{
+    annotated = model.AnnotatedTerm{
+      body = model.Term{variable = model.Name{"x"}},
+      annotation = model.Term{
+        annotated = model.AnnotatedTerm{
+          body = model.Term{
+            variable = model.Name{"m"}},
+          annotation = model.Term{
+            map = maps.fromList⟨model.Term⟩⟨model.Term⟩
+                [
+                  (model.Term{variable = model.Name{"tag"}}, model.Term{literal = model.Literal{string = "x"}})⟨model.Term⟩⟨model.Term⟩]}}}}}
+```
+
 #### R8: list T
 
 ```
@@ -7033,6 +7189,16 @@ actual: eithers.either⟨string⟩⟨model.Type⟩⟨string⟩
   (λt2:model.Type. print.model.type t2)
   (core.parseType "list<int32>")
 expected: print.model.type model.Type{list = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
+```
+
+#### R8: wrap(T) still parses
+
+```
+actual: eithers.either⟨string⟩⟨model.Type⟩⟨string⟩
+  (λe:string. e)
+  (λt2:model.Type. print.model.type t2)
+  (core.parseType "wrap(int32)")
+expected: print.model.type model.Type{wrap = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
 ```
 
 #### R8: list prints by juxtaposition
@@ -7246,6 +7412,52 @@ expected: print.model.type
           map = maps.fromList⟨model.Term⟩⟨model.Term⟩
               [
                 (model.Term{variable = model.Name{"tag"}}, model.Term{literal = model.Literal{string = "x"}})⟨model.Term⟩⟨model.Term⟩]}}}}
+```
+
+#### R8: an annotation after a parenthesized wrap argument annotates the argument
+
+```
+actual: eithers.either⟨string⟩⟨model.Type⟩⟨string⟩
+  (λe:string. e)
+  (λt2:model.Type. print.model.type t2)
+  (core.parseType "wrap (list int32)@{tag = \"x\"}")
+expected: print.model.type
+  model.Type{
+    wrap = model.Type{
+      annotated = model.AnnotatedType{
+        body = model.Type{
+          list = model.Type{
+            literal = model.LiteralType{
+              integer = model.IntegerType{
+                `int32`}}}},
+        annotation = model.Term{
+          map = maps.fromList⟨model.Term⟩⟨model.Term⟩
+              [
+                (model.Term{variable = model.Name{"tag"}}, model.Term{literal = model.Literal{string = "x"}})⟨model.Term⟩⟨model.Term⟩]}}}}
+```
+
+#### R8: an annotation after a parenthesized wrap argument leaves the wrap unannotated
+
+```
+actual: eithers.either⟨string⟩⟨model.Type⟩⟨string⟩
+  (λe:string. e)
+  (λt:model.Type. case model.Type t {
+      annotated = λat:model.AnnotatedType. print.model.type (model.AnnotatedType/body at),
+      _ = "not annotated"})
+  (core.parseType "wrap (list int32)@{tag = \"x\"}")
+expected: "not annotated"
+```
+
+#### R8: an annotation after a parenthesized wrap annotates the wrap
+
+```
+actual: eithers.either⟨string⟩⟨model.Type⟩⟨string⟩
+  (λe:string. e)
+  (λt:model.Type. case model.Type t {
+      annotated = λat:model.AnnotatedType. print.model.type (model.AnnotatedType/body at),
+      _ = "not annotated"})
+  (core.parseType "(wrap (list int32))@{tag = \"x\"}")
+expected: "wrap (list int32)"
 ```
 
 #### R8: a leading forall chain prints as declared parameters

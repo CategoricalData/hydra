@@ -14,7 +14,7 @@ The fundamental eliminator is cases; every other primitive in this module can be
 
 Applicative apply for either: combine a function under either and an argument under either.
 
-`∀x, y, z.apply(ef: either x (y → z), ex: either x y) → either x z`
+`primitive apply : ∀x, y, z. (ef: either x (y → z)) → (ex: either x y) → either x z`
 
 **Parameters**
 
@@ -37,7 +37,7 @@ Total. Corresponds to Haskell's (<*>) :: Either a (b -> c) -> Either a b -> Eith
 
 Map over both sides of an either value.
 
-`∀x, y, z, w.bimap(f: x → z, g: y → w, e: either x y) → either z w`
+`primitive bimap : ∀x, y, z, w. (f: (x → z)) → (g: (y → w)) → (e: either x y) → either z w`
 
 **Parameters**
 
@@ -59,7 +59,7 @@ Total. Corresponds to Haskell's Data.Bifunctor.bimap :: (a -> c) -> (b -> d) -> 
 
 Bind (flatMap) for either: if Right, apply the function; if Left, return unchanged.
 
-`∀x, y, z.bind(e: either x y, f: y → either x z) → either x z`
+`primitive bind : ∀x, y, z. (e: either x y) → (f: (y → either x z)) → either x z`
 
 **Parameters**
 
@@ -82,7 +82,7 @@ Total. Corresponds to Haskell's (>>=) :: Either a b -> (b -> Either a c) -> Eith
 
 Kleisli composition for either.
 
-`∀x, y, z, w.compose(f: x → either w y, g: y → either w z, x: x) → either w z`
+`primitive compose : ∀x, y, z, w. (f: (x → either w y)) → (g: (y → either w z)) → (x: x) → either w z`
 
 **Parameters**
 
@@ -104,7 +104,7 @@ Total. Corresponds to Kleisli composition (>=>) specialised to Either with a fix
 
 Eliminate an either value by applying one of two functions.
 
-`∀x, y, z.either(f: x → z, g: y → z, e: either x y) → z`
+`primitive either : ∀x, y, z. (f: (x → z)) → (g: (y → z)) → (e: either x y) → z`
 
 **Parameters**
 
@@ -132,7 +132,7 @@ Note that the argument order also changed in the replacement: cases takes the sc
 
 Left-fold over a list with an Either-returning function, short-circuiting on Left.
 
-`∀x, y, z.foldList(f: x → y → either z x, acc0: x, xs: list y) → either z x`
+`primitive foldList : ∀x, y, z. (f: (x → y → either z x)) → (acc0: x) → (xs: list y) → either z x`
 
 **Parameters**
 
@@ -156,7 +156,7 @@ Renamed from hydra.lib.eithers.foldl, to distinguish the monadic fold from the p
 
 Check whether an either is a Left value.
 
-`∀x, y.isLeft(e: either x y) → boolean`
+`primitive isLeft : ∀x, y. (e: either x y) → boolean`
 
 **Parameters**
 
@@ -176,7 +176,7 @@ Total. Corresponds to Haskell's Data.Either.isLeft :: Either a b -> Bool.
 
 Check whether an either is a Right value.
 
-`∀x, y.isRight(e: either x y) → boolean`
+`primitive isRight : ∀x, y. (e: either x y) → boolean`
 
 **Parameters**
 
@@ -196,7 +196,7 @@ Total. Corresponds to Haskell's Data.Either.isRight :: Either a b -> Bool.
 
 Construct a left (error/exceptional) either value.
 
-`∀x, y.left(x: x) → either x y`
+`primitive left : ∀x, y. (x: x) → either x y`
 
 **Parameters**
 
@@ -216,7 +216,7 @@ Total. Corresponds to Haskell's Left :: a -> Either a b.
 
 Extract all Left values from a list of either values.
 
-`∀x, y.lefts(xs: list (either x y)) → list x`
+`primitive lefts : ∀x, y. (xs: list (either x y)) → list x`
 
 **Parameters**
 
@@ -236,7 +236,7 @@ Total. Corresponds to Haskell's Data.Either.lefts :: [Either a b] -> [a].
 
 Map a function over the Right side of an either (standard functor map).
 
-`∀x, y, z.map(f: x → y, e: either z x) → either z y`
+`primitive map : ∀x, y, z. (f: (x → y)) → (e: either z x) → either z y`
 
 **Parameters**
 
@@ -259,7 +259,7 @@ Total. Corresponds to Haskell's fmap :: (a -> b) -> Either e a -> Either e b.
 
 Map a function returning either over a list, collecting results or short-circuiting on Left.
 
-`∀x, y, z.mapList(f: x → either z y, xs: list x) → either z (list y)`
+`primitive mapList : ∀x, y, z. (f: (x → either z y)) → (xs: list x) → either z (list y)`
 
 **Parameters**
 
@@ -280,7 +280,7 @@ Total. Corresponds to Haskell's traverse :: (a -> Either e b) -> [a] -> Either e
 
 Map a function returning either over an optional, or return Right none if none.
 
-`∀x, y, z.mapOptional(f: x → either z y, m: optional x) → either z (optional y)`
+`primitive mapOptional : ∀x, y, z. (f: (x → either z y)) → (m: optional x) → either z (optional y)`
 
 **Parameters**
 
@@ -301,7 +301,7 @@ Total. Corresponds to Haskell's traverse :: (a -> Either e b) -> Maybe a -> Eith
 
 Map a function returning either over a set, collecting results or short-circuiting on Left.
 
-`∀x, y, z.(ordering x, ordering y) ⇒ mapSet(f: x → either z y, s: set x) → either z (set y)`
+`primitive mapSet : ∀x, y, z. (f: (x → either z y)) → (s: set x) → either z (set y) where ordering x, ordering y`
 
 **Parameters**
 
@@ -324,7 +324,7 @@ Total. Corresponds to Haskell's traverse-style operation specialised to Set.
 
 Partition a list of either values into lefts and rights.
 
-`∀x, y.partition(xs: list (either x y)) → (list x, list y)`
+`primitive partition : ∀x, y. (xs: list (either x y)) → (list x, list y)`
 
 **Parameters**
 
@@ -346,7 +346,7 @@ Renamed from hydra.lib.eithers.partitionEithers.
 
 Construct a right (success/normal) either value.
 
-`∀x, y.right(x: y) → either x y`
+`primitive right : ∀x, y. (x: y) → either x y`
 
 **Parameters**
 
@@ -366,7 +366,7 @@ Total. Corresponds to Haskell's Right :: b -> Either a b.
 
 Extract all Right values from a list of either values.
 
-`∀x, y.rights(xs: list (either x y)) → list y`
+`primitive rights : ∀x, y. (xs: list (either x y)) → list y`
 
 **Parameters**
 

@@ -14,7 +14,7 @@ Only range remains int32-typed.
 
 Numeric absolute value.
 
-`∀x.(numeric x) ⇒ abs(x: x) → x`
+`primitive abs : ∀x. (x: x) → x where numeric x`
 
 **Parameters**
 
@@ -38,7 +38,7 @@ Corresponds to Haskell's abs :: Num a => a -> a.
 
 The arc cosine of a floating-point number.
 
-`acos(x: float64) → float64`
+`primitive acos : (x: float64) → float64`
 
 **Parameters**
 
@@ -62,7 +62,7 @@ Corresponds to the IEEE 754 ੹.2 acos operation and to Haskell's acos :: Double
 
 The hyperbolic arc cosine of a floating-point number.
 
-`acosh(x: float64) → float64`
+`primitive acosh : (x: float64) → float64`
 
 **Parameters**
 
@@ -86,7 +86,7 @@ Corresponds to the IEEE 754 ੹.2 acosh operation and to Haskell's acosh :: Doub
 
 Numeric addition.
 
-`∀x.(numeric x) ⇒ add(x: x, y: x) → x`
+`primitive add : ∀x. (x: x) → (y: x) → x where numeric x`
 
 **Parameters**
 
@@ -113,7 +113,7 @@ Generalized from int32-only; the numeric class is #566.
 
 Floating-point addition.
 
-`addFloat64(x: float64, y: float64) → float64`
+`primitive addFloat64 : (x: float64) → (y: float64) → float64`
 
 **Parameters**
 
@@ -138,7 +138,7 @@ Deprecated since 0.18. Use: hydra.core.lib.math.add.
 
 The arc sine of a floating-point number.
 
-`asin(x: float64) → float64`
+`primitive asin : (x: float64) → float64`
 
 **Parameters**
 
@@ -162,7 +162,7 @@ Corresponds to the IEEE 754 ੹.2 asin operation and to Haskell's asin :: Double
 
 The hyperbolic arc sine of a floating-point number.
 
-`asinh(x: float64) → float64`
+`primitive asinh : (x: float64) → float64`
 
 **Parameters**
 
@@ -184,7 +184,7 @@ Corresponds to the IEEE 754 ੹.2 asinh operation and to Haskell's asinh :: Doub
 
 The arc tangent of a floating-point number.
 
-`atan(x: float64) → float64`
+`primitive atan : (x: float64) → float64`
 
 **Parameters**
 
@@ -206,7 +206,7 @@ Corresponds to the IEEE 754 ੹.2 atan operation and to Haskell's atan :: Double
 
 The two-argument arc tangent (atan2).
 
-`atan2(y: float64, x: float64) → float64`
+`primitive atan2 : (y: float64) → (x: float64) → float64`
 
 **Parameters**
 
@@ -231,7 +231,7 @@ Corresponds to Haskell's atan2 :: Double -> Double -> Double.
 
 The hyperbolic arc tangent of a floating-point number.
 
-`atanh(x: float64) → float64`
+`primitive atanh : (x: float64) → float64`
 
 **Parameters**
 
@@ -253,7 +253,7 @@ Corresponds to the IEEE 754 ੹.2 atanh operation and to Haskell's atanh :: Doub
 
 The smallest integer greater than or equal to the argument, as a float.
 
-`ceiling(x: float64) → float64`
+`primitive ceiling : (x: float64) → float64`
 
 **Parameters**
 
@@ -277,7 +277,7 @@ Corresponds to Haskell's fromIntegral . ceiling :: Double -> Double.
 
 The cosine of a floating-point number.
 
-`cos(x: float64) → float64`
+`primitive cos : (x: float64) → float64`
 
 **Parameters**
 
@@ -299,7 +299,7 @@ Corresponds to the IEEE 754 ੹.2 cos operation and to Haskell's cos :: Double -
 
 The hyperbolic cosine of a floating-point number.
 
-`cosh(x: float64) → float64`
+`primitive cosh : (x: float64) → float64`
 
 **Parameters**
 
@@ -321,7 +321,7 @@ Corresponds to the IEEE 754 ੹.2 cosh operation and to Haskell's cosh :: Double
 
 Integral division, or none if dividing by zero.
 
-`∀x.(integral x) ⇒ div(x: x, y: x) → optional x`
+`primitive div : ∀x. (x: x) → (y: x) → optional x where integral x`
 
 **Parameters**
 
@@ -352,7 +352,7 @@ Renamed from hydra.lib.math.maybeDiv.
 
 Floating-point division.
 
-`∀x.(fractional x) ⇒ divide(x: x, y: x) → x`
+`primitive divide : ∀x. (x: x) → (y: x) → x where fractional x`
 
 **Parameters**
 
@@ -381,7 +381,7 @@ Generalized from int32-only; the numeric class is #566.
 
 Euler's constant (the base of the natural logarithm).
 
-`e : float64`
+`primitive e : float64`
 
 *Since: 0.15.*
 
@@ -395,7 +395,7 @@ Corresponds to Haskell's exp 1 :: Double.
 
 Test whether a value is even.
 
-`∀x.(integral x) ⇒ even(x: x) → boolean`
+`primitive even : ∀x. (x: x) → boolean where integral x`
 
 **Parameters**
 
@@ -419,7 +419,7 @@ Corresponds to Haskell's even :: Integral a => a -> Bool.
 
 The exponential function.
 
-`exp(x: float64) → float64`
+`primitive exp : (x: float64) → float64`
 
 **Parameters**
 
@@ -441,7 +441,7 @@ Corresponds to the IEEE 754 ੹.2 exp operation and to Haskell's exp :: Double -
 
 The largest integer less than or equal to the argument, as a float.
 
-`floor(x: float64) → float64`
+`primitive floor : (x: float64) → float64`
 
 **Parameters**
 
@@ -465,7 +465,7 @@ Corresponds to Haskell's fromIntegral . floor :: Double -> Double.
 
 The natural logarithm.
 
-`log(x: float64) → float64`
+`primitive log : (x: float64) → float64`
 
 **Parameters**
 
@@ -487,7 +487,7 @@ Corresponds to the IEEE 754 ੹.2 log operation and to Haskell's log :: Double -
 
 Logarithm of the second argument in the base of the first.
 
-`logBase(b: float64, x: float64) → float64`
+`primitive logBase : (b: float64) → (x: float64) → float64`
 
 **Parameters**
 
@@ -512,7 +512,7 @@ Corresponds to Haskell's logBase :: Double -> Double -> Double.
 
 Integral modulus, or none if dividing by zero.
 
-`∀x.(integral x) ⇒ mod(x: x, y: x) → optional x`
+`primitive mod : ∀x. (x: x) → (y: x) → optional x where integral x`
 
 **Parameters**
 
@@ -541,7 +541,7 @@ Renamed from hydra.lib.math.maybeMod.
 
 Numeric multiplication.
 
-`∀x.(numeric x) ⇒ mul(x: x, y: x) → x`
+`primitive mul : ∀x. (x: x) → (y: x) → x where numeric x`
 
 **Parameters**
 
@@ -568,7 +568,7 @@ Generalized from int32-only; the numeric class is #566.
 
 Floating-point multiplication.
 
-`mulFloat64(x: float64, y: float64) → float64`
+`primitive mulFloat64 : (x: float64) → (y: float64) → float64`
 
 **Parameters**
 
@@ -593,7 +593,7 @@ Deprecated since 0.18. Use: hydra.core.lib.math.mul.
 
 Numeric negation.
 
-`∀x.(numeric x) ⇒ negate(x: x) → x`
+`primitive negate : ∀x. (x: x) → x where numeric x`
 
 **Parameters**
 
@@ -619,7 +619,7 @@ Generalized from int32-only; the numeric class is #566.
 
 Negate a floating-point number.
 
-`negateFloat64(x: float64) → float64`
+`primitive negateFloat64 : (x: float64) → float64`
 
 **Parameters**
 
@@ -641,7 +641,7 @@ Deprecated since 0.18. Use: hydra.core.lib.math.negate.
 
 Test whether a value is odd.
 
-`∀x.(integral x) ⇒ odd(x: x) → boolean`
+`primitive odd : ∀x. (x: x) → boolean where integral x`
 
 **Parameters**
 
@@ -663,7 +663,7 @@ Corresponds to Haskell's odd :: Integral a => a -> Bool.
 
 The mathematical constant pi.
 
-`pi : float64`
+`primitive pi : float64`
 
 *Since: 0.15.*
 
@@ -677,7 +677,7 @@ Corresponds to Haskell's pi :: Double.
 
 Raise the first argument to the power of the second.
 
-`pow(x: float64, y: float64) → float64`
+`primitive pow : (x: float64) → (y: float64) → float64`
 
 **Parameters**
 
@@ -702,7 +702,7 @@ Corresponds to Haskell's (**) :: Double -> Double -> Double.
 
 Construct the half-open integer range from the first argument up to (but excluding) the second.
 
-`range(a: int32, b: int32) → list int32`
+`primitive range : (a: int32) → (b: int32) → list int32`
 
 **Parameters**
 
@@ -725,7 +725,7 @@ Does not directly correspond to Haskell's enumFromTo :: Int32 -> Int32 -> [Int32
 
 Integral remainder, or none if dividing by zero.
 
-`∀x.(integral x) ⇒ rem(x: x, y: x) → optional x`
+`primitive rem : ∀x. (x: x) → (y: x) → optional x where integral x`
 
 **Parameters**
 
@@ -756,7 +756,7 @@ Renamed from hydra.lib.math.maybeRem.
 
 Round a floating-point number to the nearest integer-valued float.
 
-`round(x: float64) → float64`
+`primitive round : (x: float64) → float64`
 
 **Parameters**
 
@@ -780,7 +780,7 @@ Corresponds to Haskell's fromIntegral . round :: Double -> Double.
 
 Round a float32 to the given number of decimal places.
 
-`roundFloat32(n: int32, x: float32) → float32`
+`primitive roundFloat32 : (n: int32) → (x: float32) → float32`
 
 **Parameters**
 
@@ -805,7 +805,7 @@ Negative n is supported in principle (rounding to powers of ten above 1); host i
 
 Round a float64 to the given number of decimal places.
 
-`roundFloat64(n: int32, x: float64) → float64`
+`primitive roundFloat64 : (n: int32) → (x: float64) → float64`
 
 **Parameters**
 
@@ -830,7 +830,7 @@ Negative n is supported in principle (rounding to powers of ten above 1); host i
 
 Numeric sign.
 
-`∀x.(numeric x) ⇒ signum(x: x) → x`
+`primitive signum : ∀x. (x: x) → x where numeric x`
 
 **Parameters**
 
@@ -856,7 +856,7 @@ Corresponds to Haskell's signum :: Num a => a -> a.
 
 The sine of a floating-point number.
 
-`sin(x: float64) → float64`
+`primitive sin : (x: float64) → float64`
 
 **Parameters**
 
@@ -878,7 +878,7 @@ Corresponds to the IEEE 754 ੹.2 sin operation and to Haskell's sin :: Double -
 
 The hyperbolic sine of a floating-point number.
 
-`sinh(x: float64) → float64`
+`primitive sinh : (x: float64) → float64`
 
 **Parameters**
 
@@ -900,7 +900,7 @@ Corresponds to the IEEE 754 ੹.2 sinh operation and to Haskell's sinh :: Double
 
 The non-negative square root of a floating-point number.
 
-`sqrt(x: float64) → float64`
+`primitive sqrt : (x: float64) → float64`
 
 **Parameters**
 
@@ -924,7 +924,7 @@ Corresponds to the IEEE 754 ੵ.4.1 squareRoot operation and to Haskell's sqrt :
 
 Numeric subtraction.
 
-`∀x.(numeric x) ⇒ sub(x: x, y: x) → x`
+`primitive sub : ∀x. (x: x) → (y: x) → x where numeric x`
 
 **Parameters**
 
@@ -951,7 +951,7 @@ Generalized from int32-only; the numeric class is #566.
 
 Floating-point subtraction.
 
-`subFloat64(x: float64, y: float64) → float64`
+`primitive subFloat64 : (x: float64) → (y: float64) → float64`
 
 **Parameters**
 
@@ -976,7 +976,7 @@ Deprecated since 0.18. Use: hydra.core.lib.math.sub.
 
 The tangent of a floating-point number.
 
-`tan(x: float64) → float64`
+`primitive tan : (x: float64) → float64`
 
 **Parameters**
 
@@ -998,7 +998,7 @@ Corresponds to the IEEE 754 ੹.2 tan operation and to Haskell's tan :: Double -
 
 The hyperbolic tangent of a floating-point number.
 
-`tanh(x: float64) → float64`
+`primitive tanh : (x: float64) → float64`
 
 **Parameters**
 
@@ -1020,7 +1020,7 @@ Corresponds to the IEEE 754 ੹.2 tanh operation and to Haskell's tanh :: Double
 
 Truncate a floating-point number toward zero, as a float.
 
-`truncate(x: float64) → float64`
+`primitive truncate : (x: float64) → float64`
 
 **Parameters**
 

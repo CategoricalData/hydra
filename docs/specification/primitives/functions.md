@@ -8,7 +8,7 @@ Function combinators: the identity/compose/const/flip basis. These primitives ma
 
 Eliminate a value of the uninhabited void type, producing any type.
 
-`∀t1.absurd(v: void) → t1`
+`primitive absurd : ∀t1. (v: void) → t1`
 
 **Parameters**
 
@@ -30,7 +30,7 @@ Total, vacuously: there is no well-typed argument on which absurd could be calle
 
 Compose two functions.
 
-`∀t1, t2, t3.compose(g: t2 → t3, f: t1 → t2, x: t1) → t3`
+`primitive compose : ∀t1, t2, t3. (g: (t2 → t3)) → (f: (t1 → t2)) → (x: t1) → t3`
 
 **Parameters**
 
@@ -54,7 +54,7 @@ Total. Corresponds to Haskell's (.) :: (b -> c) -> (a -> b) -> a -> c.
 
 Return the first argument, ignoring the second.
 
-`∀t1, t2.const(x: t1, y: t2) → t1`
+`primitive const : ∀t1, t2. (x: t1) → (y: t2) → t1`
 
 **Parameters**
 
@@ -77,7 +77,7 @@ Total. Corresponds to Haskell's const :: a -> b -> a.
 
 Swap the argument order of a binary function.
 
-`∀t1, t2, t3.flip(f: t1 → t2 → t3, x: t2, y: t1) → t3`
+`primitive flip : ∀t1, t2, t3. (f: (t1 → t2 → t3)) → (x: t2) → (y: t1) → t3`
 
 **Parameters**
 
@@ -99,7 +99,7 @@ Total. Corresponds to Haskell's flip :: (a -> b -> c) -> b -> a -> c.
 
 Return the argument unchanged.
 
-`∀t1.identity(x: t1) → t1`
+`primitive identity : ∀t1. (x: t1) → t1`
 
 **Parameters**
 

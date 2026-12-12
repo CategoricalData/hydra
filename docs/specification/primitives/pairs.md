@@ -8,7 +8,7 @@ Pairs: the two-component product type. This module provides the two projections,
 
 Map over both elements of a pair.
 
-`∀a, b, c, d.bimap(f: a → c, g: b → d, p: (a, b)) → (c, d)`
+`primitive bimap : ∀a, b, c, d. (f: (a → c)) → (g: (b → d)) → (p: (a, b)) → (c, d)`
 
 **Parameters**
 
@@ -30,7 +30,7 @@ Total. Corresponds to Haskell's Data.Bifunctor.bimap :: (a -> c) -> (b -> d) -> 
 
 Get the first element of a pair.
 
-`∀a, b.first(p: (a, b)) → a`
+`primitive first : ∀a, b. (p: (a, b)) → a`
 
 **Parameters**
 
@@ -50,7 +50,7 @@ Total. Corresponds to Haskell's fst :: (a, b) -> a.
 
 Construct a pair from two values.
 
-`∀a, b.pair(x: a, y: b) → (a, b)`
+`primitive pair : ∀a, b. (x: a) → (y: b) → (a, b)`
 
 **Parameters**
 
@@ -73,7 +73,7 @@ Total. Corresponds to Haskell's (,) :: a -> b -> (a, b).
 
 Get the second element of a pair.
 
-`∀a, b.second(p: (a, b)) → b`
+`primitive second : ∀a, b. (p: (a, b)) → b`
 
 **Parameters**
 

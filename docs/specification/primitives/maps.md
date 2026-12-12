@@ -12,7 +12,7 @@ Because key ordering is part of the map type's contract, every map-typed variabl
 
 Alter a value at a key using a function which sees the optional current value.
 
-`∀v, k.(ordering k) ⇒ alter(f: optional v → optional v, k: k, m: map k v) → map k v`
+`primitive alter : ∀v, k. (f: (optional v → optional v)) → (k: k) → (m: map k v) → map k v where ordering k`
 
 **Parameters**
 
@@ -38,7 +38,7 @@ Total. Corresponds to Haskell's Data.Map.alter :: Ord k => (Maybe v -> Maybe v) 
 
 Map functions over both the keys and values of a map.
 
-`∀k1, k2, v1, v2.(ordering k1, ordering k2) ⇒ bimap(fk: k1 → k2, fv: v1 → v2, m: map k1 v1) → map k2 v2`
+`primitive bimap : ∀k1, k2, v1, v2. (fk: (k1 → k2)) → (fv: (v1 → v2)) → (m: map k1 v1) → map k2 v2 where ordering k1, ordering k2`
 
 **Parameters**
 
@@ -66,7 +66,7 @@ Total. Corresponds to a key-and-value lift of Haskell's Data.Map.fromList . map 
 
 Remove a key from a map.
 
-`∀k, v.(ordering k) ⇒ delete(k: k, m: map k v) → map k v`
+`primitive delete : ∀k, v. (k: k) → (m: map k v) → map k v where ordering k`
 
 **Parameters**
 
@@ -91,7 +91,7 @@ Total. Corresponds to Haskell's Data.Map.delete :: Ord k => k -> Map k v -> Map 
 
 Compute the difference of two maps by key.
 
-`∀k, v.(ordering k) ⇒ difference(m1: map k v, m2: map k v) → map k v`
+`primitive difference : ∀k, v. (m1: map k v) → (m2: map k v) → map k v where ordering k`
 
 **Parameters**
 
@@ -118,7 +118,7 @@ Total. Corresponds to Haskell's Data.Map.difference :: Ord k => Map k v -> Map k
 
 Return the values of a map (in key order).
 
-`∀k, v.(ordering k) ⇒ elems(m: map k v) → list v`
+`primitive elems : ∀k, v. (m: map k v) → list v where ordering k`
 
 **Parameters**
 
@@ -142,7 +142,7 @@ Total. Corresponds to Haskell's Data.Map.elems :: Map k v -> [v].
 
 The empty map.
 
-`∀k, v.(ordering k) ⇒ empty : map k v`
+`primitive empty : ∀k, v. map k v where ordering k`
 
 *Since: 0.15.*
 
@@ -158,7 +158,7 @@ Total. Corresponds to Haskell's Data.Map.empty :: Map k v.
 
 Filter a map by value.
 
-`∀v, k.(ordering k) ⇒ filter(p: v → boolean, m: map k v) → map k v`
+`primitive filter : ∀v, k. (p: (v → boolean)) → (m: map k v) → map k v where ordering k`
 
 **Parameters**
 
@@ -183,7 +183,7 @@ Total. Corresponds to Haskell's Data.Map.filter :: (v -> Bool) -> Map k v -> Map
 
 Filter a map by key and value.
 
-`∀k, v.(ordering k) ⇒ filterWithKey(p: k → v → boolean, m: map k v) → map k v`
+`primitive filterWithKey : ∀k, v. (p: (k → v → boolean)) → (m: map k v) → map k v where ordering k`
 
 **Parameters**
 
@@ -208,7 +208,7 @@ Total. Corresponds to Haskell's Data.Map.filterWithKey :: (k -> v -> Bool) -> Ma
 
 Look up a value with a default if the key is absent.
 
-`∀v, k.(ordering k) ⇒ findWithDefault(def: lazy v, k: k, m: map k v) → v`
+`primitive findWithDefault : ∀v, k. (def: lazy v) → (k: k) → (m: map k v) → v where ordering k`
 
 **Parameters**
 
@@ -232,7 +232,7 @@ Total. Corresponds to Haskell's Data.Map.findWithDefault :: Ord k => v -> k -> M
 
 Build a map from a list of key-value pairs.
 
-`∀k, v.(ordering k) ⇒ fromList(xs: list (k, v)) → map k v`
+`primitive fromList : ∀k, v. (xs: list (k, v)) → map k v where ordering k`
 
 **Parameters**
 
@@ -258,7 +258,7 @@ Total. Corresponds to Haskell's Data.Map.fromList :: Ord k => [(k, v)] -> Map k 
 
 Insert a key-value pair into a map.
 
-`∀k, v.(ordering k) ⇒ insert(k: k, v: v, m: map k v) → map k v`
+`primitive insert : ∀k, v. (k: k) → (v: v) → (m: map k v) → map k v where ordering k`
 
 **Parameters**
 
@@ -282,7 +282,7 @@ Total. Corresponds to Haskell's Data.Map.insert :: Ord k => k -> v -> Map k v ->
 
 Compute the intersection of two maps by key.
 
-`∀k, v.(ordering k) ⇒ intersection(m1: map k v, m2: map k v) → map k v`
+`primitive intersection : ∀k, v. (m1: map k v) → (m2: map k v) → map k v where ordering k`
 
 **Parameters**
 
@@ -309,7 +309,7 @@ Total. Corresponds to Haskell's Data.Map.intersection :: Ord k => Map k v -> Map
 
 Test whether a map is empty.
 
-`∀k, v.(ordering k) ⇒ isEmpty(m: map k v) → boolean`
+`primitive isEmpty : ∀k, v. (m: map k v) → boolean where ordering k`
 
 **Parameters**
 
@@ -331,7 +331,7 @@ Total. Corresponds to Haskell's Data.Map.null :: Map k v -> Bool.
 
 Return the keys of a map (in key order).
 
-`∀k, v.(ordering k) ⇒ keys(m: map k v) → list k`
+`primitive keys : ∀k, v. (m: map k v) → list k where ordering k`
 
 **Parameters**
 
@@ -355,7 +355,7 @@ Total. Corresponds to Haskell's Data.Map.keys :: Map k v -> [k].
 
 Look up a value in a map by key, returning none if absent.
 
-`∀k, v.(ordering k) ⇒ lookup(k: k, m: map k v) → optional v`
+`primitive lookup : ∀k, v. (k: k) → (m: map k v) → optional v where ordering k`
 
 **Parameters**
 
@@ -380,7 +380,7 @@ Total. Corresponds to Haskell's Data.Map.lookup :: Ord k => k -> Map k v -> Mayb
 
 Map a function over the values of a map.
 
-`∀v1, v2, k.(ordering k) ⇒ map(f: v1 → v2, m: map k v1) → map k v2`
+`primitive map : ∀v1, v2, k. (f: (v1 → v2)) → (m: map k v1) → map k v2 where ordering k`
 
 **Parameters**
 
@@ -405,7 +405,7 @@ Total. Corresponds to Haskell's Data.Map.map :: (v -> w) -> Map k v -> Map k w /
 
 Map a function over the keys of a map.
 
-`∀k1, k2, v.(ordering k1, ordering k2) ⇒ mapKeys(f: k1 → k2, m: map k1 v) → map k2 v`
+`primitive mapKeys : ∀k1, k2, v. (f: (k1 → k2)) → (m: map k1 v) → map k2 v where ordering k1, ordering k2`
 
 **Parameters**
 
@@ -430,7 +430,7 @@ Total. Corresponds to Haskell's Data.Map.mapKeys :: (Ord k1, Ord k2) => (k1 -> k
 
 Test whether a key is present in a map.
 
-`∀k, v.(ordering k) ⇒ member(k: k, m: map k v) → boolean`
+`primitive member : ∀k, v. (k: k) → (m: map k v) → boolean where ordering k`
 
 **Parameters**
 
@@ -455,7 +455,7 @@ Total. Corresponds to Haskell's Data.Map.member :: Ord k => k -> Map k v -> Bool
 
 Construct a map with a single key-value pair.
 
-`∀k, v.(ordering k) ⇒ singleton(k: k, v: v) → map k v`
+`primitive singleton : ∀k, v. (k: k) → (v: v) → map k v where ordering k`
 
 **Parameters**
 
@@ -478,7 +478,7 @@ Total. Corresponds to Haskell's Data.Map.singleton :: k -> v -> Map k v.
 
 Return the number of key-value pairs in a map.
 
-`∀k, v.(ordering k) ⇒ size(m: map k v) → int32`
+`primitive size : ∀k, v. (m: map k v) → int32 where ordering k`
 
 **Parameters**
 
@@ -500,7 +500,7 @@ Total. Corresponds to Haskell's Data.Map.size :: Map k v -> Int (with narrowing 
 
 Convert a map to a list of key-value pairs (in key order).
 
-`∀k, v.(ordering k) ⇒ toList(m: map k v) → list (k, v)`
+`primitive toList : ∀k, v. (m: map k v) → list (k, v) where ordering k`
 
 **Parameters**
 
@@ -524,7 +524,7 @@ Total. Corresponds to Haskell's Data.Map.toList :: Map k v -> [(k, v)].
 
 Compute the union of two maps; the first map's bindings take precedence on key collision.
 
-`∀k, v.(ordering k) ⇒ union(m1: map k v, m2: map k v) → map k v`
+`primitive union : ∀k, v. (m1: map k v) → (m2: map k v) → map k v where ordering k`
 
 **Parameters**
 
@@ -549,7 +549,7 @@ Total. Corresponds to Haskell's Data.Map.union :: Ord k => Map k v -> Map k v ->
 
 Compute the left-biased union of a list of maps.
 
-`∀k, v.(ordering k) ⇒ unions(ms: list (map k v)) → map k v`
+`primitive unions : ∀k, v. (ms: list (map k v)) → map k v where ordering k`
 
 **Parameters**
 

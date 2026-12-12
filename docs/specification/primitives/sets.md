@@ -12,7 +12,7 @@ Because element ordering is part of the set type's contract, every set-typed var
 
 Remove an element from a set.
 
-`∀x.(ordering x) ⇒ delete(x: x, s: set x) → set x`
+`primitive delete : ∀x. (x: x) → (s: set x) → set x where ordering x`
 
 **Parameters**
 
@@ -37,7 +37,7 @@ Total. Corresponds to Haskell's Data.Set.delete :: Ord a => a -> Set a -> Set a.
 
 Compute the difference of two sets: elements in the first that are not in the second.
 
-`∀x.(ordering x) ⇒ difference(s1: set x, s2: set x) → set x`
+`primitive difference : ∀x. (s1: set x) → (s2: set x) → set x where ordering x`
 
 **Parameters**
 
@@ -62,7 +62,7 @@ Total. Corresponds to Haskell's Data.Set.difference :: Ord a => Set a -> Set a -
 
 The empty set.
 
-`∀x.(ordering x) ⇒ empty : set x`
+`primitive empty : ∀x. set x where ordering x`
 
 *Since: 0.15.*
 
@@ -78,7 +78,7 @@ Total. Corresponds to Haskell's Data.Set.empty :: Set a.
 
 Filter a set by a predicate.
 
-`∀x.(ordering x) ⇒ filter(predicate: x → boolean, s: set x) → set x`
+`primitive filter : ∀x. (predicate: (x → boolean)) → (s: set x) → set x where ordering x`
 
 **Parameters**
 
@@ -99,7 +99,7 @@ Total. Corresponds to Haskell's Data.Set.filter :: (a -> Bool) -> Set a -> Set a
 
 Construct a set from a list of elements (duplicates removed).
 
-`∀x.(ordering x) ⇒ fromList(xs: list x) → set x`
+`primitive fromList : ∀x. (xs: list x) → set x where ordering x`
 
 **Parameters**
 
@@ -123,7 +123,7 @@ Total. Corresponds to Haskell's Data.Set.fromList :: Ord a => [a] -> Set a.
 
 Add an element to a set.
 
-`∀x.(ordering x) ⇒ insert(x: x, s: set x) → set x`
+`primitive insert : ∀x. (x: x) → (s: set x) → set x where ordering x`
 
 **Parameters**
 
@@ -148,7 +148,7 @@ Total. Corresponds to Haskell's Data.Set.insert :: Ord a => a -> Set a -> Set a.
 
 Compute the intersection of two sets: elements present in both.
 
-`∀x.(ordering x) ⇒ intersection(s1: set x, s2: set x) → set x`
+`primitive intersection : ∀x. (s1: set x) → (s2: set x) → set x where ordering x`
 
 **Parameters**
 
@@ -173,7 +173,7 @@ Total. Corresponds to Haskell's Data.Set.intersection :: Ord a => Set a -> Set a
 
 Test whether a set is empty.
 
-`∀x.(ordering x) ⇒ isEmpty(s: set x) → boolean`
+`primitive isEmpty : ∀x. (s: set x) → boolean where ordering x`
 
 **Parameters**
 
@@ -195,7 +195,7 @@ Total. Corresponds to Haskell's Data.Set.null :: Set a -> Bool.
 
 Map a function over a set.
 
-`∀x, y.(ordering x, ordering y) ⇒ map(f: x → y, s: set x) → set y`
+`primitive map : ∀x, y. (f: (x → y)) → (s: set x) → set y where ordering x, ordering y`
 
 **Parameters**
 
@@ -220,7 +220,7 @@ Total. Corresponds to Haskell's Data.Set.map :: (Ord a, Ord b) => (a -> b) -> Se
 
 Test whether an element is in a set.
 
-`∀x.(ordering x) ⇒ member(x: x, s: set x) → boolean`
+`primitive member : ∀x. (x: x) → (s: set x) → boolean where ordering x`
 
 **Parameters**
 
@@ -245,7 +245,7 @@ Total. Corresponds to Haskell's Data.Set.member :: Ord a => a -> Set a -> Bool.
 
 Construct a set containing a single element.
 
-`∀x.(ordering x) ⇒ singleton(x: x) → set x`
+`primitive singleton : ∀x. (x: x) → set x where ordering x`
 
 **Parameters**
 
@@ -267,7 +267,7 @@ Total. Corresponds to Haskell's Data.Set.singleton :: a -> Set a.
 
 Return the number of elements in a set.
 
-`∀x.(ordering x) ⇒ size(s: set x) → int32`
+`primitive size : ∀x. (s: set x) → int32 where ordering x`
 
 **Parameters**
 
@@ -289,7 +289,7 @@ Total. Corresponds to Haskell's Data.Set.size :: Set a -> Int (with narrowing to
 
 Convert a set to a list (in ascending order).
 
-`∀x.(ordering x) ⇒ toList(s: set x) → list x`
+`primitive toList : ∀x. (s: set x) → list x where ordering x`
 
 **Parameters**
 
@@ -313,7 +313,7 @@ Total. Corresponds to Haskell's Data.Set.toAscList :: Set a -> [a].
 
 Compute the union of two sets: elements in either.
 
-`∀x.(ordering x) ⇒ union(s1: set x, s2: set x) → set x`
+`primitive union : ∀x. (s1: set x) → (s2: set x) → set x where ordering x`
 
 **Parameters**
 
@@ -338,7 +338,7 @@ Total. Corresponds to Haskell's Data.Set.union :: Ord a => Set a -> Set a -> Set
 
 Compute the union of a list of sets.
 
-`∀x.(ordering x) ⇒ unions(ss: list (set x)) → set x`
+`primitive unions : ∀x. (ss: list (set x)) → set x where ordering x`
 
 **Parameters**
 

@@ -10,7 +10,7 @@ The general split/join pair (splitOn and join) is the primary line-and-token mac
 
 Get the Unicode code point of the character at a specific index, returning none if out of bounds.
 
-`charAt(i: int32, s: string) → optional int32`
+`primitive charAt : (i: int32) → (s: string) → optional int32`
 
 **Parameters**
 
@@ -35,7 +35,7 @@ Renamed from hydra.lib.strings.maybeCharAt.
 
 Concatenate a list of strings into a single string.
 
-`concat(xs: list string) → string`
+`primitive concat : (xs: list string) → string`
 
 **Parameters**
 
@@ -59,7 +59,7 @@ Renamed from hydra.lib.strings.cat.
 
 Concatenate two strings.
 
-`concat2(s: string, t: string) → string`
+`primitive concat2 : (s: string) → (t: string) → string`
 
 **Parameters**
 
@@ -84,7 +84,7 @@ Renamed from hydra.lib.strings.cat2.
 
 Convert a list of Unicode code points to a string.
 
-`fromList(cs: list int32) → string`
+`primitive fromList : (cs: list int32) → string`
 
 **Parameters**
 
@@ -108,7 +108,7 @@ Total. The inverse of toList.
 
 Check whether a string is empty.
 
-`isEmpty(s: string) → boolean`
+`primitive isEmpty : (s: string) → boolean`
 
 **Parameters**
 
@@ -128,7 +128,7 @@ Total. Corresponds to Haskell's null :: String -> Bool.
 
 Join a list of strings with a separator between each element.
 
-`join(sep: string, xs: list string) → string`
+`primitive join : (sep: string) → (xs: list string) → string`
 
 **Parameters**
 
@@ -153,7 +153,7 @@ Renamed from hydra.lib.strings.intercalate.
 
 Return the length of a string.
 
-`length(s: string) → int32`
+`primitive length : (s: string) → int32`
 
 **Parameters**
 
@@ -175,7 +175,7 @@ Total on strings shorter than 2^31-1 code points.
 
 Split a string on a delimiter string.
 
-`splitOn(sep: string, s: string) → list string`
+`primitive splitOn : (sep: string) → (s: string) → list string`
 
 **Parameters**
 
@@ -202,7 +202,7 @@ Total. Corresponds to Haskell's Data.List.Split.splitOn :: String -> String -> [
 
 Convert a string to a list of Unicode code points.
 
-`toList(s: string) → list int32`
+`primitive toList : (s: string) → list int32`
 
 **Parameters**
 
@@ -224,7 +224,7 @@ Total. The inverse of fromList.
 
 Convert a string to lowercase.
 
-`toLower(s: string) → string`
+`primitive toLower : (s: string) → string`
 
 **Parameters**
 
@@ -250,7 +250,7 @@ Total.
 
 Convert a string to uppercase.
 
-`toUpper(s: string) → string`
+`primitive toUpper : (s: string) → string`
 
 **Parameters**
 

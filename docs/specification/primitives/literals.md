@@ -12,7 +12,7 @@ The parseX primitives are pure conversions from text to values, with an optional
 
 Decode a base64 ASCII string to binary data.
 
-`base64ToBinary(s: string) → binary`
+`primitive base64ToBinary : (s: string) → binary`
 
 **Parameters**
 
@@ -34,7 +34,7 @@ Renamed from hydra.lib.literals.stringToBinary.
 
 Convert a bigint to a decimal.
 
-`bigintToDecimal(x: bigint) → decimal`
+`primitive bigintToDecimal : (x: bigint) → decimal`
 
 **Parameters**
 
@@ -54,7 +54,7 @@ Total.
 
 Convert a bigint to an int16 (truncating).
 
-`bigintToInt16(x: bigint) → int16`
+`primitive bigintToInt16 : (x: bigint) → int16`
 
 **Parameters**
 
@@ -76,7 +76,7 @@ Total.
 
 Convert a bigint to an int32 (truncating).
 
-`bigintToInt32(x: bigint) → int32`
+`primitive bigintToInt32 : (x: bigint) → int32`
 
 **Parameters**
 
@@ -98,7 +98,7 @@ Total.
 
 Convert a bigint to an int64 (truncating).
 
-`bigintToInt64(x: bigint) → int64`
+`primitive bigintToInt64 : (x: bigint) → int64`
 
 **Parameters**
 
@@ -118,7 +118,7 @@ Total.
 
 Convert a bigint to an int8 (truncating).
 
-`bigintToInt8(x: bigint) → int8`
+`primitive bigintToInt8 : (x: bigint) → int8`
 
 **Parameters**
 
@@ -140,7 +140,7 @@ Total.
 
 Convert a bigint to a uint16 (truncating).
 
-`bigintToUint16(x: bigint) → uint16`
+`primitive bigintToUint16 : (x: bigint) → uint16`
 
 **Parameters**
 
@@ -160,7 +160,7 @@ Total.
 
 Convert a bigint to a uint32 (truncating).
 
-`bigintToUint32(x: bigint) → uint32`
+`primitive bigintToUint32 : (x: bigint) → uint32`
 
 **Parameters**
 
@@ -180,7 +180,7 @@ Total.
 
 Convert a bigint to a uint64 (truncating).
 
-`bigintToUint64(x: bigint) → uint64`
+`primitive bigintToUint64 : (x: bigint) → uint64`
 
 **Parameters**
 
@@ -200,7 +200,7 @@ Total.
 
 Convert a bigint to a uint8 (truncating).
 
-`bigintToUint8(x: bigint) → uint8`
+`primitive bigintToUint8 : (x: bigint) → uint8`
 
 **Parameters**
 
@@ -220,7 +220,7 @@ Total.
 
 Encode binary data as a base64 ASCII string.
 
-`binaryToBase64(b: binary) → string`
+`primitive binaryToBase64 : (b: binary) → string`
 
 **Parameters**
 
@@ -242,7 +242,7 @@ Renamed from hydra.lib.literals.binaryToString.
 
 Convert binary data to a list of byte values.
 
-`binaryToBytes(b: binary) → list int32`
+`primitive binaryToBytes : (b: binary) → list int32`
 
 **Parameters**
 
@@ -264,7 +264,7 @@ Total.
 
 Convert a decimal to a bigint (truncating).
 
-`decimalToBigint(x: decimal) → bigint`
+`primitive decimalToBigint : (x: decimal) → bigint`
 
 **Parameters**
 
@@ -286,7 +286,7 @@ Total.
 
 Convert a decimal to a float32.
 
-`decimalToFloat32(x: decimal) → float32`
+`primitive decimalToFloat32 : (x: decimal) → float32`
 
 **Parameters**
 
@@ -306,7 +306,7 @@ Total.
 
 Convert a decimal to a float64.
 
-`decimalToFloat64(x: decimal) → float64`
+`primitive decimalToFloat64 : (x: decimal) → float64`
 
 **Parameters**
 
@@ -326,7 +326,7 @@ Total.
 
 Convert a float32 to a decimal.
 
-`float32ToDecimal(x: float32) → decimal`
+`primitive float32ToDecimal : (x: float32) → decimal`
 
 **Parameters**
 
@@ -348,7 +348,7 @@ Total.
 
 Convert a float32 to a float64.
 
-`float32ToFloat64(x: float32) → float64`
+`primitive float32ToFloat64 : (x: float32) → float64`
 
 **Parameters**
 
@@ -368,7 +368,7 @@ Total.
 
 Convert a float64 to a decimal.
 
-`float64ToDecimal(x: float64) → decimal`
+`primitive float64ToDecimal : (x: float64) → decimal`
 
 **Parameters**
 
@@ -390,7 +390,7 @@ Total.
 
 Convert a float64 to a float32 (lossy).
 
-`float64ToFloat32(x: float64) → float32`
+`primitive float64ToFloat32 : (x: float64) → float32`
 
 **Parameters**
 
@@ -410,7 +410,7 @@ Total.
 
 Convert an int16 to a bigint.
 
-`int16ToBigint(x: int16) → bigint`
+`primitive int16ToBigint : (x: int16) → bigint`
 
 **Parameters**
 
@@ -430,7 +430,7 @@ Total.
 
 Convert an int32 to a bigint.
 
-`int32ToBigint(x: int32) → bigint`
+`primitive int32ToBigint : (x: int32) → bigint`
 
 **Parameters**
 
@@ -450,7 +450,7 @@ Total.
 
 Convert an int64 to a bigint.
 
-`int64ToBigint(x: int64) → bigint`
+`primitive int64ToBigint : (x: int64) → bigint`
 
 **Parameters**
 
@@ -470,7 +470,7 @@ Total.
 
 Convert an int8 to a bigint.
 
-`int8ToBigint(x: int8) → bigint`
+`primitive int8ToBigint : (x: int8) → bigint`
 
 **Parameters**
 
@@ -490,7 +490,7 @@ Total.
 
 Parse a string as a bigint.
 
-`parseBigint(s: string) → optional bigint`
+`primitive parseBigint : (s: string) → optional bigint`
 
 **Parameters**
 
@@ -516,7 +516,7 @@ Renamed from hydra.lib.literals.readBigint.
 
 Parse a string as a boolean.
 
-`parseBoolean(s: string) → optional boolean`
+`primitive parseBoolean : (s: string) → optional boolean`
 
 **Parameters**
 
@@ -540,7 +540,7 @@ Renamed from hydra.lib.literals.readBoolean.
 
 Parse a string as a decimal.
 
-`parseDecimal(s: string) → optional decimal`
+`primitive parseDecimal : (s: string) → optional decimal`
 
 **Parameters**
 
@@ -566,7 +566,7 @@ Renamed from hydra.lib.literals.readDecimal.
 
 Parse a string as a float32.
 
-`parseFloat32(s: string) → optional float32`
+`primitive parseFloat32 : (s: string) → optional float32`
 
 **Parameters**
 
@@ -592,7 +592,7 @@ Renamed from hydra.lib.literals.readFloat32.
 
 Parse a string as a float64.
 
-`parseFloat64(s: string) → optional float64`
+`primitive parseFloat64 : (s: string) → optional float64`
 
 **Parameters**
 
@@ -618,7 +618,7 @@ Renamed from hydra.lib.literals.readFloat64.
 
 Parse a string as an int16.
 
-`parseInt16(s: string) → optional int16`
+`primitive parseInt16 : (s: string) → optional int16`
 
 **Parameters**
 
@@ -642,7 +642,7 @@ Renamed from hydra.lib.literals.readInt16.
 
 Parse a string as an int32.
 
-`parseInt32(s: string) → optional int32`
+`primitive parseInt32 : (s: string) → optional int32`
 
 **Parameters**
 
@@ -666,7 +666,7 @@ Renamed from hydra.lib.literals.readInt32.
 
 Parse a string as an int64.
 
-`parseInt64(s: string) → optional int64`
+`primitive parseInt64 : (s: string) → optional int64`
 
 **Parameters**
 
@@ -690,7 +690,7 @@ Renamed from hydra.lib.literals.readInt64.
 
 Parse a string as an int8.
 
-`parseInt8(s: string) → optional int8`
+`primitive parseInt8 : (s: string) → optional int8`
 
 **Parameters**
 
@@ -714,7 +714,7 @@ Renamed from hydra.lib.literals.readInt8.
 
 Parse a string-literal token to a plain string (given) or none on parse failure.
 
-`parseString(s: string) → optional string`
+`primitive parseString : (s: string) → optional string`
 
 **Parameters**
 
@@ -738,7 +738,7 @@ Renamed from hydra.lib.literals.readString.
 
 Parse a string as a uint16.
 
-`parseUint16(s: string) → optional uint16`
+`primitive parseUint16 : (s: string) → optional uint16`
 
 **Parameters**
 
@@ -762,7 +762,7 @@ Renamed from hydra.lib.literals.readUint16.
 
 Parse a string as a uint32.
 
-`parseUint32(s: string) → optional uint32`
+`primitive parseUint32 : (s: string) → optional uint32`
 
 **Parameters**
 
@@ -788,7 +788,7 @@ Renamed from hydra.lib.literals.readUint32.
 
 Parse a string as a uint64.
 
-`parseUint64(s: string) → optional uint64`
+`primitive parseUint64 : (s: string) → optional uint64`
 
 **Parameters**
 
@@ -814,7 +814,7 @@ Renamed from hydra.lib.literals.readUint64.
 
 Parse a string as a uint8.
 
-`parseUint8(s: string) → optional uint8`
+`primitive parseUint8 : (s: string) → optional uint8`
 
 **Parameters**
 
@@ -838,7 +838,7 @@ Renamed from hydra.lib.literals.readUint8.
 
 Render a bigint as a string.
 
-`printBigint(x: bigint) → string`
+`primitive printBigint : (x: bigint) → string`
 
 **Parameters**
 
@@ -860,7 +860,7 @@ Renamed from hydra.lib.literals.showBigint.
 
 Render a boolean as a string.
 
-`printBoolean(b: boolean) → string`
+`primitive printBoolean : (b: boolean) → string`
 
 **Parameters**
 
@@ -882,7 +882,7 @@ Renamed from hydra.lib.literals.showBoolean.
 
 Render a decimal as a string.
 
-`printDecimal(x: decimal) → string`
+`primitive printDecimal : (x: decimal) → string`
 
 **Parameters**
 
@@ -904,7 +904,7 @@ Renamed from hydra.lib.literals.showDecimal.
 
 Render a float32 as a string.
 
-`printFloat32(x: float32) → string`
+`primitive printFloat32 : (x: float32) → string`
 
 **Parameters**
 
@@ -926,7 +926,7 @@ Renamed from hydra.lib.literals.showFloat32.
 
 Render a float64 as a string.
 
-`printFloat64(x: float64) → string`
+`primitive printFloat64 : (x: float64) → string`
 
 **Parameters**
 
@@ -948,7 +948,7 @@ Renamed from hydra.lib.literals.showFloat64.
 
 Render an int16 as a string.
 
-`printInt16(x: int16) → string`
+`primitive printInt16 : (x: int16) → string`
 
 **Parameters**
 
@@ -970,7 +970,7 @@ Renamed from hydra.lib.literals.showInt16.
 
 Render an int32 as a string.
 
-`printInt32(x: int32) → string`
+`primitive printInt32 : (x: int32) → string`
 
 **Parameters**
 
@@ -992,7 +992,7 @@ Renamed from hydra.lib.literals.showInt32.
 
 Render an int64 as a string.
 
-`printInt64(x: int64) → string`
+`primitive printInt64 : (x: int64) → string`
 
 **Parameters**
 
@@ -1014,7 +1014,7 @@ Renamed from hydra.lib.literals.showInt64.
 
 Render an int8 as a string.
 
-`printInt8(x: int8) → string`
+`primitive printInt8 : (x: int8) → string`
 
 **Parameters**
 
@@ -1036,7 +1036,7 @@ Renamed from hydra.lib.literals.showInt8.
 
 Render a string as a string-literal token (escaped and quoted).
 
-`printString(s: string) → string`
+`primitive printString : (s: string) → string`
 
 **Parameters**
 
@@ -1062,7 +1062,7 @@ Renamed from hydra.lib.literals.showString.
 
 Render a uint16 as a string.
 
-`printUint16(x: uint16) → string`
+`primitive printUint16 : (x: uint16) → string`
 
 **Parameters**
 
@@ -1084,7 +1084,7 @@ Renamed from hydra.lib.literals.showUint16.
 
 Render a uint32 as a string.
 
-`printUint32(x: uint32) → string`
+`primitive printUint32 : (x: uint32) → string`
 
 **Parameters**
 
@@ -1106,7 +1106,7 @@ Renamed from hydra.lib.literals.showUint32.
 
 Render a uint64 as a string.
 
-`printUint64(x: uint64) → string`
+`primitive printUint64 : (x: uint64) → string`
 
 **Parameters**
 
@@ -1128,7 +1128,7 @@ Renamed from hydra.lib.literals.showUint64.
 
 Render a uint8 as a string.
 
-`printUint8(x: uint8) → string`
+`primitive printUint8 : (x: uint8) → string`
 
 **Parameters**
 
@@ -1150,7 +1150,7 @@ Renamed from hydra.lib.literals.showUint8.
 
 Convert a uint16 to a bigint.
 
-`uint16ToBigint(x: uint16) → bigint`
+`primitive uint16ToBigint : (x: uint16) → bigint`
 
 **Parameters**
 
@@ -1170,7 +1170,7 @@ Total.
 
 Convert a uint32 to a bigint.
 
-`uint32ToBigint(x: uint32) → bigint`
+`primitive uint32ToBigint : (x: uint32) → bigint`
 
 **Parameters**
 
@@ -1190,7 +1190,7 @@ Total.
 
 Convert a uint64 to a bigint.
 
-`uint64ToBigint(x: uint64) → bigint`
+`primitive uint64ToBigint : (x: uint64) → bigint`
 
 **Parameters**
 
@@ -1210,7 +1210,7 @@ Total.
 
 Convert a uint8 to a bigint.
 
-`uint8ToBigint(x: uint8) → bigint`
+`primitive uint8ToBigint : (x: uint8) → bigint`
 
 **Parameters**
 
