@@ -558,25 +558,58 @@
                                           "application": {
                                             "function": {
                                               "application": {
-                                                "function": {"variable": "hydra.pg.subtypeGraph.unsupportedPositions"},
-                                                "argument": {
+                                                "function": {
                                                   "application": {
-                                                    "function": {"unwrap": "hydra.core.model.Name"},
+                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"list": {"literal": "string"}}}},
                                                     "argument": {
                                                       "application": {
-                                                        "function": {
-                                                          "typeApplication": {
-                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                            "type": {"variable": "hydra.core.paths.TypeNode"}}},
-                                                        "argument": {"variable": "nt"}}}}}}},
+                                                        "function": {"variable": "hydra.pg.subtypeGraph.isFunctionLikeType"},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {"project": {"typeName": "hydra.core.paths.TypeNode", "fieldName": "type"}},
+                                                            "argument": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "typeApplication": {
+                                                                    "body": {
+                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                    "type": {"variable": "hydra.core.paths.TypeNode"}}},
+                                                                "argument": {"variable": "nt"}}}}}}}}},
+                                                "argument": {
+                                                  "list": [
+                                                    {
+                                                      "application": {
+                                                        "function": {"unwrap": "hydra.core.model.Name"},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {
+                                                              "typeApplication": {
+                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                "type": {"variable": "hydra.core.paths.TypeNode"}}},
+                                                            "argument": {"variable": "nt"}}}}}]}}},
                                             "argument": {
                                               "application": {
                                                 "function": {
-                                                  "typeApplication": {
-                                                    "body": {
-                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                    "type": {"variable": "hydra.core.paths.TypeNode"}}},
-                                                "argument": {"variable": "nt"}}}}}}}}},
+                                                  "application": {
+                                                    "function": {"variable": "hydra.pg.subtypeGraph.unsupportedPositions"},
+                                                    "argument": {
+                                                      "application": {
+                                                        "function": {"unwrap": "hydra.core.model.Name"},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {
+                                                              "typeApplication": {
+                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                "type": {"variable": "hydra.core.paths.TypeNode"}}},
+                                                            "argument": {"variable": "nt"}}}}}}},
+                                                "argument": {
+                                                  "application": {
+                                                    "function": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                        "type": {"variable": "hydra.core.paths.TypeNode"}}},
+                                                    "argument": {"variable": "nt"}}}}}}}}}}},
                                 "argument": {
                                   "application": {
                                     "function": {

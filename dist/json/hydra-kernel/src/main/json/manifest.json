@@ -313,6 +313,7 @@
     "hydra.core.templates",
     "hydra.core.test.transform",
     "hydra.core.test.utils",
+    "hydra.core.testdoc",
     "hydra.core.testing",
     "hydra.core.time",
     "hydra.core.topology",
