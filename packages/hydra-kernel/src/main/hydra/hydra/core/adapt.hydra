@@ -52,99 +52,115 @@ term adaptDataGraph = λconstraints, doExpand, els0, cx, graph0.
         name = Binding/name el,
         term = transformTerm g (Binding/term el),
         typeScheme = Binding/typeScheme el} in
-  let litmap := adaptLiteralTypesMap constraints in
-  let prims0 := Graph/primitives graph0 in
-  let schemaTypes0 := Graph/schemaTypes graph0 in
-  let schemaBindings := typesToDefinitions
-      (maps.map
-        (λts. typeSchemeToFType ts)
-        schemaTypes0) in
   eithers.bind
-    (ifElse
-      (maps.isEmpty schemaTypes0)
-      (right maps.empty)
-      (eithers.bind
-        (eithers.bimap
-          (λe. Error{decoding = e})
-          (λx. x)
-          (graphAsTypes graph0 schemaBindings))
-        (λtmap0. eithers.bind
-            (adaptGraphSchema constraints litmap tmap0)
-            (λtmap1. right (maps.map
-                (λt. typeToTypeScheme t)
-                tmap1)))))
-    (λschemaResult.
-      let adaptedSchemaTypes := schemaResult in
-      let adaptBinding := λel.
-          let transformed := transformBinding graph0 el in
-          let wrapped := Term{
-            let = Let{
-              bindings = lists.singleton transformed,
-              body = Term{
-                `unit`}}} in
-          eithers.bind
-            (adaptTerm
-              constraints
-              litmap
-              cx
-              graph0
-              wrapped)
-            (λadapted. rewriteTermM
-                (adaptLambdaDomains constraints litmap)
-                adapted) in
+    (adaptLiteralTypesMap constraints)
+    (λlitmap.
+      let prims0 := Graph/primitives graph0 in
+      let schemaTypes0 := Graph/schemaTypes graph0 in
+      let schemaBindings := typesToDefinitions
+          (maps.map
+            (λts. typeSchemeToFType ts)
+            schemaTypes0) in
       eithers.bind
-        (eithers.mapList adaptBinding els0)
-        (λadaptedTerms.
-          let els1Raw := lists.concat
-              (lists.map termAsBindings adaptedTerms) in
-          let processBinding := λel. eithers.bind
-                (rewriteTermM
-                  (adaptNestedTypes constraints litmap)
-                  (Binding/term el))
-                (λnewTerm. eithers.bind
-                    (optionals.match
-                      (Binding/typeScheme el)
-                      (right none)
-                      (λts. eithers.bind
-                          (adaptTypeScheme constraints litmap ts)
-                          (λts1. right (given ts1))))
-                    (λadaptedType. right Binding{
-                        name = Binding/name el,
-                        term = newTerm,
-                        typeScheme = adaptedType})) in
+        (ifElse
+          (maps.isEmpty schemaTypes0)
+          (right maps.empty)
+          (eithers.bind
+            (eithers.bimap
+              (λe. Error{decoding = e})
+              (λx. x)
+              (graphAsTypes graph0 schemaBindings))
+            (λtmap0. eithers.bind
+                (adaptGraphSchema
+                  constraints
+                  litmap
+                  tmap0)
+                (λtmap1. right (maps.map
+                    (λt. typeToTypeScheme t)
+                    tmap1)))))
+        (λschemaResult.
+          let adaptedSchemaTypes := schemaResult in
+          let adaptBinding := λel.
+              let transformed := transformBinding graph0 el in
+              let wrapped := Term{
+                let = Let{
+                  bindings = lists.singleton transformed,
+                  body = Term{
+                    `unit`}}} in
+              eithers.bind
+                (adaptTerm
+                  constraints
+                  litmap
+                  cx
+                  graph0
+                  wrapped)
+                (λadapted. rewriteTermM
+                    (adaptLambdaDomains constraints litmap)
+                    adapted) in
           eithers.bind
-            (eithers.mapList processBinding els1Raw)
-            (λels1. eithers.bind
-                (eithers.mapList
-                  (λkv. eithers.bind
-                      (adaptPrimitive
-                        constraints
-                        litmap
-                        (second kv))
-                      (λprim1. right (first kv, prim1)))
-                  (maps.toList prims0))
-                (λprimPairs.
-                  let prims1 := maps.fromList primPairs in
-                  let adaptedGraphRaw := buildGraph els1 maps.empty prims1 in
-                  let adaptedGraph := Graph{
-                    boundTerms = Graph/boundTerms adaptedGraphRaw,
-                    boundTypes = Graph/boundTypes adaptedGraphRaw,
-                    classConstraints = Graph/classConstraints adaptedGraphRaw,
-                    lambdaVariables = Graph/lambdaVariables adaptedGraphRaw,
-                    metadata = Graph/metadata adaptedGraphRaw,
-                    primitives = Graph/primitives adaptedGraphRaw,
-                    schemaTypes = adaptedSchemaTypes,
-                    typeVariables = Graph/typeVariables adaptedGraphRaw} in
-                  right (adaptedGraph, els1)))))
+            (eithers.mapList adaptBinding els0)
+            (λadaptedTerms.
+              let els1Raw := lists.concat
+                  (lists.map termAsBindings adaptedTerms) in
+              let processBinding := λel. eithers.bind
+                    (rewriteTermM
+                      (adaptNestedTypes constraints litmap)
+                      (Binding/term el))
+                    (λnewTerm. eithers.bind
+                        (optionals.match
+                          (Binding/typeScheme el)
+                          (right none)
+                          (λts. eithers.bind
+                              (adaptTypeScheme constraints litmap ts)
+                              (λts1. right (given ts1))))
+                        (λadaptedType. right Binding{
+                            name = Binding/name el,
+                            term = newTerm,
+                            typeScheme = adaptedType})) in
+              eithers.bind
+                (eithers.mapList processBinding els1Raw)
+                (λels1. eithers.bind
+                    (eithers.mapList
+                      (λkv. eithers.bind
+                          (adaptPrimitive
+                            constraints
+                            litmap
+                            (second kv))
+                          (λprim1. right (first kv, prim1)))
+                      (maps.toList prims0))
+                    (λprimPairs.
+                      let prims1 := maps.fromList primPairs in
+                      let adaptedGraphRaw := buildGraph els1 maps.empty prims1 in
+                      let adaptedGraph := Graph{
+                        boundTerms = Graph/boundTerms adaptedGraphRaw,
+                        boundTypes = Graph/boundTypes adaptedGraphRaw,
+                        classConstraints = Graph/classConstraints adaptedGraphRaw,
+                        lambdaVariables = Graph/lambdaVariables adaptedGraphRaw,
+                        metadata = Graph/metadata adaptedGraphRaw,
+                        primitives = Graph/primitives adaptedGraphRaw,
+                        schemaTypes = adaptedSchemaTypes,
+                        typeVariables = Graph/typeVariables adaptedGraphRaw} in
+                      right (adaptedGraph, els1))))))
 
-## Attempt to adapt a floating-point type using the given language constraints
-term adaptFloatType = λconstraints, ft.
-  let supported := sets.member ft (LanguageConstraints/floatTypes constraints) in
-  let alt := adaptFloatType constraints in
-  let forUnsupported := λft. case FloatType ft {
-        float32 _ = alt FloatType{`float64`},
-        float64 _ = alt FloatType{`float32`}} in
-  ifElse supported (given ft) (forUnsupported ft)
+## Attempt to adapt a floating-point type using the given language constraints; a cycle of alternatives is an error
+term adaptFloatType = λconstraints, ft0.
+  let go := λvisited, ft. ifElse
+        (sets.member ft visited)
+        (left Error{
+          other = OtherError{"cyclic adaptation of a floating-point type: no alternative is supported"}})
+        (let `visited'` := sets.insert ft visited in
+        let supported := sets.member
+            ft
+            (LanguageConstraints/floatTypes
+              constraints) in
+        let alt := go `visited'` in
+        let forUnsupported := λft. case FloatType ft {
+              float32 _ = alt FloatType{
+                  `float64`},
+              float64 _ = alt FloatType{
+                  `float32`}} in
+        ifElse supported (right (given ft)) (forUnsupported ft))
+  in go sets.empty ft0
 
 ## Adapt a schema graph to the given language constraints
 term adaptGraphSchema = λconstraints, litmap, types0.
@@ -158,21 +174,41 @@ term adaptGraphSchema = λconstraints, litmap, types0.
     (eithers.mapList mapPair (maps.toList types0))
     (λpairs. right (maps.fromList pairs))
 
-## Attempt to adapt an integer type using the given language constraints
-term adaptIntegerType = λconstraints, it.
-  let supported := sets.member it (LanguageConstraints/integerTypes constraints) in
-  let alt := adaptIntegerType constraints in
-  let forUnsupported := λit. case IntegerType it {
-        bigint _ = none,
-        int8 _ = alt IntegerType{`uint16`},
-        int16 _ = alt IntegerType{`uint32`},
-        int32 _ = alt IntegerType{`uint64`},
-        int64 _ = alt IntegerType{`bigint`},
-        uint8 _ = alt IntegerType{`int16`},
-        uint16 _ = alt IntegerType{`int32`},
-        uint32 _ = alt IntegerType{`int64`},
-        uint64 _ = alt IntegerType{`bigint`}} in
-  ifElse supported (given it) (forUnsupported it)
+## Attempt to adapt an integer type using the given language constraints; a cycle of alternatives is an error
+term adaptIntegerType = λconstraints, it0.
+  let go := λvisited, it. ifElse
+        (sets.member it visited)
+        (left Error{
+          other = OtherError{"cyclic adaptation of an integer type: no alternative is supported"}})
+        (let `visited'` := sets.insert it visited in
+        let supported := sets.member
+            it
+            (LanguageConstraints/integerTypes
+              constraints) in
+        let alt := go `visited'` in
+        let forUnsupported := λit. case IntegerType it {
+              bigint _ = right none,
+              int8 _ = alt IntegerType{
+                  `uint16`},
+              int16 _ = alt IntegerType{
+                  `uint32`},
+              int32 _ = alt IntegerType{
+                  `uint64`},
+              int64 _ = alt IntegerType{
+                  `bigint`},
+              uint8 _ = alt IntegerType{
+                  `int16`},
+              uint16 _ = alt IntegerType{
+                  `int32`},
+              uint32 _ = alt IntegerType{
+                  `int64`},
+              uint64 _ = alt IntegerType{
+                  `bigint`}} in
+        ifElse
+          supported
+          (right (given it))
+          (forUnsupported it))
+  in go sets.empty it0
 
 ## Rewrite callback for adapting lambda domain types in a term
 term adaptLambdaDomains = λconstraints, litmap, recurse, `term`. eithers.bind
@@ -223,31 +259,38 @@ term adaptLiteral = λlt, l. case Literal l {
 ## Attempt to adapt a literal type using the given language constraints
 term adaptLiteralType = λconstraints, lt.
   let forUnsupported := λlt. case LiteralType lt {
-        binary _ = given LiteralType{`string`},
-        boolean _ = optionals.map
-            (λx. LiteralType{integer = x})
+        binary _ = right (given LiteralType{`string`}),
+        boolean _ = eithers.map
+            (λm. optionals.map
+                (λx. LiteralType{integer = x})
+                m)
             (adaptIntegerType
               constraints
               IntegerType{`int8`}),
-        decimal _ = given LiteralType{
+        decimal _ = right (given LiteralType{
             float = FloatType{
-              `float64`}},
-        float ft = optionals.map
-            (λx. LiteralType{float = x})
+              `float64`}}),
+        float ft = eithers.map
+            (λm. optionals.map
+                (λx. LiteralType{float = x})
+                m)
             (adaptFloatType constraints ft),
-        integer it = optionals.map
-            (λx. LiteralType{integer = x})
+        integer it = eithers.map
+            (λm. optionals.map
+                (λx. LiteralType{integer = x})
+                m)
             (adaptIntegerType constraints it),
-        _ = none}
-  in ifElse (literalTypeSupported constraints lt) none (forUnsupported lt)
+        _ = right none}
+  in ifElse (literalTypeSupported constraints lt) (right none) (forUnsupported lt)
 
 ## Derive a map of adapted literal types for the given language constraints
 term adaptLiteralTypesMap = λconstraints.
-  let tryType := λlt. optionals.match
+  let tryType := λlt. eithers.map
+        (λmlt. optionals.match mlt none (λlt2. given (lt, lt2)))
         (adaptLiteralType constraints lt)
-        none
-        (λlt2. given (lt, lt2))
-  in maps.fromList (optionals.givens (lists.map tryType reflect.literalTypes))
+  in eithers.map
+    (λpairs. maps.fromList (optionals.givens pairs))
+    (eithers.mapList tryType reflect.literalTypes)
 
 ## Adapt a literal value using the given language constraints
 term adaptLiteralValue = λlitmap, lt, l. optionals.match
@@ -309,27 +352,33 @@ term adaptTerm = λconstraints, litmap, cx, graph, term0.
                 `term`
                 Term{
                   literal = adaptLiteralValue litmap lt l})),
-            _ = right (given `term`)}, forUnsupported := λ`term`.
+            _ = right (given `term`)}, forUnsupported := λvisited, `term`.
           let tryAlts := λalts. optionals.match
                 (lists.uncons alts)
                 (right none)
                 (λuc. eithers.bind
-                    (tryTerm (first uc))
+                    (tryTerm visited (first uc))
                     (λmterm. optionals.match
                         mterm
                         (tryAlts (second uc))
                         (λt. right (given t))))
           in eithers.bind
             (termAlternatives cx graph `term`)
-            (λalts0. tryAlts alts0), tryTerm := λ`term`.
-          let supportedVariant := sets.member
-              (reflect.termVariant `term`)
-              (LanguageConstraints/termVariants
-                constraints)
-          in ifElse
-            supportedVariant
-            (forSupported `term`)
-            (forUnsupported `term`)
+            (λalts0. tryAlts alts0), tryTerm := λvisited, `term`. ifElse
+            (sets.member `term` visited)
+            (left Error{
+              other = OtherError{strings.concat2
+                "cyclic term alternatives for: "
+                (model.term `term`)}})
+            (let `visited'` := sets.insert `term` visited in
+            let supportedVariant := sets.member
+                (reflect.termVariant `term`)
+                (LanguageConstraints/termVariants
+                  constraints) in
+            ifElse
+              supportedVariant
+              (forSupported `term`)
+              (forUnsupported `visited'` `term`))
       in eithers.bind
         (recurse term0)
         (λterm1. case Term term1 {
@@ -345,7 +394,7 @@ term adaptTerm = λconstraints, litmap, cx, graph, term0.
                       type = atyp}}),
             typeLambda _ = right term1,
             _ = eithers.bind
-                (tryTerm term1)
+                (tryTerm sets.empty term1)
                 (λmterm. optionals.match
                     mterm
                     (left Error{
@@ -357,9 +406,10 @@ term adaptTerm = λconstraints, litmap, cx, graph, term0.
 
 ## Adapt a term using the constraints of a given language
 term adaptTermForLanguage = λlang, cx, g, `term`.
-  let constraints := Language/constraints lang in
-  let litmap := adaptLiteralTypesMap constraints in
-  adaptTerm constraints litmap cx g `term`
+  let constraints := Language/constraints lang
+  in eithers.bind
+    (adaptLiteralTypesMap constraints)
+    (λlitmap. adaptTerm constraints litmap cx g `term`)
 
 ## Adapt the types within a term signature to the given language constraints, in place. Parameter names, descriptions, and per-parameter isLazy flags, as well as type parameters, are preserved; only the parameter and result types are adapted. Unlike routing through TypeScheme (the type-only view), this retains the full TermSignature metadata, including primitive laziness flags.
 term adaptTermSignature = λconstraints, litmap, sig0.
@@ -398,39 +448,51 @@ term adaptType = λconstraints, litmap, type0.
                   `string`}})
               (λlt2. given Type{
                   literal = lt2})),
-        _ = given typ}, forUnsupported := λtyp.
-      let tryAlts := λalts. optionals.bind
+        _ = given typ}, forUnsupported := λvisited, typ.
+      let tryAlts := λalts. optionals.match
             (lists.uncons alts)
-            (λuc. optionals.match
-                (tryType (first uc))
-                (tryAlts (second uc))
-                (λt. given t)) in
+            (right none)
+            (λuc. eithers.bind
+                (tryType visited (first uc))
+                (λmtype. optionals.match
+                    mtype
+                    (tryAlts (second uc))
+                    (λt. right (given t)))) in
       let alts0 := typeAlternatives typ in
-      tryAlts alts0, tryType := λtyp.
-      let supportedVariant := sets.member
-          (reflect.typeVariant typ)
-          (LanguageConstraints/typeVariants
-            constraints)
-      in ifElse
-        supportedVariant
-        (forSupported typ)
-        (forUnsupported typ) in
+      tryAlts alts0, tryType := λvisited, typ. ifElse
+        (sets.member typ visited)
+        (left Error{
+          other = OtherError{strings.concat2
+            "cyclic type alternatives for: "
+            (model.type typ)}})
+        (let `visited'` := sets.insert typ visited in
+        let supportedVariant := sets.member
+            (reflect.typeVariant typ)
+            (LanguageConstraints/typeVariants
+              constraints) in
+        ifElse
+          supportedVariant
+          (right (forSupported typ))
+          (forUnsupported `visited'` typ)) in
   let rewrite := λrecurse, typ. eithers.bind
         (recurse typ)
-        (λtype1. optionals.match
-            (tryType type1)
-            (left Error{
-              other = OtherError{strings.concat2
-                "no alternatives for type: "
-                (model.type typ)}})
-            (λtype2. right type2)) in
+        (λtype1. eithers.bind
+            (tryType sets.empty type1)
+            (λmtype1. optionals.match
+                mtype1
+                (left Error{
+                  other = OtherError{strings.concat2
+                    "no alternatives for type: "
+                    (model.type typ)}})
+                (λtype2. right type2))) in
   rewriteTypeM rewrite type0
 
 ## Adapt a type using the constraints of a given language
 term adaptTypeForLanguage = λlang, typ.
-  let constraints := Language/constraints lang in
-  let litmap := adaptLiteralTypesMap constraints in
-  adaptType constraints litmap typ
+  let constraints := Language/constraints lang
+  in eithers.bind
+    (adaptLiteralTypesMap constraints)
+    (λlitmap. adaptType constraints litmap typ)
 
 ## Adapt a type scheme to the given language constraints, prior to inference
 term adaptTypeScheme = λconstraints, litmap, ts0.
@@ -863,41 +925,45 @@ term pushTypeAppsInward = λ`term`.
   in go `term`
 
 ## Given a schema graph along with language constraints and a designated list of element names, adapt the graph to the language constraints, then return a corresponding type definition for each element name.
-term schemaGraphToDefinitions = λconstraints, graph, nameLists, cx.
-  let litmap := adaptLiteralTypesMap constraints
-  in eithers.bind
-    (eithers.bimap
-      (λe. Error{decoding = e})
-      (λx. x)
-      (graphAsTypes graph (graphToBindings graph)))
-    (λtmap0. eithers.bind
-        (adaptGraphSchema constraints litmap tmap0)
-        (λtmap1.
-          let toDef := λpair. TypeDefinition{
-                name = first pair,
-                body = TypeScheme{
-                  variables = [],
-                  body = second pair,
-                  constraints = maps.empty}}
-          in right (
-            tmap1,
-            lists.map
-              (λnames. lists.map toDef (optionals.mapOptional (λn. optionals.map (λt. (n, t)) (maps.lookup n tmap1)) names))
-              nameLists)))
+term schemaGraphToDefinitions = λconstraints, graph, nameLists, cx. eithers.bind
+    (adaptLiteralTypesMap constraints)
+    (λlitmap. eithers.bind
+        (eithers.bimap
+          (λe. Error{decoding = e})
+          (λx. x)
+          (graphAsTypes graph (graphToBindings graph)))
+        (λtmap0. eithers.bind
+            (adaptGraphSchema
+              constraints
+              litmap
+              tmap0)
+            (λtmap1.
+              let toDef := λpair. TypeDefinition{
+                    name = first pair,
+                    body = TypeScheme{
+                      variables = [],
+                      body = second pair,
+                      constraints = maps.empty}}
+              in right (
+                tmap1,
+                lists.map
+                  (λnames. lists.map toDef (optionals.mapOptional (λn. optionals.map (λt. (n, t)) (maps.lookup n tmap1)) names))
+                  nameLists))))
 
 ## Given a target language and a source type, produce an adapter which rewrites the type and its terms according to the language's constraints. The encode direction adapts terms; the decode direction is identity.
 term simpleLanguageAdapter = λlang, cx, g, typ.
-  let constraints := Language/constraints lang in
-  let litmap := adaptLiteralTypesMap constraints in
-  eithers.bind
-    (adaptType constraints litmap typ)
-    (λadaptedType. right Adapter{
-        isLossy = false,
-        source = typ,
-        target = adaptedType,
-        coder = Coder{
-          encode = λ`term`. adaptTerm constraints litmap cx g `term`,
-          decode = λ`term`. right `term`}})
+  let constraints := Language/constraints lang
+  in eithers.bind
+    (adaptLiteralTypesMap constraints)
+    (λlitmap. eithers.bind
+        (adaptType constraints litmap typ)
+        (λadaptedType. right Adapter{
+            isLossy = false,
+            source = typ,
+            target = adaptedType,
+            coder = Coder{
+              encode = λ`term`. adaptTerm constraints litmap cx g `term`,
+              decode = λ`term`. right `term`}}))
 
 ## Find a list of alternatives for a given term, if any
 term termAlternatives = λcx, graph, `term`. case Term `term` {

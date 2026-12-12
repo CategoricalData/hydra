@@ -15,6 +15,7 @@ import hydra.core.lib.maps as maps
 import hydra.core.lib.math
 import hydra.core.lib.optionals as optionals
 import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
 import hydra.core.lib.strings as strings
 import hydra.core.model
 import hydra.core.names
@@ -56,34 +57,43 @@ term fieldTypeMap = λfields.
   let toPair := λf. (FieldType/name f, FieldType/type f)
   in maps.fromList (lists.map toPair fields)
 
-## Get field types from a record or union type (Either version)
-term fieldTypes = λcx, graph, t.
+## Get field types from a record or union type (Either version); a cycle of type-variable references is an error
+term fieldTypes = λcx, graph, t0.
   let toMap := λfields. maps.fromList
-        (lists.map (λft. (FieldType/name ft, FieldType/type ft)) fields)
-  in case Type (deannotateType t) {
-    forall ft = fieldTypes cx graph (ForallType/body ft),
-    record rt = right (toMap rt),
-    union rt = right (toMap rt),
-    variable name = optionals.match
-        (maps.lookup name (Graph/schemaTypes graph))
-        (eithers.bind
-          (requireBinding graph name)
-          (λel. eithers.bind
-              (eithers.bimap
-                (λ`_e`. Error{
-                    resolution = ResolutionError{
-                      unexpectedShape = UnexpectedShapeError{
-                        expected = "type",
-                        actual = DecodingError/ `_e`}}})
-                (λ`_a`. `_a`)
-                (model.type graph (Binding/term el)))
-              (λdecodedType. fieldTypes cx graph decodedType)))
-        (λts. fieldTypes cx graph (TypeScheme/body ts)),
-    _ = left Error{
-        resolution = ResolutionError{
-          unexpectedShape = UnexpectedShapeError{
-            expected = "record or union type",
-            actual = `type` t}}}}
+        (lists.map (λft. (FieldType/name ft, FieldType/type ft)) fields) in
+  let go := λvisited, t. case Type (deannotateType t) {
+        forall ft = go visited (ForallType/body ft),
+        record rt = right (toMap rt),
+        union rt = right (toMap rt),
+        variable name = ifElse
+            (sets.member name visited)
+            (left Error{
+              resolution = ResolutionError{
+                other = OtherResolutionError{strings.concat2
+                  "cyclic reference through "
+                  (Name/ name)}}})
+            (let `visited'` := sets.insert name visited
+            in optionals.match
+              (maps.lookup name (Graph/schemaTypes graph))
+              (eithers.bind
+                (requireBinding graph name)
+                (λel. eithers.bind
+                    (eithers.bimap
+                      (λ`_e`. Error{
+                          resolution = ResolutionError{
+                            unexpectedShape = UnexpectedShapeError{
+                              expected = "type",
+                              actual = DecodingError/ `_e`}}})
+                      (λ`_a`. `_a`)
+                      (model.type graph (Binding/term el)))
+                    (λdecodedType. go `visited'` decodedType)))
+              (λts. go `visited'` (TypeScheme/body ts))),
+        _ = left Error{
+            resolution = ResolutionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = "record or union type",
+                actual = `type` t}}}} in
+  go sets.empty t0
 
 ## Find a field type by name in a list of field types
 term findFieldType = λcx, fname, fields.
