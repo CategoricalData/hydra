@@ -12,13 +12,13 @@ Both text primitives are pure: file and other byte-oriented I/O is performed sep
 
 Decode a sequence of bytes as UTF-8 text.
 
-`decodeUtf8(bytes: binary) → either<string, string>`
+`decodeUtf8(bytes: binary) → either string string`
 
 **Parameters**
 
 - `bytes` (`binary`): the byte sequence to decode as UTF-8
 
-**Returns** `either<string, string>`
+**Returns** `either string string`
 
 *Since: 0.17.*
 

@@ -16,14 +16,14 @@ effect<t> is total: a leaf effect always completes and yields a value (for hydra
 
 Applicative apply for effects.
 
-`∀x, y.apply(ef: effect<x → y>, ex: effect<x>) → effect<y>`
+`∀x, y.apply(ef: effect (x → y), ex: effect x) → effect y`
 
 **Parameters**
 
-- `ef` (`effect<x → y>`): the effect producing the function to apply
-- `ex` (`effect<x>`): the effect producing the argument
+- `ef` (`effect (x → y)`): the effect producing the function to apply
+- `ex` (`effect x`): the effect producing the argument
 
-**Returns** `effect<y>`
+**Returns** `effect y`
 
 *Since: 0.17.*
 
@@ -35,14 +35,14 @@ apply(ef, ex) describes an effectful computation which first interprets ef to pr
 
 Sequence two effectful computations.
 
-`∀x, y.bind(e: effect<x>, f: x → effect<y>) → effect<y>`
+`∀x, y.bind(e: effect x, f: x → effect y) → effect y`
 
 **Parameters**
 
-- `e` (`effect<x>`): the effect to interpret first
-- `f` (`x → effect<y>`): the function producing the next effect from e's result
+- `e` (`effect x`): the effect to interpret first
+- `f` (`x → effect y`): the function producing the next effect from e's result
 
-**Returns** `effect<y>`
+**Returns** `effect y`
 
 *Since: 0.17.*
 
@@ -58,15 +58,15 @@ Host interpreters provide the operational meaning; Hydra uses the type effect<t>
 
 Kleisli composition for effects.
 
-`∀x, y, z.compose(f: x → effect<y>, g: y → effect<z>, x: x) → effect<z>`
+`∀x, y, z.compose(f: x → effect y, g: y → effect z, x: x) → effect z`
 
 **Parameters**
 
-- `f` (`x → effect<y>`): the first effect-returning function
-- `g` (`y → effect<z>`): the second effect-returning function
+- `f` (`x → effect y`): the first effect-returning function
+- `g` (`y → effect z`): the second effect-returning function
 - `x` (`x`): the input to the composed computation
 
-**Returns** `effect<z>`
+**Returns** `effect z`
 
 *Since: 0.17.*
 
@@ -78,15 +78,15 @@ compose(f, g, x) describes an effectful computation equivalent to bind(f(x), g).
 
 Left-fold over a list with an effect-returning function.
 
-`∀x, y.foldList(f: x → y → effect<x>, acc0: x, xs: list<y>) → effect<x>`
+`∀x, y.foldList(f: x → y → effect x, acc0: x, xs: list y) → effect x`
 
 **Parameters**
 
-- `f` (`x → y → effect<x>`): the effect-returning combining function
+- `f` (`x → y → effect x`): the effect-returning combining function
 - `acc0` (`x`): the initial accumulator value
-- `xs` (`list<y>`): the list to fold over
+- `xs` (`list y`): the list to fold over
 
-**Returns** `effect<x>`
+**Returns** `effect x`
 
 *Since: 0.17.6.*
 
@@ -102,14 +102,14 @@ Renamed from hydra.lib.effects.foldl.
 
 Map a pure function over the result of an effect.
 
-`∀x, y.map(f: x → y, e: effect<x>) → effect<y>`
+`∀x, y.map(f: x → y, e: effect x) → effect y`
 
 **Parameters**
 
 - `f` (`x → y`): the pure function to apply to the effect's result
-- `e` (`effect<x>`): the effect to interpret
+- `e` (`effect x`): the effect to interpret
 
-**Returns** `effect<y>`
+**Returns** `effect y`
 
 *Since: 0.17.*
 
@@ -123,14 +123,14 @@ Equivalent to bind(e, \x -> pure(f x)).
 
 Map an effect-returning function over a list.
 
-`∀x, y.mapList(f: x → effect<y>, xs: list<x>) → effect<list<y>>`
+`∀x, y.mapList(f: x → effect y, xs: list x) → effect (list y)`
 
 **Parameters**
 
-- `f` (`x → effect<y>`): the effect-returning function to apply to each element
-- `xs` (`list<x>`): the list to map over
+- `f` (`x → effect y`): the effect-returning function to apply to each element
+- `xs` (`list x`): the list to map over
 
-**Returns** `effect<list<y>>`
+**Returns** `effect (list y)`
 
 *Since: 0.17.*
 
@@ -144,14 +144,14 @@ mapList(f, xs) describes an effectful computation which applies f to each elemen
 
 Map an effect-returning function over an optional.
 
-`∀x, y.mapOptional(f: x → effect<y>, m: optional<x>) → effect<optional<y>>`
+`∀x, y.mapOptional(f: x → effect y, m: optional x) → effect (optional y)`
 
 **Parameters**
 
-- `f` (`x → effect<y>`): the effect-returning function to apply to the contained value
-- `m` (`optional<x>`): the optional to map over
+- `f` (`x → effect y`): the effect-returning function to apply to the contained value
+- `m` (`optional x`): the optional to map over
 
-**Returns** `effect<optional<y>>`
+**Returns** `effect (optional y)`
 
 *Since: 0.17.*
 
@@ -165,13 +165,13 @@ mapOptional(f, m) describes an effectful computation which returns none when m i
 
 Lift a pure value into an effect.
 
-`∀x.pure(x: x) → effect<x>`
+`∀x.pure(x: x) → effect x`
 
 **Parameters**
 
 - `x` (`x`): the pure value to lift into an effect
 
-**Returns** `effect<x>`
+**Returns** `effect x`
 
 *Since: 0.17.*
 

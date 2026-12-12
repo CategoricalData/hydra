@@ -10,13 +10,13 @@ Every primitive in this module is effectful: it describes a computation against 
 
 Run a program to completion and capture its result.
 
-`execute(command: hydra.core.system.Command) → effect<either<hydra.core.error.system.SystemError, hydra.core.system.ProcessResult>>`
+`execute(command: hydra.core.system.Command) → effect (either hydra.core.error.system.SystemError hydra.core.system.ProcessResult)`
 
 **Parameters**
 
 - `command` (`hydra.core.system.Command`): the program and arguments to run
 
-**Returns** `effect<either<hydra.core.error.system.SystemError, hydra.core.system.ProcessResult>>`
+**Returns** `effect (either hydra.core.error.system.SystemError hydra.core.system.ProcessResult)`
 
 *Since: 0.17.*
 
@@ -36,13 +36,13 @@ execute(command) describes an effectful computation which runs the program descr
 
 Terminate the current process with a status code.
 
-`exit(code: hydra.core.system.StatusCode) → effect<unit>`
+`exit(code: hydra.core.system.StatusCode) → effect unit`
 
 **Parameters**
 
 - `code` (`hydra.core.system.StatusCode`): the status code to terminate the process with
 
-**Returns** `effect<unit>`
+**Returns** `effect unit`
 
 *Since: 0.17.*
 
@@ -52,7 +52,7 @@ exit(code) describes an effectful computation which terminates the current proce
 
 Get the full set of environment variables.
 
-`getEnvironment : effect<map<hydra.core.system.EnvironmentVariable, string>>`
+`getEnvironment : effect (map hydra.core.system.EnvironmentVariable string)`
 
 *Since: 0.17.*
 
@@ -64,13 +64,13 @@ getEnvironment describes an effectful computation which returns the entire envir
 
 Look up a single environment variable by name.
 
-`getEnvironmentVariable(name: hydra.core.system.EnvironmentVariable) → effect<optional<string>>`
+`getEnvironmentVariable(name: hydra.core.system.EnvironmentVariable) → effect (optional string)`
 
 **Parameters**
 
 - `name` (`hydra.core.system.EnvironmentVariable`): the name of the environment variable to look up
 
-**Returns** `effect<optional<string>>`
+**Returns** `effect (optional string)`
 
 *Since: 0.17.*
 
@@ -82,7 +82,7 @@ getEnvironmentVariable(name) describes an effectful computation which returns th
 
 Get the current wall-clock time.
 
-`getTime : effect<hydra.core.time.Timespec>`
+`getTime : effect hydra.core.time.Timespec`
 
 *Since: 0.17.*
 
@@ -98,7 +98,7 @@ getTime describes an effectful computation which returns the current wall-clock 
 
 Get the current working directory.
 
-`getWorkingDirectory : effect<either<hydra.core.error.system.SystemError, hydra.core.file.FilePath>>`
+`getWorkingDirectory : effect (either hydra.core.error.system.SystemError hydra.core.file.FilePath)`
 
 *Since: 0.17.*
 
@@ -110,7 +110,7 @@ getWorkingDirectory describes an effectful computation which returns the absolut
 
 Read the complete contents of standard input as raw bytes.
 
-`readStdin : effect<either<hydra.core.error.system.SystemError, binary>>`
+`readStdin : effect (either hydra.core.error.system.SystemError binary)`
 
 *Since: 0.17.6.*
 
@@ -120,13 +120,13 @@ readStdin describes an effectful computation which reads standard input (POSIX f
 
 Write raw bytes to standard error.
 
-`writeStderr(bytes: binary) → effect<either<hydra.core.error.system.SystemError, unit>>`
+`writeStderr(bytes: binary) → effect (either hydra.core.error.system.SystemError unit)`
 
 **Parameters**
 
 - `bytes` (`binary`): the raw bytes to write to standard error
 
-**Returns** `effect<either<hydra.core.error.system.SystemError, unit>>`
+**Returns** `effect (either hydra.core.error.system.SystemError unit)`
 
 *Since: 0.17.6.*
 
@@ -136,13 +136,13 @@ writeStderr(bytes) describes an effectful computation which writes bytes to stan
 
 Write raw bytes to standard output.
 
-`writeStdout(bytes: binary) → effect<either<hydra.core.error.system.SystemError, unit>>`
+`writeStdout(bytes: binary) → effect (either hydra.core.error.system.SystemError unit)`
 
 **Parameters**
 
 - `bytes` (`binary`): the raw bytes to write to standard output
 
-**Returns** `effect<either<hydra.core.error.system.SystemError, unit>>`
+**Returns** `effect (either hydra.core.error.system.SystemError unit)`
 
 *Since: 0.17.6.*
 

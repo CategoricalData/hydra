@@ -14,11 +14,11 @@ Only range remains int32-typed.
 
 Numeric absolute value.
 
-`∀x.(numeric x) ⇒ abs(arg0: x) → x`
+`∀x.(numeric x) ⇒ abs(x: x) → x`
 
 **Parameters**
 
-- `arg0` (`x`)
+- `x` (`x`): the value whose magnitude is computed
 
 **Returns** `x`
 
@@ -86,12 +86,12 @@ Corresponds to the IEEE 754 ੹.2 acosh operation and to Haskell's acosh :: Doub
 
 Numeric addition.
 
-`∀x.(numeric x) ⇒ add(arg0: x, arg1: x) → x`
+`∀x.(numeric x) ⇒ add(x: x, y: x) → x`
 
 **Parameters**
 
-- `arg0` (`x`)
-- `arg1` (`x`)
+- `x` (`x`): the first addend
+- `y` (`x`): the second addend
 
 **Returns** `x`
 
@@ -321,14 +321,14 @@ Corresponds to the IEEE 754 ੹.2 cosh operation and to Haskell's cosh :: Double
 
 Integral division, or none if dividing by zero.
 
-`∀x.(integral x) ⇒ div(x: x, y: x) → optional<x>`
+`∀x.(integral x) ⇒ div(x: x, y: x) → optional x`
 
 **Parameters**
 
 - `x` (`x`): the dividend
 - `y` (`x`): the divisor
 
-**Returns** `optional<x>`
+**Returns** `optional x`
 
 *Since: 0.17.6.*
 
@@ -352,12 +352,12 @@ Renamed from hydra.lib.math.maybeDiv.
 
 Floating-point division.
 
-`∀x.(fractional x) ⇒ divide(arg0: x, arg1: x) → x`
+`∀x.(fractional x) ⇒ divide(x: x, y: x) → x`
 
 **Parameters**
 
-- `arg0` (`x`)
-- `arg1` (`x`)
+- `x` (`x`): the dividend
+- `y` (`x`): the divisor
 
 **Returns** `x`
 
@@ -512,14 +512,14 @@ Corresponds to Haskell's logBase :: Double -> Double -> Double.
 
 Integral modulus, or none if dividing by zero.
 
-`∀x.(integral x) ⇒ mod(x: x, y: x) → optional<x>`
+`∀x.(integral x) ⇒ mod(x: x, y: x) → optional x`
 
 **Parameters**
 
 - `x` (`x`): the dividend
 - `y` (`x`): the divisor
 
-**Returns** `optional<x>`
+**Returns** `optional x`
 
 *Since: 0.17.6.*
 
@@ -541,12 +541,12 @@ Renamed from hydra.lib.math.maybeMod.
 
 Numeric multiplication.
 
-`∀x.(numeric x) ⇒ mul(arg0: x, arg1: x) → x`
+`∀x.(numeric x) ⇒ mul(x: x, y: x) → x`
 
 **Parameters**
 
-- `arg0` (`x`)
-- `arg1` (`x`)
+- `x` (`x`): the first factor
+- `y` (`x`): the second factor
 
 **Returns** `x`
 
@@ -593,11 +593,11 @@ Deprecated since 0.18. Use: hydra.core.lib.math.mul.
 
 Numeric negation.
 
-`∀x.(numeric x) ⇒ negate(arg0: x) → x`
+`∀x.(numeric x) ⇒ negate(x: x) → x`
 
 **Parameters**
 
-- `arg0` (`x`)
+- `x` (`x`): the value to negate
 
 **Returns** `x`
 
@@ -702,14 +702,14 @@ Corresponds to Haskell's (**) :: Double -> Double -> Double.
 
 Construct the half-open integer range from the first argument up to (but excluding) the second.
 
-`range(a: int32, b: int32) → list<int32>`
+`range(a: int32, b: int32) → list int32`
 
 **Parameters**
 
 - `a` (`int32`): the inclusive lower bound of the range
 - `b` (`int32`): the exclusive upper bound of the range
 
-**Returns** `list<int32>`
+**Returns** `list int32`
 
 *Since: 0.15.*
 
@@ -725,14 +725,14 @@ Does not directly correspond to Haskell's enumFromTo :: Int32 -> Int32 -> [Int32
 
 Integral remainder, or none if dividing by zero.
 
-`∀x.(integral x) ⇒ rem(x: x, y: x) → optional<x>`
+`∀x.(integral x) ⇒ rem(x: x, y: x) → optional x`
 
 **Parameters**
 
 - `x` (`x`): the dividend
 - `y` (`x`): the divisor
 
-**Returns** `optional<x>`
+**Returns** `optional x`
 
 *Since: 0.17.6.*
 
@@ -830,11 +830,11 @@ Negative n is supported in principle (rounding to powers of ten above 1); host i
 
 Numeric sign.
 
-`∀x.(numeric x) ⇒ signum(arg0: x) → x`
+`∀x.(numeric x) ⇒ signum(x: x) → x`
 
 **Parameters**
 
-- `arg0` (`x`)
+- `x` (`x`): the value whose sign is computed
 
 **Returns** `x`
 
@@ -924,12 +924,12 @@ Corresponds to the IEEE 754 ੵ.4.1 squareRoot operation and to Haskell's sqrt :
 
 Numeric subtraction.
 
-`∀x.(numeric x) ⇒ sub(arg0: x, arg1: x) → x`
+`∀x.(numeric x) ⇒ sub(x: x, y: x) → x`
 
 **Parameters**
 
-- `arg0` (`x`)
-- `arg1` (`x`)
+- `x` (`x`): the minuend
+- `y` (`x`): the subtrahend
 
 **Returns** `x`
 

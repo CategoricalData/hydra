@@ -42,7 +42,7 @@ A mapping from module names to values of type n, with a focus on one module name
 
 `forall n. record{
   focus: (hydra.core.packaging.ModuleName, n),
-  mapping: map<hydra.core.packaging.ModuleName, n>}`
+  mapping: map hydra.core.packaging.ModuleName n}`
 
 ## Precision
 
@@ -62,10 +62,10 @@ Numeric precision: arbitrary precision, or precision to a specified number of bi
 A qualified name consisting of an optional module name together with a mandatory local name
 
 `record{
-  moduleName: optional<hydra.core.packaging.ModuleName>,
+  moduleName: optional hydra.core.packaging.ModuleName,
   local: string}`
 
 **Fields**
 
-- `moduleName` (`optional<hydra.core.packaging.ModuleName>`): The optional module name
+- `moduleName` (`optional hydra.core.packaging.ModuleName`): The optional module name
 - `local` (`string`): The local name

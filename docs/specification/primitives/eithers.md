@@ -14,14 +14,14 @@ The fundamental eliminator is cases; every other primitive in this module can be
 
 Applicative apply for either: combine a function under either and an argument under either.
 
-`∀x, y, z.apply(ef: either<x, y → z>, ex: either<x, y>) → either<x, z>`
+`∀x, y, z.apply(ef: either x (y → z), ex: either x y) → either x z`
 
 **Parameters**
 
-- `ef` (`either<x, y → z>`): the either containing the function to apply
-- `ex` (`either<x, y>`): the either containing the argument
+- `ef` (`either x (y → z)`): the either containing the function to apply
+- `ex` (`either x y`): the either containing the argument
 
-**Returns** `either<x, z>`
+**Returns** `either x z`
 
 *Since: 0.17.6.*
 
@@ -37,15 +37,15 @@ Total. Corresponds to Haskell's (<*>) :: Either a (b -> c) -> Either a b -> Eith
 
 Map over both sides of an either value.
 
-`∀x, y, z, w.bimap(f: x → z, g: y → w, e: either<x, y>) → either<z, w>`
+`∀x, y, z, w.bimap(f: x → z, g: y → w, e: either x y) → either z w`
 
 **Parameters**
 
 - `f` (`x → z`): the function to apply to a Left value
 - `g` (`y → w`): the function to apply to a Right value
-- `e` (`either<x, y>`): the either value to map over
+- `e` (`either x y`): the either value to map over
 
-**Returns** `either<z, w>`
+**Returns** `either z w`
 
 *Since: 0.15.*
 
@@ -59,14 +59,14 @@ Total. Corresponds to Haskell's Data.Bifunctor.bimap :: (a -> c) -> (b -> d) -> 
 
 Bind (flatMap) for either: if Right, apply the function; if Left, return unchanged.
 
-`∀x, y, z.bind(e: either<x, y>, f: y → either<x, z>) → either<x, z>`
+`∀x, y, z.bind(e: either x y, f: y → either x z) → either x z`
 
 **Parameters**
 
-- `e` (`either<x, y>`): the either value to bind
-- `f` (`y → either<x, z>`): the function to apply to a Right value
+- `e` (`either x y`): the either value to bind
+- `f` (`y → either x z`): the function to apply to a Right value
 
-**Returns** `either<x, z>`
+**Returns** `either x z`
 
 *Since: 0.15.*
 
@@ -82,15 +82,15 @@ Total. Corresponds to Haskell's (>>=) :: Either a b -> (b -> Either a c) -> Eith
 
 Kleisli composition for either.
 
-`∀x, y, z, w.compose(f: x → either<w, y>, g: y → either<w, z>, x: x) → either<w, z>`
+`∀x, y, z, w.compose(f: x → either w y, g: y → either w z, x: x) → either w z`
 
 **Parameters**
 
-- `f` (`x → either<w, y>`): the first Kleisli arrow to apply
-- `g` (`y → either<w, z>`): the second Kleisli arrow to apply
+- `f` (`x → either w y`): the first Kleisli arrow to apply
+- `g` (`y → either w z`): the second Kleisli arrow to apply
 - `x` (`x`): the input value
 
-**Returns** `either<w, z>`
+**Returns** `either w z`
 
 *Since: 0.17.6.*
 
@@ -104,13 +104,13 @@ Total. Corresponds to Kleisli composition (>=>) specialised to Either with a fix
 
 Eliminate an either value by applying one of two functions.
 
-`∀x, y, z.either(f: x → z, g: y → z, e: either<x, y>) → z`
+`∀x, y, z.either(f: x → z, g: y → z, e: either x y) → z`
 
 **Parameters**
 
 - `f` (`x → z`): the function to apply to a Left value
 - `g` (`y → z`): the function to apply to a Right value
-- `e` (`either<x, y>`): the either value to eliminate
+- `e` (`either x y`): the either value to eliminate
 
 **Returns** `z`
 
@@ -132,15 +132,15 @@ Note that the argument order also changed in the replacement: cases takes the sc
 
 Left-fold over a list with an Either-returning function, short-circuiting on Left.
 
-`∀x, y, z.foldList(f: x → y → either<z, x>, acc0: x, xs: list<y>) → either<z, x>`
+`∀x, y, z.foldList(f: x → y → either z x, acc0: x, xs: list y) → either z x`
 
 **Parameters**
 
-- `f` (`x → y → either<z, x>`): the Either-returning folding function
+- `f` (`x → y → either z x`): the Either-returning folding function
 - `acc0` (`x`): the initial accumulator value
-- `xs` (`list<y>`): the list to fold over
+- `xs` (`list y`): the list to fold over
 
-**Returns** `either<z, x>`
+**Returns** `either z x`
 
 *Since: 0.17.6.*
 
@@ -156,11 +156,11 @@ Renamed from hydra.lib.eithers.foldl, to distinguish the monadic fold from the p
 
 Check whether an either is a Left value.
 
-`∀x, y.isLeft(e: either<x, y>) → boolean`
+`∀x, y.isLeft(e: either x y) → boolean`
 
 **Parameters**
 
-- `e` (`either<x, y>`): the either value to test
+- `e` (`either x y`): the either value to test
 
 **Returns** `boolean`
 
@@ -176,11 +176,11 @@ Total. Corresponds to Haskell's Data.Either.isLeft :: Either a b -> Bool.
 
 Check whether an either is a Right value.
 
-`∀x, y.isRight(e: either<x, y>) → boolean`
+`∀x, y.isRight(e: either x y) → boolean`
 
 **Parameters**
 
-- `e` (`either<x, y>`): the either value to test
+- `e` (`either x y`): the either value to test
 
 **Returns** `boolean`
 
@@ -196,13 +196,13 @@ Total. Corresponds to Haskell's Data.Either.isRight :: Either a b -> Bool.
 
 Construct a left (error/exceptional) either value.
 
-`∀x, y.left(x: x) → either<x, y>`
+`∀x, y.left(x: x) → either x y`
 
 **Parameters**
 
 - `x` (`x`): the value to wrap as a Left
 
-**Returns** `either<x, y>`
+**Returns** `either x y`
 
 *Since: 0.17.6.*
 
@@ -216,13 +216,13 @@ Total. Corresponds to Haskell's Left :: a -> Either a b.
 
 Extract all Left values from a list of either values.
 
-`∀x, y.lefts(xs: list<either<x, y>>) → list<x>`
+`∀x, y.lefts(xs: list (either x y)) → list x`
 
 **Parameters**
 
-- `xs` (`list<either<x, y>>`): the list of either values to extract Lefts from
+- `xs` (`list (either x y)`): the list of either values to extract Lefts from
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.15.*
 
@@ -236,14 +236,14 @@ Total. Corresponds to Haskell's Data.Either.lefts :: [Either a b] -> [a].
 
 Map a function over the Right side of an either (standard functor map).
 
-`∀x, y, z.map(f: x → y, e: either<z, x>) → either<z, y>`
+`∀x, y, z.map(f: x → y, e: either z x) → either z y`
 
 **Parameters**
 
 - `f` (`x → y`): the function to apply to a Right value
-- `e` (`either<z, x>`): the either value to map over
+- `e` (`either z x`): the either value to map over
 
-**Returns** `either<z, y>`
+**Returns** `either z y`
 
 *Since: 0.15.*
 
@@ -259,14 +259,14 @@ Total. Corresponds to Haskell's fmap :: (a -> b) -> Either e a -> Either e b.
 
 Map a function returning either over a list, collecting results or short-circuiting on Left.
 
-`∀x, y, z.mapList(f: x → either<z, y>, xs: list<x>) → either<z, list<y>>`
+`∀x, y, z.mapList(f: x → either z y, xs: list x) → either z (list y)`
 
 **Parameters**
 
-- `f` (`x → either<z, y>`): the either-returning function to apply to each element
-- `xs` (`list<x>`): the list to map over
+- `f` (`x → either z y`): the either-returning function to apply to each element
+- `xs` (`list x`): the list to map over
 
-**Returns** `either<z, list<y>>`
+**Returns** `either z (list y)`
 
 *Since: 0.15.*
 
@@ -280,14 +280,14 @@ Total. Corresponds to Haskell's traverse :: (a -> Either e b) -> [a] -> Either e
 
 Map a function returning either over an optional, or return Right none if none.
 
-`∀x, y, z.mapOptional(f: x → either<z, y>, m: optional<x>) → either<z, optional<y>>`
+`∀x, y, z.mapOptional(f: x → either z y, m: optional x) → either z (optional y)`
 
 **Parameters**
 
-- `f` (`x → either<z, y>`): the either-returning function to apply to the contained value
-- `m` (`optional<x>`): the optional to map over
+- `f` (`x → either z y`): the either-returning function to apply to the contained value
+- `m` (`optional x`): the optional to map over
 
-**Returns** `either<z, optional<y>>`
+**Returns** `either z (optional y)`
 
 *Since: 0.15.*
 
@@ -301,14 +301,14 @@ Total. Corresponds to Haskell's traverse :: (a -> Either e b) -> Maybe a -> Eith
 
 Map a function returning either over a set, collecting results or short-circuiting on Left.
 
-`∀x, y, z.(ordering x, ordering y) ⇒ mapSet(f: x → either<z, y>, s: set<x>) → either<z, set<y>>`
+`∀x, y, z.(ordering x, ordering y) ⇒ mapSet(f: x → either z y, s: set x) → either z (set y)`
 
 **Parameters**
 
-- `f` (`x → either<z, y>`): the either-returning function to apply to each element
-- `s` (`set<x>`): the set to map over
+- `f` (`x → either z y`): the either-returning function to apply to each element
+- `s` (`set x`): the set to map over
 
-**Returns** `either<z, set<y>>`
+**Returns** `either z (set y)`
 
 *Since: 0.15.*
 
@@ -324,13 +324,13 @@ Total. Corresponds to Haskell's traverse-style operation specialised to Set.
 
 Partition a list of either values into lefts and rights.
 
-`∀x, y.partition(xs: list<either<x, y>>) → (list<x>, list<y>)`
+`∀x, y.partition(xs: list (either x y)) → (list x, list y)`
 
 **Parameters**
 
-- `xs` (`list<either<x, y>>`): the list of either values to partition
+- `xs` (`list (either x y)`): the list of either values to partition
 
-**Returns** `(list<x>, list<y>)`
+**Returns** `(list x, list y)`
 
 *Since: 0.17.6.*
 
@@ -346,13 +346,13 @@ Renamed from hydra.lib.eithers.partitionEithers.
 
 Construct a right (success/normal) either value.
 
-`∀x, y.right(x: y) → either<x, y>`
+`∀x, y.right(x: y) → either x y`
 
 **Parameters**
 
 - `x` (`y`): the value to wrap as a Right
 
-**Returns** `either<x, y>`
+**Returns** `either x y`
 
 *Since: 0.17.6.*
 
@@ -366,13 +366,13 @@ Total. Corresponds to Haskell's Right :: b -> Either a b.
 
 Extract all Right values from a list of either values.
 
-`∀x, y.rights(xs: list<either<x, y>>) → list<y>`
+`∀x, y.rights(xs: list (either x y)) → list y`
 
 **Parameters**
 
-- `xs` (`list<either<x, y>>`): the list of either values to extract Rights from
+- `xs` (`list (either x y)`): the list of either values to extract Rights from
 
-**Returns** `list<y>`
+**Returns** `list y`
 
 *Since: 0.15.*
 

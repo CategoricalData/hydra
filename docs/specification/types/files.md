@@ -6,13 +6,13 @@
 
 A file extension (without the dot), e.g. "json" or "py"
 
-`wrap(string)`
+`wrap string`
 
 ## FilePath
 
 A host file-system path; a POSIX "pathname" (XBD section 3.254), i.e. a string used to identify a file. Named FilePath rather than Pathname so that the kernel type is self-describing and distinct from Hydra's other notions of paths
 
-`wrap(string)`
+`wrap string`
 
 ## FileStatus
 
@@ -22,16 +22,16 @@ Metadata about a file, based on the POSIX struct stat. Only the portable, cross-
   fileType: hydra.core.file.FileType,
   size: int64,
   modificationTime: hydra.core.time.Timespec,
-  accessTime: optional<hydra.core.time.Timespec>,
-  statusChangeTime: optional<hydra.core.time.Timespec>}`
+  accessTime: optional hydra.core.time.Timespec,
+  statusChangeTime: optional hydra.core.time.Timespec}`
 
 **Fields**
 
 - `fileType` (`hydra.core.file.FileType`): st_mode (file type bits) / the type of the file
 - `size` (`int64`): st_size / the size of the file in bytes. Well-defined for regular files and symbolic links; implementation-defined for other file types
 - `modificationTime` (`hydra.core.time.Timespec`): st_mtim / the time of last data modification
-- `accessTime` (`optional<hydra.core.time.Timespec>`): st_atim / the time of last data access, if available. Optional, as it is unreliable or untracked on some filesystems and platforms (e.g. noatime mounts)
-- `statusChangeTime` (`optional<hydra.core.time.Timespec>`): st_ctim / the time of last file status change, if available. Optional, as this POSIX-specific notion does not map onto all platforms
+- `accessTime` (`optional hydra.core.time.Timespec`): st_atim / the time of last data access, if available. Optional, as it is unreliable or untracked on some filesystems and platforms (e.g. noatime mounts)
+- `statusChangeTime` (`optional hydra.core.time.Timespec`): st_ctim / the time of last file status change, if available. Optional, as this POSIX-specific notion does not map onto all platforms
 
 ## FileType
 

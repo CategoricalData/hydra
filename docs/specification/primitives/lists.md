@@ -12,14 +12,14 @@ The bare foldl and foldr are the plain, non-monadic folds.
 
 Apply a list of functions to a list of values (applicative style).
 
-`∀x, y.apply(fs: list<x → y>, xs: list<x>) → list<y>`
+`∀x, y.apply(fs: list (x → y), xs: list x) → list y`
 
 **Parameters**
 
-- `fs` (`list<x → y>`): the list of functions to apply
-- `xs` (`list<x>`): the list of values to apply them to
+- `fs` (`list (x → y)`): the list of functions to apply
+- `xs` (`list x`): the list of values to apply them to
 
-**Returns** `list<y>`
+**Returns** `list y`
 
 *Since: 0.15.*
 
@@ -37,14 +37,14 @@ Total. Corresponds to Haskell's (<*>) :: [a -> b] -> [a] -> [b].
 
 Return the element at the given index, or none if out of bounds.
 
-`∀x.at(i: int32, xs: list<x>) → optional<x>`
+`∀x.at(i: int32, xs: list x) → optional x`
 
 **Parameters**
 
 - `i` (`int32`): the index to look up
-- `xs` (`list<x>`): the list to index into
+- `xs` (`list x`): the list to index into
 
-**Returns** `optional<x>`
+**Returns** `optional x`
 
 *Since: 0.17.6.*
 
@@ -62,14 +62,14 @@ Renamed from hydra.lib.lists.maybeAt.
 
 Apply a function that returns lists to each element and flatten the results.
 
-`∀x, y.bind(xs: list<x>, f: x → list<y>) → list<y>`
+`∀x, y.bind(xs: list x, f: x → list y) → list y`
 
 **Parameters**
 
-- `xs` (`list<x>`): the list to bind over
-- `f` (`x → list<y>`): the function returning a list for each element
+- `xs` (`list x`): the list to bind over
+- `f` (`x → list y`): the function returning a list for each element
 
-**Returns** `list<y>`
+**Returns** `list y`
 
 *Since: 0.15.*
 
@@ -85,15 +85,15 @@ Total. Corresponds to Haskell's (>>=) :: [a] -> (a -> [b]) -> [b].
 
 Compose two functions that return lists (Kleisli composition in the list monad).
 
-`∀x, y, z.compose(f: x → list<y>, g: y → list<z>, x: x) → list<z>`
+`∀x, y, z.compose(f: x → list y, g: y → list z, x: x) → list z`
 
 **Parameters**
 
-- `f` (`x → list<y>`): the first list-returning function
-- `g` (`y → list<z>`): the second list-returning function
+- `f` (`x → list y`): the first list-returning function
+- `g` (`y → list z`): the second list-returning function
 - `x` (`x`): the input value
 
-**Returns** `list<z>`
+**Returns** `list z`
 
 *Since: 0.17.6.*
 
@@ -105,13 +105,13 @@ Total. Corresponds to Kleisli composition (>=>) in the list monad.
 
 Concatenate a list of lists.
 
-`∀x.concat(xss: list<list<x>>) → list<x>`
+`∀x.concat(xss: list (list x)) → list x`
 
 **Parameters**
 
-- `xss` (`list<list<x>>`): the list of lists to concatenate
+- `xss` (`list (list x)`): the list of lists to concatenate
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.15.*
 
@@ -127,14 +127,14 @@ Total. Corresponds to Haskell's concat :: [[a]] -> [a].
 
 Concatenate two lists.
 
-`∀x.concat2(xs: list<x>, ys: list<x>) → list<x>`
+`∀x.concat2(xs: list x, ys: list x) → list x`
 
 **Parameters**
 
-- `xs` (`list<x>`): the first list
-- `ys` (`list<x>`): the list to append
+- `xs` (`list x`): the first list
+- `ys` (`list x`): the list to append
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.15.*
 
@@ -150,14 +150,14 @@ Total. Corresponds to Haskell's (++) :: [a] -> [a] -> [a].
 
 Prepend a value to a list.
 
-`∀x.cons(x: x, xs: list<x>) → list<x>`
+`∀x.cons(x: x, xs: list x) → list x`
 
 **Parameters**
 
 - `x` (`x`): the value to prepend
-- `xs` (`list<x>`): the list to prepend to
+- `xs` (`list x`): the list to prepend to
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.15.*
 
@@ -171,13 +171,13 @@ Total. Corresponds to Haskell's (:) :: a -> [a] -> [a].
 
 Remove duplicate elements from a list.
 
-`∀x.(equality x) ⇒ distinct(xs: list<x>) → list<x>`
+`∀x.(equality x) ⇒ distinct(xs: list x) → list x`
 
 **Parameters**
 
-- `xs` (`list<x>`): the list to deduplicate
+- `xs` (`list x`): the list to deduplicate
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.17.6.*
 
@@ -197,14 +197,14 @@ Renamed from hydra.lib.lists.nub.
 
 Drop the first n elements from a list.
 
-`∀x.drop(n: int32, xs: list<x>) → list<x>`
+`∀x.drop(n: int32, xs: list x) → list x`
 
 **Parameters**
 
 - `n` (`int32`): the number of elements to drop
-- `xs` (`list<x>`): the list to drop from
+- `xs` (`list x`): the list to drop from
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.15.*
 
@@ -220,14 +220,14 @@ Total. Corresponds to Haskell's drop :: Int -> [a] -> [a].
 
 Drop elements from the beginning of a list while the predicate is true.
 
-`∀x.dropWhile(p: x → boolean, xs: list<x>) → list<x>`
+`∀x.dropWhile(p: x → boolean, xs: list x) → list x`
 
 **Parameters**
 
 - `p` (`x → boolean`): the predicate to test each element
-- `xs` (`list<x>`): the list to drop from
+- `xs` (`list x`): the list to drop from
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.15.*
 
@@ -241,14 +241,14 @@ Total. Corresponds to Haskell's dropWhile :: (a -> Bool) -> [a] -> [a].
 
 Filter a list by a predicate.
 
-`∀x.filter(p: x → boolean, xs: list<x>) → list<x>`
+`∀x.filter(p: x → boolean, xs: list x) → list x`
 
 **Parameters**
 
 - `p` (`x → boolean`): the predicate to test each element
-- `xs` (`list<x>`): the list to filter
+- `xs` (`list x`): the list to filter
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.15.*
 
@@ -264,14 +264,14 @@ Total. Corresponds to Haskell's filter :: (a -> Bool) -> [a] -> [a].
 
 Find the first element matching a predicate.
 
-`∀x.find(p: x → boolean, xs: list<x>) → optional<x>`
+`∀x.find(p: x → boolean, xs: list x) → optional x`
 
 **Parameters**
 
 - `p` (`x → boolean`): the predicate to test each element
-- `xs` (`list<x>`): the list to search
+- `xs` (`list x`): the list to search
 
-**Returns** `optional<x>`
+**Returns** `optional x`
 
 *Since: 0.15.*
 
@@ -287,15 +287,15 @@ Total. Corresponds to Haskell's find :: (a -> Bool) -> [a] -> Maybe a.
 
 Left-fold a list in the list monad (a nondeterministic fold).
 
-`∀x, y.foldList(f: x → y → list<x>, acc0: x, xs: list<y>) → list<x>`
+`∀x, y.foldList(f: x → y → list x, acc0: x, xs: list y) → list x`
 
 **Parameters**
 
-- `f` (`x → y → list<x>`): the branching step function
+- `f` (`x → y → list x`): the branching step function
 - `acc0` (`x`): the initial accumulator
-- `xs` (`list<y>`): the list to fold
+- `xs` (`list y`): the list to fold
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.17.6.*
 
@@ -311,13 +311,13 @@ For example, if f(acc, x) returns the two-element list containing acc and the su
 
 Left-fold a list with an accumulator.
 
-`∀y, x.foldl(f: y → x → y, acc0: y, xs: list<x>) → y`
+`∀y, x.foldl(f: y → x → y, acc0: y, xs: list x) → y`
 
 **Parameters**
 
 - `f` (`y → x → y`): the step function combining accumulator and element
 - `acc0` (`y`): the initial accumulator
-- `xs` (`list<x>`): the list to fold
+- `xs` (`list x`): the list to fold
 
 **Returns** `y`
 
@@ -337,13 +337,13 @@ Total on finite inputs. Corresponds to Haskell's foldl' :: (b -> a -> b) -> b ->
 
 Right-fold a list with an accumulator.
 
-`∀x, y.foldr(f: x → y → y, acc0: y, xs: list<x>) → y`
+`∀x, y.foldr(f: x → y → y, acc0: y, xs: list x) → y`
 
 **Parameters**
 
 - `f` (`x → y → y`): the step function combining element and accumulator
 - `acc0` (`y`): the initial accumulator
-- `xs` (`list<x>`): the list to fold
+- `xs` (`list x`): the list to fold
 
 **Returns** `y`
 
@@ -361,13 +361,13 @@ Total on finite inputs. Corresponds to Haskell's foldr :: (a -> b -> b) -> b -> 
 
 Group consecutive equal elements.
 
-`∀x.(equality x) ⇒ group(xs: list<x>) → list<list<x>>`
+`∀x.(equality x) ⇒ group(xs: list x) → list (list x)`
 
 **Parameters**
 
-- `xs` (`list<x>`): the list to group
+- `xs` (`list x`): the list to group
 
-**Returns** `list<list<x>>`
+**Returns** `list (list x)`
 
 *Since: 0.15.*
 
@@ -385,13 +385,13 @@ Total. Corresponds to Haskell's Data.List.group :: Eq a => [a] -> [[a]].
 
 Return the first element, or none if the list is empty.
 
-`∀x.head(xs: list<x>) → optional<x>`
+`∀x.head(xs: list x) → optional x`
 
 **Parameters**
 
-- `xs` (`list<x>`): the list to take the head of
+- `xs` (`list x`): the list to take the head of
 
-**Returns** `optional<x>`
+**Returns** `optional x`
 
 *Since: 0.17.6.*
 
@@ -409,13 +409,13 @@ Renamed from hydra.lib.lists.maybeHead.
 
 Return all elements except the last, or none if the list is empty.
 
-`∀x.init(xs: list<x>) → optional<list<x>>`
+`∀x.init(xs: list x) → optional (list x)`
 
 **Parameters**
 
-- `xs` (`list<x>`): the list to take the initial segment of
+- `xs` (`list x`): the list to take the initial segment of
 
-**Returns** `optional<list<x>>`
+**Returns** `optional (list x)`
 
 *Since: 0.17.6.*
 
@@ -433,14 +433,14 @@ Renamed from hydra.lib.lists.maybeInit.
 
 Intersperse a value between consecutive elements of a list.
 
-`∀x.intersperse(sep: x, xs: list<x>) → list<x>`
+`∀x.intersperse(sep: x, xs: list x) → list x`
 
 **Parameters**
 
 - `sep` (`x`): the separator value to insert
-- `xs` (`list<x>`): the list to intersperse into
+- `xs` (`list x`): the list to intersperse into
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.15.*
 
@@ -456,11 +456,11 @@ Total. Corresponds to Haskell's intersperse :: a -> [a] -> [a].
 
 Test whether a list is empty.
 
-`∀x.isEmpty(xs: list<x>) → boolean`
+`∀x.isEmpty(xs: list x) → boolean`
 
 **Parameters**
 
-- `xs` (`list<x>`): the list to test
+- `xs` (`list x`): the list to test
 
 **Returns** `boolean`
 
@@ -476,14 +476,14 @@ Total. Corresponds to Haskell's null :: [a] -> Bool.
 
 Intercalate a list of lists with a separator list between each.
 
-`∀x.join(sep: list<x>, xss: list<list<x>>) → list<x>`
+`∀x.join(sep: list x, xss: list (list x)) → list x`
 
 **Parameters**
 
-- `sep` (`list<x>`): the separator list to insert
-- `xss` (`list<list<x>>`): the list of lists to join
+- `sep` (`list x`): the separator list to insert
+- `xss` (`list (list x)`): the list of lists to join
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.17.6.*
 
@@ -501,13 +501,13 @@ Renamed from hydra.lib.lists.intercalate.
 
 Return the last element, or none if the list is empty.
 
-`∀x.last(xs: list<x>) → optional<x>`
+`∀x.last(xs: list x) → optional x`
 
 **Parameters**
 
-- `xs` (`list<x>`): the list to take the last element of
+- `xs` (`list x`): the list to take the last element of
 
-**Returns** `optional<x>`
+**Returns** `optional x`
 
 *Since: 0.17.6.*
 
@@ -525,11 +525,11 @@ Renamed from hydra.lib.lists.maybeLast.
 
 Return the length of a list.
 
-`∀x.length(xs: list<x>) → int32`
+`∀x.length(xs: list x) → int32`
 
 **Parameters**
 
-- `xs` (`list<x>`): the list to measure
+- `xs` (`list x`): the list to measure
 
 **Returns** `int32`
 
@@ -547,14 +547,14 @@ Corresponds to Haskell's length :: [a] -> Int (with narrowing to Int32).
 
 Map a function over a list.
 
-`∀x, y.map(f: x → y, xs: list<x>) → list<y>`
+`∀x, y.map(f: x → y, xs: list x) → list y`
 
 **Parameters**
 
 - `f` (`x → y`): the function to apply to each element
-- `xs` (`list<x>`): the list to map over
+- `xs` (`list x`): the list to map over
 
-**Returns** `list<y>`
+**Returns** `list y`
 
 *Since: 0.15.*
 
@@ -570,14 +570,14 @@ Total. Corresponds to Haskell's map :: (a -> b) -> [a] -> [b] / fmap on lists.
 
 Map a partial function over a list, keeping only the present results.
 
-`∀x, y.mapGivens(f: x → optional<y>, xs: list<x>) → list<y>`
+`∀x, y.mapGivens(f: x → optional y, xs: list x) → list y`
 
 **Parameters**
 
-- `f` (`x → optional<y>`): the partial function to apply to each element
-- `xs` (`list<x>`): the list to map over
+- `f` (`x → optional y`): the partial function to apply to each element
+- `xs` (`list x`): the list to map over
 
-**Returns** `list<y>`
+**Returns** `list y`
 
 mapGivens(f, xs) applies f to each element of xs and returns the list of contained values from given results in original order; none results are discarded.
 
@@ -587,14 +587,14 @@ Total. Corresponds to Haskell's Data.Maybe.mapMaybe :: (a -> Maybe b) -> [a] -> 
 
 Traverse a list in the list monad.
 
-`∀x, y.mapList(f: x → list<y>, xs: list<x>) → list<list<y>>`
+`∀x, y.mapList(f: x → list y, xs: list x) → list (list y)`
 
 **Parameters**
 
-- `f` (`x → list<y>`): the list-returning function to apply to each element
-- `xs` (`list<x>`): the list to traverse
+- `f` (`x → list y`): the list-returning function to apply to each element
+- `xs` (`list x`): the list to traverse
 
-**Returns** `list<list<y>>`
+**Returns** `list (list y)`
 
 *Since: 0.17.6.*
 
@@ -608,14 +608,14 @@ Total on finite inputs. The list-monad instance of the traversal family.
 
 Traverse an optional value in the list monad.
 
-`∀x, y.mapOptional(f: x → list<y>, m: optional<x>) → list<optional<y>>`
+`∀x, y.mapOptional(f: x → list y, m: optional x) → list (optional y)`
 
 **Parameters**
 
-- `f` (`x → list<y>`): the list-returning function to apply
-- `m` (`optional<x>`): the optional value to traverse
+- `f` (`x → list y`): the list-returning function to apply
+- `m` (`optional x`): the optional value to traverse
 
-**Returns** `list<optional<y>>`
+**Returns** `list (optional y)`
 
 *Since: 0.17.6.*
 
@@ -627,14 +627,14 @@ Total on finite inputs. The list-monad instance of the traversal family, applied
 
 Traverse a set in the list monad.
 
-`∀x, y.(ordering x, ordering y) ⇒ mapSet(f: x → list<y>, s: set<x>) → list<set<y>>`
+`∀x, y.(ordering x, ordering y) ⇒ mapSet(f: x → list y, s: set x) → list (set y)`
 
 **Parameters**
 
-- `f` (`x → list<y>`): the list-returning function to apply to each element
-- `s` (`set<x>`): the set to traverse
+- `f` (`x → list y`): the list-returning function to apply to each element
+- `s` (`set x`): the set to traverse
 
-**Returns** `list<set<y>>`
+**Returns** `list (set y)`
 
 *Since: 0.17.6.*
 
@@ -648,12 +648,12 @@ Requires 'ordering' constraints on both element types (the set type contract).
 
 Test whether an element is in a list.
 
-`∀x.(equality x) ⇒ member(x: x, xs: list<x>) → boolean`
+`∀x.(equality x) ⇒ member(x: x, xs: list x) → boolean`
 
 **Parameters**
 
 - `x` (`x`): the value to look for
-- `xs` (`list<x>`): the list to search
+- `xs` (`list x`): the list to search
 
 **Returns** `boolean`
 
@@ -675,14 +675,14 @@ Renamed from hydra.lib.lists.elem.
 
 Partition a list into elements that satisfy a predicate and those that do not.
 
-`∀x.partition(p: x → boolean, xs: list<x>) → (list<x>, list<x>)`
+`∀x.partition(p: x → boolean, xs: list x) → (list x, list x)`
 
 **Parameters**
 
 - `p` (`x → boolean`): the predicate to test each element
-- `xs` (`list<x>`): the list to partition
+- `xs` (`list x`): the list to partition
 
-**Returns** `(list<x>, list<x>)`
+**Returns** `(list x, list x)`
 
 *Since: 0.15.*
 
@@ -698,14 +698,14 @@ Total. Corresponds to Haskell's partition :: (a -> Bool) -> [a] -> ([a], [a]).
 
 Build a list of n copies of a value.
 
-`∀x.replicate(n: int32, x: x) → list<x>`
+`∀x.replicate(n: int32, x: x) → list x`
 
 **Parameters**
 
 - `n` (`int32`): the number of copies
 - `x` (`x`): the value to replicate
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.15.*
 
@@ -719,13 +719,13 @@ Total. Corresponds to Haskell's replicate :: Int -> a -> [a].
 
 Reverse a list.
 
-`∀x.reverse(xs: list<x>) → list<x>`
+`∀x.reverse(xs: list x) → list x`
 
 **Parameters**
 
-- `xs` (`list<x>`): the list to reverse
+- `xs` (`list x`): the list to reverse
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.15.*
 
@@ -739,13 +739,13 @@ Total. Corresponds to Haskell's reverse :: [a] -> [a].
 
 Construct a single-element list.
 
-`∀x.singleton(x: x) → list<x>`
+`∀x.singleton(x: x) → list x`
 
 **Parameters**
 
 - `x` (`x`): the value to wrap in a single-element list
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.15.*
 
@@ -761,13 +761,13 @@ Total. Corresponds to Haskell's singleton :: a -> [a].
 
 Sort a list.
 
-`∀x.(ordering x) ⇒ sort(xs: list<x>) → list<x>`
+`∀x.(ordering x) ⇒ sort(xs: list x) → list x`
 
 **Parameters**
 
-- `xs` (`list<x>`): the list to sort
+- `xs` (`list x`): the list to sort
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.15.*
 
@@ -783,14 +783,14 @@ Total. Corresponds to Haskell's Data.List.sort :: Ord a => [a] -> [a].
 
 Sort a list using a key-extraction function.
 
-`∀x, y.(ordering y) ⇒ sortBy(f: x → y, xs: list<x>) → list<x>`
+`∀x, y.(ordering y) ⇒ sortBy(f: x → y, xs: list x) → list x`
 
 **Parameters**
 
 - `f` (`x → y`): the key-extraction function
-- `xs` (`list<x>`): the list to sort
+- `xs` (`list x`): the list to sort
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.17.6.*
 
@@ -810,14 +810,14 @@ Renamed from hydra.lib.lists.sortOn.
 
 Split a list at the first element where the predicate fails.
 
-`∀x.span(p: x → boolean, xs: list<x>) → (list<x>, list<x>)`
+`∀x.span(p: x → boolean, xs: list x) → (list x, list x)`
 
 **Parameters**
 
 - `p` (`x → boolean`): the predicate to test each element
-- `xs` (`list<x>`): the list to split
+- `xs` (`list x`): the list to split
 
-**Returns** `(list<x>, list<x>)`
+**Returns** `(list x, list x)`
 
 *Since: 0.15.*
 
@@ -831,13 +831,13 @@ Total. Corresponds to Haskell's span :: (a -> Bool) -> [a] -> ([a], [a]).
 
 Return all elements except the first, or none if the list is empty.
 
-`∀x.tail(xs: list<x>) → optional<list<x>>`
+`∀x.tail(xs: list x) → optional (list x)`
 
 **Parameters**
 
-- `xs` (`list<x>`): the list to take the tail of
+- `xs` (`list x`): the list to take the tail of
 
-**Returns** `optional<list<x>>`
+**Returns** `optional (list x)`
 
 *Since: 0.17.6.*
 
@@ -855,14 +855,14 @@ Renamed from hydra.lib.lists.maybeTail.
 
 Take the first n elements of a list.
 
-`∀x.take(n: int32, xs: list<x>) → list<x>`
+`∀x.take(n: int32, xs: list x) → list x`
 
 **Parameters**
 
 - `n` (`int32`): the number of elements to take
-- `xs` (`list<x>`): the list to take from
+- `xs` (`list x`): the list to take from
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.15.*
 
@@ -878,14 +878,14 @@ Total. Corresponds to Haskell's take :: Int -> [a] -> [a].
 
 Take elements from the beginning of a list while a predicate holds.
 
-`∀x.takeWhile(p: x → boolean, xs: list<x>) → list<x>`
+`∀x.takeWhile(p: x → boolean, xs: list x) → list x`
 
 **Parameters**
 
 - `p` (`x → boolean`): the predicate to test each element
-- `xs` (`list<x>`): the list to take from
+- `xs` (`list x`): the list to take from
 
-**Returns** `list<x>`
+**Returns** `list x`
 
 *Since: 0.17.6.*
 
@@ -899,13 +899,13 @@ Total. Corresponds to Haskell's takeWhile :: (a -> Bool) -> [a] -> [a].
 
 Transpose a list of lists.
 
-`∀x.transpose(xss: list<list<x>>) → list<list<x>>`
+`∀x.transpose(xss: list (list x)) → list (list x)`
 
 **Parameters**
 
-- `xss` (`list<list<x>>`): the list of lists to transpose
+- `xss` (`list (list x)`): the list of lists to transpose
 
-**Returns** `list<list<x>>`
+**Returns** `list (list x)`
 
 *Since: 0.15.*
 
@@ -919,13 +919,13 @@ Total. Corresponds to Haskell's Data.List.transpose :: [[a]] -> [[a]].
 
 Decompose a list into its head and tail, or none if empty.
 
-`∀x.uncons(xs: list<x>) → optional<(x, list<x>)>`
+`∀x.uncons(xs: list x) → optional (x, list x)`
 
 **Parameters**
 
-- `xs` (`list<x>`): the list to decompose
+- `xs` (`list x`): the list to decompose
 
-**Returns** `optional<(x, list<x>)>`
+**Returns** `optional (x, list x)`
 
 *Since: 0.15.*
 
@@ -941,14 +941,14 @@ Total. Corresponds to Haskell's Data.List.uncons :: [a] -> Maybe (a, [a]).
 
 Zip two lists element-wise into pairs.
 
-`∀x, y.zip(xs: list<x>, ys: list<y>) → list<(x, y)>`
+`∀x, y.zip(xs: list x, ys: list y) → list (x, y)`
 
 **Parameters**
 
-- `xs` (`list<x>`): the first list
-- `ys` (`list<y>`): the second list
+- `xs` (`list x`): the first list
+- `ys` (`list y`): the second list
 
-**Returns** `list<(x, y)>`
+**Returns** `list (x, y)`
 
 *Since: 0.15.*
 
@@ -964,15 +964,15 @@ Total. Corresponds to Haskell's zip :: [a] -> [b] -> [(a, b)].
 
 Zip two lists with a combining function.
 
-`∀x, y, z.zipWith(f: x → y → z, xs: list<x>, ys: list<y>) → list<z>`
+`∀x, y, z.zipWith(f: x → y → z, xs: list x, ys: list y) → list z`
 
 **Parameters**
 
 - `f` (`x → y → z`): the combining function
-- `xs` (`list<x>`): the first list
-- `ys` (`list<y>`): the second list
+- `xs` (`list x`): the first list
+- `ys` (`list y`): the second list
 
-**Returns** `list<z>`
+**Returns** `list z`
 
 *Since: 0.15.*
 

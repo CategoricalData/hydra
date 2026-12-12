@@ -10,14 +10,14 @@ The general split/join pair (splitOn and join) is the primary line-and-token mac
 
 Get the Unicode code point of the character at a specific index, returning none if out of bounds.
 
-`charAt(i: int32, s: string) → optional<int32>`
+`charAt(i: int32, s: string) → optional int32`
 
 **Parameters**
 
 - `i` (`int32`): the index of the character to retrieve
 - `s` (`string`): the string to index into
 
-**Returns** `optional<int32>`
+**Returns** `optional int32`
 
 *Since: 0.17.6.*
 
@@ -35,11 +35,11 @@ Renamed from hydra.lib.strings.maybeCharAt.
 
 Concatenate a list of strings into a single string.
 
-`concat(xs: list<string>) → string`
+`concat(xs: list string) → string`
 
 **Parameters**
 
-- `xs` (`list<string>`): the list of strings to concatenate
+- `xs` (`list string`): the list of strings to concatenate
 
 **Returns** `string`
 
@@ -84,11 +84,11 @@ Renamed from hydra.lib.strings.cat2.
 
 Convert a list of Unicode code points to a string.
 
-`fromList(cs: list<int32>) → string`
+`fromList(cs: list int32) → string`
 
 **Parameters**
 
-- `cs` (`list<int32>`): the list of Unicode code points to convert
+- `cs` (`list int32`): the list of Unicode code points to convert
 
 **Returns** `string`
 
@@ -128,12 +128,12 @@ Total. Corresponds to Haskell's null :: String -> Bool.
 
 Join a list of strings with a separator between each element.
 
-`join(sep: string, xs: list<string>) → string`
+`join(sep: string, xs: list string) → string`
 
 **Parameters**
 
 - `sep` (`string`): the separator to insert between elements
-- `xs` (`list<string>`): the list of strings to join
+- `xs` (`list string`): the list of strings to join
 
 **Returns** `string`
 
@@ -175,14 +175,14 @@ Total on strings shorter than 2^31-1 code points.
 
 Split a string on a delimiter string.
 
-`splitOn(sep: string, s: string) → list<string>`
+`splitOn(sep: string, s: string) → list string`
 
 **Parameters**
 
 - `sep` (`string`): the delimiter to split on
 - `s` (`string`): the string to split
 
-**Returns** `list<string>`
+**Returns** `list string`
 
 *Since: 0.15.*
 
@@ -202,13 +202,13 @@ Total. Corresponds to Haskell's Data.List.Split.splitOn :: String -> String -> [
 
 Convert a string to a list of Unicode code points.
 
-`toList(s: string) → list<int32>`
+`toList(s: string) → list int32`
 
 **Parameters**
 
 - `s` (`string`): the string to convert
 
-**Returns** `list<int32>`
+**Returns** `list int32`
 
 *Since: 0.15.*
 

@@ -12,14 +12,14 @@ findAll, replaceAll, and split operate on non-overlapping matches, found left to
 
 Find the first regex match within a string, returning the matched substring if any.
 
-`find(pat: string, s: string) → optional<string>`
+`find(pat: string, s: string) → optional string`
 
 **Parameters**
 
 - `pat` (`string`): the regex pattern to search for
 - `s` (`string`): the string to search within
 
-**Returns** `optional<string>`
+**Returns** `optional string`
 
 *Since: 0.15.*
 
@@ -37,14 +37,14 @@ Total; a pattern that does not parse under the Hydra regex grammar is treated as
 
 Find all non-overlapping regex matches within a string.
 
-`findAll(pat: string, s: string) → list<string>`
+`findAll(pat: string, s: string) → list string`
 
 **Parameters**
 
 - `pat` (`string`): the regex pattern to search for
 - `s` (`string`): the string to search within
 
-**Returns** `list<string>`
+**Returns** `list string`
 
 *Since: 0.15.*
 
@@ -147,14 +147,14 @@ Total; an unparseable pattern leaves s unchanged, the same as a well-formed patt
 
 Split a string by occurrences of a regex pattern.
 
-`split(pat: string, s: string) → list<string>`
+`split(pat: string, s: string) → list string`
 
 **Parameters**
 
 - `pat` (`string`): the regex pattern to split on
 - `s` (`string`): the string to split
 
-**Returns** `list<string>`
+**Returns** `list string`
 
 *Since: 0.15.*
 

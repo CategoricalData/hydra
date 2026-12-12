@@ -242,13 +242,13 @@ Renamed from hydra.lib.literals.binaryToString.
 
 Convert binary data to a list of byte values.
 
-`binaryToBytes(b: binary) → list<int32>`
+`binaryToBytes(b: binary) → list int32`
 
 **Parameters**
 
 - `b` (`binary`): the binary data to convert
 
-**Returns** `list<int32>`
+**Returns** `list int32`
 
 *Since: 0.15.*
 
@@ -490,13 +490,13 @@ Total.
 
 Parse a string as a bigint.
 
-`parseBigint(s: string) → optional<bigint>`
+`parseBigint(s: string) → optional bigint`
 
 **Parameters**
 
 - `s` (`string`): the string to parse
 
-**Returns** `optional<bigint>`
+**Returns** `optional bigint`
 
 *Since: 0.17.6.*
 
@@ -516,13 +516,13 @@ Renamed from hydra.lib.literals.readBigint.
 
 Parse a string as a boolean.
 
-`parseBoolean(s: string) → optional<boolean>`
+`parseBoolean(s: string) → optional boolean`
 
 **Parameters**
 
 - `s` (`string`): the string to parse
 
-**Returns** `optional<boolean>`
+**Returns** `optional boolean`
 
 *Since: 0.17.6.*
 
@@ -540,13 +540,13 @@ Renamed from hydra.lib.literals.readBoolean.
 
 Parse a string as a decimal.
 
-`parseDecimal(s: string) → optional<decimal>`
+`parseDecimal(s: string) → optional decimal`
 
 **Parameters**
 
 - `s` (`string`): the string to parse
 
-**Returns** `optional<decimal>`
+**Returns** `optional decimal`
 
 *Since: 0.17.6.*
 
@@ -566,13 +566,13 @@ Renamed from hydra.lib.literals.readDecimal.
 
 Parse a string as a float32.
 
-`parseFloat32(s: string) → optional<float32>`
+`parseFloat32(s: string) → optional float32`
 
 **Parameters**
 
 - `s` (`string`): the string to parse
 
-**Returns** `optional<float32>`
+**Returns** `optional float32`
 
 *Since: 0.17.6.*
 
@@ -592,13 +592,13 @@ Renamed from hydra.lib.literals.readFloat32.
 
 Parse a string as a float64.
 
-`parseFloat64(s: string) → optional<float64>`
+`parseFloat64(s: string) → optional float64`
 
 **Parameters**
 
 - `s` (`string`): the string to parse
 
-**Returns** `optional<float64>`
+**Returns** `optional float64`
 
 *Since: 0.17.6.*
 
@@ -618,13 +618,13 @@ Renamed from hydra.lib.literals.readFloat64.
 
 Parse a string as an int16.
 
-`parseInt16(s: string) → optional<int16>`
+`parseInt16(s: string) → optional int16`
 
 **Parameters**
 
 - `s` (`string`): the string to parse
 
-**Returns** `optional<int16>`
+**Returns** `optional int16`
 
 *Since: 0.17.6.*
 
@@ -642,13 +642,13 @@ Renamed from hydra.lib.literals.readInt16.
 
 Parse a string as an int32.
 
-`parseInt32(s: string) → optional<int32>`
+`parseInt32(s: string) → optional int32`
 
 **Parameters**
 
 - `s` (`string`): the string to parse
 
-**Returns** `optional<int32>`
+**Returns** `optional int32`
 
 *Since: 0.17.6.*
 
@@ -666,13 +666,13 @@ Renamed from hydra.lib.literals.readInt32.
 
 Parse a string as an int64.
 
-`parseInt64(s: string) → optional<int64>`
+`parseInt64(s: string) → optional int64`
 
 **Parameters**
 
 - `s` (`string`): the string to parse
 
-**Returns** `optional<int64>`
+**Returns** `optional int64`
 
 *Since: 0.17.6.*
 
@@ -690,13 +690,13 @@ Renamed from hydra.lib.literals.readInt64.
 
 Parse a string as an int8.
 
-`parseInt8(s: string) → optional<int8>`
+`parseInt8(s: string) → optional int8`
 
 **Parameters**
 
 - `s` (`string`): the string to parse
 
-**Returns** `optional<int8>`
+**Returns** `optional int8`
 
 *Since: 0.17.6.*
 
@@ -714,13 +714,13 @@ Renamed from hydra.lib.literals.readInt8.
 
 Parse a string-literal token to a plain string (given) or none on parse failure.
 
-`parseString(s: string) → optional<string>`
+`parseString(s: string) → optional string`
 
 **Parameters**
 
 - `s` (`string`): the string-literal token to parse
 
-**Returns** `optional<string>`
+**Returns** `optional string`
 
 *Since: 0.17.6.*
 
@@ -738,13 +738,13 @@ Renamed from hydra.lib.literals.readString.
 
 Parse a string as a uint16.
 
-`parseUint16(s: string) → optional<uint16>`
+`parseUint16(s: string) → optional uint16`
 
 **Parameters**
 
 - `s` (`string`): the string to parse
 
-**Returns** `optional<uint16>`
+**Returns** `optional uint16`
 
 *Since: 0.17.6.*
 
@@ -762,13 +762,13 @@ Renamed from hydra.lib.literals.readUint16.
 
 Parse a string as a uint32.
 
-`parseUint32(s: string) → optional<uint32>`
+`parseUint32(s: string) → optional uint32`
 
 **Parameters**
 
 - `s` (`string`): the string to parse
 
-**Returns** `optional<uint32>`
+**Returns** `optional uint32`
 
 *Since: 0.17.6.*
 
@@ -788,13 +788,13 @@ Renamed from hydra.lib.literals.readUint32.
 
 Parse a string as a uint64.
 
-`parseUint64(s: string) → optional<uint64>`
+`parseUint64(s: string) → optional uint64`
 
 **Parameters**
 
 - `s` (`string`): the string to parse
 
-**Returns** `optional<uint64>`
+**Returns** `optional uint64`
 
 *Since: 0.17.6.*
 
@@ -814,13 +814,13 @@ Renamed from hydra.lib.literals.readUint64.
 
 Parse a string as a uint8.
 
-`parseUint8(s: string) → optional<uint8>`
+`parseUint8(s: string) → optional uint8`
 
 **Parameters**
 
 - `s` (`string`): the string to parse
 
-**Returns** `optional<uint8>`
+**Returns** `optional uint8`
 
 *Since: 0.17.6.*
 
