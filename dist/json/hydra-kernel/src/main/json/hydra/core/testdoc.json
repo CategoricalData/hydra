@@ -1225,7 +1225,8 @@
                                                                                                                 "argument": {"variable": "i"}}}}}}},
                                                                                                     "type": {"literal": "string"}}},
                                                                                                 "type": {"variable": "hydra.core.model.Term"}}}}}}]}},
-                                                                                "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateTerm"}, "argument": {"variable": "caseTerm"}}}}}}},
+                                                                                "argument": {
+                                                                                  "application": {"function": {"variable": "hydra.core.strip.deannotateAndDetypeTerm"}, "argument": {"variable": "caseTerm"}}}}}}},
                                                                         "argument": {
                                                                           "lambda": {
                                                                             "parameter": "payload",
@@ -1244,7 +1245,8 @@
                                                                                     "argument": {
                                                                                       "application": {
                                                                                         "function": {"variable": "hydra.core.testdoc.testRecordFields"},
-                                                                                        "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateTerm"}, "argument": {"variable": "payload"}}}}}}},
+                                                                                        "argument": {
+                                                                                          "application": {"function": {"variable": "hydra.core.strip.deannotateAndDetypeTerm"}, "argument": {"variable": "payload"}}}}}}},
                                                                                 "argument": {
                                                                                   "lambda": {
                                                                                     "parameter": "pfs",
@@ -2552,7 +2554,7 @@
                                   "typeApplication": {
                                     "body": {"typeApplication": {"body": {"either": {"right": {"variable": "ts"}}}, "type": {"literal": "string"}}},
                                     "type": {"list": {"variable": "hydra.core.model.Term"}}}}}}}]}},
-                    "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateTerm"}, "argument": {"variable": "t"}}}}}}},
+                    "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateAndDetypeTerm"}, "argument": {"variable": "t"}}}}}}},
             "annotation": {
               "map": [
                 {
@@ -2673,7 +2675,7 @@
                                                                             "argument": {"variable": "td"}}}}},
                                                                     "second": {
                                                                       "application": {
-                                                                        "function": {"variable": "hydra.core.strip.deannotateTerm"},
+                                                                        "function": {"variable": "hydra.core.strip.deannotateAndDetypeTerm"},
                                                                         "argument": {
                                                                           "application": {
                                                                             "function": {"project": {"typeName": "hydra.core.packaging.TermDefinition", "fieldName": "body"}},
@@ -2874,7 +2876,7 @@
                                                     "type": {"literal": "string"}}},
                                                 "argument": {"lambda": {"parameter": "s", "domain": {"literal": "string"}, "body": {"optional": {"variable": "s"}}}}}},
                                             "argument": {"application": {"function": {"variable": "hydra.core.testdoc.testString"}, "argument": {"variable": "x"}}}}}}}}}}}}]}},
-                    "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateTerm"}, "argument": {"variable": "t"}}}}}}},
+                    "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateAndDetypeTerm"}, "argument": {"variable": "t"}}}}}}},
             "annotation": {
               "map": [
                 {
@@ -3012,13 +3014,14 @@
                                                       "application": {"function": {"project": {"typeName": "hydra.core.model.Record", "fieldName": "fields"}}, "argument": {"variable": "r"}}}}}}}}},
                                         "type": {"literal": "string"}}},
                                     "type": {"map": {"keys": {"literal": "string"}, "values": {"variable": "hydra.core.model.Term"}}}}}}}}]}},
-                    "argument": {"variable": "t"}}}}},
+                    "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateAndDetypeTerm"}, "argument": {"variable": "t"}}}}}}},
             "annotation": {
               "map": [
                 {
                   "key": {"variable": "description"},
                   "value": {
-                    "literal": {"string": "The named fields of a record term, keyed by field name, or an error if the term is not a record"}}}]}}}}},
+                    "literal": {
+                      "string": "The named fields of a record term, keyed by field name, or an error if the term is not a record. Annotations, type applications and type lambdas around the term are stripped first, as the parsed test modules carry them (e.g. an optional none wrapped as none<string>)"}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.testdoc.testResolve",
@@ -3046,7 +3049,7 @@
                         "bindings": [
                           {
                             "name": "t1",
-                            "term": {"application": {"function": {"variable": "hydra.core.strip.deannotateTerm"}, "argument": {"variable": "t"}}},
+                            "term": {"application": {"function": {"variable": "hydra.core.strip.deannotateAndDetypeTerm"}, "argument": {"variable": "t"}}},
                             "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Term"}, "constraints": []}}],
                         "body": {
                           "application": {
@@ -3158,7 +3161,7 @@
                                                     "body": {"typeApplication": {"body": {"either": {"right": {"variable": "s"}}}, "type": {"literal": "string"}}},
                                                     "type": {"literal": "string"}}}}}}]}},
                                     "argument": {"variable": "l"}}}}}}]}},
-                    "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateTerm"}, "argument": {"variable": "t"}}}}}}},
+                    "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateAndDetypeTerm"}, "argument": {"variable": "t"}}}}}}},
             "annotation": {
               "map": [
                 {
@@ -3257,7 +3260,7 @@
                                               "application": {"function": {"project": {"typeName": "hydra.core.model.Lambda", "fieldName": "body"}}, "argument": {"variable": "l"}}}}},
                                         "type": {"literal": "string"}}},
                                     "type": {"variable": "hydra.core.model.Term"}}}}}}]}},
-                    "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateTerm"}, "argument": {"variable": "t"}}}}}}},
+                    "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateAndDetypeTerm"}, "argument": {"variable": "t"}}}}}}},
             "annotation": {
               "map": [
                 {
