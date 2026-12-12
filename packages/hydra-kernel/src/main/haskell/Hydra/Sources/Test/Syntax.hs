@@ -2354,6 +2354,12 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
     termParseTest "R1: bare '_' binder" "λ_. x" (lamT "_" (varT "x")),
     termPrintTest "R1: '_' binder prints bare" (lamT "_" (varT "x")) "λ_. x",
 
+    -- #897: a name segment that starts with a digit is backticked, so it cannot read back as a number
+    termPrintTest "#897: a digit-leading variable prints backticked" (varT "0abc") "`0abc`",
+    termPrintTest "#897: an exponent-like variable prints backticked" (varT "7e5") "`7e5`",
+    termPrintTest "#897: a letter-leading alphanumeric variable prints bare" (varT "abc123") "abc123",
+    termRoundtripTest "#897: digit-leading variables round-trip" (varT "4ep2x"),
+
     -- R2: a space after the binder dot
     termPrintTest "R2: lambda" (lamT "x" (appT (varT "f") (varT "x"))) "λx. f x",
     termPrintTest "R2: type lambda"

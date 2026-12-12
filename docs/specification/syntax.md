@@ -135,7 +135,8 @@ method, since the operators are ordinary Unicode code points.
 
 ### 2.4 Names
 
-A *bare* name is a nonempty sequence of dot-separated segments of alphanumeric characters.
+A *bare* name is a nonempty sequence of dot-separated segments of alphanumeric characters,
+each segment beginning with a letter (so that a bare name never reads as a numeric literal).
 Outside binder heads, bare dotted names are read greedily as qualified names
 (`hydra.core.model.Term` is one name).
 
@@ -148,7 +149,7 @@ and a name is backtick-escaped exactly when its bare spelling would interfere wi
 `λv:t0. body` binds `v` of type `t0` in `body`, with no marks.
 The interference cases, and therefore the situations in which the canonical printer escapes a name, are:
 
-1. the name contains characters outside the bare alphabet;
+1. the name contains characters outside the bare alphabet, or a segment that does not begin with a letter;
 2. the name is a reserved word (§2.7), outside a field position (§2.7);
 3. the name contains a dot in a position where the dot is structural.
 

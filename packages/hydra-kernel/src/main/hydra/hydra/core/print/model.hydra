@@ -442,9 +442,9 @@ term isBareName = λs.
   let segs := strings.splitOn "." s
   in and (not (lists.isEmpty segs)) (lists.foldl (λacc, seg. and acc (isBareSegment seg)) true segs)
 
-## True iff a name segment is a nonempty sequence of alphanumeric characters (the bare alphabet).
+## True iff a name segment is a nonempty sequence of alphanumeric characters (the bare alphabet) starting with a letter (#897).
 term isBareSegment = λseg. and
-    (not (strings.isEmpty seg))
+    (optionals.match (lists.head (strings.toList seg)) false (λc. isAlpha c))
     (lists.foldl (λacc, c. and acc (isAlphaNum c)) true (strings.toList seg))
 
 ## True iff a term is a let or lambda (a binder-introducing construct, for #711 chained-binder line breaking)

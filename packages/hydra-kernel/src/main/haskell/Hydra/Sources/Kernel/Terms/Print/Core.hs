@@ -817,14 +817,14 @@ isBareName = define "isBareName" $
       true
       (var "segs"))
 
--- | True iff every character of a name segment is alphanumeric (the bare alphabet of #2.4) and
--- the segment is nonempty.
+-- | True iff every character of a name segment is alphanumeric (the bare alphabet of #2.4), and
+-- the segment is nonempty and starts with a letter, so it cannot read back as a number (#897).
 isBareSegment :: TypedTermDefinition (String -> Bool)
 isBareSegment = define "isBareSegment" $
-  doc "True iff a name segment is a nonempty sequence of alphanumeric characters (the bare alphabet)." $
+  doc "True iff a name segment is a nonempty sequence of alphanumeric characters (the bare alphabet) starting with a letter (#897)." $
   "seg" ~>
   Logic.and
-    (Logic.not (Strings.isEmpty $ var "seg"))
+    (Optionals.match (Lists.head (Strings.toList $ var "seg")) false ("c" ~> Chars.isAlpha (var "c")))
     (Lists.foldl
       ("acc" ~> "c" ~> Logic.and (var "acc") (Chars.isAlphaNum (var "c")))
       true
