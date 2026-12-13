@@ -300,7 +300,8 @@
         "signature": {
           "typeParameters": [],
           "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.model.Literal"}, "isLazy": false}],
-          "result": {"type": {"variable": "hydra.rust.syntax.Expression"}}},
+          "result": {
+            "type": {"either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"variable": "hydra.rust.syntax.Expression"}}}}},
         "body": {
           "annotated": {
             "body": {
@@ -314,17 +315,65 @@
                         "typeName": "hydra.core.model.Literal",
                         "cases": [
                           {
+                            "name": "binary",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "_",
+                                "domain": {"literal": "binary"},
+                                "body": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "left": {
+                                              "inject": {
+                                                "typeName": "hydra.core.errors.Error",
+                                                "field": {
+                                                  "name": "other",
+                                                  "term": {"wrap": {"typeName": "hydra.core.errors.OtherError", "body": {"literal": {"string": "unsupported literal: binary"}}}}}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
+                          {
+                            "name": "decimal",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "_",
+                                "domain": {"literal": "decimal"},
+                                "body": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "left": {
+                                              "inject": {
+                                                "typeName": "hydra.core.errors.Error",
+                                                "field": {
+                                                  "name": "other",
+                                                  "term": {"wrap": {"typeName": "hydra.core.errors.OtherError", "body": {"literal": {"string": "unsupported literal: decimal"}}}}}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
+                          {
                             "name": "boolean",
                             "handler": {
                               "lambda": {
                                 "parameter": "b",
                                 "domain": {"literal": "boolean"},
                                 "body": {
-                                  "inject": {
-                                    "typeName": "hydra.rust.syntax.Expression",
-                                    "field": {
-                                      "name": "literal",
-                                      "term": {"inject": {"typeName": "hydra.rust.syntax.Literal", "field": {"name": "bool", "term": {"variable": "b"}}}}}}}}}},
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "right": {
+                                              "inject": {
+                                                "typeName": "hydra.rust.syntax.Expression",
+                                                "field": {
+                                                  "name": "literal",
+                                                  "term": {"inject": {"typeName": "hydra.rust.syntax.Literal", "field": {"name": "bool", "term": {"variable": "b"}}}}}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
                           {
                             "name": "string",
                             "handler": {
@@ -332,11 +381,19 @@
                                 "parameter": "s",
                                 "domain": {"literal": "string"},
                                 "body": {
-                                  "inject": {
-                                    "typeName": "hydra.rust.syntax.Expression",
-                                    "field": {
-                                      "name": "literal",
-                                      "term": {"inject": {"typeName": "hydra.rust.syntax.Literal", "field": {"name": "string", "term": {"variable": "s"}}}}}}}}}},
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "right": {
+                                              "inject": {
+                                                "typeName": "hydra.rust.syntax.Expression",
+                                                "field": {
+                                                  "name": "literal",
+                                                  "term": {"inject": {"typeName": "hydra.rust.syntax.Literal", "field": {"name": "string", "term": {"variable": "s"}}}}}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
                           {
                             "name": "float",
                             "handler": {
@@ -356,23 +413,31 @@
                                                 "parameter": "f",
                                                 "domain": {"literal": {"float": "float32"}},
                                                 "body": {
-                                                  "inject": {
-                                                    "typeName": "hydra.rust.syntax.Expression",
-                                                    "field": {
-                                                      "name": "literal",
-                                                      "term": {
-                                                        "inject": {
-                                                          "typeName": "hydra.rust.syntax.Literal",
-                                                          "field": {
-                                                            "name": "float",
-                                                            "term": {
-                                                              "record": {
-                                                                "typeName": "hydra.rust.syntax.FloatLiteral",
-                                                                "fields": [
-                                                                  {
-                                                                    "name": "value",
-                                                                    "term": {"application": {"function": {"variable": "hydra.core.lib.literals.float32ToFloat64"}, "argument": {"variable": "f"}}}},
-                                                                  {"name": "suffix", "term": {"optional": {"literal": {"string": "f32"}}}}]}}}}}}}}}}},
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {
+                                                              "inject": {
+                                                                "typeName": "hydra.rust.syntax.Expression",
+                                                                "field": {
+                                                                  "name": "literal",
+                                                                  "term": {
+                                                                    "inject": {
+                                                                      "typeName": "hydra.rust.syntax.Literal",
+                                                                      "field": {
+                                                                        "name": "float",
+                                                                        "term": {
+                                                                          "record": {
+                                                                            "typeName": "hydra.rust.syntax.FloatLiteral",
+                                                                            "fields": [
+                                                                              {
+                                                                                "name": "value",
+                                                                                "term": {"application": {"function": {"variable": "hydra.core.lib.literals.float32ToFloat64"}, "argument": {"variable": "f"}}}},
+                                                                              {"name": "suffix", "term": {"optional": {"literal": {"string": "f32"}}}}]}}}}}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
                                           {
                                             "name": "float64",
                                             "handler": {
@@ -380,21 +445,29 @@
                                                 "parameter": "f",
                                                 "domain": {"literal": {"float": "float64"}},
                                                 "body": {
-                                                  "inject": {
-                                                    "typeName": "hydra.rust.syntax.Expression",
-                                                    "field": {
-                                                      "name": "literal",
-                                                      "term": {
-                                                        "inject": {
-                                                          "typeName": "hydra.rust.syntax.Literal",
-                                                          "field": {
-                                                            "name": "float",
-                                                            "term": {
-                                                              "record": {
-                                                                "typeName": "hydra.rust.syntax.FloatLiteral",
-                                                                "fields": [
-                                                                  {"name": "value", "term": {"variable": "f"}},
-                                                                  {"name": "suffix", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}}]}}}}}}}}}}}]}},
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {
+                                                              "inject": {
+                                                                "typeName": "hydra.rust.syntax.Expression",
+                                                                "field": {
+                                                                  "name": "literal",
+                                                                  "term": {
+                                                                    "inject": {
+                                                                      "typeName": "hydra.rust.syntax.Literal",
+                                                                      "field": {
+                                                                        "name": "float",
+                                                                        "term": {
+                                                                          "record": {
+                                                                            "typeName": "hydra.rust.syntax.FloatLiteral",
+                                                                            "fields": [
+                                                                              {"name": "value", "term": {"variable": "f"}},
+                                                                              {"name": "suffix", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}}]}}}}}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}}]}},
                                     "argument": {"variable": "fv"}}}}}},
                           {
                             "name": "integer",
@@ -415,23 +488,31 @@
                                                 "parameter": "i",
                                                 "domain": {"literal": {"integer": "int8"}},
                                                 "body": {
-                                                  "inject": {
-                                                    "typeName": "hydra.rust.syntax.Expression",
-                                                    "field": {
-                                                      "name": "literal",
-                                                      "term": {
-                                                        "inject": {
-                                                          "typeName": "hydra.rust.syntax.Literal",
-                                                          "field": {
-                                                            "name": "integer",
-                                                            "term": {
-                                                              "record": {
-                                                                "typeName": "hydra.rust.syntax.IntegerLiteral",
-                                                                "fields": [
-                                                                  {
-                                                                    "name": "value",
-                                                                    "term": {"application": {"function": {"variable": "hydra.core.lib.literals.int8ToBigint"}, "argument": {"variable": "i"}}}},
-                                                                  {"name": "suffix", "term": {"optional": {"literal": {"string": "i8"}}}}]}}}}}}}}}}},
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {
+                                                              "inject": {
+                                                                "typeName": "hydra.rust.syntax.Expression",
+                                                                "field": {
+                                                                  "name": "literal",
+                                                                  "term": {
+                                                                    "inject": {
+                                                                      "typeName": "hydra.rust.syntax.Literal",
+                                                                      "field": {
+                                                                        "name": "integer",
+                                                                        "term": {
+                                                                          "record": {
+                                                                            "typeName": "hydra.rust.syntax.IntegerLiteral",
+                                                                            "fields": [
+                                                                              {
+                                                                                "name": "value",
+                                                                                "term": {"application": {"function": {"variable": "hydra.core.lib.literals.int8ToBigint"}, "argument": {"variable": "i"}}}},
+                                                                              {"name": "suffix", "term": {"optional": {"literal": {"string": "i8"}}}}]}}}}}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
                                           {
                                             "name": "int16",
                                             "handler": {
@@ -439,23 +520,31 @@
                                                 "parameter": "i",
                                                 "domain": {"literal": {"integer": "int16"}},
                                                 "body": {
-                                                  "inject": {
-                                                    "typeName": "hydra.rust.syntax.Expression",
-                                                    "field": {
-                                                      "name": "literal",
-                                                      "term": {
-                                                        "inject": {
-                                                          "typeName": "hydra.rust.syntax.Literal",
-                                                          "field": {
-                                                            "name": "integer",
-                                                            "term": {
-                                                              "record": {
-                                                                "typeName": "hydra.rust.syntax.IntegerLiteral",
-                                                                "fields": [
-                                                                  {
-                                                                    "name": "value",
-                                                                    "term": {"application": {"function": {"variable": "hydra.core.lib.literals.int16ToBigint"}, "argument": {"variable": "i"}}}},
-                                                                  {"name": "suffix", "term": {"optional": {"literal": {"string": "i16"}}}}]}}}}}}}}}}},
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {
+                                                              "inject": {
+                                                                "typeName": "hydra.rust.syntax.Expression",
+                                                                "field": {
+                                                                  "name": "literal",
+                                                                  "term": {
+                                                                    "inject": {
+                                                                      "typeName": "hydra.rust.syntax.Literal",
+                                                                      "field": {
+                                                                        "name": "integer",
+                                                                        "term": {
+                                                                          "record": {
+                                                                            "typeName": "hydra.rust.syntax.IntegerLiteral",
+                                                                            "fields": [
+                                                                              {
+                                                                                "name": "value",
+                                                                                "term": {"application": {"function": {"variable": "hydra.core.lib.literals.int16ToBigint"}, "argument": {"variable": "i"}}}},
+                                                                              {"name": "suffix", "term": {"optional": {"literal": {"string": "i16"}}}}]}}}}}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
                                           {
                                             "name": "int32",
                                             "handler": {
@@ -463,23 +552,31 @@
                                                 "parameter": "i",
                                                 "domain": {"literal": {"integer": "int32"}},
                                                 "body": {
-                                                  "inject": {
-                                                    "typeName": "hydra.rust.syntax.Expression",
-                                                    "field": {
-                                                      "name": "literal",
-                                                      "term": {
-                                                        "inject": {
-                                                          "typeName": "hydra.rust.syntax.Literal",
-                                                          "field": {
-                                                            "name": "integer",
-                                                            "term": {
-                                                              "record": {
-                                                                "typeName": "hydra.rust.syntax.IntegerLiteral",
-                                                                "fields": [
-                                                                  {
-                                                                    "name": "value",
-                                                                    "term": {"application": {"function": {"variable": "hydra.core.lib.literals.int32ToBigint"}, "argument": {"variable": "i"}}}},
-                                                                  {"name": "suffix", "term": {"optional": {"literal": {"string": "i32"}}}}]}}}}}}}}}}},
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {
+                                                              "inject": {
+                                                                "typeName": "hydra.rust.syntax.Expression",
+                                                                "field": {
+                                                                  "name": "literal",
+                                                                  "term": {
+                                                                    "inject": {
+                                                                      "typeName": "hydra.rust.syntax.Literal",
+                                                                      "field": {
+                                                                        "name": "integer",
+                                                                        "term": {
+                                                                          "record": {
+                                                                            "typeName": "hydra.rust.syntax.IntegerLiteral",
+                                                                            "fields": [
+                                                                              {
+                                                                                "name": "value",
+                                                                                "term": {"application": {"function": {"variable": "hydra.core.lib.literals.int32ToBigint"}, "argument": {"variable": "i"}}}},
+                                                                              {"name": "suffix", "term": {"optional": {"literal": {"string": "i32"}}}}]}}}}}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
                                           {
                                             "name": "int64",
                                             "handler": {
@@ -487,23 +584,31 @@
                                                 "parameter": "i",
                                                 "domain": {"literal": {"integer": "int64"}},
                                                 "body": {
-                                                  "inject": {
-                                                    "typeName": "hydra.rust.syntax.Expression",
-                                                    "field": {
-                                                      "name": "literal",
-                                                      "term": {
-                                                        "inject": {
-                                                          "typeName": "hydra.rust.syntax.Literal",
-                                                          "field": {
-                                                            "name": "integer",
-                                                            "term": {
-                                                              "record": {
-                                                                "typeName": "hydra.rust.syntax.IntegerLiteral",
-                                                                "fields": [
-                                                                  {
-                                                                    "name": "value",
-                                                                    "term": {"application": {"function": {"variable": "hydra.core.lib.literals.int64ToBigint"}, "argument": {"variable": "i"}}}},
-                                                                  {"name": "suffix", "term": {"optional": {"literal": {"string": "i64"}}}}]}}}}}}}}}}},
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {
+                                                              "inject": {
+                                                                "typeName": "hydra.rust.syntax.Expression",
+                                                                "field": {
+                                                                  "name": "literal",
+                                                                  "term": {
+                                                                    "inject": {
+                                                                      "typeName": "hydra.rust.syntax.Literal",
+                                                                      "field": {
+                                                                        "name": "integer",
+                                                                        "term": {
+                                                                          "record": {
+                                                                            "typeName": "hydra.rust.syntax.IntegerLiteral",
+                                                                            "fields": [
+                                                                              {
+                                                                                "name": "value",
+                                                                                "term": {"application": {"function": {"variable": "hydra.core.lib.literals.int64ToBigint"}, "argument": {"variable": "i"}}}},
+                                                                              {"name": "suffix", "term": {"optional": {"literal": {"string": "i64"}}}}]}}}}}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
                                           {
                                             "name": "uint8",
                                             "handler": {
@@ -511,23 +616,31 @@
                                                 "parameter": "i",
                                                 "domain": {"literal": {"integer": "uint8"}},
                                                 "body": {
-                                                  "inject": {
-                                                    "typeName": "hydra.rust.syntax.Expression",
-                                                    "field": {
-                                                      "name": "literal",
-                                                      "term": {
-                                                        "inject": {
-                                                          "typeName": "hydra.rust.syntax.Literal",
-                                                          "field": {
-                                                            "name": "integer",
-                                                            "term": {
-                                                              "record": {
-                                                                "typeName": "hydra.rust.syntax.IntegerLiteral",
-                                                                "fields": [
-                                                                  {
-                                                                    "name": "value",
-                                                                    "term": {"application": {"function": {"variable": "hydra.core.lib.literals.uint8ToBigint"}, "argument": {"variable": "i"}}}},
-                                                                  {"name": "suffix", "term": {"optional": {"literal": {"string": "u8"}}}}]}}}}}}}}}}},
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {
+                                                              "inject": {
+                                                                "typeName": "hydra.rust.syntax.Expression",
+                                                                "field": {
+                                                                  "name": "literal",
+                                                                  "term": {
+                                                                    "inject": {
+                                                                      "typeName": "hydra.rust.syntax.Literal",
+                                                                      "field": {
+                                                                        "name": "integer",
+                                                                        "term": {
+                                                                          "record": {
+                                                                            "typeName": "hydra.rust.syntax.IntegerLiteral",
+                                                                            "fields": [
+                                                                              {
+                                                                                "name": "value",
+                                                                                "term": {"application": {"function": {"variable": "hydra.core.lib.literals.uint8ToBigint"}, "argument": {"variable": "i"}}}},
+                                                                              {"name": "suffix", "term": {"optional": {"literal": {"string": "u8"}}}}]}}}}}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
                                           {
                                             "name": "uint16",
                                             "handler": {
@@ -535,23 +648,31 @@
                                                 "parameter": "i",
                                                 "domain": {"literal": {"integer": "uint16"}},
                                                 "body": {
-                                                  "inject": {
-                                                    "typeName": "hydra.rust.syntax.Expression",
-                                                    "field": {
-                                                      "name": "literal",
-                                                      "term": {
-                                                        "inject": {
-                                                          "typeName": "hydra.rust.syntax.Literal",
-                                                          "field": {
-                                                            "name": "integer",
-                                                            "term": {
-                                                              "record": {
-                                                                "typeName": "hydra.rust.syntax.IntegerLiteral",
-                                                                "fields": [
-                                                                  {
-                                                                    "name": "value",
-                                                                    "term": {"application": {"function": {"variable": "hydra.core.lib.literals.uint16ToBigint"}, "argument": {"variable": "i"}}}},
-                                                                  {"name": "suffix", "term": {"optional": {"literal": {"string": "u16"}}}}]}}}}}}}}}}},
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {
+                                                              "inject": {
+                                                                "typeName": "hydra.rust.syntax.Expression",
+                                                                "field": {
+                                                                  "name": "literal",
+                                                                  "term": {
+                                                                    "inject": {
+                                                                      "typeName": "hydra.rust.syntax.Literal",
+                                                                      "field": {
+                                                                        "name": "integer",
+                                                                        "term": {
+                                                                          "record": {
+                                                                            "typeName": "hydra.rust.syntax.IntegerLiteral",
+                                                                            "fields": [
+                                                                              {
+                                                                                "name": "value",
+                                                                                "term": {"application": {"function": {"variable": "hydra.core.lib.literals.uint16ToBigint"}, "argument": {"variable": "i"}}}},
+                                                                              {"name": "suffix", "term": {"optional": {"literal": {"string": "u16"}}}}]}}}}}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
                                           {
                                             "name": "uint32",
                                             "handler": {
@@ -559,23 +680,31 @@
                                                 "parameter": "i",
                                                 "domain": {"literal": {"integer": "uint32"}},
                                                 "body": {
-                                                  "inject": {
-                                                    "typeName": "hydra.rust.syntax.Expression",
-                                                    "field": {
-                                                      "name": "literal",
-                                                      "term": {
-                                                        "inject": {
-                                                          "typeName": "hydra.rust.syntax.Literal",
-                                                          "field": {
-                                                            "name": "integer",
-                                                            "term": {
-                                                              "record": {
-                                                                "typeName": "hydra.rust.syntax.IntegerLiteral",
-                                                                "fields": [
-                                                                  {
-                                                                    "name": "value",
-                                                                    "term": {"application": {"function": {"variable": "hydra.core.lib.literals.uint32ToBigint"}, "argument": {"variable": "i"}}}},
-                                                                  {"name": "suffix", "term": {"optional": {"literal": {"string": "u32"}}}}]}}}}}}}}}}},
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {
+                                                              "inject": {
+                                                                "typeName": "hydra.rust.syntax.Expression",
+                                                                "field": {
+                                                                  "name": "literal",
+                                                                  "term": {
+                                                                    "inject": {
+                                                                      "typeName": "hydra.rust.syntax.Literal",
+                                                                      "field": {
+                                                                        "name": "integer",
+                                                                        "term": {
+                                                                          "record": {
+                                                                            "typeName": "hydra.rust.syntax.IntegerLiteral",
+                                                                            "fields": [
+                                                                              {
+                                                                                "name": "value",
+                                                                                "term": {"application": {"function": {"variable": "hydra.core.lib.literals.uint32ToBigint"}, "argument": {"variable": "i"}}}},
+                                                                              {"name": "suffix", "term": {"optional": {"literal": {"string": "u32"}}}}]}}}}}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
                                           {
                                             "name": "uint64",
                                             "handler": {
@@ -583,23 +712,31 @@
                                                 "parameter": "i",
                                                 "domain": {"literal": {"integer": "uint64"}},
                                                 "body": {
-                                                  "inject": {
-                                                    "typeName": "hydra.rust.syntax.Expression",
-                                                    "field": {
-                                                      "name": "literal",
-                                                      "term": {
-                                                        "inject": {
-                                                          "typeName": "hydra.rust.syntax.Literal",
-                                                          "field": {
-                                                            "name": "integer",
-                                                            "term": {
-                                                              "record": {
-                                                                "typeName": "hydra.rust.syntax.IntegerLiteral",
-                                                                "fields": [
-                                                                  {
-                                                                    "name": "value",
-                                                                    "term": {"application": {"function": {"variable": "hydra.core.lib.literals.uint64ToBigint"}, "argument": {"variable": "i"}}}},
-                                                                  {"name": "suffix", "term": {"optional": {"literal": {"string": "u64"}}}}]}}}}}}}}}}},
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {
+                                                              "inject": {
+                                                                "typeName": "hydra.rust.syntax.Expression",
+                                                                "field": {
+                                                                  "name": "literal",
+                                                                  "term": {
+                                                                    "inject": {
+                                                                      "typeName": "hydra.rust.syntax.Literal",
+                                                                      "field": {
+                                                                        "name": "integer",
+                                                                        "term": {
+                                                                          "record": {
+                                                                            "typeName": "hydra.rust.syntax.IntegerLiteral",
+                                                                            "fields": [
+                                                                              {
+                                                                                "name": "value",
+                                                                                "term": {"application": {"function": {"variable": "hydra.core.lib.literals.uint64ToBigint"}, "argument": {"variable": "i"}}}},
+                                                                              {"name": "suffix", "term": {"optional": {"literal": {"string": "u64"}}}}]}}}}}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
                                           {
                                             "name": "bigint",
                                             "handler": {
@@ -607,21 +744,29 @@
                                                 "parameter": "i",
                                                 "domain": {"literal": {"integer": "bigint"}},
                                                 "body": {
-                                                  "inject": {
-                                                    "typeName": "hydra.rust.syntax.Expression",
-                                                    "field": {
-                                                      "name": "literal",
-                                                      "term": {
-                                                        "inject": {
-                                                          "typeName": "hydra.rust.syntax.Literal",
-                                                          "field": {
-                                                            "name": "integer",
-                                                            "term": {
-                                                              "record": {
-                                                                "typeName": "hydra.rust.syntax.IntegerLiteral",
-                                                                "fields": [
-                                                                  {"name": "value", "term": {"variable": "i"}},
-                                                                  {"name": "suffix", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}}]}}}}}}}}}}}]}},
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {
+                                                              "inject": {
+                                                                "typeName": "hydra.rust.syntax.Expression",
+                                                                "field": {
+                                                                  "name": "literal",
+                                                                  "term": {
+                                                                    "inject": {
+                                                                      "typeName": "hydra.rust.syntax.Literal",
+                                                                      "field": {
+                                                                        "name": "integer",
+                                                                        "term": {
+                                                                          "record": {
+                                                                            "typeName": "hydra.rust.syntax.IntegerLiteral",
+                                                                            "fields": [
+                                                                              {"name": "value", "term": {"variable": "i"}},
+                                                                              {"name": "suffix", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}}]}}}}}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}}]}},
                                     "argument": {"variable": "iv"}}}}}}]}},
                     "argument": {"variable": "lit"}}}}},
             "annotation": {
@@ -635,7 +780,7 @@
         "signature": {
           "typeParameters": [],
           "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.model.LiteralType"}, "isLazy": false}],
-          "result": {"type": {"variable": "hydra.rust.syntax.Type"}}},
+          "result": {"type": {"either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"variable": "hydra.rust.syntax.Type"}}}}},
         "body": {
           "annotated": {
             "body": {
@@ -655,16 +800,53 @@
                                 "parameter": "_",
                                 "domain": "unit",
                                 "body": {
-                                  "application": {
-                                    "function": {"application": {"function": {"variable": "hydra.rust.coder.rustApply1"}, "argument": {"literal": {"string": "Vec"}}}},
-                                    "argument": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "u8"}}}}}}}}},
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "right": {
+                                              "application": {
+                                                "function": {"application": {"function": {"variable": "hydra.rust.coder.rustApply1"}, "argument": {"literal": {"string": "Vec"}}}},
+                                                "argument": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "u8"}}}}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
                           {
                             "name": "boolean",
                             "handler": {
                               "lambda": {
                                 "parameter": "_",
                                 "domain": "unit",
-                                "body": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "bool"}}}}}}},
+                                "body": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "right": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "bool"}}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
+                          {
+                            "name": "decimal",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "_",
+                                "domain": "unit",
+                                "body": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "left": {
+                                              "inject": {
+                                                "typeName": "hydra.core.errors.Error",
+                                                "field": {
+                                                  "name": "other",
+                                                  "term": {
+                                                    "wrap": {"typeName": "hydra.core.errors.OtherError", "body": {"literal": {"string": "unsupported literal type: decimal"}}}}}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
                           {
                             "name": "float",
                             "handler": {
@@ -683,14 +865,30 @@
                                               "lambda": {
                                                 "parameter": "_",
                                                 "domain": "unit",
-                                                "body": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "f32"}}}}}}},
+                                                "body": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "f32"}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
                                           {
                                             "name": "float64",
                                             "handler": {
                                               "lambda": {
                                                 "parameter": "_",
                                                 "domain": "unit",
-                                                "body": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "f64"}}}}}}}]}},
+                                                "body": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "f64"}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}}]}},
                                     "argument": {"variable": "ft"}}}}}},
                           {
                             "name": "integer",
@@ -711,65 +909,137 @@
                                                 "parameter": "_",
                                                 "domain": "unit",
                                                 "body": {
-                                                  "application": {
-                                                    "function": {"variable": "hydra.rust.coder.rustPathSegmented"},
-                                                    "argument": {"list": [{"literal": {"string": "num"}}, {"literal": {"string": "BigInt"}}]}}}}}},
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {
+                                                              "application": {
+                                                                "function": {"variable": "hydra.rust.coder.rustPathSegmented"},
+                                                                "argument": {"list": [{"literal": {"string": "num"}}, {"literal": {"string": "BigInt"}}]}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
                                           {
                                             "name": "int8",
                                             "handler": {
                                               "lambda": {
                                                 "parameter": "_",
                                                 "domain": "unit",
-                                                "body": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "i8"}}}}}}},
+                                                "body": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "i8"}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
                                           {
                                             "name": "int16",
                                             "handler": {
                                               "lambda": {
                                                 "parameter": "_",
                                                 "domain": "unit",
-                                                "body": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "i16"}}}}}}},
+                                                "body": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "i16"}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
                                           {
                                             "name": "int32",
                                             "handler": {
                                               "lambda": {
                                                 "parameter": "_",
                                                 "domain": "unit",
-                                                "body": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "i32"}}}}}}},
+                                                "body": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "i32"}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
                                           {
                                             "name": "int64",
                                             "handler": {
                                               "lambda": {
                                                 "parameter": "_",
                                                 "domain": "unit",
-                                                "body": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "i64"}}}}}}},
+                                                "body": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "i64"}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
                                           {
                                             "name": "uint8",
                                             "handler": {
                                               "lambda": {
                                                 "parameter": "_",
                                                 "domain": "unit",
-                                                "body": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "u8"}}}}}}},
+                                                "body": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "u8"}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
                                           {
                                             "name": "uint16",
                                             "handler": {
                                               "lambda": {
                                                 "parameter": "_",
                                                 "domain": "unit",
-                                                "body": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "u16"}}}}}}},
+                                                "body": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "u16"}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
                                           {
                                             "name": "uint32",
                                             "handler": {
                                               "lambda": {
                                                 "parameter": "_",
                                                 "domain": "unit",
-                                                "body": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "u32"}}}}}}},
+                                                "body": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "u32"}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
                                           {
                                             "name": "uint64",
                                             "handler": {
                                               "lambda": {
                                                 "parameter": "_",
                                                 "domain": "unit",
-                                                "body": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "u64"}}}}}}}]}},
+                                                "body": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "either": {
+                                                            "right": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "u64"}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}}]}},
                                     "argument": {"variable": "it"}}}}}},
                           {
                             "name": "string",
@@ -777,7 +1047,15 @@
                               "lambda": {
                                 "parameter": "_",
                                 "domain": "unit",
-                                "body": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "String"}}}}}}}]}},
+                                "body": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "right": {"application": {"function": {"variable": "hydra.rust.coder.rustPath"}, "argument": {"literal": {"string": "String"}}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.rust.syntax.Type"}}}}}}]}},
                     "argument": {"variable": "lt"}}}}},
             "annotation": {
               "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Encode a Hydra literal type as a Rust type"}}}]}}}}},
@@ -1672,15 +1950,7 @@
                                               "lambda": {
                                                 "parameter": "lit",
                                                 "domain": {"variable": "hydra.core.model.Literal"},
-                                                "body": {
-                                                  "typeApplication": {
-                                                    "body": {
-                                                      "typeApplication": {
-                                                        "body": {
-                                                          "either": {
-                                                            "right": {"application": {"function": {"variable": "hydra.rust.coder.encodeLiteral"}, "argument": {"variable": "lit"}}}}},
-                                                        "type": {"variable": "hydra.core.errors.Error"}}},
-                                                    "type": {"variable": "hydra.rust.syntax.Expression"}}}}}},
+                                                "body": {"application": {"function": {"variable": "hydra.rust.coder.encodeLiteral"}, "argument": {"variable": "lit"}}}}}},
                                           {
                                             "name": "map",
                                             "handler": {
@@ -2836,6 +3106,26 @@
                                                             "function": {"project": {"typeName": "hydra.core.model.ApplicationType", "fieldName": "function"}},
                                                             "argument": {"variable": "at"}}}}}}}},
                                               {
+                                                "name": "effect",
+                                                "handler": {
+                                                  "lambda": {
+                                                    "parameter": "_",
+                                                    "domain": {"variable": "hydra.core.model.Type"},
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {
+                                                            "body": {
+                                                              "either": {
+                                                                "left": {
+                                                                  "inject": {
+                                                                    "typeName": "hydra.core.errors.Error",
+                                                                    "field": {
+                                                                      "name": "other",
+                                                                      "term": {"wrap": {"typeName": "hydra.core.errors.OtherError", "body": {"literal": {"string": "unsupported type: effect"}}}}}}}}},
+                                                            "type": {"variable": "hydra.core.errors.Error"}}},
+                                                        "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
+                                              {
                                                 "name": "unit",
                                                 "handler": {
                                                   "lambda": {
@@ -2867,15 +3157,7 @@
                                                   "lambda": {
                                                     "parameter": "lt",
                                                     "domain": {"variable": "hydra.core.model.LiteralType"},
-                                                    "body": {
-                                                      "typeApplication": {
-                                                        "body": {
-                                                          "typeApplication": {
-                                                            "body": {
-                                                              "either": {
-                                                                "right": {"application": {"function": {"variable": "hydra.rust.coder.encodeLiteralType"}, "argument": {"variable": "lt"}}}}},
-                                                            "type": {"variable": "hydra.core.errors.Error"}}},
-                                                        "type": {"variable": "hydra.rust.syntax.Type"}}}}}},
+                                                    "body": {"application": {"function": {"variable": "hydra.rust.coder.encodeLiteralType"}, "argument": {"variable": "lt"}}}}}},
                                               {
                                                 "name": "list",
                                                 "handler": {

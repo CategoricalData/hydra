@@ -3875,7 +3875,7 @@
         "signature": {
           "typeParameters": [],
           "parameters": [{"name": "arg0", "type": {"variable": "hydra.typescript.syntax.ModuleItem"}, "isLazy": false}],
-          "result": {"type": {"variable": "hydra.core.ast.Expr"}}},
+          "result": {"type": {"either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"variable": "hydra.core.ast.Expr"}}}}},
         "body": {
           "annotated": {
             "body": {
@@ -3894,7 +3894,15 @@
                               "lambda": {
                                 "parameter": "s",
                                 "domain": {"variable": "hydra.typescript.syntax.Statement"},
-                                "body": {"application": {"function": {"variable": "hydra.typescript.serde.statementToExpr"}, "argument": {"variable": "s"}}}}}},
+                                "body": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "right": {"application": {"function": {"variable": "hydra.typescript.serde.statementToExpr"}, "argument": {"variable": "s"}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.core.ast.Expr"}}}}}},
                           {
                             "name": "import",
                             "handler": {
@@ -3902,7 +3910,15 @@
                                 "parameter": "i",
                                 "domain": {"variable": "hydra.typescript.syntax.ImportDeclaration"},
                                 "body": {
-                                  "application": {"function": {"variable": "hydra.typescript.serde.importDeclarationToExpr"}, "argument": {"variable": "i"}}}}}},
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "right": {
+                                              "application": {"function": {"variable": "hydra.typescript.serde.importDeclarationToExpr"}, "argument": {"variable": "i"}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.core.ast.Expr"}}}}}},
                           {
                             "name": "export",
                             "handler": {
@@ -3910,7 +3926,61 @@
                                 "parameter": "e",
                                 "domain": {"variable": "hydra.typescript.syntax.ExportDeclaration"},
                                 "body": {
-                                  "application": {"function": {"variable": "hydra.typescript.serde.exportDeclarationToExpr"}, "argument": {"variable": "e"}}}}}}]}},
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "right": {
+                                              "application": {"function": {"variable": "hydra.typescript.serde.exportDeclarationToExpr"}, "argument": {"variable": "e"}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.core.ast.Expr"}}}}}},
+                          {
+                            "name": "interface",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "_",
+                                "domain": {"variable": "hydra.typescript.syntax.InterfaceDeclaration"},
+                                "body": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "left": {
+                                              "inject": {
+                                                "typeName": "hydra.core.errors.Error",
+                                                "field": {
+                                                  "name": "other",
+                                                  "term": {
+                                                    "wrap": {
+                                                      "typeName": "hydra.core.errors.OtherError",
+                                                      "body": {"literal": {"string": "unsupported module item for serde: interface"}}}}}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.core.ast.Expr"}}}}}},
+                          {
+                            "name": "typeAlias",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "_",
+                                "domain": {"variable": "hydra.typescript.syntax.TypeAliasDeclaration"},
+                                "body": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "left": {
+                                              "inject": {
+                                                "typeName": "hydra.core.errors.Error",
+                                                "field": {
+                                                  "name": "other",
+                                                  "term": {
+                                                    "wrap": {
+                                                      "typeName": "hydra.core.errors.OtherError",
+                                                      "body": {"literal": {"string": "unsupported module item for serde: typeAlias"}}}}}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.core.ast.Expr"}}}}}}]}},
                     "argument": {"variable": "item"}}}}},
             "annotation": {
               "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Convert a module item to an AST expression"}}}]}}}}},
@@ -3920,7 +3990,7 @@
         "signature": {
           "typeParameters": [],
           "parameters": [{"name": "arg0", "type": {"variable": "hydra.typescript.syntax.ModuleItemWithComments"}, "isLazy": false}],
-          "result": {"type": {"variable": "hydra.core.ast.Expr"}}},
+          "result": {"type": {"either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"variable": "hydra.core.ast.Expr"}}}}},
         "body": {
           "annotated": {
             "body": {
@@ -3949,28 +4019,53 @@
                         "function": {
                           "application": {
                             "function": {
-                              "application": {
-                                "function": {
+                              "typeApplication": {
+                                "body": {
                                   "typeApplication": {
                                     "body": {
-                                      "typeApplication": {
-                                        "body": {"variable": "hydra.core.lib.optionals.match"},
-                                        "type": {"variable": "hydra.typescript.syntax.DocumentationComment"}}},
+                                      "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
                                     "type": {"variable": "hydra.core.ast.Expr"}}},
-                                "argument": {"variable": "mc"}}},
+                                "type": {"variable": "hydra.core.ast.Expr"}}},
                             "argument": {"application": {"function": {"variable": "hydra.typescript.serde.moduleItemToExpr"}, "argument": {"variable": "body"}}}}},
                         "argument": {
                           "lambda": {
-                            "parameter": "c",
-                            "domain": {"variable": "hydra.typescript.syntax.DocumentationComment"},
+                            "parameter": "bodyExpr",
+                            "domain": {"variable": "hydra.core.ast.Expr"},
                             "body": {
-                              "application": {
-                                "function": {"variable": "hydra.core.serialization.newlineSep"},
-                                "argument": {
-                                  "list": [
-                                    {
-                                      "application": {"function": {"variable": "hydra.typescript.serde.documentationCommentToExpr"}, "argument": {"variable": "c"}}},
-                                    {"application": {"function": {"variable": "hydra.typescript.serde.moduleItemToExpr"}, "argument": {"variable": "body"}}}]}}}}}}}}}}},
+                              "typeApplication": {
+                                "body": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "either": {
+                                        "right": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {
+                                                    "function": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {
+                                                            "body": {"variable": "hydra.core.lib.optionals.match"},
+                                                            "type": {"variable": "hydra.typescript.syntax.DocumentationComment"}}},
+                                                        "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                    "argument": {"variable": "mc"}}},
+                                                "argument": {"variable": "bodyExpr"}}},
+                                            "argument": {
+                                              "lambda": {
+                                                "parameter": "c",
+                                                "domain": {"variable": "hydra.typescript.syntax.DocumentationComment"},
+                                                "body": {
+                                                  "application": {
+                                                    "function": {"variable": "hydra.core.serialization.newlineSep"},
+                                                    "argument": {
+                                                      "list": [
+                                                        {
+                                                          "application": {"function": {"variable": "hydra.typescript.serde.documentationCommentToExpr"}, "argument": {"variable": "c"}}},
+                                                        {"variable": "bodyExpr"}]}}}}}}}}},
+                                    "type": {"variable": "hydra.core.errors.Error"}}},
+                                "type": {"variable": "hydra.core.ast.Expr"}}}}}}}}}}},
             "annotation": {
               "map": [
                 {
@@ -4399,7 +4494,7 @@
         "signature": {
           "typeParameters": [],
           "parameters": [{"name": "arg0", "type": {"variable": "hydra.typescript.syntax.Program"}, "isLazy": false}],
-          "result": {"type": {"variable": "hydra.core.ast.Expr"}}},
+          "result": {"type": {"either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"variable": "hydra.core.ast.Expr"}}}}},
         "body": {
           "annotated": {
             "body": {
@@ -4415,40 +4510,67 @@
                           "application": {
                             "function": {"project": {"typeName": "hydra.typescript.syntax.Program", "fieldName": "body"}},
                             "argument": {"variable": "prog"}}},
-                        "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.typescript.syntax.ModuleItem"}}, "constraints": []}},
-                      {
-                        "name": "warning",
-                        "term": {
-                          "list": [
-                            {
-                              "application": {
-                                "function": {"variable": "hydra.core.serialization.cst"},
-                                "argument": {
+                        "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.typescript.syntax.ModuleItem"}}, "constraints": []}}],
+                    "body": {
+                      "let": {
+                        "bindings": [
+                          {
+                            "name": "warning",
+                            "term": {
+                              "list": [
+                                {
                                   "application": {
-                                    "function": {"variable": "hydra.typescript.serde.toLineComment"},
-                                    "argument": {"variable": "hydra.core.constants.warningAutoGeneratedFile"}}}}}]},
-                        "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.ast.Expr"}}, "constraints": []}},
-                      {
-                        "name": "items",
-                        "term": {
+                                    "function": {"variable": "hydra.core.serialization.cst"},
+                                    "argument": {
+                                      "application": {
+                                        "function": {"variable": "hydra.typescript.serde.toLineComment"},
+                                        "argument": {"variable": "hydra.core.constants.warningAutoGeneratedFile"}}}}}]},
+                            "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.ast.Expr"}}, "constraints": []}}],
+                        "body": {
                           "application": {
                             "function": {
                               "application": {
                                 "function": {
                                   "typeApplication": {
                                     "body": {
-                                      "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.typescript.syntax.ModuleItem"}}},
+                                      "typeApplication": {
+                                        "body": {
+                                          "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                        "type": {"list": {"variable": "hydra.core.ast.Expr"}}}},
                                     "type": {"variable": "hydra.core.ast.Expr"}}},
-                                "argument": {"variable": "hydra.typescript.serde.moduleItemToExpr"}}},
-                            "argument": {"variable": "body"}}},
-                        "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.ast.Expr"}}, "constraints": []}}],
-                    "body": {
-                      "application": {
-                        "function": {"variable": "hydra.core.serialization.doubleNewlineSep"},
-                        "argument": {
-                          "application": {
-                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat"}, "type": {"variable": "hydra.core.ast.Expr"}}},
-                            "argument": {"list": [{"variable": "warning"}, {"variable": "items"}]}}}}}}}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {
+                                      "application": {
+                                        "function": {
+                                          "typeApplication": {
+                                            "body": {
+                                              "typeApplication": {
+                                                "body": {
+                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.mapList"}, "type": {"variable": "hydra.typescript.syntax.ModuleItem"}}},
+                                                "type": {"variable": "hydra.core.ast.Expr"}}},
+                                            "type": {"variable": "hydra.core.errors.Error"}}},
+                                        "argument": {"variable": "hydra.typescript.serde.moduleItemToExpr"}}},
+                                    "argument": {"variable": "body"}}}}},
+                            "argument": {
+                              "lambda": {
+                                "parameter": "items",
+                                "domain": {"list": {"variable": "hydra.core.ast.Expr"}},
+                                "body": {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "either": {
+                                            "right": {
+                                              "application": {
+                                                "function": {"variable": "hydra.core.serialization.doubleNewlineSep"},
+                                                "argument": {
+                                                  "application": {
+                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat"}, "type": {"variable": "hydra.core.ast.Expr"}}},
+                                                    "argument": {"list": [{"variable": "warning"}, {"variable": "items"}]}}}}}}},
+                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                    "type": {"variable": "hydra.core.ast.Expr"}}}}}}}}}}}}},
             "annotation": {
               "map": [
                 {
@@ -5770,6 +5892,68 @@
                                 "parameter": "_",
                                 "domain": {"variable": "hydra.typescript.syntax.ObjectTypeExpression"},
                                 "body": {"literal": {"string": "Object"}}}}},
+                          {
+                            "name": "unknown",
+                            "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "unknown"}}}}},
+                          {
+                            "name": "tuple",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "ts",
+                                "domain": {"list": {"variable": "hydra.typescript.syntax.TypeExpression"}},
+                                "body": {
+                                  "application": {
+                                    "function": {"variable": "hydra.core.lib.strings.concat"},
+                                    "argument": {
+                                      "list": [
+                                        {"literal": {"string": "["}},
+                                        {
+                                          "application": {
+                                            "function": {"application": {"function": {"variable": "hydra.core.lib.strings.join"}, "argument": {"literal": {"string": ", "}}}},
+                                            "argument": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {
+                                                    "function": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.typescript.syntax.TypeExpression"}}},
+                                                        "type": {"literal": "string"}}},
+                                                    "argument": {"variable": "hydra.typescript.serde.typeExpressionToString"}}},
+                                                "argument": {"variable": "ts"}}}}},
+                                        {"literal": {"string": "]"}}]}}}}}},
+                          {
+                            "name": "intersection",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "ts",
+                                "domain": {"list": {"variable": "hydra.typescript.syntax.TypeExpression"}},
+                                "body": {
+                                  "application": {
+                                    "function": {"application": {"function": {"variable": "hydra.core.lib.strings.join"}, "argument": {"literal": {"string": "&"}}}},
+                                    "argument": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {
+                                                "body": {
+                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.typescript.syntax.TypeExpression"}}},
+                                                "type": {"literal": "string"}}},
+                                            "argument": {"variable": "hydra.typescript.serde.typeExpressionToString"}}},
+                                        "argument": {"variable": "ts"}}}}}}}},
+                          {
+                            "name": "readonly",
+                            "handler": {
+                              "lambda": {
+                                "parameter": "inner",
+                                "domain": {"variable": "hydra.typescript.syntax.TypeExpression"},
+                                "body": {
+                                  "application": {
+                                    "function": {
+                                      "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "readonly "}}}},
+                                    "argument": {
+                                      "application": {"function": {"variable": "hydra.typescript.serde.typeExpressionToString"}, "argument": {"variable": "inner"}}}}}}}},
                           {
                             "name": "union",
                             "handler": {
