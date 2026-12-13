@@ -517,5 +517,24 @@ dist/emacs-lisp build)."
     (make-hydra_core_graph_primitive
      def2
      (hydra_core_graph_primitive-implementation prim))))
+(defun with-default-implementation (prim)
+  "Attach the kernel's portable defaultImplementation (hydra.core.lib.defaults) to PRIM's definition,
+keeping its native implementation. Lets the reducer honor PRIM's lazy parameters by instantiating
+the default term instead of calling the native (#927)."
+  (let* ((def0 (hydra_core_graph_primitive-definition prim))
+         (pname (hydra_core_packaging_primitive_definition-name def0))
+         (default-impl (cdr (assoc pname hydra_core_lib_defaults_default_implementations #'equal))))
+    (when (null default-impl)
+      (error "with-default-implementation: no defaultImplementation for %s" pname))
+    (make-hydra_core_graph_primitive
+     (make-hydra_core_packaging_primitive_definition
+      pname
+      (hydra_core_packaging_primitive_definition-metadata def0)
+      (hydra_core_packaging_primitive_definition-signature def0)
+      (hydra_core_packaging_primitive_definition-is_pure def0)
+      (hydra_core_packaging_primitive_definition-is_total def0)
+      (list :given default-impl))
+     (hydra_core_graph_primitive-implementation prim))))
+
 
 (provide 'hydra-prims)

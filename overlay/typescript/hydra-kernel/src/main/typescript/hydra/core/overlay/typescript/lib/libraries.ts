@@ -353,13 +353,15 @@ const u2 = <A, B, C>(
   dec2: (g: Graph, t: Term) => Either<HydraError, B>,
   f: (a: A, b: B) => C,
   enc: (c: C) => Term,
+  lazyPositions?: readonly number[],
 ): Primitive =>
   prim(qname, scheme(tyFn(in1, tyFn(in2, outT))),
     (g, args) =>
       bind(need(args, 0, qname), (a0) =>
         bind(need(args, 1, qname), (a1) =>
           bind(dec1(g, a0), (x) =>
-            bind(dec2(g, a1), (y) => right(enc(f(x, y))))))));
+            bind(dec2(g, a1), (y) => right(enc(f(x, y))))))),
+    lazyPositions);
 
 // Decode aliases.
 const dInt32 = (g: Graph, t: Term) => extractCore.int32(g, t) as Either<HydraError, number>;
@@ -458,8 +460,8 @@ const logicPrimitives = (): readonly Primitive[] => {
   const a = tyVar("a");
   return [
     u1("hydra.core.lib.logic.not", tyBool, tyBool, dBool, libLogic.not, tBool),
-    u2("hydra.core.lib.logic.and", tyBool, tyBool, tyBool, dBool, dBool, libLogic.and, tBool),
-    u2("hydra.core.lib.logic.or", tyBool, tyBool, tyBool, dBool, dBool, libLogic.or, tBool),
+    u2("hydra.core.lib.logic.and", tyBool, tyBool, tyBool, dBool, dBool, libLogic.and, tBool, [1]),
+    u2("hydra.core.lib.logic.or", tyBool, tyBool, tyBool, dBool, dBool, libLogic.or, tBool, [1]),
     prim("hydra.core.lib.logic.ifElse", scheme(tyFnCurried(tyBool, a, a, a), ["a"]),
       (g, args) =>
         bind(need(args, 0, "ifElse"), (a0) =>

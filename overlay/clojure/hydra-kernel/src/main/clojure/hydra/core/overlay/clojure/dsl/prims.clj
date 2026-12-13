@@ -175,6 +175,18 @@
         new-def (assoc def_ :signature new-sig)]
     (assoc prim :definition new-def)))
 
+(defn with-default-implementation
+  "Attach the kernel's portable defaultImplementation (hydra.core.lib.defaults) to `prim`'s definition,
+   keeping its native implementation. Lets the reducer honor `prim`'s lazy parameters by instantiating
+   the default term instead of calling the native (#927)."
+  [prim]
+  (let [def_ (:definition prim)
+        pname (:name def_)
+        default-impl (get @(ns-resolve 'hydra.core.lib.defaults 'hydra_core_lib_defaults_default_implementations) pname)]
+    (when (nil? default-impl)
+      (throw (ex-info (str "with-default-implementation: no defaultImplementation for " pname) {})))
+    (assoc prim :definition (assoc def_ :default_implementation (list :given default-impl)))))
+
 ;; Error helpers
 
 (defn- other-err [msg]

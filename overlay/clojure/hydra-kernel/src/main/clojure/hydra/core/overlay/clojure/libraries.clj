@@ -239,16 +239,16 @@
 (defn register-logic []
   (let [
         a (p/tc-variable "a")]
-    {(prim-name 'hydra.core.lib.logic/hydra_core_lib_logic_and)    (p/prim2 (prim-name 'hydra.core.lib.logic/hydra_core_lib_logic_and)
+    {(prim-name 'hydra.core.lib.logic/hydra_core_lib_logic_and)    (p/with-default-implementation (p/lazy-args [1] (p/prim2 (prim-name 'hydra.core.lib.logic/hydra_core_lib_logic_and)
                                     (fn [a b] ((logic/hydra_overlay_clojure_lib_logic_and a) b))
-                                    [] (p/tc-boolean) (p/tc-boolean) (p/tc-boolean))
+                                    [] (p/tc-boolean) (p/tc-boolean) (p/tc-boolean))))
      (prim-name 'hydra.core.lib.logic/hydra_core_lib_logic_if_else) (p/lazy-args [1 2] (p/prim3 (prim-name 'hydra.core.lib.logic/hydra_core_lib_logic_if_else)
                                     (fn [cond t f] (((logic/hydra_overlay_clojure_lib_logic_if_else cond) t) f))
                                     [] (p/tc-boolean) a a a))
      (prim-name 'hydra.core.lib.logic/hydra_core_lib_logic_not)    (p/prim1 (prim-name 'hydra.core.lib.logic/hydra_core_lib_logic_not)    logic/hydra_overlay_clojure_lib_logic_not [] (p/tc-boolean) (p/tc-boolean))
-     (prim-name 'hydra.core.lib.logic/hydra_core_lib_logic_or)     (p/prim2 (prim-name 'hydra.core.lib.logic/hydra_core_lib_logic_or)
+     (prim-name 'hydra.core.lib.logic/hydra_core_lib_logic_or)     (p/with-default-implementation (p/lazy-args [1] (p/prim2 (prim-name 'hydra.core.lib.logic/hydra_core_lib_logic_or)
                                     (fn [a b] ((logic/hydra_overlay_clojure_lib_logic_or a) b))
-                                    [] (p/tc-boolean) (p/tc-boolean) (p/tc-boolean))}))
+                                    [] (p/tc-boolean) (p/tc-boolean) (p/tc-boolean))))}))
 
 ;; ============================================================
 ;; Maps

@@ -32,7 +32,7 @@
           tc-effect tc-unit tc-void tc-named
           tc-variable tc-term tc-comparison tc-ordered tc-ordered-key
           tc-function tc-function-with-reduce
-          prim0 prim1 prim2 prim3 lazy-args default-fallback-primitive)
+          prim0 prim1 prim2 prim3 lazy-args with-default-implementation default-fallback-primitive)
   (begin
 
     ;; ============================================================================
@@ -611,5 +611,24 @@
                      (hydra_core_packaging_primitive_definition-is_total def0)
                      (hydra_core_packaging_primitive_definition-default_implementation def0))))
         (make-hydra_core_graph_primitive def2 (hydra_core_graph_primitive-implementation prim))))
+
+    ;; Attach the kernel's portable defaultImplementation (hydra.core.lib.defaults) to a primitive's
+    ;; definition, keeping its native implementation. Lets the reducer honor the primitive's lazy
+    ;; parameters by instantiating the default term instead of calling the native (#927).
+    (define (with-default-implementation prim)
+      (let* ((def0 (hydra_core_graph_primitive-definition prim))
+             (pname (hydra_core_packaging_primitive_definition-name def0))
+             (entry (assoc pname def:hydra_core_lib_defaults_default_implementations)))
+        (if (not entry)
+            (error "with-default-implementation: no defaultImplementation for" pname)
+            (make-hydra_core_graph_primitive
+              (make-hydra_core_packaging_primitive_definition
+                pname
+                (hydra_core_packaging_primitive_definition-metadata def0)
+                (hydra_core_packaging_primitive_definition-signature def0)
+                (hydra_core_packaging_primitive_definition-is_pure def0)
+                (hydra_core_packaging_primitive_definition-is_total def0)
+                (list 'given (cdr entry)))
+              (hydra_core_graph_primitive-implementation prim)))))
 
 ))

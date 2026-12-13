@@ -964,16 +964,18 @@ object Libraries:
   private def logicPrimitives(): Map[String, Primitive] =
     val a = tVar("a")
     Map(
-      hydra.core.lib.logic.and.name -> mkPrimImpl(hydra.core.lib.logic.and.name, tMono(tFun(tBool, tFun(tBool, tBool))),
-        impl2((a, b) => mkBool(exBool(a) && exBool(b)))),
+      // and/or are lazy in their second operand; the reducer instantiates their default implementation
+      // (ifElse a b false / ifElse a true b) rather than calling the native, which needs a literal.
+      hydra.core.lib.logic.and.name -> withLazy(mkPrimImpl(hydra.core.lib.logic.and.name, tMono(tFun(tBool, tFun(tBool, tBool))),
+        impl2((a, b) => mkBool(exBool(a) && exBool(b)))), Seq(1)),
       // ifElse is higher-order (lazy args act like functions)
       hydra.core.lib.logic.ifElse.name -> withLazy(mkPrimImpl(hydra.core.lib.logic.ifElse.name, tScheme(Seq("a"),
         tFun(tBool, tFun(a, tFun(a, a)))),
         impl3((cond, ifTrue, ifFalse) => if exBool(cond) then ifTrue else ifFalse)), Seq(1, 2)),
       hydra.core.lib.logic.not.name -> mkPrimImpl(hydra.core.lib.logic.not.name, tMono(tFun(tBool, tBool)),
         impl1(a => mkBool(!exBool(a)))),
-      hydra.core.lib.logic.or.name -> mkPrimImpl(hydra.core.lib.logic.or.name, tMono(tFun(tBool, tFun(tBool, tBool))),
-        impl2((a, b) => mkBool(exBool(a) || exBool(b)))),
+      hydra.core.lib.logic.or.name -> withLazy(mkPrimImpl(hydra.core.lib.logic.or.name, tMono(tFun(tBool, tFun(tBool, tBool))),
+        impl2((a, b) => mkBool(exBool(a) || exBool(b)))), Seq(1)),
     )
 
   // ===== Maps primitives =====

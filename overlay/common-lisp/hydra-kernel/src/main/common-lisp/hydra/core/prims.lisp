@@ -175,6 +175,25 @@
                       (hydra_core_packaging_primitive_definition-default_implementation def))))
       (make-primitive new-def (primitive-implementation prim)))))
 
+(defun with-default-implementation (prim)
+  "Attach the kernel's portable defaultImplementation (hydra.core.lib.defaults) to PRIM's definition,
+   keeping its native implementation. Lets the reducer honor PRIM's lazy parameters by instantiating
+   the default term instead of calling the native (#927)."
+  (let* ((def (primitive-definition prim))
+         (pname (hydra_core_packaging_primitive_definition-name def))
+         (default-impl (cdr (assoc pname hydra_core_lib_defaults_default_implementations :test #'equal))))
+    (when (null default-impl)
+      (error "with-default-implementation: no defaultImplementation for ~A" pname))
+    (make-primitive
+      (make-hydra_core_packaging_primitive_definition
+        pname
+        (hydra_core_packaging_primitive_definition-metadata def)
+        (hydra_core_packaging_primitive_definition-signature def)
+        (hydra_core_packaging_primitive_definition-is_pure def)
+        (hydra_core_packaging_primitive_definition-is_total def)
+        (list :given default-impl))
+      (primitive-implementation prim))))
+
 ;; ============================================================================
 ;; Error helpers
 ;; ============================================================================

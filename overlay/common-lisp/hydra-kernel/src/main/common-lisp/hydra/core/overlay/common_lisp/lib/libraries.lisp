@@ -408,16 +408,16 @@
   (let (
         (a (tc-variable "a")))
     (list
-      (cons (prim-name hydra_core_lib_logic_and)    (prim2 (prim-name hydra_core_lib_logic_and)
+      (cons (prim-name hydra_core_lib_logic_and)    (with-default-implementation (lazy-args '(1) (prim2 (prim-name hydra_core_lib_logic_and)
                                          hydra_overlay_common_lisp_lib_logic_and
-                                         nil (tc-boolean) (tc-boolean) (tc-boolean)))
+                                         nil (tc-boolean) (tc-boolean) (tc-boolean)))))
       (cons (prim-name hydra_core_lib_logic_if_else) (lazy-args '(1 2) (prim3 (prim-name hydra_core_lib_logic_if_else)
                                          hydra_overlay_common_lisp_lib_logic_if_else
                                          nil (tc-boolean) a a a)))
       (cons (prim-name hydra_core_lib_logic_not)    (prim1 (prim-name hydra_core_lib_logic_not)    hydra_overlay_common_lisp_lib_logic_not nil (tc-boolean) (tc-boolean)))
-      (cons (prim-name hydra_core_lib_logic_or)     (prim2 (prim-name hydra_core_lib_logic_or)
+      (cons (prim-name hydra_core_lib_logic_or)     (with-default-implementation (lazy-args '(1) (prim2 (prim-name hydra_core_lib_logic_or)
                                          hydra_overlay_common_lisp_lib_logic_or
-                                         nil (tc-boolean) (tc-boolean) (tc-boolean))))))
+                                         nil (tc-boolean) (tc-boolean) (tc-boolean))))))))
 
 ;; ============================================================================
 ;; Maps
