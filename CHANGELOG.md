@@ -15,6 +15,312 @@ they are documented here for completeness.
 
 ---
 
+## [0.18.2] - 2026-12-14
+
+Syntax release: the `.hydra` textual syntax gets the revised canonical form from [#857](https://github.com/CategoricalData/hydra/issues/857). Built-in type constructors
+apply by juxtaposition, sets and maps carry a `set`/`map` head, `given`/`left`/`right` take plain arguments,
+primitive signatures are curried, and constraints move to a trailing `where` clause.
+Every kernel `.hydra` source is reprinted in the new form.
+The parser still accepts the 0.18.1 forms, so most existing files keep working; the exceptions are listed under
+Breaking changes, and the [0.18.1 → 0.18.2 migration guide](https://claude.ai/artifact/65YxYRHtjmues853kfLcGf)
+walks through them with examples.
+The release also brings a type-aware second pass to `.hydra` name resolution, omitted `none` fields, the operator
+and destructuring sugar, declaration-order comparison of union values, a VS Code grammar with a bundled language
+server, and the Coq-to-Rocq rename.
+
+### Breaking changes
+
+#### `.hydra` syntax
+
+See the [migration guide](https://claude.ai/artifact/65YxYRHtjmues853kfLcGf) for old/new examples of each item,
+and for a mechanical migration procedure.
+
+- **Six newly reserved words** ([#857](https://github.com/CategoricalData/hydra/issues/857)): `case`, `class`, `instance`, `kind`, `where` and `with` can no longer be
+  used bare as variable names, binders, type variables, type references or the heads of `Name{…}` sugar; the
+  parser fails with `reserved word used bare: <word>`.
+  Field positions are unaffected (`record{kind: string}`, `Foo{kind = x}` and `Foo/kind` still parse), except a
+  bare unit field such as `Color{with}`, which must be backticked.
+  Definitions named with these words still parse, but every reference to them must be backticked.
+  Rename or backtick (``λ`kind`. … `kind` ``) affected identifiers before reprinting, since the reprint tools must
+  parse the file first.
+  `lazy` was never reserved in code, despite the 0.18.1 specification listing it, and remains usable as an
+  identifier.
+- **A leading `∀` in a type definition builds `Type.forall`** ([#857](https://github.com/CategoricalData/hydra/issues/857)): `type Box = ∀a. record{value: a}` now reads
+  as a scheme with no variables whose body is `forall a. record{…}`, the same as `type Box = forall a. …` always
+  did and as the new `type Box a = …` form.
+  In 0.18.1 the `∀` header's variables stayed on the `TypeScheme`.
+  No error is raised; only hand-written `type … = ∀…` is affected, since the 0.18.1 printer wrote `forall`.
+  A constraint header (`type T = ∀a. (ordering a) ⇒ …`) is kept in the module and printed back, but inference
+  ignores it, as it did in 0.18.1: the variable becomes an unconstrained `forall a.`, and nothing fails or warns.
+- **A leading `forall` in a term signature opens the type parameters** ([#857](https://github.com/CategoricalData/hydra/issues/857)): `term idf : forall a. a → a = …`
+  now reads as type parameter `a`, one parameter of type `a` and result `a`.
+  In 0.18.1 only `∀` opened the header, so the same text was a signature with no parameters whose result type was
+  `Type.forall(a, a → a)`.
+  To keep the old reading, parenthesize: `term idf : (forall a. a → a) = …`.
+  Let-binding ascriptions (`x:(…)`) are unchanged: only `∀` opens their header.
+- **A trailing `@{…}` in a signature annotates the parameter or result, not its type** ([#857](https://github.com/CategoricalData/hydra/issues/857)): in a term or
+  primitive signature, `int32@{tag = "x"} → string` now yields `Parameter{type = int32, annotations = {tag = "x"}}`
+  with an unannotated type; a `description` key is lifted into the parameter's or result's description.
+  A non-map annotation in that position (`int32@foo → string`) and a non-string `description` are errors.
+  An annotation the type continues past, such as `map int32 @{k = v} string`, stays on the type.
+  To keep a type annotation, parenthesize: `(int32@{tag = "x"}) → string`; the 0.18.2 printer writes it that way.
+  Type definitions and let ascriptions are unaffected.
+- **Doc comments: a second prose paragraph is description, not comments** ([#878](https://github.com/CategoricalData/hydra/issues/878)): in a `##` doc block, every line
+  before the first `@key` line is now the description, with blank `##` lines kept as paragraph breaks, and
+  `EntityMetadata.comments` come only from `## @comment` lines.
+  In 0.18.1 the second prose paragraph became `comments`, one entry per line, and later paragraphs were dropped.
+  The change is silent: a 0.18.1-printed block such as a description, a blank `##`, a comment paragraph and then
+  `## @availableSince 0.15` now reads as a two-paragraph description with `comments = []`.
+  Where the paragraph was meant as comments, prefix each line with `@comment ` and drop the blank `##` before the
+  key lines.
+  A reprint cannot do this for you, because it parses with the new rules first.
+- **Missing import aliases are a parse error** ([#884](https://github.com/CategoricalData/hydra/issues/884)): a dotted name whose prefix is the last
+  segment of a bare import, such as `math.cos` after `import hydra.core.lib.math`, now fails at parse time with
+  `math.cos: no binding; did you mean `import hydra.core.lib.math as math`?`.
+  In 0.18.1 the name was kept as the absolute name `math.cos` and failed later as an undefined reference.
+  Fix: `import hydra.core.lib.math as math`, or write `cos` or `hydra.core.lib.math.cos`.
+  A file that already conformed to the specification (every dependency has an import line) is affected only if
+  it used an absolute dotted name for an unimported module whose prefix collides with a bare import's trailing
+  segments.
+- **Canonical printed form changed** ([#857](https://github.com/CategoricalData/hydra/issues/857)): `hydra.core.print.*` and `print-hydra-sources` now write the 0.18.2
+  forms listed under Highlights, and a printed module starts with the comment line `# hydra-syntax: 2`
+  (informational; the parser treats it as an ordinary comment and does not check it).
+  Tools that compare printed text byte for byte will see different output.
+  Output in the new form is **not readable by a 0.18.1 parser**: once a file is reprinted it needs 0.18.2.
+  Migration: fix the items above first, then reprint each file's text with the library function
+  `hydra.core.print.packaging.reformatModule : string → either string string`, which preserves `#` comments.
+  There is no command-line tool for it yet; `print-hydra-sources` and `bin/reprint-hydra-sources.sh` print only
+  Hydra's own kernel modules and do not read user files.
+  `reformatModule` is context-free (no type environment), so it does not omit `none` fields, does not apply the
+  wrapper and injection corrections, and may add import lines for the kernel modules a file depends on; review
+  the diff.
+  The VS Code extension's Format Document uses the comment-stripping `parseModule` path and so drops hand-written
+  `#` comments.
+- **Deprecated input forms** ([#857](https://github.com/CategoricalData/hydra/issues/857)): the 0.18.1 spellings `list<T>`, `map<K, V>` (and the other angle-bracket
+  constructors), `wrap(T)`, headless `{…}` set and map literals, the parenthesized primitive signature
+  `primitive f (p: T) : R` and the `(c) ⇒` constraint header are still accepted in 0.18.2 but are deprecated and
+  will be removed in a later release; reprint to adopt the new forms.
+  `given(x)`, `left(x)` and `right(x)` are **not** deprecated: they stay valid as a keyword applied to a
+  parenthesized argument, and the printer simply writes `given x`, `left x`, `right (f x)`.
+- **Printed modules leave out `none` fields** ([#877](https://github.com/CategoricalData/hydra/issues/877)): with a type environment, the module printer omits a record
+  field whose value is a bare `none` and whose type is `optional<T>`.
+  A reader with the same type environment fills the fields back in; a reader without one gets the record as
+  written, minus those fields.
+  Only the typed module printer (used by `print-hydra-sources` for the kernel) omits fields; `reformatModule`
+  keeps every field.
+  To print every kernel field, use `print-hydra-sources --full-fields`.
+
+#### Other breaking changes
+
+- **`hydra.core.typing.Parameter`** ([#857](https://github.com/CategoricalData/hydra/issues/857)): `Parameter.name` is now optional, and `Parameter` and `Result` gain an
+  `annotations` field.
+  Host-native code that constructs these values directly must be updated.
+  Two new packaging validation rules check primitive parameter names: unnamed primitive parameters are an error,
+  and a parameter-name mismatch is a warning.
+- **Coq is now Rocq** ([#871](https://github.com/CategoricalData/hydra/issues/871)): the `hydra-coq` package is now `hydra-rocq`, its modules move from `hydra.coq.*`
+  to `hydra.rocq.*`, the Haskell executable `generate-coq` is now `generate-rocq`, and the `.v` runtime moves
+  from `src/main/coq/` to `src/main/rocq/`.
+  The package is not published, so only source-checkout users are affected.
+- **hydra-build module renames** ([#631](https://github.com/CategoricalData/hydra/issues/631)): `hydra.build.packagingProfile` is now `hydra.build.packaging`, and
+  `hydra.build.manifestWriter` is now `hydra.build.manifests`.
+- **Union values compare by declaration order** ([#848](https://github.com/CategoricalData/hydra/issues/848)): equality and ordering primitives on every host now order
+  union values by the declared order of their variants (via the new `hydra.core.ordering.termOrderKey`), ignore
+  annotations at any depth, and store map keys and set elements with their annotations stripped.
+  Sets and maps of union values can therefore iterate and print in a different order than in 0.18.1.
+- **Stricter type validation** ([#848](https://github.com/CategoricalData/hydra/issues/848)): a deep comparability check rejects function- and effect-bearing types
+  (including through named types) as map keys, set elements, and the operands of equality and ordering
+  constraints.
+  `void` is allowed in `either`, union variants, function codomains and `effect`, and is rejected as an
+  `optional` element.
+- **`hydra.pg.subtermGraph` encoding changed** ([#864](https://github.com/CategoricalData/hydra/issues/864)): property graphs produced by 0.18.1 differ in shape.
+  Edge labels and property keys now use erased steps, so their set is bounded by the schema: collection indexes
+  move into an `index` edge property, and edge labels are qualified as `<owner label>.<step>`; ids keep the full
+  path.
+  Every non-folded subterm now has a containment edge, where 0.18.1 had edges only for variable references.
+  A leaf is now any data-like term (literals, unit and collections of them), and it folds into a property of its
+  parent unless it is a list, set or map element, which now gets its own vertex.
+  Record, wrap and injection vertices are labelled by their nominal type name, not their printed structural type.
+  The new `hydra.pg.subtypeGraph` derives the matching property-graph schema.
+- **GraphSON 3.0 type names** ([#753](https://github.com/CategoricalData/hydra/issues/753)): extended types use the `gx:` prefix, and the Int64 and Date types are
+  written `g:Int64` and `g:Date`; `ByteBuffer` is `gx:ByteBuffer`.
+  GraphSON output from `hydra-pg` changes for those types.
+- **Cross-host float-to-decimal results** ([#783](https://github.com/CategoricalData/hydra/issues/783), [#819](https://github.com/CategoricalData/hydra/issues/819)): `float32ToDecimal` and `float64ToDecimal` now produce the
+  shortest round-trip digits at minimal scale on every host, so some hosts return different decimals (and JSON
+  output) than in 0.18.1.
+
+### Highlights
+
+- **Revised textual syntax** ([#857](https://github.com/CategoricalData/hydra/issues/857)). The parser accepts, and the printer writes:
+  - built-in type constructors applied by juxtaposition, like any named type: `list int32`,
+    `map string (list int32)`, `wrap int32`, `either string int32`;
+  - headed collection literals, `set{1:int32, 2:int32}` and `map{"a" = 1:int32}`, with `set{}` and `map{}` as
+    the empty forms;
+  - keyword constructors applied to a plain argument: `given x`, `left x`, `right (f x)`;
+  - curried primitive signatures with optionally named parameters,
+    `primitive ifElse : ∀x. (p: boolean) → (t: lazy x) → (f: lazy x) → x`;
+  - constraints as a trailing `where` clause,
+    `primitive compare : ∀x. (x: x) → (y: x) → Comparison where ordering x`;
+  - projection and unwrap paths, `Person/firstName` and `Meters/`;
+  - declared type parameters, `type Pair a b = (a, b)`, which mean the same as `type Pair = forall a, b. (a, b)`
+    and `type Pair = ∀a, b. (a, b)`;
+  - `@{…}` annotations on individual signature parameters and results, with a `description` key lifted into the
+    parameter's or result's description.
+
+  Every Unicode token now has a permanent ASCII spelling that the parser accepts everywhere: `\` for `λ`,
+  `/\` for `Λ`, `forall` for `∀`, `->` for `→`, `=>` for `⇒`, `.<T>` for `⟨T⟩`, and `!` for `¬`.
+  Syntax-revision tests cover the parser and printer, and `docs/specification/syntax.md` and the
+  Textual syntax by example wiki page are rewritten for the new forms.
+- **Operator, pipeline and destructuring sugar** ([#811](https://github.com/CategoricalData/hydra/issues/811)): parse-only infix sugar for arithmetic (`+ - * /`),
+  comparison (`< <= == >= >`), boolean (`&& || !`) and pipelines (`x |> f`), desugared to `hydra.core.lib.*`
+  primitive applications.
+  Binary operators must be surrounded by whitespace, so `a/b` and `a<b` are not operator expressions.
+  Destructuring patterns for pairs and typed records work in `let` and `λ`.
+- **Omitted `none` fields** ([#877](https://github.com/CategoricalData/hydra/issues/877)): a record term in a `.hydra` module may leave out its `none`-valued optional
+  fields, and the reader fills them in from the record type, as the JSON format does.
+  Leaving out a non-optional field is an error that names the field and the record type.
+- **Type-aware second pass in `.hydra` name resolution** ([#887](https://github.com/CategoricalData/hydra/issues/887), [#842](https://github.com/CategoricalData/hydra/issues/842)): `parseModules` has parsed in two passes
+  since 0.18.1 (first to learn the names each file declares, then each file again against the dependency modules
+  plus those stage-one modules, rejecting duplicate module names).
+  0.18.2 gives the second pass a type environment (`parseModuleWithTypes`), so wrapper and injection correction
+  and `none` filling see every file's types, including types declared in other files of the same call.
+  `T{x}` over a wrapper type becomes `wrap(T){x}` before names are resolved, so `x` resolves like any other name.
+  Errors carry the path of their source file.
+- **VS Code extension and language server** ([#806](https://github.com/CategoricalData/hydra/issues/806), [#836](https://github.com/CategoricalData/hydra/issues/836)): the in-repository extension under `editors/vscode/`
+  highlights the 0.18.2 syntax (with frozen 0.18.1 fixtures tested in CI), offers snippets and Lean-style
+  `\lambda`-type abbreviations, and bundles a first increment of the new `hydra-lsp` language server for
+  diagnostics and whole-document formatting.
+  The extension is not yet published to a marketplace; install it from a CI VSIX artifact or a local build.
+- **Rocq** ([#871](https://github.com/CategoricalData/hydra/issues/871)): Hydra's Coq support is renamed to Rocq throughout, and the coder now reserves Rocq's keywords,
+  requires a declared module outside `hydra.*`, and prefixes record constructors from other namespaces.
+
+### New features
+
+- **Property-graph schemas from type graphs** ([#864](https://github.com/CategoricalData/hydra/issues/864)): `hydra.pg.subtypeGraph` derives a property-graph schema from
+  a type graph, as the subtype-graph twin of `hydra.pg.subtermGraph`, with conformance tests and specification.
+- **Term unification and modal assertions** ([#713](https://github.com/CategoricalData/hydra/issues/713)): the kernel gains `hydra.core.modal` (types for modally
+  qualified assertions), `TermConstraint` and `TermUnificationError`, and term unification over the data
+  fragment (`unifyTerms`, `unifyTermConstraints`, `joinTerms`).
+- **Staged JSON coder** ([#850](https://github.com/CategoricalData/hydra/issues/850)): `compileEncoder`, `compileDecoder` and `jsonCoder` build a reusable JSON coder per
+  type, tested to agree with `fromJson`/`toJson`; the Python `equality.equal` overlay gains a native fast path.
+- **Value constraints** ([#734](https://github.com/CategoricalData/hydra/issues/734)): the new `hydra.core.constraints.model` module defines a typed vocabulary for value
+  constraints.
+- **Declarative package descriptors** ([#851](https://github.com/CategoricalData/hydra/issues/851)): every `package.json` declares its module membership and generation
+  profiles; `hydra.build.format` gains module-source and generation-profile types, and `hydra.build.profiles`
+  evaluates them; a CI guard checks that each descriptor reproduces its `manifest.json`.
+- **Annotation validation** ([#715](https://github.com/CategoricalData/hydra/issues/715), [#872](https://github.com/CategoricalData/hydra/issues/872)): annotation terms on types are validated against the lexical
+  environment of their node, and package validation reports these errors for type definitions too.
+- **Type source spans** ([#833](https://github.com/CategoricalData/hydra/issues/833)): the textual parser records source spans for type nodes
+  (`parseTypeWithSpans`, `hydra.core.positions.spanAtTypePath`), including types embedded in terms.
+- **Doc comments** ([#878](https://github.com/CategoricalData/hydra/issues/878)): multi-line field docs and multi-paragraph definition docs round-trip, and
+  `EntityMetadata` comments are written as `## @comment` lines (see Breaking changes for the reading rule).
+- **Comment-preserving reformat** ([#842](https://github.com/CategoricalData/hydra/issues/842)): the new library function `hydra.core.print.packaging.reformatModule`
+  parses a module's text comment-aware and reprints it in the canonical form, keeping `#` comments before term,
+  type, `let`, lambda and `case` bodies.
+  It is the supported reprint entry point for user `.hydra` files; it is not yet wired into a CLI.
+- **Missing import aliases** ([#884](https://github.com/CategoricalData/hydra/issues/884)): a dotted name whose prefix is the last segment of a
+  bare import is reported as a missing import alias rather than an unresolved name.
+- **Mixed modules** ([#380](https://github.com/CategoricalData/hydra/issues/380)): `generateSourceFiles` prints a module with both type and term definitions once.
+- **Checked property-graph schema derivation** ([#898](https://github.com/CategoricalData/hydra/issues/898)): `hydra.pg.subtypeGraph.encodeTypeGraphChecked` derives a
+  property-graph schema and fails, naming the definition and path, on function-typed and polymorphic positions and
+  on forall variables, instead of producing a partial schema; it has its own section in the subtype-graph spec.
+- **Kernel test specification pages** ([#891](https://github.com/CategoricalData/hydra/issues/891)): `bin/regenerate-spec.sh --tests` renders every kernel test module as a
+  Markdown page under `docs/specification/tests/`, and CI checks that the checked-in pages are current.
+- **`hydra-migrate`** ([#926](https://github.com/CategoricalData/hydra/issues/926)): a migration tool in the `hydra-build` Python package that rewrites `.hydra` sources from
+  one Hydra version to another by parsing with the old version, migrating the module JSON and printing with the new
+  one. Its first target is 0.18.1 to 0.18.2; every one of the 197 `.hydra` files in the 0.18.1 release migrates and
+  reparses to the same module. Run it with `pip install hydra-build` and
+  `python -m hydra.build.overlay.python.migrate.cli --from 0.18.1 --to 0.18.2 --check src/` (`--in-place` to
+  rewrite). Trailing `# note` comments are dropped with a warning, and output follows the canonical printer.
+
+### Bug fixes
+
+- [#883](https://github.com/CategoricalData/hydra/issues/883): `graphToTermGraph` resolves named types from `schemaTypes`, not `boundTypes`.
+- [#853](https://github.com/CategoricalData/hydra/issues/853): `synthesizeType` types type-applied empty leaves from their arguments, so absent optional fields no longer
+  fail with "untyped optional none".
+- [#854](https://github.com/CategoricalData/hydra/issues/854): `fromJson` names a record decoded through a type application after the applied type, not the wrapper.
+- [#740](https://github.com/CategoricalData/hydra/issues/740): `encodeType`/`encodeTypeNamed` wrap nested type-application encoders, mirroring the decoder fix.
+- [#711](https://github.com/CategoricalData/hydra/issues/711): a transparent schema alias unifies with its body by expansion, never by binding the alias name, and
+  strict hosts no longer eagerly expand a self-referential alias.
+- [#842](https://github.com/CategoricalData/hydra/issues/842): `reformatModule` preserves `#` comments before term, type, `let`, lambda and `case` bodies.
+- [#763](https://github.com/CategoricalData/hydra/issues/763): `printFloat32`/`printFloat64` print subnormals, negative zero and the exponent boundary consistently on
+  the Scala, TypeScript and Scheme hosts.
+- [#783](https://github.com/CategoricalData/hydra/issues/783), [#819](https://github.com/CategoricalData/hydra/issues/819): `float32ToDecimal`/`float64ToDecimal` agree across Haskell, Java, Python, TypeScript, Clojure and
+  the Lisp hosts (see Breaking changes).
+- [#866](https://github.com/CategoricalData/hydra/issues/866): the TypeScript coder types named-type parameters and return types instead of emitting `any`.
+- [#865](https://github.com/CategoricalData/hydra/issues/865): the TypeScript bootstrap CLI's fallback library list includes `functions` and `ordering`, and a new check
+  keeps each host's fallback list in step with its overlay library directory.
+- [#876](https://github.com/CategoricalData/hydra/issues/876): the Python coder escapes docstrings that a raw literal cannot represent.
+- [#882](https://github.com/CategoricalData/hydra/issues/882): Python structural comparison orders generated union variants by a coder-emitted `__variants__`, fixing a
+  crash on mixed variants of non-kernel unions (which broke SHACL serialization).
+- [#879](https://github.com/CategoricalData/hydra/issues/879), [#880](https://github.com/CategoricalData/hydra/issues/880), [#881](https://github.com/CategoricalData/hydra/issues/881): the SHACL coder encodes unit values as typed nodes, requires variant presence on union
+  branches with optional or set payloads, handles `decimal` (as `xsd:decimal`), and erases `forall` and
+  application types instead of skipping them.
+- [#734](https://github.com/CategoricalData/hydra/issues/734): the Java coder emits codecs for wrapper types by eta-expanding point-free bindings, and sizes call sites
+  from the eta-expanded form.
+- [#846](https://github.com/CategoricalData/hydra/issues/846), [#672](https://github.com/CategoricalData/hydra/issues/672): a missing or stale generated coder copy no longer wedges a worktree; `bin/sync.sh` reseeds absent or
+  stale `dist/haskell` packages through the Java seeder and restores committed coder JSON after a failed coder step.
+- [#885](https://github.com/CategoricalData/hydra/issues/885): the `sync-haskell.sh` test cache hashes every `dist/haskell` package, so a change confined to an extension
+  package no longer skips `stack test`.
+- [#789](https://github.com/CategoricalData/hydra/issues/789): `writeModuleJson` and `generateSourcesWithTransform` verify their output, so a truncated write is no longer
+  cached.
+- [#813](https://github.com/CategoricalData/hydra/issues/813): the Python test runner's benchmark JSON records real per-test outcomes.
+- [#897](https://github.com/CategoricalData/hydra/issues/897): the printer backticks name segments that do not start with a letter, so digit-leading names parse back.
+- [#857](https://github.com/CategoricalData/hydra/issues/857): a shortened import prefix is a parse-time error, the abutting `a/b` is neither a path nor division, and the
+  printer, parser, generated pages and syntax specification agree on annotations, names and declarations.
+- [#867](https://github.com/CategoricalData/hydra/issues/867): `verify-json-kernel`/`update-json-kernel` substitute textual sources, so `.hydra`-only kernel definitions are
+  no longer reported as drift.
+- [#884](https://github.com/CategoricalData/hydra/issues/884): the Java and Python bootstrap drivers no longer apply the overlay redirect to library names inside string
+  literals.
+
+### Improvements
+
+- The kernel's documentation and error messages use the `optional`/`given`/`none` vocabulary instead of
+  `Maybe`/`Just`/`Nothing`, and "print" instead of "show" ([#401](https://github.com/CategoricalData/hydra/issues/401)).
+- The TypeScript host generates modules in one batch, bisecting on failure, instead of rebuilding the codegen
+  graph per module ([#820](https://github.com/CategoricalData/hydra/issues/820)).
+- Golden-output tests for the Pegasus, C++ and Rust coders, and schema-validity tests for the hydra-ext syntax
+  modules ([#816](https://github.com/CategoricalData/hydra/issues/816)).
+
+### Documentation
+
+- New specification chapters ([#886](https://github.com/CategoricalData/hydra/issues/886)): the formal data model (grammars, well-formedness, and types as terms),
+  the type system (judgments, inference with elaboration, class constraints, unification and checking), the
+  reduction semantics, and encodings with the conformance law; the specification index and validation chapter are
+  updated to match. They are drafts, transcribed from the kernel; follow-up work is tracked under [#886](https://github.com/CategoricalData/hydra/issues/886).
+- `docs/specification/syntax.md` is rewritten for [#857](https://github.com/CategoricalData/hydra/issues/857): token spellings, the canonical forms, reserved words,
+  `where` clauses, the two-pass module read order with its type-aware second pass ([#887](https://github.com/CategoricalData/hydra/issues/887)), and the omitted-field
+  rule ([#877](https://github.com/CategoricalData/hydra/issues/877)).
+- The Textual syntax by example wiki page uses the new forms throughout.
+- The type and primitive specification pages are regenerated in the 0.18.2 notation, and the primitive pages show
+  `.hydra` declarations ([#857](https://github.com/CategoricalData/hydra/issues/857)).
+- The kernel-change recipe gains a "Ship a JSON migration" step: every breaking kernel change ships a module-JSON
+  migration for `hydra-migrate` ([#926](https://github.com/CategoricalData/hydra/issues/926)).
+- The [0.18.1 → 0.18.2 migration guide](https://claude.ai/artifact/65YxYRHtjmues853kfLcGf) lists every breaking
+  and reprinted `.hydra` form with old/new examples and a mechanical migration procedure.
+- The other hand-written specification pages use the 0.18.2 type notation ([#857](https://github.com/CategoricalData/hydra/issues/857)); the data model notes that
+  omitted `none` fields are surface syntax ([#877](https://github.com/CategoricalData/hydra/issues/877)); the validation spec covers annotation terms on type definitions
+  ([#872](https://github.com/CategoricalData/hydra/issues/872)); the ordering spec covers comparable types, `void` placement and declared variant order ([#848](https://github.com/CategoricalData/hydra/issues/848)).
+- A README quick start, getting-started examples fixed against the published 0.18.1 APIs, a corrected
+  contributor-setup for fresh clones, and Lisp README pointers to `overlay/` ([#509](https://github.com/CategoricalData/hydra/issues/509)).
+- `CONTRIBUTING.md` guides outside contributors and their agents ([#583](https://github.com/CategoricalData/hydra/issues/583)) and mentions the devcontainer, which now
+  has default and full tiers matching CI's toolchain ([#895](https://github.com/CategoricalData/hydra/issues/895)).
+- Recipes and troubleshooting cover running `print-hydra-sources` (the kernel's own reprint tool) before a sync
+  ([#380](https://github.com/CategoricalData/hydra/issues/380)), cold-worktree twin edits ([#887](https://github.com/CategoricalData/hydra/issues/887)), two-pass head changes ([#877](https://github.com/CategoricalData/hydra/issues/877)), Python coder edits ([#882](https://github.com/CategoricalData/hydra/issues/882)) and the
+  cold-seed driver retry ([#768](https://github.com/CategoricalData/hydra/issues/768)).
+
+### Internal and build changes
+
+- Haskell-free fast path ([#672](https://github.com/CategoricalData/hydra/issues/672)): non-Haskell syncs skip the Haskell phases when sources are fresh, and
+  `hydra-build` is seeded for non-Haskell targets through the published Java target driver.
+- Digest and freshness fixes ([#841](https://github.com/CategoricalData/hydra/issues/841)): cache misses name their cause, untested Phase 1 runs are recorded separately,
+  and `bootstrap --no-prep` checks freshness instead of re-syncing.
+- The agent harness moved to the separate hydra-agents project, consumed as a submodule ([#583](https://github.com/CategoricalData/hydra/issues/583)).
+- The cold-seed target-driver compile retries on Maven Central rate limits and caches Gradle dependencies in CI
+  ([#768](https://github.com/CategoricalData/hydra/issues/768)); a fast CI gate guards against publish lag ([#737](https://github.com/CategoricalData/hydra/issues/737)); the cold-clone Haskell CI job's timeout is 330 minutes
+  ([#592](https://github.com/CategoricalData/hydra/issues/592)).
+- The build slot is granted first come, first served ([#672](https://github.com/CategoricalData/hydra/issues/672)).
+- `hydra-lsp` is a new, unpublished package with Haskell and TypeScript targets ([#836](https://github.com/CategoricalData/hydra/issues/836)).
+
 ## [0.18.1] - 2026-11-20
 
 Textual-sources release: the whole `hydra-kernel` is now authored as textual `.hydra` files, including the
