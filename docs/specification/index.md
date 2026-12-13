@@ -2,6 +2,14 @@
 
 **Status: Draft** · Version: tracks the repository release (see §5)
 
+**Formal chapters.** The specification is also the formal treatment of Hydra's calculus.
+Of its formal chapters, the [data model](data-model.md) (Part A: grammars and well-formedness)
+and the [type system](type-system.md) are the first drafts intended to become normative;
+the [reduction semantics](reduction.md) is a draft of the reference evaluation relation;
+and the [encodings](encodings.md) chapter is an outline.
+Until a chapter is marked Canonical (§3), treat it as a draft: the rules are transcribed from the kernel
+and may be corrected against it.
+
 This is the specification of Hydra: a functional programming language based on the
 LambdaGraph data model, in which programs are graphs and graphs are programs.
 It is the normative, implementer-facing reference for the language —
@@ -18,24 +26,32 @@ The key words MUST, MUST NOT, SHOULD, and MAY are to be interpreted as described
 
 This specification defines:
 
-- the core data model (`hydra.core.model`): the complete grammar of Hydra terms and types;
+- the core data model (`hydra.core.model`): the complete grammar of Hydra terms and types, and the
+  well-formedness judgments over them;
 - the textual syntax for terms, types, and their dependencies;
 - the constraint classes and the canonical equality and ordering of values;
 - the type system: inference, elaboration, checking, and unification;
+- the reduction semantics: the reference evaluation relation for terms;
+- the encodings of terms and types into graph models (property graphs, RDF and SHACL);
 - validation: the well-formedness constraints on terms, types, modules, and packages;
 - the standard primitive library (`hydra.core.lib.*`);
 - the JSON interchange format.
 
 It does not define: the host-language authoring DSLs, the build and code-generation
 system, or the internal architecture of any implementation.
-The [LambdaGraph paper](https://github.com/CategoricalData/hydra/issues/197) is the
-formal treatment of the underlying calculus; this specification is the implementer-facing
-counterpart, and the two cite each other.
+This specification is also the formal treatment of the underlying calculus, LambdaGraph;
+the type-inference rules are in the [type system](type-system.md) chapter.
+For the conceptual account see the wiki's [Concepts](https://github.com/CategoricalData/hydra/wiki/Concepts) page;
+for how Hydra relates to ontology languages, see
+[Knowledge representation in Hydra](https://github.com/CategoricalData/hydra/wiki/Knowledge-representation-in-Hydra) *(informative)*.
 
 ## 2. Conventions
 
 - **Notation**: terms and types appear in the Hydra textual syntax ([syntax.md](syntax.md)).
-  Inference rules use the judgment forms defined in the type-system chapter.
+  Inference rules use the judgment forms defined in the [type-system chapter](type-system.md#1-judgment-forms):
+`Γ ⊢ e ⇝ e′ : τ` (inference with elaboration) and `Γ ⊢ᶠ e : τ` (checking).
+Grammars and well-formedness judgments are in [data-model.md](data-model.md#part-a--the-formal-data-model),
+and the evaluation relation in [reduction.md](reduction.md).
 - **Names**: fully qualified, dotted (`hydra.core.model.Term`).
 - **Generated and hand-written pages**: catalog pages (per-module reference
   documentation, including the primitive catalog) are generated from the package's
@@ -173,7 +189,8 @@ round-trippable printing, totalized partiality, and functorial-last parameter or
 
 Part I — The language:
 
-- [The core data model](data-model.md) — terms, types, names, graphs, and the construct families; the
+- [The core data model](data-model.md) — Part A: the formal grammars of terms and types and their
+  well-formedness judgments; Part B: terms, types, names, graphs, and the construct families, the
   conformance surface for the core representation *(early draft)*. The exhaustive per-`hydra.core.model`-type
   catalog is the generated module page (#723).
 - [Textual syntax](syntax.md) — the notation for terms, types, and their dependencies
@@ -184,7 +201,9 @@ Part I — The language:
 
 Part II — The type system:
 
-- Type inference and elaboration *(planned; consumes the rule enumeration of #377)*
+- [The type system](type-system.md) — typing rules, inference with elaboration to System F, class constraints,
+  unification, and the checking judgment *(Draft)*
+- [Reduction semantics](reduction.md) — the reference evaluation relation *(Draft)*
 - [Validation](validation.md) — conformance, the representation-generic framework, and the rule catalog
 - [Compatibility](compatibility.md) — the compatibility policy *(Draft; applies from 1.0)*
 
@@ -203,7 +222,8 @@ Part IV — Interchange:
 - [JSON format](json-format.md) — the wire format
 - [Term graphs](term-graph.md) — the subterm-graph structure consumed by graph-model encodings
 - [Subterm graph: property-graph encoding](pg/subterm-graph.md) — the `hydra.pg.subtermGraph` encoding
+- [Subtype graph: property-graph schema](pg/subtype-graph.md) — the `hydra.pg.subtypeGraph` encoding
+- [Encodings](encodings.md) — the conformance law common to the graph encodings, and an index of them *(outline)*
 
 Planned (deferred beyond the current release): effects · graphs and modules ·
-reduction semantics · standard mappings (property graphs, RDF) ·
-appendices (conformance-suite format).
+a normative RDF/SHACL encoding · appendices (conformance-suite format).

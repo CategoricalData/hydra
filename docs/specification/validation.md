@@ -157,29 +157,46 @@ well-typed) · variable shadowing · annotation nesting (**nested annotations ar
 [syntax.md](syntax.md); avoiding them is a convention, not an error) · degenerate-type warnings
 (emptyRecordType, singleVariantUnion).
 
-## 5. Constraints beyond the type system (declared today, enforcement under investigation)
+## 5. Constraints beyond the type system (vocabulary landed, enforcement pending)
 
 Hydra's type system enforces structural typing and the constraint classes; validation (§4) enforces
 well-formedness. A third category — **value constraints** the type system cannot express (length,
-cardinality, numeric range, patterns, refinements) — is validation's natural home (role 3, §1), and
+cardinality, numeric range, patterns, uniqueness, refinements) — is validation's natural home (role 3, §1), and
 is where Hydra approaches, without adopting, dependent types.
 
-**Current state.** The intent for some of these constraints is already *declarable* via type
-annotations: the authoring DSL provides `nonemptyList`, `minLengthList n`, `twoOrMoreList`,
-`boundedList min max`, `nonemptyMap`, `boundedMap min max`, and `setMinLength` / `setMaxLength`, which
-attach `minLength` / `maxLength` annotations to list, set, and map types. **These annotations are not
-yet enforced** — no validation check reads them — so they express intent only, which is why the
-helpers are rarely used.
+**Current state.**
+- **Vocabulary (landed).** `hydra.core.constraints.model` is a typed vocabulary of author-supplied constraints that
+  travel with a model: cardinality, length, range, pattern, membership, boolean combinations, uniqueness, and an
+  arbitrary-predicate escape hatch ([#734](https://github.com/CategoricalData/hydra/issues/734)).
+  Each variant's meaning is its translation to a boolean predicate term, and a variant is well-formed only where
+  the focus type satisfies the variant's class gate (for example, `ordering` for a range).
+- **Enforcement (not yet).** Nothing in `hydra.core.validate.model` reads the vocabulary yet, so declared constraints
+  express intent only. The design is that `uniqueness` and `predicate` are reserved: encountering one when the rule
+  is enabled must produce a "reserved constraint not yet enforced" finding, never a silent pass.
+- **Older declarations.** The authoring DSL's annotation helpers (`nonemptyList`, `minLengthList n`, `boundedList`,
+  `boundedMap`, `setMinLength`, and so on) attach `minLength` / `maxLength` annotations that no check reads either.
+  How they relate to the typed vocabulary is for #734 and [#712](https://github.com/CategoricalData/hydra/issues/712)
+  to settle.
 
-**Scope.** Which value-constraint varieties Hydra should support formally for 1.0 — and, per variety,
-whether they belong to the type system (the dependent-types route,
-[#345](https://github.com/CategoricalData/hydra/issues/345)) or to this validation layer as data —
-is under investigation in [#712](https://github.com/CategoricalData/hydra/issues/712). This section
-will be made normative once that scope is decided; enforcing the already-declared length/cardinality
-annotations through a validation check is the concrete first step in that arc.
+**Local and graph-wide constraints.** The rules of §4 are mostly local: each looks at a term, a type or a module.
+Many constraints are not. A uniqueness constraint, a referential constraint or a minimum inbound cardinality is a
+condition on a whole graph, and enforcing it is a different group of validation rules from the local
+well-formedness rules. The same framework applies as long as the graph is treated as what it is, a mutually recursive
+`let` term whose bindings are the elements. The framework already has whole-set rules (for example, the universe-level
+module-partition rule of §4.1), and graph-level constraints for property graphs are reserved for a later stage
+of #734.
+
+**Scope.** Which value-constraint varieties Hydra supports formally for 1.0, and for each whether it belongs to the
+type system (the dependent-types route, [#345](https://github.com/CategoricalData/hydra/issues/345)) or to this
+validation layer as data, is under investigation in #712. This section will be made normative once that scope is
+decided; enforcing the declared constraints through validation checks is the concrete first step.
 
 ## 6. Open items
 
+- **Totality.** A MUST-class rule requiring every definition in the Hydra repository to be total (exhaustive `cases`,
+  and structural or fuel-bounded recursion), with a profile-level switch for other projects, is tracked in
+  [#907](https://github.com/CategoricalData/hydra/issues/907). Exhaustive `cases` is already enforced (`missingCaseBranches`);
+  the recursion check is not yet live. See [reduction.md](reduction.md#81-termination).
 - Term-layer name validation is narrower than the naming-convention regexes imply: the introduced-name
   checks (lambda parameters, `let` bindings, type-lambda parameters, type-scheme variables) currently
   reject only the empty string, not the full camelCase/PascalCase convention. Whether to enforce the
