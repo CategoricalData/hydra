@@ -167,7 +167,9 @@ lazy val root = (project in file("."))
     // (confirmed empirically during #591 verification: `sonatypeBundleDirectory`
     // silently kept resolving to the plugin's target/sonatype-staging/<version>
     // default until moved into this settings block).
-    sonatypeBundleDirectory := file("{bundle_dir}"),
+    // Relative to this package's base directory, so a dist tree copied to another machine (the release bundle)
+    // still publishes there; an absolute path broke publishSigned on the publishing machine in 0.18.2.
+    sonatypeBundleDirectory := (baseDirectory.value / "{bundle_dir}").getCanonicalFile,
 
     // The standalone per-package build is publish-focused; no test compilation.
     // Tests run from the developer rollup at packages/hydra-scala/.
@@ -265,6 +267,7 @@ def main() -> int:
 
     bundle_dir = args.bundle_dir or os.path.join(
         args.repo_root, "dist", "scala", ".central-portal-bundle")
+    bundle_dir = os.path.relpath(os.path.abspath(bundle_dir), os.path.abspath(out_dir))
 
     build_path = os.path.join(out_dir, "build.sbt")
     plugins_path = os.path.join(project_dir, "plugins.sbt")

@@ -54,7 +54,8 @@ fi
 #   package, not present under `hydra-kernel/`) and is intended for
 #   bootstrap-time use only, not part of the standalone kernel check.
 TS_CONFIG="$PKG_ROOT/tsconfig.json"
-TS_TYPE_ROOTS="$HYDRA_TS_HEAD/node_modules/@types"
+# Relative to the tsconfig, so a dist tree copied to another machine (the release bundle) carries no local path.
+TS_TYPE_ROOTS=$(realpath -m --relative-to="$PKG_ROOT" "$HYDRA_TS_HEAD/node_modules/@types")
 cat > "$TS_CONFIG" <<EOF
 {
   "compilerOptions": {
