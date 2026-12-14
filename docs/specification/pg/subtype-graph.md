@@ -26,6 +26,13 @@ No converse is claimed: the schema admits graphs that no Hydra term produces.
 `encodeTypeGraph` MUST be pure and total over a `TypeGraph`.
 The output is a `hydra.pg.model.GraphSchema Type`: property types and id types are Hydra types, and every id type is `string`.
 
+**HYDRA-PG-SUBTYPE-GRAPH-TYPE-GRAPH-CLOSED** (requirement).
+Every nominal reference in the input `TypeGraph` MUST name a root.
+This is guaranteed by `hydra.core.subterms.schemaToTypeGraph`, which fails with "free type variable in type graph: <name>" for a name
+that is neither declared in the schema nor bound by an enclosing forall, so no edge type of the derived schema has an endpoint
+without a vertex type.
+A `TypeGraph` built any other way MUST satisfy the same condition; `encodeTypeGraph` does not check it.
+
 ## Vertex types
 
 **HYDRA-PG-SUBTYPE-GRAPH-VERTEX-TYPE-PER-NODE** (requirement).

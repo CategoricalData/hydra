@@ -221,9 +221,9 @@ Part IV — Interchange:
 - [Serialization](serialization.md) — serializability of types; the encode/decode contract
 - [JSON format](json-format.md) — the wire format
 - [Term graphs](term-graph.md) — the subterm-graph structure consumed by graph-model encodings
-- [Subterm graph: property-graph encoding](pg/subterm-graph.md) — the `hydra.pg.subtermGraph` encoding
-- [Subtype graph: property-graph schema](pg/subtype-graph.md) — the `hydra.pg.subtypeGraph` encoding
 - [Encodings](encodings.md) — the conformance law common to the graph encodings, and an index of them *(outline)*
+- [Property-graph encodings](pg/index.md) — the chapter overview: [subterm graph](pg/subterm-graph.md) (terms),
+  [subtype graph](pg/subtype-graph.md) (types), and [annotated records](pg/annotated-records.md)
 
 Planned (deferred beyond the current release): effects · graphs and modules ·
 a normative RDF/SHACL encoding · appendices (conformance-suite format).

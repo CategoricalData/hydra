@@ -47,6 +47,8 @@ checkable: validate the source, encode both sides, validate the target ([validat
 - **Terms:** [Subterm graph: property-graph encoding](pg/subterm-graph.md) (`hydra.pg.subtermGraph`).
 - **Types:** [Subtype graph: property-graph schema](pg/subtype-graph.md) (`hydra.pg.subtypeGraph`), the schema-side
   twin of the term encoding, designed so that the conformance law above holds for the pair.
+- **Overview:** [Property-graph encodings](pg/index.md) is the chapter entry: it adds the annotation-directed encoding of
+  records, the GraphSON serialization and the data-value system, and states which hosts the encodings are tested on.
 
 ### 3.2 RDF and SHACL
 

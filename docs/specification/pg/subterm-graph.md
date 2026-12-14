@@ -40,7 +40,7 @@ The *path text* of a path is its printing by `hydra.core.print.paths.subtermPath
 
 **HYDRA-PG-SUBTERM-GRAPH-TERM-NODE-ID-TERM** (requirement).
 The id of a node MUST be the string literal `<root>` if the path is empty, and `<root>#<path text>` otherwise.
-Distinct nodes therefore have distinct ids.
+Distinct nodes therefore have distinct ids, provided that no root name contains `#`; the encoding does not escape it, and this is a precondition on root names.
 
 ## Vertices
 
@@ -168,5 +168,8 @@ The variable is wrapped in a list on purpose; see the bare-variable-root limitat
 
 `hydra.pg.test.subtermGraph` (`packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Test/SubtermGraph.hs`)
 tests the node-id and tag helpers, and the vertex and edge counts of end-to-end encodings.
-It currently covers the provisions on node ids, erased steps, vertices, edges (including qualified labels) and edge-id uniqueness.
-The property-key and attribute-value tables are not yet covered by tests.
+It covers the provisions on node ids, erased steps, vertices, edges (including qualified labels) and edge-id uniqueness, the
+property keys of leaf fields and of `@recordTypeName` attributes, and the tag and value of the attribute variants it tests (type names,
+lambda domain, let-binding type scheme, literal).
+The keys of primitive references (`<step>` and `<step>:<index>`) and the remaining attribute values are not yet covered.
+These tests run on the Haskell host only (see [the overview](index.md#hosts)).
