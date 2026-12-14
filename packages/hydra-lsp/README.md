@@ -2,8 +2,7 @@
 
 The Hydra language server (#808, increment 1: #836), written in Hydra.
 
-The translingual layers live here as Hydra modules and generate to every target
-(currently Haskell and TypeScript):
+The translingual layers live here as Hydra modules and generate to each of the package's targets:
 
 - `hydra.ext.lsp.protocol` — the subset of the Language Server Protocol types the server uses.
   Enumerations (e.g. `DiagnosticSeverity`) are unions, per Hydra house style.

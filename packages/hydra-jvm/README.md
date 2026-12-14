@@ -1,7 +1,7 @@
 # Hydra-JVM
 
 This package contains shared JVM utilities used across Hydra's JVM-targeting coders:
-`hydra-java`, `hydra-scala`, and (in future) `hydra-clojure`.
+`hydra-java` and `hydra-scala`.
 It factors out cross-coder logic so each JVM-language package depends on `hydra-jvm`
 rather than duplicating the shared code or importing across coder boundaries.
 

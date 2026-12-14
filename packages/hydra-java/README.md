@@ -6,7 +6,7 @@ Hydra-Java passes all tests in the
 ensuring identical behavior with Hydra-Haskell and Hydra-Python.
 
 Hydra is a type-aware data transformation toolkit which aims to be highly flexible and portable.
-It has its roots in graph databases and type theory, and provides APIs in Haskell, Java, Python, Scala, TypeScript, and Lisp.
+It has its roots in graph databases and type theory, and provides APIs in several host languages.
 See the main Hydra [README](https://github.com/CategoricalData/hydra) for more details.
 
 JavaDocs for `hydra-java` can be found

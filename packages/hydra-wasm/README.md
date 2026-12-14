@@ -3,7 +3,7 @@
 The Hydra WebAssembly coder, plus pointers to the corresponding runtime
 infrastructure.
 
-`packages/hydra-wasm/` contains the **coder**: the Hydra DSL sources that
+`packages/hydra-wasm/` contains the **coder**: the Hydra modules that
 translate kernel modules to WAT (the textual form of WebAssembly). The
 **runtime harness** — the Wasm runtime, the import/export plumbing, and
 the test driver — lives in [`heads/wasm/`](https://github.com/CategoricalData/hydra/tree/main/heads/wasm).

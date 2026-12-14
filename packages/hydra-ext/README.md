@@ -1,7 +1,7 @@
 # Hydra-Ext
 
 **Extension coders** for Hydra: schema languages and data formats outside the
-core `hydra-pg` / `hydra-rdf` set. This package holds DSL sources only — generated
+core `hydra-pg` / `hydra-rdf` set. This package holds sources only; generated
 output lands under `dist/<lang>/hydra-ext/` for each target language that the
 package supports.
 

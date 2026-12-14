@@ -4,7 +4,7 @@ Hydra is a functional programming language based on the [LambdaGraph](https://bi
 exploring an isomorphism between typed lambda calculus and labeled hypergraphs.
 See the main Hydra [README](https://github.com/CategoricalData/hydra) for project overview and use cases.
 
-This package contains the **Haskell coder DSL sources**: the type and term modules
+This package contains the **Haskell coder**: the type and term modules
 that describe how to translate Hydra modules into Haskell source code.
 The runnable Haskell head (primitives, DSL runtime, generation drivers, exec binaries,
 test runners) lives under [`heads/haskell/`](https://github.com/CategoricalData/hydra/tree/main/heads/haskell).

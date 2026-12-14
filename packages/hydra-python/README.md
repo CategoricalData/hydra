@@ -1,6 +1,6 @@
 # Hydra-Python
 
-This package contains the **Python coder DSL sources**: Python modules that describe
+This package contains the **Python coder**: Python modules that describe
 how to translate Hydra modules into Python source code. The runnable Python head
 (hand-written primitives, DSL runtime, pyproject.toml, test runner) lives in
 [`heads/python/`](https://github.com/CategoricalData/hydra/tree/main/heads/python).

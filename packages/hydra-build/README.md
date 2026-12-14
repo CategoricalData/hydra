@@ -1,9 +1,7 @@
 # Hydra-Build
 
 `hydra-build` is the translingual home of Hydra's build system, promoted into Hydra itself.
-It is generated from a common set of DSL sources into every self-hosting dialect
-(Haskell, Java, Python, Scala, TypeScript, and the four Lisp dialects) and depends only on
-`hydra-kernel`.
+It depends only on `hydra-kernel`.
 
 The modules were extracted from `hydra-kernel` under #546 (part of the #416 effort to
 express Hydra's own build/sync system as Hydra modules rather than host-native scripts).

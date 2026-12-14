@@ -4,8 +4,7 @@ A TypeScript implementation of the [Hydra](https://github.com/CategoricalData/hy
 system and kernel.
 
 **Status:** TypeScript is a full Hydra implementation.
-As a **target**, the kernel passes the full hydra-kernel test suite
-(2570 of 2577 tests passing, 7 skipped as `disabled` upstream, 0 failing).
+As a **target**, the kernel passes the full hydra-kernel test suite.
 As a **host**, TypeScript drives code generation for all other supported targets
 (Haskell, Python, Scala, Clojure, Scheme, Common Lisp, Emacs Lisp, and Java)
 from the language-neutral JSON kernel with no heap or stack failures (#462).

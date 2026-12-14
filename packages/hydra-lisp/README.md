@@ -6,9 +6,9 @@ covering four dialects: Clojure, Scheme (R7RS), Common Lisp, and Emacs Lisp.
 All four dialects share a single code generator (the Lisp coder) and serializer,
 but each has its own runtime primitives and test runner.
 
-In the 0.15 layout:
+Layout:
 
-- **Lisp coder DSL sources** (this package):
+- **Lisp coder sources** (this package):
   [`packages/hydra-lisp/src/main/haskell/Hydra/Sources/Lisp/`](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-lisp/src/main/haskell/Hydra/Sources/Lisp).
 - **Hand-written primitives and runtime** for each dialect, copied onto the generated distribution:
   [`overlay/clojure/hydra-kernel/`](https://github.com/CategoricalData/hydra/tree/main/overlay/clojure/hydra-kernel),

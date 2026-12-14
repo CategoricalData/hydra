@@ -2,7 +2,7 @@
 
 The Hydra Rust coder.
 
-`packages/hydra-rust/` contains the **coder**: the Hydra DSL sources that
+`packages/hydra-rust/` contains the **coder**: the Hydra modules that
 translate kernel modules to Rust source. There is no runtime head yet —
 Rust is a generation target only, and this package has not yet been wired
 into the sync matrix as a first-class target (see issue #382).
