@@ -1,10 +1,6 @@
 {
   "currentVersion": "0.18.2",
-  "hostVersion": "0.18.1",
-  "hostOverrides": {
-    "java": "local",
-    "python": "local"
-  },
+  "hostVersion": "0.18.2",
   "generators": {
     "default": "java",
     "bootstrapSeedHost": "java-published",
