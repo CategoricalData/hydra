@@ -1725,44 +1725,48 @@
                                             "parameter": "_",
                                             "domain": "unit",
                                             "body": {
-                                              "typeApplication": {
-                                                "body": {
-                                                  "typeApplication": {
-                                                    "body": {
-                                                      "either": {
-                                                        "right": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {
+                                                    "function": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {
+                                                            "body": {
+                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.map"}, "type": {"variable": "hydra.rdf.syntax.Description"}}},
+                                                            "type": {"pair": {"first": {"list": {"variable": "hydra.rdf.syntax.Description"}}, "second": {"literal": {"integer": "int32"}}}}}},
+                                                        "type": {"variable": "hydra.core.errors.Error"}}},
+                                                    "argument": {
+                                                      "lambda": {
+                                                        "parameter": "__d",
+                                                        "domain": {"variable": "hydra.rdf.syntax.Description"},
+                                                        "body": {
                                                           "typeApplication": {
                                                             "body": {
                                                               "typeApplication": {
-                                                                "body": {
-                                                                  "pair": {
-                                                                    "first": {
-                                                                      "list": [
-                                                                        {
-                                                                          "application": {
-                                                                            "function": {
-                                                                              "application": {
-                                                                                "function": {"variable": "hydra.rdf.shacl.coder.withType"},
-                                                                                "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.model.Unit"}}}}}},
-                                                                            "argument": {
-                                                                              "record": {
-                                                                                "typeName": "hydra.rdf.syntax.Description",
-                                                                                "fields": [
-                                                                                  {
-                                                                                    "name": "subject",
-                                                                                    "term": {"application": {"function": {"variable": "hydra.rdf.utils.resourceToNode"}, "argument": {"variable": "subject"}}}},
-                                                                                  {
-                                                                                    "name": "graph",
-                                                                                    "term": {
-                                                                                      "wrap": {
-                                                                                        "typeName": "hydra.rdf.syntax.Graph",
-                                                                                        "body": {
-                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}}}}}]}}}}]},
-                                                                    "second": {"variable": "cx"}}},
+                                                                "body": {"pair": {"first": {"list": [{"variable": "__d"}]}, "second": {"variable": "cx"}}},
                                                                 "type": {"list": {"variable": "hydra.rdf.syntax.Description"}}}},
-                                                            "type": {"literal": {"integer": "int32"}}}}}},
-                                                    "type": {"variable": "hydra.core.errors.Error"}}},
-                                                "type": {"pair": {"first": {"list": {"variable": "hydra.rdf.syntax.Description"}}, "second": {"literal": {"integer": "int32"}}}}}}}}},
+                                                            "type": {"literal": {"integer": "int32"}}}}}}}},
+                                                "argument": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {"variable": "hydra.rdf.shacl.coder.withType"},
+                                                        "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.model.Unit"}}}}}},
+                                                    "argument": {
+                                                      "record": {
+                                                        "typeName": "hydra.rdf.syntax.Description",
+                                                        "fields": [
+                                                          {
+                                                            "name": "subject",
+                                                            "term": {"application": {"function": {"variable": "hydra.rdf.utils.resourceToNode"}, "argument": {"variable": "subject"}}}},
+                                                          {
+                                                            "name": "graph",
+                                                            "term": {
+                                                              "wrap": {
+                                                                "typeName": "hydra.rdf.syntax.Graph",
+                                                                "body": {
+                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}}}}}]}}}}}}}}},
                                       {
                                         "name": "record",
                                         "handler": {
@@ -1795,73 +1799,56 @@
                                                             "body": {
                                                               "typeApplication": {
                                                                 "body": {
-                                                                  "typeApplication": {
-                                                                    "body": {"variable": "hydra.core.lib.eithers.map"},
-                                                                    "type": {
-                                                                      "pair": {"first": {"list": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}, "second": {"literal": {"integer": "int32"}}}}}},
-                                                                "type": {"pair": {"first": {"list": {"variable": "hydra.rdf.syntax.Description"}}, "second": {"literal": {"integer": "int32"}}}}}},
-                                                            "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                "type": {
+                                                                  "pair": {"first": {"list": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}, "second": {"literal": {"integer": "int32"}}}}}},
+                                                            "type": {"pair": {"first": {"list": {"variable": "hydra.rdf.syntax.Description"}}, "second": {"literal": {"integer": "int32"}}}}}},
                                                         "argument": {
-                                                          "lambda": {
-                                                            "parameter": "__r",
-                                                            "domain": {
-                                                              "pair": {"first": {"list": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}, "second": {"literal": {"integer": "int32"}}}},
-                                                            "body": {
-                                                              "typeApplication": {
-                                                                "body": {
-                                                                  "typeApplication": {
-                                                                    "body": {
-                                                                      "pair": {
-                                                                        "first": {
-                                                                          "list": [
-                                                                            {
-                                                                              "application": {
-                                                                                "function": {"application": {"function": {"variable": "hydra.rdf.shacl.coder.withType"}, "argument": {"variable": "rname"}}},
-                                                                                "argument": {
-                                                                                  "record": {
-                                                                                    "typeName": "hydra.rdf.syntax.Description",
-                                                                                    "fields": [
-                                                                                      {
-                                                                                        "name": "subject",
-                                                                                        "term": {"application": {"function": {"variable": "hydra.rdf.utils.resourceToNode"}, "argument": {"variable": "subject"}}}},
-                                                                                      {
-                                                                                        "name": "graph",
-                                                                                        "term": {
-                                                                                          "wrap": {
-                                                                                            "typeName": "hydra.rdf.syntax.Graph",
-                                                                                            "body": {
-                                                                                              "application": {
-                                                                                                "function": {
-                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
-                                                                                                "argument": {
-                                                                                                  "application": {
-                                                                                                    "function": {
-                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
-                                                                                                    "argument": {
-                                                                                                      "application": {
-                                                                                                        "function": {
-                                                                                                          "typeApplication": {
-                                                                                                            "body": {
-                                                                                                              "typeApplication": {
-                                                                                                                "body": {"variable": "hydra.core.lib.pairs.first"},
-                                                                                                                "type": {"list": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}}},
-                                                                                                            "type": {"literal": {"integer": "int32"}}}},
-                                                                                                        "argument": {"variable": "__r"}}}}}}}}}}]}}}}]},
-                                                                        "second": {
-                                                                          "application": {
-                                                                            "function": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "typeApplication": {
+                                                                        "body": {
+                                                                          "typeApplication": {
+                                                                            "body": {
                                                                               "typeApplication": {
                                                                                 "body": {
-                                                                                  "typeApplication": {
-                                                                                    "body": {"variable": "hydra.core.lib.pairs.second"},
-                                                                                    "type": {"list": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}}},
-                                                                                "type": {"literal": {"integer": "int32"}}}},
-                                                                            "argument": {"variable": "__r"}}}}},
-                                                                    "type": {"list": {"variable": "hydra.rdf.syntax.Description"}}}},
-                                                                "type": {"literal": {"integer": "int32"}}}}}}}},
+                                                                                  "typeApplication": {"body": {"variable": "hydra.rdf.shacl.coder.foldAccumResult"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                                "type": {"variable": "hydra.core.model.Field"}}},
+                                                                            "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                        "type": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}},
+                                                                    "argument": {
+                                                                      "lambda": {
+                                                                        "parameter": "__cx0",
+                                                                        "domain": {"literal": {"integer": "int32"}},
+                                                                        "body": {
+                                                                          "lambda": {
+                                                                            "parameter": "field",
+                                                                            "domain": {"variable": "hydra.core.model.Field"},
+                                                                            "body": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "application": {
+                                                                                            "function": {"application": {"function": {"variable": "hydra.rdf.shacl.coder.encodeField"}, "argument": {"variable": "rname"}}},
+                                                                                            "argument": {"variable": "subject"}}},
+                                                                                        "argument": {"variable": "field"}}},
+                                                                                    "argument": {"variable": "__cx0"}}},
+                                                                                "argument": {"variable": "g"}}}}}}}}},
+                                                                "argument": {"variable": "cx"}}},
+                                                            "argument": {"variable": "fields"}}}}},
                                                     "argument": {
-                                                      "application": {
-                                                        "function": {
+                                                      "lambda": {
+                                                        "parameter": "__r",
+                                                        "domain": {
+                                                          "pair": {"first": {"list": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}, "second": {"literal": {"integer": "int32"}}}},
+                                                        "body": {
                                                           "application": {
                                                             "function": {
                                                               "application": {
@@ -1870,35 +1857,65 @@
                                                                     "body": {
                                                                       "typeApplication": {
                                                                         "body": {
-                                                                          "typeApplication": {
-                                                                            "body": {
-                                                                              "typeApplication": {"body": {"variable": "hydra.rdf.shacl.coder.foldAccumResult"}, "type": {"literal": {"integer": "int32"}}}},
-                                                                            "type": {"variable": "hydra.core.model.Field"}}},
-                                                                        "type": {"variable": "hydra.core.errors.Error"}}},
-                                                                    "type": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}},
+                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.map"}, "type": {"variable": "hydra.rdf.syntax.Description"}}},
+                                                                        "type": {"pair": {"first": {"list": {"variable": "hydra.rdf.syntax.Description"}}, "second": {"literal": {"integer": "int32"}}}}}},
+                                                                    "type": {"variable": "hydra.core.errors.Error"}}},
                                                                 "argument": {
                                                                   "lambda": {
-                                                                    "parameter": "__cx0",
-                                                                    "domain": {"literal": {"integer": "int32"}},
+                                                                    "parameter": "__d",
+                                                                    "domain": {"variable": "hydra.rdf.syntax.Description"},
                                                                     "body": {
-                                                                      "lambda": {
-                                                                        "parameter": "field",
-                                                                        "domain": {"variable": "hydra.core.model.Field"},
+                                                                      "typeApplication": {
                                                                         "body": {
-                                                                          "application": {
-                                                                            "function": {
-                                                                              "application": {
-                                                                                "function": {
+                                                                          "typeApplication": {
+                                                                            "body": {
+                                                                              "pair": {
+                                                                                "first": {"list": [{"variable": "__d"}]},
+                                                                                "second": {
                                                                                   "application": {
                                                                                     "function": {
+                                                                                      "typeApplication": {
+                                                                                        "body": {
+                                                                                          "typeApplication": {
+                                                                                            "body": {"variable": "hydra.core.lib.pairs.second"},
+                                                                                            "type": {"list": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}}},
+                                                                                        "type": {"literal": {"integer": "int32"}}}},
+                                                                                    "argument": {"variable": "__r"}}}}},
+                                                                            "type": {"list": {"variable": "hydra.rdf.syntax.Description"}}}},
+                                                                        "type": {"literal": {"integer": "int32"}}}}}}}},
+                                                            "argument": {
+                                                              "application": {
+                                                                "function": {"application": {"function": {"variable": "hydra.rdf.shacl.coder.withType"}, "argument": {"variable": "rname"}}},
+                                                                "argument": {
+                                                                  "record": {
+                                                                    "typeName": "hydra.rdf.syntax.Description",
+                                                                    "fields": [
+                                                                      {
+                                                                        "name": "subject",
+                                                                        "term": {"application": {"function": {"variable": "hydra.rdf.utils.resourceToNode"}, "argument": {"variable": "subject"}}}},
+                                                                      {
+                                                                        "name": "graph",
+                                                                        "term": {
+                                                                          "wrap": {
+                                                                            "typeName": "hydra.rdf.syntax.Graph",
+                                                                            "body": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                                                                "argument": {
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                                                                    "argument": {
                                                                                       "application": {
-                                                                                        "function": {"application": {"function": {"variable": "hydra.rdf.shacl.coder.encodeField"}, "argument": {"variable": "rname"}}},
-                                                                                        "argument": {"variable": "subject"}}},
-                                                                                    "argument": {"variable": "field"}}},
-                                                                                "argument": {"variable": "__cx0"}}},
-                                                                            "argument": {"variable": "g"}}}}}}}}},
-                                                            "argument": {"variable": "cx"}}},
-                                                        "argument": {"variable": "fields"}}}}}}}}}},
+                                                                                        "function": {
+                                                                                          "typeApplication": {
+                                                                                            "body": {
+                                                                                              "typeApplication": {
+                                                                                                "body": {"variable": "hydra.core.lib.pairs.first"},
+                                                                                                "type": {"list": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}}},
+                                                                                            "type": {"literal": {"integer": "int32"}}}},
+                                                                                        "argument": {"variable": "__r"}}}}}}}}}}]}}}}}}}}}}}}}}},
                                       {
                                         "name": "set",
                                         "handler": {
@@ -2124,73 +2141,86 @@
                                                             "body": {
                                                               "typeApplication": {
                                                                 "body": {
-                                                                  "typeApplication": {
-                                                                    "body": {"variable": "hydra.core.lib.eithers.map"},
-                                                                    "type": {"pair": {"first": {"list": {"variable": "hydra.rdf.syntax.Triple"}}, "second": {"literal": {"integer": "int32"}}}}}},
-                                                                "type": {"pair": {"first": {"list": {"variable": "hydra.rdf.syntax.Description"}}, "second": {"literal": {"integer": "int32"}}}}}},
-                                                            "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                "type": {"pair": {"first": {"list": {"variable": "hydra.rdf.syntax.Triple"}}, "second": {"literal": {"integer": "int32"}}}}}},
+                                                            "type": {"pair": {"first": {"list": {"variable": "hydra.rdf.syntax.Description"}}, "second": {"literal": {"integer": "int32"}}}}}},
                                                         "argument": {
-                                                          "lambda": {
-                                                            "parameter": "__r",
-                                                            "domain": {"pair": {"first": {"list": {"variable": "hydra.rdf.syntax.Triple"}}, "second": {"literal": {"integer": "int32"}}}},
-                                                            "body": {
-                                                              "typeApplication": {
-                                                                "body": {
-                                                                  "typeApplication": {
-                                                                    "body": {
-                                                                      "pair": {
-                                                                        "first": {
-                                                                          "list": [
-                                                                            {
-                                                                              "application": {
-                                                                                "function": {"application": {"function": {"variable": "hydra.rdf.shacl.coder.withType"}, "argument": {"variable": "rname"}}},
-                                                                                "argument": {
-                                                                                  "record": {
-                                                                                    "typeName": "hydra.rdf.syntax.Description",
-                                                                                    "fields": [
-                                                                                      {
-                                                                                        "name": "subject",
-                                                                                        "term": {"application": {"function": {"variable": "hydra.rdf.utils.resourceToNode"}, "argument": {"variable": "subject"}}}},
-                                                                                      {
-                                                                                        "name": "graph",
-                                                                                        "term": {
-                                                                                          "wrap": {
-                                                                                            "typeName": "hydra.rdf.syntax.Graph",
-                                                                                            "body": {
-                                                                                              "application": {
-                                                                                                "function": {
-                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
-                                                                                                "argument": {
-                                                                                                  "application": {
-                                                                                                    "function": {
-                                                                                                      "typeApplication": {
-                                                                                                        "body": {
-                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}},
-                                                                                                        "type": {"literal": {"integer": "int32"}}}},
-                                                                                                    "argument": {"variable": "__r"}}}}}}}}]}}}}]},
-                                                                        "second": {
-                                                                          "application": {
-                                                                            "function": {
-                                                                              "typeApplication": {
-                                                                                "body": {
-                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}},
-                                                                                "type": {"literal": {"integer": "int32"}}}},
-                                                                            "argument": {"variable": "__r"}}}}},
-                                                                    "type": {"list": {"variable": "hydra.rdf.syntax.Description"}}}},
-                                                                "type": {"literal": {"integer": "int32"}}}}}}}},
-                                                    "argument": {
-                                                      "application": {
-                                                        "function": {
                                                           "application": {
                                                             "function": {
                                                               "application": {
                                                                 "function": {
                                                                   "application": {
-                                                                    "function": {"application": {"function": {"variable": "hydra.rdf.shacl.coder.encodeField"}, "argument": {"variable": "rname"}}},
-                                                                    "argument": {"variable": "subject"}}},
-                                                                "argument": {"variable": "field"}}},
-                                                            "argument": {"variable": "cx"}}},
-                                                        "argument": {"variable": "g"}}}}}}}}}}]}},
+                                                                    "function": {
+                                                                      "application": {
+                                                                        "function": {"application": {"function": {"variable": "hydra.rdf.shacl.coder.encodeField"}, "argument": {"variable": "rname"}}},
+                                                                        "argument": {"variable": "subject"}}},
+                                                                    "argument": {"variable": "field"}}},
+                                                                "argument": {"variable": "cx"}}},
+                                                            "argument": {"variable": "g"}}}}},
+                                                    "argument": {
+                                                      "lambda": {
+                                                        "parameter": "__r",
+                                                        "domain": {"pair": {"first": {"list": {"variable": "hydra.rdf.syntax.Triple"}}, "second": {"literal": {"integer": "int32"}}}},
+                                                        "body": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "typeApplication": {
+                                                                    "body": {
+                                                                      "typeApplication": {
+                                                                        "body": {
+                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.map"}, "type": {"variable": "hydra.rdf.syntax.Description"}}},
+                                                                        "type": {"pair": {"first": {"list": {"variable": "hydra.rdf.syntax.Description"}}, "second": {"literal": {"integer": "int32"}}}}}},
+                                                                    "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                "argument": {
+                                                                  "lambda": {
+                                                                    "parameter": "__d",
+                                                                    "domain": {"variable": "hydra.rdf.syntax.Description"},
+                                                                    "body": {
+                                                                      "typeApplication": {
+                                                                        "body": {
+                                                                          "typeApplication": {
+                                                                            "body": {
+                                                                              "pair": {
+                                                                                "first": {"list": [{"variable": "__d"}]},
+                                                                                "second": {
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "typeApplication": {
+                                                                                        "body": {
+                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}},
+                                                                                        "type": {"literal": {"integer": "int32"}}}},
+                                                                                    "argument": {"variable": "__r"}}}}},
+                                                                            "type": {"list": {"variable": "hydra.rdf.syntax.Description"}}}},
+                                                                        "type": {"literal": {"integer": "int32"}}}}}}}},
+                                                            "argument": {
+                                                              "application": {
+                                                                "function": {"application": {"function": {"variable": "hydra.rdf.shacl.coder.withType"}, "argument": {"variable": "rname"}}},
+                                                                "argument": {
+                                                                  "record": {
+                                                                    "typeName": "hydra.rdf.syntax.Description",
+                                                                    "fields": [
+                                                                      {
+                                                                        "name": "subject",
+                                                                        "term": {"application": {"function": {"variable": "hydra.rdf.utils.resourceToNode"}, "argument": {"variable": "subject"}}}},
+                                                                      {
+                                                                        "name": "graph",
+                                                                        "term": {
+                                                                          "wrap": {
+                                                                            "typeName": "hydra.rdf.syntax.Graph",
+                                                                            "body": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                                                                "argument": {
+                                                                                  "application": {
+                                                                                    "function": {
+                                                                                      "typeApplication": {
+                                                                                        "body": {
+                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}},
+                                                                                        "type": {"literal": {"integer": "int32"}}}},
+                                                                                    "argument": {"variable": "__r"}}}}}}}}]}}}}}}}}}}}}}}}]}},
                                 "argument": {"variable": "term"}}}}}}}}}}},
             "annotation": {
               "map": [
@@ -3534,7 +3564,8 @@
           "parameters": [
             {"name": "arg0", "type": {"variable": "hydra.core.model.Name"}, "isLazy": false},
             {"name": "arg1", "type": {"variable": "hydra.rdf.syntax.Description"}, "isLazy": false}],
-          "result": {"type": {"variable": "hydra.rdf.syntax.Description"}}},
+          "result": {
+            "type": {"either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"variable": "hydra.rdf.syntax.Description"}}}}},
         "body": {
           "annotated": {
             "body": {
@@ -3566,65 +3597,113 @@
                                     "argument": {"variable": "desc"}}}}},
                             "typeScheme": {"variables": [], "body": {"set": {"variable": "hydra.rdf.syntax.Triple"}}, "constraints": []}},
                           {
-                            "name": "subjRes",
+                            "name": "build",
                             "term": {
-                              "application": {
-                                "function": {
-                                  "cases": {
-                                    "typeName": "hydra.rdf.syntax.Node",
-                                    "cases": [
-                                      {
-                                        "name": "iri",
-                                        "handler": {
-                                          "lambda": {
-                                            "parameter": "iri",
-                                            "domain": {"variable": "hydra.rdf.syntax.Iri"},
-                                            "body": {"inject": {"typeName": "hydra.rdf.syntax.Resource", "field": {"name": "iri", "term": {"variable": "iri"}}}}}}},
-                                      {
-                                        "name": "bnode",
-                                        "handler": {
-                                          "lambda": {
-                                            "parameter": "bnode",
-                                            "domain": {"variable": "hydra.rdf.syntax.BlankNode"},
-                                            "body": {"inject": {"typeName": "hydra.rdf.syntax.Resource", "field": {"name": "bnode", "term": {"variable": "bnode"}}}}}}}]}},
-                                "argument": {"variable": "subj"}}},
-                            "typeScheme": {"variables": [], "body": {"variable": "hydra.rdf.syntax.Resource"}, "constraints": []}},
-                          {
-                            "name": "triple",
-                            "term": {
-                              "record": {
-                                "typeName": "hydra.rdf.syntax.Triple",
-                                "fields": [
-                                  {"name": "subject", "term": {"variable": "subjRes"}},
-                                  {
-                                    "name": "predicate",
-                                    "term": {"application": {"function": {"variable": "hydra.rdf.utils.rdfIri"}, "argument": {"literal": {"string": "type"}}}}},
-                                  {
-                                    "name": "object",
-                                    "term": {
-                                      "inject": {
-                                        "typeName": "hydra.rdf.syntax.Node",
-                                        "field": {
-                                          "name": "iri",
-                                          "term": {"application": {"function": {"variable": "hydra.rdf.utils.nameToIri"}, "argument": {"variable": "name"}}}}}}}]}},
-                            "typeScheme": {"variables": [], "body": {"variable": "hydra.rdf.syntax.Triple"}, "constraints": []}}],
-                        "body": {
-                          "record": {
-                            "typeName": "hydra.rdf.syntax.Description",
-                            "fields": [
-                              {"name": "subject", "term": {"variable": "subj"}},
-                              {
-                                "name": "graph",
-                                "term": {
-                                  "wrap": {
-                                    "typeName": "hydra.rdf.syntax.Graph",
+                              "typeLambda": {
+                                "parameter": "t0",
+                                "body": {
+                                  "lambda": {
+                                    "parameter": "subjRes",
+                                    "domain": {"variable": "hydra.rdf.syntax.Resource"},
                                     "body": {
-                                      "application": {
-                                        "function": {
+                                      "let": {
+                                        "bindings": [
+                                          {
+                                            "name": "triple",
+                                            "term": {
+                                              "record": {
+                                                "typeName": "hydra.rdf.syntax.Triple",
+                                                "fields": [
+                                                  {"name": "subject", "term": {"variable": "subjRes"}},
+                                                  {
+                                                    "name": "predicate",
+                                                    "term": {"application": {"function": {"variable": "hydra.rdf.utils.rdfIri"}, "argument": {"literal": {"string": "type"}}}}},
+                                                  {
+                                                    "name": "object",
+                                                    "term": {
+                                                      "inject": {
+                                                        "typeName": "hydra.rdf.syntax.Node",
+                                                        "field": {
+                                                          "name": "iri",
+                                                          "term": {"application": {"function": {"variable": "hydra.rdf.utils.nameToIri"}, "argument": {"variable": "name"}}}}}}}]}},
+                                            "typeScheme": {"variables": [], "body": {"variable": "hydra.rdf.syntax.Triple"}, "constraints": []}}],
+                                        "body": {
+                                          "typeApplication": {
+                                            "body": {
+                                              "typeApplication": {
+                                                "body": {
+                                                  "either": {
+                                                    "right": {
+                                                      "record": {
+                                                        "typeName": "hydra.rdf.syntax.Description",
+                                                        "fields": [
+                                                          {"name": "subject", "term": {"variable": "subj"}},
+                                                          {
+                                                            "name": "graph",
+                                                            "term": {
+                                                              "wrap": {
+                                                                "typeName": "hydra.rdf.syntax.Graph",
+                                                                "body": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.sets.insert"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                                                        "argument": {"variable": "triple"}}},
+                                                                    "argument": {"variable": "triples"}}}}}}]}}}},
+                                                "type": {"variable": "t0"}}},
+                                            "type": {"variable": "hydra.rdf.syntax.Description"}}}}}}}}},
+                            "typeScheme": {
+                              "variables": ["t0"],
+                              "body": {
+                                "function": {
+                                  "domain": {"variable": "hydra.rdf.syntax.Resource"},
+                                  "codomain": {"either": {"left": {"variable": "t0"}, "right": {"variable": "hydra.rdf.syntax.Description"}}}}},
+                              "constraints": []}}],
+                        "body": {
+                          "application": {
+                            "function": {
+                              "cases": {
+                                "typeName": "hydra.rdf.syntax.Node",
+                                "cases": [
+                                  {
+                                    "name": "iri",
+                                    "handler": {
+                                      "lambda": {
+                                        "parameter": "iri",
+                                        "domain": {"variable": "hydra.rdf.syntax.Iri"},
+                                        "body": {
+                                          "application": {
+                                            "function": {"typeApplication": {"body": {"variable": "build"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                            "argument": {"inject": {"typeName": "hydra.rdf.syntax.Resource", "field": {"name": "iri", "term": {"variable": "iri"}}}}}}}}},
+                                  {
+                                    "name": "bnode",
+                                    "handler": {
+                                      "lambda": {
+                                        "parameter": "bnode",
+                                        "domain": {"variable": "hydra.rdf.syntax.BlankNode"},
+                                        "body": {
+                                          "application": {
+                                            "function": {"typeApplication": {"body": {"variable": "build"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                            "argument": {"inject": {"typeName": "hydra.rdf.syntax.Resource", "field": {"name": "bnode", "term": {"variable": "bnode"}}}}}}}}},
+                                  {
+                                    "name": "literal",
+                                    "handler": {
+                                      "lambda": {
+                                        "parameter": "_",
+                                        "domain": {"variable": "hydra.rdf.syntax.Literal"},
+                                        "body": {
                                           "application": {
                                             "function": {
-                                              "typeApplication": {"body": {"variable": "hydra.core.lib.sets.insert"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
-                                            "argument": {"variable": "triple"}}},
-                                        "argument": {"variable": "triples"}}}}}}]}}}}}}}},
+                                              "application": {
+                                                "function": {
+                                                  "typeApplication": {"body": {"variable": "hydra.rdf.shacl.coder.unexpectedE"}, "type": {"variable": "hydra.rdf.syntax.Description"}}},
+                                                "argument": {"literal": {"string": "IRI or blank node subject"}}}},
+                                            "argument": {"literal": {"string": "literal subject"}}}}}}}]}},
+                            "argument": {"variable": "subj"}}}}}}}}},
             "annotation": {
-              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Add an rdf:type triple to an RDF Description"}}}]}}}}}]}
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {"string": "Add an rdf:type triple to an RDF Description; fails if the subject is a literal, which cannot carry a type"}}}]}}}}}]}
