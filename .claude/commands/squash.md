@@ -24,11 +24,14 @@ checkpoints are ready to become a clean history before merge.
 
 Per the CLAUDE.md "Commit workflow" section:
 
-1. **Find the fork point.** Use `git merge-base HEAD main` — the
-   commit where the current branch diverged from main. Squashing
-   resets *to the fork point*, not to main's tip. (Resetting to main's
+1. **Find the fork point.** Run `git fetch origin`, then use `git merge-base HEAD origin/main`:
+   the commit where the current branch diverged from main. Use `origin/main`, never the local
+   `main` ref, which lags behind in the bare-repo layout; a merge-base against a stale `main` is
+   an older commit, and a soft reset to it sweeps hundreds of unrelated files into the squash.
+   Squashing resets *to the fork point*, not to main's tip. (Resetting to main's
    tip silently drops any commits main has acquired since the branch
    diverged. Verified by the `feedback_squash_reset_target.md` memory.)
+   Before committing, check that `git diff --stat <fork-point>` lists only the branch's own files.
 
 2. **Inspect the current commits.** `git log --oneline <fork-point>..HEAD`.
    Show the user. Confirm the squashing plan: which commits collapse

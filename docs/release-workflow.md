@@ -56,6 +56,9 @@ The steps below assume that setup:
    are deleted;
    see [Textual sources](build-system.md#textual-hydra-sources)).
 1. Regenerate all implementations using `bin/sync-all.sh` (see "Synchronizing all implementations" below).
+   In a fresh release worktree, cold-seed first with `bin/sync.sh --hosts haskell --targets haskell --no-tests`:
+   `sync-all.sh` goes through `bin/sync-packages.sh`, which cannot seed an empty `dist/haskell` from
+   `dist/json` and fails at Phase 1 within seconds. The cold seed takes several hours.
 1. Run `./bin/prepare-release.sh` from the repository root.
    This verifies that all implementations are consistent and passing,
    and produces upload-ready release artifacts in `release-artifacts/`
@@ -1058,16 +1061,18 @@ The published artifacts mirror the Java set (with `hydra-pg` still excluded, bel
 | `hydra-lisp_3` | Lisp syntax and the shared coder for the four Lisp dialects. | `hydra-kernel_3` |
 | `hydra-typescript_3` | TypeScript syntax and coder. | `hydra-kernel_3` |
 | `hydra-rdf_3` | RDF, OWL, SHACL, ShEx, XML Schema models. | `hydra-kernel_3` |
-| `hydra-pg_3` _(not yet published)_ | Property graph model, coders, GraphSON, TinkerPop. | `hydra-kernel_3`, `hydra-rdf_3` |
+| `hydra-pg_3` | Property graph model, coders, GraphSON, TinkerPop. | `hydra-kernel_3`, `hydra-rdf_3` |
 
 The publish set is **derived from the `hydra.json` registry** via
 `hydra-packages.py publish-set scala` (#573), same mechanism as the Java/PyPI/npm sets (see
-[Java releases](#java-releases)). `hydra-pg` is **not** in the current Scala publish set — its
-package.json `targetLanguages` does not list `scala`, because the generated Scala pg coder has a
-type-variable threading issue that prevents standalone compilation. Track the fix separately before
-adding `scala` to `hydra-pg`'s `targetLanguages`. `hydra-ext`'s `targetLanguages` also does not
-list `scala`, so it is naturally excluded here too (unrelated to its Java-specific #643 exclusion
-above, which is a temporary post-derivation filter, not a metadata gap).
+[Java releases](#java-releases)). A package is in it when its package.json `registries` lists
+`scala`, even if `targetLanguages` does not: `hydra-rdf` and `hydra-pg` list `scala` only in
+`registries`, and both are published (`hydra-rdf_3` and `hydra-pg_3` since at least 0.17.7).
+`bin/sync-packages.sh` (and so `bin/sync-all.sh`) assembles every package in a target's publish set,
+so `dist/scala/hydra-rdf/` and `dist/scala/hydra-pg/` get their `build.sbt`; before 0.18.2's fix it
+followed `targetLanguages` only, and those two needed `heads/scala/bin/assemble-distribution.sh`
+by hand. `hydra-ext` lists `scala` in neither field, so it is excluded (unrelated to its
+Java-specific #643 exclusion above, which is a temporary post-derivation filter).
 
 Each artifact's `build.sbt` is regenerated from `packages/<pkg>/package.json` and
 `hydra.json:currentVersion` by `bin/lib/generate-scala-package-build.py`, and

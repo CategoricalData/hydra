@@ -759,6 +759,17 @@ If the user reports this error, recommend `ulimit -n 65536` before re-running.
 The kernel limits (`kern.maxfilesperproc` ~ 245760) are far higher; only the
 shell's `ulimit` blocks.
 
+### Stale `dist/haskell` after a rebase over a kernel type change
+
+`dist/haskell` is gitignored, so a rebase does not update it. After rebasing over a kernel type
+change (for example #857's `Parameter` shape), `print-hydra-sources.sh` and any `stack build` fail
+deep in GHC on missing or changed types, after the lane is already held. Before queueing, run
+`python3 bin/lib/check-haskell-seed.py stale . <pkg>...` from the worktree root (no slot needed; it
+prints one line per stale package); if it lists packages, reseed them
+with `heads/java/bin/seed-dist-haskell.sh --packages <pkg,...>` (a flag, not a positional
+argument) and re-apply the overlays, as `bin/sync.sh`'s seed block does. Put the check at the top
+of any build script so a stale seed fails in seconds. (#850, #901, 2026-12-14.)
+
 ## Writing a coder / new target language
 
 ### Lazy primitives: detect head through TypeApplication erasure
@@ -1321,3 +1332,28 @@ isn't yours, stop and ask. Recovery is straightforward via the
 reflog (`git reset --soft <sha-of-the-merge>`) provided you notice
 quickly — but the safer rule is "verify before reset," not "recover
 after reset."
+
+### `tee /dev/stderr` truncates a log that stderr points to
+
+`tee /dev/stderr` reopens `/dev/stderr` by path. When stderr is redirected to a file, that reopen
+uses `O_TRUNC`, so it wipes everything already written, including the slot wrapper's queue and
+holder lines. Combined with `set -o pipefail`, a `grep` that matches nothing (exit 1) in the same
+pipeline then ends the script silently. Write diagnostics with `>&2`, or append to a separate file;
+guard optional matches with `|| true`. (#849, 2026-12-14.)
+
+### GNU `tar --exclude` wildcards match `/`
+
+By default `*` in a `tar --exclude` pattern crosses `/`, so `--exclude='dist/java/*/build'` also
+drops real source such as `dist/java/hydra-build/src/main/java/hydra/build/`. Use
+`tar --anchored --no-wildcards-match-slash`. Before handing a bundle to anyone, extract it into a
+scratch directory and compare per-tree file counts with the source, and check for absolute
+(`find -lname '/*'`) and dangling (`find -xtype l`) symlinks: the TypeScript `dist` trees symlink the
+kernel's `.ts` files with absolute paths, and `publish-npm.sh` relies on them being symlinks.
+(0.18.2 publish bundle, 2026-12-14.)
+
+### A hold-on-failure trap leaves a lane idle
+
+A build script that keeps its lane on failure (so the author can fix and rerun inside the hold)
+blocks every waiter until someone notices. Three lanes sat idle for 25-60 minutes this way on
+2026-12-12/14. Either release on the first failure (the default), or arm a watcher (a Monitor on
+the log) that fires within minutes on the hold line.
