@@ -221,13 +221,19 @@
                                                     "function": {
                                                       "application": {
                                                         "function": {
-                                                          "typeApplication": {
-                                                            "body": {"variable": "hydra.core.unification.unifyTypeConstraints"},
-                                                            "type": {"variable": "hydra.core.typing.InferenceContext"}}},
-                                                        "argument": {"variable": "flowCx"}}},
+                                                          "application": {
+                                                            "function": {
+                                                              "typeApplication": {
+                                                                "body": {"variable": "hydra.core.unification.unifyTypeConstraintsRigid"},
+                                                                "type": {"variable": "hydra.core.typing.InferenceContext"}}},
+                                                            "argument": {"variable": "flowCx"}}},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "schemaTypes"}},
+                                                            "argument": {"variable": "cx"}}}}},
                                                     "argument": {
                                                       "application": {
-                                                        "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "schemaTypes"}},
+                                                        "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "typeVariables"}},
                                                         "argument": {"variable": "cx"}}}}},
                                                 "argument": {"variable": "constraints"}}}}}}},
                                     "argument": {
@@ -4127,32 +4133,46 @@
                                                                                                                                         "function": {
                                                                                                                                           "application": {
                                                                                                                                             "function": {
-                                                                                                                                              "application": {
-                                                                                                                                                "function": {
-                                                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.unification.unifyTypes"}, "type": {"variable": "hydra.core.typing.InferenceContext"}}},
-                                                                                                                                                "argument": {"variable": "fcx4"}}},
-                                                                                                                                            "argument": {
-                                                                                                                                              "application": {
-                                                                                                                                                "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "schemaTypes"}},
-                                                                                                                                                "argument": {"variable": "cx"}}}}},
+                                                                                                                                              "typeApplication": {
+                                                                                                                                                "body": {"variable": "hydra.core.unification.unifyTypeConstraintsRigid"},
+                                                                                                                                                "type": {"variable": "hydra.core.typing.InferenceContext"}}},
+                                                                                                                                            "argument": {"variable": "fcx4"}}},
                                                                                                                                         "argument": {
                                                                                                                                           "application": {
-                                                                                                                                            "function": {"application": {"function": {"variable": "hydra.core.substitution.substInType"}, "argument": {"variable": "s1"}}},
-                                                                                                                                            "argument": {"variable": "t0"}}}}},
+                                                                                                                                            "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "schemaTypes"}},
+                                                                                                                                            "argument": {"variable": "cx"}}}}},
                                                                                                                                     "argument": {
-                                                                                                                                      "inject": {
-                                                                                                                                        "typeName": "hydra.core.model.Type",
-                                                                                                                                        "field": {
-                                                                                                                                          "name": "function",
-                                                                                                                                          "term": {
-                                                                                                                                            "record": {
-                                                                                                                                              "typeName": "hydra.core.model.FunctionType",
-                                                                                                                                              "fields": [
-                                                                                                                                                {"name": "domain", "term": {"variable": "t1"}},
-                                                                                                                                                {
-                                                                                                                                                  "name": "codomain",
-                                                                                                                                                  "term": {"inject": {"typeName": "hydra.core.model.Type", "field": {"name": "variable", "term": {"variable": "v"}}}}}]}}}}}}},
-                                                                                                                                "argument": {"literal": {"string": "application lhs"}}}}}}}},
+                                                                                                                                      "application": {
+                                                                                                                                        "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "typeVariables"}},
+                                                                                                                                        "argument": {"variable": "cx"}}}}},
+                                                                                                                                "argument": {
+                                                                                                                                  "list": [
+                                                                                                                                    {
+                                                                                                                                      "record": {
+                                                                                                                                        "typeName": "hydra.core.typing.TypeConstraint",
+                                                                                                                                        "fields": [
+                                                                                                                                          {
+                                                                                                                                            "name": "left",
+                                                                                                                                            "term": {
+                                                                                                                                              "application": {
+                                                                                                                                                "function": {"application": {"function": {"variable": "hydra.core.substitution.substInType"}, "argument": {"variable": "s1"}}},
+                                                                                                                                                "argument": {"variable": "t0"}}}},
+                                                                                                                                          {
+                                                                                                                                            "name": "right",
+                                                                                                                                            "term": {
+                                                                                                                                              "inject": {
+                                                                                                                                                "typeName": "hydra.core.model.Type",
+                                                                                                                                                "field": {
+                                                                                                                                                  "name": "function",
+                                                                                                                                                  "term": {
+                                                                                                                                                    "record": {
+                                                                                                                                                      "typeName": "hydra.core.model.FunctionType",
+                                                                                                                                                      "fields": [
+                                                                                                                                                        {"name": "domain", "term": {"variable": "t1"}},
+                                                                                                                                                        {
+                                                                                                                                                          "name": "codomain",
+                                                                                                                                                          "term": {"inject": {"typeName": "hydra.core.model.Type", "field": {"name": "variable", "term": {"variable": "v"}}}}}]}}}}}},
+                                                                                                                                          {"name": "comment", "term": {"literal": {"string": "application lhs"}}}]}}]}}}}}}},
                                                                                                                     "argument": {
                                                                                                                       "lambda": {
                                                                                                                         "parameter": "s2",
@@ -7068,17 +7088,26 @@
                                                                                 "argument": {
                                                                                   "application": {
                                                                                     "function": {
-                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                                                    "argument": {
                                                                                       "application": {
-                                                                                        "function": {
-                                                                                          "typeApplication": {
-                                                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.keys"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                                                            "type": {"variable": "hydra.core.model.TypeScheme"}}},
+                                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.sets.union"}, "type": {"variable": "hydra.core.model.Name"}}},
                                                                                         "argument": {
                                                                                           "application": {
-                                                                                            "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "schemaTypes"}},
-                                                                                            "argument": {"variable": "cx"}}}}}}}}}}},
+                                                                                            "function": {
+                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                            "argument": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "typeApplication": {
+                                                                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.keys"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                    "type": {"variable": "hydra.core.model.TypeScheme"}}},
+                                                                                                "argument": {
+                                                                                                  "application": {
+                                                                                                    "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "schemaTypes"}},
+                                                                                                    "argument": {"variable": "cx"}}}}}}}}},
+                                                                                    "argument": {
+                                                                                      "application": {
+                                                                                        "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "typeVariables"}},
+                                                                                        "argument": {"variable": "cx"}}}}}}}}},
                                                                         "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.model.Name"}}, "constraints": []}}],
                                                                     "body": {
                                                                       "let": {
@@ -8623,16 +8652,47 @@
                                                                                                                             "function": {
                                                                                                                               "application": {
                                                                                                                                 "function": {
-                                                                                                                                  "application": {
-                                                                                                                                    "function": {
+                                                                                                                                  "typeApplication": {
+                                                                                                                                    "body": {"variable": "hydra.core.unification.unifyTypeConstraintsRigid"},
+                                                                                                                                    "type": {"variable": "hydra.core.typing.InferenceContext"}}},
+                                                                                                                                "argument": {"variable": "fcx3"}}},
+                                                                                                                            "argument": {
+                                                                                                                              "application": {
+                                                                                                                                "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "schemaTypes"}},
+                                                                                                                                "argument": {"variable": "cx0"}}}}},
+                                                                                                                        "argument": {
+                                                                                                                          "application": {
+                                                                                                                            "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "typeVariables"}},
+                                                                                                                            "argument": {"variable": "cx0"}}}}},
+                                                                                                                    "argument": {
+                                                                                                                      "application": {
+                                                                                                                        "function": {
+                                                                                                                          "application": {
+                                                                                                                            "function": {
+                                                                                                                              "application": {
+                                                                                                                                "function": {
+                                                                                                                                  "typeApplication": {
+                                                                                                                                    "body": {
                                                                                                                                       "typeApplication": {
-                                                                                                                                        "body": {"variable": "hydra.core.unification.unifyTypeLists"},
-                                                                                                                                        "type": {"variable": "hydra.core.typing.InferenceContext"}}},
-                                                                                                                                    "argument": {"variable": "fcx3"}}},
+                                                                                                                                        "body": {
+                                                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.zipWith"}, "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                                                                        "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                                                                    "type": {"variable": "hydra.core.typing.TypeConstraint"}}},
                                                                                                                                 "argument": {
-                                                                                                                                  "application": {
-                                                                                                                                    "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "schemaTypes"}},
-                                                                                                                                    "argument": {"variable": "cx0"}}}}},
+                                                                                                                                  "lambda": {
+                                                                                                                                    "parameter": "l",
+                                                                                                                                    "domain": {"variable": "hydra.core.model.Type"},
+                                                                                                                                    "body": {
+                                                                                                                                      "lambda": {
+                                                                                                                                        "parameter": "r",
+                                                                                                                                        "domain": {"variable": "hydra.core.model.Type"},
+                                                                                                                                        "body": {
+                                                                                                                                          "record": {
+                                                                                                                                            "typeName": "hydra.core.typing.TypeConstraint",
+                                                                                                                                            "fields": [
+                                                                                                                                              {"name": "left", "term": {"variable": "l"}},
+                                                                                                                                              {"name": "right", "term": {"variable": "r"}},
+                                                                                                                                              {"name": "comment", "term": {"literal": {"string": "temporary type bindings"}}}]}}}}}}}},
                                                                                                                             "argument": {
                                                                                                                               "application": {
                                                                                                                                 "function": {
@@ -8643,8 +8703,7 @@
                                                                                                                                         "type": {"variable": "hydra.core.model.Type"}}},
                                                                                                                                     "argument": {"application": {"function": {"variable": "hydra.core.substitution.substInType"}, "argument": {"variable": "s1"}}}}},
                                                                                                                                 "argument": {"variable": "tbins0"}}}}},
-                                                                                                                        "argument": {"variable": "tbins1"}}},
-                                                                                                                    "argument": {"literal": {"string": "temporary type bindings"}}}}}}}},
+                                                                                                                        "argument": {"variable": "tbins1"}}}}}}}}},
                                                                                                         "argument": {
                                                                                                           "lambda": {
                                                                                                             "parameter": "s2",
@@ -12645,7 +12704,7 @@
                               "let": {
                                 "bindings": [
                                   {
-                                    "name": "fcxBody",
+                                    "name": "fcxBody0",
                                     "term": {
                                       "application": {
                                         "function": {
@@ -12655,87 +12714,172 @@
                                         "argument": {"variable": "fcx"}}},
                                     "typeScheme": {"variables": [], "body": {"variable": "hydra.core.typing.InferenceContext"}, "constraints": []}}],
                                 "body": {
-                                  "application": {
-                                    "function": {
-                                      "application": {
-                                        "function": {
-                                          "typeApplication": {
-                                            "body": {
-                                              "typeApplication": {
-                                                "body": {
-                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
-                                                "type": {"variable": "hydra.core.typing.InferenceResult"}}},
-                                            "type": {"variable": "hydra.core.typing.InferenceResult"}}},
-                                        "argument": {
-                                          "application": {
-                                            "function": {
+                                  "let": {
+                                    "bindings": [
+                                      {
+                                        "name": "vResult",
+                                        "term": {"application": {"function": {"variable": "hydra.core.names.freshName"}, "argument": {"variable": "fcxBody0"}}},
+                                        "typeScheme": {
+                                          "variables": [],
+                                          "body": {"pair": {"first": {"variable": "hydra.core.model.Name"}, "second": {"variable": "hydra.core.typing.InferenceContext"}}},
+                                          "constraints": []}}],
+                                    "body": {
+                                      "let": {
+                                        "bindings": [
+                                          {
+                                            "name": "v",
+                                            "term": {
                                               "application": {
                                                 "function": {
-                                                  "application": {
-                                                    "function": {
-                                                      "application": {
-                                                        "function": {"application": {"function": {"variable": "hydra.core.inference.inferTypeOfTerm"}, "argument": {"variable": "fcxBody"}}},
-                                                        "argument": {"variable": "cx"}}},
-                                                    "argument": {"variable": "schema"}}},
-                                                "argument": {
-                                                  "application": {
-                                                    "function": {"project": {"typeName": "hydra.core.model.TypeLambda", "fieldName": "body"}},
-                                                    "argument": {"variable": "ta"}}}}},
-                                            "argument": {"literal": {"string": "type abstraction"}}}}}},
-                                    "argument": {
-                                      "lambda": {
-                                        "parameter": "result",
-                                        "domain": {"variable": "hydra.core.typing.InferenceResult"},
+                                                  "typeApplication": {
+                                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.pairs.first"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                    "type": {"variable": "hydra.core.typing.InferenceContext"}}},
+                                                "argument": {"variable": "vResult"}}},
+                                            "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Name"}, "constraints": []}}],
                                         "body": {
                                           "let": {
                                             "bindings": [
                                               {
-                                                "name": "fcx2",
+                                                "name": "fcxBody",
                                                 "term": {
                                                   "application": {
-                                                    "function": {"application": {"function": {"variable": "hydra.core.names.restoreTrace"}, "argument": {"variable": "fcx"}}},
-                                                    "argument": {
-                                                      "application": {
-                                                        "function": {"project": {"typeName": "hydra.core.typing.InferenceResult", "fieldName": "context"}},
-                                                        "argument": {"variable": "result"}}}}},
+                                                    "function": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.pairs.second"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                        "type": {"variable": "hydra.core.typing.InferenceContext"}}},
+                                                    "argument": {"variable": "vResult"}}},
                                                 "typeScheme": {"variables": [], "body": {"variable": "hydra.core.typing.InferenceContext"}, "constraints": []}}],
                                             "body": {
-                                              "typeApplication": {
+                                              "let": {
+                                                "bindings": [
+                                                  {
+                                                    "name": "rename",
+                                                    "term": {
+                                                      "application": {
+                                                        "function": {
+                                                          "application": {
+                                                            "function": {"variable": "hydra.core.substitution.singletonTypeSubst"},
+                                                            "argument": {
+                                                              "application": {
+                                                                "function": {"project": {"typeName": "hydra.core.model.TypeLambda", "fieldName": "parameter"}},
+                                                                "argument": {"variable": "ta"}}}}},
+                                                        "argument": {"inject": {"typeName": "hydra.core.model.Type", "field": {"name": "variable", "term": {"variable": "v"}}}}}},
+                                                    "typeScheme": {"variables": [], "body": {"variable": "hydra.core.typing.TypeSubst"}, "constraints": []}}],
                                                 "body": {
-                                                  "typeApplication": {
-                                                    "body": {
-                                                      "either": {
-                                                        "right": {
+                                                  "let": {
+                                                    "bindings": [
+                                                      {
+                                                        "name": "ta2",
+                                                        "term": {
                                                           "record": {
-                                                            "typeName": "hydra.core.typing.InferenceResult",
+                                                            "typeName": "hydra.core.model.TypeLambda",
                                                             "fields": [
+                                                              {"name": "parameter", "term": {"variable": "v"}},
                                                               {
-                                                                "name": "term",
+                                                                "name": "body",
                                                                 "term": {
                                                                   "application": {
-                                                                    "function": {"project": {"typeName": "hydra.core.typing.InferenceResult", "fieldName": "term"}},
-                                                                    "argument": {"variable": "result"}}}},
-                                                              {
-                                                                "name": "type",
-                                                                "term": {
+                                                                    "function": {
+                                                                      "application": {"function": {"variable": "hydra.core.substitution.substTypesInTerm"}, "argument": {"variable": "rename"}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"project": {"typeName": "hydra.core.model.TypeLambda", "fieldName": "body"}},
+                                                                        "argument": {"variable": "ta"}}}}}}]}},
+                                                        "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.TypeLambda"}, "constraints": []}}],
+                                                    "body": {
+                                                      "let": {
+                                                        "bindings": [
+                                                          {
+                                                            "name": "cxBody",
+                                                            "term": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "application": {"function": {"variable": "hydra.core.scoping.extendGraphForTypeLambda"}, "argument": {"variable": "cx"}}},
+                                                                "argument": {"variable": "ta2"}}},
+                                                            "typeScheme": {"variables": [], "body": {"variable": "hydra.core.graph.Graph"}, "constraints": []}}],
+                                                        "body": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "typeApplication": {
+                                                                    "body": {
+                                                                      "typeApplication": {
+                                                                        "body": {
+                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                        "type": {"variable": "hydra.core.typing.InferenceResult"}}},
+                                                                    "type": {"variable": "hydra.core.typing.InferenceResult"}}},
+                                                                "argument": {
                                                                   "application": {
-                                                                    "function": {"project": {"typeName": "hydra.core.typing.InferenceResult", "fieldName": "type"}},
-                                                                    "argument": {"variable": "result"}}}},
-                                                              {
-                                                                "name": "subst",
-                                                                "term": {
-                                                                  "application": {
-                                                                    "function": {"project": {"typeName": "hydra.core.typing.InferenceResult", "fieldName": "subst"}},
-                                                                    "argument": {"variable": "result"}}}},
-                                                              {
-                                                                "name": "classConstraints",
-                                                                "term": {
-                                                                  "application": {
-                                                                    "function": {"project": {"typeName": "hydra.core.typing.InferenceResult", "fieldName": "classConstraints"}},
-                                                                    "argument": {"variable": "result"}}}},
-                                                              {"name": "context", "term": {"variable": "fcx2"}}]}}}},
-                                                    "type": {"variable": "hydra.core.errors.Error"}}},
-                                                "type": {"variable": "hydra.core.typing.InferenceResult"}}}}}}}}}}}}}}}}}}},
+                                                                    "function": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "application": {
+                                                                            "function": {
+                                                                              "application": {
+                                                                                "function": {"application": {"function": {"variable": "hydra.core.inference.inferTypeOfTerm"}, "argument": {"variable": "fcxBody"}}},
+                                                                                "argument": {"variable": "cxBody"}}},
+                                                                            "argument": {"variable": "schema"}}},
+                                                                        "argument": {
+                                                                          "application": {
+                                                                            "function": {"project": {"typeName": "hydra.core.model.TypeLambda", "fieldName": "body"}},
+                                                                            "argument": {"variable": "ta2"}}}}},
+                                                                    "argument": {"literal": {"string": "type abstraction"}}}}}},
+                                                            "argument": {
+                                                              "lambda": {
+                                                                "parameter": "result",
+                                                                "domain": {"variable": "hydra.core.typing.InferenceResult"},
+                                                                "body": {
+                                                                  "let": {
+                                                                    "bindings": [
+                                                                      {
+                                                                        "name": "fcx2",
+                                                                        "term": {
+                                                                          "application": {
+                                                                            "function": {"application": {"function": {"variable": "hydra.core.names.restoreTrace"}, "argument": {"variable": "fcx"}}},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {"project": {"typeName": "hydra.core.typing.InferenceResult", "fieldName": "context"}},
+                                                                                "argument": {"variable": "result"}}}}},
+                                                                        "typeScheme": {"variables": [], "body": {"variable": "hydra.core.typing.InferenceContext"}, "constraints": []}}],
+                                                                    "body": {
+                                                                      "typeApplication": {
+                                                                        "body": {
+                                                                          "typeApplication": {
+                                                                            "body": {
+                                                                              "either": {
+                                                                                "right": {
+                                                                                  "record": {
+                                                                                    "typeName": "hydra.core.typing.InferenceResult",
+                                                                                    "fields": [
+                                                                                      {
+                                                                                        "name": "term",
+                                                                                        "term": {
+                                                                                          "application": {
+                                                                                            "function": {"project": {"typeName": "hydra.core.typing.InferenceResult", "fieldName": "term"}},
+                                                                                            "argument": {"variable": "result"}}}},
+                                                                                      {
+                                                                                        "name": "type",
+                                                                                        "term": {
+                                                                                          "application": {
+                                                                                            "function": {"project": {"typeName": "hydra.core.typing.InferenceResult", "fieldName": "type"}},
+                                                                                            "argument": {"variable": "result"}}}},
+                                                                                      {
+                                                                                        "name": "subst",
+                                                                                        "term": {
+                                                                                          "application": {
+                                                                                            "function": {"project": {"typeName": "hydra.core.typing.InferenceResult", "fieldName": "subst"}},
+                                                                                            "argument": {"variable": "result"}}}},
+                                                                                      {
+                                                                                        "name": "classConstraints",
+                                                                                        "term": {
+                                                                                          "application": {
+                                                                                            "function": {"project": {"typeName": "hydra.core.typing.InferenceResult", "fieldName": "classConstraints"}},
+                                                                                            "argument": {"variable": "result"}}}},
+                                                                                      {"name": "context", "term": {"variable": "fcx2"}}]}}}},
+                                                                            "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                        "type": {"variable": "hydra.core.typing.InferenceResult"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}},
             "annotation": {
               "map": [
                 {
@@ -14178,20 +14322,32 @@
                                                                                                                                             "function": {
                                                                                                                                               "application": {
                                                                                                                                                 "function": {
-                                                                                                                                                  "application": {
-                                                                                                                                                    "function": {
-                                                                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.unification.unifyTypes"}, "type": {"variable": "hydra.core.typing.InferenceContext"}}},
-                                                                                                                                                    "argument": {"variable": "fcx2"}}},
-                                                                                                                                                "argument": {
-                                                                                                                                                  "application": {
-                                                                                                                                                    "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "schemaTypes"}},
-                                                                                                                                                    "argument": {"variable": "cx"}}}}},
+                                                                                                                                                  "typeApplication": {
+                                                                                                                                                    "body": {"variable": "hydra.core.unification.unifyTypeConstraintsRigid"},
+                                                                                                                                                    "type": {"variable": "hydra.core.typing.InferenceContext"}}},
+                                                                                                                                                "argument": {"variable": "fcx2"}}},
                                                                                                                                             "argument": {
                                                                                                                                               "application": {
-                                                                                                                                                "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "body"}},
-                                                                                                                                                "argument": {"variable": "instantiatedTs"}}}}},
-                                                                                                                                        "argument": {"variable": "u_prime"}}},
-                                                                                                                                    "argument": {"literal": {"string": "original binding type"}}}}}}}},
+                                                                                                                                                "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "schemaTypes"}},
+                                                                                                                                                "argument": {"variable": "cx"}}}}},
+                                                                                                                                        "argument": {
+                                                                                                                                          "application": {
+                                                                                                                                            "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "typeVariables"}},
+                                                                                                                                            "argument": {"variable": "cx"}}}}},
+                                                                                                                                    "argument": {
+                                                                                                                                      "list": [
+                                                                                                                                        {
+                                                                                                                                          "record": {
+                                                                                                                                            "typeName": "hydra.core.typing.TypeConstraint",
+                                                                                                                                            "fields": [
+                                                                                                                                              {
+                                                                                                                                                "name": "left",
+                                                                                                                                                "term": {
+                                                                                                                                                  "application": {
+                                                                                                                                                    "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "body"}},
+                                                                                                                                                    "argument": {"variable": "instantiatedTs"}}}},
+                                                                                                                                              {"name": "right", "term": {"variable": "u_prime"}},
+                                                                                                                                              {"name": "comment", "term": {"literal": {"string": "original binding type"}}}]}}]}}}}}}},
                                                                                                                         "argument": {
                                                                                                                           "lambda": {
                                                                                                                             "parameter": "unifySubst",
@@ -14803,13 +14959,19 @@
                                                             "function": {
                                                               "application": {
                                                                 "function": {
-                                                                  "typeApplication": {
-                                                                    "body": {"variable": "hydra.core.unification.unifyTypeConstraints"},
-                                                                    "type": {"variable": "hydra.core.typing.InferenceContext"}}},
-                                                                "argument": {"variable": "flowCx"}}},
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "typeApplication": {
+                                                                        "body": {"variable": "hydra.core.unification.unifyTypeConstraintsRigid"},
+                                                                        "type": {"variable": "hydra.core.typing.InferenceContext"}}},
+                                                                    "argument": {"variable": "flowCx"}}},
+                                                                "argument": {
+                                                                  "application": {
+                                                                    "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "schemaTypes"}},
+                                                                    "argument": {"variable": "cx"}}}}},
                                                             "argument": {
                                                               "application": {
-                                                                "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "schemaTypes"}},
+                                                                "function": {"project": {"typeName": "hydra.core.graph.Graph", "fieldName": "typeVariables"}},
                                                                 "argument": {"variable": "cx"}}}}},
                                                         "argument": {"variable": "constraints"}}}}}}},
                                             "argument": {
