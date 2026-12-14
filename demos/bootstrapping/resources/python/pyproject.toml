@@ -1,6 +1,6 @@
 [project]
 name = "hydra"
-version = "0.18.2"
+version = "0.19.0"
 description = "Graph programming language (bootstrapped)"
 readme = "README.md"
 authors = []

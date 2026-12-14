@@ -1,5 +1,5 @@
 {
-  "currentVersion": "0.18.2",
+  "currentVersion": "0.19.0",
   "hostVersion": "0.18.2",
   "generators": {
     "default": "java",
