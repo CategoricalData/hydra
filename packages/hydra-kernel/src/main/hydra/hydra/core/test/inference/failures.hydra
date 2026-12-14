@@ -2429,6 +2429,111 @@ term polymorphismViolationTests =
                                         string = "error"}}}}}}}}),
                 expected = λ_. "FAIL"}},
             tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "Rigid type variables (#924)",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "#1",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "FAIL")
+                      (λresult. concat2
+                          "unexpected: "
+                          (typeScheme (second (first result))))
+                      (inferTypeOf
+                        testContext
+                        testGraph
+                        Term{
+                          typeLambda = TypeLambda{
+                            parameter = Name{"t"},
+                            body = Term{
+                              lambda = Lambda{
+                                parameter = Name{"x"},
+                                domain = given Type{
+                                    variable = Name{"t"}},
+                                body = Term{
+                                  application = Application{
+                                    function = Term{
+                                      application = Application{
+                                        function = Term{
+                                          variable = Name{"hydra.core.lib.math.add"}},
+                                        argument = Term{
+                                          variable = Name{"x"}}}},
+                                    argument = Term{
+                                      literal = Literal{
+                                        integer = IntegerValue{
+                                          int32 = 1:int32}}}}}}}}}),
+                expected = λ_. "FAIL"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "#2",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "FAIL")
+                      (λresult. concat2
+                          "unexpected: "
+                          (typeScheme (second (first result))))
+                      (inferTypeOf
+                        testContext
+                        testGraph
+                        Term{
+                          typeLambda = TypeLambda{
+                            parameter = Name{"t"},
+                            body = Term{
+                              lambda = Lambda{
+                                parameter = Name{"x"},
+                                domain = given Type{
+                                    variable = Name{"t"}},
+                                body = Term{
+                                  application = Application{
+                                    function = Term{
+                                      application = Application{
+                                        function = Term{
+                                          variable = Name{"hydra.core.lib.lists.cons"}},
+                                        argument = Term{
+                                          variable = Name{"x"}}}},
+                                    argument = Term{
+                                      list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}}}}}}}),
+                expected = λ_. "FAIL"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "#3",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "FAIL")
+                      (λresult. concat2
+                          "unexpected: "
+                          (typeScheme (second (first result))))
+                      (inferTypeOf
+                        testContext
+                        testGraph
+                        Term{
+                          typeLambda = TypeLambda{
+                            parameter = Name{"s"},
+                            body = Term{
+                              typeLambda = TypeLambda{
+                                parameter = Name{"t"},
+                                body = Term{
+                                  lambda = Lambda{
+                                    parameter = Name{"x"},
+                                    domain = given Type{
+                                        variable = Name{"s"}},
+                                    body = Term{
+                                      lambda = Lambda{
+                                        parameter = Name{"y"},
+                                        domain = given Type{
+                                            variable = Name{"t"}},
+                                        body = Term{
+                                          list = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}}}}}}}}),
+                expected = λ_. "FAIL"}},
+            tags = [],
             provisions = []}]}],
     cases = []}
 

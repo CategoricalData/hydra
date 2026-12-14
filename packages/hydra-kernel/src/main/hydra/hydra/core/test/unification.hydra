@@ -1386,6 +1386,232 @@ term allTests =
             tags = [],
             provisions = []}]},
       TestGroup{
+        name = "unifyTypeConstraintsRigid",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "rigid variable does not bind to a concrete type",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
+                            "}"])
+                      (unifyTypeConstraintsRigid
+                        emptyInferenceContext
+                        (maps.fromList
+                          (lists.map
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
+                            []))
+                        (sets.fromList [Name{"t"}])
+                        [
+                          TypeConstraint{
+                            left = Type{variable = Name{"t"}},
+                            right = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                            comment = "test"}]),
+                expected = λ_. "failure"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "rigid variable does not bind to a concrete type (flipped)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
+                            "}"])
+                      (unifyTypeConstraintsRigid
+                        emptyInferenceContext
+                        (maps.fromList
+                          (lists.map
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
+                            []))
+                        (sets.fromList [Name{"t"}])
+                        [
+                          TypeConstraint{
+                            left = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                            right = Type{variable = Name{"t"}},
+                            comment = "test"}]),
+                expected = λ_. "failure"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "rigid variable unifies with itself",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
+                            "}"])
+                      (unifyTypeConstraintsRigid
+                        emptyInferenceContext
+                        (maps.fromList
+                          (lists.map
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
+                            []))
+                        (sets.fromList [Name{"t"}])
+                        [TypeConstraint{left = Type{variable = Name{"t"}}, right = Type{variable = Name{"t"}}, comment = "test"}]),
+                expected = λ_. strings.concat
+                      [
+                        "{",
+                        strings.join
+                          ", "
+                          (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ TypeSubst{map{}}))),
+                        "}"]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "two distinct rigid variables do not unify",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
+                            "}"])
+                      (unifyTypeConstraintsRigid
+                        emptyInferenceContext
+                        (maps.fromList
+                          (lists.map
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
+                            []))
+                        (sets.fromList [Name{"s"}, Name{"t"}])
+                        [TypeConstraint{left = Type{variable = Name{"s"}}, right = Type{variable = Name{"t"}}, comment = "test"}]),
+                expected = λ_. "failure"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "flexible variable binds to rigid variable (rigid on the right)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
+                            "}"])
+                      (unifyTypeConstraintsRigid
+                        emptyInferenceContext
+                        (maps.fromList
+                          (lists.map
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
+                            []))
+                        (sets.fromList [Name{"t"}])
+                        [TypeConstraint{left = Type{variable = Name{"a"}}, right = Type{variable = Name{"t"}}, comment = "test"}]),
+                expected = λ_. strings.concat
+                      [
+                        "{",
+                        strings.join
+                          ", "
+                          (lists.map
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
+                            (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{variable = Name{"t"}}}}))),
+                        "}"]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "flexible variable binds to rigid variable (rigid on the left)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
+                            "}"])
+                      (unifyTypeConstraintsRigid
+                        emptyInferenceContext
+                        (maps.fromList
+                          (lists.map
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
+                            []))
+                        (sets.fromList [Name{"t"}])
+                        [TypeConstraint{left = Type{variable = Name{"t"}}, right = Type{variable = Name{"a"}}, comment = "test"}]),
+                expected = λ_. strings.concat
+                      [
+                        "{",
+                        strings.join
+                          ", "
+                          (lists.map
+                            (λp. strings.concat [Name/ (first p), ": ", `type` (second p)])
+                            (maps.toList (TypeSubst/ TypeSubst{map{Name{"a"} = Type{variable = Name{"t"}}}}))),
+                        "}"]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "rigid variable does not bind to a schema name (rigid on the left)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
+                            "}"])
+                      (unifyTypeConstraintsRigid
+                        emptyInferenceContext
+                        (maps.fromList
+                          (lists.map
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
+                            [Name{"Person"}]))
+                        (sets.fromList [Name{"t"}])
+                        [TypeConstraint{left = Type{variable = Name{"t"}}, right = Type{variable = Name{"Person"}}, comment = "test"}]),
+                expected = λ_. "failure"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "rigid variable does not bind to a schema name (rigid on the right)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "failure")
+                      (λts. strings.concat
+                          [
+                            "{",
+                            strings.join
+                              ", "
+                              (lists.map (λp. strings.concat [Name/ (first p), ": ", `type` (second p)]) (maps.toList (TypeSubst/ ts))),
+                            "}"])
+                      (unifyTypeConstraintsRigid
+                        emptyInferenceContext
+                        (maps.fromList
+                          (lists.map
+                            (λn. (n, TypeScheme{variables = [], body = Type{variable = n}, constraints = map{}}))
+                            [Name{"Person"}]))
+                        (sets.fromList [Name{"t"}])
+                        [TypeConstraint{left = Type{variable = Name{"Person"}}, right = Type{variable = Name{"t"}}, comment = "test"}]),
+                expected = λ_. "failure"}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
         name = "joinTypes",
         subgroups = [],
         cases = [
