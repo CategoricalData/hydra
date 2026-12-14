@@ -705,7 +705,8 @@ function-typed arguments).
 ### 4. DSL wrappers are generated — no manual step
 
 The typed DSL wrapper for each primitive is *generated*, not hand-written (#467).
-Because the `hydra.core.lib.*` modules are part of the kernel's `mainDslModules` set, the sync emits one
+Because `packages/hydra-kernel/package.json`'s generation profile selects the `hydra.core.lib.*` modules for DSL
+wrappers, the sync emits one
 `hydra.core.dsl.lib.<library>` module per library into every target language
 (Haskell `Hydra.Core.Dsl.Lib.Chars`, Java `hydra.core.dsl.lib.Chars`, Python `hydra.core.dsl.lib.chars`, ...).
 Each primitive projects to a typed, arity-aware reference builder derived from its declared

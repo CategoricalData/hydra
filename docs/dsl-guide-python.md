@@ -176,7 +176,7 @@ stripped = Strip.deannotate_type(typ)   # references hydra.core.strip.deannotate
 
 One module is generated per curated term module — the demand set covers the modules the coder
 sources reference (`strip`, `serialization`, `annotations`, `names`, `formatting`, `constants`, and
-more; curated via the kernel Manifest's `dslTermModules`).
+more; curated by the `dsl` family of `packages/hydra-kernel/package.json`'s generation profile).
 Prefer these over inline `var("hydra....")` strings in new code.
 
 ## When to use each variant

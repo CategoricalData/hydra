@@ -158,7 +158,7 @@ TypedTerm<Type> stripped = Strip.deannotateType(typ);   // hydra.core.strip.dean
 
 One interface is generated per curated term module — the demand set covers the modules the coder
 sources reference (`Strip`, `Serialization`, `Annotations`, `Names`, `Formatting`, `Constants`, and
-more; curated via the kernel Manifest's `dslTermModules`).
+more; curated by the `dsl` family of `packages/hydra-kernel/package.json`'s generation profile).
 Prefer these over inline `var("hydra....")` strings in new code.
 
 ## When to use each variant

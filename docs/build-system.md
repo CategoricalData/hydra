@@ -128,7 +128,8 @@ generated DSL wrappers (`hydra.core.dsl.<x>` in the kernel, `hydra.<pkg>.dsl.<x>
 constructors/accessors, primitive-library wrappers `hydra.core.dsl.lib.<x>`, and term-definition references; see the
 [DSL guide](dsl-guide.md#5-generated-dsl-modules)) plus term encoders and decoders
 (`hydra.core.encode.<x>` / `hydra.core.decode.<x>`, and likewise `hydra.<pkg>.encode.<x>` elsewhere).
-Which source modules project a DSL is curated per package via the Manifest's `mainDslModules` list.
+Which source modules project a DSL is curated per package by the `dsl` family of its `package.json` generation profile
+(see [Package modules and generation profiles](#package-modules-and-generation-profiles)).
 Term-definition references need inferred signatures, which the compiled in-memory modules lack;
 the DSL pass reads them back from the main pass's just-written JSON rather than re-running
 inference (#467).
@@ -464,10 +465,19 @@ A filter's patterns are exact module names, or `prefix.*`.
 An `include` pattern that matches no main module is an error.
 `bin/lib/generation_profile.py` is the Python reference reader.
 
-**Current state (P0).** The descriptors are declarative, but nothing reads them yet:
-`manifest.json` is still written from the `Manifest.hs` lists and the native drivers.
-`bin/check-generation-profiles.py` (run in CI) fails if a descriptor and its package's generated `manifest.json` disagree.
-So a change to a package's module set or derived lists must be made in both places until the readers switch over.
+**Current state (P1).** The Haskell drivers (`update-json-main`, `update-json-manifest`, `update-json-kernel`,
+`transform-haskell-dsl-to-json`, `verify-hydra-sources`) take each package's derived-module lists from its profile
+(`Hydra.PackageProfiles`, which evaluates it with the generated `hydra.build.profiles`), so the `mainDslModules` and
+`mainEncodingModules` fields of `manifest.json` are now derived from the descriptors.
+The Python driver (`bin/update-python-json.py`) reads `hydra-python`'s profile through the reference reader.
+Two things still come from elsewhere:
+- Module membership still comes from the `Manifest.hs` `mainModules`/`testModules` lists for packages authored in
+  Haskell; a descriptor's main modules must each be defined by one of them.
+- The Java and Scala drivers still hardcode `hydra-java`'s, `hydra-jvm`'s and `hydra-scala`'s selections.
+`manifest.json` holds a single `mainEncodingModules` list, so a profile's `encode` and `decode` families must still
+select the same modules.
+`bin/check-generation-profiles.py` (run in CI) fails if a descriptor and its package's generated `manifest.json`
+disagree, which also checks the Python reference reader against the generated evaluator.
 
 ## Phases of `bin/sync.sh`
 

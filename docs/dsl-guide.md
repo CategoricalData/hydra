@@ -311,9 +311,9 @@ The term-module DSLs exist for the consumers that lack that free path:
   authoring helpers but not the `Hydra.Sources.*` layer.
 
 Emission is demand-driven rather than exhaustive: each package curates the term modules that project
-a DSL via its Manifest's `mainDslModules` (for the kernel, the `dslTermModules` list in
-`Hydra.Sources.Kernel.Manifest`).
-Add a module there to start generating references for it.
+a DSL in the `dsl` family of its `package.json` generation profile
+(see [Package modules and generation profiles](build-system.md#package-modules-and-generation-profiles)).
+Add a module to that family's `include` list to start generating references for it.
 
 ## When to use each variant
 
