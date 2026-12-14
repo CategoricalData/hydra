@@ -160,49 +160,31 @@ hydraWasmModules :: [Module]
 hydraWasmModules = WasmManifest.mainModules
 
 -- ----------------------------------------------------------------------
--- Per-package derived-module source lists (#474)
+-- Per-package generation profiles (#851)
 -- ----------------------------------------------------------------------
--- Two lists per package (decoupled — #474/#475):
---   * mainDslModules      — broad: every type module gets a hydra.core.dsl.<x> wrapper.
---   * mainEncodingModules — narrower: source modules whose synthesized
---                           hydra.core.encode.<x>/hydra.core.decode.<x> compile across all
---                           eta-expanding targets (Java/Python). #475 will let
---                           this re-broaden toward mainDslModules.
--- hydra-java / hydra-python are native-owned, so both are empty here.
 
-allDslModules :: [Module]
-allDslModules =
-  kernelDslSourceModules
-  ++ haskellDslSourceModules
-  ++ BenchManifest.mainDslModules
-  ++ BuildManifest.mainDslModules
-  ++ RocqManifest.mainDslModules
-  ++ ExtManifest.mainDslModules
-  ++ GoManifest.mainDslModules
-  ++ TypeScriptManifest.mainDslModules
-  ++ LispManifest.mainDslModules
-  ++ PgManifest.mainDslModules
-  ++ LspManifest.mainDslModules
-  ++ RdfManifest.mainDslModules
-  ++ RustManifest.mainDslModules
-  ++ WasmManifest.mainDslModules
-
-allEncodingModules :: [Module]
-allEncodingModules =
-  kernelEncodingSourceModules
-  ++ haskellEncodingSourceModules
-  ++ BenchManifest.mainEncodingModules
-  ++ BuildManifest.mainEncodingModules
-  ++ RocqManifest.mainEncodingModules
-  ++ ExtManifest.mainEncodingModules
-  ++ GoManifest.mainEncodingModules
-  ++ TypeScriptManifest.mainEncodingModules
-  ++ LispManifest.mainEncodingModules
-  ++ PgManifest.mainEncodingModules
-  ++ LspManifest.mainEncodingModules
-  ++ RdfManifest.mainEncodingModules
-  ++ RustManifest.mainEncodingModules
-  ++ WasmManifest.mainEncodingModules
+-- | The packages whose derived modules (DSL wrappers, encoders and decoders) the Haskell drivers generate, each
+-- with its compiled main modules. Which modules each family is derived from is declared in the package's
+-- package.json "generation" profile and evaluated by Hydra.PackageProfiles.derivedSources; these modules only
+-- supply the selected names' definitions. hydra-jvm, hydra-java, hydra-python and hydra-scala are absent: their
+-- native drivers generate their derived modules.
+profiledPackages :: [(String, [Module])]
+profiledPackages =
+  [ ("hydra-kernel", kernelPackageModules)
+  , ("hydra-haskell", haskellModules)
+  , ("hydra-bench", hydraBenchModules)
+  , ("hydra-build", hydraBuildModules)
+  , ("hydra-rocq", hydraRocqModules)
+  , ("hydra-ext", hydraExtPackageModules)
+  , ("hydra-go", hydraGoModules)
+  , ("hydra-typescript", hydraTypeScriptModules)
+  , ("hydra-lisp", hydraLispModules)
+  , ("hydra-pg", hydraPgModules ++ [GenPGTransform.module_])
+  , ("hydra-lsp", hydraLspModules)
+  , ("hydra-rdf", hydraRdfModules)
+  , ("hydra-rust", hydraRustModules)
+  , ("hydra-wasm", hydraWasmModules)
+  ]
 
 -- ----------------------------------------------------------------------
 -- Package routing input (#474)

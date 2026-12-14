@@ -25,6 +25,7 @@ module Main where
 
 import Hydra.Generation (writeModulesJsonPackageSplit, writeDerivedJsonPackageSplit, writeTestModulesJson, loadNativePackageModules, loadNativePackageModuleNamesTagged, generateEncoderModules, generateDecoderModules, isDerivedModule)
 import Hydra.PackageRouting (RoutingMap, defaultDistJsonRoot, buildRoutingMap, namespaceToPackageIn, namespaceToPackageMaybeIn)
+import Hydra.PackageProfiles (derivedSources, derivedSourcesDsl, encodingSources)
 import Hydra.TextualSources (substituteTextualSources)
 import Hydra.Sources.Ext (
   mainModules, dslSourceModules,
@@ -32,7 +33,7 @@ import Hydra.Sources.Ext (
   hydraPythonModules, hydraScalaModules, hydraLispModules,
   hydraPgModules, hydraPgTestModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
   hydraBuildModules, hydraBuildTestModules,
-  hydraExtPackageModules, allDslModules, allEncodingModules,
+  hydraExtPackageModules, profiledPackages,
   extRoutingInput)
 import Hydra.Sources.Test.All (testModules)
 
@@ -42,7 +43,6 @@ import qualified Hydra.Sources.Demos.GenPG.Transform as GenPGTransform
 
 import Control.Monad (when)
 import qualified Data.List as L
-import qualified Data.Map as M
 import qualified Data.Set as S
 import System.Environment (getArgs)
 import System.Exit (exitFailure, exitSuccess)
@@ -107,10 +107,11 @@ buildFullMainUniverse = do
         , [GenPGTransform.module_]
         ]
   baseUniverse <- substituteTextualSources (namespaceToPackageMaybeIn (buildRoutingMap extRoutingInput)) "../../packages" baseUniverseDsl
-  let baseByNamespace = M.fromList [(Kernel.moduleName m, m) | m <- baseUniverse]
-      substituted = fmap (\m -> M.findWithDefault m (Kernel.moduleName m) baseByNamespace)
-      dslSrcMods = substituted allDslModules
-      encSrcMods = substituted allEncodingModules
+  -- #851: each package's package.json generation profile selects the source modules of its derived modules, taken
+  -- from baseUniverse (with textual sources substituted), as in update-json-main.
+  derived <- derivedSources "../../packages" baseUniverse profiledPackages
+  encSrcMods <- encodingSources derived
+  let dslSrcMods = derivedSourcesDsl derived
   encMods <- generateEncoderModules baseUniverse encSrcMods
   decMods <- generateDecoderModules baseUniverse encSrcMods
   return (dedupByNamespace (baseUniverse ++ encMods ++ decMods), dslSrcMods, encSrcMods)
@@ -293,18 +294,18 @@ runSinglePackage routingMap fullMainUniverse dslSrcMods encSrcMods pkg srcSet di
     "main" -> do
       when (not (null mods)) $
         writeModulesJsonPackageSplit routingMap True distRoot universe mods
-      -- #760: the derived pass is scoped by the package manifests' global
-      -- allDslModules/allEncodingModules lists, exactly as in update-json-main,
+      -- #760: the derived pass is scoped by the global derived-source lists of
+      -- all packages' generation profiles (#851), exactly as in update-json-main,
       -- never by a per-package subset. writeDerivedJsonPackageSplit reconciles
       -- orphans in every package owning a written module, so a partial keep-set
       -- here would delete other packages' real derived JSON. Skip the pass only
       -- when this package owns no derived-module source at all.
       let ownsDerivedSource = any (\m -> namespaceToPackageIn routingMap (Kernel.moduleName m) == pkg)
-            (allDslModules ++ allEncodingModules)
+            (dslSrcMods ++ encSrcMods)
       when ownsDerivedSource $ do
           putStrLn ""
           putStrLn $ "  Generating derived (DSL wrapper + encode + decode) modules for "
-            ++ show (length allDslModules) ++ " type modules..."
+            ++ show (length dslSrcMods) ++ " type modules..."
           -- #760: writeDerivedJsonPackageSplit (doInfer=False), not
           -- writeDslJsonPackageSplit — derived modules (DSL wrappers AND
           -- encode/decode) are synthesizer-authoritative and must never be
@@ -361,12 +362,12 @@ runAllPackages routingMap fullMainUniverse dslSrcMods encSrcMods srcSet distRoot
       -- clean). The routing is derived (#474): wrapper/encode/decode
       -- namespaces like hydra.core.dsl.<pkg>.* resolve to their owning package
       -- via the RoutingMap built from each package's declared mainModules.
-      -- #760: source lists come from the package manifests (allDslModules /
-      -- allEncodingModules), the same scope update-json-main uses, so this pass
+      -- #760: source lists come from the packages' generation profiles (#851),
+      -- the same scope update-json-main uses, so this pass
       -- and Step 2 of sync-haskell.sh write the same derived set.
       putStrLn ""
       putStrLn $ "  Generating derived (DSL wrapper + encode + decode) modules for "
-        ++ show (length allDslModules) ++ " type modules..."
+        ++ show (length dslSrcMods) ++ " type modules..."
       writeDerivedJsonPackageSplit routingMap distRoot fullUniverse dslSrcMods encSrcMods
     "test" -> do
       let allTestMods = concatMap packageTestModules allPackages

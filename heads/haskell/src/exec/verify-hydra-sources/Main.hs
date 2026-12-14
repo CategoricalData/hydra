@@ -15,12 +15,13 @@ module Main where
 import Hydra.Kernel
 import Hydra.Sources.All (kernelModules)
 import Hydra.Generation (modulesToGraph, buildSchemaMap, inferModulesIO, generateEncoderModules, generateDecoderModules)
+import Hydra.PackageProfiles (derivedSources, encodingSources)
 import Hydra.Sources.Ext (
   mainModules, dslSourceModules,
   hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
   hydraPythonModules, hydraScalaModules, hydraLispModules,
   hydraPgModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
-  hydraBuildModules, hydraExtPackageModules, allEncodingModules)
+  hydraBuildModules, hydraExtPackageModules, profiledPackages)
 import qualified Hydra.Sources.Demos.GenPG.Transform as GenPGTransform
 import qualified Hydra.Sources.Test.All as TestAll
 import qualified Hydra.Core.Codegen as CodeGeneration
@@ -141,8 +142,10 @@ main = do
   flushPut "inferring..."
   -- Step 2: infer the parsed modules against the substituted universe.
   -- The derived encode/decode modules are part of the inference universe (as in update-json-main).
-  encMods <- generateEncoderModules substituted allEncodingModules
-  decMods <- generateDecoderModules substituted allEncodingModules
+  -- The encoding sources are the compiled modules that the packages' generation profiles select (#851).
+  encodingSrcMods <- derivedSources root [] profiledPackages >>= encodingSources
+  encMods <- generateEncoderModules substituted encodingSrcMods
+  decMods <- generateDecoderModules substituted encodingSrcMods
   let withDerived = dedupByName (substituted ++ encMods ++ decMods)
   inferred <- inferModulesIO withDerived targets
   let inferredMap = M.fromList [(moduleName m, m) | m <- inferred]

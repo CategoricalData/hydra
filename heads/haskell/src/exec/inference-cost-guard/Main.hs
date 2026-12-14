@@ -36,6 +36,7 @@ module Main where
 import Hydra.Kernel
 import Hydra.Generation (showError, generateEncoderModules, generateDecoderModules)
 import qualified Hydra.Core.Codegen as CodeGeneration
+import Hydra.PackageProfiles (derivedSources, encodingSources)
 import qualified Hydra.Sources.All as All
 import Hydra.Core.Overlay.Haskell.Bootstrap (bootstrapGraph)
 
@@ -98,10 +99,14 @@ main = do
     -- Skipping this (as an earlier version of this file did, using the
     -- smaller All.mainModules) fails with "no such binding:
     -- hydra.core.decode.model.type".
+    -- The encoding sources are the modules hydra-kernel's package.json generation profile selects (#851); this
+    -- driver runs from heads/haskell, like update-json-kernel.
+    kernelEncodingSourceModules <- derivedSources "../../packages" [] [("hydra-kernel", All.kernelPackageModules)]
+      >>= encodingSources
     let writeMods = All.kernelModules
-        synthUniverse = dedupByNamespace (writeMods ++ All.kernelEncodingSourceModules)
-    encMods <- generateEncoderModules synthUniverse All.kernelEncodingSourceModules
-    decMods <- generateDecoderModules synthUniverse All.kernelEncodingSourceModules
+        synthUniverse = dedupByNamespace (writeMods ++ kernelEncodingSourceModules)
+    encMods <- generateEncoderModules synthUniverse kernelEncodingSourceModules
+    decMods <- generateDecoderModules synthUniverse kernelEncodingSourceModules
     let synthesizedEncodeDecode = dedupByNamespace (encMods ++ decMods)
         universe = dedupByNamespace (synthUniverse ++ synthesizedEncodeDecode)
         moduleCount = length universe

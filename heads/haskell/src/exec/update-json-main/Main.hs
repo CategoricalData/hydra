@@ -29,6 +29,7 @@ import Hydra.Generation (writeModulesJsonPackageSplit, writeDerivedJsonPackageSp
 -- on the cold-seed path (#560/#607 class). update-json-main is its sole consumer.
 import Hydra.PackagingGeneration (validatePackagesStructural)
 import Hydra.PackageRouting (defaultDistJsonRoot, buildRoutingMap, namespaceToPackageMaybeIn, groupByPackageIn)
+import Hydra.PackageProfiles (derivedSources, derivedSourcesDsl, encodingSources)
 import Hydra.TextualSources (substituteTextualSources)
 import Hydra.Sources.Ext (
   mainModules, dslSourceModules, kernelModules, haskellModules, jsonModules, otherModules,
@@ -38,7 +39,7 @@ import Hydra.Sources.Ext (
   hydraPgModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
   hydraBuildModules,
   hydraExtPackageModules,
-  allDslModules, allEncodingModules, extRoutingInput)
+  profiledPackages, extRoutingInput)
 
 import qualified Hydra.Kernel as Kernel
 import qualified Hydra.Core.Model as Core
@@ -201,10 +202,12 @@ main = do
   -- imported from dist/haskell/*/Sources/{Encode,Decode}/*.hs (#448); the
   -- JSON under dist/json is produced independently by writeDerivedJsonPackageSplit
   -- below. Same synthesizer, same content, no .hs needed.
-  let baseByNamespace = M.fromList [(Kernel.moduleName m, m) | m <- baseUniverse]
-      substituted = fmap (\m -> M.findWithDefault m (Kernel.moduleName m) baseByNamespace)
-  encMods <- generateEncoderModules baseUniverse (substituted allEncodingModules)
-  decMods <- generateDecoderModules baseUniverse (substituted allEncodingModules)
+  -- #851: each package's package.json generation profile selects the source modules of its derived modules. A
+  -- selected module is taken from baseUniverse, so the module parsed from its .hydra source is used when substituted.
+  derived <- derivedSources "../../packages" baseUniverse profiledPackages
+  encodingSrcMods <- encodingSources derived
+  encMods <- generateEncoderModules baseUniverse encodingSrcMods
+  decMods <- generateDecoderModules baseUniverse encodingSrcMods
   let synthesizedEncodeDecode = dedupByNamespace (encMods ++ decMods)
 
   nativeTagged <- loadNativePackageModulesTagged distRoot baseUniverse
@@ -434,21 +437,16 @@ main = do
 
   putStrLn ""
   putStrLn "Generating derived modules (DSL + encode + decode) to JSON..."
-  -- The derived-module generators run over each package's derivedMainModules
-  -- list (see each package's Manifest.hs). For each source module we emit
-  -- hydra.core.dsl.<x>, hydra.core.encode.<x>, and hydra.core.decode.<x>, routed to their
-  -- owning package's dist/json/<pkg>/ via the derived RoutingMap. The
-  -- encode/decode JSON is emitted DIRECTLY from the synthesized Modules — no
-  -- per-host Hydra.Sources.{Encode,Decode}.*.hs source-as-data copy is needed
-  -- for the JSON to exist (#474, #448-aligned). Per-package opt-in: add a
-  -- module to a package's derivedMainModules list to start deriving for it.
-  -- #672: derive from the SAME modules the main pass used, i.e. with textual (.hydra) sources
-  -- substituted. allDslModules/allEncodingModules are the compiled Haskell DSL copies; deriving
-  -- from them leaked the DSL copies' declared dependencies into the hydra.core.dsl.* wrappers
-  -- (e.g. 27 instead of the 3 imports hydra.core.lib.chars declares), so the derived JSON did not
-  -- follow the .hydra sources and could not be reproduced by a non-Haskell host.
-  let dslSrcMods = substituted allDslModules
-      encSrcMods = substituted allEncodingModules
+  -- The derived-module generators run over the source modules that each package's generation profile selects (its
+  -- package.json "generation" field, #851). For each source module we emit hydra.core.dsl.<x>, hydra.core.encode.<x>
+  -- and hydra.core.decode.<x>, routed to their owning package's dist/json/<pkg>/ via the derived RoutingMap. The
+  -- encode/decode JSON is emitted DIRECTLY from the synthesized Modules (#474, #448-aligned).
+  -- #672: derive from the SAME modules the main pass used, i.e. with textual (.hydra) sources substituted
+  -- (derivedSources takes each selected module from baseUniverse); deriving from the compiled Haskell DSL copies
+  -- leaked their declared dependencies into the hydra.core.dsl.* wrappers, so the derived JSON did not follow the
+  -- .hydra sources and could not be reproduced by a non-Haskell host.
+  let dslSrcMods = derivedSourcesDsl derived
+      encSrcMods = encodingSrcMods
   dslResult <- catch
     (writeDerivedJsonPackageSplit routingMap distRoot universe dslSrcMods encSrcMods >> return True)
     (\e -> do

@@ -29,21 +29,11 @@ mainModules = kernelModules ++ haskellModules ++ jsonModules ++ otherModules
 dslSourceModules :: [Module]
 dslSourceModules = []  -- hydra.core.dsls now a normal kernelPrimaryTermsModule (no special-casing; #555)
 
--- | Per-package source-module lists for derived generation (#474). DSL wrappers
--- are derived from the broad `mainDslModules`; encoders/decoders from the
--- narrower `mainEncodingModules` (only modules the eta-expanding targets can
--- compile — see #475). These thin aliases pull from each package's Manifest.
-kernelDslSourceModules :: [Module]
-kernelDslSourceModules = KernelManifest.mainDslModules
-
-kernelEncodingSourceModules :: [Module]
-kernelEncodingSourceModules = KernelManifest.mainEncodingModules
-
-haskellDslSourceModules :: [Module]
-haskellDslSourceModules = HaskellManifest.mainDslModules
-
-haskellEncodingSourceModules :: [Module]
-haskellEncodingSourceModules = HaskellManifest.mainEncodingModules
+-- | Every compiled hydra-kernel main module, for looking up the modules its generation profile selects
+-- (packages/hydra-kernel/package.json; see Hydra.PackageProfiles, #851). The lookup takes the first module of each
+-- name, so the hydra.core.lib.* modules are taken unaligned, as the derived-module passes have always used them.
+kernelPackageModules :: [Module]
+kernelPackageModules = kernelTypesModules ++ jsonModules ++ otherModules ++ kernelLibModules ++ kernelTermsModules
 
 -- | Kernel types and terms plus JSON runtime.
 --

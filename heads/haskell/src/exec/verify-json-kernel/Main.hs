@@ -7,7 +7,8 @@ module Main where
 
 import Hydra.Kernel
 import Hydra.Core.Packaging (_Module)
-import Hydra.Sources.All (kernelModules, kernelEncodingSourceModules)
+import Hydra.PackageProfiles (derivedSources, encodingSources)
+import Hydra.Sources.All (kernelModules, kernelPackageModules)
 import Hydra.Sources.Ext (extRoutingInput)
 import Hydra.PackageRouting (buildRoutingMap, namespaceToPackageMaybeIn)
 import Hydra.TextualSources (substituteTextualSources)
@@ -124,7 +125,11 @@ main = do
   -- modules parsed from their .hydra files. Comparing against the compiled DSL reports any .hydra-only
   -- definition as drift, and the reconcile that follows would then erase it from the JSON.
   -- The .hydra sources are parsed against the universe of the modules passed in, and some reference modules outside
-  -- the kernel list (hydra.core.yaml.*, in kernelEncodingSourceModules), so substitute over both and pick the kernel list.
+  -- the kernel list (hydra.core.yaml.*, among the encoding sources), so substitute over both and pick the kernel list.
+  -- The encoding sources are the modules hydra-kernel's package.json generation profile selects for encoders and
+  -- decoders (#851).
+  kernelEncodingSourceModules <- derivedSources "../../packages" [] [("hydra-kernel", kernelPackageModules)]
+    >>= encodingSources
   sourced <- substituteTextualSources (namespaceToPackageMaybeIn (buildRoutingMap extRoutingInput)) "../../packages"
     (kernelModules ++ kernelEncodingSourceModules)
   let sourcedByName = M.fromList [(moduleName m, m) | m <- sourced]

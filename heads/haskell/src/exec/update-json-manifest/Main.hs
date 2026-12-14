@@ -9,6 +9,7 @@ module Main where
 
 import Hydra.Generation (generateEncoderModules, generateDecoderModules)
 import Hydra.ManifestGeneration (writeCoderBaselineJson, writeExpectedLibrariesJson, writeLanguagesJson, writePerPackageManifestsJson)
+import Hydra.PackageProfiles (derivedSources, derivedSourcesDsl, encodingSources)
 import Hydra.PackageRouting (defaultDistJsonRoot, buildRoutingMap)
 import Hydra.Sources.Ext (
   mainModules, dslSourceModules,
@@ -19,7 +20,7 @@ import Hydra.Sources.Ext (
   hydraBuildModules, hydraBuildTestModules,
   hydraPgTestModules,
   hydraExtPackageModules,
-  allDslModules, allEncodingModules, extRoutingInput)
+  profiledPackages, extRoutingInput)
 import Hydra.Sources.Test.All (testModules)
 
 import qualified Hydra.Kernel as Kernel
@@ -74,15 +75,15 @@ main = do
         , hydraExtPackageModules
         , [GenPGTransform.module_]
         ]
-  encMods <- generateEncoderModules baseUniverse allEncodingModules
-  decMods <- generateDecoderModules baseUniverse allEncodingModules
+  -- Derived-module source lists (#474, #851): the modules each package's package.json generation profile selects,
+  -- emitted directly as the manifest's mainDslModules and mainEncodingModules fields, matching the lists
+  -- update-json-main feeds to writeDerivedJsonPackageSplit.
+  derived <- derivedSources "../../packages" baseUniverse profiledPackages
+  encSrcMods <- encodingSources derived
+  let dslSrcMods = derivedSourcesDsl derived
+  encMods <- generateEncoderModules baseUniverse encSrcMods
+  decMods <- generateDecoderModules baseUniverse encSrcMods
   let mainUniverse = dedupByNamespace (baseUniverse ++ encMods ++ decMods)
-  -- Derived-module source list (#474): every package's derivedMainModules,
-  -- the source modules from which dsl/encode/decode are derived. Emitted
-  -- directly as the manifest's derivedMainModules field, matching the same
-  -- canonical list update-json-main feeds to writeDerivedJsonPackageSplit.
-  let dslSrcMods = allDslModules
-      encSrcMods = allEncodingModules
 
   let routingMap = buildRoutingMap extRoutingInput
   -- testModules folds in hydra-build's test modules (#546): they route to
