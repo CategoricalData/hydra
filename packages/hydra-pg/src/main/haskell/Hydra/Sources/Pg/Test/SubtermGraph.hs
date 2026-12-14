@@ -14,6 +14,8 @@ import qualified Hydra.Core.Overlay.Haskell.Dsl.Meta.Core          as Core
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Meta.Graph         as Graph
 import qualified Hydra.Core.Dsl.Lib.Eithers                       as Eithers
 import qualified Hydra.Core.Dsl.Lib.Lists                         as Lists
+import qualified Hydra.Core.Dsl.Lib.Equality                      as Equality
+import qualified Hydra.Core.Dsl.Lib.Optionals                      as Optionals
 import qualified Hydra.Core.Dsl.Lib.Literals                      as Literals
 import qualified Hydra.Core.Dsl.Lib.Maps                          as Maps
 import qualified Hydra.Core.Dsl.Lib.Strings                       as Strings
@@ -54,7 +56,8 @@ allTests = define "allTests" $
     Phantoms.doc "Test cases for the SubtermGraph (term-graph) to property-graph encoding" $
     supergroup "subtermGraph" [
       helperGroup,
-      endToEndGroup]
+      endToEndGroup,
+      propertyGroup]
 
 nm :: String -> TypedTerm Name
 nm s = Core.name (string s)
@@ -159,7 +162,42 @@ helperGroup = subgroup "helpers" [
       (string "listElement"),
     universalCase "erasedStepText (recordField keeps the field name)"
       (SubtermGraphEncoder.erasedStepText @@ (Paths.subtermStepRecordField $ nm "age"))
-      (string "age")]
+      (string "age"),
+    universalCase "termAttributeLinkTag (every variant, in the order of the specification table)"
+      (Strings.join (string ",") $ Lists.map
+        ("a" ~> SubtermGraphEncoder.termAttributeLinkTag @@ var "a")
+        allAttributeLinks)
+      (string "casesTypeName,injectTypeName,lambdaDomainGiven,lambdaParameter,letBindingTypeSchemeGiven,literal,projectFieldName,projectTypeName,recordTypeName,typeApplicationType,typeLambdaParameter,unwrapTypeName,wrapTypeName"),
+    universalCase "termAttributeLinkValue (a type name is a string literal of the name)"
+      (PrintCore.term @@ (SubtermGraphEncoder.termAttributeLinkValue @@ (Paths.termAttributeLinkRecordTypeName $ nm "Point")))
+      (PrintCore.term @@ (Core.termLiteral $ Core.literalString (string "Point"))),
+    universalCase "termAttributeLinkValue (a given lambda domain is the printed type)"
+      (PrintCore.term @@ (SubtermGraphEncoder.termAttributeLinkValue @@ (Paths.termAttributeLinkLambdaDomainGiven someType)))
+      (PrintCore.term @@ (Core.termLiteral $ Core.literalString (PrintCore.type_ @@ someType))),
+    universalCase "termAttributeLinkValue (a let binding's type scheme is '<name>: <type scheme>')"
+      (PrintCore.term @@ (SubtermGraphEncoder.termAttributeLinkValue @@ (Paths.termAttributeLinkLetBindingTypeSchemeGiven $ pair (nm "x") someScheme)))
+      (PrintCore.term @@ (Core.termLiteral $ Core.literalString
+        (Strings.concat (list [string "x", string ": ", PrintCore.typeScheme @@ someScheme])))),
+    universalCase "termAttributeLinkValue (a literal is the literal itself)"
+      (PrintCore.term @@ (SubtermGraphEncoder.termAttributeLinkValue @@ (Paths.termAttributeLinkLiteral $ Core.literalInteger $ Core.integerValueInt32 $ int32 1)))
+      (PrintCore.term @@ int32Term 1)]
+  where
+    someType = Core.typeLiteral $ Core.literalTypeInteger Core.integerTypeInt32
+    someScheme = Core.typeScheme (list ([] :: [TypedTerm Name])) someType Maps.empty
+    allAttributeLinks = list [
+      Paths.termAttributeLinkCasesTypeName $ nm "T",
+      Paths.termAttributeLinkInjectTypeName $ nm "T",
+      Paths.termAttributeLinkLambdaDomainGiven someType,
+      Paths.termAttributeLinkLambdaParameter $ nm "p",
+      Paths.termAttributeLinkLetBindingTypeSchemeGiven $ pair (nm "x") someScheme,
+      Paths.termAttributeLinkLiteral $ Core.literalString (string "s"),
+      Paths.termAttributeLinkProjectFieldName $ nm "f",
+      Paths.termAttributeLinkProjectTypeName $ nm "T",
+      Paths.termAttributeLinkRecordTypeName $ nm "T",
+      Paths.termAttributeLinkTypeApplicationType someType,
+      Paths.termAttributeLinkTypeLambdaParameter $ nm "a",
+      Paths.termAttributeLinkUnwrapTypeName $ nm "T",
+      Paths.termAttributeLinkWrapTypeName $ nm "T"]
 
 -- | End-to-end: build a term graph via the real `graphToTermGraph`, then encode it, and check the
 --   resulting property graph's shape (vertex/edge counts), rather than a fully hand-predicted
@@ -201,3 +239,74 @@ endToEndGroup = subgroup "end-to-end (graphToTermGraph -> encodeTermGraph)" [
     pgOf g = SubtermGraphEncoder.encodeTermGraph @@ (termGraphOf g)
     vertexCount g = Lists.length (Maps.elems ((project PG._Graph PG._Graph_vertices @@ pgOf g) :: TypedTerm (M.Map Term (PG.Vertex Term))))
     edgeCount g = Lists.length (Maps.elems ((project PG._Graph PG._Graph_edges @@ pgOf g) :: TypedTerm (M.Map Term (PG.Edge Term))))
+
+int32Type :: TypedTerm Type
+int32Type = Core.typeLiteral $ Core.literalTypeInteger Core.integerTypeInt32
+
+fld :: String -> TypedTerm Type -> TypedTerm FieldType
+fld n t = Core.fieldType (nm n) t
+
+pointType :: TypedTerm Type
+pointType = Core.typeRecord $ list [fld "x" int32Type, fld "y" int32Type]
+
+lineType :: TypedTerm Type
+lineType = Core.typeRecord $ list [
+  fld "from" (Core.typeVariable $ nm "Point"),
+  fld "to" (Core.typeVariable $ nm "Point")]
+
+pointTerm :: Int -> Int -> TypedTerm Term
+pointTerm x y = Core.termRecord $ Core.record (nm "Point") (list [
+  Core.field (nm "x") (int32Term x),
+  Core.field (nm "y") (int32Term y)])
+
+-- | Data for the `Point`/`Line` schema: one binding `l = Line{from = Point{1, 2}, to = Point{3, 4}}`. The named
+--   types are in schemaTypes, from which graphToTermGraph resolves them (#883).
+lineDataGraph :: TypedTerm Graph
+lineDataGraph = Graph.graph
+    (Maps.fromList (list [pair (nm "l") lineTerm]))
+    (Maps.fromList (list [pair (nm "l") (scheme $ Core.typeVariable $ nm "Line")]))
+    Maps.empty
+    Sets.empty
+    Maps.empty
+    Maps.empty
+    (Maps.fromList (list [
+      pair (nm "Point") (scheme pointType),
+      pair (nm "Line") (scheme lineType)]))
+    Sets.empty
+  where
+    scheme t = Core.typeScheme (list ([] :: [TypedTerm Name])) t Maps.empty
+    lineTerm = Core.termRecord $ Core.record (nm "Line") (list [
+      Core.field (nm "from") (pointTerm 1 2),
+      Core.field (nm "to") (pointTerm 3 4)])
+
+-- | The property keys and values of the vertices of the line data: the attribute keys carry the `@` prefix and
+--   a leaf child reached by an unindexed step is folded whole under the bare step text.
+propertyGroup :: TypedTerm TestGroup
+propertyGroup = subgroup "properties and attributes of line data" [
+    universalCase "a Point vertex has exactly the properties @recordTypeName, x and y"
+      (Strings.join (string "|") $ Lists.map ("v" ~> propertyKeysOf (var "v")) (verticesLabelled "Point"))
+      (string "@recordTypeName,x,y|@recordTypeName,x,y"),
+    universalCase "the Line vertex has exactly the property @recordTypeName"
+      (Strings.join (string "|") $ Lists.map ("v" ~> propertyKeysOf (var "v")) (verticesLabelled "Line"))
+      (string "@recordTypeName"),
+    universalCase "the @recordTypeName of a vertex is the name of its record type, as a string"
+      (Strings.join (string ",") $ Lists.map ("v" ~> propertyPrinted "@recordTypeName" (var "v")) (verticesLabelled "Point"))
+      (Strings.join (string ",") $ list [
+        PrintCore.term @@ (Core.termLiteral $ Core.literalString (string "Point")),
+        PrintCore.term @@ (Core.termLiteral $ Core.literalString (string "Point"))]),
+    universalCase "a leaf field is folded, whole, under the bare field name"
+      (Strings.join (string ",") $ Lists.sort $ Lists.map ("v" ~> propertyPrinted "x" (var "v")) (verticesLabelled "Point"))
+      (Strings.join (string ",") $ list [PrintCore.term @@ int32Term 1, PrintCore.term @@ int32Term 3])]
+  where
+    vertices = (project PG._Graph PG._Graph_vertices @@ (SubtermGraphEncoder.encodeTermGraph @@ (termGraphOf lineDataGraph)))
+      :: TypedTerm (M.Map Term (PG.Vertex Term))
+    verticesLabelled label = Lists.filter
+      ("v" ~> Equality.equal (unwrap PG._VertexLabel @@ (project PG._Vertex PG._Vertex_label @@ var "v")) (string label))
+      (Maps.elems vertices)
+    propsOf v = (project PG._Vertex PG._Vertex_properties @@ v) :: TypedTerm (M.Map PG.PropertyKey Term)
+    propertyKeysOf v = Strings.join (string ",") $ Lists.sort $
+      Lists.map ("k" ~> unwrap PG._PropertyKey @@ var "k") (Maps.keys (propsOf v))
+    propertyPrinted key v = Optionals.match
+      (Maps.lookup (wrap PG._PropertyKey (string key)) (propsOf v))
+      (string "")
+      ("t" ~> PrintCore.term @@ var "t")

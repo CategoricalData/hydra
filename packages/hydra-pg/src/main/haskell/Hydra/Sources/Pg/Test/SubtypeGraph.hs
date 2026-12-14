@@ -60,7 +60,8 @@ allTests = define "allTests" $
       helperGroup,
       schemaGroup,
       conformanceGroup,
-      checkedGroup]
+      checkedGroup,
+      constructionGroup]
 
 nm :: String -> TypedTerm Name
 nm s = Core.name (string s)
@@ -318,3 +319,21 @@ schemaGroup = subgroup "end-to-end (schemaToTypeGraph -> encodeTypeGraph)" [
         (project PG._VertexType PG._VertexType_properties @@ var "v")
         (list ([] :: [TypedTerm (PG.PropertyType Type)])))
       (vertexTypes s)
+
+-- | A type graph is closed: `schemaToTypeGraph` rejects a reference to a name that is neither declared in the
+--   schema nor bound by an enclosing forall, so every nominal reference has a vertex type in the derived schema.
+constructionGroup :: TypedTerm TestGroup
+constructionGroup = subgroup "type graph construction (schemaToTypeGraph)" [
+    universalCase "a reference to an undeclared type name is rejected"
+      (verdict undeclaredSchema)
+      (string "left"),
+    universalCase "a schema whose references are all declared is accepted"
+      (verdict lineSchema)
+      (string "right")]
+  where
+    verdict s = Eithers.either
+      (lambda "e" (string "left"))
+      (lambda "g" (string "right"))
+      (Subterms.schemaToTypeGraph @@ s)
+    undeclaredSchema = Maps.fromList (list [
+      pair (nm "Bad") (Core.typeRecord $ list [fld "p" (Core.typeVariable $ nm "Missing")])])
