@@ -463,10 +463,15 @@ source "$HYDRA_ROOT_DIR/bin/lib/assemble-common.sh"
 BATCH_EMIT_PACKAGES=$(batch_emit_packages)
 non_batch_packages_for() {
     local target="$1"
+    # A package can be in <target>'s publish set through its "registries" without listing
+    # <target> in targetLanguages (hydra-rdf and hydra-pg ship Scala artifacts this way), so
+    # it still needs its per-package assembly, or dist/<target>/<pkg> gets no build file.
+    local publish_set
+    publish_set=" $("$HYDRA_PACKAGES_PY" publish-set "$target" 2>/dev/null) "
     for pkg in $ALL_PACKAGES; do
         [ "$pkg" = "hydra-bench" ] && continue
         echo " $BATCH_EMIT_PACKAGES " | grep -q " $pkg " && continue
-        pkg_supports_target "$pkg" "$target" || continue
+        pkg_supports_target "$pkg" "$target" || echo "$publish_set" | grep -q " $pkg " || continue
         echo "$pkg"
     done
 }
