@@ -516,7 +516,9 @@ else
         # tester once per target, not once per (package, target). We use the
         # last package in dep order as the nominal "test subject" since that
         # minimizes re-running equivalent work.
-        last_pkg=$(echo "$EFFECTIVE_PACKAGES" | awk '{print $NF}')
+        # hydra-bench is opt-in (bin/sync-bench.sh; never assembled here), so it cannot be the
+        # nominal subject: the TypeScript tester resolves dist/typescript/<pkg> and fails on it.
+        last_pkg=$(echo "$EFFECTIVE_PACKAGES" | tr ' ' '\n' | grep -vx 'hydra-bench' | awk 'NF{p=$0} END{print p}')
         echo ""
         echo "--- tests for $target (via $last_pkg) ---"
         invoke_tester "$last_pkg" "$target" || {
