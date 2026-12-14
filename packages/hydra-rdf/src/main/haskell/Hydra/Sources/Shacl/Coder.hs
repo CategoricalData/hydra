@@ -340,25 +340,25 @@ encodeTerm = define "encodeTerm" $
         Optionals.match (var "mterm") (right (pair (list ([] :: [TypedTerm Rdf.Description])) (var "cx"))) ("__inner" ~> encodeTerm @@ var "subject" @@ var "__inner" @@ var "cx" @@ var "g"),
       -- #879: a unit value is a typed node, so that the property carrying it is still present
       -- (a union variant's shape requires its property; unit-typed fields have minCount 1)
-      _Term_unit>>: constant $ right (pair
-        (list [withType @@ Core.name (string "hydra.core.model.Unit") @@ record Rdf._Description [
+      _Term_unit>>: constant $ Eithers.map
+        ("__d" ~> pair (list [var "__d"]) (var "cx"))
+        (withType @@ Core.name (string "hydra.core.model.Unit") @@ record Rdf._Description [
           Rdf._Description_subject>>: resourceToNode @@ var "subject",
-          Rdf._Description_graph>>: wrap Rdf._Graph (Sets.empty :: TypedTerm (S.Set Rdf.Triple))]])
-        (var "cx")),
+          Rdf._Description_graph>>: wrap Rdf._Graph (Sets.empty :: TypedTerm (S.Set Rdf.Triple))]),
       _Term_record>>: lambda "rec" $ lets [
         "rname">: Core.recordTypeName (var "rec"),
         "fields">: Core.recordFields (var "rec")] $
-        Eithers.map
-          ("__r" ~> pair
-            (list [withType @@ var "rname" @@ record Rdf._Description [
-              Rdf._Description_subject>>: resourceToNode @@ var "subject",
-              Rdf._Description_graph>>: wrap Rdf._Graph (Sets.fromList (Lists.concat (Pairs.first (var "__r"))) :: TypedTerm (S.Set Rdf.Triple))]])
-            (Pairs.second (var "__r")))
+        Eithers.bind
           (foldAccumResult
             @@ ("__cx0" ~> lambda "field" $
               encodeField @@ var "rname" @@ var "subject" @@ var "field" @@ var "__cx0" @@ var "g")
             @@ var "cx"
-            @@ var "fields"),
+            @@ var "fields")
+          ("__r" ~> Eithers.map
+            ("__d" ~> pair (list [var "__d"]) (Pairs.second (var "__r")))
+            (withType @@ var "rname" @@ record Rdf._Description [
+              Rdf._Description_subject>>: resourceToNode @@ var "subject",
+              Rdf._Description_graph>>: wrap Rdf._Graph (Sets.fromList (Lists.concat (Pairs.first (var "__r"))) :: TypedTerm (S.Set Rdf.Triple))])),
       _Term_set>>: lambda "terms" $
         Eithers.map
           ("__r" ~> pair
@@ -383,13 +383,13 @@ encodeTerm = define "encodeTerm" $
         "field">: Logic.ifElse (var "absent")
           (Core.field (Core.fieldName (var "field0")) Core.termUnit)
           (var "field0")] $
-        Eithers.map
-          ("__r" ~> pair
-            (list [withType @@ var "rname" @@ record Rdf._Description [
+        Eithers.bind
+          (encodeField @@ var "rname" @@ var "subject" @@ var "field" @@ var "cx" @@ var "g")
+          ("__r" ~> Eithers.map
+            ("__d" ~> pair (list [var "__d"]) (Pairs.second (var "__r")))
+            (withType @@ var "rname" @@ record Rdf._Description [
               Rdf._Description_subject>>: resourceToNode @@ var "subject",
-              Rdf._Description_graph>>: wrap Rdf._Graph (Sets.fromList (Pairs.first (var "__r")) :: TypedTerm (S.Set Rdf.Triple))]])
-            (Pairs.second (var "__r")))
-          (encodeField @@ var "rname" @@ var "subject" @@ var "field" @@ var "cx" @@ var "g")]
+              Rdf._Description_graph>>: wrap Rdf._Graph (Sets.fromList (Pairs.first (var "__r")) :: TypedTerm (S.Set Rdf.Triple))]))]
 
 -- | Encode a Hydra Type as SHACL CommonProperties
 encodeType :: TypedTermDefinition (Name -> Type -> I.Int32 -> Either Error Shacl.CommonProperties)
@@ -575,22 +575,24 @@ unexpectedE = define "unexpectedE" $
       var "found"])
 
 -- | Add an rdf:type triple to an RDF Description
-withType :: TypedTermDefinition (Name -> Rdf.Description -> Rdf.Description)
+withType :: TypedTermDefinition (Name -> Rdf.Description -> Either Error Rdf.Description)
 withType = define "withType" $
-  doc "Add an rdf:type triple to an RDF Description" $
+  doc "Add an rdf:type triple to an RDF Description; fails if the subject is a literal, which cannot carry a type" $
   lambda "name" $ lambda "desc" $ lets [
     "subj">: project Rdf._Description Rdf._Description_subject @@ var "desc",
     "triples">: unwrap Rdf._Graph @@ (project Rdf._Description Rdf._Description_graph @@ var "desc"),
-    "subjRes">: match Rdf._Node (var "subj") Nothing [
-      Rdf._Node_iri>>: lambda "iri" $ inject Rdf._Resource Rdf._Resource_iri (var "iri"),
-      Rdf._Node_bnode>>: lambda "bnode" $ inject Rdf._Resource Rdf._Resource_bnode (var "bnode")],
-    "triple">: record Rdf._Triple [
-      Rdf._Triple_subject>>: var "subjRes",
-      Rdf._Triple_predicate>>: rdfIri @@ string "type",
-      Rdf._Triple_object>>: inject Rdf._Node Rdf._Node_iri (nameToIri @@ var "name")]] $
-    record Rdf._Description [
-      Rdf._Description_subject>>: var "subj",
-      Rdf._Description_graph>>: wrap Rdf._Graph (Sets.insert (var "triple") (var "triples") :: TypedTerm (S.Set Rdf.Triple))]
+    "build">: lambda "subjRes" $ lets [
+      "triple">: record Rdf._Triple [
+        Rdf._Triple_subject>>: var "subjRes",
+        Rdf._Triple_predicate>>: rdfIri @@ string "type",
+        Rdf._Triple_object>>: inject Rdf._Node Rdf._Node_iri (nameToIri @@ var "name")]] $
+      right (record Rdf._Description [
+        Rdf._Description_subject>>: var "subj",
+        Rdf._Description_graph>>: wrap Rdf._Graph (Sets.insert (var "triple") (var "triples") :: TypedTerm (S.Set Rdf.Triple))])] $
+    match Rdf._Node (var "subj") Nothing [
+      Rdf._Node_iri>>: lambda "iri" $ var "build" @@ inject Rdf._Resource Rdf._Resource_iri (var "iri"),
+      Rdf._Node_bnode>>: lambda "bnode" $ var "build" @@ inject Rdf._Resource Rdf._Resource_bnode (var "bnode"),
+      Rdf._Node_literal>>: constant $ unexpectedE @@ string "IRI or blank node subject" @@ string "literal subject"]
 
 
 -- Utility functions referenced by the coder but defined in Rdf.Utils.

@@ -146,10 +146,7 @@ kernelExemptTermNames = S.fromList
   , Core.Name "hydra.pg.coder.vertexCoder"
   , Core.Name "hydra.core.print.errors.checkingError"
   , Core.Name "hydra.core.print.errors.error"
-  , Core.Name "hydra.rdf.utils.encodeLiteral"
   , Core.Name "hydra.core.reduction.betaReduceType"
-  , Core.Name "hydra.rdf.shacl.coder.encodeLiteralType"
-  , Core.Name "hydra.rdf.shacl.coder.withType"
   , Core.Name "hydra.core.templates.instantiateTemplate"
   , Core.Name "hydra.ext.yaml.coder.literalYamlCoder"
   ]
