@@ -123,7 +123,7 @@ public final class Phantoms {
         return tterm(Terms.lambdaTyped(param, paramType, body.value));
     }
 
-    /** {@code constant body} — \_ -> body (unused parameter "_"). */
+    /** {@code constant body} — {@code \_ -> body} (unused parameter "_"). */
     public static <A> TypedTerm<A> constant(TypedTerm<?> body) {
         return tterm(Terms.lambda("_", body.value));
     }
