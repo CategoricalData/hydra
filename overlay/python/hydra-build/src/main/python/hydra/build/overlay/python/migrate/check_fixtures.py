@@ -1,6 +1,6 @@
 """Acceptance test: for each fixture, the migrated module equals the module the target parses from the migrated text.
 
-Usage: check_fixtures.py FROM_PYTHON TO_PYTHONPATH FIXTURE_DIR...
+Usage: check_fixtures.py FROM_PYTHON|- TO_PYTHONPATH|- FIXTURE_DIR...  (`-`: build the target from PyPI)
 Runs the CLI's own pipeline (to_json in the source environment, the JSON migrations, from_json in the target
 environment), reparses the output under the target, and compares the modules (cli.reparses_same).
 """
@@ -14,8 +14,15 @@ import cli  # noqa: E402
 
 
 def main(from_py, to_path, dirs):
-    args = argparse.Namespace(from_version="0.18.1", to_version="0.18.2", to_path=to_path)
-    tgt = cli.target_cmd(args, None)
+    args = argparse.Namespace(from_version="0.18.1", to_version="0.18.2", to_path=None if to_path == "-" else to_path)
+    with tempfile.TemporaryDirectory() as root:
+        run(args, root, from_py, dirs)
+
+
+def run(args, root, from_py, dirs):
+    if from_py == "-":
+        from_py = cli.make_venv(args.from_version, root)
+    tgt = cli.target_cmd(args, root)
     failed = 0
     for d in dirs:
         for name in sorted(n for n in os.listdir(d) if n.endswith(".hydra")):
