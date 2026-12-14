@@ -305,7 +305,18 @@ polymorphismViolationTests = define "polymorphismViolationTests" $
     expectFailure 2 []
       (lambda "g" $ list [var "g" @@ int32 1, var "g" @@ string "bad"]),
     expectFailure 3 []
-      (lambda "h" $ primitive DefMath.add @@ (var "h" @@ int32 42) @@ (var "h" @@ string "error"))]]
+      (lambda "h" $ primitive DefMath.add @@ (var "h" @@ int32 42) @@ (var "h" @@ string "error"))],
+
+  subgroup "Rigid type variables (#924)" [
+    -- t is bound by the type lambda, so the body must work for every t; it cannot be unified with int32
+    expectFailure 1 []
+      (tylam "t" $ lambdaTyped "x" (T.var "t") $ primitive DefMath.add @@ var "x" @@ int32 1),
+    expectFailure 2 []
+      (tylam "t" $ lambdaTyped "x" (T.var "t") $ primitive DefLists.cons @@ var "x" @@ list [int32 1]),
+    -- two distinct type-lambda variables are distinct rigid types
+    expectFailure 3 []
+      (tylam "s" $ tylam "t" $ lambdaTyped "x" (T.var "s") $ lambdaTyped "y" (T.var "t") $
+        list [var "x", var "y"])]]
 
 primitiveTypeErrorTests :: TypedTermDefinition TestGroup
 primitiveTypeErrorTests = define "primitiveTypeErrorTests" $

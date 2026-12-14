@@ -198,7 +198,7 @@ bindConstraints = define "bindConstraints" $
   "s" <<~ Eithers.bimap
     ("_e" ~> wrapUnifError (var "flowCx") (var "_e"))
     ("_a" ~> var "_a")
-    (Unification.unifyTypeConstraints @@ var "flowCx" @@ (Graph.graphSchemaTypes $ var "cx") @@ var "constraints") $
+    (Unification.unifyTypeConstraintsRigid @@ var "flowCx" @@ (Graph.graphSchemaTypes $ var "cx") @@ (Graph.graphTypeVariables $ var "cx") @@ var "constraints") $
   Eithers.bind (Checking.checkTypeSubst @@ var "flowCx" @@ var "cx" @@ var "s") (
     "_" ~> right (var "s"))
 
@@ -561,12 +561,14 @@ inferTypeOfApplication = define "inferTypeOfApplication" $
   "s2" <<~ Eithers.bimap
     ("_e" ~> wrapUnifError (var "fcx4") (var "_e"))
     ("_a" ~> var "_a")
-    (Unification.unifyTypes
+    (Unification.unifyTypeConstraintsRigid
     @@ var "fcx4"
     @@ (Graph.graphSchemaTypes $ var "cx")
-    @@ (Substitution.substInType @@ var "s1" @@ var "t0")
-    @@ (Core.typeFunction $ Core.functionType (var "t1") (Core.typeVariable $ var "v"))
-    @@ (string "application lhs")) $
+    @@ (Graph.graphTypeVariables $ var "cx")
+    @@ list [Typing.typeConstraint
+      (Substitution.substInType @@ var "s1" @@ var "t0")
+      (Core.typeFunction $ Core.functionType (var "t1") (Core.typeVariable $ var "v"))
+      (string "application lhs")]) $
   "_" <<~ Checking.checkTypeSubst @@ var "fcx4" @@ var "cx" @@ var "s2" $
   "rExpr" <~ Core.termApplication (Core.application
     (Substitution.substTypesInTerm @@ (Substitution.composeTypeSubst @@ var "s1" @@ var "s2") @@ var "a")
@@ -782,14 +784,14 @@ inferTypeOfLambda = define "inferTypeOfLambda" $
   "vdom" <~ Pairs.first (var "vdomResult") $
   "fcx1" <~ Pairs.second (var "vdomResult") $
   -- A declared domain is the parameter's type. Its free type variables other than schema type names are
-  -- instantiated with fresh variables (as for a binding's declared scheme), so annotations left by an earlier
+  -- instantiated with fresh variables (as for a binding's declared scheme), except those bound by an enclosing type lambda (rigid), so annotations left by an earlier
   -- inference pass do not clash on re-inference. A conflicting use of the parameter in the body fails unification.
   "declared" <~ Optionals.match (Core.lambdaDomain (var "lambda"))
     (pair (Core.typeVariable (var "vdom")) (var "fcx1"))
     ("d" ~>
       "flex" <~ Sets.toList (Sets.difference
         (Variables.freeVariablesInType @@ var "d")
-        (Sets.fromList (Maps.keys $ Graph.graphSchemaTypes $ var "cx"))) $
+        (Sets.union (Sets.fromList (Maps.keys $ Graph.graphSchemaTypes $ var "cx")) (Graph.graphTypeVariables $ var "cx"))) $
       "inst" <~ Resolution.instantiateTypeScheme @@ var "fcx1" @@ (Core.typeScheme (var "flex") (var "d") Maps.empty) $
       pair (Core.typeSchemeBody $ Pairs.first $ var "inst") (Pairs.second $ var "inst")) $
   "dom" <~ Pairs.first (var "declared") $
@@ -905,12 +907,14 @@ inferTypeOfLetNormalized = define "inferTypeOfLetNormalized" $
   "s2" <<~ Eithers.bimap
     ("_e" ~> wrapUnifError (var "fcx3") (var "_e"))
     ("_a" ~> var "_a")
-    (Unification.unifyTypeLists
+    (Unification.unifyTypeConstraintsRigid
     @@ var "fcx3"
     @@ (Graph.graphSchemaTypes $ var "cx0")
-    @@ (Lists.map (Substitution.substInType @@ var "s1") (var "tbins0"))
-    @@ (var "tbins1")
-    @@ (string "temporary type bindings")) $
+    @@ (Graph.graphTypeVariables $ var "cx0")
+    @@ (Lists.zipWith
+      ("l" ~> "r" ~> Typing.typeConstraint (var "l") (var "r") (string "temporary type bindings"))
+      (Lists.map (Substitution.substInType @@ var "s1") (var "tbins0"))
+      (var "tbins1"))) $
   "_" <<~ Checking.checkTypeSubst @@ var "fcx3" @@ var "cx0" @@ var "s2" $
 
   "g2base" <~ (Substitution.substInContext @@
@@ -1236,8 +1240,17 @@ inferTypeOfTypeLambda = define "inferTypeOfTypeLambda" $
   doc "Infer the type of a type abstraction (Either version). Paper: inference.tex, type abstraction terms in the elaborated Term grammar." $
   "fcx" ~> "cx" ~> "schema" ~> "ta" ~>
   -- Descend into the type-lambda body with typeLambdaBody step on the trace
-  "fcxBody" <~ Names.pushSubtermStep @@ Paths.subtermStepTypeLambdaBody @@ var "fcx" $
-  "result" <<~ inferTypeOfTerm @@ var "fcxBody" @@ var "cx" @@ var "schema" @@ (Core.typeLambdaBody $ var "ta") @@ (string "type abstraction") $
+  "fcxBody0" <~ Names.pushSubtermStep @@ Paths.subtermStepTypeLambdaBody @@ var "fcx" $
+  -- The bound variable is rigid within the body: unification may not bind it to anything but itself.
+  -- It is renamed to a fresh variable first, so that it cannot collide with the (flexible) fresh variables
+  -- inference generates, which are numbered from the same counter.
+  "vResult" <~ Names.freshName @@ var "fcxBody0" $
+  "v" <~ Pairs.first (var "vResult") $
+  "fcxBody" <~ Pairs.second (var "vResult") $
+  "rename" <~ Substitution.singletonTypeSubst @@ (Core.typeLambdaParameter $ var "ta") @@ (Core.typeVariable $ var "v") $
+  "ta2" <~ Core.typeLambda (var "v") (Substitution.substTypesInTerm @@ var "rename" @@ (Core.typeLambdaBody $ var "ta")) $
+  "cxBody" <~ Scoping.extendGraphForTypeLambda @@ var "cx" @@ var "ta2" $
+  "result" <<~ inferTypeOfTerm @@ var "fcxBody" @@ var "cxBody" @@ var "schema" @@ (Core.typeLambdaBody $ var "ta2") @@ (string "type abstraction") $
   -- Restore the trace to the pre-descent level
   "fcx2" <~ Names.restoreTrace @@ var "fcx" @@ Typing.inferenceResultContext (var "result") $
   right $ Typing.inferenceResult
@@ -1375,12 +1388,11 @@ inferTypesOfTemporaryBindings = define "inferTypesOfTemporaryBindings" $
         "unifySubst" <<~ Eithers.bimap
           ("_e" ~> wrapUnifError (var "fcx2") (var "_e"))
           ("_a" ~> var "_a")
-          (Unification.unifyTypes
+          (Unification.unifyTypeConstraintsRigid
             @@ var "fcx2"
             @@ (Graph.graphSchemaTypes $ var "cx")
-            @@ (Core.typeSchemeBody $ var "instantiatedTs")
-            @@ var "u_prime"
-            @@ string "original binding type") $
+            @@ (Graph.graphTypeVariables $ var "cx")
+            @@ list [Typing.typeConstraint (Core.typeSchemeBody $ var "instantiatedTs") (var "u_prime") (string "original binding type")]) $
         right (Substitution.substInClassConstraints @@ var "schema" @@ var "unifySubst" @@ var "freshConstraints")) $
 
     "c1" <~ mergeClassConstraints @@ var "c1Inferred" @@ var "originalBindingConstraints" $
@@ -1419,7 +1431,7 @@ mapConstraints = define "mapConstraints" $
   "s" <<~ Eithers.bimap
     ("_e" ~> wrapUnifError (var "flowCx") (var "_e"))
     ("_a" ~> var "_a")
-    (Unification.unifyTypeConstraints @@ var "flowCx" @@ (Graph.graphSchemaTypes $ var "cx") @@ var "constraints") $
+    (Unification.unifyTypeConstraintsRigid @@ var "flowCx" @@ (Graph.graphSchemaTypes $ var "cx") @@ (Graph.graphTypeVariables $ var "cx") @@ var "constraints") $
   Eithers.bind (Checking.checkTypeSubst @@ var "flowCx" @@ var "cx" @@ var "s") (
     "_" ~> right (var "f" @@ var "s"))
 

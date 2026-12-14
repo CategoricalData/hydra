@@ -3,7 +3,7 @@
 module Hydra.Sources.Kernel.Terms.Unification where
 
 -- Standard imports for kernel terms modules
-import Hydra.Kernel hiding (joinTerms, joinTypes, unifyTermConstraints, unifyTerms, unifyTypeConstraints, unifyTypeLists, unifyTypes, variableOccursInTerm, variableOccursInType)
+import Hydra.Kernel hiding (joinTerms, joinTypes, unifyTermConstraints, unifyTerms, unifyTypeConstraints, unifyTypeConstraintsRigid, unifyTypeLists, unifyTypes, variableOccursInTerm, variableOccursInType)
 import qualified Hydra.Core.Dsl.Paths    as Paths
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Annotations       as Annotations
 import qualified Hydra.Core.Dsl.Ast          as Ast
@@ -74,6 +74,7 @@ module_ = Module {
      toDefinition unifyTermConstraints,
      toDefinition unifyTerms,
      toDefinition unifyTypeConstraints,
+     toDefinition unifyTypeConstraintsRigid,
      toDefinition unifyTypeLists,
      toDefinition unifyTypes,
      toDefinition variableOccursInTerm,
@@ -277,14 +278,21 @@ unifyTerms = define "unifyTerms" $
 
 unifyTypeConstraints :: TypedTermDefinition (InferenceContext -> M.Map Name TypeScheme -> [TypeConstraint] -> Either UnificationError TypeSubst)
 unifyTypeConstraints = define "unifyTypeConstraints" $
+  doc "Unify type constraints with no rigid type variables; see unifyTypeConstraintsRigid." $
+  "cx" ~> "schemaTypes" ~> "constraints" ~>
+  unifyTypeConstraintsRigid @@ var "cx" @@ var "schemaTypes" @@ Sets.empty @@ var "constraints"
+
+unifyTypeConstraintsRigid :: TypedTermDefinition (InferenceContext -> M.Map Name TypeScheme -> S.Set Name -> [TypeConstraint] -> Either UnificationError TypeSubst)
+unifyTypeConstraintsRigid = define "unifyTypeConstraintsRigid" $
   doc (""
     <> "Robinson's algorithm, following https://www.cs.cornell.edu/courses/cs6110/2017sp/lectures/lec23.pdf\n"
     <> "Specifically this is an implementation of the following rules:\n"
     <> "  * Unify({(x, t)} ∪ E) = {t/x} Unify(E{t/x}) if x ∉ FV(t)\n"
     <> "  * Unify(∅) = I (the identity substitution x ↦ x)\n"
     <> "  * Unify({(x, x)} ∪ E) = Unify(E)\n"
-    <> "  * Unify({(f(s1, ..., sn), f(t1, ..., tn))} ∪ E) = Unify({(s1, t1), ..., (sn, tn)} ∪ E))") $
-  "cx" ~> "schemaTypes" ~> "constraints" ~>
+    <> "  * Unify({(f(s1, ..., sn), f(t1, ..., tn))} ∪ E) = Unify({(s1, t1), ..., (sn, tn)} ∪ E))\n"
+    <> "Variables in the rigid set (those bound by an enclosing type lambda) are never bound to anything but themselves.") $
+  "cx" ~> "schemaTypes" ~> "rigid" ~> "constraints" ~>
   "withConstraint" <~ ("c" ~> "rest" ~>
     "sleft" <~ Strip.deannotateType @@ (Typing.typeConstraintLeft (var "c")) $
     "sright" <~ Strip.deannotateType @@ (Typing.typeConstraintRight (var "c")) $
@@ -292,12 +300,16 @@ unifyTypeConstraints = define "unifyTypeConstraints" $
     "bind" <~ ("v" ~> "t" ~>
       "subst" <~ Substitution.singletonTypeSubst @@ var "v" @@ var "t" $
       "withResult" <~ ("s" ~> Substitution.composeTypeSubst @@ var "subst" @@ var "s") $
-      Eithers.map (var "withResult") (unifyTypeConstraints @@ var "cx" @@ var "schemaTypes" @@ (Substitution.substituteInConstraints @@ var "subst" @@ var "rest"))) $
-    "tryBinding" <~ ("v" ~> "t" ~> Logic.ifElse (variableOccursInType @@ var "v" @@ var "t")
+      Eithers.map (var "withResult") (unifyTypeConstraintsRigid @@ var "cx" @@ var "schemaTypes" @@ var "rigid" @@ (Substitution.substituteInConstraints @@ var "subst" @@ var "rest"))) $
+    "tryBinding" <~ ("v" ~> "t" ~> Logic.ifElse (Sets.member (var "v" :: TypedTerm Name) (var "rigid"))
+      (left (Error.unificationError (var "sleft") (var "sright")
+          ((string "Cannot bind rigid type variable ") ++ (Core.unName (var "v")) ++ (string " to type ") ++ (PrintCore.type_ @@ var "t")
+            ++ (string " (") ++ var "comment" ++ (string ")"))))
+      (Logic.ifElse (variableOccursInType @@ var "v" @@ var "t")
       (left (Error.unificationError (var "sleft") (var "sright")
           ((string "Variable ") ++ (Core.unName (var "v")) ++ (string " appears free in type ") ++ (PrintCore.type_ @@ var "t")
             ++ (string " (") ++ var "comment" ++ (string ")"))))
-      (var "bind" @@ var "v" @@ var "t")) $
+      (var "bind" @@ var "v" @@ var "t"))) $
     -- | A declared schema type name is never a unification VARIABLE -- it must not become a
     -- substitution KEY -- but an OPAQUE schema (record/union/wrap-bodied, e.g. FilePath) and a
     -- TRANSPARENT one (literal-bodied, e.g. 'type Vertex = int32') are handled differently:
@@ -325,9 +337,9 @@ unifyTypeConstraints = define "unifyTypeConstraints" $
             ((string "Cannot unify schema name ") ++ (Core.unName (var "v")) ++ (string " with type ") ++ (PrintCore.type_ @@ var "t")
               ++ (string " (") ++ var "comment" ++ (string ")"))))
         ("bodyConstraint" <~ Typing.typeConstraint (Strip.deannotateType @@ (Core.typeSchemeBody $ var "ts")) (var "t") (var "comment") $
-          unifyTypeConstraints @@ var "cx" @@ var "schemaTypes" @@ (Lists.cons (var "bodyConstraint") (var "rest"))))) $
+          unifyTypeConstraintsRigid @@ var "cx" @@ var "schemaTypes" @@ var "rigid" @@ (Lists.cons (var "bodyConstraint") (var "rest"))))) $
     "noVars" <~ (
-      "withConstraints" <~ ("constraints2" ~> unifyTypeConstraints @@ var "cx" @@ var "schemaTypes" @@ (Lists.concat2 (var "constraints2") (var "rest"))) $
+      "withConstraints" <~ ("constraints2" ~> unifyTypeConstraintsRigid @@ var "cx" @@ var "schemaTypes" @@ var "rigid" @@ (Lists.concat2 (var "constraints2") (var "rest"))) $
       Eithers.bind (joinTypes @@ var "cx" @@ var "sleft" @@ var "sright" @@ var "comment") (var "withConstraints")) $
     match _Type (var "sleft")
       (Just $ match _Type (var "sright")
@@ -336,14 +348,24 @@ unifyTypeConstraints = define "unifyTypeConstraints" $
       _Type_variable>>: "name" ~> match _Type (var "sright")
         (Just (var "tryBindOrSchema" @@ var "name" @@ var "sright")) [
         _Type_variable>>: "name2" ~> Logic.ifElse (Core.equalName_ (var "name") (var "name2"))
-          (unifyTypeConstraints @@ var "cx" @@ var "schemaTypes" @@ var "rest")
+          (unifyTypeConstraintsRigid @@ var "cx" @@ var "schemaTypes" @@ var "rigid" @@ var "rest")
+          (Logic.ifElse (Sets.member (var "name" :: TypedTerm Name) (var "rigid"))
+            (Logic.ifElse (Sets.member (var "name2" :: TypedTerm Name) (var "rigid"))
+              (var "tryBinding" @@ var "name" @@ var "sright")
+              (Logic.ifElse (Optionals.isGiven (Maps.lookup (var "name2" :: TypedTerm Name) (var "schemaTypes")))
+                (var "tryBinding" @@ var "name" @@ var "sright")
+                (var "bind" @@ var "name2" @@ var "sleft")))
+          (Logic.ifElse (Sets.member (var "name2" :: TypedTerm Name) (var "rigid"))
+            (Logic.ifElse (Optionals.isGiven (Maps.lookup (var "name" :: TypedTerm Name) (var "schemaTypes")))
+              (var "tryBinding" @@ var "name2" @@ var "sleft")
+              (var "bind" @@ var "name" @@ var "sright"))
           (Logic.ifElse (Optionals.isGiven (Maps.lookup (var "name" :: TypedTerm Name) (var "schemaTypes")))
             (Logic.ifElse (Optionals.isGiven (Maps.lookup (var "name2" :: TypedTerm Name) (var "schemaTypes")))
               (left (Error.unificationError (var "sleft") (var "sright")
                   ((string "Attempted to unify schema names ") ++ (Core.unName (var "name")) ++ (string " and ") ++ (Core.unName (var "name2"))
                     ++ (string " (") ++ var "comment" ++ (string ")"))))
               (var "bind" @@ var "name2" @@ var "sleft"))
-            (var "bind" @@ var "name" @@ var "sright"))]]) $
+            (var "bind" @@ var "name" @@ var "sright"))))]]) $
   Optionals.match (Lists.uncons $ var "constraints") (right (asTerm Substitution.idTypeSubst)) ("uc" ~> var "withConstraint" @@ (Pairs.first $ var "uc") @@ (Pairs.second $ var "uc"))
 
 unifyTypeLists :: TypedTermDefinition (InferenceContext -> M.Map Name TypeScheme -> [Type] -> [Type] -> String -> Either UnificationError TypeSubst)

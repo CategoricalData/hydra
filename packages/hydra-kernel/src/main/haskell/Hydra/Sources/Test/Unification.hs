@@ -60,6 +60,7 @@ allTests = define "allTests" $
     supergroup "unification" [
       variableOccursInTypeTests,
       unifyTypesTests,
+      unifyTypesRigidTests,
       joinTypesTests,
       unifyTermsTests]
 
@@ -380,6 +381,38 @@ unifyTransparentAliasCase cname aliasName aliasBody left right substPairs = univ
     (Phantoms.lambda "ts" $ showTypeSubst (Phantoms.var "ts"))
     (UnificationModule.unifyTypes @@ Lexical.emptyInferenceContext @@ buildTransparentSchemaMap aliasName aliasBody @@ left @@ right @@ Phantoms.string "test"))
   (showTypeSubst (Phantoms.wrap _TypeSubst (Phantoms.map (M.fromList substPairs))))
+
+-- | Universal unifyTypeConstraintsRigid test case: the given type variables are rigid (#924)
+unifyTypesRigidCase :: String -> TypedTerm [Name] -> [String] -> TypedTerm Type -> TypedTerm Type -> Maybe [(TypedTerm Name, TypedTerm Type)] -> TypedTerm TestCaseWithMetadata
+unifyTypesRigidCase cname schemaTypes rigid left right expected = universalCase cname
+  (Eithers.either
+    (Phantoms.lambda "_" $ Phantoms.string "failure")
+    (Phantoms.lambda "ts" $ showTypeSubst (Phantoms.var "ts"))
+    (UnificationModule.unifyTypeConstraintsRigid @@ Lexical.emptyInferenceContext @@ buildSchemaMap schemaTypes
+      @@ Sets.fromList (Phantoms.list (nm <$> rigid))
+      @@ Phantoms.list [Typing.typeConstraint left right (Phantoms.string "test")]))
+  (case expected of
+    Nothing -> Phantoms.string "failure"
+    Just pairs -> showTypeSubst (Phantoms.wrap _TypeSubst (Phantoms.map (M.fromList pairs))))
+
+unifyTypesRigidTests :: TypedTerm TestGroup
+unifyTypesRigidTests = subgroup "unifyTypeConstraintsRigid" [
+  unifyTypesRigidCase "rigid variable does not bind to a concrete type" noSchema ["t"]
+    (T.var "t") T.int32 Nothing,
+  unifyTypesRigidCase "rigid variable does not bind to a concrete type (flipped)" noSchema ["t"]
+    T.int32 (T.var "t") Nothing,
+  unifyTypesRigidCase "rigid variable unifies with itself" noSchema ["t"]
+    (T.var "t") (T.var "t") (Just []),
+  unifyTypesRigidCase "two distinct rigid variables do not unify" noSchema ["s", "t"]
+    (T.var "s") (T.var "t") Nothing,
+  unifyTypesRigidCase "flexible variable binds to rigid variable (rigid on the right)" noSchema ["t"]
+    (T.var "a") (T.var "t") (Just [(nm "a", T.var "t")]),
+  unifyTypesRigidCase "flexible variable binds to rigid variable (rigid on the left)" noSchema ["t"]
+    (T.var "t") (T.var "a") (Just [(nm "a", T.var "t")]),
+  unifyTypesRigidCase "rigid variable does not bind to a schema name (rigid on the left)" (schema ["Person"]) ["t"]
+    (T.var "t") (T.var "Person") Nothing,
+  unifyTypesRigidCase "rigid variable does not bind to a schema name (rigid on the right)" (schema ["Person"]) ["t"]
+    (T.var "Person") (T.var "t") Nothing]
 
 unifyTypesTests :: TypedTerm TestGroup
 unifyTypesTests = subgroup "unifyTypes" [
