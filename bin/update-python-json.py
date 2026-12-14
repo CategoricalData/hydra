@@ -83,6 +83,7 @@ import hydra.core.codegen as codegen
 from hydra.core.overlay.python.dsl.python import Left, Right
 from hydra.generation import (
     bootstrap_graph,
+    filter_type_modules,
     infer_and_write_by_package,
     load_modules_from_json,
     read_manifest_field,
@@ -90,6 +91,10 @@ from hydra.generation import (
     synthesize_and_write_dsl_modules,
     write_package_manifests,
 )
+
+# The reference reader for package.json generation profiles (#851); bin/lib is not a package.
+sys.path.insert(0, str(_HERE / "lib"))
+import generation_profile  # noqa: E402
 
 # Python source module names under hydra.sources.python.* (matches Haskell
 # Hydra.Sources.Python.* set; alphabetical to match Haskell manifest order).
@@ -104,6 +109,21 @@ SOURCE_MODULE_NAMES = [
     "testing",
     "utils",
 ]
+
+
+def _profile_dsl_sources(sources):
+    """The source modules for which packages/hydra-python/package.json's generation profile selects DSL wrappers
+    (#851). Fails if the profile selects encoders or decoders, which this driver does not yet synthesize."""
+    pkg_dir = _ROOT / "packages" / "hydra-python"
+    desc = generation_profile.read_descriptor(pkg_dir)
+    by_name = {m.name.value: m for m in sources}
+    main = sorted(by_name)
+    type_modules = {m.name.value for m in filter_type_modules(sources)}
+    families = generation_profile.evaluate_generation(pkg_dir, desc, main, type_modules)
+    if families["encode"] or families["decode"]:
+        raise generation_profile.ProfileError(
+            f"{pkg_dir / 'package.json'}: generation: this driver does not yet synthesize encoders or decoders")
+    return [by_name[n] for n in families["dsl"]]
 
 
 def _namespace_to_path(ns: str) -> str:
@@ -218,26 +238,16 @@ def main():
             mods=tuple(py_sources),
             seed_acc=tuple(universe),
         )
-        # #370/#346: also synthesize the DSL-wrapper modules
-        # (hydra.python.dsl.{environment,syntax}) that the legacy Haskell
-        # update-json-main DSL pass used to write. Now that hydra-python is
-        # single-writer (no Haskell DSL fallback), the native driver owns its
-        # full emission set. The DSL-type source modules are the type-defining
-        # ones: hydra.python.environment and hydra.python.syntax.
-        #
-        # #556: hydra.python.utils and hydra.python.names are demand-curated in
-        # too (mirroring the kernel's dslTermModules, #467) — they're the source
-        # modules behind the _kernel_refs.py var("hydra.python.utils..."/
-        # "hydra.python.names...") string refs this issue retires. Unlike the
-        # type-only modules above, these are TERM-only, so their term
-        # definitions need a TermSignature before generate_ref_bindings will
-        # emit anything for them — see reload_term_signature_sources below.
-        dsl_type_mods = [
-            m for m in py_sources
-            if m.name.value in (
-                "hydra.python.environment", "hydra.python.syntax",
-                "hydra.python.utils", "hydra.python.names")
-        ]
+        # #370/#346: also synthesize the DSL-wrapper modules that the legacy
+        # Haskell update-json-main DSL pass used to write. hydra-python is
+        # single-writer (no Haskell DSL fallback), so the native driver owns its
+        # full emission set. The DSL source modules are those that the package's
+        # generation profile selects (#851): the type-defining modules, plus the
+        # term-only hydra.python.utils and hydra.python.names behind the
+        # var("hydra.python.utils..."/"hydra.python.names...") references (#556),
+        # whose term definitions need a TermSignature before generate_ref_bindings
+        # will emit anything for them (see reload_term_signature_sources below).
+        dsl_type_mods = _profile_dsl_sources(py_sources)
         # #467/#556: the raw dsl_type_mods entries have
         # termDefinitionSignature = None (inference never runs on derived
         # modules); reload the term-bearing ones from their just-written
