@@ -12,8 +12,6 @@
 module Hydra.Sources.Rocq.Manifest (
   mainModules,
   testModules,
-  mainDslModules,
-  mainEncodingModules,
 ) where
 
 import Hydra.Kernel
@@ -35,21 +33,6 @@ mainModules = [
   RocqSerdeSource.module_,
   RocqSyntax.module_,
   RocqUtils.module_]
-
--- | Modules in this package whose type definitions should produce derived
--- DSL wrapper modules (Hydra/Dsl/<Pkg>/<Name>.hs). Only modules whose
--- derived DSL is actually imported elsewhere are listed — extend the
--- list as new consumers appear.
---
--- Current consumers (as of 2026-05-16):
---   * Hydra.Rocq.Dsl.Syntax — imported by Hydra.Sources.Rocq.Generate
-mainDslModules :: [Module]
-mainDslModules = [
-  RocqSyntax.module_]
-
--- | Empty for now: encode/decode for this package's modules is not yet supported across eta-expanding targets (see #475). Re-add modules here once #475 is fixed.
-mainEncodingModules :: [Module]
-mainEncodingModules = []
 
 testModules :: [Module]
 testModules = []

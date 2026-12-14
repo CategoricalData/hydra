@@ -5,14 +5,12 @@
 -- feature_290_packaging-plan.md, "Sync system redesign / Package manifests".
 --
 -- Encode/decode meta-sources (hydra.{encode,decode}.pg.*) are synthesized
--- in-memory at runtime (#448) from mainEncodingModules, not loaded from
--- dist/haskell .hs files.
+-- in-memory at runtime (#448) from the modules that package.json's generation
+-- profile selects (#851), not loaded from dist/haskell .hs files.
 
 module Hydra.Sources.Pg.Manifest (
   mainModules,
   testModules,
-  mainDslModules,
-  mainEncodingModules,
 ) where
 
 import Hydra.Kernel
@@ -91,32 +89,6 @@ mainModules = [
   TinkerpopModern.module_,
   ValidateNeo4j.module_,
   ValidatePg.module_]
-
--- | Modules in this package whose type definitions should produce derived
--- DSL wrapper modules (Hydra/Dsl/<Pkg>/<Name>.hs). Only modules whose
--- derived DSL is actually imported elsewhere are listed — extend the
--- list as new consumers appear.
---
--- Current consumers (as of 2026-05-16):
---   * Hydra.Pg.Dsl.Model — imported by Hydra.Sources.Pg.Rdf.Mappings
---
--- Note: the hand-written DSL modules Hydra.Pg.Overlay.Haskell.Dsl.Mappings and
--- Hydra.Pg.Overlay.Haskell.Dsl.Schemas (used by the genpg demos) are NOT derived
--- from type modules; they live in
--- overlay/haskell/hydra-pg/.../Hydra/Overlay/Haskell/Dsl/Pg/ (#501/#556) and
--- don't go through this list.
-mainDslModules :: [Module]
-mainDslModules = [
-  PgModel.module_]
-
--- | Type modules whose encode/decode wrappers are synthesized in JSON
--- (#448) and in-memory for universe-seeding. PgModel and PgMapping
--- produce hydra.{encode,decode}.pg.{model,mapping}.
-mainEncodingModules :: [Module]
-mainEncodingModules = [
-  Neo4jModel.module_,
-  PgModel.module_,
-  PgMapping.module_]
 
 testModules :: [Module]
 testModules = [

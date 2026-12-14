@@ -27,8 +27,6 @@
 module Hydra.Sources.Build.Manifest (
   mainModules,
   testModules,
-  mainDslModules,
-  mainEncodingModules,
 ) where
 
 import Hydra.Kernel
@@ -80,24 +78,6 @@ mainModules = [
   BuildSyncMatrix.module_,
   BuildVersionConsistency.module_,
   BuildWalk.module_]
-
--- | hydra.build.format is the package's one type-defining module (#512); it
--- gives rise to generated DSL wrappers.
-mainDslModules :: [Module]
-mainDslModules = [
-  BuildAssembly.module_,
-  BuildBenchResult.module_,
-  BuildCompareReport.module_,
-  BuildFormat.module_]
-
--- | Encoding and decoding modules are generated for the build-format types,
--- making each on-disk build-format JSON file decodable as its defined type.
-mainEncodingModules :: [Module]
-mainEncodingModules = [
-  BuildAssembly.module_,
-  BuildBenchResult.module_,
-  BuildCompareReport.module_,
-  BuildFormat.module_]
 
 testModules :: [Module]
 testModules = [

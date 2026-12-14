@@ -6,8 +6,6 @@
 module Hydra.Sources.Rdf.Manifest (
   mainModules,
   testModules,
-  mainDslModules,
-  mainEncodingModules,
 ) where
 
 import Hydra.Kernel
@@ -35,23 +33,6 @@ mainModules = [
   ShaclModel.module_,
   ShexSyntax.module_,
   XmlSchema.module_]
-
--- | Modules in this package whose type definitions should produce derived
--- DSL wrapper modules (Hydra/Dsl/<Pkg>/<Name>.hs). Only modules whose
--- derived DSL is actually imported elsewhere are listed — extend the
--- list as new consumers appear.
---
--- Current consumers (as of 2026-05-16), both via Hydra.Sources.Pg.Rdf.Mappings:
---   * Hydra.Rdf.Dsl.Syntax
---   * Hydra.Rdf.Dsl.Shacl.Model
-mainDslModules :: [Module]
-mainDslModules = [
-  RdfSyntax.module_,
-  ShaclModel.module_]
-
--- | Empty for now: encode/decode for this package's modules is not yet supported across eta-expanding targets (see #475). Re-add modules here once #475 is fixed.
-mainEncodingModules :: [Module]
-mainEncodingModules = []
 
 testModules :: [Module]
 testModules = []
