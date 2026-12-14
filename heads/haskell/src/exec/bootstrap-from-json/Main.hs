@@ -498,10 +498,13 @@ main = do
   -- hydra.pg.test.subtermGraph), which references hydra.pg.* main modules, so with
   -- --include-tests hydra-pg (and its dependency hydra-rdf) must be in the universe
   -- too; otherwise Haskell-host cross-generation fails with "untyped term variable:
-  -- hydra.pg.subtermGraph.termNodeIdTerm".
+  -- hydra.pg.subtermGraph.termNodeIdTerm". This includes --all-packages runs (the
+  -- per-host assemble-all.sh test step): checking --all-packages first dropped
+  -- hydra-pg there, so sync-all.sh failed generating hydra.pg.test.* for Java.
   let extPackagesToLoad
         | optExtOnly opts                           = extDemoPackages
         | Just p <- optPackage opts, p `elem` allExtPackages = packageDeps p
+        | optAllPackages opts, optIncludeTests opts = ["hydra-build", "hydra-pg", "hydra-rdf"]
         | optAllPackages opts                       = ["hydra-build"]
         | optIncludeTests opts                      = ["hydra-build", "hydra-pg", "hydra-rdf"]
         | otherwise                                 = []
