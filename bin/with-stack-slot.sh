@@ -627,9 +627,29 @@ DISK_CHECK_LIB="$(git rev-parse --show-toplevel 2>/dev/null)/../../external/agen
 if [ -r "$DISK_CHECK_LIB" ]; then
   # shellcheck disable=SC1090
   . "$DISK_CHECK_LIB"
-  if ! ha_check_disk_headroom 6144; then
-    exit 1
-  fi
+  # Waits instead of failing (Desk card slot-disk-guard-wait, 2026-12-14): an abort here cost the waiter its place in
+  # a queue it may have sat in for hours, while disk usually recovers within the hour (a build finishes, staging
+  # clears a cache). Like the memory guard below, the slot stays held while waiting. Re-checks every minute, up to
+  # 1 h; the first miss leaves one note in staging's inbox, so someone frees space.
+  disk_waited=0
+  disk_noted=false
+  while ! ha_check_disk_headroom 6144; do
+    if [ "$disk_waited" -ge 3600 ]; then
+      echo "with-stack-slot: disk headroom did not recover within 1 h; giving up" >&2
+      exit 1
+    fi
+    if [ "$disk_noted" = false ] && [ "$FLEET_LAYOUT" = true ]; then
+      disk_inbox="$(git rev-parse --show-toplevel 2>/dev/null)/../staging/claude-hydra-messages/inbox"
+      if [ -d "$disk_inbox" ]; then
+        printf '# Disk low: a lane-%s build is waiting for headroom\n\n%s holds lane %s and is waiting (up to 1 h) for 6144 MB free on /; %s MB free now. Free some disk, or it gives up and exits 1.\n' \
+          "$LANE" "$WORKTREE" "$LANE" "$(df -Pm . 2>/dev/null | tail -1 | awk '{print $4}')" \
+          > "$disk_inbox/$(date -u +%Y-%m-%dT%H-%M-%SZ)-disk-wait-${WORKTREE//\//_}.md" 2>/dev/null || true
+      fi
+      disk_noted=true
+    fi
+    sleep 60
+    disk_waited=$((disk_waited + 60))
+  done
 elif [ "$FLEET_LAYOUT" = true ]; then
   echo "with-stack-slot: hydra-agents disk-check lib not found at $DISK_CHECK_LIB; skipping the guard (not fatal)." >&2
 fi
