@@ -62,7 +62,7 @@ Pull-request CI runs the kernel test suite on all nine hosts.
 For a first-time contributor, a maintainer must approve the CI run before it starts.
 You do not need the full nine-host toolchain locally.
 
-The empty `agents/`, `coordination/` and `wiki/` directories are maintainer-only submodules.
+The empty `agents/` and `wiki/` directories are maintainer-only submodules.
 Leave them uninitialized; the build does not need them.
 
 ## How pull requests land

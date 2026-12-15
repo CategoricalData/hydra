@@ -8,8 +8,3 @@
 	url = git@github-CategoricalData-hydra:CategoricalData/hydra.wiki.git
 	branch = master
 	ignore = all
-[submodule "coordination"]
-	path = coordination
-	url = git@github-CategoricalData-hydra:CategoricalData/hydra.wiki.git
-	branch = coordination
-	ignore = all

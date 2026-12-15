@@ -19,7 +19,6 @@
 # for THIS machine only (does not touch the committed file):
 #   git config submodule.agents.url git@github.com:CategoricalData/hydra-agents.git
 #   git config submodule.wiki.url git@github.com:CategoricalData/hydra.wiki.git
-#   git config submodule.coordination.url git@github.com:CategoricalData/hydra.wiki.git
 # then re-run this script (idempotent). Use whatever URL form actually resolves on your
 # machine — plain github.com above is just the common case for a single-identity SSH setup.
 #
@@ -75,9 +74,9 @@ fi
 run git -C "$EXTERNAL_DIR" config extensions.worktreeConfig true
 run git -C "$EXTERNAL_DIR" config --worktree core.bare false
 
-# 2. Populate the three submodules IN the external worktree.
+# 2. Populate the two submodules IN the external worktree.
 echo "Populating submodules in the external worktree..."
-if ! run git -C "$EXTERNAL_DIR" submodule update --init agents wiki coordination; then
+if ! run git -C "$EXTERNAL_DIR" submodule update --init agents wiki; then
     cat <<'EOF'
 
 Submodule update failed — most likely the .gitmodules SSH host aliases
@@ -86,7 +85,6 @@ resolve on this machine (they're per-machine ~/.ssh/config Host entries, not uni
 Override the URL for THIS machine only, then re-run this script:
   git config submodule.agents.url git@github.com:CategoricalData/hydra-agents.git
   git config submodule.wiki.url git@github.com:CategoricalData/hydra.wiki.git
-  git config submodule.coordination.url git@github.com:CategoricalData/hydra.wiki.git
 (swap in whatever URL form actually resolves for your SSH setup)
 EOF
     exit 1
@@ -95,7 +93,7 @@ fi
 # 3. Report.
 echo
 echo "Populated:"
-for name in agents wiki coordination; do
+for name in agents wiki; do
     if [ -e "$EXTERNAL_DIR/$name/.git" ]; then
         echo "  $EXTERNAL_DIR/$name  ($(git -C "$EXTERNAL_DIR/$name" rev-parse --short HEAD 2>/dev/null || echo '?'))"
     else
@@ -103,5 +101,5 @@ for name in agents wiki coordination; do
     fi
 done
 echo
-echo "Reach from any worktree via ../../external/{agents,wiki,coordination}."
+echo "Reach from any worktree via ../../external/{agents,wiki}."
 echo "Do NOT rename the external/ directory (hook paths encode it)."

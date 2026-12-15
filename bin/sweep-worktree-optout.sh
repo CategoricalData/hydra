@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # sweep-worktree-optout.sh — opt EVERY non-`external` worktree OUT of populating
-# the three submodules (agents, wiki, coordination), so only the `external`
+# the two submodules (agents, wiki), so only the `external`
 # worktree ever materializes them. Run once per machine after the .gitmodules +
 # gitlinks land on main (so every worktree carries the gitlinks).
 #
@@ -28,7 +28,7 @@ set -euo pipefail
 DRY=""
 [ "${1:-}" = "--dry-run" ] && DRY=1
 
-SUBMODULES=(agents wiki coordination)
+SUBMODULES=(agents wiki)
 
 # Repo root of THIS worktree, then the worktrees/ dir (sibling under hydra/).
 THIS_ROOT="$(git rev-parse --show-toplevel)"

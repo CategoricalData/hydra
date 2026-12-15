@@ -12,7 +12,7 @@ Otherwise you are in an ordinary clone, working for an external contributor: fol
 [Working with the fleet](#working-with-the-fleet), the hydra-agents rows of
 [Where to look up X](#where-to-look-up-x), and the fleet-only commands `/issues`, `/save` and `/save-and-compact`.
 The rest applies to you as written; read "the user" as your contributor, and leave the empty
-`agents/`, `coordination/` and `wiki/` submodules uninitialized.
+`agents/` and `wiki/` submodules uninitialized.
 
 ## What is Hydra?
 

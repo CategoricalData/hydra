@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# add-external-submodules.sh — author the three "external" git submodules
-# (agents, wiki, coordination) as FLOATING gitlinks at the Hydra repo root.
+# add-external-submodules.sh — author the two "external" git submodules
+# (agents, wiki) as FLOATING gitlinks at the Hydra repo root. (A third, coordination,
+# was removed with the retired coordination wiki.)
 #
 # WHAT THIS DOES (once, on the authoring branch — feature_583):
-#   - `git submodule add` for agents / wiki / coordination, committing
-#     .gitmodules + 3 gitlinks with root-relative paths `agents`/`wiki`/
-#     `coordination`. (Those materialize under hydra/external/ ONLY in the
+#   - `git submodule add` for agents / wiki, committing
+#     .gitmodules + 2 gitlinks with root-relative paths `agents`/`wiki`.
+#     (Those materialize under hydra/external/ ONLY in the
 #     `external` worktree, because that worktree's root dir is named `external`;
 #     the committed path string is NOT `external/agents`.)
-#   - marks all three FLOATING: branch = main/master/coordination, ignore = all
+#   - marks both FLOATING: branch = main/master, ignore = all
 #     (a floated submodule never churns Hydra's main; we always take latest).
 #   - DEINITs them in THIS worktree so the authoring worktree is left correctly
 #     UNPOPULATED (the gitlinks stay committed; only the working copies go away).
@@ -17,7 +18,7 @@
 #
 # WHAT THIS DOES NOT DO: it does not create the `external` worktree, does not
 # populate anything, does not touch other worktrees' config, and does not touch
-# the live hydra/wiki or hydra/coordination loose checkouts. Those are separate,
+# the live hydra/wiki loose checkout. Those are separate,
 # per-machine steps: see setup-external-worktree.sh (create + populate `external`)
 # and sweep-worktree-optout.sh (opt out every other worktree).
 #
@@ -57,19 +58,15 @@ if grep -qxF 'wiki/' .gitignore 2>/dev/null; then
     run sed -i '/^# Hydra wiki$/d' .gitignore
 fi
 
-# 2. Add the three submodules. Root-relative paths agents/wiki/coordination.
-#    wiki + coordination share the hydra.wiki.git URL, differing only by branch.
+# 2. Add the two submodules. Root-relative paths agents/wiki.
 echo "Adding submodule: agents (hydra-agents / main)"
 run git submodule add --name agents -b main "$AGENTS_URL" agents
 
 echo "Adding submodule: wiki (hydra.wiki / master)"
 run git submodule add --name wiki -b master "$WIKI_URL" wiki
 
-echo "Adding submodule: coordination (hydra.wiki / coordination)"
-run git submodule add --name coordination -b coordination "$WIKI_URL" coordination
-
-# 3. Mark all three FLOATING: ignore = all (branch already set via -b above).
-for name in agents wiki coordination; do
+# 3. Mark both FLOATING: ignore = all (branch already set via -b above).
+for name in agents wiki; do
     echo "Setting submodule.$name.ignore = all (floating; never churn main)"
     run git config -f .gitmodules "submodule.$name.ignore" all
 done
@@ -77,10 +74,10 @@ run git add .gitmodules
 
 # 4. DEINIT in THIS worktree — leave the authoring worktree UNPOPULATED.
 #    The gitlinks remain committed; the working copies are removed here.
-echo "De-initializing the three submodules in THIS (authoring) worktree..."
-run git submodule deinit -f agents wiki coordination
+echo "De-initializing the two submodules in THIS (authoring) worktree..."
+run git submodule deinit -f agents wiki
 
 echo
 echo "Done. Review with: git status && git diff --cached .gitmodules"
-echo "Then commit .gitmodules + the 3 gitlinks (+ the .gitignore edit) together"
+echo "Then commit .gitmodules + the 2 gitlinks (+ the .gitignore edit) together"
 echo "with the doc-subset. staging lands the commit on origin/main."
