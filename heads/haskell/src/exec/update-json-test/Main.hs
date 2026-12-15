@@ -12,7 +12,7 @@ module Main where
 import Hydra.Generation (writeTestModulesJson)
 import Hydra.PackageRouting (defaultDistJsonRoot, buildRoutingMap, namespaceToPackageMaybeIn)
 import Hydra.Sources.All (mainModules)
-import Hydra.Sources.Ext (extRoutingInput, hydraBuildModules, hydraBuildTestModules, hydraPgModules, hydraPgTestModules)
+import Hydra.Sources.Ext (extRoutingInput, hydraBuildModules, hydraBuildTestModules, hydraPgModules, hydraPgTestModules, hydraRocqModules)
 import Hydra.Sources.Test.All (testModules)
 import Hydra.TextualSources (substituteTextualSources)
 import System.Environment (getArgs)
@@ -31,7 +31,11 @@ main = do
   -- no longer contain the build family after the extraction.
   -- #738: hydra-pg follows the same pattern as the second non-kernel package
   -- with test modules.
-  let allMainModulesDsl = mainModules ++ hydraBuildModules ++ hydraPgModules
+  -- hydra-rocq has no test modules of its own, but 'substituteTextualSources' below validates
+  -- EVERY package's textualSources flag against this universe (not just the packages with test
+  -- modules) -- hydra-rocq's own .hydra conversion (#711) needs its main modules present here too,
+  -- purely so that validation can find them; it contributes nothing to allTestModulesDsl.
+  let allMainModulesDsl = mainModules ++ hydraBuildModules ++ hydraPgModules ++ hydraRocqModules
       allTestModulesDsl = testModules ++ hydraBuildTestModules ++ hydraPgTestModules
 
   -- #837: modules a package declares in package.json "textualSources" (kernel main AND test modules) are
