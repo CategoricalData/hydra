@@ -1,3 +1,5 @@
+# Authored in .hydra; do not reprint from the DSL (#867). The Haskell DSL twin (Types/Query.hs) lacks the
+# Fragment type, so print-hydra-sources would delete it.
 ## A model for language-agnostic graph pattern queries
 module hydra.core.query
 
@@ -23,6 +25,16 @@ type Edge = record{
 
   ## The field representing the in-projection of the edge. Defaults to 'in'.
   in: optional<Name>}
+
+## A graph pattern given as a set of bindings, some of whose free variables are nulls (unknowns) rather than references
+## to graph elements. A binding's name may itself be a null, when the identity of the matching element is unknown.
+type Fragment = record{
+
+  ## The bindings of the fragment
+  bindings: list<Binding>,
+
+  ## The names which are unknowns, including binding names whose element identity is unknown
+  nulls: set<Name>}
 
 ## A query pattern which matches within a designated component subgraph
 type GraphPattern = record{

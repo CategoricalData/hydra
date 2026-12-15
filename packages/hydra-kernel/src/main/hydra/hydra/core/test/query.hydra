@@ -1,0 +1,183 @@
+# Authored in .hydra; do not reprint from the DSL (#867). The Haskell DSL twin (Sources/Test/Query.hs) is a
+# registration stub only, so print-hydra-sources would replace these tests with an empty group.
+## Test cases for graph pattern query answering with fragments
+module hydra.core.test.query
+
+import hydra.core.graph
+import hydra.core.lib.lists as lists
+import hydra.core.lib.maps as maps
+import hydra.core.lib.pairs as pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.print.model
+import hydra.core.query as query
+import hydra.core.matching as matching
+import hydra.core.testing
+import hydra.core.typing
+
+## Test cases for graph pattern query answering with fragments
+term allTests =
+  TestGroup{
+    name = "query",
+    description = none,
+    subgroups = [],
+    cases = [
+      answerCase
+        "join by a shared null"
+        (testGraph g1Elements)
+        concertsInHometownFragment
+        [
+          [("g", var "gig1"), ("p", var "arthur"), ("c", str "Cottington"), ("y", int 1979:int32), ("n", str "Arthur Dent")],
+          [("g", var "gig2"), ("p", var "arthur"), ("c", str "Cottington"), ("y", int 1980:int32), ("n", str "Arthur Dent")],
+          [("g", var "gig4"), ("p", var "ford"), ("c", str "Guildford"), ("y", int 1981:int32), ("n", str "Ford Prefect")]],
+      answerCase
+        "adding an element adds answers"
+        (testGraph (lists.concat2 g1Elements [trillian]))
+        concertsInHometownFragment
+        g1WithTrillianAnswers,
+      answerCase
+        "answers do not depend on insertion order"
+        (testGraph (lists.reverse (lists.concat2 g1Elements [trillian])))
+        concertsInHometownFragment
+        g1WithTrillianAnswers,
+      answerCase
+        "a binding named after an existing element constrains it"
+        (testGraph g1Elements)
+        query.Fragment{
+          bindings = [
+            Binding{name = Name{"gig1"}, `term` = concert (var "c") (var "y"), typeScheme = none},
+            Binding{name = Name{"p"}, `term` = person (var "n") (var "c"), typeScheme = none}],
+          nulls = sets.fromList [Name{"p"}, Name{"c"}, Name{"y"}, Name{"n"}]}
+        [[("p", var "arthur"), ("c", str "Cottington"), ("y", int 1979:int32), ("n", str "Arthur Dent")]],
+      answerCase
+        "an omitted record field behaves as a fresh typed null"
+        (testGraph g1Elements)
+        query.Fragment{
+          bindings = [
+            Binding{
+              name = Name{"p"},
+              `term` = Term{
+                `record` = Record{
+                  typeName = Name{"Person"},
+                  fields = [Field{name = Name{"hometown"}, `term` = var "c"}]}},
+              typeScheme = none}],
+          nulls = sets.fromList [Name{"p"}, Name{"c"}]}
+        [
+          [("p", var "arthur"), ("c", str "Cottington"), ("p.name", str "Arthur Dent")],
+          [("p", var "ford"), ("c", str "Guildford"), ("p.name", str "Ford Prefect")]]]}
+
+## A test case comparing the answers of a fragment over a graph with an expected set of answers. Each expected
+## answer is given as a list of (null name, term) pairs.
+term answerCase =
+  λname, graph, fragment, expected. TestCaseWithMetadata{
+    name = name,
+    case = TestCase{
+      universal = UniversalTestCase{
+        actual = λ_. showAnswers (matching.answer graph fragment),
+        expected = λ_. showAnswers
+              (lists.map
+                (λpairsList. TermSubst{maps.fromList (lists.map (λp. (Name{pairs.first p}, pairs.second p)) pairsList)})
+                expected)}},
+    description = none,
+    tags = [],
+    provisions = []}
+
+## A Concert record term
+term concert =
+  λcity, year. Term{
+    `record` = Record{
+      typeName = Name{"Concert"},
+      fields = [Field{name = Name{"city"}, `term` = city}, Field{name = Name{"year"}, `term` = year}]}}
+
+## The schema type of Concert records
+term concertType =
+  TypeScheme{
+    variables = [],
+    body = Type{
+      `record` = [
+        FieldType{name = Name{"city"}, `type` = Type{literal = LiteralType{`string`}}},
+        FieldType{name = Name{"year"}, `type` = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+    constraints = {=}}
+
+## The fragment "concerts in someone's hometown", whose bindings share the null c
+term concertsInHometownFragment =
+  query.Fragment{
+    bindings = [
+      Binding{name = Name{"g"}, `term` = concert (var "c") (var "y"), typeScheme = none},
+      Binding{name = Name{"p"}, `term` = person (var "n") (var "c"), typeScheme = none}],
+    nulls = sets.fromList [Name{"g"}, Name{"p"}, Name{"c"}, Name{"y"}, Name{"n"}]}
+
+## The elements of the test graph G1
+term g1Elements =
+  [
+    (Name{"arthur"}, person (str "Arthur Dent") (str "Cottington")),
+    (Name{"ford"}, person (str "Ford Prefect") (str "Guildford")),
+    (Name{"gig1"}, concert (str "Cottington") (int 1979:int32)),
+    (Name{"gig2"}, concert (str "Cottington") (int 1980:int32)),
+    (Name{"gig3"}, concert (str "Betelgeuse") (int 1978:int32)),
+    (Name{"gig4"}, concert (str "Guildford") (int 1981:int32))]
+
+## The expected answers of the hometown fragment over G1 together with trillian
+term g1WithTrillianAnswers =
+  [
+    [("g", var "gig1"), ("p", var "arthur"), ("c", str "Cottington"), ("y", int 1979:int32), ("n", str "Arthur Dent")],
+    [("g", var "gig2"), ("p", var "arthur"), ("c", str "Cottington"), ("y", int 1980:int32), ("n", str "Arthur Dent")],
+    [("g", var "gig4"), ("p", var "ford"), ("c", str "Guildford"), ("y", int 1981:int32), ("n", str "Ford Prefect")],
+    [("g", var "gig1"), ("p", var "trillian"), ("c", str "Cottington"), ("y", int 1979:int32), ("n", str "Trillian")],
+    [("g", var "gig2"), ("p", var "trillian"), ("c", str "Cottington"), ("y", int 1980:int32), ("n", str "Trillian")]]
+
+## An int32 literal term
+term int = λi. Term{literal = Literal{integer = IntegerValue{int32 = i}}}
+
+## A Person record term
+term person =
+  λname, hometown. Term{
+    `record` = Record{
+      typeName = Name{"Person"},
+      fields = [Field{name = Name{"name"}, `term` = name}, Field{name = Name{"hometown"}, `term` = hometown}]}}
+
+## The schema type of Person records
+term personType =
+  TypeScheme{
+    variables = [],
+    body = Type{
+      `record` = [
+        FieldType{name = Name{"name"}, `type` = Type{literal = LiteralType{`string`}}},
+        FieldType{name = Name{"hometown"}, `type` = Type{literal = LiteralType{`string`}}}]},
+    constraints = {=}}
+
+## Show a list of answers as a sorted, order-independent string, so that answer sets can be compared
+term showAnswers =
+  λanswers. strings.join "; " (lists.sort (lists.map showSubst answers))
+
+## Show a term substitution as a string like "{c: ..., g: ...}", with keys in sorted order
+term showSubst =
+  λs. strings.concat
+      [
+        "{",
+        strings.join
+          ", "
+          (lists.map (λp. strings.concat [Name[] (pairs.first p), ": ", `term` (pairs.second p)]) (maps.toList (TermSubst[] s))),
+        "}"]
+
+## A string literal term
+term str = λs. Term{literal = Literal{`string` = s}}
+
+## A graph over the given elements, with the Person and Concert schema types
+term testGraph =
+  λelements. Graph{
+    boundTerms = maps.fromList elements,
+    boundTypes = {=},
+    classConstraints = {=},
+    lambdaVariables = {},
+    metadata = {=},
+    primitives = {=},
+    schemaTypes = {Name{"Concert"} = concertType, Name{"Person"} = personType},
+    typeVariables = {}}
+
+## The element added in the second test case
+term trillian = (Name{"trillian"}, person (str "Trillian") (str "Cottington"))
+
+## A variable term
+term var = λs. Term{variable = wrap(Name){s}}

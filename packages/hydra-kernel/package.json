@@ -6,6 +6,7 @@
   "dependencies": [],
   "textualSources": "all",
   "hydraAuthored": [
+    "hydra.core.matching",
     "hydra.core.query",
     "hydra.core.syntax",
     "hydra.core.test.query",
