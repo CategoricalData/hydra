@@ -64,6 +64,39 @@
           "constraints": []}}},
     {
       "type": {
+        "name": "hydra.core.query.Fragment",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "bindings",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.core.model.Binding"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The bindings of the fragment"}}}]}}}},
+                  {
+                    "name": "nulls",
+                    "type": {
+                      "annotated": {
+                        "body": {"set": {"variable": "hydra.core.model.Name"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The names which are unknowns, including binding names whose element identity is unknown"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "A graph pattern given as a set of bindings, some of whose free variables are nulls (unknowns) rather than references\nto graph elements. A binding's name may itself be a null, when the identity of the matching element is unknown."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
         "name": "hydra.core.query.GraphPattern",
         "body": {
           "variables": [],
