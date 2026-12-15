@@ -7,6 +7,7 @@ import qualified Hydra.Core.Overlay.Haskell.Dsl.Annotations       as Annotations
 import qualified Hydra.Core.Dsl.Ast          as Ast
 import qualified Hydra.Core.Overlay.Haskell.Bootstrap         as Bootstrap
 import qualified Hydra.Core.Dsl.Coders       as Coders
+import qualified Hydra.Core.Dsl.Errors       as Error
 import qualified Hydra.Core.Dsl.Util      as Util
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Meta.Core         as Core
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Meta.Graph        as Graph
@@ -82,27 +83,27 @@ module_ = Module {
 --   bfname is the primitive name, a and b are the two arguments,
 --   da and db are their derivatives with respect to x.
 --   Returns d/dx(bfname(a, b)).
-differentiateBinary :: TypedTermDefinition (Name -> Term -> Term -> Term -> Term -> Term)
+differentiateBinary :: TypedTermDefinition (Name -> Term -> Term -> Term -> Term -> Prelude.Either Error Term)
 differentiateBinary = define "differentiateBinary" $
   doc "Differentiate a binary primitive application given both arguments and their derivatives" $
   "bfname" ~> "a" ~> "b" ~> "da" ~> "db" ~>
     -- d/dx(a + b) = da + db (both Int32 and Float64 names)
     Logic.ifElse (Logic.or (Equality.equal (var "bfname") (encodedName (Prims.primName DefMath.add)))
                            (Equality.equal (var "bfname") (encodedName (Prims.primName DefMath.addFloat64))))
-        (DeepMath.addFloat64 (var "da") (var "db")) $
+        (right $ DeepMath.addFloat64 (var "da") (var "db")) $
       -- d/dx(a - b) = da - db
       Logic.ifElse (Logic.or (Equality.equal (var "bfname") (encodedName (Prims.primName DefMath.sub)))
                              (Equality.equal (var "bfname") (encodedName (Prims.primName DefMath.subFloat64))))
-        (DeepMath.subFloat64 (var "da") (var "db")) $
+        (right $ DeepMath.subFloat64 (var "da") (var "db")) $
       -- d/dx(a * b) = a*db + b*da  (product rule)
       Logic.ifElse (Logic.or (Equality.equal (var "bfname") (encodedName (Prims.primName DefMath.mul)))
                              (Equality.equal (var "bfname") (encodedName (Prims.primName DefMath.mulFloat64))))
-        (DeepMath.addFloat64
+        (right $ DeepMath.addFloat64
           (DeepMath.mulFloat64 (var "a") (var "db"))
           (DeepMath.mulFloat64 (var "b") (var "da"))) $
       -- d/dx(a ^ b) = a^b * (b*da/a + db*ln(a))  (general power rule)
       Logic.ifElse (Equality.equal (var "bfname") (encodedName (Prims.primName DefMath.pow)))
-        (DeepMath.mulFloat64
+        (right $ DeepMath.mulFloat64
           (DeepMath.pow (var "a") (var "b"))
           (DeepMath.addFloat64
             (DeepMath.mulFloat64 (var "db") (DeepMath.log (var "a")))
@@ -111,7 +112,7 @@ differentiateBinary = define "differentiateBinary" $
               (DeepMath.pow (var "a") (f64 (-1.0)))))) $
       -- d/dx(atan2(a, b)) = (b*da - a*db) / (a^2 + b^2)
       Logic.ifElse (Equality.equal (var "bfname") (encodedName (Prims.primName DefMath.atan2)))
-        (DeepMath.mulFloat64
+        (right $ DeepMath.mulFloat64
           (DeepMath.subFloat64
             (DeepMath.mulFloat64 (var "b") (var "da"))
             (DeepMath.mulFloat64 (var "a") (var "db")))
@@ -124,7 +125,7 @@ differentiateBinary = define "differentiateBinary" $
       -- = (da*ln(b) is wrong)... use: logBase(a,b) = ln(b)/ln(a)
       -- d/dx = (ln(a)*db/b - ln(b)*da/a) / (ln(a))^2
       Logic.ifElse (Equality.equal (var "bfname") (encodedName (Prims.primName DefMath.logBase)))
-        (DeepMath.mulFloat64
+        (right $ DeepMath.mulFloat64
           (DeepMath.subFloat64
             (DeepMath.mulFloat64
               (DeepMath.log (var "a"))
@@ -135,169 +136,186 @@ differentiateBinary = define "differentiateBinary" $
           (DeepMath.pow
             (DeepMath.mulFloat64 (DeepMath.log (var "a")) (DeepMath.log (var "a")))
             (f64 (-1.0)))) $
-      -- Unknown binary primitive: return 0
-      f64 0.0
+      -- Unknown binary primitive: no derivative is known
+      left (Error.errorOther $ Error.otherError $ Strings.concat $ list [
+        string "differentiateBinary: no derivative known for binary primitive ",
+        Core.unName (var "bfname")])
 
 -- | Differentiate a function term (Float64 -> Float64) with respect to its parameter.
 --   Given a lambda \x -> body, returns a lambda \x -> d(body)/dx.
-differentiateFunction :: TypedTermDefinition (Term -> Term)
+--   A term that is not a function is an error.
+differentiateFunction :: TypedTermDefinition (Term -> Prelude.Either Error Term)
 differentiateFunction = define "differentiateFunction" $
   doc "Differentiate a function term (Float64 -> Float64) with respect to its parameter" $
   "term" ~>
   match _Term (var "term")
-    (Just $ var "term") [  -- Non-function terms pass through unchanged
+    (Just $ left (Error.errorOther $ Error.otherError $ string "differentiateFunction: not a function term")) [
     _Term_annotated>>: "at" ~>
       differentiateFunction @@ Core.annotatedTermBody (var "at"),
     _Term_lambda>>: "l" ~>
       "paramName" <~ Core.lambdaParameter (var "l") $
       "body" <~ Core.lambdaBody (var "l") $
-      DeepCore.lambdaTyped
-        (var "paramName")
-        (Core.lambdaDomain $ var "l")
+      Eithers.map
+        ("dbody" ~> DeepCore.lambdaTyped
+          (var "paramName")
+          (Core.lambdaDomain $ var "l")
+          (var "dbody"))
         (differentiateTerm @@ var "paramName" @@ var "body")]
+
+-- | The error for an application whose head is neither a known primitive nor a lambda.
+unknownHead :: TypedTerm (Prelude.Either Error Term)
+unknownHead = left (Error.errorOther $ Error.otherError $
+  string "differentiateTerm: application head is not a variable or a lambda")
 
 -- | Differentiate a term with respect to a named variable.
 --   Implements the standard rules of differential calculus as a source-to-source
---   transformation on Hydra terms.
-differentiateTerm :: TypedTermDefinition (Name -> Term -> Term)
+--   transformation on Hydra terms. An application whose head is neither a known
+--   primitive nor a lambda has no known derivative and is an error.
+differentiateTerm :: TypedTermDefinition (Name -> Term -> Prelude.Either Error Term)
 differentiateTerm = define "differentiateTerm" $
   doc "Differentiate a term with respect to a named variable" $
   "dx" ~> "term" ~>
   match _Term (var "term") Nothing [
     -- Variable: d/dx(x) = 1.0, d/dx(y) = 0.0
     _Term_variable>>: "v" ~>
-      Logic.ifElse (Equality.equal (var "v") (var "dx"))
+      right $ Logic.ifElse (Equality.equal (var "v") (var "dx"))
         (f64 1.0)
         (f64 0.0),
 
     -- Literal: d/dx(c) = 0.0
-    _Term_literal>>: constant $ f64 0.0,
+    _Term_literal>>: constant $ right $ f64 0.0,
 
-    -- Application: handle primitive functions and general chain rule
+    -- Application: handle primitive functions and the lambda chain rule
     _Term_application>>: "app" ~>
       "func" <~ Core.applicationFunction (var "app") $
       "arg" <~ Core.applicationArgument (var "app") $
-      -- Check if the function is a variable (potentially a primitive)
-      match _Term (var "func") (Just $
-        -- General case: f(g) => f'(g) * g'
-        DeepMath.mulFloat64
-          (differentiateTerm @@ var "dx" @@ Core.termApplication (Core.application (var "func") (var "arg")))
-          (differentiateTerm @@ var "dx" @@ var "arg")) [
+      match _Term (var "func") (Just $ unknownHead) [
         _Term_variable>>: "fname" ~>
           -- Check if this is a known unary primitive
           optCases (primitiveDerivative @@ var "fname")
-            -- Not a known primitive: general application derivative
-            (differentiateTerm @@ var "dx" @@ Core.termApplication (Core.application (var "func") (var "arg")))
+            -- Not a known primitive: no derivative is known
+            (left (Error.errorOther $ Error.otherError $ Strings.concat $ list [
+              string "differentiateTerm: no derivative known for function ",
+              Core.unName (var "fname")]))
             -- Known unary primitive: chain rule f(g(x))' = f'(g(x)) * g'(x)
             ("derivTerm" ~>
-              DeepMath.mulFloat64
-                (Core.termApplication $ Core.application (var "derivTerm") (var "arg"))
+              Eithers.map
+                ("darg" ~> DeepMath.mulFloat64
+                  (Core.termApplication $ Core.application (var "derivTerm") (var "arg"))
+                  (var "darg"))
                 (differentiateTerm @@ var "dx" @@ var "arg")),
         -- Partially applied binary primitive: f a b => handle add, mul, sub, pow, etc.
         _Term_application>>: "innerApp" ~>
           "innerFunc" <~ Core.applicationFunction (var "innerApp") $
           "innerArg" <~ Core.applicationArgument (var "innerApp") $
-          match _Term (var "innerFunc")
-            (Just $
-              -- Not a variable: fall back to general differentiation
-              DeepMath.mulFloat64
-                (differentiateTerm @@ var "dx" @@ Core.termApplication (Core.application (var "func") (var "arg")))
-                (differentiateTerm @@ var "dx" @@ var "arg")) [
+          match _Term (var "innerFunc") (Just $ unknownHead) [
             _Term_variable>>: "bfname" ~>
               -- Binary primitive detected: innerFunc innerArg arg = bfname(innerArg, arg)
+              "dinner" <<~ differentiateTerm @@ var "dx" @@ var "innerArg" $
+              "darg" <<~ differentiateTerm @@ var "dx" @@ var "arg" $
               differentiateBinary @@ var "bfname"
                 @@ var "innerArg"
                 @@ var "arg"
-                @@ (differentiateTerm @@ var "dx" @@ var "innerArg")
-                @@ (differentiateTerm @@ var "dx" @@ var "arg")]],
+                @@ var "dinner"
+                @@ var "darg"],
+        -- Lambda head: chain rule (\y -> body)(g)' = (\y -> d(body)/dy)(g) * g'
+        _Term_lambda>>: constant $
+          "dfunc" <<~ differentiateFunction @@ var "func" $
+          Eithers.map
+            ("darg" ~> DeepMath.mulFloat64
+              (Core.termApplication $ Core.application (var "dfunc") (var "arg"))
+              (var "darg"))
+            (differentiateTerm @@ var "dx" @@ var "arg")],
 
     -- Function (lambda): d/dx(\y -> body) = \y -> d/dx(body)
     -- (The bound variable y is different from x, so we differentiate the body)
     _Term_lambda>>: "l" ~>
       Logic.ifElse (Equality.equal (Core.lambdaParameter $ var "l") (var "dx"))
         -- Lambda binds the differentiation variable: derivative is zero function
-        (DeepCore.lambdaTyped
+        (right $ DeepCore.lambdaTyped
           (Core.lambdaParameter $ var "l")
           (Core.lambdaDomain $ var "l")
           (f64 0.0))
         -- Lambda binds a different variable: differentiate the body
-        (DeepCore.lambdaTyped
-          (Core.lambdaParameter $ var "l")
-          (Core.lambdaDomain $ var "l")
+        (Eithers.map
+          ("dbody" ~> DeepCore.lambdaTyped
+            (Core.lambdaParameter $ var "l")
+            (Core.lambdaDomain $ var "l")
+            (var "dbody"))
           (differentiateTerm @@ var "dx" @@ Core.lambdaBody (var "l"))),
-    _Term_cases>>: constant $ f64 0.0,
-    _Term_project>>: constant $ f64 0.0,
-    _Term_unwrap>>: constant $ f64 0.0,
+    _Term_cases>>: constant $ right $ f64 0.0,
+    _Term_project>>: constant $ right $ f64 0.0,
+    _Term_unwrap>>: constant $ right $ f64 0.0,
 
     -- Let: differentiate bindings and body
     _Term_let>>: "l" ~>
-      Core.termLet $ Core.let_
-        (Lists.map ("b" ~>
-          Core.binding
-            (Core.bindingName $ var "b")
-            (differentiateTerm @@ var "dx" @@ Core.bindingTerm (var "b"))
-            nothing)
-          (Core.letBindings $ var "l"))
+      "dbindings" <<~ Eithers.mapList
+        ("b" ~> Eithers.map
+          ("dterm" ~> Core.binding (Core.bindingName $ var "b") (var "dterm") nothing)
+          (differentiateTerm @@ var "dx" @@ Core.bindingTerm (var "b")))
+        (Core.letBindings $ var "l") $
+      Eithers.map
+        ("dbody" ~> Core.termLet $ Core.let_ (var "dbindings") (var "dbody"))
         (differentiateTerm @@ var "dx" @@ Core.letBody (var "l")),
 
     -- Annotated: strip annotation and differentiate
     _Term_annotated>>: "at" ~>
       differentiateTerm @@ var "dx" @@ Core.annotatedTermBody (var "at"),
 
-    -- List: element-wise differentiation
+    -- List: differentiate each element
     _Term_list>>: "elems" ~>
-      Core.termList $ Lists.map (differentiateTerm @@ var "dx") (var "elems"),
+      Eithers.map
+        ("delems" ~> Core.termList $ var "delems")
+        (Eithers.mapList (differentiateTerm @@ var "dx") (var "elems")),
 
-    -- Pair: component-wise differentiation
+    -- Pair: differentiate both components
     _Term_pair>>: "p" ~>
-      Core.termPair $ pair
-        (differentiateTerm @@ var "dx" @@ Pairs.first (var "p"))
+      "dfirst" <<~ differentiateTerm @@ var "dx" @@ Pairs.first (var "p") $
+      Eithers.map
+        ("dsecond" ~> Core.termPair $ pair (var "dfirst") (var "dsecond"))
         (differentiateTerm @@ var "dx" @@ Pairs.second (var "p")),
 
     -- Record: differentiate each field
     _Term_record>>: "r" ~>
-      Core.termRecord $ Core.record
-        (Core.recordTypeName $ var "r")
-        (Lists.map ("fld" ~>
-          Core.field
-            (Core.fieldName $ var "fld")
+      Eithers.map
+        ("dfields" ~> Core.termRecord $ Core.record (Core.recordTypeName $ var "r") (var "dfields"))
+        (Eithers.mapList
+          ("fld" ~> Eithers.map
+            ("dterm" ~> Core.field (Core.fieldName $ var "fld") (var "dterm"))
             (differentiateTerm @@ var "dx" @@ Core.fieldTerm (var "fld")))
           (Core.recordFields $ var "r")),
 
-    -- TypeApplication: pass through
+    -- Type application / type lambda: strip and differentiate the body
     _Term_typeApplication>>: "ta" ~>
       differentiateTerm @@ var "dx" @@ Core.typeApplicationTermBody (var "ta"),
-
-    -- TypeLambda: pass through
     _Term_typeLambda>>: "tl" ~>
       differentiateTerm @@ var "dx" @@ Core.typeLambdaBody (var "tl"),
 
-    -- Unit, Set, Map, Either, Maybe, Union, Wrap: derivative is zero / unsupported
-    _Term_unit>>: constant $ f64 0.0,
-    _Term_set>>: constant $ f64 0.0,
-    _Term_map>>: constant $ f64 0.0,
-    _Term_either>>: constant $ f64 0.0,
-    _Term_optional>>: constant $ f64 0.0,
-    _Term_inject>>: constant $ f64 0.0,
-    _Term_wrap>>: constant $ f64 0.0]
+    -- Constants and other value forms: derivative is zero
+    _Term_unit>>: constant $ right $ f64 0.0,
+    _Term_set>>: constant $ right $ f64 0.0,
+    _Term_map>>: constant $ right $ f64 0.0,
+    _Term_either>>: constant $ right $ f64 0.0,
+    _Term_optional>>: constant $ right $ f64 0.0,
+    _Term_inject>>: constant $ right $ f64 0.0,
+    _Term_wrap>>: constant $ right $ f64 0.0]
 
 -- Helper: construct a float64 literal term from a Haskell Double
 f64 :: Double -> TypedTerm Term
 f64 = MetaTerms.float64
 
-
 -- | Compute the gradient of a term with respect to a list of named variables.
 --   Returns a record term where each field is the partial derivative of the term
 --   with respect to the corresponding variable.
-gradient :: TypedTermDefinition (Name -> [Name] -> Term -> Term)
+gradient :: TypedTermDefinition (Name -> [Name] -> Term -> Prelude.Either Error Term)
 gradient = define "gradient" $
   doc "Compute the gradient of a term as a record of partial derivatives" $
   "typeName" ~> "vars" ~> "term" ~>
-  Core.termRecord $ Core.record
-    (var "typeName")
-    (Lists.map ("v" ~>
-      Core.field
-        (var "v")
+  Eithers.map
+    ("fields" ~> Core.termRecord $ Core.record (var "typeName") (var "fields"))
+    (Eithers.mapList ("v" ~>
+      Eithers.map
+        ("dterm" ~> Core.field (var "v") (var "dterm"))
         (differentiateTerm @@ var "v" @@ var "term"))
       (var "vars"))
 
