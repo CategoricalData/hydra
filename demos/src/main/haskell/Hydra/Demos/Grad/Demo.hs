@@ -217,9 +217,15 @@ runDemo outDir = do
     ]
   putStrLn $ "Summary written to " ++ summaryFile
 
+-- | Differentiate a term, failing immediately if no derivative is known.
+differentiate :: Name -> Term -> Term
+differentiate dx term = case Diff.differentiateTerm dx term of
+  Left err -> error $ "differentiation failed: " ++ show err
+  Right deriv -> deriv
+
 showSymbolic :: DemoFunction -> IO Term
 showSymbolic df = do
-  let deriv = Diff.differentiateTerm (Name "x") (dfTerm df)
+  let deriv = differentiate (Name "x") (dfTerm df)
   putStrLn $ "  f(x) = " ++ dfName df
   putStrLn $ "    term:       " ++ PrintCore.term (dfTerm df)
   putStrLn $ "    derivative: " ++ PrintCore.term deriv
@@ -265,7 +271,7 @@ evalPoint df deriv x = do
 
 gradientCheck :: DemoFunction -> IO Bool
 gradientCheck df = do
-  let deriv = Diff.differentiateTerm (Name "x") (dfTerm df)
+  let deriv = differentiate (Name "x") (dfTerm df)
   let h = 1.0e-7
   let results = map (checkPoint deriv h) testPoints
   let allOk = all id results
@@ -305,7 +311,7 @@ optimizationDemo outDir = do
         (app2 "hydra.core.lib.math.mulFloat64" (lit 2.0) (app1 "hydra.core.lib.math.sin" (var "x")))
 
   -- Differentiate once — this produces the gradient term
-  let gradTerm = Diff.differentiateTerm (Name "x") lossTerm
+  let gradTerm = differentiate (Name "x") lossTerm
 
   putStrLn $ "  Loss term:     " ++ PrintCore.term lossTerm
   putStrLn $ "  Gradient term: " ++ PrintCore.term gradTerm
@@ -385,8 +391,8 @@ curveFittingDemo outDir = do
         [squaredResidual xi yi | (xi, yi) <- dataPoints]
 
   -- Differentiate w.r.t. "a" and "b" separately
-  let dLda = Diff.differentiateTerm (Name "a") lossTerm
-  let dLdb = Diff.differentiateTerm (Name "b") lossTerm
+  let dLda = differentiate (Name "a") lossTerm
+  let dLdb = differentiate (Name "b") lossTerm
 
   putStrLn "  Loss function: L(a,b) = sum_i (a*x_i + b - y_i)^2"
   putStrLn ""

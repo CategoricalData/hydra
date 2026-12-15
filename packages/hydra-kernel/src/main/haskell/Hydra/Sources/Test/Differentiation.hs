@@ -89,6 +89,9 @@ basicDiffGroup = subgroup "basic rules" [
       (mkLambda "x" (f64 5.0))
       (mkLambda "x" (f64 0.0)),
 
+    diffFnErrorCase "function derivative of a non-function"
+      (f64 5.0),
+
     diffCase "lambda binding different variable"
       (mkLambda "y" (mkVar "x"))
       (mkLambda "y" (f64 1.0)),
@@ -116,6 +119,24 @@ binaryDiffGroup = subgroup "binary primitives" [
 
 chainRuleGroup :: TypedTerm TestGroup
 chainRuleGroup = subgroup "chain rule" [
+    diffErrorCase "application of an unknown variable"
+      (app1 (mkVar "g") (mkVar "x")),
+
+    diffErrorCase "application of an unknown binary primitive"
+      (app1 (app1 (mkVar "g") (mkVar "x")) (mkVar "x")),
+
+    diffErrorCase "application of an unknown curried head"
+      (app1 (app1 (mkLambda "y" (mkVar "y")) (mkVar "x")) (mkVar "x")),
+
+    diffErrorCase "error inside a list element"
+      (Core.termList $ list [mkVar "x", app1 (mkVar "g") (mkVar "x")]),
+
+    diffCase "application of a lambda"
+      (app1 (mkLambda "y" (mkVar "y")) (mkVar "x"))
+      (prim2 DefMath.mulFloat64
+        (app1 (mkLambda "y" (f64 1.0)) (mkVar "x"))
+        (f64 1.0)),
+
     diffCase "nested sin(cos(x))"
       (prim1 DefMath.sin (prim1 DefMath.cos (mkVar "x")))
       (prim2 DefMath.mulFloat64
@@ -131,13 +152,25 @@ chainRuleGroup = subgroup "chain rule" [
 diffCase :: String -> TypedTerm Term -> TypedTerm Term -> TypedTerm TestCaseWithMetadata
 diffCase cname input expected =
   universalCase cname
-    (showTerm (Diff.differentiateTerm @@ mkName "x" @@ input))
+    (showResult (Diff.differentiateTerm @@ mkName "x" @@ input))
     (showTerm expected)
+
+diffErrorCase :: String -> TypedTerm Term -> TypedTerm TestCaseWithMetadata
+diffErrorCase cname input =
+  universalCase cname
+    (showResult (Diff.differentiateTerm @@ mkName "x" @@ input))
+    (string errorMarker)
+
+diffFnErrorCase :: String -> TypedTerm Term -> TypedTerm TestCaseWithMetadata
+diffFnErrorCase cname input =
+  universalCase cname
+    (showResult (Diff.differentiateFunction @@ input))
+    (string errorMarker)
 
 diffFnCase :: String -> TypedTerm Term -> TypedTerm Term -> TypedTerm TestCaseWithMetadata
 diffFnCase cname input expected =
   universalCase cname
-    (showTerm (Diff.differentiateFunction @@ input))
+    (showResult (Diff.differentiateFunction @@ input))
     (showTerm expected)
 
 -- ============================================================
@@ -240,7 +273,7 @@ f64 d = Core.termLiteral $ Core.literalFloat $ Core.floatValueFloat64 (float64 d
 gradCase :: String -> TypedTerm Term -> [String] -> TypedTerm Term -> TypedTerm TestCaseWithMetadata
 gradCase cname input vars expected =
   universalCase cname
-    (showTerm (Diff.gradient @@ mkName "Gradient" @@ list (fmap mkName vars) @@ input))
+    (showResult (Diff.gradient @@ mkName "Gradient" @@ list (fmap mkName vars) @@ input))
     (showTerm expected)
 
 gradientCheckGroup :: TypedTerm TestGroup
@@ -263,7 +296,7 @@ gradientCheckGroup = subgroup "gradient check" [
     gradCheck :: String -> (Double -> Double) -> TypedTerm Term -> Double -> TypedTerm TestCaseWithMetadata
     gradCheck cname hsFn expr xVal = evalCase cname adResult fdResult
       where
-        deriv = Diff.differentiateTerm @@ mkName "x" @@ expr
+        deriv = unwrapDeriv $ Diff.differentiateTerm @@ mkName "x" @@ expr
         adSubst = Variables.replaceFreeTermVariable @@ mkName "x" @@ f64 xVal @@ deriv
         -- Round the AD result for comparison with finite differences
         adResult = prim2 DefMath.roundFloat64
@@ -312,6 +345,9 @@ gradientGroup = subgroup "gradient" [
       (f64 7.0)
       ["x", "y"]
       (mkRecord "Gradient" [("x", f64 0.0), ("y", f64 0.0)])]
+
+app1 :: TypedTerm Term -> TypedTerm Term -> TypedTerm Term
+app1 f a = Core.termApplication $ Core.application f a
 
 mkLambda :: String -> TypedTerm Term -> TypedTerm Term
 mkLambda param body = Core.termLambda $ Core.lambda (mkName param) nothing body
@@ -368,7 +404,7 @@ roundedEvalDiffCase :: String -> TypedTerm Term -> Double -> Double -> TypedTerm
 roundedEvalDiffCase cname expr xVal expected = evalCase cname input output
   where
     digits = 12
-    deriv = Diff.differentiateTerm @@ mkName "x" @@ expr
+    deriv = unwrapDeriv $ Diff.differentiateTerm @@ mkName "x" @@ expr
     substituted = Variables.replaceFreeTermVariable @@ mkName "x" @@ f64 xVal @@ deriv
     input = prim2 DefMath.roundFloat64
       (Core.termLiteral $ Core.literalInteger $ Core.integerValueInt32 (int32 digits))
@@ -381,6 +417,20 @@ roundedEvalDiffCase cname expr xVal expected = evalCase cname input output
 
 showTerm :: TypedTerm Term -> TypedTerm String
 showTerm t = PrintCore.term @@ t
+
+-- Print the result of a differentiation: the printed term, or the marker "error" when differentiation fails
+showResult :: TypedTerm (Prelude.Either Error Term) -> TypedTerm String
+showResult r = Eithers.either ("e" ~> string errorMarker) ("t" ~> PrintCore.term @@ var "t") r
+
+errorMarker :: String
+errorMarker = "error"
+
+-- The derivative term of a differentiation that is expected to succeed; a failure becomes a visible non-numeric term
+unwrapDeriv :: TypedTerm (Prelude.Either Error Term) -> TypedTerm Term
+unwrapDeriv r = Eithers.either
+  ("e" ~> Core.termLiteral $ Core.literalString $ string "differentiation failed")
+  ("t" ~> var "t")
+  r
 
 structuralDiffGroup :: TypedTerm TestGroup
 structuralDiffGroup = subgroup "structural" [

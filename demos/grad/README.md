@@ -36,8 +36,9 @@ cd demos/grad
 ## How it works
 
 The `hydra.core.differentiation` module implements differentiation as a recursive function
-`differentiateTerm :: Name -> Term -> Term` that pattern-matches on all 21 Hydra term
+`differentiateTerm :: Name -> Term -> Either Error Term` that pattern-matches on all 21 Hydra term
 constructors and applies standard calculus rules.
+An application whose head has no known derivative is an error, not a silent zero.
 Derivative rules are provided for all differentiable Float64 primitives
 (sin, cos, exp, log, sqrt, pow, and the hyperbolic/inverse trig functions).
 
