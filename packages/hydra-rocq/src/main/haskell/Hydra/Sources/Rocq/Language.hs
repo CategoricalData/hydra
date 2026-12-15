@@ -11,18 +11,12 @@ import           Hydra.Core.Overlay.Haskell.Bootstrap (unqualifiedDep, descripti
 import Hydra.Core.Overlay.Haskell.Libraries
 import qualified Hydra.Core.Dsl.Lib.Strings                as Strings
 import           Hydra.Core.Overlay.Haskell.Dsl.Phantoms                   as Phantoms
-import qualified Hydra.Core.Dsl.Lib.Lists                  as Lists
 import qualified Hydra.Core.Dsl.Lib.Sets                   as Sets
 import qualified Hydra.Core.Dsl.Coders                          as Coders
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Meta.Core                       as Core
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Meta.Variants                   as Variants
 import qualified Hydra.Core.Dsl.Util                              as Util
-import qualified Hydra.Sources.Kernel.Terms.Constants       as Constants
-import qualified Hydra.Sources.Kernel.Terms.Formatting     as Formatting
-import qualified Hydra.Sources.Kernel.Types.All            as KernelTypes
-import qualified Hydra.Sources.Rocq.Syntax              as RocqSyntax
 import           Prelude hiding ((++))
-import qualified Data.List                                 as DL
 import qualified Data.Map                                  as M
 import qualified Data.Set                                  as S
 import qualified Data.Maybe                                as Y
@@ -40,7 +34,9 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([Constants.ns, Formatting.ns] DL.++ (RocqSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.coders", ModuleName "hydra.core.file", ModuleName "hydra.core.lib.sets",
+              ModuleName "hydra.core.model", ModuleName "hydra.core.util", ModuleName "hydra.core.variants"],
             moduleMetadata = descriptionMetadata (Just "Language constraints for Rocq code generation")}
   where
     definitions = [

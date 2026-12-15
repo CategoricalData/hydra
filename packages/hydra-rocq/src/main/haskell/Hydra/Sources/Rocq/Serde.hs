@@ -10,23 +10,14 @@ import           Hydra.Core.Overlay.Haskell.Bootstrap (unqualifiedDep, descripti
 import Hydra.Core.Overlay.Haskell.Libraries
 import qualified Hydra.Core.Dsl.Lib.Strings                as Strings
 import           Hydra.Core.Overlay.Haskell.Dsl.Phantoms                   as Phantoms
-import qualified Hydra.Core.Dsl.Lib.Eithers                as Eithers
-import qualified Hydra.Core.Dsl.Lib.Equality               as Equality
 import qualified Hydra.Core.Dsl.Lib.Lists                  as Lists
 import qualified Hydra.Core.Dsl.Lib.Logic                  as Logic
-import qualified Hydra.Core.Dsl.Lib.Maps                   as Maps
 import qualified Hydra.Core.Dsl.Lib.Optionals                 as Optionals
-import qualified Hydra.Core.Dsl.Lib.Pairs                  as Pairs
 import qualified Hydra.Core.Dsl.Lib.Literals               as Literals
-import qualified Hydra.Core.Dsl.Lib.Sets                   as Sets
 import qualified Hydra.Sources.Kernel.Terms.Serialization  as Serialization
-import qualified Hydra.Sources.Kernel.Terms.Constants       as Constants
-import qualified Hydra.Sources.Kernel.Terms.Formatting     as Formatting
-import qualified Hydra.Sources.Kernel.Types.All            as KernelTypes
 import qualified Hydra.Sources.Rocq.Syntax              as RocqSyntax
 import           Prelude hiding ((++))
 import qualified Data.Int                                  as I
-import qualified Data.List                                 as DL
 import qualified Data.Map                                  as M
 import qualified Data.Set                                  as S
 import qualified Data.Maybe                                as Y
@@ -46,7 +37,10 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([Constants.ns, Formatting.ns, Serialization.ns] DL.++ (RocqSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic",
+              ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.strings",
+              Serialization.ns, RocqSyntax.ns],
             moduleMetadata = descriptionMetadata (Just "Rocq serializer: converts Rocq AST to concrete Rocq source code")}
   where
     definitions = [

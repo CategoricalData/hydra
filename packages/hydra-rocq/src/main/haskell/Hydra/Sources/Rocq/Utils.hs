@@ -28,11 +28,9 @@ import qualified Hydra.Sources.Kernel.Terms.Formatting     as Formatting
 import qualified Hydra.Sources.Kernel.Terms.Rewriting      as Rewriting
 import qualified Hydra.Sources.Kernel.Terms.Sorting        as Sorting
 import qualified Hydra.Sources.Kernel.Terms.Variables      as Variables
-import qualified Hydra.Sources.Kernel.Types.All            as KernelTypes
 import qualified Hydra.Sources.Rocq.Language                as RocqLanguage
 import           Prelude hiding ((++))
 import qualified Data.Int                                  as I
-import qualified Data.List                                 as L
 import qualified Data.Map                                  as M
 import qualified Data.Set                                  as S
 
@@ -47,7 +45,13 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([Formatting.ns, Rewriting.ns, Sorting.ns, Variables.ns, RocqLanguage.ns] L.++ KernelTypes.kernelTypesModuleNames),
+            moduleDependencies = unqualifiedDep <$> [
+              Formatting.ns, ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.equality",
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps",
+              ModuleName "hydra.core.lib.math", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering",
+              ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings",
+              ModuleName "hydra.core.model", ModuleName "hydra.core.packaging",
+              Rewriting.ns, Sorting.ns, Variables.ns, RocqLanguage.ns],
             moduleMetadata = descriptionMetadata (Just "Pure helpers for the Rocq code generator")}
   where
     definitions = [

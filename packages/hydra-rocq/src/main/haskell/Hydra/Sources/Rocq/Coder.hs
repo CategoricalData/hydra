@@ -24,14 +24,12 @@ import qualified Hydra.Core.Dsl.Lib.Literals               as Literals
 import qualified Hydra.Core.Dsl.Lib.Sets                   as Sets
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Meta.Core                       as Core
 import qualified Hydra.Sources.Kernel.Terms.Formatting     as Formatting
-import qualified Hydra.Sources.Kernel.Types.All            as KernelTypes
 import qualified Hydra.Sources.Rocq.Syntax                  as RocqSyntax
 import qualified Hydra.Sources.Rocq.Environment             as RocqEnvironmentSource
 import qualified Hydra.Sources.Rocq.Language                as RocqLanguage
 import qualified Hydra.Sources.Rocq.Utils                   as RocqUtils
 import           Prelude hiding ((++))
 import qualified Data.Int                                  as I
-import qualified Data.List                                 as DL
 import qualified Data.Map                                  as M
 import qualified Data.Set                                  as S
 import qualified Data.Maybe                                as Y
@@ -52,7 +50,13 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([Formatting.ns, RocqLanguage.ns, ModuleName "hydra.rocq.utils"] DL.++ (RocqEnvironmentSource.ns:RocqSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = unqualifiedDep <$> [
+              Formatting.ns, ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.equality",
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic",
+              ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering",
+              ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings",
+              ModuleName "hydra.core.model",
+              RocqEnvironmentSource.ns, RocqLanguage.ns, RocqSyntax.ns, RocqUtils.ns],
             moduleMetadata = descriptionMetadata (Just "Rocq code generator: converts Hydra modules to Rocq source")}
   where
     definitions = [

@@ -30,7 +30,6 @@ import qualified Hydra.Rocq.Dsl.Syntax                      as CSyntax
 import qualified Hydra.Core.Dsl.Packaging                       as Packaging
 import qualified Hydra.Sources.Kernel.Terms.Formatting     as Formatting
 import qualified Hydra.Sources.Kernel.Terms.Scoping         as Scoping
-import qualified Hydra.Sources.Kernel.Types.All            as KernelTypes
 import qualified Hydra.Sources.Rocq.Syntax                  as RocqSyntax
 import qualified Hydra.Sources.Rocq.Coder                   as RocqCoderSource
 import qualified Hydra.Sources.Rocq.Environment             as RocqEnvironmentSource
@@ -39,7 +38,6 @@ import qualified Hydra.Sources.Rocq.Serde                   as RocqSerdeSource
 import qualified Hydra.Sources.Rocq.Utils                   as RocqUtils
 import qualified Hydra.Sources.Kernel.Terms.Serialization  as Serialization
 import           Prelude hiding ((++))
-import qualified Data.List                  as L
 import qualified Data.Int                                  as I
 import qualified Data.Map                                  as M
 import qualified Data.Set                                  as S
@@ -59,8 +57,14 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([RocqUtils.ns, RocqCoderSource.ns, RocqSerdeSource.ns, Formatting.ns, Serialization.ns,
-     RocqLanguage.ns, RocqEnvironmentSource.ns, RocqSyntax.ns, Scoping.ns] L.++ KernelTypes.kernelTypesModuleNames),
+            moduleDependencies = unqualifiedDep <$> [
+              Formatting.ns, ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps",
+              ModuleName "hydra.core.lib.math", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering",
+              ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings",
+              ModuleName "hydra.core.model", ModuleName "hydra.core.packaging",
+              Scoping.ns, Serialization.ns,
+              RocqCoderSource.ns, RocqEnvironmentSource.ns, RocqSerdeSource.ns, RocqSyntax.ns, RocqUtils.ns],
             moduleMetadata = descriptionMetadata (Just "Rocq code generation driver — pre-passes, sentence producers, and per-module pipeline")}
   where
     definitions = [
