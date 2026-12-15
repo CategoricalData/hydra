@@ -9,8 +9,10 @@ contain modules and definitions that no Haskell DSL twin defines. Those are repo
   - differing module metadata, or a different relative order of the definitions both sides share,
   - a differing dependency list, unless the committed side has hydra-only definitions (they may add imports),
     in which case the DSL side's dependencies must be a subset of the committed ones.
+Modules named with --authored (a package's "hydraAuthored" list) are .hydra-authored by design: their DSL twin is
+only a registration stub, so all of their committed definitions count as hydra-only and the module is not compared.
 
-Usage: compare-dist-json-dsl.py COMMITTED_DIR DSL_DIR
+Usage: compare-dist-json-dsl.py [--authored MOD1,MOD2,...] COMMITTED_DIR DSL_DIR
 Exit status: 0 = no drift, 1 = drift (details on stderr), 2 = usage error.
 """
 import json
@@ -28,6 +30,13 @@ def load(path):
 
 
 def main(argv):
+    authored = set()
+    if len(argv) >= 2 and argv[1] == "--authored":
+        if len(argv) < 3:
+            print(__doc__, file=sys.stderr)
+            return 2
+        authored = {m for m in argv[2].split(",") if m}
+        argv = argv[:1] + argv[3:]
     if len(argv) != 3:
         print(__doc__, file=sys.stderr)
         return 2
@@ -44,6 +53,10 @@ def main(argv):
 
     for f in sorted(cfiles & dfiles):
         c, d = load(committed / f), load(dsl / f)
+        if c.get("name") in authored:
+            for x in c.get("definitions", []):
+                hydra_only.append((str(f), *def_key(x)))
+            continue
         cdefs = {def_key(x): x for x in c.get("definitions", [])}
         ddefs = {def_key(x): x for x in d.get("definitions", [])}
         only_c = [k for k in cdefs if k not in ddefs]

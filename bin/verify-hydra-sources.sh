@@ -148,8 +148,10 @@ fi
 echo "verify-hydra-sources: comparing $PACKAGE JSON ..."
 RC=0
 # --dsl compares structurally so .hydra-only definitions are tolerated; --flip/default stay byte-identical.
+# hydraAuthored modules have only registration stubs as DSL twins, so --dsl does not compare them.
+AUTHORED=$(python3 -c 'import json, sys; print(",".join(json.load(open(sys.argv[1])).get("hydraAuthored", [])))' "$PKG_JSON")
 same_tree() {
-  if [ "$DSL" = 1 ]; then python3 "$ROOT/bin/compare-dist-json-dsl.py" "$1" "$2"; return; fi
+  if [ "$DSL" = 1 ]; then python3 "$ROOT/bin/compare-dist-json-dsl.py" --authored "$AUTHORED" "$1" "$2"; return; fi
   # A file present only in the committed tree that is not module JSON (no "definitions" key, e.g. the Haskell-written
   # coder-baseline.json / expected-libraries.json that update-json-main prunes in the scratch run, #405) is not a
   # .hydra/DSL difference: list it as ignored and require everything else to be byte-identical.

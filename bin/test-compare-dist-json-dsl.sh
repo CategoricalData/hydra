@@ -23,13 +23,16 @@ write("differs", mod([d("a", "1")]), mod([d("a", "2")]))
 write("dsl_only_def", mod([d("a")]), mod([d("a"), d("extra")]))
 write("order", mod([d("a"), d("b")]), mod([d("b"), d("a")]))
 write("metadata", mod([d("a")]), {**mod([d("a")]), "metadata": {"description": "other"}})
+write("authored_stub", mod([d("a", "1")], ["x"]), mod([d("a", "2")]))
 PY
 fail=0
-check() { # case expected-rc
-  set +e; out=$(python3 "$CMP" "$T/$1/c" "$T/$1/d" 2>&1); rc=$?; set -e
-  if [ "$rc" = "$2" ]; then echo "ok   $1 (rc=$rc)"; else echo "FAIL $1: rc=$rc, expected $2"; echo "$out"; fail=1; fi
+check() { # case expected-rc [compare options...]
+  local case=$1 want=$2; shift 2
+  set +e; out=$(python3 "$CMP" "$@" "$T/$case/c" "$T/$case/d" 2>&1); rc=$?; set -e
+  if [ "$rc" = "$want" ]; then echo "ok   $case $* (rc=$rc)"; else echo "FAIL $case $*: rc=$rc, expected $want"; echo "$out"; fail=1; fi
 }
 check identical 0; check hydra_only_def 0; check hydra_only_module 0
 check differs 1; check dsl_only_def 1; check order 1; check metadata 1
+check authored_stub 1; check authored_stub 0 --authored m; check differs 1 --authored other
 echo "--- sample output for hydra_only_def:"; python3 "$CMP" "$T/hydra_only_def/c" "$T/hydra_only_def/d"
 exit $fail
