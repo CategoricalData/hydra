@@ -5,6 +5,9 @@
 For background on how Hydra relates to RDF and SHACL, see the
 [RDF wiki page](https://github.com/CategoricalData/hydra/wiki/RDF).
 
+For a hands-on walk-through (Hydra types to SHACL shapes, Hydra data to RDF) with Java and Python programs,
+see [Property-graph and RDF/SHACL encodings: getting started](../../docs/encodings-getting-started.md).
+
 ## What it provides
 
 - **RDF 1.1 syntax model** — IRIs, literals, blank nodes, triples, graphs, datasets.

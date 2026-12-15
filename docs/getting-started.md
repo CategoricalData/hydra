@@ -9,6 +9,8 @@ Hydra is a translingual data and computation framework based on the LambdaGraph 
 For library users the common use cases are:
 
 - **Typed property-graph construction and validation** (TinkerPop, Neo4j, Neptune)
+- **Encoding Hydra types and data as property graphs or as SHACL/RDF**
+  (see [Property-graph and RDF/SHACL encodings](encodings-getting-started.md))
 - **Schema-driven coders** between Avro, Protobuf, JSON Schema, GraphQL, PDL, RDF, etc.
 - **Code generation** of typed data structures from Hydra modules into Java / Python / Scala / TypeScript / Lisp
   dialects
@@ -236,6 +238,9 @@ result = pg_validate.validate_graph(pg_validate.default_pg_profile(),
 print("VALID" if not result.errors else f"INVALID: {result.errors[0]}")
 ```
 
+To derive a schema and graph from Hydra types and data instead of building them by hand, see
+[Property-graph and RDF/SHACL encodings](encodings-getting-started.md).
+
 To validate a live TinkerPop graph instead, see [HydraPop](https://github.com/CategoricalData/HydraPop),
 which bridges Gremlin graphs to `hydra.pg.model` in both Java and Python.
 
@@ -391,6 +396,8 @@ The full primitive lexicon is in
 
 - **Construct a typed schema**: see the per-language DSL guides ([Java](dsl-guide-java.md),
   [Python](dsl-guide-python.md), [Scala](dsl-guide-scala.md), [Haskell](dsl-guide.md)).
+- **Encode types and data as property graphs or SHACL/RDF**: see
+  [Property-graph and RDF/SHACL encodings](encodings-getting-started.md).
 - **Convert schemas between formats**: see the coder documentation in `hydra-ext` (Avro ↔ Protobuf ↔ JSON Schema ↔
   GraphQL, etc.).
 - **Generate code from a schema**: see [Generating code with Hydra](recipes/code-generation.md).

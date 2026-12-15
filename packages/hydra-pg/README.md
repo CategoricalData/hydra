@@ -6,6 +6,9 @@ It depends on `hydra-kernel` and `hydra-rdf`.
 For background on Hydra's approach to property graphs, see the
 [Property graphs wiki page](https://github.com/CategoricalData/hydra/wiki/Property-graphs).
 
+For a hands-on walk-through (Hydra type to PG schema, Hydra data to PG vertices) with Java and Python programs,
+see [Property-graph and RDF/SHACL encodings: getting started](../../docs/encodings-getting-started.md).
+
 ## What it provides
 
 - **PG data model** — vertices, edges, properties, and graph schemas, with a coder that maps
