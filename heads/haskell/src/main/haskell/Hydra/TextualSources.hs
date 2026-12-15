@@ -131,17 +131,20 @@ substituteTextualSources owner packagesRoot universeMods = do
     selectPackageLogged inUniverse pkg = do
       flag <- readTextualSources (packagesRoot </> pkg)
       excludes <- readTextualExcludes (packagesRoot </> pkg)
-      mods <- selectPackage inUniverse pkg flag excludes
-      if flag == TextualNone then return mods else do
-        strays <- strayFiles pkg
-        when' (not (null strays)) $ fail $ packagesRoot </> pkg </> "package.json: textualSources is declared, but "
-          ++ "these .hydra files are for modules the package does not own: " ++ L.intercalate ", " strays
-        when' (null mods) $ fail $ packagesRoot </> pkg </> "package.json: textualSources is declared but no module was"
-          ++ " substituted (is " ++ packagesRoot ++ " the right packages root?)"
-        let nExcluded = length [ns | ns <- M.keys inUniverse, any (`L.isPrefixOf` unModuleName ns) excludes]
-        hPutStrLn stderr $ "textual sources: " ++ pkg ++ ": " ++ show (length mods) ++ " modules from .hydra ("
-          ++ show nExcluded ++ " excluded) under " ++ packagesRoot
-        return mods
+      -- A package outside the caller's own universe (e.g. hydra-build, as seen by the
+      -- kernel-only update-json-kernel/verify-json-kernel) is not this call's concern (#711).
+      if flag /= TextualNone && not (any (ownedBy pkg) (M.keys inUniverse)) then return [] else do
+        mods <- selectPackage inUniverse pkg flag excludes
+        if flag == TextualNone then return mods else do
+          strays <- strayFiles pkg
+          when' (not (null strays)) $ fail $ packagesRoot </> pkg </> "package.json: textualSources is declared, but "
+            ++ "these .hydra files are for modules the package does not own: " ++ L.intercalate ", " strays
+          when' (null mods) $ fail $ packagesRoot </> pkg </> "package.json: textualSources is declared but no module was"
+            ++ " substituted (is " ++ packagesRoot ++ " the right packages root?)"
+          let nExcluded = length [ns | ns <- M.keys inUniverse, any (`L.isPrefixOf` unModuleName ns) excludes]
+          hPutStrLn stderr $ "textual sources: " ++ pkg ++ ": " ++ show (length mods) ++ " modules from .hydra ("
+            ++ show nExcluded ++ " excluded) under " ++ packagesRoot
+          return mods
     when' c a = if c then a else return ()
     ownedBy pkg ns = owner ns == Just pkg
     -- .hydra files under the package's tree whose module the package does not own (owned by another package or
