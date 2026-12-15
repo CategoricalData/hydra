@@ -15,6 +15,7 @@ set -euo pipefail
 
 HYDRA_ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 if [ "${1:-}" = "--root" ]; then
+    [ -n "${2:-}" ] || { echo "check-local-java-host-fresh.sh: --root requires a directory" >&2; exit 2; }
     HYDRA_ROOT_DIR="$(cd "$2" && pwd)"
 fi
 export HYDRA_ROOT_DIR
