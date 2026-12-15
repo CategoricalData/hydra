@@ -28,6 +28,7 @@ gradle.properties
 /packages/hydra-java/build/
 /heads/java/json-driver/build/
 /heads/java/target-driver/build/
+/heads/java/update-json-driver/build/
 
 # IDEs
 .bsp/

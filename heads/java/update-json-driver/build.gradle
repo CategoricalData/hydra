@@ -1,0 +1,43 @@
+plugins {
+    id 'java-library'
+}
+
+def hydraRoot = file("$projectDir/../../..")
+
+// The published host this driver runs on (#370 consume path): hydra.json "hostVersion".
+def hostVersion = findProperty('hostVersion') ?: providers.exec {
+    workingDir = hydraRoot
+    commandLine 'python3', 'bin/lib/hydra-packages.py', 'host-version', 'hydra-java'
+}.standardOutput.asText.get().trim()
+
+repositories {
+    mavenCentral()
+    mavenLocal() // so a locally-published interim host (the #370 bootstrap shim) is visible
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir file("$hydraRoot/heads/java/src/main/java")
+            include 'hydra/UpdateJson.java'
+        }
+    }
+}
+
+// Only published artifacts: no dist/ sources, so a fresh worktree builds nothing but this one driver class (#672).
+dependencies {
+    api "net.fortytwo.hydra.java:hydra-java:${hostVersion}"
+    api "net.fortytwo.hydra.java:hydra-build:${hostVersion}"
+}
+
+tasks.register('printRuntimeClasspath') {
+    dependsOn 'classes'
+    doLast {
+        println sourceSets.main.runtimeClasspath.asPath
+    }
+}
