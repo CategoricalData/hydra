@@ -50,6 +50,7 @@ import qualified Hydra.Sources.Kernel.Lib.Sets              as LibSets
 import qualified Hydra.Sources.Kernel.Lib.Strings           as LibStrings
 import qualified Hydra.Sources.Kernel.Lib.System            as LibSystem
 import qualified Hydra.Sources.Kernel.Lib.Text              as LibText
+import qualified Hydra.Sources.Kernel.Terms.Matching        as Matching
 import qualified Hydra.Sources.Kernel.Terms.Names           as Names
 import qualified Hydra.Sources.Kernel.Terms.Ordering        as Ordering
 import qualified Hydra.Sources.Kernel.Terms.Parsers         as Parsers
@@ -146,6 +147,7 @@ kernelPrimaryTermsModules = [
   LibText.module_,
   Literals.module_,
 
+  Matching.module_,
   Names.module_,
   Ordering.module_,
   Parsers.module_,

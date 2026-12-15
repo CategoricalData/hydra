@@ -69,6 +69,7 @@ import qualified Hydra.Sources.Test.Hoisting.Cases as HoistingCases
 import qualified Hydra.Sources.Test.Hoisting.Let as HoistingLet
 import qualified Hydra.Sources.Test.Dependencies as Dependencies
 import qualified Hydra.Sources.Test.Differentiation as Differentiation
+import qualified Hydra.Sources.Test.Query as Query
 import qualified Hydra.Sources.Test.Reduction as Reduction
 import qualified Hydra.Sources.Test.Rewriting as Rewriting
 import qualified Hydra.Sources.Test.Serialization as Serialization
@@ -146,6 +147,7 @@ otherPairs = [
   (JsonYaml.ns, JsonYaml.allTests),
   (Names.ns, Names.allTests),
   (Ordering.ns, Ordering.allTests),
+  (Query.ns, Query.allTests),
   (Reduction.ns, Reduction.allTests),
   (Rewriting.ns, Rewriting.allTests),
   (Serialization.ns, Serialization.allTests),
@@ -189,5 +191,7 @@ testSuiteModules =
    InferenceFundamentals.module_, InferenceIdempotence.module_, InferenceKernelExamples.module_, InferenceNominalTypes.module_,
    -- Substitution and unification tests
    Substitution.module_, Unification.module_,
+   -- Query answering tests (#867; authored in .hydra)
+   Query.module_,
    -- Validation tests
    ValidateAll.module_, ValidateCore.module_, ValidatePackaging.module_, ValidateTotality.module_]
