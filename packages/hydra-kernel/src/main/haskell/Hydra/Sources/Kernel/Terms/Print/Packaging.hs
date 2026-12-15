@@ -586,7 +586,7 @@ typeDefinition = define "typeDefinition" $
   "typeStr" <~ (PrintCore.typeSchemeAliased @@ var "aliases" @@ var "unwrappedScheme") $
   "paramsStr" <~ Strings.concat (Lists.map ("v" ~> Strings.concat2 (string " ") (PrintCore.printBinderName @@ var "v"))
     (Pairs.first $ var "paramsAndBody")) $
-  "headStr" <~ (Strings.concat $ list [string "type ", var "localName", var "paramsStr", string " ="]) $
+  "headStr" <~ (Strings.concat $ list [string "type ", PrintCore.printName @@ (Core.name $ var "localName"), var "paramsStr", string " ="]) $
   "declStr" <~ Optionals.match (var "mcmt")
     (Strings.concat $ list [var "headStr", string " ", var "typeStr"])
     ("c" ~> Strings.concat $ list [
@@ -625,7 +625,7 @@ termDefinition = define "termDefinition" $
   "peeled" <~ PrintCore.peelTermDescriptionAnnotation @@ (Packaging.termDefinitionBody $ var "td") $
   "mdesc" <~ Pairs.first (var "peeled") $
   "body" <~ Pairs.second (var "peeled") $
-  "headStr" <~ (Strings.concat $ list [string "term ", var "localName", var "sigStr", string "="]) $
+  "headStr" <~ (Strings.concat $ list [string "term ", PrintCore.printName @@ (Core.name $ var "localName"), var "sigStr", string "="]) $
   "inlineBudget" <~ Math.sub (asTerm Serialization.maxLineWidth) (Math.add (Strings.length $ var "headStr") (int32 1)) $
   "inlineBodyExpr" <~ PrintCore.termExprAtPrecBudget @@ var "inlineBudget" @@ var "aliases" @@ int32 0 @@ var "body" $
   -- A binder-chain (let/lambda) body ALWAYS uses the inline head form ('headStr body'), never
@@ -772,7 +772,7 @@ primitiveDefinitionDoc = define "primitiveDefinition" $
     ("impl" ~> Strings.concat $ list [string " = ", PrintCore.termAliased @@ var "aliases" @@ var "impl"]) $
   "declStr" <~ Strings.concat (list [
       var "impureStr", var "partialStr",
-      string "primitive ", var "localName", string " ", var "sigStr", var "implStr"]) $
+      string "primitive ", PrintCore.printName @@ (Core.name $ var "localName"), string " ", var "sigStr", var "implStr"]) $
   "baseDoc" <~ Optionals.match (Packaging.primitiveDefinitionMetadata $ var "pd")
     (string "")
     ("meta" ~> entityMetadataDoc @@ var "meta") $

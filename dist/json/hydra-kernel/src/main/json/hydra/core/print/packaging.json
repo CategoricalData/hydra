@@ -3754,7 +3754,10 @@
                                                             {"variable": "impureStr"},
                                                             {"variable": "partialStr"},
                                                             {"literal": {"string": "primitive "}},
-                                                            {"variable": "localName"},
+                                                            {
+                                                              "application": {
+                                                                "function": {"variable": "hydra.core.print.model.printName"},
+                                                                "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"variable": "localName"}}}}},
                                                             {"literal": {"string": " "}},
                                                             {"variable": "sigStr"},
                                                             {"variable": "implStr"}]}}},
@@ -4154,7 +4157,14 @@
                                                   "application": {
                                                     "function": {"variable": "hydra.core.lib.strings.concat"},
                                                     "argument": {
-                                                      "list": [{"literal": {"string": "term "}}, {"variable": "localName"}, {"variable": "sigStr"}, {"literal": {"string": "="}}]}}},
+                                                      "list": [
+                                                        {"literal": {"string": "term "}},
+                                                        {
+                                                          "application": {
+                                                            "function": {"variable": "hydra.core.print.model.printName"},
+                                                            "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"variable": "localName"}}}}},
+                                                        {"variable": "sigStr"},
+                                                        {"literal": {"string": "="}}]}}},
                                                 "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
                                             "body": {
                                               "let": {
@@ -4756,7 +4766,14 @@
                                                                                       "application": {
                                                                                         "function": {"variable": "hydra.core.lib.strings.concat"},
                                                                                         "argument": {
-                                                                                          "list": [{"literal": {"string": "type "}}, {"variable": "localName"}, {"variable": "paramsStr"}, {"literal": {"string": " ="}}]}}},
+                                                                                          "list": [
+                                                                                            {"literal": {"string": "type "}},
+                                                                                            {
+                                                                                              "application": {
+                                                                                                "function": {"variable": "hydra.core.print.model.printName"},
+                                                                                                "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"variable": "localName"}}}}},
+                                                                                            {"variable": "paramsStr"},
+                                                                                            {"literal": {"string": " ="}}]}}},
                                                                                     "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
                                                                                 "body": {
                                                                                   "let": {

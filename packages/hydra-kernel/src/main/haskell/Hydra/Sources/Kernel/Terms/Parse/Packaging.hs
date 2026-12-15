@@ -505,13 +505,15 @@ keywordCapturingComments = define "keywordCapturingComments" $
   doc "Parse a keyword bare, then capture any '#' comment(s) immediately following it (#842)" $
   "kw" ~> P.bind @@ (P.string_ @@ var "kw") @@ (constant $ asTerm commentCapturingWhitespace)
 
--- | Parse a single dotted identifier segment: alphanumeric characters only (syntax.md 2.4's bare
--- name alphabet). Backtick-escaped names (also per 2.4) are NOT handled here -- real
--- implementation needs that case too.
+-- | Parse a definition's local name: a bare run of alphanumeric characters (syntax.md 2.4's bare
+-- name alphabet), or a backtick-escaped name (also per 2.4) for a local name that is not itself
+-- bare -- e.g. one containing '_', which the printer backtick-escapes symmetrically (#711).
 identifier :: TypedTermDefinition (Parser String)
 identifier = define "identifier" $
-  doc "Parse a bare dotted name (TODO: backtick-escaped form per syntax.md 2.4)" $
-  token @@ (P.map @@ ("xs" ~> Strings.fromList (var "xs")) @@ (P.some @@ (P.satisfy @@ ("c" ~> Chars.isAlphaNum (var "c")))))
+  doc "Parse a definition's local name: a bare alphanumeric run, or a backtick-escaped name (syntax.md 2.4)" $
+  P.alt
+    @@ (asTerm ParseCore.backtickedName)
+    @@ (token @@ (P.map @@ ("xs" ~> Strings.fromList (var "xs")) @@ (P.some @@ (P.satisfy @@ ("c" ~> Chars.isAlphaNum (var "c"))))))
 
 -- | Parse a dotted module name, e.g. "hydra.example.geometry", greedily (syntax.md 2.4: dotted
 -- names outside binder heads read greedily). NOTE: 'identifier' already consumes trailing
