@@ -1,0 +1,641 @@
+# hydra-syntax: 2
+## Rocq code generator: converts Hydra modules to Rocq source
+module hydra.rocq.coder
+
+import hydra.core.formatting
+import hydra.core.lib.eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.rocq.environment
+import hydra.rocq.language
+import hydra.rocq.syntax as syntax
+import hydra.rocq.utils
+
+## Build the Rocq dependent-function term `forall (_ : dom), cod` used as the arrow type
+term rocqArrow = λdom, cod. syntax.Term{
+    forallOrFun = syntax.ForallOrFun{
+      forall = syntax.Forall{
+        binders = syntax.OpenBinders{
+          binders = [syntax.Binder{type = syntax.TypeBinders{names = [syntax.Name{none}], type = rocqTypeTerm dom}}]},
+        type = rocqTypeTerm cod}}}
+
+## Build a Rocq Ident from a string
+term rocqIdent = λs. syntax.Ident{wrap(syntax.String){s}}
+
+## Build a Rocq Name (optional Ident) from a string
+term rocqName = λs. syntax.Name{given (rocqIdent s)}
+
+## Build a simple Rocq Qualid from a string (no field-path components)
+term rocqQualid = λs. syntax.Qualid{id = rocqIdent s, fieldIds = []}
+
+## Apply a Rocq term to a list of argument terms, parenthesising each
+term rocqTermApp = λf, args. ifElse
+    (lists.isEmpty args)
+    f
+    syntax.Term{
+      term100 = syntax.Term100{
+        term10 = syntax.Term10{
+          application = syntax.Application{
+            normal = syntax.NormalApplication{
+              lhs = syntax.Term1{
+                term0 = syntax.Term0{
+                  parens = f}},
+              rhs = lists.map
+                  (λa. syntax.Arg{
+                      term = syntax.Term1{
+                        term0 = syntax.Term0{
+                          parens = a}}})
+                  args}}}}}
+
+## Build a Rocq Term expressing `(t : T)` with the normal cast operator
+term rocqTermCast = λt, ty. syntax.Term{
+    term100 = syntax.Term100{
+      cast = syntax.TypeCast{
+        term = syntax.Term10{
+          oneTerm = syntax.OneTerm{
+            term1 = syntax.Term1{
+              term0 = syntax.Term0{
+                parens = t}}}},
+        type = ty,
+        operator = syntax.TypeCastOperator{
+          normal}}}}
+
+## Build a Rocq Term that references a (possibly qualified) identifier
+term rocqTermQualid = λs. syntax.Term{
+    term100 = syntax.Term100{
+      term10 = syntax.Term10{
+        oneTerm = syntax.OneTerm{
+          explicit = syntax.QualidAnnotated{
+            qualid = rocqQualid s}}}}}
+
+## Wrap a Term as a Type
+term rocqTypeTerm = λt. wrap(syntax.Type){t}
+
+## Produce `Axiom name : type.` from a (name, Hydra type) pair
+term encodeAxiomDefinitionPair = λenv, nt. syntax.Sentence{
+    content = syntax.SentenceContent{
+      axiom = syntax.AxiomDeclaration{
+        name = rocqIdent (first nt),
+        type = rocqTypeTerm
+            (encodeType env (second nt))}}}
+
+## Map a Haskell-`show`n Double/Scientific to a Rocq term, routing NaN/Inf to base-lib axioms
+term encodeFloatLiteral = λs. ifElse
+    (equal s "Infinity")
+    (rocqTermQualid "hydra_posInf")
+    (ifElse
+      (equal s "-Infinity")
+      (rocqTermQualid "hydra_negInf")
+      (ifElse
+        (equal s "NaN")
+        (rocqTermQualid "hydra_nan")
+        (rocqTermQualid (strings.concat ["(", s, ")"]))))
+
+## Encode a Lambda into a Rocq `fun` expression, sanitising the parameter name
+term encodeLambdaTerm = λenv, lam.
+  let paramName := sanitizeVar (model.Name/ (model.Lambda/parameter lam)), binder := match
+      (model.Lambda/domain lam)
+      syntax.Binder{name = rocqName paramName}
+      (λdomTy. syntax.Binder{
+          type = syntax.TypeBinders{
+            names = [rocqName paramName],
+            type = rocqTypeTerm (encodeType env domTy)}})
+  in syntax.Term{
+    forallOrFun = syntax.ForallOrFun{
+      fun = syntax.Fun{
+        binders = syntax.OpenBinders{
+          binders = [binder]},
+        body = encodeTerm env (model.Lambda/body lam)}}}
+
+## Translate a Hydra literal into its Rocq stdlib form, with disambiguating parentheses
+term encodeLiteral = λlit. case model.Literal lit {
+    boolean b = ifElse b (rocqTermQualid "true") (rocqTermQualid "false"),
+    decimal d = rocqTermQualid (strings.concat ["(", printDecimal d, ")"]),
+    float fv = case model.FloatValue fv {
+        float32 v = encodeFloatLiteral (printFloat64 (float32ToFloat64 v)),
+        float64 v = encodeFloatLiteral (printFloat64 v)},
+    integer iv = case model.IntegerValue iv {
+        bigint v = rocqTermQualid (strings.concat ["(", printBigint v, ")%Z"]),
+        int8 v = rocqTermQualid (strings.concat ["(", printInt8 v, ")%Z"]),
+        int16 v = rocqTermQualid (strings.concat ["(", printInt16 v, ")%Z"]),
+        int32 v = rocqTermQualid (strings.concat ["(", printInt32 v, ")%Z"]),
+        int64 v = rocqTermQualid (strings.concat ["(", printInt64 v, ")%Z"]),
+        uint8 v = rocqTermQualid (strings.concat ["(", printUint8 v, ")"]),
+        uint16 v = rocqTermQualid (strings.concat ["(", printUint16 v, ")"]),
+        uint32 v = rocqTermQualid (strings.concat ["(", printUint32 v, ")"]),
+        uint64 v = rocqTermQualid (strings.concat ["(", printUint64 v, ")"])},
+    string s = rocqTermQualid (strings.concat ["\"", escapeRocqString s, "\"%string"]),
+    binary _ = rocqTermQualid "\"\""}
+
+## Map a Hydra LiteralType to its Rocq stdlib counterpart
+term encodeLiteralType = λlt. case model.LiteralType lt {
+    boolean _ = rocqTermQualid "bool",
+    decimal _ = rocqTermQualid "Q",
+    float _ = rocqTermQualid "Q",
+    integer it = case model.IntegerType it {
+        bigint _ = rocqTermQualid "Z",
+        int8 _ = rocqTermQualid "Z",
+        int16 _ = rocqTermQualid "Z",
+        int32 _ = rocqTermQualid "Z",
+        int64 _ = rocqTermQualid "Z",
+        uint8 _ = rocqTermQualid "nat",
+        uint16 _ = rocqTermQualid "nat",
+        uint32 _ = rocqTermQualid "nat",
+        uint64 _ = rocqTermQualid "nat"},
+    string _ = rocqTermQualid "string",
+    binary _ = rocqTermQualid "string"}
+
+## Translate a Hydra record projection into a Rocq lambda that pulls out the field
+term encodeProjectionElim = λenv, p.
+  let fname := model.Projection/fieldName p, rawFname := model.Name/ fname, sanitizedSet := RocqEnvironment/sanitizedAccessors env
+  in ifElse
+    (sets.member rawFname sanitizedSet)
+    syntax.Term{
+      forallOrFun = syntax.ForallOrFun{
+        fun = syntax.Fun{
+          binders = syntax.OpenBinders{
+            binders = [syntax.Binder{name = rocqName "_"}]},
+          body = rocqTermQualid "hydra_unreachable"}}}
+    syntax.Term{
+      forallOrFun = syntax.ForallOrFun{
+        fun = syntax.Fun{
+          binders = syntax.OpenBinders{
+            binders = [syntax.Binder{name = rocqName "r_"}]},
+          body = rocqTermApp
+              (rocqTermQualid rawFname)
+              [rocqTermQualid "r_"]}}}
+
+## Translate a Hydra Term into its Rocq Term counterpart. The environment provides the constructor-count map used by encodeUnionElim (to decide whether a match is exhaustive) and the ambiguous-name set used by resolveQualifiedName (to decide whether cross-module references need to stay fully qualified).
+term encodeTerm = λenv, tm. case model.Term tm {
+    annotated at = encodeTerm env (model.AnnotatedTerm/body at),
+    application app = rocqTermApp
+        (encodeTerm env (model.Application/function app))
+        [encodeTerm env (model.Application/argument app)],
+    cases cs = encodeUnionElim env cs,
+    either e = `either`
+        (λl. rocqTermApp (rocqTermQualid "inl") [encodeTerm env l])
+        (λr. rocqTermApp (rocqTermQualid "inr") [encodeTerm env r])
+        e,
+    inject inj = let uname := model.Injection/typeName inj, ufield := model.Injection/field inj, fname := model.Field/name ufield, fterm := model.Field/term ufield, constrName := unionConstructorName
+          (model.Name/ uname)
+          (model.Name/ fname)
+      in rocqTermApp
+        (rocqTermQualid (resolveQualifiedName env constrName))
+        [encodeTerm env fterm],
+    lambda lam = encodeLambdaTerm env lam,
+    let lt = let bindings := model.Let/bindings lt, body := model.Let/body lt
+      in lists.foldr
+        (λbinding, acc.
+          let bname := model.Binding/name binding, bterm := model.Binding/term binding, safeName := sanitizeVar (model.Name/ bname), recursive := termReferencesVar bname bterm, recBody := rocqTermApp
+              (rocqTermQualid "hydra_fix")
+              [
+                syntax.Term{
+                  forallOrFun = syntax.ForallOrFun{
+                    fun = syntax.Fun{
+                      binders = syntax.OpenBinders{
+                        binders = [syntax.Binder{name = rocqName safeName}]},
+                      body = encodeTerm env bterm}}}], boundTerm := ifElse recursive recBody (encodeTerm env bterm)
+          in syntax.Term{
+            let = syntax.Let{
+              bindings = syntax.LetBindings{
+                named = syntax.LetNamed{
+                  binder = syntax.LetBinder{
+                    name = rocqName safeName,
+                    term = boundTerm},
+                  binders = []}},
+              in = acc}})
+        (encodeTerm env body)
+        bindings,
+    list xs = lists.foldr
+        (λel, acc. rocqTermApp (rocqTermQualid "cons") [encodeTerm env el, acc])
+        (rocqTermQualid "nil")
+        xs,
+    literal l = encodeLiteral l,
+    map mt = lists.foldr
+        (λkv, acc. rocqTermApp
+            (rocqTermQualid "cons")
+            [rocqTermApp (rocqTermQualid "pair") [encodeTerm env (first kv), encodeTerm env (second kv)], acc])
+        (rocqTermQualid "nil")
+        (maps.toList mt),
+    optional mt = match
+        mt
+        (rocqTermQualid "None")
+        (λv. rocqTermApp (rocqTermQualid "Some") [encodeTerm env v]),
+    pair p = rocqTermApp
+        (rocqTermQualid "pair")
+        [encodeTerm env (first p), encodeTerm env (second p)],
+    project pr = encodeProjectionElim env pr,
+    record r = let rname := model.Record/typeName r, rfields := model.Record/fields r
+      in ifElse
+        (lists.isEmpty rfields)
+        (rocqTermQualid "tt")
+        (rocqTermApp
+          (rocqTermQualid
+            (resolveQualifiedName env (strings.concat2 "Build_" (model.Name/ rname))))
+          (lists.map (λf. encodeTerm env (model.Field/term f)) rfields)),
+    set st = lists.foldr
+        (λel, acc. rocqTermApp (rocqTermQualid "cons") [encodeTerm env el, acc])
+        (rocqTermQualid "nil")
+        (sets.toList st),
+    typeApplication ta = let body := model.TypeApplicationTerm/body ta, tyArg := model.TypeApplicationTerm/type ta, encoded := encodeTerm env body, isGround := sets.isEmpty (collectFreeTypeVarsInType tyArg)
+      in ifElse
+        (not isGround)
+        encoded
+        (case model.Term body {
+          optional mt = match
+              mt
+              (rocqTermCast
+                (rocqTermQualid "None")
+                (rocqTypeTerm
+                  (rocqTermApp
+                    (rocqTermQualid "option")
+                    [encodeType env tyArg])))
+              (λ_. encoded),
+          list xs = ifElse
+              (and
+                (lists.isEmpty xs)
+                (case model.Type tyArg {
+                  either _ = true,
+                  pair _ = true,
+                  map _ = true,
+                  _ = false}))
+              (rocqTermCast
+                (rocqTermQualid "nil")
+                (rocqTypeTerm
+                  (rocqTermApp
+                    (rocqTermQualid "list")
+                    [encodeType env tyArg])))
+              encoded,
+          either e = case model.Type tyArg {
+              either et = let sumTy := rocqTypeTerm
+                    (rocqTermApp
+                      (rocqTermQualid "sum")
+                      [encodeType env (model.EitherType/left et), encodeType env (model.EitherType/right et)])
+                in rocqTermCast encoded sumTy,
+              _ = encoded},
+          typeApplication innerTa = let innerBody := model.TypeApplicationTerm/body innerTa, innerTyArg := model.TypeApplicationTerm/type innerTa, innerEncoded := encodeTerm env innerBody
+            in case model.Term innerBody {
+              either innerE = let sumTy := rocqTypeTerm
+                    (rocqTermApp
+                      (rocqTermQualid "sum")
+                      [encodeType env innerTyArg, encodeType env tyArg])
+                in rocqTermCast innerEncoded sumTy,
+              _ = encoded},
+          _ = encoded}),
+    typeLambda tl = encodeTerm env (model.TypeLambda/body tl),
+    unit _ = rocqTermQualid "tt",
+    unwrap n = encodeWrapElim n,
+    variable n = rocqTermQualid (resolveQualifiedName env (model.Name/ n)),
+    wrap wt = encodeTerm env (model.WrappedTerm/body wt)}
+
+## Build a Rocq `Definition name := body.` sentence from a Hydra term
+term encodeTermDefinition = λenv, name, body. syntax.SentenceContent{
+    definition = syntax.Definition{
+      name = rocqIdent name,
+      binders = [],
+      body = encodeTerm env body}}
+
+## Wrap encodeTermDefinition in a Rocq Sentence with no leading comment
+term encodeTermDefinitionPair = λenv, ed. syntax.Sentence{content = encodeTermDefinition env (first ed) (second ed)}
+
+## Translate a Hydra Type into a Rocq Term representing that type. The environment is consulted to resolve qualified type variable references
+term encodeType = λenv, ty. case model.Type ty {
+    annotated at = encodeType env (model.AnnotatedType/body at),
+    application app = rocqTermApp
+        (encodeType env (model.ApplicationType/function app))
+        [encodeType env (model.ApplicationType/argument app)],
+    either et = rocqTermApp
+        (rocqTermQualid "sum")
+        [encodeType env (model.EitherType/left et), encodeType env (model.EitherType/right et)],
+    forall ft = syntax.Term{
+      forallOrFun = syntax.ForallOrFun{
+        forall = syntax.Forall{
+          binders = syntax.OpenBinders{
+            binders = [
+              syntax.Binder{
+                type = syntax.TypeBinders{
+                  names = [rocqName (model.Name/ (model.ForallType/parameter ft))],
+                  type = rocqTypeTerm (rocqTermQualid "Type")}}]},
+          type = rocqTypeTerm
+              (encodeType
+                env
+                (model.ForallType/body ft))}}},
+    function ft = rocqArrow
+        (encodeType env (model.FunctionType/domain ft))
+        (encodeType env (model.FunctionType/codomain ft)),
+    list t = rocqTermApp (rocqTermQualid "list") [encodeType env t],
+    literal lt = encodeLiteralType lt,
+    map mt = rocqTermApp
+        (rocqTermQualid "list")
+        [rocqTermApp (rocqTermQualid "prod") [encodeType env (model.MapType/keys mt), encodeType env (model.MapType/values mt)]],
+    optional t = rocqTermApp (rocqTermQualid "option") [encodeType env t],
+    pair pt = rocqTermApp
+        (rocqTermQualid "prod")
+        [encodeType env (model.PairType/first pt), encodeType env (model.PairType/second pt)],
+    record _ = rocqTermQualid "unit",
+    set t = rocqTermApp (rocqTermQualid "list") [encodeType env t],
+    union _ = rocqTermQualid "unit",
+    unit _ = rocqTermQualid "unit",
+    variable n = let raw := model.Name/ n, headSeg := withDefault raw (lists.head (strings.splitOn "." raw))
+      in ifElse
+        (or (equal headSeg "hydra") (equal headSeg "Build_hydra"))
+        (rocqTermQualid (resolveQualifiedName env raw))
+        (rocqTermQualid raw),
+    void _ = rocqTermQualid "Empty_set",
+    wrap wt = encodeType env wt}
+
+## Build a Rocq `Definition name : Type := body.` sentence from a Hydra type
+term encodeTypeDefinition = λenv, name, ty. syntax.SentenceContent{
+    definition = syntax.Definition{
+      name = rocqIdent name,
+      binders = [],
+      type = given (rocqTypeTerm (rocqTermQualid "Type")),
+      body = encodeType env ty}}
+
+## Wrap encodeTypeDefinition in a Rocq Sentence with no leading comment
+term encodeTypeDefinitionPair = λenv, td. syntax.Sentence{content = encodeTypeDefinition env (first td) (second td)}
+
+## Construct a Rocq Inductive Constructor line `Name_Tag : body -> Name` for a union variant
+term encodeUnionConstructor = λenv, typeName, f.
+  let ufn := model.FieldType/name f, uft := model.FieldType/type f, constrName := strings.concat
+      [typeName, "_", capitalize (model.Name/ ufn)]
+  in syntax.Constructor{
+    name = rocqIdent constrName,
+    binders = [],
+    type = given (rocqTypeTerm
+        (rocqArrow
+          (encodeType env uft)
+          (rocqTermQualid typeName)))}
+
+## Build a Rocq match expression from a Hydra union eliminator. Uses the constructor-count map in the environment to decide whether the match is exhaustive: if so, an explicit default is suppressed; if not and the kernel didn't provide one, inserts `| _ => hydra_unreachable`.
+term encodeUnionElim = λenv, cs.
+  let csName := model.CaseStatement/typeName cs, csCases := model.CaseStatement/cases cs, csDefault := model.CaseStatement/default cs, csLocalName := localTypeName (model.Name/ csName), expectedCount := maps.lookup csLocalName (RocqEnvironment/constructorCounts env), caseCount := lists.length csCases, baseEqs := lists.map
+      (λc.
+        let cfn := model.CaseAlternative/name c, cft := model.CaseAlternative/handler c, constr := resolveQualifiedName
+            env
+            (unionConstructorName
+              (model.Name/ csName)
+              (model.Name/ cfn))
+        in ifElse
+          (isUnitLambda cft)
+          syntax.Equation{
+            pattern = [
+              [
+                syntax.Pattern{
+                  pattern = syntax.Pattern10{
+                    qualiid = `syntax.Pattern10_Qualid`{
+                      qualid = rocqQualid constr,
+                      patterns = [syntax.Pattern1{pattern = syntax.Pattern0{qualid = rocqQualid "_"}}]}}}]],
+            term = encodeTerm env (unitLambdaBody cft)}
+          syntax.Equation{
+            pattern = [
+              [
+                syntax.Pattern{
+                  pattern = syntax.Pattern10{
+                    qualiid = `syntax.Pattern10_Qualid`{
+                      qualid = rocqQualid constr,
+                      patterns = [syntax.Pattern1{pattern = syntax.Pattern0{qualid = rocqQualid "v_"}}]}}}]],
+            term = rocqTermApp
+                (encodeTerm env cft)
+                [rocqTermQualid "v_"]})
+      csCases, wildcardEq := λbody. syntax.Equation{
+        pattern = [
+          [
+            syntax.Pattern{
+              pattern = syntax.Pattern10{
+                qualiid = `syntax.Pattern10_Qualid`{
+                  qualid = rocqQualid "_",
+                  patterns = []}}}]],
+        term = body}, defaultEqs := match
+      csDefault
+      (ifElse
+        (match expectedCount false (λn. not (gte caseCount n)))
+        [wildcardEq (rocqTermQualid "hydra_unreachable")]
+        [])
+      (λdefT. ifElse
+          (match expectedCount false (λn. gte caseCount n))
+          []
+          [wildcardEq (encodeTerm env defT)]), allEqs := lists.concat2 baseEqs defaultEqs
+  in syntax.Term{
+    forallOrFun = syntax.ForallOrFun{
+      fun = syntax.Fun{
+        binders = syntax.OpenBinders{
+          binders = [syntax.Binder{name = rocqName "x_"}]},
+        body = syntax.Term{
+          term100 = syntax.Term100{
+            term10 = syntax.Term10{
+              oneTerm = syntax.OneTerm{
+                term1 = syntax.Term1{
+                  term0 = syntax.Term0{
+                    match = syntax.Match{
+                      caseItems = [
+                        syntax.CaseItem{
+                          term = syntax.Term100{
+                            term10 = syntax.Term10{
+                              oneTerm = syntax.OneTerm{
+                                explicit = syntax.QualidAnnotated{
+                                  qualid = rocqQualid "x_"}}}}}],
+                      pipe = true,
+                      equations = allEqs}}}}}}}}}}
+
+## A Hydra wrap eliminator is just the identity on the wrapped object in Rocq
+term encodeWrapElim = λ`_n`. syntax.Term{
+    forallOrFun = syntax.ForallOrFun{
+      fun = syntax.Fun{
+        binders = syntax.OpenBinders{
+          binders = [syntax.Binder{name = rocqName "w_"}]},
+        body = rocqTermQualid "w_"}}}
+
+## Escape a string for Rocq string literals: double any embedded quotes
+term escapeRocqString = λs. strings.join "\"\"" (strings.splitOn "\"" s)
+
+## Collect a chain of leading lambdas as Rocq binders, converting type annotations as well
+term extractLambdaBinders = λenv, tm. case model.Term tm {
+    annotated at = extractLambdaBinders env (model.AnnotatedTerm/body at),
+    lambda lam = let param := model.Lambda/parameter lam, mDomain := model.Lambda/domain lam, binder := match
+          mDomain
+          syntax.Binder{
+            name = rocqName (model.Name/ param)}
+          (λdomTy. syntax.Binder{
+              type = syntax.TypeBinders{
+                names = [rocqName (model.Name/ param)],
+                type = rocqTypeTerm (encodeType env domTy)}})
+      in lists.cons
+        binder
+        (extractLambdaBinders env (model.Lambda/body lam)),
+    _ = []}
+
+## True if the Maybe Type is the unit type, looking through annotations
+term isUnitDomain = λmty. match
+    mty
+    false
+    (λty. case model.Type ty {
+        unit _ = true,
+        record fs = lists.isEmpty fs,
+        annotated at = isUnitDomain (given (model.AnnotatedType/body at)),
+        _ = false})
+
+## Detect a lambda over the unit type whose parameter is not referenced in the body
+term isUnitLambda = λtm. case model.Term tm {
+    annotated at = isUnitLambda (model.AnnotatedTerm/body at),
+    lambda lam = let unused := not
+          (termReferencesVar
+            (model.Lambda/parameter lam)
+            (model.Lambda/body lam))
+      in and (isUnitDomain (model.Lambda/domain lam)) unused,
+    _ = false}
+
+## Take the last dot-separated segment of a (possibly) qualified Hydra name and sanitize it
+term localTypeName = λs.
+  let parts := strings.splitOn "." s, localPart := withDefault s (lists.last parts)
+  in sanitizeVar localPart
+
+## Build a Rocq Document from lists of type definitions and term definitions
+term moduleToRocq = λenv, typeDefs, termDefs.
+  let typesSentences := lists.map
+      (λtd. encodeTypeDefinitionPair env td)
+      typeDefs, termsSentences := lists.map
+      (λed. encodeTermDefinitionPair env ed)
+      termDefs
+  in syntax.Document{
+    sentences = lists.concat
+        [[standardImports], typesSentences, termsSentences]}
+
+## Rewrite a stripped hydra.lib.<mod>.<func> name to avoid Rocq keyword collisions
+term renameLibKeyword = λs. ifElse
+    (equal s "lists.at")
+    "lists.at_"
+    (ifElse
+      (equal s "math.mod")
+      "math.mod_"
+      (ifElse (equal s "optionals.match") "optionals.match_" s))
+
+## Emit a Rocq `Require Import m1 m2 ...` sentence with a `Standard library imports` comment
+term requireImportSentence = λmods. syntax.Sentence{
+    comment = given syntax.Comment{"Standard library imports"},
+    content = syntax.SentenceContent{
+      requireImport = syntax.RequireImport{
+        require = true,
+        qualification = given syntax.ImportQualification{
+            `import`},
+        modules = lists.map (λm. rocqQualid m) mods}}}
+
+## Resolve a (possibly qualified) Hydra identifier to the form that should appear in Rocq source
+term resolveQualifiedName = λenv, s.
+  let parts := strings.splitOn "." s, head1 := withDefault s (lists.head parts), currentNs := RocqEnvironment/currentNamespace env, ambig := RocqEnvironment/ambiguousNames env
+  in ifElse
+    (equal head1 "Rocq")
+    (withDefault s (lists.last parts))
+    (ifElse
+      (equal head1 "Build_hydra")
+      (strings.concat2 "Build_" (sanitizeStripped (withDefault s (lists.last parts))))
+      (ifElse
+        (and
+          (gt (lists.length parts) 1:int32)
+          (equal (strings.fromList (lists.take 6:int32 (strings.toList head1))) "Build_"))
+        (let qparts := strings.splitOn
+            "."
+            (strings.fromList (lists.drop 6:int32 (strings.toList s)))
+        in strings.concat
+          [strings.join "." (withDefault [] (lists.init qparts)), ".Build_", withDefault s (lists.last qparts)])
+        (ifElse
+          (equal head1 "hydra")
+          (let rest := lists.drop 1:int32 parts, head2 := withDefault "" (lists.head rest)
+          in ifElse
+            (equal head2 "lib")
+            (renameLibKeyword (strings.join "." (lists.drop 1:int32 rest)))
+            (let localRaw := withDefault s (lists.last parts), localN := sanitizeStripped localRaw, sourceNs := strings.join "." (withDefault [] (lists.init parts)), isCurrent := equal sourceNs currentNs, isAmbig := sets.member localRaw ambig, isCollisionProne := and
+                (equal (lists.length parts) 3:int32)
+                (and (equal head2 "parsers") (not isCurrent))
+            in ifElse
+              (and isAmbig (not isCurrent))
+              (strings.concat [sourceNs, ".", localN])
+              (ifElse
+                isCollisionProne
+                (strings.concat [sanitizeStripped head2, ".", sanitizeStripped localRaw])
+                localN)))
+          (sanitizeVar s))))
+
+## Append an underscore if a stripped-local-name reference collides with a Rocq reserved word
+term sanitizeStripped = λs. escapeWithUnderscore rocqStrippedReservedWords s
+
+## Append an underscore if the name collides with a Rocq reserved word
+term sanitizeVar = λs. escapeWithUnderscore rocqReservedWords s
+
+## The Rocq stdlib modules plus the hand-written hydra.lib.base axioms
+term standardImports =
+  requireImportSentence
+    ["Stdlib.Strings.String", "Stdlib.Lists.List", "Stdlib.ZArith.ZArith", "Stdlib.QArith.QArith", "hydra.lib.base"]
+
+## Peel off leading lambdas and annotations, returning the first non-lambda body
+term stripLambdas = λtm. case model.Term tm {
+    annotated at = stripLambdas (model.AnnotatedTerm/body at),
+    lambda lam = stripLambdas (model.Lambda/body lam),
+    _ = tm}
+
+## Syntactic free-variable check over the shapes encodeTerm walks through
+term termReferencesVar = λname, tm. case model.Term tm {
+    variable v = equal v name,
+    annotated at = termReferencesVar name (model.AnnotatedTerm/body at),
+    application app = or
+        (termReferencesVar name (model.Application/function app))
+        (termReferencesVar name (model.Application/argument app)),
+    lambda lam = termReferencesVar name (model.Lambda/body lam),
+    cases cs = or
+        (isGiven
+          (lists.find
+            (λf. termReferencesVar name (model.CaseAlternative/handler f))
+            (model.CaseStatement/cases cs)))
+        (match
+          (model.CaseStatement/default cs)
+          false
+          (λd. termReferencesVar name d)),
+    let lt = or
+        (isGiven
+          (lists.find
+            (λb. termReferencesVar name (model.Binding/term b))
+            (model.Let/bindings lt)))
+        (termReferencesVar name (model.Let/body lt)),
+    list xs = isGiven (lists.find (λel. termReferencesVar name el) xs),
+    optional mt = match mt false (λel. termReferencesVar name el),
+    pair p = or
+        (termReferencesVar name (first p))
+        (termReferencesVar name (second p)),
+    record r = isGiven
+        (lists.find
+          (λf. termReferencesVar name (model.Field/term f))
+          (model.Record/fields r)),
+    inject inj = termReferencesVar
+        name
+        (model.Field/term (model.Injection/field inj)),
+    either e = `either`
+        (λl. termReferencesVar name l)
+        (λr. termReferencesVar name r)
+        e,
+    typeApplication ta = termReferencesVar name (model.TypeApplicationTerm/body ta),
+    typeLambda tl = termReferencesVar name (model.TypeLambda/body tl),
+    wrap wt = termReferencesVar name (model.WrappedTerm/body wt),
+    _ = false}
+
+## Combine a type name and field name into a constructor identifier, preserving the namespace prefix
+term unionConstructorName = λtypeName, fieldName.
+  let parts := strings.splitOn "." typeName, localPart := withDefault typeName (lists.last parts), prefixParts := withDefault [] (lists.init parts), prefix := ifElse
+      (lists.isEmpty prefixParts)
+      ""
+      (strings.concat2 (strings.join "." prefixParts) "."), sanitized := sanitizeVar localPart
+  in strings.concat [prefix, sanitized, "_", capitalize fieldName]
+
+## Peel the outer unit lambda off a term, returning the body
+term unitLambdaBody = λtm. case model.Term tm {
+    annotated at = unitLambdaBody (model.AnnotatedTerm/body at),
+    lambda lam = model.Lambda/body lam,
+    _ = tm}

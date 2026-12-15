@@ -1,0 +1,571 @@
+# hydra-syntax: 2
+## A model for Rocq core and extensions. Based on the Rocq 8.15 grammar:
+##   https://rocq.github.io/doc/v8.15/refman/language/core/basic.html#essential-vocabulary
+##   Extended with Vernacular commands for complete .v file generation.
+module hydra.rocq.syntax
+
+## A Rocq application with an explicit universe/type annotation on the function
+type AnnotatedApplication = record{
+  annot: QualidAnnotated,
+  terms: (list Term1)@{minLength = 1:int32}}
+
+## A Rocq application: a normal application or an annotated application
+type Application = union{
+  normal: NormalApplication,
+  annotated: AnnotatedApplication}
+
+## A single argument of a Rocq application: an identifier, a natural number, or a term
+type Arg = union{
+  ident: IdentArg,
+  natural: NaturalArg,
+  term: Term1}
+
+## An Axiom declaration: `Axiom <name> : <type>.`
+type AxiomDeclaration = record{
+  name: Ident,
+  type: Type}
+
+## A Rocq binder: a name, typed binder, let-binder, implicit binder, generalizing binder, or pattern
+type Binder = union{
+  name: Name,
+  type: TypeBinders,
+  term: LetBinder,
+  implicit: ImplicitBinders,
+  generalizing: GeneralizingBinder,
+  pattern: Pattern0}
+
+## One scrutinee of a Rocq match, with optional as-name and in-pattern clauses
+type CaseItem = record{
+  term: Term100,
+  as: optional Name,
+  in: optional Pattern}
+
+## A Rocq cofix expression: a cofixpoint body with an optional qualifier
+type Cofix = record{
+  body: CofixBody,
+  qual: optional CofixQual}
+
+## The body of one cofixpoint definition: an identifier, binders, an optional type, and a term
+type CofixBody = record{
+  ident: Ident,
+  binders: list Binder,
+  type: optional Type,
+  term: Term}
+
+## The qualifier following a Rocq cofix expression: an in-term or a with clause
+type CofixQual = union{
+  in: Term,
+  with: CofixWith}
+
+## A with clause listing mutually corecursive cofixpoint bodies
+type CofixWith = record{
+  with: (list CofixBody)@{minLength = 1:int32},
+  for: optional Ident}
+
+## A Rocq comment (* ... *)
+type Comment = wrap string
+
+## A constructor in an Inductive definition
+type Constructor = record{
+  name: Ident,
+  binders: list Binder,
+  type: optional Type}
+
+## A Definition or Let command: Definition name binders : type := term.
+type Definition = record{
+  locality: optional Locality,
+  name: Ident,
+  binders: list Binder,
+  type: optional Type,
+  body: Term}
+
+## A complete Rocq .v file
+type Document = record{
+  sentences: list Sentence}
+
+## One equation of a Rocq match expression: a list of pattern lists together with the result term
+type Equation = record{
+  pattern: (list ((list Pattern)@{minLength = 1:int32}))@{minLength = 1:int32},
+  term: Term}
+
+## A Rocq existential variable reference
+type ExistentialVariable = record{
+  ident: Ident,
+  variant: ExistentialVariableVariant}
+
+## The form of a Rocq existential variable reference
+type ExistentialVariableVariant = union{
+  placeholder: unit,
+  inside1: unit,
+  inside2: unit,
+  outside: optional IdentArg}
+
+## A field identifier used in a qualified identifier
+type FieldIdent = wrap Ident
+
+## A Rocq fix expression: a fixpoint declaration with an optional qualifier
+type Fix = union{
+  decl: `Fix_Decl`,
+  qual: optional `Fix_Qual`}
+
+## An annotation on a Rocq fix expression: a structural, well-founded, or measure annotation
+type FixAnnot = union{
+  struct: Ident,
+  wf: `FixAnnot_Wf`,
+  measure: `FixAnnot_Measure`}
+
+## A measure annotation on a Rocq fix expression, used for well-founded recursion by measure
+type `FixAnnot_Measure` = record{
+  term: OneTerm,
+  ident: optional Ident,
+  term2: optional OneTerm}
+
+## A well-founded-relation annotation on a Rocq fix expression
+type `FixAnnot_Wf` = record{
+  term: OneTerm,
+  ident: Ident}
+
+## A with clause listing mutually recursive fixpoint declarations
+type FixWith = record{
+  decls: (list `Fix_Decl`)@{minLength = 1:int32},
+  for: optional Ident}
+
+## A single fixpoint declaration: an identifier, binders, an optional annotation and type, and a term
+type `Fix_Decl` = record{
+  ident: Ident,
+  binders: list Binder,
+  annot: optional FixAnnot,
+  type: optional Type,
+  term: Term}
+
+## The qualifier following a Rocq fix expression: an in-term or a with clause
+type `Fix_Qual` = union{
+  in: Term,
+  with: FixWith}
+
+## A Fixpoint command for recursive definitions
+type FixpointDefinition = record{
+  locality: optional Locality,
+  name: Ident,
+  binders: list Binder,
+  annot: optional FixAnnot,
+  type: optional Type,
+  body: Term,
+  with: list `Fix_Decl`}
+
+## A Rocq forall (dependent product) term: binders together with a body type
+type Forall = record{
+  binders: OpenBinders,
+  type: Type}
+
+## A Rocq forall or fun term
+type ForallOrFun = union{
+  forall: Forall,
+  fun: Fun}
+
+## A Rocq fun (lambda abstraction) term: binders together with a body term
+type Fun = record{
+  binders: OpenBinders,
+  body: Term}
+
+## A Rocq generalizing binder, whose free variables are introduced as explicit or implicit arguments
+type GeneralizingBinder = union{
+
+  ## Terms surrounded by `( ) introduce their free variables as explicit arguments
+  explicit: TypeclassConstraint,
+
+  ## Terms surrounded by `{ } introduce their free variables as maximally inserted implicit arguments
+  implicitMaximallyInserted: TypeclassConstraint,
+
+  ## Terms surrounded by `[ ] introduce them as non-maximally inserted implicit arguments
+  implicitNonMaximallyInserted: TypeclassConstraint}
+
+## A Rocq identifier
+type Ident = wrap String
+
+## An identifier argument bound to a term, as used in existential-variable instantiation
+type IdentArg = record{
+  ident: Ident,
+  term: Term}
+
+## Pattern match on boolean values
+type If = record{
+  condition: Term,
+  returnAs: optional ReturnAs,
+  then: Term,
+  else: Term}
+
+## In the context of a function definition, these forms specify that name is an implicit argument.
+type ImplicitBinders = union{
+
+  ## The first form, with curly braces, makes name a maximally inserted implicit argument
+  maximallyInserted: TypeBinders,
+
+  ## The second form, with square brackets, makes name a non-maximally inserted implicit argument.
+  nonMaximallyInserted: TypeBinders}
+
+## Qualification for Require/Import commands
+type ImportQualification = union{
+  import: unit,
+  export: unit}
+
+## A single body in an Inductive definition (supports mutual induction via 'with')
+type InductiveBody = record{
+  name: Ident,
+  binders: list Binder,
+  type: optional Type,
+  constructors: list Constructor}
+
+## An Inductive or CoInductive definition with one or more mutually inductive bodies
+type InductiveDefinition = record{
+  locality: optional Locality,
+  coinductive: boolean,
+  bodies: (list InductiveBody)@{minLength = 1:int32}}
+
+## A let-in definition
+type Let = record{
+  bindings: LetBindings,
+  in: Term}
+
+## Some constructions allow the binding of a variable to value. This is called a 'let-binder'.
+type LetBinder = record{
+  name: Name,
+  type: optional Type,
+  term: Term}
+
+## The bindings of a Rocq let expression: a named binder or a destructuring pattern
+type LetBindings = union{
+  named: LetNamed,
+  destructuring: LetDestructuring}
+
+## A destructuring pattern in a Rocq let expression, in one of three grammar variants
+type LetDestructuring = union{
+  variant1: `LetDestructuring_Variant1`,
+  variant2: `LetDestructuring_Variant2`,
+  variant3: `LetDestructuring_Variant3`}
+
+## A let-destructuring binding a list of names, with an optional return-as clause
+type `LetDestructuring_Variant1` = record{
+  names: list Name,
+  returnAs: optional ReturnAs,
+  term: Term}
+
+## A let-destructuring binding a single pattern, with an optional return type
+type `LetDestructuring_Variant2` = record{
+  pattern: Pattern,
+  term: Term,
+  return: optional Term100}
+
+## A let-destructuring binding a pair of patterns, with a return type
+type `LetDestructuring_Variant3` = record{
+  pattern1: Pattern,
+  pattern2: Pattern,
+  term: Term,
+  return: Term100}
+
+## A named let-binder together with any additional binders
+type LetNamed = record{
+  binder: LetBinder,
+  binders: list Binder}
+
+## Local or Global qualifier for commands
+type Locality = union{
+  local: unit,
+  global: unit}
+
+## A Rocq match expression: case items, an optional return clause, and its equations
+type Match = record{
+  caseItems: (list CaseItem)@{minLength = 1:int32},
+  return: optional Term100,
+  pipe: boolean,
+  equations: list Equation}
+
+## A Module ... End block
+type ModuleDefinition = record{
+  name: Ident,
+  sentences: list Sentence}
+
+## A Rocq name: an optional identifier (absent for the wildcard name)
+type Name = wrap (optional Ident)
+
+## A non-negative arbitrary-precision integer
+type Natural = wrap bigint
+
+## A natural-number argument bound to a term, as used in existential-variable instantiation
+type NaturalArg = record{
+  natural: Natural,
+  term: Term}
+
+## A Rocq function application: a head term applied to one or more arguments
+type NormalApplication = record{
+  lhs: Term1,
+  rhs: (list Arg)@{minLength = 1:int32}}
+
+## A Notation declaration
+type NotationDeclaration = record{
+  notation: String,
+  definition: Term,
+  level: optional Natural,
+  associativity: optional string}
+
+## A Rocq floating-point number literal
+type Number = wrap float64
+
+## A single Rocq term, either an explicit qualified identifier or a lower-precedence term
+type OneTerm = union{
+  explicit: QualidAnnotated,
+  term1: Term1}
+
+## The binders of a Rocq forall or fun term: a single typed group or a list of binders
+type OpenBinders = union{
+  type: TypeBinders,
+  binders: list Binder}
+
+## A Rocq pattern: an inner pattern with an optional type ascription
+type Pattern = union{
+  pattern: Pattern10,
+  term: optional Term}
+
+## The lowest-precedence Rocq pattern: a qualified identifier, applied pattern, wildcard, parenthesized patterns, or a literal
+type Pattern0 = union{
+  qualid: Qualid,
+  qualIdAndPattern: QualidAndPattern,
+  placeholder: unit,
+  parens: (list Pattern)@{minLength = 1:int32},
+  number: Number,
+  string: String}
+
+## A Rocq pattern together with an optional notation scope
+type Pattern1 = record{
+  pattern: Pattern0,
+  scope: optional ScopeKey}
+
+## The highest-precedence Rocq pattern: an as-pattern, applied patterns, or a qualified identifier pattern
+type Pattern10 = union{
+  as: `Pattern10_As`,
+  patterns: `Pattern10_Patterns`,
+  qualiid: `Pattern10_Qualid`}
+
+## A Rocq pattern bound to a name via an as-clause
+type `Pattern10_As` = record{
+  pattern: Pattern1,
+  as: Name}
+
+## A Rocq pattern applied to one or more sub-patterns
+type `Pattern10_Patterns` = record{
+  pattern: Pattern1,
+  patterns: list Pattern1}
+
+## A Rocq pattern matching a qualified identifier applied to sub-patterns
+type `Pattern10_Qualid` = record{
+  qualid: Qualid,
+  patterns: list Pattern1}
+
+## A Rocq primitive notation literal: a number or a string
+type PrimitiveNotations = union{
+  number: Number,
+  string: String}
+
+## A qualified identifier
+type Qualid = record{
+  id: Ident,
+  fieldIds: list FieldIdent}
+
+## A qualified identifier together with a pattern, used in existential-variable and match forms
+type QualidAndPattern = record{
+  qualid: Qualid,
+  pattern: Pattern}
+
+## A qualified identifier with an optional universe annotation
+type QualidAnnotated = record{
+  qualid: Qualid,
+  univAnnot: optional UnivAnnot}
+
+## The body of a Record definition
+type RecordBody = record{
+  constructor: optional Ident,
+  fields: list RecordField}
+
+## A Record or Structure definition
+type RecordDefinition = record{
+  locality: optional Locality,
+  name: Ident,
+  binders: list Binder,
+  sort: optional Sort,
+  body: RecordBody}
+
+## A field in a Record definition
+type RecordField = record{
+  name: Ident,
+  type: Type}
+
+## A Require Import/Export command
+type RequireImport = record{
+  from: optional Qualid,
+  require: boolean,
+  qualification: optional ImportQualification,
+  modules: (list Qualid)@{minLength = 1:int32}}
+
+## The return clause of a Rocq match or let, with an optional as-name
+type ReturnAs = record{
+  as: optional Name,
+  return: Term100}
+
+## The name of a Rocq notation scope
+type ScopeKey = wrap Ident
+
+## A Section ... End block
+type SectionDefinition = record{
+  name: Ident,
+  sentences: list Sentence}
+
+## A top-level sentence in a Rocq document, optionally preceded by a comment
+type Sentence = record{
+  comment: optional Comment,
+  content: SentenceContent}
+
+## The content of a top-level sentence
+type SentenceContent = union{
+  axiom: AxiomDeclaration,
+  definition: Definition,
+  fixpoint: FixpointDefinition,
+  inductive: InductiveDefinition,
+  module: ModuleDefinition,
+  notation: NotationDeclaration,
+  record: RecordDefinition,
+  requireImport: RequireImport,
+  section: SectionDefinition,
+  theorem: TheoremBody}
+
+## The types of types are called sorts.
+type Sort = union{
+
+  ## The sort 𝖲𝖾𝗍 intends to be the type of small sets.
+  set: unit,
+
+  ## The sort 𝖯𝗋𝗈𝗉 intends to be the type of logical propositions.
+  prop: unit,
+
+  ## The sort 𝖲𝖯𝗋𝗈𝗉 is like 𝖯𝗋𝗈𝗉 but the propositions in 𝖲𝖯𝗋𝗈𝗉 are known to have irrelevant proofs (all proofs are equal).
+  sProp: unit,
+
+  type: unit,
+
+  typeWithAnyUniverse: unit,
+
+  typeWithUniverse: Universe}
+
+## A Rocq string literal
+type String = wrap string
+
+## A Rocq term: the top-level term grammar production, covering all term forms
+type Term = union{
+  forallOrFun: ForallOrFun,
+  let: Let,
+  if: If,
+  fix: Fix,
+  cofix: Cofix,
+  term100: Term100}
+
+## A Rocq term at the lowest precedence level, covering atomic and bracketed forms
+type Term0 = union{
+  qualidAnnotated: QualidAnnotated,
+  sort: Sort,
+  primitiveNotations: PrimitiveNotations,
+  evar: ExistentialVariable,
+  match: Match,
+  record: unit,
+  generalizing: unit,
+  ltac: unit,
+  parens: Term}
+
+## A Rocq term with optional trailing projection or scope annotations
+type Term1 = union{
+  projection: unit,
+  scope: unit,
+  term0: Term0}
+
+## A Rocq term at application precedence: an application or a single term
+type Term10 = union{
+  application: Application,
+  oneTerm: OneTerm}
+
+## A Rocq term with an optional trailing type cast
+type Term100 = union{
+  cast: TypeCast,
+  term10: Term10}
+
+## A Theorem/Lemma/Proposition with a proof term
+type TheoremBody = record{
+  kind: TheoremKind,
+  name: Ident,
+  binders: list Binder,
+  type: Type,
+  proof: Term}
+
+## The kind of theorem command
+type TheoremKind = union{
+  theorem: unit,
+  lemma: unit,
+  proposition: unit,
+  corollary: unit,
+  example: unit}
+
+## A Rocq type, represented as a term
+type Type = wrap Term
+
+## A group of Rocq binder names sharing a single type annotation
+type TypeBinders = record{
+  names: (list Name)@{minLength = 1:int32},
+  type: Type}
+
+## A Rocq type-cast expression: a term, its ascribed type, and the cast operator used
+type TypeCast = record{
+  term: Term10,
+  type: Type,
+  operator: TypeCastOperator}
+
+## The operator of a Rocq type-cast expression: normal, vm_compute, or native_compute checking
+type TypeCastOperator = union{
+
+  ## The expression term10 : type is a type cast expression. It enforces the type of term10 to be type.
+  normal: unit,
+
+  ## term10 <: type specifies that the virtual machine will be used to type check that term10 has type type (see vm_compute).
+  vmCompute: unit,
+
+  ## term10 <<: type specifies that compilation to OCaml will be used to type check that term10 has type type (see native_compute).
+  nativeCompute: unit}
+
+## A Rocq typeclass constraint binder, with an optional name and a generalizing flag
+type TypeclassConstraint = record{
+  name: optional Name,
+  generalizing: boolean,
+  term: Term}
+
+## A universe annotation: a list of universe levels
+type UnivAnnot = wrap (list UniverseLevel)
+
+## A Rocq universe expression: a maximum of universe expressions, or a single universe expression
+type Universe = union{
+  max: (list `Universe_Expr`)@{minLength = 1:int32},
+  expr: `Universe_Expr`}
+
+## A Rocq universe level: Set, Prop, Type, an ignored level, or a qualified identifier
+type UniverseLevel = union{
+  set: unit,
+  prop: unit,
+  type: unit,
+  ignored: unit,
+  qualid: Qualid}
+
+## The name component of a universe expression: a qualified identifier, Set, or Prop
+type UniverseName = union{
+  qualid: Qualid,
+  set: unit,
+  prop: unit}
+
+## A single universe expression: a universe name with an optional offset
+type `Universe_Expr` = record{
+  name: UniverseName,
+  number: optional Natural}

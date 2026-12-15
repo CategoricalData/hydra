@@ -1,0 +1,846 @@
+# hydra-syntax: 2
+## Pure helpers for the Rocq code generator
+module hydra.rocq.utils
+
+import hydra.core.formatting
+import hydra.core.lib.eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.math
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.packaging
+import hydra.core.rewriting
+import hydra.core.sorting
+import hydra.core.variables
+import hydra.rocq.language
+
+## Build a map from each union-type definition's name to its constructor count
+term buildConstructorCounts = λdefs. maps.fromList
+    (lists.concat
+      (lists.map
+        (λnt.
+          let name := first nt, ty := second nt, extracted := extractTypeParams ty, bodyTy := second extracted
+          in case Type bodyTy {union fields = [(name, lists.length fields)], _ = []})
+        defs))
+
+## Build a map keyed by (qualifiedTypeName, rawFieldName) producing the prefixed Rocq accessor name
+term buildFieldMapping = λmodules. maps.fromList
+    (lists.concat
+      (lists.map
+        (λm. lists.concat
+            (lists.map
+              (λ`def_`. case Definition `def_` {
+                  type td = let qname := Name/ (TypeDefinition/name td), tname := localName qname, ty := TypeScheme/body (TypeDefinition/body td), extracted := extractTypeParams ty, bodyTy := second extracted
+                    in case Type bodyTy {
+                      record fields = lists.map
+                          (λft.
+                            let rawFn := localNameRaw (Name/ (FieldType/name ft)), fn := sanitize rawFn, prefixed := strings.concat
+                                [decapitalize tname, "_", fn]
+                            in ((qname, rawFn), prefixed))
+                          fields,
+                      _ = []},
+                  _ = []})
+              (Module/definitions m)))
+        modules))
+
+## Collect the set of free type-variable-like names (t0, t1, ...) referenced anywhere inside a Term
+term collectFreeTypeVars = λtm. case Term tm {
+    annotated at = collectFreeTypeVars (AnnotatedTerm/body at),
+    application app = sets.union
+        (collectFreeTypeVars (Application/function app))
+        (collectFreeTypeVars (Application/argument app)),
+    cases cs = sets.union
+        (optionals.match
+          (CaseStatement/default cs)
+          sets.empty
+          (λd. collectFreeTypeVars d))
+        (sets.unions
+          (lists.map
+            (λf. collectFreeTypeVars (CaseAlternative/handler f))
+            (CaseStatement/cases cs))),
+    either e = `either` (λl. collectFreeTypeVars l) (λr. collectFreeTypeVars r) e,
+    inject inj = collectFreeTypeVars (Field/term (Injection/field inj)),
+    lambda lam = let paramName := Name/ (Lambda/parameter lam), domVars := optionals.match
+          (Lambda/domain lam)
+          sets.empty
+          (λdty. collectFreeTypeVarsInType dty), bodyVars := collectFreeTypeVars (Lambda/body lam), allVars := sets.union domVars bodyVars
+      in ifElse
+        (isTypeVarLike paramName)
+        (sets.delete paramName allVars)
+        allVars,
+    let lt = let bindVars := sets.unions
+          (lists.map
+            (λb. sets.union
+                (collectFreeTypeVars (Binding/term b))
+                (optionals.match
+                  (Binding/typeScheme b)
+                  sets.empty
+                  (λsch. collectFreeTypeVarsInTypeScheme sch)))
+            (Let/bindings lt))
+      in sets.union bindVars (collectFreeTypeVars (Let/body lt)),
+    list xs = sets.unions (lists.map (λel. collectFreeTypeVars el) xs),
+    optional mt = optionals.match mt sets.empty (λel. collectFreeTypeVars el),
+    pair p = sets.union (collectFreeTypeVars (first p)) (collectFreeTypeVars (second p)),
+    record r = sets.unions
+        (lists.map (λf. collectFreeTypeVars (Field/term f)) (Record/fields r)),
+    set s = sets.unions (lists.map (λel. collectFreeTypeVars el) (sets.toList s)),
+    typeApplication ta = collectFreeTypeVars (TypeApplicationTerm/body ta),
+    typeLambda tl = sets.delete
+        (Name/ (TypeLambda/parameter tl))
+        (collectFreeTypeVars (TypeLambda/body tl)),
+    wrap wt = collectFreeTypeVars (WrappedTerm/body wt),
+    _ = sets.empty}
+
+## Collect names of type-variable-like references (t0, t1, ...) inside a Type
+term collectFreeTypeVarsInType = λty. case Type ty {
+    annotated at = collectFreeTypeVarsInType (AnnotatedType/body at),
+    application app = sets.union
+        (collectFreeTypeVarsInType (ApplicationType/function app))
+        (collectFreeTypeVarsInType (ApplicationType/argument app)),
+    forall ft = collectFreeTypeVarsInType (ForallType/body ft),
+    function ft = sets.union
+        (collectFreeTypeVarsInType (FunctionType/domain ft))
+        (collectFreeTypeVarsInType (FunctionType/codomain ft)),
+    list t = collectFreeTypeVarsInType t,
+    map mt = sets.union
+        (collectFreeTypeVarsInType (MapType/keys mt))
+        (collectFreeTypeVarsInType (MapType/values mt)),
+    optional t = collectFreeTypeVarsInType t,
+    pair pt = sets.union
+        (collectFreeTypeVarsInType (PairType/first pt))
+        (collectFreeTypeVarsInType (PairType/second pt)),
+    record fields = sets.unions
+        (lists.map
+          (λf. collectFreeTypeVarsInType (FieldType/type f))
+          fields),
+    set t = collectFreeTypeVarsInType t,
+    union fields = sets.unions
+        (lists.map
+          (λf. collectFreeTypeVarsInType (FieldType/type f))
+          fields),
+    variable n = let nm := Name/ n
+      in ifElse (isTypeVarLike nm) (sets.singleton nm) sets.empty,
+    wrap wt = collectFreeTypeVarsInType wt,
+    _ = sets.empty}
+
+## Collect type-variable-like names declared or referenced by a TypeScheme
+term collectFreeTypeVarsInTypeScheme = λts.
+  let explicit := sets.fromList
+      (lists.map
+        (λn. Name/ n)
+        (lists.filter
+          (λn. isTypeVarLike (Name/ n))
+          (TypeScheme/variables ts)))
+  in sets.union explicit (collectFreeTypeVarsInType (TypeScheme/body ts))
+
+## Flatten consecutive TermLet wrappers into (bindings, innermostBody)
+term collectLetBindings = λtm. case Term tm {
+    let lt = let rest := collectLetBindings (Let/body lt)
+      in (lists.concat2 (Let/bindings lt) (first rest), second rest),
+    _ = ([], tm)}
+
+## Collect the set of qualified Name strings that a Hydra Term references
+term collectQualifiedNamesInTerm = λtm. case Term tm {
+    annotated at = collectQualifiedNamesInTerm (AnnotatedTerm/body at),
+    application app = sets.union
+        (collectQualifiedNamesInTerm (Application/function app))
+        (collectQualifiedNamesInTerm (Application/argument app)),
+    cases cs = sets.union
+        (qualifiedFromName (CaseStatement/typeName cs))
+        (sets.union
+          (sets.unions
+            (lists.map
+              (λf. collectQualifiedNamesInTerm (CaseAlternative/handler f))
+              (CaseStatement/cases cs)))
+          (optionals.match
+            (CaseStatement/default cs)
+            sets.empty
+            (λd. collectQualifiedNamesInTerm d))),
+    either e = `either`
+        (λl. collectQualifiedNamesInTerm l)
+        (λr. collectQualifiedNamesInTerm r)
+        e,
+    inject inj = sets.union
+        (qualifiedFromName (Injection/typeName inj))
+        (collectQualifiedNamesInTerm (Field/term (Injection/field inj))),
+    lambda lam = sets.union
+        (optionals.match
+          (Lambda/domain lam)
+          sets.empty
+          (λdomTy. collectQualifiedNamesInType domTy))
+        (collectQualifiedNamesInTerm (Lambda/body lam)),
+    let lt = sets.union
+        (sets.unions
+          (lists.map
+            (λb. collectQualifiedNamesInTerm (Binding/term b))
+            (Let/bindings lt)))
+        (collectQualifiedNamesInTerm (Let/body lt)),
+    list xs = sets.unions (lists.map (λel. collectQualifiedNamesInTerm el) xs),
+    optional mt = optionals.match
+        mt
+        sets.empty
+        (λel. collectQualifiedNamesInTerm el),
+    pair p = sets.union
+        (collectQualifiedNamesInTerm (first p))
+        (collectQualifiedNamesInTerm (second p)),
+    record r = sets.union
+        (qualifiedFromName (Record/typeName r))
+        (sets.unions
+          (lists.map
+            (λf. collectQualifiedNamesInTerm (Field/term f))
+            (Record/fields r))),
+    typeApplication ta = sets.union
+        (collectQualifiedNamesInTerm
+          (TypeApplicationTerm/body ta))
+        (collectQualifiedNamesInType
+          (TypeApplicationTerm/type ta)),
+    typeLambda tl = collectQualifiedNamesInTerm (TypeLambda/body tl),
+    variable n = qualifiedFromName n,
+    wrap wt = collectQualifiedNamesInTerm (WrappedTerm/body wt),
+    _ = sets.empty}
+
+## Collect the set of qualified Name strings that a Hydra Type references
+term collectQualifiedNamesInType = λty. case Type ty {
+    annotated at = collectQualifiedNamesInType (AnnotatedType/body at),
+    application app = sets.union
+        (collectQualifiedNamesInType (ApplicationType/function app))
+        (collectQualifiedNamesInType (ApplicationType/argument app)),
+    either et = sets.union
+        (collectQualifiedNamesInType (EitherType/left et))
+        (collectQualifiedNamesInType (EitherType/right et)),
+    forall ft = collectQualifiedNamesInType (ForallType/body ft),
+    function ft = sets.union
+        (collectQualifiedNamesInType (FunctionType/domain ft))
+        (collectQualifiedNamesInType (FunctionType/codomain ft)),
+    list t = collectQualifiedNamesInType t,
+    map mt = sets.union
+        (collectQualifiedNamesInType (MapType/keys mt))
+        (collectQualifiedNamesInType (MapType/values mt)),
+    optional t = collectQualifiedNamesInType t,
+    pair pt = sets.union
+        (collectQualifiedNamesInType (PairType/first pt))
+        (collectQualifiedNamesInType (PairType/second pt)),
+    record fields = sets.unions
+        (lists.map
+          (λf. collectQualifiedNamesInType (FieldType/type f))
+          fields),
+    set t = collectQualifiedNamesInType t,
+    union fields = sets.unions
+        (lists.map
+          (λf. collectQualifiedNamesInType (FieldType/type f))
+          fields),
+    variable n = qualifiedFromName n,
+    wrap wt = collectQualifiedNamesInType wt,
+    _ = sets.empty}
+
+## Collect qualified Name strings from a TypeScheme's body, after stripping forall binders
+term collectQualifiedNamesInTypeScheme = λts.
+  let extracted := extractTypeParams (TypeScheme/body ts), body := second extracted
+  in collectQualifiedNamesInType body
+
+## Return the set of decapitalized, sanitized accessor names whose fields were replaced with unit due to positivity issues
+term collectSanitizedAccessors = λtypeGroups. sets.fromList
+    (lists.concat
+      (lists.map
+        (λgroup.
+          let defs := second group, groupNames := sets.fromList (lists.map (λnt. first nt) defs)
+          in ifElse
+            (hasPositivityIssue groupNames defs)
+            (lists.concat
+              (lists.map
+                (λnt.
+                  let typeName := first nt, ty := second nt, extracted := extractTypeParams ty, bodyTy := second extracted
+                  in case Type bodyTy {
+                    record fields = optionals.givens
+                        (lists.map
+                          (λf. ifElse
+                              (fieldCausesPositivityIssue
+                                groupNames
+                                (FieldType/type f))
+                              (given (strings.concat
+                                [decapitalize typeName, "_", sanitize (localName (Name/ (FieldType/name f)))]))
+                              none)
+                          fields),
+                    _ = []})
+                defs))
+            [])
+        typeGroups))
+
+## Wrap a mutually recursive binding group in a hydra_fix nested-pair bundle with per-name projection lets
+term encodeMutualLetGroup = λgrp, body.
+  let n := lists.length grp in
+  let bundleName := Name{"hydra_mutual_bundle_"} in
+  let bundleInner := Name{"hydra_mutual_b_"} in
+  let innerBundleVar := Term{variable = bundleInner} in
+  let outerBundleVar := Term{variable = bundleName} in
+  let appVar := λfname, v. Term{
+        application = Application{
+          function = Term{
+            variable = wrap(Name){fname}},
+          argument = v}} in
+  let nestedSecond := λk, v. ifElse
+        (equal k 0:int32)
+        v
+        (appVar
+          "pairs.second"
+          (nestedSecond (sub k 1:int32) v)) in
+  let mkProj := λbvar, i. ifElse
+        (equal i (sub n 1:int32))
+        (nestedSecond i bvar)
+        (appVar "pairs.first" (nestedSecond i bvar)) in
+  let mkProjBindings := λbvar. lists.map
+        (λib.
+          let i := first ib in
+          let b := second ib in
+          Binding{
+            name = Binding/name b,
+            term = mkProj bvar i,
+            typeScheme = Binding/typeScheme b})
+        (lists.zip (range 0:int32 n) grp) in
+  let innerProjBindings := mkProjBindings innerBundleVar in
+  let outerProjBindings := mkProjBindings outerBundleVar in
+  let strippedBindings := lists.map
+      (λb. Binding{
+          name = Binding/name b,
+          term = stripHydraFix
+              (Binding/name b)
+              (Binding/term b),
+          typeScheme = Binding/typeScheme b})
+      grp in
+  let mkPair := λts. optionals.withDefault
+        Term{variable = Name{"tt"}}
+        (optionals.map
+          (λp. ifElse
+              (equal (lists.length ts) 1:int32)
+              (first p)
+              Term{pair = (first p, mkPair (second p))})
+          (lists.uncons ts)) in
+  let pairExpr := mkPair (lists.map (λb. Binding/term b) strippedBindings) in
+  let fixBody := rebuildLets innerProjBindings pairExpr in
+  let fixTerm := Term{
+    application = Application{
+      function = Term{
+        variable = Name{"hydra_fix"}},
+      argument = Term{
+        lambda = Lambda{
+          parameter = bundleInner,
+          body = fixBody}}}} in
+  let bundleBinding := Binding{name = bundleName, term = fixTerm} in
+  Term{
+    let = Let{
+      bindings = [bundleBinding],
+      body = rebuildLets outerProjBindings body}}
+
+## Erase lambda domain annotations referencing unbound type variables; recurse under new type binders
+term eraseUnboundTypeVarDomains = λinitialBound, term0.
+  let eraseIfUnbound := λbound, mdom. optionals.match
+        mdom
+        none
+        (λty. ifElse
+            (hasUnboundTypeVar bound ty)
+            none
+            (given ty)) in
+  let f := λrecurse, bound, `term`. case Term `term` {
+        lambda lam = let paramName := Name/ (Lambda/parameter lam) in
+          let dom := Lambda/domain lam in
+          let isTypeParam := optionals.match
+              dom
+              false
+              (λd. case Type d {
+                  variable v = equal (Name/ v) "Type",
+                  _ = false}) in
+          let bound2 := ifElse
+              (and
+                isTypeParam
+                (isTypeVarLike paramName))
+              (sets.insert paramName bound)
+              bound in
+          Term{
+            lambda = Lambda{
+              parameter = Lambda/parameter lam,
+              domain = eraseIfUnbound bound dom,
+              body = f recurse bound2 (Lambda/body lam)}},
+        _ = recurse bound `term`} in
+  rewriteTermWithContext f initialBound term0
+
+## Extract the namespace (everything except the last dot-separated component) from a qualified Hydra name
+term extractQualifiedNamespace = λs.
+  let parts := strings.splitOn "." s
+  in ifElse
+    (gte (lists.length parts) 2:int32)
+    (strings.join "." (optionals.withDefault [] (lists.init parts)))
+    s
+
+## Peel off leading forall binders, returning the list of parameter names and the inner body type
+term extractTypeParams = λty. case Type ty {
+    forall ft = let param := Name/ (ForallType/parameter ft), rest := extractTypeParams (ForallType/body ft)
+      in (lists.cons param (first rest), second rest),
+    annotated at = extractTypeParams (AnnotatedType/body at),
+    _ = ([], ty)}
+
+## Return True if the field type contains a function whose domain mentions a group member
+term fieldCausesPositivityIssue = λgroupNames, fty. case Type fty {
+    function ft = or
+        (typeContainsGroupRef
+          groupNames
+          (FunctionType/domain ft))
+        (fieldCausesPositivityIssue
+          groupNames
+          (FunctionType/codomain ft)),
+    annotated at = fieldCausesPositivityIssue
+        groupNames
+        (AnnotatedType/body at),
+    forall ft = fieldCausesPositivityIssue
+        groupNames
+        (ForallType/body ft),
+    wrap wt = fieldCausesPositivityIssue groupNames wt,
+    _ = false}
+
+## Return True if any definition in the group has a record/union field whose type causes a positivity violation
+term hasPositivityIssue = λgroupNames, defs. lists.foldl
+    (λacc, nt. or
+        acc
+        (let ty := second nt, extracted := extractTypeParams ty, bodyTy := second extracted
+        in case Type bodyTy {
+          record fields = lists.foldl
+              (λacc2, f. or
+                  acc2
+                  (fieldCausesPositivityIssue
+                    groupNames
+                    (FieldType/type f)))
+              false
+              fields,
+          union fields = lists.foldl
+              (λacc2, f. or
+                  acc2
+                  (fieldCausesPositivityIssue
+                    groupNames
+                    (FieldType/type f)))
+              false
+              fields,
+          _ = false}))
+    false
+    defs
+
+## Return True if the type mentions a t<digits> variable not present in the given set
+term hasUnboundTypeVar = λbound, ty. case Type ty {
+    annotated at = hasUnboundTypeVar bound (AnnotatedType/body at),
+    application app = or
+        (hasUnboundTypeVar bound (ApplicationType/function app))
+        (hasUnboundTypeVar bound (ApplicationType/argument app)),
+    function ft = or
+        (hasUnboundTypeVar bound (FunctionType/domain ft))
+        (hasUnboundTypeVar bound (FunctionType/codomain ft)),
+    list t = hasUnboundTypeVar bound t,
+    map mt = or
+        (hasUnboundTypeVar bound (MapType/keys mt))
+        (hasUnboundTypeVar bound (MapType/values mt)),
+    optional t = hasUnboundTypeVar bound t,
+    pair pt = or
+        (hasUnboundTypeVar bound (PairType/first pt))
+        (hasUnboundTypeVar bound (PairType/second pt)),
+    set t = hasUnboundTypeVar bound t,
+    variable n = let nm := Name/ n
+      in and (isTypeVarLike nm) (not (sets.member nm bound)),
+    _ = false}
+
+## Return True if a Term (possibly under TermAnnotated wrappers) is a TermTypeLambda
+term isTypeLambdaTerm = λtm. case Term tm {
+    annotated at = isTypeLambdaTerm (AnnotatedTerm/body at),
+    typeLambda _ = true,
+    _ = false}
+
+## Return True if the string is of the form `t<digits>` with at least one digit
+term isTypeVarLike = λs.
+  let chars := strings.toList s
+  in optionals.withDefault
+    false
+    (optionals.map
+      (λp.
+        let firstCh := first p, rest := second p
+        in ifElse
+          (not (equal firstCh 116:int32))
+          false
+          (and
+            (not (lists.isEmpty rest))
+            (lists.foldl (λacc, c. and acc (and (gte c 48:int32) (lte c 57:int32))) true rest)))
+      (lists.uncons chars))
+
+## Return the last dot-separated segment of a qualified Hydra name, sanitised via `sanitize`
+term localName = λs.
+  let parts := strings.splitOn "." s, raw := optionals.withDefault s (lists.last parts)
+  in sanitize raw
+
+## Return the last dot-separated segment of a qualified Hydra name, unsanitized
+term localNameRaw = λs. let parts := strings.splitOn "." s in optionals.withDefault s (lists.last parts)
+
+## Return the deduplicated list of dependency namespace strings for a Module, excluding its own namespace
+term moduleDependencyNames = λm.
+  let allDeps := lists.map
+      (λdep. ModuleName/ (ModuleDependency/module dep))
+      (Module/dependencies m), ownNs := ModuleName/ (Module/name m), filtered := lists.filter (λs. not (equal s ownNs)) allDeps
+  in lists.distinct filtered
+
+## Rewrite inner TermTypeLambda nodes and type applications so that polymorphic helpers work under Rocq's erasure-based encoding
+term normalizeInnerTypeLambdas = λ`term`.
+  let stripTypeLambdas := λtm. case Term tm {
+        typeLambda tl = let rest := stripTypeLambdas (TypeLambda/body tl)
+          in (lists.cons (Name/ (TypeLambda/parameter tl)) (first rest), second rest),
+        _ = ([], tm)} in
+  let rebuildTypeLambdas := λparams, body. lists.foldr
+        (λp, acc. Term{
+            typeLambda = TypeLambda{
+              parameter = wrap(Name){p},
+              body = acc}})
+        body
+        params in
+  let f := λrecurse, polyNames, tm. case Term tm {
+        let lt = let newPoly := sets.fromList
+              (optionals.givens
+                (lists.map
+                  (λb. ifElse
+                      (isTypeLambdaTerm (Binding/term b))
+                      (given (Name/ (Binding/name b)))
+                      none)
+                  (Let/bindings lt))) in
+          let polyNames2 := sets.union polyNames newPoly in
+          Term{
+            let = Let{
+              bindings = lists.map
+                  (λb. Binding{
+                      name = Binding/name b,
+                      term = f recurse polyNames2 (Binding/term b),
+                      typeScheme = ifElse
+                          (isTypeLambdaTerm (Binding/term b))
+                          none
+                          (Binding/typeScheme b)})
+                  (Let/bindings lt),
+              body = f recurse polyNames2 (Let/body lt)}},
+        typeLambda tl = f
+            recurse
+            polyNames
+            Term{
+              lambda = Lambda{
+                parameter = TypeLambda/parameter tl,
+                domain = given Type{
+                    variable = Name{"Type"}},
+                body = TypeLambda/body tl}},
+        typeApplication ta = let body := TypeApplicationTerm/body ta in
+          let ttype := TypeApplicationTerm/type ta in
+          ifElse
+            (targetsPolyName polyNames body)
+            (f
+              recurse
+              polyNames
+              Term{
+                application = Application{
+                  function = body,
+                  argument = typeToTerm ttype}})
+            (f recurse polyNames body),
+        _ = recurse polyNames tm} in
+  let stripped := stripTypeLambdas `term` in
+  let outerParams := first stripped in
+  let body0 := second stripped in
+  ifElse
+    (lists.isEmpty outerParams)
+    `term`
+    (rebuildTypeLambdas outerParams (rewriteTermWithContext f sets.empty body0))
+
+## Sort bindings into SCC groups using free-var analysis and local-name matching
+term processLetSCCs = λbindings.
+  let getName := λb. Name/ (Binding/name b), names := sets.fromList (lists.map getName bindings), localNames := sets.fromList (lists.map (λb. localNameRaw (getName b)) bindings), allNames := sets.union names localNames, depVars := λb.
+      let varsName := freeVariablesInTerm (Binding/term b), vars := sets.fromList
+          (lists.map (λn. Name/ n) (sets.toList varsName)), localVars := sets.fromList
+          (lists.map (λv. localNameRaw v) (sets.toList vars))
+      in sets.toList (sets.intersection allNames (sets.union vars localVars))
+  in topologicalSortNodes getName depVars bindings
+
+## Wrap a Hydra Name as a singleton set of its raw string, iff it is a qualified reference
+term qualifiedFromName = λn.
+  let raw := Name/ n, parts := strings.splitOn "." raw
+  in ifElse (gte (lists.length parts) 2:int32) (sets.singleton raw) sets.empty
+
+## Build a chain of single-binding TermLet wrappers around the given body
+term rebuildLets = λbindings, body. lists.foldr (λb, acc. Term{let = Let{bindings = [b], body = acc}}) body bindings
+
+## Rebuild a chain of TermLet/hydra_fix wrappers from SCC-sorted binding groups
+term rebuildMutualLets = λgroups, body. lists.foldr
+    (λgrp, acc. ifElse
+        (equal (lists.length grp) 1:int32)
+        Term{let = Let{bindings = grp, body = acc}}
+        (encodeMutualLetGroup grp acc))
+    body
+    groups
+
+## Topologically reorder let bindings and pair-encode mutually recursive groups
+term reorderLetBindings = λterm0.
+  let f := λrecurse, tm. case Term tm {
+        let _ = let flat := collectLetBindings tm in
+          let allBindings := first flat in
+          let innerBody := second flat in
+          let groups := processLetSCCs allBindings in
+          let groups2 := lists.map
+              (λgrp. lists.map
+                  (λb. Binding{
+                      name = Binding/name b,
+                      term = reorderLetBindings (Binding/term b),
+                      typeScheme = Binding/typeScheme b})
+                  grp)
+              groups in
+          rebuildMutualLets
+            groups2
+            (reorderLetBindings innerBody),
+        _ = recurse tm}
+  in rewriteTerm f term0
+
+## Replace field names in TermProject nodes using the given (typeName, rawFieldName) -> prefixedName map
+term rewriteTermFields = λfm, term0.
+  let rewrite := λrecurse, `term`. case Term `term` {
+        project p = let tname := Name/ (Projection/typeName p), rawFn := localNameRaw
+              (Name/ (Projection/fieldName p)), key := (tname, rawFn), newFname := optionals.withDefault
+              (Projection/fieldName p)
+              (optionals.map
+                (λs. wrap(Name){s})
+                (maps.lookup key fm))
+          in Term{
+            project = Projection{
+              typeName = Projection/typeName p,
+              fieldName = newFname}},
+        _ = recurse `term`}
+  in rewriteTerm rewrite term0
+
+## Escape a stripped local name against Rocq's stripped reserved-words set
+term sanitize = λs. escapeWithUnderscore rocqStrippedReservedWords s
+
+## Rewrite a Type, replacing offending record/union fields with TypeUnit and restoring forall binders
+term sanitizePositivity = λgroupNames, ty.
+  let extracted := extractTypeParams ty, params := first extracted, bodyTy := second extracted, sanitizeField := λf. ifElse
+        (fieldCausesPositivityIssue
+          groupNames
+          (FieldType/type f))
+        FieldType{
+          name = FieldType/name f,
+          type = Type{`unit`}}
+        f, sanitized := case Type bodyTy {
+      record fields = Type{
+        record = lists.map sanitizeField fields},
+      union fields = Type{
+        union = lists.map sanitizeField fields},
+      _ = bodyTy}
+  in lists.foldr
+    (λp, t. Type{forall = ForallType{parameter = wrap(Name){p}, body = t}})
+    sanitized
+    params
+
+## Group term definitions into SCC components with a cyclic/acyclic flag
+term sortTermDefsSCC = λdefs.
+  let localNames := sets.fromList (lists.map (λd. first d) defs), depsOf := λd. sets.toList (termRefs localNames (second d)), comps := topologicalSortNodes (λd. first d) depsOf defs
+  in lists.map
+    (λgrp. ifElse
+        (gte (lists.length grp) 2:int32)
+        (true, grp)
+        (optionals.withDefault
+          (false, grp)
+          (optionals.map
+            (λd.
+              let name := first d, deps := termRefs localNames (second d)
+              in (sets.member name deps, grp))
+            (lists.head grp))))
+    comps
+
+## Group type definitions into SCC components with a cyclic/acyclic flag
+term sortTypeDefsSCC = λdefs.
+  let localNames := sets.fromList (lists.map (λd. first d) defs), depsOf := λd. sets.toList (typeRefs localNames (second d)), comps := topologicalSortNodes (λd. first d) depsOf defs
+  in lists.map
+    (λgrp. ifElse
+        (gte (lists.length grp) 2:int32)
+        (true, grp)
+        (optionals.withDefault
+          (false, grp)
+          (optionals.map
+            (λd.
+              let name := first d, deps := typeRefs localNames (second d)
+              in (sets.member name deps, grp))
+            (lists.head grp))))
+    comps
+
+## Strip an outer hydra_fix lambda wrapper, substituting the inner self-reference for the binding name
+term stripHydraFix = λbName, tm. case Term tm {
+    application app = let fn := Application/function app, arg := Application/argument app
+      in case Term fn {
+        variable v = ifElse
+            (equal (Name/ v) "hydra_fix")
+            (case Term arg {
+              lambda lam = substituteVariable
+                  (Lambda/parameter lam)
+                  bName
+                  (Lambda/body lam),
+              _ = tm})
+            tm,
+        _ = tm},
+    _ = tm}
+
+## Return True if the innermost target of a (possibly nested) type application is a poly-converted local name
+term targetsPolyName = λpolyNames, tm. case Term tm {
+    variable v = sets.member (Name/ v) polyNames,
+    typeApplication ta = targetsPolyName polyNames (TypeApplicationTerm/body ta),
+    annotated at = targetsPolyName polyNames (AnnotatedTerm/body at),
+    _ = false}
+
+## Walk a Term and collect the local names it references, intersected with the given locally-defined names
+term termRefs = λlocals, tm. case Term tm {
+    annotated at = termRefs locals (AnnotatedTerm/body at),
+    application app = sets.union
+        (termRefs locals (Application/function app))
+        (termRefs locals (Application/argument app)),
+    cases cs = sets.union
+        (sets.unions
+          (lists.map
+            (λf. termRefs locals (CaseAlternative/handler f))
+            (CaseStatement/cases cs)))
+        (optionals.match
+          (CaseStatement/default cs)
+          sets.empty
+          (λd. termRefs locals d)),
+    either e = `either` (λl. termRefs locals l) (λr. termRefs locals r) e,
+    inject inj = termRefs locals (Field/term (Injection/field inj)),
+    lambda lam = termRefs locals (Lambda/body lam),
+    let lt = sets.union
+        (sets.unions
+          (lists.map (λb. termRefs locals (Binding/term b)) (Let/bindings lt)))
+        (termRefs locals (Let/body lt)),
+    list xs = sets.unions (lists.map (λel. termRefs locals el) xs),
+    optional mt = optionals.match mt sets.empty (λel. termRefs locals el),
+    pair p = sets.union (termRefs locals (first p)) (termRefs locals (second p)),
+    record r = sets.unions
+        (lists.map (λf. termRefs locals (Field/term f)) (Record/fields r)),
+    typeApplication ta = termRefs locals (TypeApplicationTerm/body ta),
+    typeLambda tl = termRefs locals (TypeLambda/body tl),
+    variable n = let local := localName (Name/ n)
+      in ifElse (sets.member local locals) (sets.singleton local) sets.empty,
+    wrap wt = termRefs locals (WrappedTerm/body wt),
+    _ = sets.empty}
+
+## Return True if the Type mentions any type variable whose local name is in the given set
+term typeContainsGroupRef = λgroupNames, ty. case Type ty {
+    annotated at = typeContainsGroupRef groupNames (AnnotatedType/body at),
+    application app = or
+        (typeContainsGroupRef
+          groupNames
+          (ApplicationType/function app))
+        (typeContainsGroupRef
+          groupNames
+          (ApplicationType/argument app)),
+    either et = or
+        (typeContainsGroupRef groupNames (EitherType/left et))
+        (typeContainsGroupRef groupNames (EitherType/right et)),
+    forall ft = typeContainsGroupRef groupNames (ForallType/body ft),
+    function ft = or
+        (typeContainsGroupRef groupNames (FunctionType/domain ft))
+        (typeContainsGroupRef
+          groupNames
+          (FunctionType/codomain ft)),
+    list t = typeContainsGroupRef groupNames t,
+    map mt = or
+        (typeContainsGroupRef groupNames (MapType/keys mt))
+        (typeContainsGroupRef groupNames (MapType/values mt)),
+    optional t = typeContainsGroupRef groupNames t,
+    pair pt = or
+        (typeContainsGroupRef groupNames (PairType/first pt))
+        (typeContainsGroupRef groupNames (PairType/second pt)),
+    set t = typeContainsGroupRef groupNames t,
+    variable n = sets.member (localName (Name/ n)) groupNames,
+    wrap wt = typeContainsGroupRef groupNames wt,
+    _ = false}
+
+## Walk a Type and collect the local names it references, intersected with the given locally-defined names
+term typeRefs = λlocals, ty. case Type ty {
+    annotated at = typeRefs locals (AnnotatedType/body at),
+    application app = sets.union
+        (typeRefs locals (ApplicationType/function app))
+        (typeRefs locals (ApplicationType/argument app)),
+    either et = sets.union
+        (typeRefs locals (EitherType/left et))
+        (typeRefs locals (EitherType/right et)),
+    forall ft = typeRefs locals (ForallType/body ft),
+    function ft = sets.union
+        (typeRefs locals (FunctionType/domain ft))
+        (typeRefs locals (FunctionType/codomain ft)),
+    list t = typeRefs locals t,
+    map mt = sets.union
+        (typeRefs locals (MapType/keys mt))
+        (typeRefs locals (MapType/values mt)),
+    optional t = typeRefs locals t,
+    pair pt = sets.union
+        (typeRefs locals (PairType/first pt))
+        (typeRefs locals (PairType/second pt)),
+    record fields = sets.unions
+        (lists.map (λf. typeRefs locals (FieldType/type f)) fields),
+    set t = typeRefs locals t,
+    union fields = sets.unions
+        (lists.map (λf. typeRefs locals (FieldType/type f)) fields),
+    variable n = let local := localName (Name/ n)
+      in ifElse (sets.member local locals) (sets.singleton local) sets.empty,
+    wrap wt = typeRefs locals wt,
+    _ = sets.empty}
+
+## Convert a Hydra Type to a placeholder Term for use as an explicit Rocq type argument. Rocq-builtin type constructors are marked with a `Rocq.` prefix so the encoder can emit them raw without going through sanitizeVar, which would clash with user-level lambda parameters of the same name (e.g. `list` -> `list_`).
+term typeToTerm = λty. case Type ty {
+    variable v = Term{variable = v},
+    list t = Term{
+      application = Application{
+        function = Term{variable = Name{"Rocq.list"}},
+        argument = typeToTerm t}},
+    optional t = Term{
+      application = Application{
+        function = Term{variable = Name{"Rocq.option"}},
+        argument = typeToTerm t}},
+    set t = Term{
+      application = Application{
+        function = Term{variable = Name{"Rocq.list"}},
+        argument = typeToTerm t}},
+    application at = Term{
+      application = Application{
+        function = typeToTerm (ApplicationType/function at),
+        argument = typeToTerm (ApplicationType/argument at)}},
+    function _ = Term{variable = Name{"Rocq.unit"}},
+    pair pt = Term{
+      application = Application{
+        function = Term{
+          application = Application{
+            function = Term{
+              variable = Name{"Rocq.prod"}},
+            argument = typeToTerm (PairType/first pt)}},
+        argument = typeToTerm (PairType/second pt)}},
+    map mt = Term{
+      application = Application{
+        function = Term{variable = Name{"Rocq.list"}},
+        argument = Term{
+          application = Application{
+            function = Term{
+              variable = Name{"Rocq.prod"}},
+            argument = typeToTerm (MapType/keys mt)}}}},
+    unit _ = Term{variable = Name{"Rocq.unit"}},
+    literal _ = Term{variable = Name{"Rocq.unit"}},
+    either et = Term{
+      application = Application{
+        function = Term{
+          application = Application{
+            function = Term{
+              variable = Name{"Rocq.sum"}},
+            argument = typeToTerm (EitherType/left et)}},
+        argument = typeToTerm (EitherType/right et)}},
+    record _ = Term{variable = Name{"Rocq.unit"}},
+    union _ = Term{variable = Name{"Rocq.unit"}},
+    wrap wt = typeToTerm wt,
+    annotated at = typeToTerm (AnnotatedType/body at),
+    forall ft = typeToTerm (ForallType/body ft),
+    void _ = Term{variable = Name{"Rocq.Empty_set"}},
+    _ = Term{variable = Name{"Rocq.unit"}}}

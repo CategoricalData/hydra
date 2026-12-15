@@ -1,0 +1,827 @@
+# hydra-syntax: 2
+## Rocq code generation driver — pre-passes, sentence producers, and per-module pipeline
+module hydra.rocq.generate
+
+import hydra.core.formatting
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.math
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.packaging as packaging
+import hydra.core.scoping
+import hydra.core.serialization
+import hydra.rocq.coder
+import hydra.rocq.environment
+import hydra.rocq.serde
+import hydra.rocq.syntax as syntax
+import hydra.rocq.utils
+
+## Render an axiom-only Rocq module: imports + dependency imports + Axiom declarations
+term buildAxiomOnlyContent = λenv, desc, nsStr, typeDefs, termDefs, `mod_`.
+  let typeOfType := model.Type{
+    variable = model.Name{"Type"}} in
+  let typeAxioms := lists.map
+      (λnt. encodeAxiomDefinitionPair
+          env
+          (first nt, typeOfType))
+      typeDefs in
+  let termAxioms := optionals.givens
+      (lists.map
+        (λtd.
+          let name := first td in
+          let tvars := first (second (second td)) in
+          let mty := second (second (second td)) in
+          optionals.match
+            mty
+            none
+            (λschemeTy.
+              let wrapped := lists.foldr
+                  (λv, t. model.Type{
+                      forall = model.ForallType{
+                        parameter = v,
+                        body = t}})
+                  schemeTy
+                  tvars
+              in given (encodeAxiomDefinitionPair
+                env
+                (name, wrapped))))
+        termDefs) in
+  let deps := moduleDependencyNames `mod_` in
+  let depSentences := dependencyImports deps in
+  let allSentences := lists.cons
+      standardImports
+      (lists.concat2
+        depSentences
+        (lists.concat2 typeAxioms termAxioms)) in
+  let `doc_` := syntax.Document{
+    sentences = allSentences} in
+  let body := printExpr
+      (parenthesize (documentToExpr `doc_`)) in
+  strings.concat [desc, body, "\n"]
+
+## Assemble the full (non-axiom) Rocq source for a module
+term buildFullModule = λenv, fieldMap, `mod_`, nsStr, path, desc, typeDefs, termDefs.
+  let termDefsForSort := lists.map
+      (λtd. (first td, first (second td)))
+      termDefs in
+  let termDefMap := maps.fromList
+      (lists.map
+        (λtd. (first td, second td))
+        termDefs) in
+  let termGroups := sortTermDefsSCC termDefsForSort in
+  let termGroups2 := lists.map
+      (λcg.
+        let cyc := first cg in
+        let grp := second cg in
+        let enriched := optionals.givens
+            (lists.map
+              (λnt.
+                let nm := first nt in
+                let t := second nt in
+                optionals.map
+                  (λrec.
+                    let body2 := normalizeInnerTypeLambdas
+                        (rewriteTermFields fieldMap t) in
+                    let rest := second rec in
+                    let vs := first rest in
+                    let mty := second rest in
+                    (nm, (body2, (vs, mty))))
+                  (maps.lookup nm termDefMap))
+              grp) in
+        (cyc, enriched))
+      termGroups in
+  let typeGroups := sortTypeDefsSCC typeDefs in
+  let typeSentences := lists.concat
+      (lists.map
+        (λg. generateTypeGroup env g)
+        typeGroups) in
+  let termRenderedParts := lists.concat
+      (lists.map
+        (λcg.
+          let cyc := first cg in
+          let grp := second cg in
+          ifElse
+            cyc
+            [encodeMutualGroupText env grp]
+            (lists.map
+              (λtd.
+                let sentences := encodeTermGroupSingleton env td in
+                let nm := first td in
+                let body := first (second td) in
+                let tv := first (second (second td)) in
+                let schemeVarNames := sets.fromList
+                    (lists.map (λn. model.Name/ n) tv) in
+                let body2 := reorderLetBindings
+                    (eraseUnboundTypeVarDomains
+                      schemeVarNames
+                      body) in
+                let binders := mkTypeBinders body2 tv in
+                let allTypeVarNames := first binders in
+                let rendered := renderSentences sentences in
+                let argsLine := ifElse
+                    (lists.isEmpty allTypeVarNames)
+                    ""
+                    (strings.concat
+                      ["\nArguments ", nm, " ", strings.join " " (lists.map (λv. strings.concat ["{", v, "}"]) allTypeVarNames), "."]) in
+                strings.concat
+                  [rendered, argsLine, "\n"])
+              grp))
+        termGroups2) in
+  let allQualifiedNamesFromTypes := sets.unions
+      (lists.map
+        (λnt. collectQualifiedNamesInType (second nt))
+        typeDefs) in
+  let allQualifiedNamesFromTerms := sets.unions
+      (lists.map
+        (λtd. collectQualifiedNamesInTerm
+            (first (second td)))
+        termDefs) in
+  let allQualifiedNamesFromTermTypes := sets.unions
+      (optionals.givens
+        (lists.map
+          (λtd.
+            let mty := second (second (second td))
+            in optionals.map
+              (λty.
+                let ep := extractTypeParams ty, bodyTy := second ep
+                in collectQualifiedNamesInType bodyTy)
+              mty)
+          termDefs)) in
+  let allQualifiedNames := sets.union
+      allQualifiedNamesFromTypes
+      (sets.union
+        allQualifiedNamesFromTerms
+        allQualifiedNamesFromTermTypes) in
+  let nsSet := sets.fromList
+      (lists.map
+        (λq. extractQualifiedNamespace q)
+        (sets.toList allQualifiedNames)) in
+  let strStartsWith := λpref, s. and
+        (gte
+          (strings.length s)
+          (strings.length pref))
+        (equal
+          (strings.fromList
+            (lists.take
+              (strings.length pref)
+              (strings.toList s)))
+          pref) in
+  let hasStrictSuffix := λnsC, otherList. optionals.isGiven
+        (lists.find
+          (λother. and
+              (not (equal other nsC))
+              (strStartsWith
+                (strings.concat [nsC, "."])
+                other))
+          otherList) in
+  let declaredDeps := lists.map
+      (λdep. packaging.ModuleName/
+          (packaging.ModuleDependency/module dep))
+      (packaging.Module/dependencies `mod_`) in
+  let referencedNs := lists.distinct
+      (lists.filter
+        (λnsC. and
+            (not (equal nsC nsStr))
+            (and
+              (or
+                (strStartsWith "hydra." nsC)
+                (lists.member nsC declaredDeps))
+              (not
+                (hasStrictSuffix nsC (sets.toList nsSet)))))
+        (sets.toList nsSet)) in
+  let depSentences := dependencyImports referencedNs in
+  let importText := renderRequireImports depSentences in
+  let typeSentencesText := renderSentences typeSentences in
+  let allTermText := strings.concat termRenderedParts in
+  let typeArgsDecls := generateArgumentsDecls typeDefs in
+  let content := strings.concat
+      [desc, importText, "\n", typeSentencesText, "\n", allTermText, typeArgsDecls, "\n"] in
+  maps.fromList [(path, content)]
+
+## Emit a Require Import sentence for the given dependency namespaces; empty list yields no sentence
+term dependencyImports = λdeps. ifElse
+    (lists.isEmpty deps)
+    []
+    [
+      syntax.Sentence{
+        comment = given syntax.Comment{"Module dependencies"},
+        content = syntax.SentenceContent{
+          requireImport = syntax.RequireImport{
+            require = true,
+            qualification = given syntax.ImportQualification{
+                `import`},
+            modules = lists.map (λd. rocqQualid d) deps}}}]
+
+## Render a mutually recursive term group as a hydra_fix bundle plus projection Definitions
+term encodeMutualGroupText = λenv, group.
+  let groupSchemeVars := sets.fromList
+      (lists.concat
+        (lists.map
+          (λtd.
+            let rest1 := second td in
+            let rest2 := second rest1 in
+            let tv := first rest2 in
+            lists.map (λn. model.Name/ n) tv)
+          group)) in
+  let funInfos := lists.map
+      (λtd.
+        let name := first td in
+        let rest1 := second td in
+        let body := first rest1 in
+        let rest2 := second rest1 in
+        let mType := second rest2 in
+        let body2 := reorderLetBindings
+            (eraseUnboundTypeVarDomains
+              groupSchemeVars
+              body) in
+        let rocqBody := encodeTerm env body2 in
+        let bodyText := printExpr
+            (parenthesize (termToExpr rocqBody)) in
+        let typeText := optionals.match
+            mType
+            "_"
+            (λty.
+              let ep := extractTypeParams ty in
+              let bodyTy := second ep in
+              printExpr
+                (parenthesize
+                  (typeToExpr
+                    syntax.Type{encodeType env bodyTy}))) in
+        (name, (typeText, bodyText)))
+      group in
+  let allTypeVarNames := lists.distinct
+      (lists.concat
+        (lists.map
+          (λtd.
+            let rest1 := second td in
+            let b := first rest1 in
+            let rest2 := second rest1 in
+            let tv := first rest2 in
+            let binders := mkTypeBinders b tv in
+            first binders)
+          group)) in
+  let names := lists.map (λfi. first fi) funInfos in
+  let bundleName := strings.concat
+      [strings.join "_" (lists.take 2:int32 names), "_bundle"] in
+  let n := lists.length funInfos in
+  let types := lists.map (λfi. first (second fi)) funInfos in
+  let productType := makeProdType types in
+  let projExprs := makeProjectionExprs n "bundle_" in
+  let letParts := lists.map
+      (λnp.
+        let nm := first (first np), proj := second np
+        in strings.concat [nm, " := ", proj])
+      (lists.zip funInfos projExprs) in
+  let letBlock := ifElse
+      (lists.isEmpty letParts)
+      ""
+      (strings.concat
+        ["let ", strings.join " in\n    let " letParts, " in\n    "]) in
+  let bodies := lists.map (λfi. second (second fi)) funInfos in
+  let prodVal := makeProdVal bodies in
+  let typBindText := ifElse
+      (lists.isEmpty allTypeVarNames)
+      ""
+      (strings.concat
+        [" ", strings.join " " (lists.map (λv. strings.concat ["(", v, " : Type)"]) allTypeVarNames)]) in
+  let bundleArgsLine := implicitArgsLine bundleName allTypeVarNames in
+  let bundleDef := strings.concat
+      [
+        "Definition ",
+        bundleName,
+        typBindText,
+        " :=\n  hydra_fix (fun (bundle_ : ",
+        productType,
+        ") =>\n    ",
+        letBlock,
+        prodVal,
+        ").\n",
+        bundleArgsLine] in
+  let indexed := lists.zip (range 0:int32 n) funInfos in
+  let projDefs := strings.concat
+      (lists.map
+        (λiFi.
+          let i := first iFi in
+          let fi := second iFi in
+          let nm := first fi in
+          let t := first (second fi) in
+          let projText0 := optionals.withDefault
+              ""
+              (maps.lookup
+                i
+                (maps.fromList
+                  (lists.zip (range 0:int32 n) projExprs))) in
+          let projText := replaceBundle projText0 bundleName in
+          let argsDef := implicitArgsLine nm allTypeVarNames in
+          strings.concat
+            ["Definition ", nm, typBindText, " : ", t, " :=\n  ", projText, ".\n", argsDef])
+        indexed) in
+  strings.concat [bundleDef, "\n", projDefs]
+
+## Encode a non-cyclic term definition as a Rocq Definition sentence
+term encodeTermGroupSingleton = λenv, td.
+  let name := first td in
+  let rest1 := second td in
+  let body := first rest1 in
+  let rest2 := second rest1 in
+  let typeVars := first rest2 in
+  let mType := second rest2 in
+  let schemeVarNames := sets.fromList (lists.map (λn. model.Name/ n) typeVars) in
+  let body2 := reorderLetBindings
+      (eraseUnboundTypeVarDomains schemeVarNames body) in
+  let rocqBody := encodeTerm env body2 in
+  let binders := mkTypeBinders body2 typeVars in
+  let typeBinders := second binders in
+  let returnType := optionals.match
+      mType
+      none
+      (λty.
+        let ep := extractTypeParams ty in
+        let bodyTy := second ep in
+        given syntax.Type{encodeType env bodyTy}) in
+  [
+    syntax.Sentence{
+      content = syntax.SentenceContent{
+        definition = syntax.Definition{
+          name = rocqIdent name,
+          binders = typeBinders,
+          type = returnType,
+          body = rocqBody}}}]
+
+## Produce Arguments {p} declarations for every parameterized type's constructor and field accessors
+term generateArgumentsDecls = λtypeDefs.
+  let implicitAll := λparams. strings.join
+        " "
+        (lists.map
+          (λp. strings.concat ["{", p, "}"])
+          params) in
+  let linesFor := λtriple.
+      let name := first triple in
+      let params := first (second triple) in
+      let bodyTy := second (second triple) in
+      let impAll := implicitAll params in
+      case model.Type bodyTy {
+        union fields = lists.map
+            (λft. strings.concat
+                ["Arguments ", name, "_", capitalize (model.Name/ (model.FieldType/name ft)), " ", impAll, "."])
+            fields,
+        record fields = ifElse
+            (lists.isEmpty fields)
+            []
+            (let constrLine := strings.concat
+                ["Arguments Build_", name, " ", impAll, "."], fieldLines := lists.map
+                (λft. strings.concat
+                    ["Arguments ", decapitalize name, "_", sanitize (localName (model.Name/ (model.FieldType/name ft))), " ", impAll, "."])
+                fields
+            in lists.cons constrLine fieldLines),
+        _ = []} in
+  let triples := optionals.givens
+      (lists.map
+        (λnt.
+          let name := first nt in
+          let ty := second nt in
+          let ep := extractTypeParams ty in
+          let params := first ep in
+          let bodyTy := second ep in
+          ifElse
+            (lists.isEmpty params)
+            none
+            (given (name, (params, bodyTy))))
+        typeDefs) in
+  let allLines := lists.concat (lists.map linesFor triples) in
+  ifElse
+    (lists.isEmpty allLines)
+    ""
+    (strings.concat ["\n", strings.join "\n" allLines, "\n"])
+
+## Emit Rocq sentences for a type-definition SCC group, handling mutual recursion and positivity
+term generateTypeGroup = λenv, group.
+  let cyclic := first group in
+  let defs := second group in
+  ifElse
+    (and (not cyclic) (equal (lists.length defs) 1:int32))
+    (optionals.withDefault
+      []
+      (optionals.map
+        (λd. generateTypeSentence env (first d) (second d))
+        (lists.head defs)))
+    (let groupNames := sets.fromList (lists.map (λd. first d) defs), hasPositivity := hasPositivityIssue groupNames defs, sanitizedGroup := ifElse
+        hasPositivity
+        (lists.map
+          (λd. (first d, sanitizePositivity groupNames (second d)))
+          defs)
+        defs, bodies := lists.concat
+        (lists.map
+          (λd. makeInductiveBody env (first d) (second d))
+          sanitizedGroup), accessors := lists.concat
+        (lists.map (λd. makeAccessorDefs d) sanitizedGroup), inductiveSent := ifElse
+        (lists.isEmpty bodies)
+        []
+        [
+          syntax.Sentence{
+            content = syntax.SentenceContent{
+              inductive = syntax.InductiveDefinition{
+                coinductive = false,
+                bodies = bodies}}}]
+    in lists.concat2 inductiveSent accessors)
+
+## Generate the Rocq sentence(s) for a non-cyclic type definition
+term generateTypeSentence = λenv, name, ty.
+  let extracted := extractTypeParams ty in
+  let params := first extracted in
+  let bodyTy := second extracted in
+  let paramBinders := lists.map
+      (λp. syntax.Binder{
+          type = syntax.TypeBinders{
+            names = [rocqName p],
+            type = syntax.Type{rocqTermQualid "Type"}}})
+      params in
+  let mkDef := λn, binders, body. syntax.Sentence{
+        content = syntax.SentenceContent{
+          definition = syntax.Definition{
+            name = rocqIdent n,
+            binders = binders,
+            type = given syntax.Type{rocqTermQualid "Type"},
+            body = body}}} in
+  case model.Type bodyTy {
+    union fields = let body := syntax.InductiveBody{
+        name = rocqIdent name,
+        binders = paramBinders,
+        type = given syntax.Type{rocqTermQualid "Type"},
+        constructors = lists.map
+            (λft. makeConstructor env name params ft)
+            fields}, indDef := syntax.InductiveDefinition{
+        coinductive = false,
+        bodies = [body]}
+      in [syntax.Sentence{content = syntax.SentenceContent{inductive = indDef}}],
+    record fields = ifElse
+        (lists.isEmpty fields)
+        [mkDef name paramBinders (rocqTermQualid "unit")]
+        [
+          syntax.Sentence{
+            content = syntax.SentenceContent{
+              record = syntax.RecordDefinition{
+                name = rocqIdent name,
+                binders = paramBinders,
+                sort = given syntax.Sort{`type`},
+                body = syntax.RecordBody{
+                  constructor = given (rocqIdent
+                      (strings.concat ["Build_", name])),
+                  fields = lists.map
+                      (λft.
+                        let fn := sanitize
+                            (localName
+                              (model.Name/ (model.FieldType/name ft))), prefixedFn := strings.concat
+                            [decapitalize name, "_", fn], ftRocq := encodeType env (model.FieldType/type ft)
+                        in syntax.RecordField{
+                          name = rocqIdent prefixedFn,
+                          type = wrap(syntax.Type){ftRocq}})
+                      fields}}}}],
+    _ = [mkDef name paramBinders (encodeType env bodyTy)]}
+
+## Collect local names that occur in more than one module's type or term definitions
+term globalAmbiguousNames = λmodules.
+  let allNames := lists.concat
+      (lists.map
+        (λm.
+          let nsStr := packaging.ModuleName/ (packaging.Module/name m), fromDef := λ`def_`. case packaging.Definition `def_` {
+                type td = given (localName (model.Name/ (packaging.TypeDefinition/name td)), nsStr),
+                term td = given (localName (model.Name/ (packaging.TermDefinition/name td)), nsStr),
+                _ = none}
+          in optionals.givens
+            (lists.map fromDef (packaging.Module/definitions m)))
+        modules), nameToNs := lists.foldl
+      (λacc, np.
+        let n := first np in
+        let nsVal := second np in
+        let existing := optionals.withDefault
+            sets.empty
+            (maps.lookup n acc) in
+        maps.insert n (sets.insert nsVal existing) acc)
+      maps.empty
+      allNames
+  in sets.fromList
+    (optionals.givens
+      (lists.map
+        (λentry. ifElse
+            (gte (lists.length (sets.toList (second entry))) 2:int32)
+            (given (first entry))
+            none)
+        (maps.toList nameToNs)))
+
+## Collect all type definitions from every module and run buildConstructorCounts over them
+term globalConstructorCounts = λmodules.
+  let allTypeDefs := lists.concat
+      (lists.map
+        (λm. optionals.givens
+            (lists.map
+              (λ`def_`. case packaging.Definition `def_` {
+                  type td = given (localName (model.Name/ (packaging.TypeDefinition/name td)), model.TypeScheme/body (packaging.TypeDefinition/body td)),
+                  _ = none})
+              (packaging.Module/definitions m)))
+        modules)
+  in buildConstructorCounts allTypeDefs
+
+## Delegate to RocqUtils.buildFieldMapping across all supplied modules
+term globalFieldMapping = λmodules. buildFieldMapping modules
+
+## Collect sanitized accessor names by SCC-sorting every module's type defs and folding collectSanitizedAccessors
+term globalSanitizedAccessors = λmodules.
+  let allTypeGroups := lists.concat
+      (lists.map
+        (λm.
+          let typeDefs := optionals.givens
+              (lists.map
+                (λ`def_`. case packaging.Definition `def_` {
+                    type td = given (localName (model.Name/ (packaging.TypeDefinition/name td)), model.TypeScheme/body (packaging.TypeDefinition/body td)),
+                    _ = none})
+                (packaging.Module/definitions m))
+          in sortTypeDefsSCC typeDefs)
+        modules)
+  in collectSanitizedAccessors allTypeGroups
+
+## Emit an Arguments line marking every type parameter of a definition as implicit
+term implicitArgsLine = λname, typeVarNames. ifElse
+    (lists.isEmpty typeVarNames)
+    ""
+    (strings.concat
+      ["Arguments ", name, " ", strings.join " " (lists.map (λv. strings.concat ["{", v, "}"]) typeVarNames), ".\n"])
+
+## Build one Definition per record field, pattern-matching on Build_T
+term makeAccessorDefs = λnt.
+  let name := first nt in
+  let ty := second nt in
+  let extracted := extractTypeParams ty in
+  let bodyTy := second extracted in
+  case model.Type bodyTy {
+    record fields = ifElse
+        (lists.isEmpty fields)
+        []
+        (let nFields := lists.length fields, fieldVars := lists.map
+            (λi. strings.concat ["f", printInt32 i])
+            (range 0:int32 nFields), constrPat := `syntax.Pattern10_Qualid`{
+          qualid = rocqQualid
+              (strings.concat ["Build_", name]),
+          patterns = lists.map
+              (λv. syntax.Pattern1{
+                  pattern = syntax.Pattern0{
+                    qualid = rocqQualid v}})
+              fieldVars}, indexed := lists.zip (range 0:int32 nFields) fields
+        in lists.map
+          (λift. makeOneAccessor name constrPat fieldVars (first ift) (second ift))
+          indexed),
+    _ = []}
+
+## Build a Rocq Constructor from a union field (prepended with the type name and capitalized field name)
+term makeConstructor = λenv, typeName, params, ft.
+  let fn := model.Name/ (model.FieldType/name ft) in
+  let constrName := strings.concat [typeName, "_", capitalize fn] in
+  let fieldTy := model.FieldType/type ft in
+  let argType := encodeType env fieldTy in
+  let returnType := makeReturnType typeName params in
+  syntax.Constructor{
+    name = rocqIdent constrName,
+    binders = [],
+    type = given syntax.Type{rocqArrow argType returnType}}
+
+## Build an Inductive body for a union or record type in a mutual group
+term makeInductiveBody = λenv, name, ty.
+  let extracted := extractTypeParams ty in
+  let params := first extracted in
+  let bodyTy := second extracted in
+  let paramBinders := lists.map
+      (λp. syntax.Binder{
+          type = syntax.TypeBinders{
+            names = [rocqName p],
+            type = syntax.Type{rocqTermQualid "Type"}}})
+      params in
+  case model.Type bodyTy {
+    union fields = [
+      syntax.InductiveBody{
+        name = rocqIdent name,
+        binders = paramBinders,
+        type = given syntax.Type{rocqTermQualid "Type"},
+        constructors = lists.map (λft. makeConstructor env name params ft) fields}],
+    record fields = ifElse
+        (lists.isEmpty fields)
+        [
+          syntax.InductiveBody{
+            name = rocqIdent name,
+            binders = paramBinders,
+            type = given syntax.Type{rocqTermQualid "Type"},
+            constructors = [
+              syntax.Constructor{
+                name = rocqIdent (strings.concat ["Build_", name]),
+                binders = [],
+                type = given syntax.Type{makeReturnType name params}}]}]
+        (let constrType := lists.foldr
+            (λft, acc. rocqArrow
+                (encodeType env (model.FieldType/type ft))
+                acc)
+            (makeReturnType name params)
+            fields
+        in [
+          syntax.InductiveBody{
+            name = rocqIdent name,
+            binders = paramBinders,
+            type = given syntax.Type{rocqTermQualid "Type"},
+            constructors = [
+              syntax.Constructor{
+                name = rocqIdent (strings.concat ["Build_", name]),
+                binders = [],
+                type = given wrap(syntax.Type){constrType}}]}]),
+    _ = []}
+
+## Emit a Definition for a record field accessor, keyed by the Build_T pattern
+term makeOneAccessor = λtypeName, constrPat, fieldVars, idx, ft.
+  let fn := sanitize
+      (localName
+        (model.Name/ (model.FieldType/name ft))) in
+  let prefixedFn := strings.concat
+      [decapitalize typeName, "_", fn] in
+  let returnExpr := rocqTermQualid
+      (optionals.withDefault
+        ""
+        (maps.lookup
+          idx
+          (maps.fromList
+            (lists.zip
+              (range 0:int32 (lists.length fieldVars))
+              fieldVars)))) in
+  let matchExpr := syntax.Term{
+    term100 = syntax.Term100{
+      term10 = syntax.Term10{
+        oneTerm = syntax.OneTerm{
+          term1 = syntax.Term1{
+            term0 = syntax.Term0{
+              match = syntax.Match{
+                caseItems = [
+                  syntax.CaseItem{
+                    term = syntax.Term100{
+                      term10 = syntax.Term10{
+                        oneTerm = syntax.OneTerm{
+                          explicit = syntax.QualidAnnotated{
+                            qualid = rocqQualid "r_"}}}}}],
+                pipe = false,
+                equations = [syntax.Equation{pattern = [[syntax.Pattern{pattern = syntax.Pattern10{qualiid = constrPat}}]], term = returnExpr}]}}}}}}} in
+  syntax.Sentence{
+    content = syntax.SentenceContent{
+      definition = syntax.Definition{
+        name = rocqIdent prefixedFn,
+        binders = [syntax.Binder{type = syntax.TypeBinders{names = [rocqName "r_"], type = syntax.Type{rocqTermQualid typeName}}}],
+        body = matchExpr}}}
+
+## Emit nested `prod (T1) (prod ...)` textual type expression
+term makeProdType = λts. optionals.withDefault
+    "unit"
+    (optionals.map
+      (λp. ifElse
+          (equal (lists.length ts) 1:int32)
+          (first p)
+          (strings.concat ["prod (", first p, ") (", makeProdType (second p), ")"]))
+      (lists.uncons ts))
+
+## Emit a nested `(pair (b1) (...))` textual value expression
+term makeProdVal = λbs. optionals.withDefault
+    "tt"
+    (optionals.map
+      (λp. ifElse
+          (equal (lists.length bs) 1:int32)
+          (first p)
+          (strings.concat ["(pair (", first p, ") (", makeProdVal (second p), "))"]))
+      (lists.uncons bs))
+
+## Emit the n projection expressions extracting each member of a nested pair bundle
+term makeProjectionExprs = λn, bvar.
+  let snds := λk, v. ifElse
+        (equal k 0:int32)
+        v
+        (snds (sub k 1:int32) (strings.concat ["(snd ", v, ")"])) in
+  let mkProj := λi, total, v. ifElse
+        (equal i 0:int32)
+        (strings.concat ["(fst ", v, ")"])
+        (ifElse
+          (equal i (sub total 1:int32))
+          (snds i v)
+          (strings.concat ["(fst ", snds i v, ")"])) in
+  ifElse
+    (lte n 0:int32)
+    []
+    (ifElse
+      (equal n 1:int32)
+      [bvar]
+      (lists.map (λi. mkProj i n bvar) (range 0:int32 n)))
+
+## Return-type Rocq term: `TypeName` or `TypeName p1 p2 ...`
+term makeReturnType = λtypeName, params. ifElse
+    (lists.isEmpty params)
+    (rocqTermQualid typeName)
+    (rocqTermApp
+      (rocqTermQualid typeName)
+      (lists.map (λp. rocqTermQualid p) params))
+
+## Build a Rocq `(p : Type)` binder for a type parameter
+term makeTypeBinder = λp. syntax.Binder{
+    type = syntax.TypeBinders{
+      names = [rocqName p],
+      type = syntax.Type{rocqTermQualid "Type"}}}
+
+## Collect type-variable names and the Rocq binders needed for a term definition
+term mkTypeBinders = λbody, typeVars.
+  let schemeVarNames := sets.fromList (lists.map (λn. model.Name/ n) typeVars) in
+  let innerTypeVars := ifElse
+      (lists.isEmpty typeVars)
+      sets.empty
+      (collectFreeTypeVars body) in
+  let explicit := lists.map (λn. model.Name/ n) typeVars in
+  let extras := lists.filter
+      (λnm. not (sets.member nm schemeVarNames))
+      (sets.toList innerTypeVars) in
+  let allTypeVarNames := lists.distinct (lists.concat2 explicit extras) in
+  let binders := lists.map (λv. makeTypeBinder v) allTypeVarNames in
+  (allTypeVarNames, binders)
+
+## Top-level driver: dispatch a module to either full-emission or axiom-only emission, producing (path, content) pairs
+term moduleToRocq = λfieldMap, constrCounts, ambiguousNames, globalSanitizedAcc, `mod_`, defs.
+  let nsStr := packaging.ModuleName/
+      (packaging.Module/name `mod_`) in
+  let path := namespaceToPath nsStr in
+  let desc := optionals.match
+      (optionals.bind
+        (packaging.Module/metadata `mod_`)
+        (λem. packaging.EntityMetadata/description em))
+      ""
+      (λd. strings.concat ["(* ", d, " *)\n\n"]) in
+  let axiomOnlyModules := ["hydra.core.hoisting", "hydra.core.inference"] in
+  let isAxiomOnly := lists.member nsStr axiomOnlyModules in
+  let typeDefs := optionals.givens
+      (lists.map
+        (λ`def_`. case packaging.Definition `def_` {
+            type td = given (localName (model.Name/ (packaging.TypeDefinition/name td)), model.TypeScheme/body (packaging.TypeDefinition/body td)),
+            _ = none})
+        defs) in
+  let termDefs := optionals.givens
+      (lists.map
+        (λ`def_`. case packaging.Definition `def_` {
+            term td = let msig := packaging.TermDefinition/signature td in
+              let mts := optionals.map
+                  termSignatureToTypeScheme
+                  msig in
+              let vs := optionals.match
+                  mts
+                  []
+                  (λts. model.TypeScheme/variables ts) in
+              let mty := optionals.map
+                  (λts. model.TypeScheme/body ts)
+                  mts in
+              given (localName (model.Name/ (packaging.TermDefinition/name td)), (packaging.TermDefinition/body td, (vs, mty))),
+            _ = none})
+        defs) in
+  let localDefNames := sets.fromList
+      (lists.concat2
+        (lists.map (λnt. first nt) typeDefs)
+        (lists.map (λtd. first td) termDefs)) in
+  let moduleAmbig := sets.union ambiguousNames localDefNames in
+  let env := RocqEnvironment{
+    currentNamespace = nsStr,
+    constructorCounts = constrCounts,
+    ambiguousNames = moduleAmbig,
+    sanitizedAccessors = globalSanitizedAcc} in
+  ifElse
+    isAxiomOnly
+    (maps.fromList
+      [(path, buildAxiomOnlyContent env desc nsStr typeDefs termDefs `mod_`)])
+    (buildFullModule
+      env
+      fieldMap
+      `mod_`
+      nsStr
+      path
+      desc
+      typeDefs
+      termDefs)
+
+## Convert a Hydra namespace string (e.g. hydra.core.print.model) into a relative .v file path
+term namespaceToPath = λns.
+  let parts := strings.splitOn "." ns, dirParts := optionals.withDefault [] (lists.init parts), fileName := strings.concat [optionals.withDefault ns (lists.last parts), ".v"]
+  in ifElse
+    (lists.isEmpty dirParts)
+    fileName
+    (strings.concat [strings.join "/" dirParts, "/", fileName])
+
+## Pretty-print the standard-imports sentence followed by additional dependency imports
+term renderRequireImports = λdepSentences. renderSentences (lists.cons standardImports depSentences)
+
+## Pretty-print a Document containing the given Rocq sentences
+term renderSentences = λsentences. printExpr (parenthesize (documentToExpr syntax.Document{sentences = sentences}))
+
+## Replace literal `bundle_` with the given replacement string
+term replaceBundle = λs, bname. strings.join bname (strings.splitOn "bundle_" s)

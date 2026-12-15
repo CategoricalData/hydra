@@ -1,0 +1,343 @@
+# hydra-syntax: 2
+## Rocq serializer: converts Rocq AST to concrete Rocq source code
+module hydra.rocq.serde
+
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.optionals
+import hydra.core.lib.strings as strings
+import hydra.core.serialization
+import hydra.rocq.syntax
+
+## Serialize a Rocq application
+term applicationToExpr = λapp. case Application app {
+    normal na = spaceSep
+        [
+          term1ToExpr (NormalApplication/lhs na),
+          spaceSep
+            (lists.map
+              (λa. case Arg a {
+                  ident ia = spaceSep
+                      [parens (spaceSep [identToExpr (IdentArg/ident ia), cst ":=", termToExpr (IdentArg/term ia)])],
+                  natural na2 = let v := Natural/ (NaturalArg/natural na2) in cst (printBigint v),
+                  term t1 = term1ToExpr t1})
+              (NormalApplication/rhs na))],
+    annotated aa = spaceSep
+        [cst "@", qualidToExpr (QualidAnnotated/qualid (AnnotatedApplication/annot aa))]}
+
+## Serialize an Axiom declaration: Axiom name : type
+term axiomDeclarationToExpr = λa. suffix
+    "."
+    (spaceSep
+      [cst "Axiom", identToExpr (AxiomDeclaration/name a), cst ":", typeToExpr (AxiomDeclaration/type a)])
+
+## Serialize a Rocq binder
+term binderToExpr = λb. case Binder b {
+    name n = match (Name/ n) (cst "_") (λi. identToExpr i),
+    type tb = let names := lists.map
+          (λn. match (Name/ n) (cst "_") (λi. identToExpr i))
+          (TypeBinders/names tb), ty := typeToExpr (TypeBinders/type tb)
+      in parens (spaceSep [spaceSep names, cst ":", ty]),
+    term lb = let name := match (Name/ (LetBinder/name lb)) (cst "_") (λi. identToExpr i), ty := match (LetBinder/type lb) [] (λt. [cst ":", typeToExpr t]), body := termToExpr (LetBinder/term lb)
+      in parens (spaceSep (lists.concat [[name], ty, [cst ":=", body]])),
+    implicit ib = case ImplicitBinders ib {
+        maximallyInserted tb = let names := lists.map
+              (λn. match
+                  (Name/ n)
+                  (cst "_")
+                  (λi. identToExpr i))
+              (TypeBinders/names tb), ty := typeToExpr (TypeBinders/type tb)
+          in brackets
+            curlyBraces
+            inlineStyle
+            (spaceSep [spaceSep names, cst ":", ty]),
+        nonMaximallyInserted tb = let names := lists.map
+              (λn. match
+                  (Name/ n)
+                  (cst "_")
+                  (λi. identToExpr i))
+              (TypeBinders/names tb), ty := typeToExpr (TypeBinders/type tb)
+          in brackets
+            squareBrackets
+            inlineStyle
+            (spaceSep [spaceSep names, cst ":", ty])},
+    generalizing gb = case GeneralizingBinder gb {
+        explicit tc = parens (termToExpr (TypeclassConstraint/term tc)),
+        implicitMaximallyInserted tc = brackets
+            curlyBraces
+            inlineStyle
+            (termToExpr (TypeclassConstraint/term tc)),
+        implicitNonMaximallyInserted tc = brackets
+            squareBrackets
+            inlineStyle
+            (termToExpr (TypeclassConstraint/term tc))},
+    pattern p = cst "_"}
+
+## Serialize a Rocq comment
+term commentToExpr = λc. cst (strings.concat ["(* ", Comment/ c, " *)"])
+
+## Serialize a constructor of an Inductive definition
+term constructorToExpr = λc.
+  let name := identToExpr (Constructor/name c), binders := lists.map (λb. binderToExpr b) (Constructor/binders c), ty := match (Constructor/type c) [] (λt. [cst ":", typeToExpr t])
+  in spaceSep (lists.concat [[cst "|", name], binders, ty])
+
+## Serialize a Rocq Definition command
+term definitionToExpr = λd.
+  let locPart := match (Definition/locality d) [] (λl. [localityToExpr l]), name := identToExpr (Definition/name d), binders := lists.map (λb. binderToExpr b) (Definition/binders d), ty := match (Definition/type d) [] (λt. [cst ":", typeToExpr t]), body := termToExpr (Definition/body d)
+  in suffix
+    "."
+    (spaceSep (lists.concat [locPart, [cst "Definition", name], binders, ty, [cst ":=", body]]))
+
+## Serialize a complete Rocq .v file
+term documentToExpr = λdoc. doubleNewlineSep (lists.map (λs. sentenceToExpr s) (Document/sentences doc))
+
+## Serialize a Rocq Fixpoint command
+term fixpointDefinitionToExpr = λfd.
+  let locPart := match (FixpointDefinition/locality fd) [] (λl. [localityToExpr l]), name := identToExpr (FixpointDefinition/name fd), binders := lists.map (λb. binderToExpr b) (FixpointDefinition/binders fd), ty := match (FixpointDefinition/type fd) [] (λt. [cst ":", typeToExpr t]), body := termToExpr (FixpointDefinition/body fd)
+  in suffix
+    "."
+    (spaceSep
+      (lists.concat [locPart, [cst "Fixpoint", name], binders, ty, [cst ":=", body]]))
+
+## Serialize a Rocq identifier
+term identToExpr = λident. cst (String/ (Ident/ ident))
+
+## Serialize one body of an Inductive definition
+term inductiveBodyToExpr = λib.
+  let name := identToExpr (InductiveBody/name ib), binders := lists.map (λb. binderToExpr b) (InductiveBody/binders ib), ty := match (InductiveBody/type ib) [] (λt. [cst ":", typeToExpr t]), constrs := lists.map (λc. constructorToExpr c) (InductiveBody/constructors ib)
+  in newlineSep
+    (lists.concat [[spaceSep (lists.concat [[name], binders, ty, [cst ":="]])], constrs])
+
+## Serialize an Inductive or CoInductive definition, joining mutually inductive bodies with 'with'
+term inductiveDefinitionToExpr = λid.
+  let locPart := match
+      (InductiveDefinition/locality id)
+      []
+      (λl. [localityToExpr l]), kwPart := ifElse
+      (InductiveDefinition/coinductive id)
+      (cst "CoInductive")
+      (cst "Inductive"), bodyExprs := lists.map
+      (λb. inductiveBodyToExpr b)
+      (InductiveDefinition/bodies id), firstBody := withDefault (cst "") (lists.head bodyExprs), restBodies := lists.map
+      (λb. spaceSep [cst "with", b])
+      (lists.drop 1:int32 bodyExprs), firstLine := spaceSep (lists.concat [locPart, [kwPart, firstBody]])
+  in suffix "." (newlineSep (lists.cons firstLine restBodies))
+
+## Serialize a Local/Global locality qualifier
+term localityToExpr = λloc. case Locality loc {local _ = cst "Local", global _ = cst "Global"}
+
+## Serialize a Rocq match expression
+term matchToExpr = λm.
+  let items := lists.map
+      (λci.
+        let t := term100ToExpr (CaseItem/term ci), asP := match
+            (CaseItem/as ci)
+            []
+            (λn. [cst "as", match (Name/ n) (cst "_") (λi. identToExpr i)])
+        in spaceSep (lists.concat [[t], asP]))
+      (Match/caseItems m), ret := match (Match/return m) [] (λr. [cst "return", term100ToExpr r]), eqs := lists.map
+      (λeq.
+        let patGroups := lists.map
+            (λgrp. spaceSep (lists.map (λp. patternToExpr p) grp))
+            (Equation/pattern eq), pats := infixWsList " | " patGroups, body := termToExpr (Equation/term eq)
+        in spaceSep [cst "|", pats, cst "=>", body])
+      (Match/equations m)
+  in newlineSep
+    (lists.concat
+      [[spaceSep (lists.concat [[cst "match"], items, ret, [cst "with"]])], eqs, [cst "end"]])
+
+## Serialize a Module ... End block
+term moduleDefinitionToExpr = λmd.
+  let name := identToExpr (ModuleDefinition/name md), sentences := lists.map (λs. sentenceToExpr s) (ModuleDefinition/sentences md)
+  in doubleNewlineSep
+    (lists.concat
+      [[suffix "." (spaceSep [cst "Module", name])], sentences, [suffix "." (spaceSep [cst "End", name])]])
+
+## Serialize a primitive or grouped Rocq pattern
+term pattern0ToExpr = λp. case Pattern0 p {
+    qualid q = qualidToExpr q,
+    qualIdAndPattern _ = cst "...",
+    placeholder _ = cst "_",
+    parens ps = parens (infixWsList ", " (lists.map (λp2. patternToExpr p2) ps)),
+    number n = let v := Number/ n in cst (printFloat64 v),
+    string s = spaceSep [cst "\"", cst (String/ s), cst "\""]}
+
+## Serialize the highest-precedence Rocq pattern form: an as-binding, juxtaposition, or qualid with arguments
+term pattern10ToExpr = λp. case Pattern10 p {
+    as pa = spaceSep
+        [
+          pattern1ToExpr (`Pattern10_As`[pattern] pa),
+          cst "as",
+          match (Name/ (`Pattern10_As`[as] pa)) (cst "_") (λi. identToExpr i)],
+    patterns pps = let first := pattern1ToExpr (`Pattern10_Patterns`[pattern] pps), rest := lists.map
+          (λp2. pattern1ToExpr p2)
+          (`Pattern10_Patterns`[patterns] pps)
+      in spaceSep (lists.cons first rest),
+    qualiid pq = let q := qualidToExpr (`Pattern10_Qualid`[qualid] pq), args := lists.map
+          (λp2. pattern1ToExpr p2)
+          (`Pattern10_Qualid`[patterns] pq)
+      in ifElse (lists.isEmpty args) q (spaceSep (lists.cons q args))}
+
+## Serialize a scoped Rocq pattern
+term pattern1ToExpr = λp. pattern0ToExpr (Pattern1/pattern p)
+
+## Serialize a top-level Rocq pattern
+term patternToExpr = λp. case Pattern p {pattern p10 = pattern10ToExpr p10, term _ = cst "_"}
+
+## Serialize a qualified identifier: ident.field1.field2
+term qualidToExpr = λq.
+  let idExpr := identToExpr (Qualid/id q), fieldIds := Qualid/fieldIds q, fieldExprs := lists.map (λf. identToExpr (FieldIdent/ f)) fieldIds
+  in ifElse (lists.isEmpty fieldExprs) idExpr (dotSep (lists.concat2 [idExpr] fieldExprs))
+
+## Serialize a Record or Structure definition
+term recordDefinitionToExpr = λrd.
+  let locPart := match (RecordDefinition/locality rd) [] (λl. [localityToExpr l]), name := identToExpr (RecordDefinition/name rd), binders := lists.map (λb. binderToExpr b) (RecordDefinition/binders rd), sortPart := match (RecordDefinition/sort rd) [] (λs. [cst ":", sortToExpr s]), body := RecordDefinition/body rd, constrPart := match (RecordBody/constructor body) [] (λc. [identToExpr c]), fields := lists.map
+      (λf. suffix " ;" (recordFieldToExpr f))
+      (RecordBody/fields body)
+  in suffix
+    "."
+    (newlineSep
+      (lists.concat
+        [
+          [spaceSep (lists.concat [locPart, [cst "Record"], [name], binders, sortPart, [cst ":="], constrPart, [cst "{"]])],
+          fields,
+          [cst "}"]]))
+
+## Serialize a field of a Record definition
+term recordFieldToExpr = λrf. spaceSep [identToExpr (RecordField/name rf), cst ":", typeToExpr (RecordField/type rf)]
+
+## Serialize a Require Import/Export command
+term requireImportToExpr = λri.
+  let fromPart := match (RequireImport/from ri) [] (λq. [cst "From", qualidToExpr q]), requirePart := ifElse (RequireImport/require ri) [cst "Require"] [], qualPart := match
+      (RequireImport/qualification ri)
+      []
+      (λq. case ImportQualification q {import _ = [cst "Import"], export _ = [cst "Export"]}), mods := lists.map (λm. qualidToExpr m) (RequireImport/modules ri)
+  in suffix "." (spaceSep (lists.concat [fromPart, requirePart, qualPart, mods]))
+
+## Serialize a Section ... End block
+term sectionDefinitionToExpr = λsd.
+  let name := identToExpr (SectionDefinition/name sd), sentences := lists.map (λs. sentenceToExpr s) (SectionDefinition/sentences sd)
+  in doubleNewlineSep
+    (lists.concat
+      [[suffix "." (spaceSep [cst "Section", name])], sentences, [suffix "." (spaceSep [cst "End", name])]])
+
+## Serialize the content of a top-level Rocq sentence
+term sentenceContentToExpr = λsc. case SentenceContent sc {
+    axiom a = axiomDeclarationToExpr a,
+    definition d = definitionToExpr d,
+    fixpoint f = fixpointDefinitionToExpr f,
+    inductive i = inductiveDefinitionToExpr i,
+    module m = moduleDefinitionToExpr m,
+    notation n = cst "(* notation *)",
+    record r = recordDefinitionToExpr r,
+    requireImport ri = requireImportToExpr ri,
+    section s = sectionDefinitionToExpr s,
+    theorem t = theoremBodyToExpr t}
+
+## Serialize a top-level Rocq sentence, together with its optional comment
+term sentenceToExpr = λs.
+  let cmtPart := match (Sentence/comment s) [] (λc. [commentToExpr c]), content := sentenceContentToExpr (Sentence/content s)
+  in newlineSep (lists.concat [cmtPart, [content]])
+
+## Serialize a Rocq sort
+term sortToExpr = λs. case Sort s {
+    set _ = cst "Set",
+    prop _ = cst "Prop",
+    sProp _ = cst "SProp",
+    type _ = cst "Type",
+    typeWithAnyUniverse _ = cst "Type",
+    typeWithUniverse u = noSep [cst "Type", cst "@{", cst "}"]}
+
+## Serialize a Rocq term at the lowest precedence level
+term term0ToExpr = λt. case Term0 t {
+    qualidAnnotated qa = qualidToExpr (QualidAnnotated/qualid qa),
+    sort s = sortToExpr s,
+    primitiveNotations pn = case PrimitiveNotations pn {
+        number n = let v := Number/ n in cst (printFloat64 v),
+        string s2 = spaceSep [cst "\"", cst (String/ s2), cst "\""]},
+    evar ev = cst "?evar",
+    match m = matchToExpr m,
+    record _ = cst "{| |}",
+    generalizing _ = cst "`( )",
+    ltac _ = cst "ltac:( )",
+    parens inner = parens (termToExpr inner)}
+
+## Serialize a Rocq term with an optional trailing type cast
+term term100ToExpr = λt. case Term100 t {
+    cast tc = spaceSep
+        [term10ToExpr (TypeCast/term tc), cst ":", typeToExpr (TypeCast/type tc)],
+    term10 t10 = term10ToExpr t10}
+
+## Serialize a Rocq term at application precedence
+term term10ToExpr = λt. case Term10 t {
+    application app = applicationToExpr app,
+    oneTerm ot = case OneTerm ot {
+        explicit qa = qualidToExpr (QualidAnnotated/qualid qa),
+        term1 t1 = term1ToExpr t1}}
+
+## Serialize a Rocq term with optional trailing projection or scope annotations
+term term1ToExpr = λt. case Term1 t {projection _ = cst "?projection", scope _ = cst "?scope", term0 t0 = term0ToExpr t0}
+
+## Serialize a Rocq term
+term termToExpr = λt. case Term t {
+    forallOrFun fof = case ForallOrFun fof {
+        forall fa = spaceSep
+            [
+              cst "forall",
+              case OpenBinders (Forall/binders fa) {
+                type tb = let names := lists.map (λn. match (Name/ n) (cst "_") (λi. identToExpr i)) (TypeBinders/names tb), ty := typeToExpr (TypeBinders/type tb)
+                  in spaceSep [parens (spaceSep [spaceSep names, cst ":", ty])],
+                binders bs = spaceSep (lists.map (λb. binderToExpr b) bs)},
+              cst ",",
+              typeToExpr (Forall/type fa)],
+        fun fn = spaceSep
+            [
+              cst "fun",
+              case OpenBinders (Fun/binders fn) {
+                type tb = let names := lists.map (λn. match (Name/ n) (cst "_") (λi. identToExpr i)) (TypeBinders/names tb), ty := typeToExpr (TypeBinders/type tb)
+                  in spaceSep [parens (spaceSep [spaceSep names, cst ":", ty])],
+                binders bs = spaceSep (lists.map (λb. binderToExpr b) bs)},
+              cst "=>",
+              termToExpr (Fun/body fn)]},
+    let lt = let bindings := Let/bindings lt, body := termToExpr (Let/in lt)
+      in case LetBindings bindings {
+        named ln = let binder := LetNamed/binder ln, name := match
+              (Name/ (LetBinder/name binder))
+              (cst "_")
+              (λi. identToExpr i), binders := lists.map (λb. binderToExpr b) (LetNamed/binders ln), ty := match
+              (LetBinder/type binder)
+              []
+              (λt2. [cst ":", typeToExpr t2]), val := termToExpr (LetBinder/term binder)
+          in spaceSep
+            [cst "let", spaceSep (lists.concat [[name], binders, ty, [cst ":=", val], [cst "in"]]), body],
+        destructuring ld = spaceSep [cst "let", cst "...", cst "in", body]},
+    if ifE = let cond := termToExpr (If/condition ifE), thn := termToExpr (If/then ifE), els := termToExpr (If/else ifE)
+      in spaceSep [cst "if", cond, cst "then", thn, cst "else", els],
+    fix fx = case Fix fx {
+        decl d = spaceSep
+            [
+              cst "fix",
+              let name := identToExpr (`Fix_Decl`[ident] d), binders := lists.map (λb. binderToExpr b) (`Fix_Decl`[binders] d), ty := match (`Fix_Decl`[type] d) [] (λt. [cst ":", typeToExpr t]), body := termToExpr (`Fix_Decl`[term] d)
+              in spaceSep (lists.concat [[name], binders, ty, [cst ":=", body]])],
+        qual q = cst "fix"},
+    cofix cf = spaceSep [cst "cofix", cst "..."],
+    term100 t100 = term100ToExpr t100}
+
+## Serialize a Theorem/Lemma/Proposition with its proof term
+term theoremBodyToExpr = λtb.
+  let kindKw := case TheoremKind (TheoremBody/kind tb) {
+      theorem _ = cst "Theorem",
+      lemma _ = cst "Lemma",
+      proposition _ = cst "Proposition",
+      corollary _ = cst "Corollary",
+      example _ = cst "Example"}, name := identToExpr (TheoremBody/name tb), binders := lists.map (λb. binderToExpr b) (TheoremBody/binders tb), ty := typeToExpr (TheoremBody/type tb), proof := termToExpr (TheoremBody/proof tb)
+  in newlineSep
+    [
+      suffix "." (spaceSep (lists.concat [[kindKw, name], binders, [cst ":", ty]])),
+      cst "Proof.",
+      spaceSep [cst "exact", parens proof],
+      cst "Qed."]
+
+## Serialize a Rocq type, which wraps a term
+term typeToExpr = λt. termToExpr (Type/ t)

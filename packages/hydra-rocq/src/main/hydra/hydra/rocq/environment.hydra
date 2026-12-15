@@ -1,0 +1,18 @@
+# hydra-syntax: 2
+## Environment types for Rocq code generation
+module hydra.rocq.environment
+
+## Cross-module state threaded through the Rocq encoder
+type RocqEnvironment = record{
+
+  ## The Hydra namespace of the module currently being encoded (e.g. "hydra.core.model"). Used by the name resolver to decide whether a cross-namespace reference needs to stay qualified.
+  currentNamespace: string,
+
+  ## Number of constructors in each union type, keyed by local type name (e.g. "Term" -> 14). Used to decide whether a match is exhaustive.
+  constructorCounts: map string int32,
+
+  ## Local names (without namespace prefix) that are defined in more than one module. References to these must be kept fully qualified.
+  ambiguousNames: set string,
+
+  ## Accessor names for record fields that were sanitized to unit due to Rocq's strict positivity requirement. Applications of these accessors are replaced with hydra_unreachable at emission time.
+  sanitizedAccessors: set string}
