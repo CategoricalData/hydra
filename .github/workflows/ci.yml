@@ -25,20 +25,26 @@ on:
 #     dist/haskell/ consistency is verified without a committed tree to
 #     diff against).
 #
-#   * The regenerated dist/<lang>/ trees for java, python, scala, and
-#     each Lisp dialect are uploaded as build artifacts so the target
-#     jobs below can run tests against them without needing to install
-#     Stack + GHC or rebuild the Hydra library themselves.
+#   * The generate job (#672) builds every non-Haskell dist/<lang>/ tree except Go from the
+#     committed dist/json/ without GHC: bin/sync.sh's Haskell-free fast path, driven by
+#     the published Java and Python hosts. It uploads one dist-<lang> artifact per
+#     target, so the target jobs below start as soon as it finishes instead of waiting
+#     for the Haskell build. It also checks the native-coder dist/json/ its Phase 5
+#     regenerates. It needs hostOverrides.java to name a published version: a local
+#     Java host compiles dist/java itself and cannot build it from nothing. Go is left to
+#     the haskell job, since only the Haskell host generates it (no CI job tests Go yet).
 #
-#   * The haskell-ondemand job (#824) continues from the haskell job's dist/ tree
-#     (dist-all artifact): it regenerates the on-demand packages, re-checks dist/json,
-#     and publishes dist-java/dist-python/dist-haskell. The java and python jobs and
-#     haskell-tests (stack test + distribution self-containment) consume those, in
-#     parallel with the other host jobs, which consume the haskell job's artifacts.
+#   * The haskell job still regenerates everything from the DSL sources and fails if
+#     the committed dist/json/ differs, but no target job waits for it. The
+#     haskell-ondemand job (#824) continues from its dist/ tree (dist-all artifact),
+#     regenerates the on-demand packages, re-checks dist/json, and publishes
+#     dist-haskell for haskell-tests (stack test + distribution self-containment).
+#     All three stay required checks; a Haskell failure and a host failure surface
+#     in the same run.
 #
 #   * Every other target job downloads its dist artifact and runs its
 #     native test suite. They do not run Phase 1 (DSL -> JSON) or
-#     Phase 2 (JSON -> target source) themselves; that's the Haskell
+#     Phase 2 (JSON -> target source) themselves; that's the generate
 #     job's responsibility.
 #
 #   * The regression-harnesses job (#563) runs the #535 standalone
@@ -50,9 +56,7 @@ on:
 #     source, so it sets up its own Stack/GHC toolchain independent of
 #     the haskell job's stack project.
 #
-# This matches integration's de-facto CI topology: one expensive job
-# producing JSON + all target source trees; cheap jobs consuming those
-# and running target-language tests.
+# Critical path (#672): generate, then the target jobs. The Haskell jobs run alongside.
 
 jobs:
   # Change detection for the expensive cold-clone-haskell gate. cold-clone-haskell
@@ -143,6 +147,128 @@ jobs:
       - name: Compile target-driver against the published jars
         working-directory: heads/java
         run: ./gradlew --quiet -PhostVersion="${{ steps.host_version.outputs.version }}" -p target-driver classes
+
+  # #672: builds every non-Haskell dist/<lang>/ tree from the committed dist/json/ with no GHC, and uploads the
+  # per-target artifacts the target jobs consume. bin/sync.sh takes its Haskell-free fast path (#773): Phases 0-2
+  # are skipped, hydra-build seeds through the published Java target-driver (generators.bootstrapSeedHost), and the
+  # Java and Python hosts are the published ones. Whether the committed dist/json/ matches the DSL sources is the
+  # haskell job's check, which runs alongside.
+  generate:
+    name: Generate target dists (Java/Python hosts, no GHC)
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      # Full history so check-sources-fresh.py can resolve the merge-base with origin/main.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+      # Gradle 7.6.4 runs only on JDKs up to 19; same pin as the haskell job.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11.0.19'
+      # Phase 5 runs the native Scala DSL -> JSON driver via sbt.
+      - name: Install sbt
+        uses: ./.github/actions/install-sbt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.sbt
+            ~/.cache/coursier
+          key: sbt-${{ hashFiles('packages/hydra-scala/build.sbt', 'packages/hydra-scala/project/build.properties') }}
+          restore-keys: sbt-
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('**/*.gradle', 'heads/java/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-
+      - uses: ./.github/actions/gradle-central-mirror
+      # Fail with a clear message instead of letting bin/sync.sh fall back to the Haskell path, which this job
+      # has no toolchain for. A local Java host (hostOverrides.java = "local") compiles dist/java itself, so it
+      # cannot build it from nothing; and a commit whose module sources changed without dist/json/ needs Phase 1.
+      - name: Check the Haskell-free fast path applies
+        run: |
+          if ! python3 bin/lib/hydra-packages.py is-published hydra-java; then
+            echo "::error::hostOverrides.java does not name a published Java host; the generate job needs one (#672)."
+            exit 1
+          fi
+          if ! python3 bin/lib/check-sources-fresh.py "$PWD"; then
+            echo "::error::Module sources changed without dist/json/; run bin/sync.sh locally and commit the result."
+            exit 1
+          fi
+      - name: Generate all non-Haskell target dists
+        run: |
+          langs=java,python,scala,typescript,clojure,scheme,common-lisp,emacs-lisp
+          bin/sync.sh --hosts "$langs" --targets "$langs" --no-tests
+      # The on-demand packages outside the bootstrapping matrix. Phase 3 already assembled hydra-pg and hydra-rdf;
+      # hydra-ext is generated here from its committed JSON (the haskell-ondemand job regenerates that JSON).
+      - name: Assemble on-demand packages (hydra-ext)
+        run: |
+          bin/digest.sh refresh-input --package hydra-ext --dist-json-root dist/json
+          for tgt in java python; do
+            heads/$tgt/bin/assemble-distribution.sh hydra-ext
+          done
+      # Phase 5 regenerated the native coders' JSON (hydra-jvm, hydra-java, hydra-python, hydra-scala).
+      - name: Fail if committed dist/json differs from regenerated
+        run: |
+          if ! git diff --quiet dist/json/; then
+            echo "::error::Generated dist/json/ differs from the committed tree."
+            echo "::error::Run bin/sync.sh locally and commit the result."
+            git diff --stat dist/json/
+            exit 1
+          fi
+      - name: Upload dist/java
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-java
+          path: dist/java/
+          retention-days: 1
+      - name: Upload dist/python
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-python
+          path: dist/python/
+          retention-days: 1
+      - name: Upload dist/scala
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-scala
+          path: dist/scala/
+          retention-days: 1
+      - name: Upload dist/clojure
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-clojure
+          path: dist/clojure/
+          retention-days: 1
+      - name: Upload dist/common-lisp
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-common-lisp
+          path: dist/common-lisp/
+          retention-days: 1
+      - name: Upload dist/scheme
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-scheme
+          path: dist/scheme/
+          retention-days: 1
+      - name: Upload dist/emacs-lisp
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-emacs-lisp
+          path: dist/emacs-lisp/
+          retention-days: 1
+      # #571: dist/typescript/ is gitignored, so the typescript job needs this artifact.
+      - name: Upload dist/typescript
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-typescript
+          path: dist/typescript/
+          retention-days: 1
 
   haskell:
     name: Haskell tests (JSON build + consistency check)
@@ -349,10 +475,8 @@ jobs:
       # #824: hand the whole dist/ tree (generated, gitignored dist/<lang>/ trees plus the
       # build/ digest caches the assemblers consult, and the regenerated dist/json) to
       # the haskell-ondemand job, which continues from exactly this state. Hidden files
-      # are included and compression is minimal (speed over size). dist-java, dist-python
-      # and dist-haskell are uploaded by haskell-ondemand instead, AFTER the on-demand
-      # packages have been added to them; the other per-target artifacts below are not
-      # affected by on-demand packages and are uploaded here so their jobs start early.
+      # are included and compression is minimal (speed over size). The per-target
+      # artifacts come from the generate job (#672).
       - name: Upload dist/ for the on-demand job
         uses: actions/upload-artifact@v4
         with:
@@ -362,52 +486,12 @@ jobs:
           compression-level: 1
           if-no-files-found: error
           retention-days: 1
-      - name: Upload dist/scala
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist-scala
-          path: dist/scala/
-          retention-days: 1
-      - name: Upload dist/clojure
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist-clojure
-          path: dist/clojure/
-          retention-days: 1
-      - name: Upload dist/common-lisp
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist-common-lisp
-          path: dist/common-lisp/
-          retention-days: 1
-      - name: Upload dist/scheme
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist-scheme
-          path: dist/scheme/
-          retention-days: 1
-      - name: Upload dist/emacs-lisp
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist-emacs-lisp
-          path: dist/emacs-lisp/
-          retention-days: 1
-      # #571: dist/typescript/ is gitignored (unlike dist/json/ and
-      # dist/haskell/), so the typescript job below can't reuse a committed
-      # tree the way e.g. dist/json/ is reused directly from checkout — it
-      # needs this artifact, same as every other target job.
-      - name: Upload dist/typescript
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist-typescript
-          path: dist/typescript/
-          retention-days: 1
   # #824: second stage of the former monolithic haskell job. Regenerates the on-demand
   # packages (outside the bootstrapping matrix) on top of the haskell job's dist/ tree
   # (artifact dist-all), re-checks that the committed dist/json is still what the
-  # regeneration yields (now including the on-demand packages' JSON), then publishes the
-  # artifacts that contain on-demand output: dist-java and dist-python (consumed by the
-  # java/python jobs, pages.yml) and dist-haskell (hydra-rust, consumed by haskell-tests).
+  # regeneration yields (now including the on-demand packages' JSON), then publishes
+  # dist-haskell (hydra-rust, consumed by haskell-tests). dist-java and dist-python come
+  # from the generate job (#672).
   haskell-ondemand:
     name: Haskell on-demand packages (hydra-pg, hydra-rdf, hydra-ext, hydra-rust)
     needs: haskell
@@ -506,18 +590,6 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
-      - name: Upload dist/java
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist-java
-          path: dist/java/
-          retention-days: 1
-      - name: Upload dist/python
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist-python
-          path: dist/python/
-          retention-days: 1
 
   # #824: the tail of the former monolithic haskell job. Stack tests and the
   # self-containment gate need only the dist-haskell artifact plus the tracked tree, so
@@ -542,7 +614,7 @@ jobs:
           path: ~/.stack
           key: stack-${{ hashFiles('heads/haskell/stack.yaml', 'heads/haskell/package.yaml') }}
           restore-keys: stack-
-      - name: Download dist/haskell built by Haskell job
+      - name: Download dist/haskell built by the generate job
         uses: actions/download-artifact@v4
         with:
           name: dist-haskell
@@ -808,9 +880,9 @@ jobs:
 
   java:
     name: Java tests
-    needs: haskell-ondemand
+    needs: generate
     runs-on: ubuntu-latest
-    # Downstream per-host jobs download the Haskell job's dist artifacts and run
+    # Downstream per-host jobs download the generate job's dist artifacts and run
     # that host's tests — normally minutes. 45min is generous but bounds a hang.
     timeout-minutes: 45
     steps:
@@ -840,7 +912,7 @@ jobs:
           key: gradle-${{ hashFiles('**/*.gradle', 'heads/java/gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: gradle-
       - uses: ./.github/actions/gradle-central-mirror
-      - name: Download dist/java built by Haskell job
+      - name: Download dist/java built by the generate job
         uses: actions/download-artifact@v4
         with:
           name: dist-java
@@ -875,7 +947,7 @@ jobs:
 
   python:
     name: Python tests
-    needs: haskell-ondemand
+    needs: generate
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -884,7 +956,7 @@ jobs:
         with:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@v5
-      - name: Download dist/python built by Haskell job
+      - name: Download dist/python built by the generate job
         uses: actions/download-artifact@v4
         with:
           name: dist-python
@@ -904,7 +976,7 @@ jobs:
 
   clojure:
     name: Clojure tests
-    needs: haskell
+    needs: generate
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -917,7 +989,7 @@ jobs:
           path: ~/.m2/repository
           key: clojure-${{ hashFiles('heads/lisp/clojure/deps.edn') }}
           restore-keys: clojure-
-      - name: Download dist/clojure built by Haskell job
+      - name: Download dist/clojure built by the generate job
         uses: actions/download-artifact@v4
         with:
           name: dist-clojure
@@ -926,7 +998,7 @@ jobs:
 
   scala:
     name: Scala tests
-    needs: haskell
+    needs: generate
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -944,7 +1016,7 @@ jobs:
             ~/.cache/coursier
           key: sbt-${{ hashFiles('packages/hydra-scala/build.sbt', 'packages/hydra-scala/project/build.properties') }}
           restore-keys: sbt-
-      - name: Download dist/scala built by Haskell job
+      - name: Download dist/scala built by the generate job
         uses: actions/download-artifact@v4
         with:
           name: dist-scala
@@ -970,7 +1042,7 @@ jobs:
   # import doubling) were already fixed.
   typescript:
     name: TypeScript tests
-    needs: haskell
+    needs: generate
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -978,7 +1050,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Download dist/typescript built by Haskell job
+      - name: Download dist/typescript built by the generate job
         uses: actions/download-artifact@v4
         with:
           name: dist-typescript
@@ -994,7 +1066,7 @@ jobs:
 
   common-lisp:
     name: Common Lisp tests
-    needs: haskell
+    needs: generate
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -1003,7 +1075,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y sbcl cl-ppcre
-      - name: Download dist/common-lisp built by Haskell job
+      - name: Download dist/common-lisp built by the generate job
         uses: actions/download-artifact@v4
         with:
           name: dist-common-lisp
@@ -1012,7 +1084,7 @@ jobs:
 
   scheme:
     name: Scheme tests
-    needs: haskell
+    needs: generate
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -1021,7 +1093,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y guile-3.0
-      - name: Download dist/scheme built by Haskell job
+      - name: Download dist/scheme built by the generate job
         uses: actions/download-artifact@v4
         with:
           name: dist-scheme
@@ -1030,7 +1102,7 @@ jobs:
 
   emacs-lisp:
     name: Emacs Lisp tests
-    needs: haskell
+    needs: generate
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -1039,7 +1111,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y emacs-nox
-      - name: Download dist/emacs-lisp built by Haskell job
+      - name: Download dist/emacs-lisp built by the generate job
         uses: actions/download-artifact@v4
         with:
           name: dist-emacs-lisp
