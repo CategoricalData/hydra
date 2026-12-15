@@ -27,14 +27,21 @@ Freshness:
 
 Exit 0 if fresh, 1 if stale (reason on stderr), 2 on usage error.
 
-Usage: check-sources-fresh.py <hydra-root> [--record]
+--record also writes a per-package stamp. --stale-packages prints, one per line, the packages whose sources
+changed: against that stamp, or against the merge-base when the tracked dist/json is the committed one (both
+when both apply, as for freshness). It exits 1 when it cannot tell (no stamp and no merge-base). sync.sh uses
+it to regenerate only those packages' dist/json without GHC when it can (#672 Step B).
+
+Usage: check-sources-fresh.py <hydra-root> [--record | --stale-packages]
 """
 import hashlib
+import json
 import subprocess
 import sys
 from pathlib import Path
 
 STAMP_REL = "dist/json/build/sources-stamp.txt"
+PACKAGE_STAMP_REL = "dist/json/build/sources-stamp-packages.json"
 
 
 def hash_file(path: Path) -> str:
@@ -77,41 +84,81 @@ def hash_sources(hydra_root: Path) -> str:
     return h.hexdigest()
 
 
+def hash_sources_by_package(hydra_root: Path) -> dict:
+    hashes = {}
+    for p in source_paths(hydra_root):
+        rel = p.relative_to(hydra_root)
+        h = hashes.setdefault(rel.parts[1], hashlib.sha256())
+        h.update(str(rel).encode('utf-8'))
+        h.update(b'\0')
+        h.update(hash_file(p).encode('utf-8'))
+        h.update(b'\n')
+    return {pkg: h.hexdigest() for pkg, h in hashes.items()}
+
+
 def git(hydra_root: Path, *args) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(hydra_root), *args], capture_output=True, text=True)
 
 
-def cold_tree_fresh(hydra_root: Path, why: str = "no stamp", check_dist_json: bool = False) -> bool:
-    """Fresh iff the source set (and, with check_dist_json, the tracked dist/json) is unchanged since the
-    merge-base with origin/main."""
+def changed_since_merge_base(hydra_root: Path, why: str, check_dist_json: bool):
+    """(merge-base, changed source paths) since the merge-base with origin/main, working tree included, or None
+    when that cannot be answered (no merge-base, git failure, or with check_dist_json a tracked dist/json that is
+    not the committed one)."""
     mb = git(hydra_root, "merge-base", "HEAD", "origin/main")
     if mb.returncode != 0:
         print(f"  sources-fresh: {why} and no merge-base with origin/main; treating as stale",
               file=sys.stderr)
-        return False
+        return None
     base = mb.stdout.strip()
     rels = [str(p.relative_to(hydra_root)) for p in source_paths(hydra_root)]
     # Changed or deleted tracked sources since the merge-base (working tree included).
     diff = git(hydra_root, "diff", "--name-only", base, "--", "packages")
     if diff.returncode != 0:
         print("  sources-fresh: git diff failed; treating as stale", file=sys.stderr)
-        return False
+        return None
     relset = set(rels)
     # Filter by path shape rather than membership in source_paths, so a deleted source counts too.
     changed = [f for f in diff.stdout.split() if is_source_path(f)]
     untracked = git(hydra_root, "ls-files", "--others", "--exclude-standard", "--", "packages")
     changed += [f for f in untracked.stdout.split() if f in relset]
-    if changed:
-        print(f"  sources-fresh: {why}; {len(changed)} source file(s) differ from "
-              f"merge-base {base[:10]} (e.g. {changed[0]})", file=sys.stderr)
-        return False
     if check_dist_json:
         dist = git(hydra_root, "diff", "--name-only", base, "--", "dist/json")
         extra = git(hydra_root, "ls-files", "--others", "--exclude-standard", "--", "dist/json")
         if dist.returncode != 0 or dist.stdout.strip() or extra.stdout.strip():
             print(f"  sources-fresh: {why}; dist/json differs from merge-base {base[:10]}", file=sys.stderr)
-            return False
+            return None
+    return base, changed
+
+
+def cold_tree_fresh(hydra_root: Path, why: str = "no stamp", check_dist_json: bool = False) -> bool:
+    """Fresh iff the source set (and, with check_dist_json, the tracked dist/json) is unchanged since the
+    merge-base with origin/main."""
+    result = changed_since_merge_base(hydra_root, why, check_dist_json)
+    if result is None:
+        return False
+    base, changed = result
+    if changed:
+        print(f"  sources-fresh: {why}; {len(changed)} source file(s) differ from "
+              f"merge-base {base[:10]} (e.g. {changed[0]})", file=sys.stderr)
+        return False
     return True
+
+
+def stale_packages(hydra_root: Path):
+    """The packages whose sources changed, or None when that cannot be told."""
+    stamp = hydra_root / PACKAGE_STAMP_REL
+    by_stamp = None
+    if stamp.is_file():
+        recorded = json.loads(stamp.read_text())
+        current = hash_sources_by_package(hydra_root)
+        by_stamp = {pkg for pkg in set(recorded) | set(current) if recorded.get(pkg) != current.get(pkg)}
+    result = changed_since_merge_base(hydra_root, "listing stale packages", check_dist_json=by_stamp is not None)
+    by_base = None if result is None else {f.split("/")[1] for f in result[1]}
+    if by_stamp is None and by_base is None:
+        return None
+    if by_stamp is None:
+        return by_base
+    return by_stamp if by_base is None else by_stamp & by_base
 
 
 def is_source_path(rel: str) -> bool:
@@ -127,7 +174,7 @@ def is_source_path(rel: str) -> bool:
 
 def main() -> int:
     if len(sys.argv) < 2:
-        print(f"Usage: {sys.argv[0]} <hydra-root> [--record]", file=sys.stderr)
+        print(f"Usage: {sys.argv[0]} <hydra-root> [--record | --stale-packages]", file=sys.stderr)
         return 2
     hydra_root = Path(sys.argv[1]).resolve()
     stamp = hydra_root / STAMP_REL
@@ -136,6 +183,16 @@ def main() -> int:
     if "--record" in sys.argv[2:]:
         stamp.parent.mkdir(parents=True, exist_ok=True)
         stamp.write_text(current + "\n")
+        (hydra_root / PACKAGE_STAMP_REL).write_text(
+            json.dumps(hash_sources_by_package(hydra_root), indent=2, sort_keys=True) + "\n")
+        return 0
+
+    if "--stale-packages" in sys.argv[2:]:
+        stale = stale_packages(hydra_root)
+        if stale is None:
+            return 1
+        for pkg in sorted(stale):
+            print(pkg)
         return 0
 
     if stamp.is_file():

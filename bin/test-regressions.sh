@@ -28,6 +28,8 @@
 #                                              are neither recorded nor make it stale)
 #   bin/test-local-java-host-gate.sh          (guards #672, hermetic — with the Java host local, the fast path
 #                                              needs every dist/java host tree present and current)
+#   bin/test-java-phase1.sh                   (guards #672 Step B, hermetic — a source edit stays Haskell-free only
+#                                              when the Java driver can regenerate it without staling a dependent)
 #   bin/test-build-host-independence.sh       (guards #416 Phase-A, hermetic — no production digest-check
 #                                              invocation creeps back into the downstream build path)
 #   bin/test-generator-config-conformance.sh  (guards #559 Phase-A, hermetic — generator/host set stays
@@ -80,6 +82,7 @@ SCRIPTS=(
     "test-phase1-gates.sh"
     "test-digest-skips-pycache.sh"
     "test-local-java-host-gate.sh"
+    "test-java-phase1.sh"
     "test-build-host-independence.sh"
     "test-generator-config-conformance.sh"
     "test-generator-stamp-coder-copy.sh"

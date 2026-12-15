@@ -1375,7 +1375,14 @@ the sources under `packages/` (`.hydra` files, Haskell DSL sources, `package.jso
 Phase 1, and on a cold tree it requires the sources to be unchanged since the merge-base with `origin/main`.
 When the stamp no longer matches, as after a pull or rebase, it still accepts a tree whose sources and tracked
 `dist/json` are both unchanged since that merge-base, because CI keeps the committed pair consistent.
-A source edit therefore sends a non-Haskell sync down the full path instead of leaving `dist/json` stale.
+When sources did change, the Java driver (`bin/update-json.sh`, on the published host) regenerates the changed
+packages' `dist/json` instead of GHC, if it can (`bin/lib/java-phase1.sh`, #672).
+It can for a package authored in `.hydra` (`"textualSources": "all"`), reading its dependencies from their
+`dist/json`; packages switch over as they are converted.
+Because the driver regenerates only the changed package, the sync stays Haskell-free only when the edit left that
+package's interface unchanged (its types and its term and primitive signatures, `bin/lib/json-interface.py`), so no
+dependent's `dist/json` can go stale.
+Otherwise, a source edit sends a non-Haskell sync down the full path, and `sync.sh` prints why.
 It no longer also requires a fresh `dist/<lang>/hydra-build` (#797): `hydra-build` seeds through the published Java
 target-driver rather than Haskell (see "Seeding `hydra-build`" under [the genuinely cold case](#the-genuinely-cold-case-seeding-disthaskellhydra-kernel-with-no-host-built-anywhere-yet)), so the
 fast path regenerates it like any other package.

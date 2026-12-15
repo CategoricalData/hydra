@@ -34,6 +34,7 @@ echo "module hydra.core.a" > "$REPO/packages/hydra-kernel/src/main/hydra/hydra/c
 echo '{"name": "hydra-kernel"}' > "$REPO/packages/hydra-kernel/package.json"
 echo "module Hydra.Sources.Pg.Model where" > "$REPO/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Model.hs"
 echo "module Other.Helper where" > "$REPO/packages/hydra-pg/src/main/haskell/Other/Helper.hs"
+echo "dist/json/build/" > "$REPO/.gitignore"  # as in the real repo: the stamps are not tracked
 git -C "$REPO" init -q -b main
 git -C "$REPO" -c user.email=t@t -c user.name=t add -A
 git -C "$REPO" -c user.email=t@t -c user.name=t commit -q -m init
@@ -77,6 +78,27 @@ check "stale stamp: untracked dist/json file is stale" 1 "${FRESH[@]}"
 rm "$REPO/dist/json/hydra-kernel/new.json"
 echo "-- local" >> "$REPO/packages/hydra-kernel/src/main/hydra/hydra/core/a.hydra"
 check "stale stamp: locally changed source is stale" 1 "${FRESH[@]}"
+git -C "$REPO" checkout -q -- packages
+
+echo "=== Step B: check-sources-fresh.py --stale-packages ==="
+stale_is() {  # stale_is <description> <expected packages, space-separated>
+    local got
+    got="$("${FRESH[@]}" --stale-packages 2>/dev/null | tr '\n' ' ' | sed 's/ $//')" || got="<rc $?>"
+    if [ "$got" = "$2" ]; then echo "  ok    $1"; else echo "  FAIL  $1 (got '$got', want '$2')"; FAILS=$((FAILS + 1)); fi
+}
+"${FRESH[@]}" --record
+stale_is "nothing stale after a record" ""
+echo "-- edit" >> "$REPO/packages/hydra-kernel/src/main/hydra/hydra/core/a.hydra"
+stale_is "warm: a .hydra edit names its package only" "hydra-kernel"
+echo "-- edit" >> "$REPO/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Model.hs"
+stale_is "warm: edits in two packages name both" "hydra-kernel hydra-pg"
+"${FRESH[@]}" --record
+stale_is "warm: recording again clears both" ""
+git -C "$REPO" checkout -q -- packages
+stale_is "stale stamp, tree as on origin/main: nothing stale" ""
+rm "$REPO/dist/json/build/sources-stamp-packages.json"
+echo "-- edit" >> "$REPO/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Model.hs"
+stale_is "cold: a Haskell DSL edit names its package" "hydra-pg"
 git -C "$REPO" checkout -q -- packages
 
 echo "=== K10/K11: build-slot guards ==="

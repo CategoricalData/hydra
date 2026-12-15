@@ -317,11 +317,24 @@ HASKELL_FREE_FAST_PATH=false
 # dist/json is current with packages/** (.hydra, Haskell DSL sources, package.json). Without this
 # check, a source edit followed by a non-Haskell sync silently left dist/json stale.
 # check-sources-fresh.py compares against the stamp recorded after Phase 1 below or, on a cold tree,
-# against the merge-base with origin/main.
+# against the merge-base with origin/main. When it is stale, the Java driver regenerates the changed packages'
+# dist/json on the published host if it can (#672 Step B: bin/lib/java-phase1.sh, which says why when it cannot).
+_sources_fresh() {
+    python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT" && return 0
+    local stale why
+    stale="$(python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT" --stale-packages)" || return 1
+    [ -n "$stale" ] || return 1
+    echo "Module sources changed in: $(echo $stale). Regenerating their dist/json with the Java driver (#672)."
+    if ! why="$("$HYDRA_ROOT/bin/lib/java-phase1.sh" --root "$HYDRA_ROOT" $stale)"; then
+        echo "$why: not taking the Haskell-free fast path."
+        return 1
+    fi
+    python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT" --record
+}
 if [ "$HOST_MODE" != "local" ] \
    && ! printf '%s\n' $LANG_UNION | grep -qxE 'haskell|go' \
    && [ -d "$HYDRA_ROOT/dist/json" ] \
-   && python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT"; then
+   && _sources_fresh; then
     # bin/digest.sh (the fast path's input-digest seeding below) resolves paths via $HYDRA_ROOT_DIR.
     export HYDRA_ROOT_DIR="$HYDRA_ROOT"
     HASKELL_FREE_FAST_PATH=true

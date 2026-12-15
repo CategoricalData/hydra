@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Regression test for #672 Step B: bin/lib/java-phase1.sh lets a sync stay Haskell-free after a source edit only when
+# the Java driver can regenerate every changed package and the edit cannot make a dependent's dist/json stale.
+# A stub stands in for bin/update-json.sh. Temp root: the repo's bin/ symlinked, plus a synthetic registry and dist/.
+# Needs only bash, jq and python3.
+
+set -euo pipefail
+
+HYDRA_ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TMP="$(mktemp -d -t test-672-java-phase1-XXXXXX)"
+trap 'rm -rf "$TMP"' EXIT
+fail() { echo "FAIL: $*" >&2; exit 1; }
+
+R="$TMP/root"
+mkdir -p "$R/packages/hydra-kernel" "$R/packages/hydra-pg" "$R/dist/json/hydra-kernel/src/main/json"
+ln -s "$HYDRA_ROOT_DIR/bin" "$R/bin"
+echo '{"packages": ["hydra-kernel", "hydra-pg"]}' > "$R/hydra.json"
+echo '{"dependencies": [], "textualSources": "all"}' > "$R/packages/hydra-kernel/package.json"
+echo '{"dependencies": ["hydra-kernel"]}' > "$R/packages/hydra-pg/package.json"
+MOD="$R/dist/json/hydra-kernel/src/main/json/m.json"
+echo '{"name": "m", "definitions": [{"term": {"name": "f", "signature": "s1", "body": "b1"}}]}' > "$MOD"
+
+# The stub driver rewrites the kernel module per $STUB (body: new term body; sig: new signature; fail: exit 1).
+cat > "$TMP/update-json.sh" <<STUB
+#!/usr/bin/env bash
+echo "\$*" >> "$TMP/calls"
+case "\$STUB" in
+    body) echo '{"name": "m", "definitions": [{"term": {"name": "f", "signature": "s1", "body": "b2"}}]}' > "$MOD" ;;
+    sig) echo '{"name": "m", "definitions": [{"term": {"name": "f", "signature": "s2", "body": "b2"}}]}' > "$MOD" ;;
+    *) exit 1 ;;
+esac
+STUB
+chmod +x "$TMP/update-json.sh"
+run() { STUB="$1" HYDRA_UPDATE_JSON="$TMP/update-json.sh" "$HYDRA_ROOT_DIR/bin/lib/java-phase1.sh" --root "$R" "${@:2}"; }
+
+out="$(run body hydra-pg)" && fail "a Haskell-DSL package should not qualify"
+[ "$out" = "hydra-pg's sources changed and it is not .hydra-sourced, so the Java driver cannot regenerate it" ] \
+    || fail "unexpected reason: $out"
+[ ! -e "$TMP/calls" ] || fail "the driver should not run when a stale package does not qualify"
+
+out="$(run body hydra-kernel 2>/dev/null)" || fail "a body-only kernel edit should stay Haskell-free: $out"
+[ "$(cat "$TMP/calls")" = "--package hydra-kernel" ] || fail "unexpected driver calls: $(cat "$TMP/calls")"
+
+out="$(run sig hydra-kernel 2>/dev/null)" && fail "a kernel signature change with a Haskell-DSL dependent should fall back"
+[ "$out" = "hydra-kernel's interface changed and its dependent hydra-pg is not .hydra-sourced" ] \
+    || fail "unexpected reason: $out"
+
+out="$(run fail hydra-kernel 2>/dev/null)" && fail "a driver failure should fall back"
+[ "$out" = "the Java driver failed on hydra-kernel" ] || fail "unexpected reason: $out"
+
+# Once the dependent is .hydra-sourced too, an interface change regenerates it after the kernel.
+echo '{"dependencies": ["hydra-kernel"], "textualSources": "all"}' > "$R/packages/hydra-pg/package.json"
+echo '{"name": "m", "definitions": [{"term": {"name": "f", "signature": "s1", "body": "b1"}}]}' > "$MOD"
+rm -f "$TMP/calls"
+out="$(run sig hydra-kernel 2>/dev/null)" || fail "an interface change with .hydra-sourced dependents should stay Haskell-free: $out"
+[ "$(tr '\n' ' ' < "$TMP/calls")" = "--package hydra-kernel --package hydra-pg " ] \
+    || fail "the dependent should be regenerated after the kernel: $(cat "$TMP/calls")"
+
+echo "PASS: #672 Java Phase 1 regenerates qualifying packages and falls back when a dependent could go stale"
