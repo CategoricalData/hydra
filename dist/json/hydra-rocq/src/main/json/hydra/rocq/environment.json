@@ -1,7 +1,7 @@
 {
   "name": "hydra.rocq.environment",
   "metadata": {"description": "Environment types for Rocq code generation", "comments": [], "seeAlso": [], "provisions": []},
-  "dependencies": [{"module": "hydra.core.model"}],
+  "dependencies": [],
   "definitions": [
     {
       "type": {
