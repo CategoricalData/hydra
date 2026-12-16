@@ -2000,13 +2000,15 @@ jsonReconcileSkipPackages = S.fromList ["hydra-jvm", "hydra-java", "hydra-python
 
 -- | Files (relative to a package's src/main/json) that legitimately live in
 -- the JSON tree but are NOT written by update-json-main, so the #405
--- reconcile must never delete them. Both are written by the separate
+-- reconcile must never delete them. All are written by the separate
 -- update-json-manifest exe and have no owning Module, so they would otherwise
 -- look like orphans: manifest.json (one namespace listing per package) and
--- hydra-build's languages.json (#416: the language scope lists the build shell
--- scripts read via jq).
+-- hydra-build's data files for the build shell scripts, read via jq (#416):
+-- languages.json (the language scope lists), expected-libraries.json and
+-- coder-baseline.json.
 jsonReconcileProtect :: S.Set FilePath
-jsonReconcileProtect = S.fromList [FP.normalise "manifest.json", FP.normalise "languages.json"]
+jsonReconcileProtect = S.fromList $ fmap FP.normalise
+  ["manifest.json", "languages.json", "expected-libraries.json", "coder-baseline.json"]
 
 -- | Delete orphaned .json files under each reconciled package's src/main/json.
 --
