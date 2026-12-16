@@ -7,6 +7,7 @@ import Hydra.Kernel hiding (
   atOrFail,
   bindConstraints, bindUnboundTypeVariables, buildTypeApplicationTerm,
   dischargeClassConstraints,
+  expandTransparentAliasesInTerm, expandTransparentAliasesInType,
   extendContext, finalizeInferredTerm,
   forInferredTerm, freeVariablesInContext, freshVariableType,
   generalize, headOrFail, inferGraphTypes, inferInGraphContext, inferMany,
@@ -89,6 +90,7 @@ import qualified Hydra.Sources.Kernel.Terms.Print.Core    as PrintCore
 import qualified Hydra.Sources.Kernel.Terms.Print.Errors  as PrintError
 import qualified Hydra.Sources.Kernel.Terms.Print.Typing  as PrintTyping
 import qualified Hydra.Sources.Kernel.Terms.Sorting      as Sorting
+import qualified Hydra.Sources.Kernel.Terms.Strip        as Strip
 import qualified Hydra.Sources.Kernel.Terms.Substitution as Substitution
 import qualified Hydra.Sources.Kernel.Terms.Unification  as Unification
 
@@ -101,7 +103,7 @@ module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
             moduleDependencies = Bootstrap.unqualifiedDep <$> ([Annotations.ns, Checking.ns, Classes.ns, ExtractCore.ns, Lexical.ns, Reflect.ns,
-      Rewriting.ns, Names.ns, Resolution.ns, Scoping.ns, PrintCore.ns, PrintError.ns, PrintTyping.ns, Sorting.ns, Substitution.ns, Variables.ns,
+      Rewriting.ns, Names.ns, Resolution.ns, Scoping.ns, PrintCore.ns, PrintError.ns, PrintTyping.ns, Sorting.ns, Strip.ns, Substitution.ns, Variables.ns,
       Unification.ns] L.++ kernelTypesModuleNames),
             moduleMetadata = Bootstrap.descriptionMetadata (Just $ "Type inference for Hydra: Hindley-Milner with elaboration to System F."
               L.++ " Extends textbook Algorithm W with nominal types, explicit type abstraction"
@@ -114,6 +116,8 @@ module_ = Module {
       toDefinition bindUnboundTypeVariables,
       toDefinition buildTypeApplicationTerm,
       toDefinition dischargeClassConstraints,
+      toDefinition expandTransparentAliasesInTerm,
+      toDefinition expandTransparentAliasesInType,
       toDefinition extendContext,
       toDefinition finalizeInferredTerm,
       toDefinition forInferredTerm,
@@ -263,6 +267,68 @@ buildTypeApplicationTerm = define "buildTypeApplicationTerm" $
     ("t" ~> "v" ~> Core.termTypeApplication $ Core.typeApplicationTerm (var "t") (Core.typeVariable (var "v")))
     (var "body")
     (var "tvars")
+
+expandTransparentAliasesInTerm :: TypedTermDefinition (M.Map Name TypeScheme -> Term -> Term)
+expandTransparentAliasesInTerm = define "expandTransparentAliasesInTerm" $
+  doc ("Expand transparent schema aliases (type Foo = bar) in the type annotations within a term:"
+    <> " lambda domains, type applications, and the type schemes of let bindings."
+    <> " Record, union and wrapper types are never expanded; see expandTransparentAliasesInType.") $
+  "schema" ~> "term0" ~>
+  "expandType" <~ (expandTransparentAliasesInType @@ var "schema") $
+  "rewrite" <~ ("recurse" ~> "term" ~>
+    "dflt" <~ (var "recurse" @@ var "term") $
+    "forLambda" <~ ("l" ~> Core.termLambda $ Core.lambda
+      (Core.lambdaParameter $ var "l")
+      (Optionals.map (var "expandType") $ Core.lambdaDomain $ var "l")
+      (expandTransparentAliasesInTerm @@ var "schema" @@ (Core.lambdaBody $ var "l"))) $
+    "forLet" <~ ("l" ~>
+      "rewriteBinding" <~ ("b" ~> Core.binding
+        (Core.bindingName $ var "b")
+        (expandTransparentAliasesInTerm @@ var "schema" @@ (Core.bindingTerm $ var "b"))
+        (Optionals.map
+          ("ts" ~> Core.typeScheme
+            (Core.typeSchemeVariables $ var "ts")
+            (var "expandType" @@ (Core.typeSchemeBody $ var "ts"))
+            (Core.typeSchemeConstraints $ var "ts"))
+          (Core.bindingTypeScheme $ var "b"))) $
+      Core.termLet $ Core.let_
+        (Lists.map (var "rewriteBinding") (Core.letBindings $ var "l"))
+        (expandTransparentAliasesInTerm @@ var "schema" @@ (Core.letBody $ var "l"))) $
+    "forTypeApplication" <~ ("tt" ~> Core.termTypeApplication $ Core.typeApplicationTerm
+      (expandTransparentAliasesInTerm @@ var "schema" @@ (Core.typeApplicationTermBody $ var "tt"))
+      (var "expandType" @@ (Core.typeApplicationTermType $ var "tt"))) $
+    match _Term (var "term")
+      (Just $ var "dflt") [
+      _Term_lambda>>: "l" ~> var "forLambda" @@ var "l",
+      _Term_let>>: "l" ~> var "forLet" @@ var "l",
+      _Term_typeApplication>>: "ta" ~> var "forTypeApplication" @@ var "ta"]) $
+  Rewriting.rewriteTerm @@ var "rewrite" @@ var "term0"
+
+expandTransparentAliasesInType :: TypedTermDefinition (M.Map Name TypeScheme -> Type -> Type)
+expandTransparentAliasesInType = define "expandTransparentAliasesInType" $
+  doc ("Expand transparent schema aliases (type Foo = bar) in a type, so that the same type always has one form."
+    <> " Only a non-parameterized schema type whose body is not a record, union or wrapper is expanded:"
+    <> " nominal types such as a record Person or a wrapper Degrees keep their names (#901, #875).") $
+  "schema" ~> "typ" ~>
+  "isOpaque" <~ ("body" ~> match _Type (var "body")
+    (Just false) [
+    _Type_record>>: constant true,
+    _Type_union>>: constant true,
+    _Type_wrap>>: constant true]) $
+  "rewrite" <~ ("recurse" ~> "t" ~> match _Type (var "t")
+    (Just $ var "recurse" @@ var "t") [
+    _Type_variable>>: "v" ~> Optionals.match (Maps.lookup (var "v" :: TypedTerm Name) (var "schema"))
+      (var "t")
+      ("ts" ~>
+        "body" <~ (Strip.deannotateType @@ (Core.typeSchemeBody $ var "ts")) $
+        Logic.ifElse (Logic.and
+            (Lists.isEmpty $ Core.typeSchemeVariables $ var "ts")
+            (Logic.and
+              (Logic.not $ var "isOpaque" @@ var "body")
+              (Logic.not $ Equality.equal (var "body") (Core.typeVariable $ var "v"))))
+          (expandTransparentAliasesInType @@ var "schema" @@ var "body")
+          (var "t"))]) $
+  Rewriting.rewriteType @@ var "rewrite" @@ var "typ"
 
 extendContext :: TypedTermDefinition ([(Name, TypeScheme)] -> Graph -> Graph)
 extendContext = define "extendContext" $
@@ -414,7 +480,27 @@ inferGraphTypes = define "inferGraphTypes" $
   "finalized" <<~ finalizeInferredTerm @@ var "fcx2" @@ var "g0" @@ var "schema" @@ var "term" $
   match _Term (var "finalized")
     Nothing [
-    _Term_let>>: "l" ~> right $ pair (var "fromLetTerm" @@ var "l") (var "fcx2"),
+    _Term_let>>: "l" ~>
+      -- Canonicalize the inferred types of the bindings that had no declared signature (#901, #875):
+      -- which alias form unification leaves behind depends on constraint order, which differs between
+      -- full and incremental inference. Declared signatures keep their authored form.
+      "unannotated" <~ Sets.fromList (Lists.map ("b" ~> Core.bindingName $ var "b")
+        (Lists.filter ("b" ~> Optionals.isNone $ Core.bindingTypeScheme $ var "b") (var "bindings0"))) $
+      "canonicalize" <~ ("b" ~> Logic.ifElse (Sets.member (Core.bindingName $ var "b") (var "unannotated"))
+        (Core.binding
+          (Core.bindingName $ var "b")
+          (expandTransparentAliasesInTerm @@ var "schema" @@ (Core.bindingTerm $ var "b"))
+          (Optionals.map
+            ("ts" ~> Core.typeScheme
+              (Core.typeSchemeVariables $ var "ts")
+              (expandTransparentAliasesInType @@ var "schema" @@ (Core.typeSchemeBody $ var "ts"))
+              (Core.typeSchemeConstraints $ var "ts"))
+            (Core.bindingTypeScheme $ var "b")))
+        (var "b")) $
+      "canonical" <~ Core.let_
+        (Lists.map (var "canonicalize") (Core.letBindings $ var "l"))
+        (Core.letBody $ var "l") $
+      right $ pair (var "fromLetTerm" @@ var "canonical") (var "fcx2"),
     _Term_variable>>: constant $ left (Error.errorInference $ Error.inferenceErrorOther $ Error.otherInferenceError
       (Paths.subtermPath (Lists.reverse $ Typing.inferenceContextTrace (var "fcx2")))
       (string "Expected inferred graph as let term"))]
