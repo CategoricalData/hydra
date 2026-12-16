@@ -1,0 +1,39 @@
+# hydra-syntax: 2
+## A typed model of HTML documents, using generic element and attribute names. The printer always escapes text and attribute values, so escaping cannot be forgotten.
+module hydra.ext.html.model
+
+## An attribute of an element
+type Attribute = record{
+
+  ## The attribute name, e.g. "class"
+  name: string,
+
+  ## The unescaped attribute value, or nothing for a boolean attribute such as "disabled"
+  value: optional string}
+
+## An HTML element
+type Element = record{
+
+  ## The tag name, e.g. "div". Void elements such as "br" are printed without a closing tag and must have no children
+  name: string,
+
+  ## The attributes of the element, in order
+  attributes: list Attribute,
+
+  ## The child nodes of the element, in order
+  children: list Node}
+
+## A node in an HTML document tree
+type Node = union{
+
+  ## A comment, printed as <!-- ... -->
+  comment: string,
+
+  ## A document type declaration; the value is the doctype name, typically "html"
+  doctype: string,
+
+  ## An element with attributes and children
+  element: Element,
+
+  ## Text content, escaped by the printer
+  text: string}

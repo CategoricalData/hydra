@@ -1,0 +1,63 @@
+# hydra-syntax: 2
+## A typed model of CSS stylesheets. Selectors and property values are plain strings in this first version.
+module hydra.ext.css.model
+
+## An at-rule such as @media, @import or @font-face
+type AtRule = record{
+
+  ## The rule name without the leading "@", e.g. "media"
+  name: string,
+
+  ## The text between the name and the block or semicolon, e.g. "(max-width: 600px)"; empty if none
+  prelude: string,
+
+  ## The block of the rule, or nothing for a statement at-rule such as @import
+  block: optional Block}
+
+## The block of an at-rule
+type Block = union{
+
+  ## A block of declarations, as in @font-face
+  declarations: list Declaration,
+
+  ## A block of nested rules, as in @media
+  rules: list Rule}
+
+## A property declaration
+type Declaration = record{
+
+  ## The property name, e.g. "margin"
+  property: string,
+
+  ## The property value, e.g. "0 auto"
+  value: string,
+
+  ## Whether the declaration is marked !important
+  important: boolean}
+
+## A top-level or nested rule
+type Rule = union{
+
+  ## An at-rule
+  atRule: AtRule,
+
+  ## A comment, printed as /* ... */
+  comment: string,
+
+  ## A style rule
+  style: StyleRule}
+
+## A style rule: a selector list and its declarations
+type StyleRule = record{
+
+  ## The selectors, printed comma-separated, e.g. "body" or ".x > a"
+  selectors: list string,
+
+  ## The declarations of the rule, in order
+  declarations: list Declaration}
+
+## A CSS stylesheet
+type Stylesheet = record{
+
+  ## The rules of the stylesheet, in order
+  rules: list Rule}
