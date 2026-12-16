@@ -23,7 +23,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [Core.ns],
+            moduleDependencies = unqualifiedDep <$> [],
             moduleMetadata = descriptionMetadata (Just "An RDF 1.1 syntax model")}
   where
     definitions = [

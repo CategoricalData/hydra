@@ -1,0 +1,378 @@
+# hydra-syntax: 2
+## SHACL coder: converts Hydra types and terms to SHACL shapes and RDF descriptions
+module hydra.rdf.shacl.coder
+
+import hydra.core.annotations
+import hydra.core.constants
+import hydra.core.decode.model as decode.model
+import hydra.core.encode.model as encode.model
+import hydra.core.errors
+import hydra.core.extract.model
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.math
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.packaging as packaging
+import hydra.core.rewriting
+import hydra.core.strip
+import hydra.core.variables
+import hydra.rdf.shacl.model as shacl.model
+import hydra.rdf.syntax
+import hydra.rdf.utils
+
+## Construct CommonProperties from a list of constraints, using defaults for other fields
+term common = λconstraints. shacl.model.CommonProperties{
+    constraints = sets.fromList constraints,
+    message = wrap(LangStrings){maps.empty},
+    severity = shacl.model.Severity{info},
+    targetClass = sets.empty,
+    targetNode = sets.empty,
+    targetObjectsOf = sets.empty,
+    targetSubjectsOf = sets.empty}
+
+## Default CommonProperties with empty constraints and default severity
+term defaultCommonProperties = common []
+
+## Convert a binding's name to an RDF IRI
+term elementIri = λel. nameToIri (Binding/name el)
+
+## Encode a record field as RDF triples with a given subject
+term encodeField = λrname, subject, field, cx, g.
+  let pair1 := nextBlankNode cx, node := first pair1, cx1 := second pair1
+  in eithers.bind
+    (encodeTerm node (Field/term field) cx1 g)
+    (λ`__r1`.
+      let descs := first `__r1`, cx2 := second `__r1`
+      in right (lists.concat2 (triplesOf descs) (forObjects subject (propertyIri rname (Field/name field)) (subjectsOf descs)), cx2))
+
+## Encode a FieldType as a SHACL property shape Definition
+term encodeFieldType = λrname, order, ft, cx.
+  let fname := FieldType/name ft, ftype := FieldType/type ft, iri := propertyIri rname fname, isVariant := optionals.isNone order, forType := λmn, mx, t. case Type (deannotateType t) {
+        optional ot = ifElse
+            isVariant
+            (forTypeDefault
+              (given 1:bigint)
+              mx
+              Type{`unit`})
+            (forType (given 0:bigint) mx ot),
+        set st = ifElse
+            isVariant
+            (forTypeDefault
+              (given 1:bigint)
+              none
+              Type{`unit`})
+            (forType (given 0:bigint) none st),
+        _ = forTypeDefault mn mx t}, forTypeDefault := λmn, mx, t. eithers.map
+        (λ`__cp`.
+          let baseProp := property iri, minC := optionals.map
+              (λ`__n`. shacl.model.PropertyShapeConstraint{
+                  minCount = `__n`})
+              mn, maxC := optionals.map
+              (λ`__n`. shacl.model.PropertyShapeConstraint{
+                  maxCount = `__n`})
+              mx
+          in shacl.model.Definition{
+            iri = iri,
+            target = shacl.model.PropertyShape{
+              common = `__cp`,
+              constraints = sets.fromList
+                  (optionals.givens [minC, maxC]),
+              description = wrap(LangStrings){maps.empty},
+              name = wrap(LangStrings){maps.empty},
+              order = order,
+              path = iri}})
+        (encodeType rname t cx)
+  in forType (given 1:bigint) (given 1:bigint) ftype
+
+## Encode a list of terms as RDF list structure
+term encodeList = λsubj, terms, cx0, g. ifElse
+    (lists.isEmpty terms)
+    (right (
+      [
+        Description{
+          subject = Node{iri = Iri{"http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"}},
+          graph = wrap(Graph){sets.empty}}],
+      cx0))
+    (optionals.match
+      (lists.uncons terms)
+      (right ([], cx0))
+      (λp.
+        let pair1 := nextBlankNode cx0, node1 := first pair1, cx1 := second pair1
+        in eithers.bind
+          (encodeTerm node1 (first p) cx1 g)
+          (λ`__r1`.
+            let fdescs := first `__r1`, cx2 := second `__r1`, firstTriples := lists.concat2
+                (triplesOf fdescs)
+                (forObjects
+                  subj
+                  (rdfIri "first")
+                  (subjectsOf fdescs)), pair2 := nextBlankNode cx2, next := first pair2, cx3 := second pair2
+            in eithers.map
+              (λ`__r2`.
+                let rdescs := first `__r2`, cx4 := second `__r2`, restTriples := lists.concat2
+                    (triplesOf rdescs)
+                    (forObjects
+                      subj
+                      (rdfIri "rest")
+                      (subjectsOf rdescs))
+                in (
+                  [Description{subject = resourceToNode subj, graph = Graph{sets.fromList (lists.concat2 firstTriples restTriples)}}],
+                  cx4))
+              (encodeList next (second p) cx3 g))))
+
+## Encode a LiteralType as SHACL CommonProperties with an XSD datatype constraint
+term encodeLiteralType = λlt.
+  let xsd := λlocal. common
+        [shacl.model.CommonConstraint{datatype = xmlSchemaDatatypeIri local}]
+  in case LiteralType lt {
+    binary _ = xsd "base64Binary",
+    boolean _ = xsd "boolean",
+    decimal _ = xsd "decimal",
+    float ft = case FloatType ft {float32 _ = xsd "float", float64 _ = xsd "double"},
+    integer it = case IntegerType it {
+        bigint _ = xsd "integer",
+        int8 _ = xsd "byte",
+        int16 _ = xsd "short",
+        int32 _ = xsd "int",
+        int64 _ = xsd "long",
+        uint8 _ = xsd "unsignedByte",
+        uint16 _ = xsd "unsignedShort",
+        uint32 _ = xsd "unsignedInt",
+        uint64 _ = xsd "unsignedLong"},
+    string _ = xsd "string"}
+
+## Encode a Hydra term as a list of RDF Descriptions
+term encodeTerm = λsubject, `term`, cx, g. case Term `term` {
+    annotated at = encodeTerm subject (AnnotatedTerm/body at) cx g,
+    list terms = encodeList subject terms cx g,
+    literal lit = right ([Description{subject = Node{literal = encodeLiteral lit}, graph = wrap(Graph){sets.empty}}], cx),
+    map m = eithers.map
+        (λ`__r`. (
+            [Description{subject = resourceToNode subject, graph = Graph{sets.fromList (lists.concat (first `__r`))}}],
+            second `__r`))
+        (foldAccumResult
+          (λ`__cx0`, kv. eithers.bind
+              (`string` g (deannotateTerm (first kv)))
+              (λ`__ks`.
+                let pair2 := nextBlankNode `__cx0`, node2 := first pair2, cx2 := second pair2
+                in eithers.map
+                  (λ`__dr`. (
+                      lists.concat2 (forObjects subject (keyIri `__ks`) (subjectsOf (first `__dr`))) (triplesOf (first `__dr`)),
+                      second `__dr`))
+                  (encodeTerm node2 (second kv) cx2 g)))
+          cx
+          (maps.toList m)),
+    wrap wt = encodeTerm
+        subject
+        (wrapTermToRecord
+          (WrappedTerm/typeName wt)
+          (WrappedTerm/body wt))
+        cx
+        g,
+    optional mterm = optionals.match
+        mterm
+        (right ([], cx))
+        (λ`__inner`. encodeTerm subject `__inner` cx g),
+    unit _ = eithers.map
+        (λ`__d`. ([`__d`], cx))
+        (withType
+          Name{"hydra.core.model.Unit"}
+          Description{
+            subject = resourceToNode subject,
+            graph = wrap(Graph){sets.empty}}),
+    record rec = let rname := Record/typeName rec, fields := Record/fields rec
+      in eithers.bind
+        (foldAccumResult
+          (λ`__cx0`, field. encodeField rname subject field `__cx0` g)
+          cx
+          fields)
+        (λ`__r`. eithers.map
+            (λ`__d`. ([`__d`], second `__r`))
+            (withType
+              rname
+              Description{
+                subject = resourceToNode subject,
+                graph = Graph{sets.fromList
+                  (lists.concat (first `__r`))}})),
+    set terms = eithers.map
+        (λ`__r`. (lists.concat (first `__r`), second `__r`))
+        (foldAccumResult
+          (λ`__cx0`, t.
+            let pair3 := nextBlankNode `__cx0`, node3 := first pair3, cx3 := second pair3
+            in encodeTerm node3 t cx3 g)
+          cx
+          (sets.toList terms)),
+    inject inj = let rname := Injection/typeName inj, field0 := Injection/field inj, absent := case Term (deannotateTerm (Field/term field0)) {
+          optional m = optionals.isNone m,
+          set st = sets.isEmpty st,
+          _ = false}, field := ifElse
+          absent
+          Field{
+            name = Field/name field0,
+            term = Term{`unit`}}
+          field0
+      in eithers.bind
+        (encodeField rname subject field cx g)
+        (λ`__r`. eithers.map
+            (λ`__d`. ([`__d`], second `__r`))
+            (withType
+              rname
+              Description{
+                subject = resourceToNode subject,
+                graph = Graph{sets.fromList (first `__r`)}})),
+    _ = unexpectedE "RDF-compatible term" "unsupported term variant"}
+
+## Encode a Hydra type as SHACL CommonProperties
+term encodeType = λtname, typ, cx.
+  let any := right (common [])
+  in case Type (deannotateType typ) {
+    application at = encodeType tname (ApplicationType/function at) cx,
+    either _ = any,
+    forall ft = encodeType
+        tname
+        (replaceFreeTypeVariable
+          (ForallType/parameter ft)
+          Type{`unit`}
+          (ForallType/body ft))
+        cx,
+    list _ = any,
+    literal lt = right (encodeLiteralType lt),
+    map _ = any,
+    pair _ = any,
+    wrap wt = encodeType tname (wrapTypeToRecord wt) cx,
+    record fts = eithers.map
+        (λ`__props`. common
+            [
+              shacl.model.CommonConstraint{
+                property = sets.fromList
+                    (lists.map (λ`__p`. shacl.model.Reference{definition = `__p`}) `__props`)}])
+        (eithers.mapList
+          (λ`__pair`. encodeFieldType
+              tname
+              (given (first `__pair`))
+              (second `__pair`)
+              cx)
+          (lists.zip
+            (lists.map
+              (λ`__i`. int32ToBigint `__i`)
+              (range 0:int32 (lists.length fts)))
+            fts)),
+    set _ = any,
+    union fts = eithers.map
+        (λ`__props`. common
+            [
+              shacl.model.CommonConstraint{
+                xone = sets.fromList
+                    (lists.map
+                      (λ`__p`. shacl.model.Reference{
+                          anonymous = node
+                              [
+                                shacl.model.CommonConstraint{
+                                  property = sets.fromList
+                                      [
+                                        shacl.model.Reference{definition = `__p`},
+                                        shacl.model.Reference{
+                                          anonymous = shacl.model.PropertyShape{
+                                            common = common [],
+                                            constraints = sets.fromList
+                                                [shacl.model.PropertyShapeConstraint{minCount = 1:bigint}],
+                                            description = wrap(LangStrings){maps.empty},
+                                            name = wrap(LangStrings){maps.empty},
+                                            path = shacl.model.PropertyShape/path
+                                                (shacl.model.Definition/target `__p`)}}]}]})
+                      `__props`)}])
+        (eithers.mapList (λ`__ft`. encodeFieldType tname none `__ft` cx) fts),
+    unit _ = any,
+    variable vname = right (common
+        [shacl.model.CommonConstraint{node = sets.fromList [shacl.model.Reference{named = nameToIri vname}]}]),
+    _ = unexpectedE "type" "unsupported type variant"}
+
+## Construct an error result with the given message
+term err = λmsg. left Error{other = wrap(OtherError){msg}}
+
+## Fold over a list, accumulating results and threading context through each step
+term foldAccumResult = λf, cx, xs. optionals.match
+    (lists.uncons xs)
+    (right ([], cx))
+    (λp. eithers.bind
+        (f cx (first p))
+        (λ`__r`. eithers.map
+            (λ`__rest`. (lists.cons (first `__r`) (first `__rest`), second `__rest`))
+            (foldAccumResult f (second `__r`) (second p))))
+
+## Construct a SHACL node shape from a list of common constraints
+term node = λconstraints. shacl.model.Shape{node = shacl.model.NodeShape{common = common constraints}}
+
+## Construct a default property shape with the given IRI as its path
+term property = λiri. shacl.model.PropertyShape{
+    common = defaultCommonProperties,
+    constraints = sets.empty,
+    description = wrap(LangStrings){maps.empty},
+    name = wrap(LangStrings){maps.empty},
+    path = iri}
+
+## Encode a module's type elements as a SHACL ShapesGraph
+term shaclCoder = λmod, cx, g.
+  let typeEls := optionals.givens
+      (lists.map
+        (λd. case packaging.Definition d {
+            type td = given ((λname, typ.
+                let schemaTerm := Term{
+                  variable = Name{"hydra.core.model.Type"}} in
+                let dataTerm := normalizeTermAnnotations
+                    Term{
+                      annotated = AnnotatedTerm{
+                        body = encode.model.type typ,
+                        annotation = wrapAnnotationMap
+                            (maps.fromList [(keyType, schemaTerm)])}} in
+                Binding{
+                  name = name,
+                  term = dataTerm,
+                  typeScheme = given TypeScheme{
+                      variables = [],
+                      body = Type{
+                        variable = Name{"hydra.core.model.Type"}},
+                      constraints = maps.empty}})
+                (packaging.TypeDefinition/name td)
+                (TypeScheme/body (packaging.TypeDefinition/body td))),
+            _ = none})
+        (packaging.Module/definitions mod)), toShape := λel. eithers.bind
+        (eithers.bimap
+          (λ`__de`. Error{other = OtherError{DecodingError/ `__de`}})
+          (λ`__t`. `__t`)
+          (decode.model.type g (Binding/term el)))
+        (λ`__typ`. eithers.map
+            (λ`__cp`. shacl.model.Definition{
+                iri = elementIri el,
+                target = shacl.model.Shape{
+                  node = shacl.model.NodeShape{
+                    common = `__cp`}}})
+            (encodeType (Binding/name el) `__typ` cx))
+  in eithers.map
+    (λ`__shapes`. (shacl.model.ShapesGraph{sets.fromList `__shapes`}, cx))
+    (eithers.mapList toShape typeEls)
+
+## Construct an error for unexpected input, given expected and found descriptions
+term unexpectedE = λexpected, found. err (strings.concat ["Expected ", expected, ", found: ", found])
+
+## Add an rdf:type triple to an RDF Description; fails if the subject is a literal, which cannot carry a type
+term withType = λname, desc.
+  let subj := Description/subject desc, triples := Graph/ (Description/graph desc), build := λsubjRes.
+      let triple := Triple{
+        subject = subjRes,
+        predicate = rdfIri "type",
+        object = Node{iri = nameToIri name}}
+      in right Description{
+        subject = subj,
+        graph = Graph{sets.insert triple triples}}
+  in case Node subj {
+    iri iri = build Resource{iri = iri},
+    bnode bnode = build Resource{bnode = bnode},
+    literal _ = unexpectedE "IRI or blank node subject" "literal subject"}

@@ -1,0 +1,94 @@
+# hydra-syntax: 2
+## Serialization functions for converting RDF graphs to N-Triples format expressions
+module hydra.rdf.serde
+
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.math
+import hydra.core.lib.optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.serialization
+import hydra.rdf.syntax
+
+## Convert a blank node to an expression
+term blankNodeToExpr = λbnode. noSep [cst "_:", cst (BlankNode/ bnode)]
+
+## Escape a single IRI character code to a string
+term escapeIriChar = λc. ifElse
+    (or
+      (lte c 32:int32)
+      (or
+        (equal c 60:int32)
+        (or
+          (equal c 62:int32)
+          (or
+            (equal c 34:int32)
+            (or
+              (equal c 123:int32)
+              (or
+                (equal c 125:int32)
+                (or (equal c 124:int32) (or (equal c 94:int32) (or (equal c 96:int32) (equal c 92:int32))))))))))
+    (uchar4 c)
+    (strings.fromList [c])
+
+## Escape a string for use in an N-Triples IRI. Disallowed characters are emitted as 4-digit UCHAR escapes.
+term escapeIriStr = λs. strings.concat (lists.map escapeIriChar (strings.toList s))
+
+## Escape a single literal character code to a string
+term escapeLiteralChar = λc. ifElse
+    (equal c 34:int32)
+    "\\\""
+    (ifElse
+      (equal c 92:int32)
+      "\\\\"
+      (ifElse (equal c 10:int32) "\\n" (ifElse (equal c 13:int32) "\\r" (strings.fromList [c]))))
+
+## Escape a string for use in an N-Triples literal
+term escapeLiteralString = λs. strings.concat (lists.map escapeLiteralChar (strings.toList s))
+
+## Convert an RDF graph to an expression
+term graphToExpr = λg. newlineSep (lists.map tripleToExpr (sets.toList (Graph/ g)))
+
+## Convert a value 0-15 to an uppercase hex digit code point
+term hexDigit = λn. ifElse (lt n 10:int32) (add n 48:int32) (add (sub n 10:int32) 65:int32)
+
+## Convert an IRI to an expression
+term iriToExpr = λiri. noSep [cst "<", cst (escapeIriStr (Iri/ iri)), cst ">"]
+
+## Convert a language tag to an expression
+term languageTagToExpr = λlang. noSep [cst "@", cst (LanguageTag/ lang)]
+
+## Convert a literal to an expression
+term literalToExpr = λlit.
+  let lex := Literal/lexicalForm lit, dt := Literal/datatypeIri lit, lang := Literal/languageTag lit, lexExpr := cst (strings.concat ["\"", escapeLiteralString lex, "\""]), suffix := match lang (noSep [cst "^^", iriToExpr dt]) languageTagToExpr
+  in noSep [lexExpr, suffix]
+
+## Convert a node to an expression
+term nodeToExpr = λn. case Node n {
+    iri iri = iriToExpr iri,
+    bnode bnode = blankNodeToExpr bnode,
+    literal lit = literalToExpr lit}
+
+## Convert an RDF graph to an N-Triples string
+term rdfGraphToNtriples = λg. printExpr (graphToExpr g)
+
+## Convert a resource to an expression
+term resourceToExpr = λr. case Resource r {iri iri = iriToExpr iri, bnode bnode = blankNodeToExpr bnode}
+
+## Convert a triple to an expression
+term tripleToExpr = λt.
+  let subj := Triple/subject t, pred := Triple/predicate t, obj := Triple/object t
+  in spaceSep [resourceToExpr subj, iriToExpr pred, nodeToExpr obj, cst "."]
+
+## Format a code point as a 4-digit UCHAR escape sequence
+term uchar4 = λc.
+  let d3 := withDefault 0:int32 (div c 4096:int32) in
+  let r3 := withDefault 0:int32 (mod c 4096:int32) in
+  let d2 := withDefault 0:int32 (div r3 256:int32) in
+  let r2 := withDefault 0:int32 (mod r3 256:int32) in
+  let d1 := withDefault 0:int32 (div r2 16:int32) in
+  let d0 := withDefault 0:int32 (mod r2 16:int32) in
+  strings.concat2 "\\u" (strings.fromList [hexDigit d3, hexDigit d2, hexDigit d1, hexDigit d0])

@@ -1,0 +1,189 @@
+# hydra-syntax: 2
+## A partial XML Schema model, focusing on datatypes. All simple datatypes (i.e. xsd:anySimpleType and below) are included.
+## See: https://www.w3.org/TR/xmlschema-2
+## Note: for most of the XML Schema datatype definitions included here, the associated Hydra type is simply
+##       the string type. Exceptions are made for xsd:boolean and most of the numeric types, where there is a clearly
+##       corresponding Hydra literal type.
+module hydra.rdf.xml.schema
+
+## The XSD anySimpleType, the base type of all simple (non-list, non-union-composed) XML Schema datatypes
+type AnySimpleType = wrap string
+
+## The XSD anyType, the root of the XML Schema type hierarchy
+type AnyType = wrap string
+
+## The XSD anyURI datatype: a URI reference
+type AnyURI = wrap string
+
+## The XSD base64Binary datatype: arbitrary binary data encoded as base64
+type Base64Binary = wrap string
+
+## The XSD boolean datatype: true or false
+type Boolean = wrap boolean
+
+## The XSD byte datatype: an 8-bit signed integer
+type Byte = wrap int8
+
+## An XML Schema constraining facet, restricting the value space of a datatype
+type ConstrainingFacet = wrap unit
+
+## The name of a built-in XML Schema datatype
+type Datatype = union{
+  anySimpleType: unit,
+  anyType: unit,
+  anyURI: unit,
+  base64Binary: unit,
+  boolean: unit,
+  byte: unit,
+  date: unit,
+  dateTime: unit,
+  decimal: unit,
+  double: unit,
+  duration: unit,
+  ENTITIES: unit,
+  ENTITY: unit,
+  float: unit,
+  gDay: unit,
+  gMonth: unit,
+  gMonthDay: unit,
+  gYear: unit,
+  gYearMonth: unit,
+  hexBinary: unit,
+  ID: unit,
+  IDREF: unit,
+  IDREFS: unit,
+  int: unit,
+  integer: unit,
+  language: unit,
+  long: unit,
+  NMTOKEN: unit,
+  NOTATION: unit,
+  name: unit,
+  negativeInteger: unit,
+  nonNegativeInteger: unit,
+  nonPositiveInteger: unit,
+  normalizedString: unit,
+  positiveInteger: unit,
+  qName: unit,
+  short: unit,
+  string: unit,
+  time: unit,
+  token: unit,
+  unsignedByte: unit,
+  unsignedInt: unit,
+  unsignedLong: unit,
+  unsignedShort: unit}
+
+## The XSD date datatype: a calendar date, optionally with a timezone
+type Date = wrap string
+
+## The XSD dateTime datatype: a date and time, optionally with a timezone
+type DateTime = wrap string
+
+## The XSD decimal datatype: an arbitrary-precision signed decimal number
+type Decimal = wrap string
+
+## The XSD double datatype: an IEEE 754 double-precision floating-point number
+type Double = wrap float64
+
+## The XSD duration datatype: a duration of time
+type Duration = wrap string
+
+## The XSD ENTITIES datatype: a whitespace-separated list of unparsed entity names
+type ENTITIES = wrap string
+
+## The XSD ENTITY datatype: the name of an unparsed entity
+type ENTITY = wrap string
+
+## The XSD float datatype: an IEEE 754 single-precision floating-point number
+type Float = wrap float32
+
+## The XSD gDay datatype: a day of the month, recurring
+type GDay = wrap string
+
+## The XSD gMonth datatype: a month of the year, recurring
+type GMonth = wrap string
+
+## The XSD gMonthDay datatype: a day of a specific month, recurring yearly
+type GMonthDay = wrap string
+
+## The XSD gYear datatype: a calendar year
+type GYear = wrap string
+
+## The XSD gYearMonth datatype: a specific month of a specific year
+type GYearMonth = wrap string
+
+## The XSD hexBinary datatype: arbitrary binary data encoded as hexadecimal
+type HexBinary = wrap string
+
+## The XSD ID datatype: an XML identifier attribute value, unique within a document
+type ID = wrap string
+
+## The XSD IDREF datatype: a reference to an XML ID attribute value
+type IDREF = wrap string
+
+## The XSD IDREFS datatype: a whitespace-separated list of IDREF values
+type IDREFS = wrap string
+
+## The XSD int datatype: a 32-bit signed integer
+type Int = wrap int32
+
+## The XSD integer datatype: an arbitrary-precision signed integer
+type Integer = wrap bigint
+
+## The XSD language datatype: an RFC 3066 language tag
+type Language = wrap string
+
+## The XSD long datatype: a 64-bit signed integer
+type Long = wrap int64
+
+## The XSD NMTOKEN datatype: an XML name token
+type NMTOKEN = wrap string
+
+## The XSD NOTATION datatype: the name of a notation declared in the document's DTD
+type NOTATION = wrap string
+
+## The XSD Name datatype: an XML Name (a token that may not start with a digit)
+type Name = wrap string
+
+## The XSD negativeInteger datatype: an arbitrary-precision integer less than zero
+type NegativeInteger = wrap bigint
+
+## The XSD nonNegativeInteger datatype: an arbitrary-precision integer greater than or equal to zero
+type NonNegativeInteger = wrap bigint
+
+## The XSD nonPositiveInteger datatype: an arbitrary-precision integer less than or equal to zero
+type NonPositiveInteger = wrap bigint
+
+## The XSD normalizedString datatype: a string with no carriage return, line feed, or tab characters
+type NormalizedString = wrap string
+
+## The XSD positiveInteger datatype: an arbitrary-precision integer greater than zero
+type PositiveInteger = wrap bigint
+
+## The XSD QName datatype: a namespace-qualified XML name
+type QName = wrap string
+
+## The XSD short datatype: a 16-bit signed integer
+type Short = wrap int16
+
+## The XSD string datatype: a character string
+type String = wrap string
+
+## The XSD time datatype: a time of day, optionally with a timezone
+type Time = wrap string
+
+## The XSD token datatype: a normalized string with no leading, trailing, or consecutive internal whitespace
+type Token = wrap string
+
+## The XSD unsignedByte datatype: an 8-bit unsigned integer
+type UnsignedByte = wrap uint8
+
+## The XSD unsignedInt datatype: a 32-bit unsigned integer
+type UnsignedInt = wrap uint32
+
+## The XSD unsignedLong datatype: a 64-bit unsigned integer
+type UnsignedLong = wrap uint64
+
+## The XSD unsignedShort datatype: a 16-bit unsigned integer
+type UnsignedShort = wrap uint16

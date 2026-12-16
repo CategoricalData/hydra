@@ -6,6 +6,7 @@
   "targetLanguages": ["haskell", "java", "python", "typescript"],
   "registries": ["haskell", "java", "python", "typescript", "scala"],
   "dependencies": ["hydra-kernel"],
+  "textualSources": "all",
   "modules": {
     "list": {
       "main": [

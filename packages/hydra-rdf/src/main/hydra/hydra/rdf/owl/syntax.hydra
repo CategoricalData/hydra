@@ -1,0 +1,491 @@
+# hydra-syntax: 2
+## An OWL 2 syntax model. See https://www.w3.org/TR/owl2-syntax
+module hydra.rdf.owl.syntax
+
+import hydra.rdf.syntax
+import hydra.rdf.xml.schema as schema
+
+## An OWL annotation on an axiom, consisting of a property and value
+type Annotation = record{
+  annotations: list Annotation,
+  property: AnnotationProperty,
+  value: AnnotationValue}
+
+## An OWL annotation assertion axiom
+type AnnotationAssertion = record{
+  annotations: list Annotation,
+  property: AnnotationProperty,
+  subject: AnnotationSubject,
+  value: AnnotationValue}
+
+## An OWL annotation axiom
+type AnnotationAxiom = union{
+  annotationAssertion: AnnotationAssertion,
+  annotationPropertyDomain: AnnotationPropertyDomain,
+  annotationPropertyRange: AnnotationPropertyRange,
+  subAnnotationPropertyOf: SubAnnotationPropertyOf}
+
+## An OWL annotation property, identified by an IRI
+type AnnotationProperty = wrap unit
+
+## An OWL axiom asserting the domain of an annotation property
+type AnnotationPropertyDomain = record{
+  annotations: list Annotation,
+  property: AnnotationProperty,
+  iri: Iri}
+
+## An OWL axiom asserting the range of an annotation property
+type AnnotationPropertyRange = record{
+  annotations: list Annotation,
+  property: AnnotationProperty,
+  iri: Iri}
+
+## An OWL annotation subject: an IRI or an anonymous individual
+type AnnotationSubject = union{
+  iri: Iri,
+  anonymousIndividual: AnonymousIndividual}
+
+## An OWL annotation value: an anonymous individual, IRI, or literal
+type AnnotationValue = union{
+  anonymousIndividual: AnonymousIndividual,
+  iri: Iri,
+  literal: Literal}
+
+## An OWL anonymous individual, identified by a blank node id
+type AnonymousIndividual = wrap unit
+
+## An OWL assertion axiom about individuals
+type Assertion = union{
+  classAssertion: ClassAssertion,
+  dataPropertyAssertion: DataPropertyAssertion,
+  differentIndividuals: DifferentIndividuals,
+  objectPropertyAssertion: ObjectPropertyAssertion,
+  negativeDataPropertyAssertion: NegativeDataPropertyAssertion,
+  negativeObjectPropertyAssertion: NegativeObjectPropertyAssertion,
+  sameIndividual: SameIndividual}
+
+## An OWL axiom asserting a characteristic (e.g. symmetric, transitive) of an object property
+type AsymmetricObjectProperty = record{
+  annotations: list Annotation,
+  property: ObjectPropertyExpression}
+
+## An OWL axiom
+type Axiom = union{
+  annotationAxiom: AnnotationAxiom,
+  assertion: Assertion,
+  classAxiom: ClassAxiom,
+  dataPropertyAxiom: DataPropertyAxiom,
+  datatypeDefinition: DatatypeDefinition,
+  declaration: Declaration,
+  hasKey: HasKey,
+  objectPropertyAxiom: ObjectPropertyAxiom}
+
+## An OWL class, identified by an IRI
+type Class = wrap unit
+
+## An OWL axiom asserting that an individual belongs to a class
+type ClassAssertion = record{
+  annotations: list Annotation,
+  class: ClassExpression,
+  individual: Individual}
+
+## An OWL axiom about classes
+type ClassAxiom = union{
+  disjointClasses: DisjointClasses,
+  disjointUnion: DisjointUnion,
+  equivalentClasses: EquivalentClasses,
+  subClassOf: SubClassOf}
+
+## An OWL class expression
+type ClassExpression = union{
+  class: Class,
+  dataSomeValuesFrom: DataSomeValuesFrom,
+  dataAllValuesFrom: DataAllValuesFrom,
+  dataHasValue: DataHasValue,
+  dataMinCardinality: DataMinCardinality,
+  dataMaxCardinality: DataMaxCardinality,
+  dataExactCardinality: DataExactCardinality,
+  objectAllValuesFrom: ObjectAllValuesFrom,
+  objectExactCardinality: ObjectExactCardinality,
+  objectHasSelf: ObjectHasSelf,
+  objectHasValue: ObjectHasValue,
+  objectIntersectionOf: ObjectIntersectionOf,
+  objectMaxCardinality: ObjectMaxCardinality,
+  objectMinCardinality: ObjectMinCardinality,
+  objectOneOf: ObjectOneOf,
+  objectSomeValuesFrom: ObjectSomeValuesFrom,
+  objectUnionOf: ObjectUnionOf}
+
+## An OWL universal data property restriction
+type DataAllValuesFrom = record{
+  property: (list DataPropertyExpression)@{minLength = 1:int32},
+  range: DataRange}
+
+## An OWL data range which is the complement of another data range
+type DataComplementOf = wrap DataRange
+
+## An OWL exact-cardinality restriction on a data property
+type DataExactCardinality = record{
+  bound: bigint,
+  property: DataPropertyExpression,
+  range: list DataRange}
+
+## An OWL data property restriction requiring a specific literal value
+type DataHasValue = record{
+  property: DataPropertyExpression,
+  value: Literal}
+
+## An OWL data range which is the intersection of two or more data ranges
+type DataIntersectionOf = wrap ((list DataRange)@{minLength = 2:int32})
+
+## An OWL maximum-cardinality restriction on a data property
+type DataMaxCardinality = record{
+  bound: bigint,
+  property: DataPropertyExpression,
+  range: list DataRange}
+
+## An OWL minimum-cardinality restriction on a data property
+type DataMinCardinality = record{
+  bound: bigint,
+  property: DataPropertyExpression,
+  range: list DataRange}
+
+## An OWL data range enumerating one or more literals
+type DataOneOf = wrap ((list Literal)@{minLength = 1:int32})
+
+## An OWL data property, identified by an IRI
+type DataProperty = wrap unit
+
+## An OWL axiom asserting a data property relationship between an individual and a literal
+type DataPropertyAssertion = record{
+  annotations: list Annotation,
+  property: DataPropertyExpression,
+  source: Individual,
+  target: Individual}
+
+## An OWL axiom about data properties
+type DataPropertyAxiom = union{
+  dataPropertyAxiom: DataPropertyAxiom,
+  dataPropertyRange: DataPropertyRange,
+  disjointDataProperties: DisjointDataProperties,
+  equivalentDataProperties: EquivalentDataProperties,
+  functionalDataProperty: FunctionalDataProperty,
+  subDataPropertyOf: SubDataPropertyOf}
+
+## An OWL axiom asserting the domain of a data property
+type DataPropertyDomain = record{
+  annotations: list Annotation,
+  property: DataPropertyExpression,
+  domain: ClassExpression}
+
+## An OWL data property expression
+type DataPropertyExpression = wrap DataProperty
+
+## An OWL axiom asserting the range of a data property
+type DataPropertyRange = record{
+  annotations: list Annotation,
+  property: DataPropertyExpression,
+  range: ClassExpression}
+
+## An OWL data range
+type DataRange = union{
+  dataComplementOf: DataComplementOf,
+  dataIntersectionOf: DataIntersectionOf,
+  dataOneOf: DataOneOf,
+  dataUnionOf: DataUnionOf,
+  datatype: Datatype,
+  datatypeRestriction: DatatypeRestriction}
+
+## An OWL existential data property restriction
+type DataSomeValuesFrom = record{
+  property: (list DataPropertyExpression)@{minLength = 1:int32},
+  range: DataRange}
+
+## An OWL data range which is the union of two or more data ranges
+type DataUnionOf = wrap ((list DataRange)@{minLength = 2:int32})
+
+## An OWL datatype, identified by an IRI
+type Datatype = union{
+
+  ## Note: XML Schema datatypes are treated as a special case in this model (not in the OWL 2 specification itself) because they are particularly common
+  xmlSchema: schema.Datatype,
+
+  other: Iri}
+
+## An OWL axiom defining a datatype in terms of a data range
+type DatatypeDefinition = record{
+  annotations: list Annotation,
+  datatype: Datatype,
+  range: DataRange}
+
+## An OWL datatype restricted by one or more constraining facets
+type DatatypeRestriction = record{
+  datatype: Datatype,
+  constraints: (list DatatypeRestrictionConstraint)@{minLength = 1:int32}}
+
+## A constraining facet used in an OWL datatype restriction
+type DatatypeRestrictionConstrainingFacet = union{
+
+  ## Note: XML Schema constraining facets are treated as a special case in this model (not in the OWL 2 specification itself) because they are particularly common
+  xmlSchema: schema.ConstrainingFacet,
+
+  other: Iri}
+
+## A single constraining facet and its restriction value in an OWL datatype restriction
+type DatatypeRestrictionConstraint = record{
+  constrainingFacet: DatatypeRestrictionConstrainingFacet,
+  restrictionValue: Literal}
+
+## An OWL entity declaration
+type Declaration = record{
+  annotations: list Annotation,
+  entity: Entity}
+
+## An OWL axiom asserting that two or more individuals are pairwise distinct
+type DifferentIndividuals = record{
+  annotations: list Annotation,
+  individuals: (list Individual)@{minLength = 2:int32}}
+
+## An OWL axiom asserting that two or more classes are pairwise disjoint
+type DisjointClasses = record{
+  annotations: list Annotation,
+  classes: (list ClassExpression)@{minLength = 2:int32}}
+
+## An OWL axiom asserting that two or more data properties are pairwise disjoint
+type DisjointDataProperties = record{
+  annotations: list Annotation,
+  properties: (list DataPropertyExpression)@{minLength = 2:int32}}
+
+## An OWL axiom asserting that two or more object properties are pairwise disjoint
+type DisjointObjectProperties = record{
+  annotations: list Annotation,
+  properties: (list ObjectPropertyExpression)@{minLength = 2:int32}}
+
+## An OWL axiom asserting that a class is the disjoint union of other class expressions
+type DisjointUnion = record{
+  annotations: list Annotation,
+  class: Class,
+  classes: (list ClassExpression)@{minLength = 2:int32}}
+
+## An OWL entity: a class, datatype, object/data/annotation property, or named individual
+type Entity = union{
+  annotationProperty: AnnotationProperty,
+  class: Class,
+  dataProperty: DataProperty,
+  datatype: Datatype,
+  namedIndividual: NamedIndividual,
+  objectProperty: ObjectProperty}
+
+## An OWL axiom asserting that two or more classes are equivalent
+type EquivalentClasses = record{
+  annotations: list Annotation,
+  classes: (list ClassExpression)@{minLength = 2:int32}}
+
+## An OWL axiom asserting that two or more data properties are equivalent
+type EquivalentDataProperties = record{
+  annotations: list Annotation,
+  properties: (list DataPropertyExpression)@{minLength = 2:int32}}
+
+## An OWL axiom asserting that two or more object properties are equivalent
+type EquivalentObjectProperties = record{
+  annotations: list Annotation,
+  properties: (list ObjectPropertyExpression)@{minLength = 2:int32}}
+
+## An OWL axiom asserting that a data property is functional
+type FunctionalDataProperty = record{
+  annotations: list Annotation,
+  property: DataPropertyExpression}
+
+## An OWL axiom asserting a characteristic (e.g. symmetric, transitive) of an object property
+type FunctionalObjectProperty = record{
+  annotations: list Annotation,
+  property: ObjectPropertyExpression}
+
+## An OWL axiom asserting that a set of properties functions as a key for a class
+type HasKey = record{
+  annotations: list Annotation,
+  class: ClassExpression,
+  objectProperties: list ObjectPropertyExpression,
+  dataProperties: list DataPropertyExpression}
+
+## An OWL individual: a named individual or an anonymous individual
+type Individual = union{
+  named: NamedIndividual,
+  anonymous: AnonymousIndividual}
+
+## An OWL axiom asserting a characteristic (e.g. symmetric, transitive) of an object property
+type InverseFunctionalObjectProperty = record{
+  annotations: list Annotation,
+  property: ObjectPropertyExpression}
+
+## An OWL axiom asserting that two object properties are inverses of each other
+type InverseObjectProperties = record{
+  annotations: list Annotation,
+  property1: ObjectPropertyExpression,
+  property2: ObjectPropertyExpression}
+
+## The inverse of an OWL object property
+type InverseObjectProperty = wrap ObjectProperty
+
+## An OWL axiom asserting a characteristic (e.g. symmetric, transitive) of an object property
+type IrreflexiveObjectProperty = record{
+  annotations: list Annotation,
+  property: ObjectPropertyExpression}
+
+## An OWL named individual, identified by an IRI
+type NamedIndividual = wrap unit
+
+## An OWL axiom asserting that a data property relationship does NOT hold
+type NegativeDataPropertyAssertion = record{
+  annotations: list Annotation,
+  property: DataPropertyExpression,
+  source: Individual,
+  target: Individual}
+
+## An OWL axiom asserting that an object property relationship does NOT hold
+type NegativeObjectPropertyAssertion = record{
+  annotations: list Annotation,
+  property: ObjectPropertyExpression,
+  source: Individual,
+  target: Individual}
+
+## An OWL universal object property restriction
+type ObjectAllValuesFrom = record{
+  property: ObjectPropertyExpression,
+  class: ClassExpression}
+
+## An OWL class expression which is the complement of another class expression
+type ObjectComplementOf = wrap ClassExpression
+
+## An OWL exact-cardinality restriction on an object property
+type ObjectExactCardinality = record{
+  bound: bigint,
+  property: ObjectPropertyExpression,
+  class: list ClassExpression}
+
+## An OWL class expression restricting an object property to self-relationships
+type ObjectHasSelf = wrap ObjectPropertyExpression
+
+## An OWL object property restriction requiring a specific individual value
+type ObjectHasValue = record{
+  property: ObjectPropertyExpression,
+  individual: Individual}
+
+## An OWL class expression which is the intersection of two or more class expressions
+type ObjectIntersectionOf = wrap ((list ClassExpression)@{minLength = 2:int32})
+
+## An OWL maximum-cardinality restriction on an object property
+type ObjectMaxCardinality = record{
+  bound: bigint,
+  property: ObjectPropertyExpression,
+  class: list ClassExpression}
+
+## An OWL minimum-cardinality restriction on an object property
+type ObjectMinCardinality = record{
+  bound: bigint,
+  property: ObjectPropertyExpression,
+  class: list ClassExpression}
+
+## An OWL class expression enumerating one or more individuals
+type ObjectOneOf = wrap ((list Individual)@{minLength = 1:int32})
+
+## An OWL object property, identified by an IRI
+type ObjectProperty = wrap unit
+
+## An OWL axiom asserting an object property relationship between two individuals
+type ObjectPropertyAssertion = record{
+  annotations: list Annotation,
+  property: ObjectPropertyExpression,
+  source: Individual,
+  target: Individual}
+
+## An OWL axiom about object properties
+type ObjectPropertyAxiom = union{
+  asymmetricObjectProperty: AsymmetricObjectProperty,
+  disjointObjectProperties: DisjointObjectProperties,
+  equivalentObjectProperties: EquivalentObjectProperties,
+  functionalObjectProperty: FunctionalObjectProperty,
+  inverseFunctionalObjectProperty: InverseFunctionalObjectProperty,
+  inverseObjectProperties: InverseObjectProperties,
+  irreflexiveObjectProperty: IrreflexiveObjectProperty,
+  objectPropertyDomain: ObjectPropertyDomain,
+  objectPropertyRange: ObjectPropertyRange,
+  reflexiveObjectProperty: ReflexiveObjectProperty,
+  subObjectPropertyOf: SubObjectPropertyOf,
+  symmetricObjectProperty: SymmetricObjectProperty,
+  transitiveObjectProperty: TransitiveObjectProperty}
+
+## An OWL axiom asserting the domain of an object property
+type ObjectPropertyDomain = record{
+  annotations: list Annotation,
+  property: ObjectPropertyExpression,
+  domain: ClassExpression}
+
+## An OWL object property expression: an object property or its inverse
+type ObjectPropertyExpression = union{
+  object: ObjectProperty,
+  inverseObject: InverseObjectProperty}
+
+## An OWL axiom asserting the range of an object property
+type ObjectPropertyRange = record{
+  annotations: list Annotation,
+  property: ObjectPropertyExpression,
+  range: ClassExpression}
+
+## An OWL existential object property restriction
+type ObjectSomeValuesFrom = record{
+  property: ObjectPropertyExpression,
+  class: ClassExpression}
+
+## An OWL class expression which is the union of two or more class expressions
+type ObjectUnionOf = wrap ((list ClassExpression)@{minLength = 2:int32})
+
+## An OWL ontology: a set of imports, annotations, and axioms
+type Ontology = record{
+  directImports: list Ontology,
+  annotations: list Annotation,
+  axioms: list Axiom}
+
+## An OWL axiom asserting a characteristic (e.g. symmetric, transitive) of an object property
+type ReflexiveObjectProperty = record{
+  annotations: list Annotation,
+  property: ObjectPropertyExpression}
+
+## An OWL axiom asserting that two or more individuals are the same
+type SameIndividual = record{
+  annotations: list Annotation,
+  individuals: (list Individual)@{minLength = 2:int32}}
+
+## An OWL axiom asserting an annotation-property subsumption relationship
+type SubAnnotationPropertyOf = record{
+  annotations: list Annotation,
+  subProperty: AnnotationProperty,
+  superProperty: AnnotationProperty}
+
+## An OWL axiom asserting a subclass relationship
+type SubClassOf = record{
+  annotations: list Annotation,
+  subClass: ClassExpression,
+  superClass: ClassExpression}
+
+## An OWL axiom asserting a data-property subsumption relationship
+type SubDataPropertyOf = record{
+  annotations: list Annotation,
+  subProperty: DataPropertyExpression,
+  superProperty: DataPropertyExpression}
+
+## An OWL axiom asserting an object-property subsumption relationship
+type SubObjectPropertyOf = record{
+  annotations: list Annotation,
+  subProperty: (list ObjectPropertyExpression)@{minLength = 1:int32},
+  superProperty: ObjectPropertyExpression}
+
+## An OWL axiom asserting a characteristic (e.g. symmetric, transitive) of an object property
+type SymmetricObjectProperty = record{
+  annotations: list Annotation,
+  property: ObjectPropertyExpression}
+
+## An OWL axiom asserting a characteristic (e.g. symmetric, transitive) of an object property
+type TransitiveObjectProperty = record{
+  annotations: list Annotation,
+  property: ObjectPropertyExpression}

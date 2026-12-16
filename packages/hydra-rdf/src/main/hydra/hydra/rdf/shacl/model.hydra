@@ -1,0 +1,222 @@
+# hydra-syntax: 2
+## A SHACL syntax model. See https://www.w3.org/TR/shacl
+module hydra.rdf.shacl.model
+
+import hydra.rdf.syntax
+
+## A SHACL closed-shape constraint, restricting a node's properties to those explicitly listed or ignored
+type Closed = record{
+  isClosed: boolean,
+  ignoredProperties: optional (set Property)}
+
+## Any of a number of constraint parameters which can be applied either to node or property shapes
+type CommonConstraint = union{
+
+  ## See https://www.w3.org/TR/shacl/#AndConstraintComponent
+  and: set (Reference Shape),
+
+  ## See https://www.w3.org/TR/shacl/#ClosedConstraintComponent
+  closed: Closed,
+
+  ## See https://www.w3.org/TR/shacl/#ClassConstraintComponent
+  class: set RdfsClass,
+
+  ## See https://www.w3.org/TR/shacl/#DatatypeConstraintComponent
+  datatype: Iri,
+
+  ## See https://www.w3.org/TR/shacl/#DisjointConstraintComponent
+  disjoint: set Property,
+
+  ## See https://www.w3.org/TR/shacl/#EqualsConstraintComponent
+  equals: set Property,
+
+  ## Specifies the condition that at least one value node is equal to the given RDF term. See https://www.w3.org/TR/shacl/#HasValueConstraintComponent
+  hasValue: set Node,
+
+  ## Specifies the condition that each value node is a member of a provided SHACL list. See https://www.w3.org/TR/shacl/#InConstraintComponent
+  in: list Node,
+
+  ## See https://www.w3.org/TR/shacl/#LanguageInConstraintComponent
+  languageIn: set LanguageTag,
+
+  ## See https://www.w3.org/TR/shacl/#NodeKindConstraintComponent
+  nodeKind: NodeKind,
+
+  ## See https://www.w3.org/TR/shacl/#NodeConstraintComponent
+  node: set (Reference NodeShape),
+
+  ## See https://www.w3.org/TR/shacl/#NotConstraintComponent
+  not: set (Reference Shape),
+
+  ## See https://www.w3.org/TR/shacl/#MaxExclusiveConstraintComponent
+  maxExclusive: Literal,
+
+  ## See https://www.w3.org/TR/shacl/#MaxInclusiveConstraintComponent
+  maxInclusive: Literal,
+
+  ## See https://www.w3.org/TR/shacl/#MaxLengthConstraintComponent
+  maxLength: bigint,
+
+  ## See https://www.w3.org/TR/shacl/#MinExclusiveConstraintComponent
+  minExclusive: Literal,
+
+  ## See https://www.w3.org/TR/shacl/#MinInclusiveConstraintComponent
+  minInclusive: Literal,
+
+  ## See https://www.w3.org/TR/shacl/#MinLengthConstraintComponent
+  minLength: bigint,
+
+  ## See https://www.w3.org/TR/shacl/#PatternConstraintComponent
+  pattern: Pattern,
+
+  ## See https://www.w3.org/TR/shacl/#PropertyConstraintComponent
+  property: set (Reference PropertyShape),
+
+  ## See https://www.w3.org/TR/shacl/#OrConstraintComponent
+  or: set (Reference Shape),
+
+  ## See https://www.w3.org/TR/shacl/#XoneConstraintComponent
+  xone: set (Reference Shape)}
+
+## Common constraint parameters and other properties for SHACL shapes
+type CommonProperties = record{
+
+  ## Common constraint parameters attached to this shape
+  constraints: set CommonConstraint,
+
+  ## See https://www.w3.org/TR/shacl/#deactivated
+  deactivated: optional boolean,
+
+  ## See https://www.w3.org/TR/shacl/#message
+  message: LangStrings,
+
+  ## See https://www.w3.org/TR/shacl/#severity
+  severity: Severity,
+
+  ## See https://www.w3.org/TR/shacl/#targetClass
+  targetClass: set RdfsClass,
+
+  ## See https://www.w3.org/TR/shacl/#targetNode
+  targetNode: set IriOrLiteral,
+
+  ## See https://www.w3.org/TR/shacl/#targetObjectsOf
+  targetObjectsOf: set Property,
+
+  ## See https://www.w3.org/TR/shacl/#targetSubjectsOf
+  targetSubjectsOf: set Property}
+
+## An instance of a type like sh:Shape or sh:NodeShape, together with a unique IRI for that instance
+type Definition a = record{
+  iri: Iri,
+  target: a}
+
+## The SHACL node kind of an RDF term
+type NodeKind = union{
+
+  ## A blank node
+  blankNode: unit,
+
+  ## An IRI
+  iri: unit,
+
+  ## A literal
+  literal: unit,
+
+  ## A blank node or an IRI
+  blankNodeOrIri: unit,
+
+  ## A blank node or a literal
+  blankNodeOrLiteral: unit,
+
+  ## An IRI or a literal
+  iriOrLiteral: unit}
+
+## A SHACL node shape. See https://www.w3.org/TR/shacl/#node-shapes
+type NodeShape = record{
+  common: CommonProperties}
+
+## A SHACL pattern. See https://www.w3.org/TR/shacl/#PatternConstraintComponent
+type Pattern = record{
+  regex: string,
+  flags: optional string}
+
+## A SHACL property shape. See https://www.w3.org/TR/shacl/#property-shapes
+type PropertyShape = record{
+
+  common: CommonProperties,
+
+  ## Any property shape -specific constraint parameters
+  constraints: set PropertyShapeConstraint,
+
+  ## See https://www.w3.org/TR/shacl/#defaultValue
+  defaultValue: optional Node,
+
+  ## See https://www.w3.org/TR/shacl/#name
+  description: LangStrings,
+
+  ## See https://www.w3.org/TR/shacl/#name
+  name: LangStrings,
+
+  ## See https://www.w3.org/TR/shacl/#order
+  order: optional bigint,
+
+  path: Iri}
+
+## A number of constraint parameters which are specific to property shapes, and cannot be applied to node shapes
+type PropertyShapeConstraint = union{
+
+  ## See https://www.w3.org/TR/shacl/#LessThanConstraintComponent
+  lessThan: set Property,
+
+  ## See https://www.w3.org/TR/shacl/#LessThanOrEqualsConstraintComponent
+  lessThanOrEquals: set Property,
+
+  ## The maximum cardinality. Node shapes cannot have any value for sh:maxCount. See https://www.w3.org/TR/shacl/#MaxCountConstraintComponent
+  maxCount: bigint,
+
+  ## The minimum cardinality. Node shapes cannot have any value for sh:minCount. See https://www.w3.org/TR/shacl/#MinCountConstraintComponent
+  minCount: bigint,
+
+  ## See https://www.w3.org/TR/shacl/#UniqueLangConstraintComponent
+  uniqueLang: boolean,
+
+  ## See https://www.w3.org/TR/shacl/#QualifiedValueShapeConstraintComponent
+  qualifiedValueShape: QualifiedValueShape}
+
+## A SHACL qualified value shape constraint, requiring a count of values conforming to a given shape
+type QualifiedValueShape = record{
+  qualifiedValueShape: Reference Shape,
+  qualifiedMaxCount: bigint,
+  qualifiedMinCount: bigint,
+  qualifiedValueShapesDisjoint: optional boolean}
+
+## Either an instance of a type like sh:Shape or sh:NodeShape, or an IRI which refers to an instance of that type
+type Reference a = union{
+
+  named: Iri,
+
+  ## An anonymous instance
+  anonymous: a,
+
+  ## An inline definition
+  definition: Definition a}
+
+## The severity of a SHACL constraint violation
+type Severity = union{
+
+  ## A non-critical constraint violation indicating an informative message
+  info: unit,
+
+  ## A non-critical constraint violation indicating a warning
+  warning: unit,
+
+  ## A constraint violation
+  violation: unit}
+
+## A SHACL node or property shape. See https://www.w3.org/TR/shacl/#shapes
+type Shape = union{
+  node: NodeShape,
+  property: PropertyShape}
+
+## An RDF graph containing zero or more shapes that is passed into a SHACL validation process so that a data graph can be validated against the shapes
+type ShapesGraph = wrap (set (Definition Shape))

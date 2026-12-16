@@ -28,7 +28,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [Core.ns, RdfSyntax.ns, XmlSchema.ns],
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.rdf.syntax", ModuleName "hydra.rdf.xml.schema"],
             moduleMetadata = descriptionMetadata (Just "An OWL 2 syntax model. See https://www.w3.org/TR/owl2-syntax")}
   where
     -- Alphabetical order by local type name, per the definition-ordering style guide

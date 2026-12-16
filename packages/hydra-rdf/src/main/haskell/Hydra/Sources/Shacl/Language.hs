@@ -83,7 +83,7 @@ module_ :: Module
 module_ = Module {
             moduleName = (ModuleName "hydra.rdf.shacl.language"),
             moduleDefinitions = [toDefinition shaclLanguage],
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Lexical.ns] L.++ KernelTypes.kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.coders", ModuleName "hydra.core.file", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.model", ModuleName "hydra.core.util", ModuleName "hydra.core.variants"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Language constraints for W3C SHACL")}
 shaclLanguage :: TypedTermDefinition Language
 shaclLanguage = define "shaclLanguage" $

@@ -1,0 +1,280 @@
+# hydra-syntax: 2
+## Serialize a SHACL ShapesGraph to RDF triples using the SHACL vocabulary
+module hydra.rdf.shaclRdf
+
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.math
+import hydra.core.lib.optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.rdf.serde
+import hydra.rdf.shacl.model
+import hydra.rdf.syntax
+import hydra.rdf.utils
+
+## Allocate a deterministic blank node for the k-th anonymous object of a SHACL property (given by its local name) on a subject. The label is derived from the subject, the property, and the ordinal, so serialization stays pure and stable. An IRI subject is escaped to [A-Za-z0-9_] characters; a blank node subject (itself allocated here) is used as-is. Because every allocated label contains '-' and an escaped IRI never does, the labels are injective.
+term anonymousBlankNode = λsubj, rel, k.
+  let parentKey := case Resource subj {
+      iri i = escapeBlankNodeLabelPart (Iri/ i),
+      bnode b = BlankNode/ b}
+  in Resource{
+    bnode = BlankNode{strings.concat
+      [parentKey, "-", rel, "-", printInt32 k]}}
+
+## Create a boolean literal node
+term booleanNode = λb. Node{literal = Literal{lexicalForm = ifElse b "true" "false", datatypeIri = xsd "boolean"}}
+
+## Serialize a CommonConstraint to triples
+term commonConstraintToTriples = λsubj, cc. case CommonConstraint cc {
+    datatype i = [tripleRII subj (sh "datatype") i],
+    class _ = [],
+    nodeKind nk = [tripleRII subj (sh "nodeKind") (nodeKindToIri nk)],
+    property refs = lists.concat
+        (lists.map
+          (λp. propertyRefToTriples subj (first p) (second p))
+          (lists.zip
+            (range 0:int32 (lists.length (sets.toList refs)))
+            (sets.toList refs))),
+    maxInclusive lit = [tripleRIN subj (sh "maxInclusive") Node{literal = lit}],
+    minInclusive lit = [tripleRIN subj (sh "minInclusive") Node{literal = lit}],
+    maxExclusive lit = [tripleRIN subj (sh "maxExclusive") Node{literal = lit}],
+    minExclusive lit = [tripleRIN subj (sh "minExclusive") Node{literal = lit}],
+    maxLength n = [tripleRIN subj (sh "maxLength") (integerNode n)],
+    minLength n = [tripleRIN subj (sh "minLength") (integerNode n)],
+    pattern pat = let `regex_` := Pattern/regex pat, `flags_` := Pattern/flags pat
+      in lists.concat
+        [
+          [tripleRIN subj (sh "pattern") (stringNode `regex_`)],
+          match `flags_` [] (λf. [tripleRIN subj (sh "flags") (stringNode f)])],
+    closed cl = [tripleRIN subj (sh "closed") (booleanNode (Closed/isClosed cl))],
+    hasValue nodes = lists.map
+        (λn. tripleRIN subj (sh "hasValue") n)
+        (sets.toList nodes),
+    in nodes = rdfListToTriples subj "in" nodes,
+    node refs = lists.concat
+        (lists.map
+          (λp. referenceToTriples
+              subj
+              "node"
+              inlineNodeShapeToTriples
+              (first p)
+              (second p))
+          (lists.zip
+            (range 0:int32 (lists.length (sets.toList refs)))
+            (sets.toList refs))),
+    not refs = lists.concat
+        (lists.map
+          (λp. referenceToTriples
+              subj
+              "not"
+              inlineShapeToTriples
+              (first p)
+              (second p))
+          (lists.zip
+            (range 0:int32 (lists.length (sets.toList refs)))
+            (sets.toList refs))),
+    and refs = referenceListToTriples
+        subj
+        "and"
+        inlineShapeToTriples
+        (sets.toList refs),
+    or refs = referenceListToTriples
+        subj
+        "or"
+        inlineShapeToTriples
+        (sets.toList refs),
+    xone refs = referenceListToTriples
+        subj
+        "xone"
+        inlineShapeToTriples
+        (sets.toList refs),
+    equals _ = [],
+    disjoint _ = [],
+    languageIn tags = rdfListToTriples
+        subj
+        "languageIn"
+        (lists.map
+          (λt. stringNode (LanguageTag/ t))
+          (sets.toList tags))}
+
+## Serialize CommonProperties to triples
+term commonPropertiesToTriples = λsubj, cp. lists.concat
+    [
+      lists.concat (lists.map (commonConstraintToTriples subj) (sets.toList (CommonProperties/constraints cp))),
+      match (CommonProperties/deactivated cp) [] (λb. [tripleRIN subj (sh "deactivated") (booleanNode b)]),
+      lists.concat
+        (lists.map
+          (λn. [tripleRIN subj (sh "targetNode") (iriOrLiteralToNode n)])
+          (sets.toList (CommonProperties/targetNode cp)))]
+
+## Serialize a Definition<Shape> to triples
+term definitionToTriples = λd.
+  let `iri_` := Definition/iri d, shape := Definition/target d
+  in case Shape shape {
+    node `ns_` = nodeShapeToTriples `iri_` `ns_`,
+    property ps = propertyShapeToTriples (iriResource `iri_`) ps}
+
+## Escape a string for use in a blank node label: ASCII letters and digits are kept, and every other character becomes '_' followed by its decimal code point and '_'. The result is valid in N-Triples blank node labels and never contains '-'.
+term escapeBlankNodeLabelPart = λs. strings.concat
+    (lists.map
+      (λc. ifElse
+          (or
+            (and (gte c 48:int32) (lte c 57:int32))
+            (or
+              (and (gte c 65:int32) (lte c 90:int32))
+              (and (gte c 97:int32) (lte c 122:int32))))
+          (strings.fromList [c])
+          (strings.concat ["_", printInt32 c, "_"]))
+      (strings.toList s))
+
+## Serialize a NodeShape to triples, given a subject resource (may be blank node), without any target
+term inlineNodeShapeToTriples = λsubj, `ns_`. lists.cons
+    (tripleRII subj (rdf "type") (sh "NodeShape"))
+    (commonPropertiesToTriples subj (NodeShape/common `ns_`))
+
+## Serialize a Shape to triples, given a subject resource (may be blank node), without any target
+term inlineShapeToTriples = λsubj, shape. case Shape shape {
+    node `ns_` = inlineNodeShapeToTriples subj `ns_`,
+    property ps = propertyShapeToTriples subj ps}
+
+## Create an integer literal node
+term integerNode = λn. Node{literal = Literal{lexicalForm = printBigint n, datatypeIri = xsd "integer"}}
+
+## Create an IRI node
+term iriNode = λi. Node{iri = i}
+
+## Convert an IriOrLiteral to an RDF Node
+term iriOrLiteralToNode = λil. case IriOrLiteral il {iri i = Node{iri = i}, literal lit = Node{literal = lit}}
+
+## Create an IRI resource
+term iriResource = λi. Resource{iri = i}
+
+## Convert a NodeKind to its SHACL IRI
+term nodeKindToIri = λnk. case NodeKind nk {
+    blankNode _ = sh "BlankNode",
+    iri _ = sh "IRI",
+    literal _ = sh "Literal",
+    blankNodeOrIri _ = sh "BlankNodeOrIRI",
+    blankNodeOrLiteral _ = sh "BlankNodeOrLiteral",
+    iriOrLiteral _ = sh "IRIOrLiteral"}
+
+## Serialize a NodeShape to triples
+term nodeShapeToTriples = λ`iri_`, `ns_`. lists.cons
+    (tripleIII `iri_` (sh "targetClass") `iri_`)
+    (inlineNodeShapeToTriples (iriResource `iri_`) `ns_`)
+
+## Serialize the k-th property shape reference of a subject (may be named, anonymous, or an inline definition)
+term propertyRefToTriples = λsubj, k, ref. referenceToTriples subj "property" propertyShapeToTriples k ref
+
+## Serialize a PropertyShapeConstraint to triples
+term propertyShapeConstraintToTriples = λsubj, psc. case PropertyShapeConstraint psc {
+    minCount n = [tripleRIN subj (sh "minCount") (integerNode n)],
+    maxCount n = [tripleRIN subj (sh "maxCount") (integerNode n)],
+    lessThan _ = [],
+    lessThanOrEquals _ = [],
+    uniqueLang b = [tripleRIN subj (sh "uniqueLang") (booleanNode b)],
+    qualifiedValueShape q = lists.concat
+        [
+          referenceToTriples subj "qualifiedValueShape" inlineShapeToTriples 0:int32 (QualifiedValueShape/qualifiedValueShape q),
+          [
+            tripleRIN subj (sh "qualifiedMinCount") (integerNode (QualifiedValueShape/qualifiedMinCount q)),
+            tripleRIN subj (sh "qualifiedMaxCount") (integerNode (QualifiedValueShape/qualifiedMaxCount q))],
+          match
+            (QualifiedValueShape/qualifiedValueShapesDisjoint q)
+            []
+            (λb. [tripleRIN subj (sh "qualifiedValueShapesDisjoint") (booleanNode b)])]}
+
+## Serialize a PropertyShape to triples, given a subject resource (may be blank node)
+term propertyShapeToTriples = λsubj, ps. lists.concat
+    [
+      [tripleRII subj (rdf "type") (sh "PropertyShape"), tripleRII subj (sh "path") (PropertyShape/path ps)],
+      commonPropertiesToTriples subj (PropertyShape/common ps),
+      lists.concat (lists.map (propertyShapeConstraintToTriples subj) (sets.toList (PropertyShape/constraints ps))),
+      match (PropertyShape/order ps) [] (λn. [tripleRIN subj (sh "order") (integerNode n)])]
+
+## Construct an IRI in the RDF namespace
+term rdf = λlocal. rdfIri local
+
+## Serialize a list-valued SHACL property (given by its local name, e.g. sh:in) as a single triple whose object is an RDF collection: a chain of rdf:first/rdf:rest cells on deterministic blank nodes, terminated by rdf:nil. An empty list is rdf:nil itself. Cell labels use the property name suffixed with 'List', so they never collide with blank nodes allocated for the list's own members.
+term rdfListToTriples = λsubj, rel, nodes.
+  let n := lists.length nodes, cell := λi. anonymousBlankNode subj (strings.concat2 rel "List") i, cellNode := λi. ifElse
+        (lt i n)
+        (resourceToNode (cell i))
+        (iriNode (rdf "nil"))
+  in lists.cons
+    (tripleRIN subj (sh rel) (cellNode 0:int32))
+    (lists.concat
+      (lists.map
+        (λp.
+          let i := first p, c := cell i
+          in [tripleRIN c (rdf "first") (second p), tripleRIN c (rdf "rest") (cellNode (add i 1:int32))])
+        (lists.zip (range 0:int32 n) nodes)))
+
+## Serialize a reference-valued SHACL property whose value is a single SHACL list of shapes (sh:and, sh:or, sh:xone): one triple whose object is the list of referenced shapes, plus the triples of any anonymous shapes.
+term referenceListToTriples = λsubj, rel, toTriples, refs.
+  let objs := givens
+      (lists.map
+        (λp. referenceToObject
+            subj
+            rel
+            toTriples
+            (first p)
+            (second p))
+        (lists.zip
+          (range 0:int32 (lists.length refs))
+          refs))
+  in lists.concat2
+    (rdfListToTriples subj rel (lists.map (λo. first o) objs))
+    (lists.concat (lists.map (λo. second o) objs))
+
+## Resolve the k-th reference-valued object of a SHACL property (given by its local name) on a subject to an RDF node, together with any triples describing it. A named reference is its IRI; an anonymous reference is a fresh deterministic blank node, onto which the inline shape is serialized using the given function. An inline definition is its own IRI, onto which the inline shape is serialized.
+term referenceToObject = λsubj, rel, toTriples, k, ref. case Reference ref {
+    named i = given (iriNode i, []),
+    anonymous x = let b := anonymousBlankNode subj rel k
+      in given (resourceToNode b, toTriples b x),
+    definition def = let `iri_` := Definition/iri def, target := Definition/target def
+      in given (iriNode `iri_`, toTriples (iriResource `iri_`) target)}
+
+## Serialize the k-th reference-valued object of a SHACL property (given by its local name) on a subject, as a triple linking the subject to the referenced shape plus any triples describing it.
+term referenceToTriples = λsubj, rel, toTriples, k, ref. match
+    (referenceToObject subj rel toTriples k ref)
+    []
+    (λo. lists.cons (tripleRIN subj (sh rel) (first o)) (second o))
+
+## Construct an IRI in the SHACL namespace
+term sh = λlocal. iri "http://www.w3.org/ns/shacl#" local
+
+## Convert a ShapesGraph to N-Triples string
+term shapesGraphToNtriples = λsg.
+  let triples := shapesGraphToTriples sg, descs := lists.map (λt. tripleToDescription t) triples
+  in rdfGraphToNtriples (descriptionsToGraph descs)
+
+## Convert a ShapesGraph to RDF triples
+term shapesGraphToTriples = λsg. lists.concat (lists.map (λd. definitionToTriples d) (sets.toList (ShapesGraph/ sg)))
+
+## Create a string literal node
+term stringNode = λs. Node{literal = Literal{lexicalForm = s, datatypeIri = xsd "string"}}
+
+## Create a triple from IRI subject, IRI predicate, and IRI object
+term tripleIII = λs, p, o. Triple{subject = iriResource s, predicate = p, object = iriNode o}
+
+## Create a triple from IRI subject, IRI predicate, and node object
+term tripleIIN = λs, p, o. Triple{subject = iriResource s, predicate = p, object = o}
+
+## Create a triple from resource subject, IRI predicate, and IRI object
+term tripleRII = λs, p, o. Triple{subject = s, predicate = p, object = iriNode o}
+
+## Create a triple from resource subject, IRI predicate, and node object
+term tripleRIN = λs, p, o. Triple{subject = s, predicate = p, object = o}
+
+## Convert a single triple to a description (one triple per description)
+term tripleToDescription = λt.
+  let subj := Triple/subject t
+  in Description{subject = resourceToNode subj, graph = Graph{sets.singleton t}}
+
+## Construct an IRI in the XML Schema namespace
+term xsd = λlocal. xmlSchemaDatatypeIri local

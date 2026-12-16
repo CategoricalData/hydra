@@ -97,7 +97,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Names.ns, Strip.ns, Annotations.ns, Constants.ns, ModuleName "hydra.core.decode.model", ExtractCore.ns, Formatting.ns, Lexical.ns, RdfUtils.ns, Rewriting.ns, Variables.ns] L.++ (ShaclModel.ns:RdfSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.annotations", ModuleName "hydra.core.constants", ModuleName "hydra.core.decode.model", ModuleName "hydra.core.encode.model", ModuleName "hydra.core.errors", ModuleName "hydra.core.extract.model", ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.math", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.packaging", ModuleName "hydra.core.rewriting", ModuleName "hydra.core.strip", ModuleName "hydra.core.variables", ModuleName "hydra.rdf.shacl.model", ModuleName "hydra.rdf.syntax", ModuleName "hydra.rdf.utils"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "SHACL coder: converts Hydra types and terms to SHACL shapes and RDF descriptions")}
   where
     definitions = [

@@ -1,0 +1,121 @@
+# hydra-syntax: 2
+## Utility functions for working with RDF graphs and descriptions
+module hydra.rdf.utils
+
+import hydra.core.formatting
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.math
+import hydra.core.lib.optionals
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.names
+import hydra.core.packaging
+import hydra.core.util
+import hydra.rdf.syntax as syntax
+
+## Convert a list of descriptions to an RDF graph
+term descriptionsToGraph = λds. syntax.Graph{sets.fromList (triplesOf ds)}
+
+## Create an empty description with a given node
+term emptyDescription = λnode. syntax.Description{subject = node, graph = emptyRdfGraph}
+
+## An empty LangStrings value
+term emptyLangStrings = wrap(syntax.LangStrings){maps.empty}
+
+## An empty RDF graph
+term emptyRdfGraph = wrap(syntax.Graph){sets.empty}
+
+## Encode a Hydra literal as an RDF literal
+term encodeLiteral = λlit. case model.Literal lit {
+    binary s = syntax.Literal{
+      lexicalForm = binaryToBase64 s,
+      datatypeIri = xmlSchemaDatatypeIri "base64Binary"},
+    boolean b = syntax.Literal{
+      lexicalForm = ifElse b "true" "false",
+      datatypeIri = xmlSchemaDatatypeIri "boolean"},
+    decimal d = syntax.Literal{
+      lexicalForm = printDecimal d,
+      datatypeIri = xmlSchemaDatatypeIri "decimal"},
+    float f = case model.FloatValue f {
+        float32 v = syntax.Literal{
+          lexicalForm = printFloat32 v,
+          datatypeIri = xmlSchemaDatatypeIri "float"},
+        float64 v = syntax.Literal{
+          lexicalForm = printFloat64 v,
+          datatypeIri = xmlSchemaDatatypeIri "double"}},
+    integer i = case model.IntegerValue i {
+        bigint v = syntax.Literal{
+          lexicalForm = printBigint v,
+          datatypeIri = xmlSchemaDatatypeIri "integer"},
+        int8 v = syntax.Literal{
+          lexicalForm = printInt8 v,
+          datatypeIri = xmlSchemaDatatypeIri "byte"},
+        int16 v = syntax.Literal{
+          lexicalForm = printInt16 v,
+          datatypeIri = xmlSchemaDatatypeIri "short"},
+        int32 v = syntax.Literal{
+          lexicalForm = printInt32 v,
+          datatypeIri = xmlSchemaDatatypeIri "int"},
+        int64 v = syntax.Literal{
+          lexicalForm = printInt64 v,
+          datatypeIri = xmlSchemaDatatypeIri "long"},
+        uint8 v = syntax.Literal{
+          lexicalForm = printUint8 v,
+          datatypeIri = xmlSchemaDatatypeIri "unsignedByte"},
+        uint16 v = syntax.Literal{
+          lexicalForm = printUint16 v,
+          datatypeIri = xmlSchemaDatatypeIri "unsignedShort"},
+        uint32 v = syntax.Literal{
+          lexicalForm = printUint32 v,
+          datatypeIri = xmlSchemaDatatypeIri "unsignedInt"},
+        uint64 v = syntax.Literal{
+          lexicalForm = printUint64 v,
+          datatypeIri = xmlSchemaDatatypeIri "unsignedLong"}},
+    string s = syntax.Literal{
+      lexicalForm = s,
+      datatypeIri = xmlSchemaDatatypeIri "string"}}
+
+## Create triples from a subject, predicate, and list of object nodes
+term forObjects = λsubj, pred, objs. lists.map
+    (λobj. syntax.Triple{subject = subj, predicate = pred, object = obj})
+    objs
+
+## Construct an IRI from a namespace and local name
+term iri = λns, local. syntax.Iri{strings.concat2 ns local}
+
+## Construct a key IRI from a local name
+term keyIri = λlocal. iri "urn:key:" local
+
+## Merge a list of RDF graphs into a single graph
+term mergeGraphs = λgraphs. syntax.Graph{sets.unions (lists.map syntax.Graph/ graphs)}
+
+## Convert a Hydra name to an RDF IRI
+term nameToIri = λname. syntax.Iri{strings.concat2 "urn:" (model.Name/ name)}
+
+## Generate the next blank node and an incremented counter
+term nextBlankNode = λcounter. (syntax.Resource{bnode = syntax.BlankNode{strings.concat2 "b" (printInt32 counter)}}, add counter 1:int32)
+
+## Construct a property IRI from a record name and field name
+term propertyIri = λrname, fname.
+  let qualName := qualifyName rname, gname := QualifiedName/moduleName qualName, `local_` := QualifiedName/local qualName
+  in syntax.Iri{strings.concat
+    ["urn:", match gname "" ModuleName/, "#", decapitalize `local_`, capitalize (model.Name/ fname)]}
+
+## Construct an RDF namespace IRI
+term rdfIri = λlocal. iri "http://www.w3.org/1999/02/22-rdf-syntax-ns#" local
+
+## Convert a resource to a node
+term resourceToNode = λr. case syntax.Resource r {iri i = syntax.Node{iri = i}, bnode b = syntax.Node{bnode = b}}
+
+## Extract subjects from a list of descriptions
+term subjectsOf = λdescs. lists.map syntax.Description/subject descs
+
+## Extract all triples from a list of descriptions
+term triplesOf = λdescs. lists.concat (lists.map (λd. sets.toList (syntax.Graph/ (syntax.Description/graph d))) descs)
+
+## Construct an XML Schema datatype IRI
+term xmlSchemaDatatypeIri = λlocal. iri "http://www.w3.org/2001/XMLSchema#" local

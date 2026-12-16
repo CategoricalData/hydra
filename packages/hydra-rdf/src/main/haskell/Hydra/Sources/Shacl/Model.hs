@@ -26,7 +26,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [RdfSyntax.ns, Core.ns],
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.rdf.syntax"],
             moduleMetadata = descriptionMetadata (Just "A SHACL syntax model. See https://www.w3.org/TR/shacl")}
   where
     definitions = [

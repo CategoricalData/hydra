@@ -1,0 +1,685 @@
+# hydra-syntax: 2
+## A Shex model. Based on the BNF at:
+##   https://github.com/shexSpec/grammar/blob/master/bnf
+module hydra.rdf.shex.syntax
+
+## ShEx grammar production: Annotation ::= '//' Predicate (Iri | Literal)
+type Annotation = record{
+  Predicate: Predicate,
+  alts: AnnotationAlts}
+
+## A synthetic Hydra type representing the alternatives of the ShEx Annotation production
+type AnnotationAlts = union{
+  Iri: Iri,
+  Literal: Literal}
+
+## ShEx grammar production: AtpNameLn ::= '@' PnameNs PnLocal
+type AtpNameLn = record{
+  PnameNs: PnameNs,
+  PnLocal: PnLocal}
+
+## ShEx grammar production: AtpNameNs ::= '@' PnPrefix? ':'
+type AtpNameNs = wrap (optional PnPrefix)
+
+## ShEx grammar production: BaseDecl ::= 'BASE' IriRef
+type BaseDecl = wrap IriRef
+
+## ShEx grammar production: BlankNode ::= BlankNodeLabel
+type BlankNode = wrap BlankNodeLabel
+
+## A component of the ShEx BlankNodeLabel production
+type BlankNodeLabel = record{
+  alts: BlankNodeLabelAlts,
+  ListOfAlts: optional (list BlankNodeLabelListOfAltsOptionElmt),
+  PnChars: PnChars}
+
+## A synthetic Hydra type representing the alternatives of the ShEx BlankNodeLabel production
+type BlankNodeLabelAlts = union{
+  PnCharsU: PnCharsU,
+  regex: string}
+
+## A synthetic Hydra type representing one alternative of an optional list element within the ShEx BlankNodeLabel production
+type BlankNodeLabelListOfAltsOptionElmt = union{
+  PnChars: PnChars,
+  Period: unit}
+
+## ShEx grammar production: BooleanLiteral ::= 'true' | 'false'
+type BooleanLiteral = union{
+  True: unit,
+  False: unit}
+
+## A component of the ShEx BracketedTripleExpr production
+type BracketedTripleExpr = record{
+  InnerTripleExpr: InnerTripleExpr,
+  Cardinality: optional Cardinality,
+  listOfAnnotation: list Annotation,
+  SemanticActions: SemanticActions}
+
+## ShEx grammar production: Cardinality ::= '*' | '+' | '?' | RepeatRange
+type Cardinality = union{
+  Ast: unit,
+  Plus: unit,
+  Quest: unit,
+  RepeatRange: RepeatRange}
+
+## A component of the ShEx Code production
+type Code = wrap (list CodeElmt)
+
+## ShEx grammar production: CodeDecl ::= '%' Iri (Code | '%')
+type CodeDecl = record{
+  Iri: Iri,
+  alts: CodeDeclAlts}
+
+## A synthetic Hydra type representing the alternatives of the ShEx CodeDecl production
+type CodeDeclAlts = union{
+  Code: Code,
+  Percnt: unit}
+
+## A synthetic Hydra type representing one element of the ShEx Code production
+type CodeElmt = union{
+  regex: string,
+  sequence: string,
+  Uchar: Uchar}
+
+## ShEx grammar production: Datatype ::= Iri
+type Datatype = wrap Iri
+
+## A component of the ShEx Decimal production
+type Decimal = wrap string
+
+## ShEx grammar production: Directive ::= BaseDecl | PrefixDecl
+type Directive = union{
+  BaseDecl: BaseDecl,
+  PrefixDecl: PrefixDecl}
+
+## A component of the ShEx Double production
+type Double = wrap string
+
+## ShEx grammar production: Echar ::= '\' [tbnrf\'']
+type Echar = wrap string
+
+## ShEx grammar production: Exclusion ::= '-' Iri '~'?
+type Exclusion = wrap Iri
+
+## ShEx grammar production: ExtraPropertySet ::= 'EXTRA' Predicate+
+type ExtraPropertySet = wrap (list Predicate)
+
+## ShEx grammar production: GroupTripleExpr ::= SingleElementGroup | MultiElementGroup
+type GroupTripleExpr = union{
+  SingleElementGroup: SingleElementGroup,
+  MultiElementGroup: MultiElementGroup}
+
+## ShEx grammar production: Hex ::= [0-9] | [A-F] | [a-f]
+type Hex = wrap string
+
+## ShEx grammar production: Include ::= '&' TripleExprLabel
+type Include = wrap TripleExprLabel
+
+## ShEx grammar production: IncludeSet ::= '&' ShapeExprLabel+
+type IncludeSet = wrap (list ShapeExprLabel)
+
+## ShEx grammar production: InlineShapeAnd ::= InlineShapeNot ('AND' InlineShapeNot)*
+type InlineShapeAnd = record{
+  InlineShapeNot: InlineShapeNot,
+  listOfSequence: list InlineShapeNot}
+
+## A component of the ShEx InlineShapeAtom production
+type InlineShapeAtom = union{
+  seq: InlineShapeAtomSequence,
+  seq2: InlineShapeAtomSequence2,
+  sequence3: ShapeExpression,
+  Period: unit}
+
+## A synthetic Hydra type representing a sequence within the ShEx InlineShapeAtom production
+type InlineShapeAtomSequence = record{
+  NodeConstraint: NodeConstraint,
+  InlineShapeOrRef: optional InlineShapeOrRef}
+
+## A synthetic Hydra type representing a secondary sequence within the ShEx InlineShapeAtom production
+type InlineShapeAtomSequence2 = record{
+  InlineShapeOrRef: InlineShapeOrRef,
+  NodeConstraint: optional NodeConstraint}
+
+## A component of the ShEx InlineShapeDefinition production
+type InlineShapeDefinition = record{
+  listOfAlts: list InlineShapeDefinitionListOfAltsElmt,
+  TripleExpression: optional TripleExpression}
+
+## A synthetic Hydra type representing one element of the ShEx InlineShapeDefinitionListOfAlts production
+type InlineShapeDefinitionListOfAltsElmt = union{
+  IncludeSet: IncludeSet,
+  ExtraPropertySet: ExtraPropertySet,
+  CLOSED: unit}
+
+## ShEx grammar production: InlineShapeExpression ::= InlineShapeOr
+type InlineShapeExpression = wrap InlineShapeOr
+
+## ShEx grammar production: InlineShapeNot ::= 'NOT'? InlineShapeAtom
+type InlineShapeNot = record{
+  NOT: optional unit,
+  InlineShapeAtom: InlineShapeAtom}
+
+## ShEx grammar production: InlineShapeOr ::= InlineShapeAnd ('OR' InlineShapeAnd)*
+type InlineShapeOr = record{
+  ShapeAnd: ShapeAnd,
+  listOfSequence: list InlineShapeAnd}
+
+## A component of the ShEx InlineShapeOrRef production
+type InlineShapeOrRef = union{
+  InlineShapeDefinition: InlineShapeDefinition,
+  AtpNameLn: AtpNameLn,
+  AtpNameNs: AtpNameNs,
+  sequence: ShapeExprLabel}
+
+## ShEx grammar production: InnerTripleExpr ::= MultiElementGroup | MultiElementOneOf
+type InnerTripleExpr = union{
+  MultiElementGroup: MultiElementGroup,
+  MultiElementOneOf: MultiElementOneOf}
+
+## A component of the ShEx Integer production
+type Integer = wrap string
+
+## ShEx grammar production: Iri ::= IriRef | PrefixedName
+type Iri = union{
+  IriRef: IriRef,
+  PrefixedName: PrefixedName}
+
+## A component of the ShEx IriRange production
+type IriRange = union{
+  seq: IriRangeSequence,
+  sequence2: list Exclusion}
+
+## A synthetic Hydra type representing a sequence within the ShEx IriRange production
+type IriRangeSequence = record{
+  Iri: Iri,
+  Sequence: optional (list Exclusion)}
+
+## A component of the ShEx IriRef production
+type IriRef = wrap (list IriRefElmt)
+
+## A synthetic Hydra type representing one element of the ShEx IriRef production
+type IriRefElmt = union{
+  regex: string,
+  Uchar: Uchar}
+
+## A component of the ShEx LangTag production
+type LangTag = wrap string
+
+## ShEx grammar production: Literal ::= RdfLiteral | NumericLiteral | BooleanLiteral
+type Literal = union{
+  RdfLiteral: RdfLiteral,
+  NumericLiteral: NumericLiteral,
+  BooleanLiteral: BooleanLiteral}
+
+## ShEx grammar production: MultiElementGroup ::= UnaryTripleExpr (';' UnaryTripleExpr)+ ';'?
+type MultiElementGroup = record{
+  UnaryTripleExpr: UnaryTripleExpr,
+  listOfSequence: list UnaryTripleExpr,
+  Semi: optional unit}
+
+## ShEx grammar production: MultiElementOneOf ::= GroupTripleExpr ('|' GroupTripleExpr)+
+type MultiElementOneOf = record{
+  GroupTripleExpr: GroupTripleExpr,
+  listOfSequence: list GroupTripleExpr}
+
+## A component of the ShEx NodeConstraint production
+type NodeConstraint = union{
+  sequence: list XsFacet,
+  seq2: NodeConstraintSequence2,
+  seq3: NodeConstraintSequence3,
+  seq4: NodeConstraintSequence4,
+  seq5: NodeConstraintSequence5,
+  listOfXsFacet: list XsFacet}
+
+## A synthetic Hydra type representing a secondary sequence within the ShEx NodeConstraint production
+type NodeConstraintSequence2 = record{
+  NonLiteralKind: NonLiteralKind,
+  listOfStringFacet: list StringFacet}
+
+## A synthetic Hydra type representing a tertiary sequence within the ShEx NodeConstraint production
+type NodeConstraintSequence3 = record{
+  Datatype: Datatype,
+  listOfXsFacet: list XsFacet}
+
+## A synthetic Hydra type representing a quaternary sequence within the ShEx NodeConstraint production
+type NodeConstraintSequence4 = record{
+  ValueSet: ValueSet,
+  listOfXsFacet: list XsFacet}
+
+## A synthetic Hydra type representing a quinary sequence within the ShEx NodeConstraint production
+type NodeConstraintSequence5 = record{
+  ValueSet: ValueSet,
+  listOfXsFacet: list XsFacet}
+
+## ShEx grammar production: NonLiteralKind ::= 'IRI' | 'BNODE' | 'NONLITERAL'
+type NonLiteralKind = union{
+  IRI: unit,
+  BNODE: unit,
+  NONLITERAL: unit}
+
+## ShEx grammar production: NotStartAction ::= start | shapeExprDecl
+type NotStartAction = union{
+  start: ShapeExpression,
+  declaration: NotStartActionShapeExprDecl}
+
+## A component of the ShEx NotStartActionShapeExprDecl production
+type NotStartActionShapeExprDecl = record{
+  ShapeExprLabel: ShapeExprLabel,
+  alts: NotStartActionShapeExprDeclAlts}
+
+## A synthetic Hydra type representing the alternatives of the ShEx NotStartActionShapeExprDecl production
+type NotStartActionShapeExprDeclAlts = union{
+  ShapeExpression: ShapeExpression,
+  EXTERNAL: unit}
+
+## A component of the ShEx NumericFacet production
+type NumericFacet = union{
+  seq: NumericFacetSequence,
+  seq2: NumericFacetSequence2}
+
+## A synthetic Hydra type representing a sequence within the ShEx NumericFacet production
+type NumericFacetSequence = record{
+  NumericRange: NumericRange,
+  NumericLiteral: NumericLiteral}
+
+## A synthetic Hydra type representing a secondary sequence within the ShEx NumericFacet production
+type NumericFacetSequence2 = record{
+  NumericLength: NumericLength,
+  Integer: Integer}
+
+## A component of the ShEx NumericLength production
+type NumericLength = union{
+  TOTALDIGITS: unit,
+  FRACTIONDIGITS: unit}
+
+## ShEx grammar production: NumericLiteral ::= Integer | Decimal | Double
+type NumericLiteral = union{
+  Integer: Integer,
+  Decimal: Decimal,
+  Double: Double}
+
+## A component of the ShEx NumericRange production
+type NumericRange = union{
+  MININCLUSIVE: unit,
+  MINEXCLUSIVE: unit,
+  MAXINCLUSIVE: unit,
+  MAXEXCLUSIVE: unit}
+
+## ShEx grammar production: OneOfTripleExpr ::= GroupTripleExpr | MultiElementOneOf
+type OneOfTripleExpr = union{
+  GroupTripleExpr: GroupTripleExpr,
+  MultiElementOneOf: MultiElementOneOf}
+
+## ShEx grammar production: Percent ::= '%' Hex Hex
+type Percent = record{
+  Hex: Hex,
+  Hex2: Hex}
+
+## ShEx grammar production: Plx ::= Percent | PnLocalEsc
+type Plx = union{
+  Percent: Percent,
+  PnLocalEsc: PnLocalEsc}
+
+## A component of the ShEx PnChars production
+type PnChars = union{
+  PnCharsU: PnCharsU,
+  Minus: unit,
+  regex: string}
+
+## A component of the ShEx PnCharsBase production
+type PnCharsBase = union{
+  regex: string,
+  regex2: string}
+
+## ShEx grammar production: PnCharsU ::= PnCharsBase | '_'
+type PnCharsU = union{
+  PnCharsBase: PnCharsBase,
+  Lowbar: unit}
+
+## A component of the ShEx PnLocal production
+type PnLocal = record{
+  alts: PnLocalAlts,
+  Sequence: optional PnLocalSequenceOption}
+
+## A synthetic Hydra type representing the alternatives of the ShEx PnLocal production
+type PnLocalAlts = union{
+  PnCharsU: PnCharsU,
+  Colon: unit,
+  regex: string,
+  Plx: Plx}
+
+## A component of the ShEx PnLocalEsc production
+type PnLocalEsc = wrap string
+
+## A synthetic Hydra type representing an optional group within the ShEx PnLocal production
+type PnLocalSequenceOption = record{
+  listOfAlts: list PnLocalSequenceOptionListOfAltsElmt,
+  alts: PnLocalSequenceOptionAlts}
+
+## A synthetic Hydra type representing the alternatives of an optional group within the ShEx PnLocal production
+type PnLocalSequenceOptionAlts = union{
+  PnChars: PnChars,
+  Colon: unit,
+  Plx: Plx}
+
+## A synthetic Hydra type representing one alternative of an optional repeated group within the ShEx PnLocal production
+type PnLocalSequenceOptionListOfAltsElmt = union{
+  PnChars: PnChars,
+  Period: unit,
+  Colon: unit,
+  Plx: Plx}
+
+## A component of the ShEx PnPrefix production
+type PnPrefix = record{
+  PnCharsBase: PnCharsBase,
+  Sequence: optional PnPrefixSequenceOption}
+
+## A synthetic Hydra type representing an optional group within the ShEx PnPrefix production
+type PnPrefixSequenceOption = record{
+  alts: PnPrefixSequenceOptionAlts,
+  PnChars: PnChars}
+
+## A synthetic Hydra type representing the alternatives of an optional group within the ShEx PnPrefix production
+type PnPrefixSequenceOptionAlts = union{
+  PnChars: PnChars,
+  Period: unit}
+
+## ShEx grammar production: PnameLn ::= PnameNs PnLocal
+type PnameLn = record{
+  PnameNs: PnameNs,
+  PnLocal: PnLocal}
+
+## ShEx grammar production: PnameNs ::= PnPrefix? ':'
+type PnameNs = wrap (optional PnPrefix)
+
+## ShEx grammar production: Predicate ::= Iri | RdfType
+type Predicate = union{
+  Iri: Iri,
+  RdfType: RdfType}
+
+## ShEx grammar production: PrefixDecl ::= 'PREFIX' PnameNs IriRef
+type PrefixDecl = record{
+  PnameNs: PnameNs,
+  IriRef: IriRef}
+
+## ShEx grammar production: PrefixedName ::= PnameLn | PnameNs
+type PrefixedName = union{
+  PnameLn: PnameLn,
+  PnameNs: PnameNs}
+
+## ShEx grammar production: RdfLiteral ::= String (LangTag | '^^' Datatype)?
+type RdfLiteral = record{
+  String: String,
+  Alts: optional RdfLiteralAltsOption}
+
+## A synthetic Hydra type representing an optional alternative within the ShEx RdfLiteral production
+type RdfLiteralAltsOption = union{
+  LangTag: LangTag,
+  sequence: Datatype}
+
+## ShEx grammar production: RdfType ::= 'a'
+type RdfType = wrap unit
+
+## A component of the ShEx Regexp production
+type Regexp = record{
+  listOfAlts: list RegexpListOfAltsElmt,
+  listOfRegex: list string}
+
+## A synthetic Hydra type representing one element of the ShEx RegexpListOfAlts production
+type RegexpListOfAltsElmt = union{
+  regex: string,
+  sequence: string,
+  Uchar: Uchar}
+
+## A component of the ShEx RepeatRange production
+type RepeatRange = record{
+  Integer: Integer,
+  Sequence: optional (optional (optional RepeatRangeSequenceOptionOptionOption))}
+
+## A synthetic Hydra type representing a nested optional group within the ShEx RepeatRange production
+type RepeatRangeSequenceOptionOptionOption = union{
+  Integer: Integer,
+  Ast: unit}
+
+## ShEx grammar production: SemanticActions ::= CodeDecl*
+type SemanticActions = wrap (list CodeDecl)
+
+## ShEx grammar production: SenseFlags ::= '^'
+type SenseFlags = wrap unit
+
+## ShEx grammar production: ShapeAnd ::= ShapeNot ('AND' ShapeNot)*
+type ShapeAnd = record{
+  ShapeNot: ShapeNot,
+  listOfSequence: list ShapeNot}
+
+## A component of the ShEx ShapeAtom production
+type ShapeAtom = union{
+  seq: ShapeAtomSequence,
+  ShapeOrRef: ShapeOrRef,
+  sequence2: ShapeExpression,
+  Period: unit}
+
+## A synthetic Hydra type representing a sequence within the ShEx ShapeAtom production
+type ShapeAtomSequence = record{
+  NodeConstraint: NodeConstraint,
+  ShapeOrRef: optional ShapeOrRef}
+
+## A component of the ShEx ShapeDefinition production
+type ShapeDefinition = record{
+  listOfAlts: list ShapeDefinitionListOfAltsElmt,
+  TripleExpression: optional TripleExpression,
+  listOfAnnotation: list Annotation,
+  SemanticActions: SemanticActions}
+
+## A synthetic Hydra type representing one element of the ShEx ShapeDefinitionListOfAlts production
+type ShapeDefinitionListOfAltsElmt = union{
+  IncludeSet: IncludeSet,
+  ExtraPropertySet: ExtraPropertySet,
+  CLOSED: unit}
+
+## ShEx grammar production: ShapeExprLabel ::= Iri | BlankNode
+type ShapeExprLabel = union{
+  Iri: Iri,
+  BlankNode: BlankNode}
+
+## ShEx grammar production: ShapeExpression ::= ShapeOr
+type ShapeExpression = wrap ShapeOr
+
+## ShEx grammar production: ShapeNot ::= 'NOT'? ShapeAtom
+type ShapeNot = record{
+  NOT: optional unit,
+  ShapeAtom: ShapeAtom}
+
+## ShEx grammar production: ShapeOr ::= ShapeAnd ('OR' ShapeAnd)*
+type ShapeOr = record{
+  ShapeAnd: ShapeAnd,
+  listOfSequence: list ShapeAnd}
+
+## A component of the ShEx ShapeOrRef production
+type ShapeOrRef = union{
+  ShapeDefinition: ShapeDefinition,
+  AtpNameLn: AtpNameLn,
+  AtpNameNs: AtpNameNs,
+  sequence: ShapeExprLabel}
+
+## ShEx grammar production: ShexDoc ::= Directive* ((NotStartAction | StartActions) Statement*)?
+type ShexDoc = record{
+  listOfDirective: list Directive,
+  Sequence: optional ShexDocSequenceOption,
+  PrefixDecl: PrefixDecl}
+
+## A synthetic Hydra type representing an optional group within the ShEx ShexDoc production
+type ShexDocSequenceOption = record{
+  alts: ShexDocSequenceOptionAlts,
+  listOfStatement: list Statement}
+
+## A synthetic Hydra type representing the alternatives of an optional group within the ShEx ShexDoc production
+type ShexDocSequenceOptionAlts = union{
+  NotStartAction: NotStartAction,
+  StartActions: StartActions}
+
+## ShEx grammar production: SingleElementGroup ::= UnaryTripleExpr ';'?
+type SingleElementGroup = record{
+  UnaryTripleExpr: UnaryTripleExpr,
+  Semi: optional unit}
+
+## ShEx grammar production: StartActions ::= CodeDecl+
+type StartActions = wrap (list CodeDecl)
+
+## ShEx grammar production: Statement ::= Directive | NotStartAction
+type Statement = union{
+  Directive: Directive,
+  NotStartAction: NotStartAction}
+
+## A component of the ShEx String production
+type String = union{
+  StringLiteral1: StringLiteral1,
+  StringLiteralLong1: StringLiteralLong1,
+  StringLiteral2: StringLiteral2,
+  StringLiteralLong2: StringLiteralLong2}
+
+## ShEx grammar production: StringFacet ::= StringLength Integer | Regexp
+type StringFacet = union{
+  seq: StringFacetSequence,
+  Regexp: Regexp}
+
+## A synthetic Hydra type representing a sequence within the ShEx StringFacet production
+type StringFacetSequence = record{
+  StringLength: StringLength,
+  Integer: Integer}
+
+## ShEx grammar production: StringLength ::= 'LENGTH' | 'MINLENGTH' | 'MAXLENGTH'
+type StringLength = union{
+  LENGTH: unit,
+  MINLENGTH: unit,
+  MAXLENGTH: unit}
+
+## A component of the ShEx StringLiteral1 production
+type StringLiteral1 = wrap (list StringLiteral1Elmt)
+
+## A synthetic Hydra type representing one element of the ShEx StringLiteral1 production
+type StringLiteral1Elmt = union{
+  regex: string,
+  Echar: Echar,
+  Uchar: Uchar}
+
+## A component of the ShEx StringLiteral2 production
+type StringLiteral2 = wrap (list StringLiteral2Elmt)
+
+## A synthetic Hydra type representing one element of the ShEx StringLiteral2 production
+type StringLiteral2Elmt = union{
+  regex: string,
+  Echar: Echar,
+  Uchar: Uchar}
+
+## A component of the ShEx StringLiteralLong1 production
+type StringLiteralLong1 = wrap (list StringLiteralLong1Elmt)
+
+## A synthetic Hydra type representing one element of the ShEx StringLiteralLong1 production
+type StringLiteralLong1Elmt = union{
+  seq: StringLiteralLong1ElmtSequence,
+  Echar: Echar,
+  Uchar: Uchar}
+
+## A synthetic Hydra type representing a sequence within an element of the ShEx StringLiteralLong1 production
+type StringLiteralLong1ElmtSequence = record{
+  Alts: optional StringLiteralLong1ElmtSequenceAltsOption,
+  regex: string}
+
+## A synthetic Hydra type representing an optional alternative of an element of the ShEx StringLiteralLong1 production
+type StringLiteralLong1ElmtSequenceAltsOption = union{
+  Apos: unit,
+  seq: StringLiteralLong1ElmtSequenceAltsOptionSequence}
+
+## A synthetic Hydra type representing a sequence within an optional alternative of an element of the ShEx StringLiteralLong1 production
+type StringLiteralLong1ElmtSequenceAltsOptionSequence = unit
+
+## A component of the ShEx StringLiteralLong2 production
+type StringLiteralLong2 = wrap (list StringLiteralLong2Elmt)
+
+## A synthetic Hydra type representing one element of the ShEx StringLiteralLong2 production
+type StringLiteralLong2Elmt = union{
+  seq: StringLiteralLong2ElmtSequence,
+  Echar: Echar,
+  Uchar: Uchar}
+
+## A synthetic Hydra type representing a sequence within an element of the ShEx StringLiteralLong2 production
+type StringLiteralLong2ElmtSequence = record{
+  Alts: optional StringLiteralLong2ElmtSequenceAltsOption,
+  regex: string}
+
+## A synthetic Hydra type representing an optional alternative of an element of the ShEx StringLiteralLong2 production
+type StringLiteralLong2ElmtSequenceAltsOption = union{
+  Quot: unit,
+  seq: StringLiteralLong2ElmtSequenceAltsOptionSequence}
+
+## A synthetic Hydra type representing a sequence within an optional alternative of an element of the ShEx StringLiteralLong2 production
+type StringLiteralLong2ElmtSequenceAltsOptionSequence = unit
+
+## A component of the ShEx TripleConstraint production
+type TripleConstraint = record{
+  SenseFlags: optional SenseFlags,
+  Predicate: Predicate,
+  InlineShapeExpression: InlineShapeExpression,
+  Cardinality: optional Cardinality,
+  listOfAnnotation: list Annotation,
+  SemanticActions: SemanticActions}
+
+## ShEx grammar production: TripleExprLabel ::= Iri | BlankNode
+type TripleExprLabel = union{
+  Iri: Iri,
+  BlankNode: BlankNode}
+
+## ShEx grammar production: TripleExpression ::= OneOfTripleExpr
+type TripleExpression = wrap OneOfTripleExpr
+
+## A component of the ShEx Uchar production
+type Uchar = union{
+  seq: UcharSequence,
+  seq2: UcharSequence2}
+
+## A synthetic Hydra type representing a sequence within the ShEx Uchar production
+type UcharSequence = record{
+  Hex: Hex,
+  Hex2: Hex,
+  Hex3: Hex,
+  Hex4: Hex}
+
+## A synthetic Hydra type representing a secondary sequence within the ShEx Uchar production
+type UcharSequence2 = record{
+  Hex: Hex,
+  Hex2: Hex,
+  Hex3: Hex,
+  Hex4: Hex,
+  Hex5: Hex,
+  Hex6: Hex,
+  Hex7: Hex,
+  Hex8: Hex}
+
+## A component of the ShEx UnaryTripleExpr production
+type UnaryTripleExpr = union{
+  seq: UnaryTripleExprSequence,
+  Include: Include}
+
+## A synthetic Hydra type representing a sequence within the ShEx UnaryTripleExpr production
+type UnaryTripleExprSequence = record{
+  Sequence: optional TripleExprLabel,
+  alts: UnaryTripleExprSequenceAlts}
+
+## A synthetic Hydra type representing the alternatives of the ShEx UnaryTripleExprSequence production
+type UnaryTripleExprSequenceAlts = union{
+  TripleConstraint: TripleConstraint,
+  BracketedTripleExpr: BracketedTripleExpr}
+
+## ShEx grammar production: ValueSet ::= '[' ValueSetValue* ']'
+type ValueSet = wrap (list ValueSetValue)
+
+## ShEx grammar production: ValueSetValue ::= IriRange | Literal
+type ValueSetValue = union{
+  IriRange: IriRange,
+  Literal: Literal}
+
+## ShEx grammar production: XsFacet ::= StringFacet | NumericFacet
+type XsFacet = union{
+  StringFacet: StringFacet,
+  NumericFacet: NumericFacet}

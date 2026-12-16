@@ -1,0 +1,81 @@
+# hydra-syntax: 2
+## An RDF 1.1 syntax model
+module hydra.rdf.syntax
+
+## An RDF blank node identifier
+type BlankNode = wrap string
+
+## A set of RDF quads
+type Dataset = wrap (set Quad)
+
+## A graph of RDF statements together with a distinguished subject and/or object node
+type Description = record{
+  subject: Node,
+  graph: Graph}
+
+## A set of RDF triples
+type Graph = wrap (set Triple)
+
+## An Internationalized Resource Identifier
+type Iri = wrap string
+
+## An IRI or a literal; this type is a convenience for downstream models like SHACL which may exclude blank nodes
+type IriOrLiteral = union{
+  iri: Iri,
+  literal: Literal}
+
+## A convenience type which provides at most one string value per language, and optionally a value without a language
+type LangStrings = wrap (map (optional LanguageTag) string)
+
+## A BCP47 language tag
+type LanguageTag = wrap string
+
+## A value such as a string, number, or date
+type Literal = record{
+
+  ## a Unicode string, which should be in Normal Form C
+  lexicalForm: string,
+
+  ## an IRI identifying a datatype that determines how the lexical form maps to a literal value
+  datatypeIri: Iri,
+
+  ## An optional language tag, present if and only if the datatype IRI is http://www.w3.org/1999/02/22-rdf-syntax-ns#langString
+  languageTag: optional LanguageTag}
+
+## An RDF node: an IRI, a blank node, or a literal
+type Node = union{
+  iri: Iri,
+  bnode: BlankNode,
+  literal: Literal}
+
+## A type representing an RDF property, and encapsulating its domain, range, and subclass relationships
+type Property = record{
+
+  ## State that any resource that has a given property is an instance of one or more classes
+  domain: set RdfsClass,
+
+  ## States that the values of a property are instances of one or more classes
+  range: set RdfsClass,
+
+  subPropertyOf: set Property}
+
+## An RDF triple with an optional named graph component
+type Quad = record{
+  subject: Resource,
+  predicate: Iri,
+  object: Node,
+  graph: optional Iri}
+
+## Stand-in for rdfs:Class
+type RdfsClass = wrap unit
+
+## An RDF resource: an IRI or a blank node
+type Resource = union{
+  iri: Iri,
+  bnode: BlankNode}
+
+## An RDF triple defined by a subject, predicate, and object
+type Triple = record{
+  subject: Resource,
+  predicate: Iri,
+  object: Node}

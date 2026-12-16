@@ -96,8 +96,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$>
-              ([RdfSerde.ns, RdfUtils.ns] L.++ (ShaclModel.ns:RdfSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.math", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering", ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings", ModuleName "hydra.rdf.serde", ModuleName "hydra.rdf.shacl.model", ModuleName "hydra.rdf.syntax", ModuleName "hydra.rdf.utils"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just
               "Serialize a SHACL ShapesGraph to RDF triples using the SHACL vocabulary")}
   where
