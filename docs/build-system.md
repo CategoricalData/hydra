@@ -416,8 +416,7 @@ an empty list would trip the zero-substitution failure), then rebuild, then rest
 `print-hydra-sources.sh` builds its executable with `stack build`, so it needs a built head, and a cold worktree
 (no `dist/haskell`) must be seeded first with `bin/sync.sh --hosts haskell --targets haskell`.
 If the seed runs while the DSL edit is in place, `sync-haskell.sh`'s `verify-json-kernel` sees the edit as drift and
-reconciles the whole kernel with `update-json-kernel`, which runs with a 10 GB heap cap and also rewrites the four
-`printRegex` files ([#875](troubleshooting.md#verify-hydra-sourcessh-reports-a-difference)).
+reconciles the whole kernel with `update-json-kernel`, which runs with a 10 GB heap cap.
 It also writes the test JSON from the not-yet-reprinted test `.hydra` files.
 To avoid both, seed with the DSL temporarily matching `main`:
 
