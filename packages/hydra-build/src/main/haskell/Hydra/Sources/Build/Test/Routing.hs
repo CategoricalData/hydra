@@ -31,7 +31,12 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([Routing.ns, PrintCore.ns, PrintError.ns] ++ kernelTypesModuleNames),
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.build.routing", ModuleName "hydra.core.lib.eithers",
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.pairs",
+              ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.packaging",
+              ModuleName "hydra.core.print.errors", ModuleName "hydra.core.print.model",
+              ModuleName "hydra.core.testing"],
             moduleMetadata = descriptionMetadata (Just "Test cases for hydra.build.routing")}
   where
     definitions = [Phantoms.toDefinition allTests]

@@ -59,7 +59,8 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> kernelTypesModuleNames,
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.lib.lists"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just
               "The translingual expected-libraries registry: every hydra.lib.<sub> module name every self-hosting host must register, load, and test. See https://github.com/CategoricalData/hydra/issues/533")}
   where

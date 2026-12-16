@@ -93,7 +93,9 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> kernelTypesModuleNames,
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.pairs",
+              ModuleName "hydra.core.lib.strings"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "The pure assembly-plan derivation: the ordered overlay-copy entries and keep-paths for a distribution package")}
   where
    definitions = [

@@ -75,7 +75,12 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Dsls.ns, Names.ns, Encoding.ns, Decoding.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.decoding", ModuleName "hydra.core.dsls", ModuleName "hydra.core.encoding",
+              ModuleName "hydra.core.errors", ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals",
+              ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.strings",
+              ModuleName "hydra.core.packaging"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Manifest-derived, fail-loud routing of modules to their owning packages")}
   where
    definitions = [

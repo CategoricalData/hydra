@@ -86,7 +86,12 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Walk.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.build.walk", ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic",
+              ModuleName "hydra.core.lib.math", ModuleName "hydra.core.lib.optionals",
+              ModuleName "hydra.core.lib.ordering", ModuleName "hydra.core.lib.pairs",
+              ModuleName "hydra.core.lib.strings"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Pure snapshot-compare decision helpers: per-module status/diff-count and the whole-report tally, over content both sides already read")}
   where
    definitions = [

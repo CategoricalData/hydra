@@ -37,7 +37,10 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([BuildModules.ns, Scoping.ns, PrintCore.ns] ++ kernelTypesModuleNames),
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.build.modules", ModuleName "hydra.core.lib.optionals",
+              ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.packaging",
+              ModuleName "hydra.core.print.model", ModuleName "hydra.core.scoping", ModuleName "hydra.core.testing"],
             moduleMetadata = descriptionMetadata (Just "Test cases for the pure module-list utilities in hydra.build.modules")}
   where
     definitions = [Phantoms.toDefinition allTests]

@@ -27,7 +27,9 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([BuildLibraries.ns, PrintCore.ns] ++ kernelTypesModuleNames),
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.build.libraries", ModuleName "hydra.core.lib.logic",
+              ModuleName "hydra.core.print.model", ModuleName "hydra.core.testing"],
             moduleMetadata = descriptionMetadata (Just "Test cases for the translingual expected-libraries registry")}
   where
     definitions = [Phantoms.toDefinition allTests]

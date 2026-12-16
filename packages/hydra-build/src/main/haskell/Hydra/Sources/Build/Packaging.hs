@@ -81,7 +81,9 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([ValidatePackaging.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic",
+              ModuleName "hydra.core.packaging", ModuleName "hydra.core.validate.packaging"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Per-package packaging-validation policy: strict vs. doc-relaxed profile selection and native-owned exclusion")}
   where
    definitions = [

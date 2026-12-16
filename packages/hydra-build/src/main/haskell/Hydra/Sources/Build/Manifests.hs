@@ -82,7 +82,9 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([JsonModel.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.json.model", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.packaging"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Per-package manifest.json field-assembly and serialization logic shared by the code-generation drivers")}
   where
    definitions = [

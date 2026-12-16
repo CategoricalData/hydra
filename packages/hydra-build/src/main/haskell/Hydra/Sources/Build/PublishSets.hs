@@ -44,7 +44,10 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([ModuleName "hydra.core.sorting", Strip.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.packaging",
+              ModuleName "hydra.core.sorting"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Publish-set dependency-closure guard and leaves-first ordering, shared by the publish drivers")}
   where
    definitions = [

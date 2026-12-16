@@ -37,7 +37,10 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([Reconcile.ns, PrintCore.ns] ++ kernelTypesModuleNames),
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.build.reconcile", ModuleName "hydra.core.lib.literals",
+              ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.packaging",
+              ModuleName "hydra.core.print.model", ModuleName "hydra.core.testing"],
             moduleMetadata = descriptionMetadata ((Just "Test cases for the pure orphan-reconcile decision"))}
   where
     definitions = [Phantoms.toDefinition allTests]

@@ -43,7 +43,10 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Strip.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic",
+              ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering",
+              ModuleName "hydra.core.lib.strings"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Version-consistency pure logic (file/format manifest + per-format version extraction) shared by the release/bump drivers")}
   where
    definitions = [

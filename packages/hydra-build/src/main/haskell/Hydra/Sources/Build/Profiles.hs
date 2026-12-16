@@ -44,7 +44,13 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Format.ns, Modules.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.build.format", ModuleName "hydra.build.modules", ModuleName "hydra.core.errors",
+              ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.math",
+              ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering",
+              ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings",
+              ModuleName "hydra.core.packaging"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just ("Evaluation of package generation profiles:"
               L.++ " which source modules are main or test modules, and which main modules get each family of derived modules."
               L.++ " See https://github.com/CategoricalData/hydra/issues/851"))}

@@ -48,7 +48,10 @@ module_ = Module {
             moduleDefinitions = definitions,
             -- #559 Cluster 2: depends on hydra.build.format for the LanguageProfile record type
             -- (the profiles below are LanguageProfile record values, replacing the former tuples).
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Strip.ns, Format.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.build.format", ModuleName "hydra.core.lib.equality",
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.optionals",
+              ModuleName "hydra.core.lib.strings"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "The translingual language registry: per-language build identity (name, coder package, family) as LanguageProfile records, so the build drivers read language properties instead of hardcoding name literals. See https://github.com/CategoricalData/hydra/issues/416 and https://github.com/CategoricalData/hydra/issues/559")}
   where
    definitions = [

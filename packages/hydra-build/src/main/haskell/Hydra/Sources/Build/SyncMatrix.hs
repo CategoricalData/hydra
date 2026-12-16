@@ -51,8 +51,10 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$>
-              ([ModuleName "hydra.build.langexpansion", ModuleName "hydra.build.registry", Strip.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.build.langexpansion", ModuleName "hydra.build.registry",
+              ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.logic"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Pure sync-matrix (package, target) planning core shared by the sync driver")}
   where
    definitions = [

@@ -30,7 +30,11 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([Profiles.ns, PrintCore.ns] ++ kernelTypesModuleNames),
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.build.format", ModuleName "hydra.build.profiles",
+              ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.model",
+              ModuleName "hydra.core.packaging", ModuleName "hydra.core.print.model",
+              ModuleName "hydra.core.testing"],
             moduleMetadata = descriptionMetadata (Just "Test cases for the generation-profile evaluator in hydra.build.profiles")}
   where
     definitions = [Phantoms.toDefinition allTests]

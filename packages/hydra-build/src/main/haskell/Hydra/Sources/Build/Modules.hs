@@ -73,7 +73,11 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Strip.ns, Generation.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.codegen", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic",
+              ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering",
+              ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.strings",
+              ModuleName "hydra.core.packaging", ModuleName "hydra.core.strip"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Pure module-list utilities shared by the code-generation drivers")}
   where
    definitions = [
