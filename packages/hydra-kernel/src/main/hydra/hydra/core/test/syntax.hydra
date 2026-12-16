@@ -34,6 +34,7 @@ term allTests =
       destructuringSugarGroup,
       doSugarGroup,
       forallMultiBinderGroup,
+      keywordPrefixedVariableGroup,
       lambdaMultiBinderGroup,
       lazyParameterRoundtripGroup,
       mapSetLiteralGroup,
@@ -1289,6 +1290,94 @@ term forallMultiBinderGroup =
                   (λm. moduleDefinition m)
                   (parseModule
                     "module test.forall\n\ntype Pair = forall a, b. record{first: a, second: b}")}},
+        tags = [],
+        provisions = []}]}
+
+## Variables whose names merely start with the 'true'/'false' literal keywords parse as variables (#711)
+term keywordPrefixedVariableGroup =
+  TestGroup{
+    name = "keyword-prefixed variables",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "variable starting with 'true'",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "trueExpr"),
+            expected = λ_. model.term
+                  Term{variable = Name{"trueExpr"}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "variable starting with 'false'",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "falseExpr"),
+            expected = λ_. model.term
+                  Term{variable = Name{"falseExpr"}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "both as application arguments",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "f trueExpr falseExpr"),
+            expected = λ_. model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"f"}},
+                          argument = Term{
+                            variable = Name{"trueExpr"}}}},
+                      argument = Term{
+                        variable = Name{"falseExpr"}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "the 'true' literal is still a literal",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "f true"),
+            expected = λ_. model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        variable = Name{"f"}},
+                      argument = Term{
+                        literal = Literal{
+                          boolean = true}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "the 'false' literal is still a literal",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "f false"),
+            expected = λ_. model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        variable = Name{"f"}},
+                      argument = Term{
+                        literal = Literal{
+                          boolean = false}}}}}},
         tags = [],
         provisions = []}]}
 

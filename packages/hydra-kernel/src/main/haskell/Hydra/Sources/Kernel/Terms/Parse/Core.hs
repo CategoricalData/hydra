@@ -1373,7 +1373,10 @@ atomicTerm = define "atomicTerm" $
     asTerm lambdaTerm,
     P.try @@ (asTerm letTerm),
     asTerm listTerm,
-    P.map @@ ("l" ~> Core.termLiteral (var "l")) @@ (asTerm literalLit),
+    -- Under 'P.try': the 'true'/'false' literals are word-shaped keywords, so a variable that merely
+    -- starts with one (e.g. 'trueExpr') consumes input before 'termKeyword's word-boundary check fails,
+    -- and must rewind to the bare-variable fallback below.
+    P.try @@ (P.map @@ ("l" ~> Core.termLiteral (var "l")) @@ (asTerm literalLit)),
     P.try @@ mapLiteral,
     P.try @@ setLiteral,
     asTerm braceContent,

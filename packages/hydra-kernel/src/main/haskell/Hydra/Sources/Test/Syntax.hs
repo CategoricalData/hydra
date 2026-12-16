@@ -55,6 +55,7 @@ module_ = Module {
       Phantoms.toDefinition destructuringSugarGroup,
       Phantoms.toDefinition doSugarGroup,
       Phantoms.toDefinition forallMultiBinderGroup,
+      Phantoms.toDefinition keywordPrefixedVariableGroup,
       Phantoms.toDefinition lambdaMultiBinderGroup,
       Phantoms.toDefinition lazyParameterRoundtripGroup,
       Phantoms.toDefinition mapSetLiteralGroup,
@@ -84,7 +85,8 @@ allTests = define "allTests" $
     Testing.testGroup (string "textual syntax") nothing (list subgroups) (list ([] :: [TypedTerm TestCaseWithMetadata]))
   where
     subgroups = [annotationRoundtripGroup, commentPreservationGroup, corpusRoundtripGroup, destructuringSugarGroup,
-                 doSugarGroup, forallMultiBinderGroup, lambdaMultiBinderGroup, lazyParameterRoundtripGroup,
+                 doSugarGroup, forallMultiBinderGroup, keywordPrefixedVariableGroup, lambdaMultiBinderGroup,
+                 lazyParameterRoundtripGroup,
                  mapSetLiteralGroup, missingImportAliasGroup, moduleAliasGroup, multiLineDocCommentGroup,
                  nominalSugarGroup,
                  operatorSugarGroup, optionalFieldOmissionGroup, parameterAnnotationGroup, parseModulesGroup,
@@ -1618,6 +1620,21 @@ doEffectSeqExpected =
 -- Expected desugaring of a single-clause block 'do list { r }': just the result, no bind.
 doListSingleExpected :: TypedTerm Term
 doListSingleExpected = refT "r"
+
+keywordPrefixedVariableGroup :: TypedTermDefinition TestGroup
+keywordPrefixedVariableGroup = define "keywordPrefixedVariableGroup" $
+  doc "Variables whose names merely start with the 'true'/'false' literal keywords parse as variables (#711)" $
+  Testing.testGroup (string "keyword-prefixed variables") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    termParseTest "variable starting with 'true'"
+      "trueExpr" (varT "trueExpr"),
+    termParseTest "variable starting with 'false'"
+      "falseExpr" (varT "falseExpr"),
+    termParseTest "both as application arguments"
+      "f trueExpr falseExpr" (appT (appT (varT "f") (varT "trueExpr")) (varT "falseExpr")),
+    termParseTest "the 'true' literal is still a literal"
+      "f true" (appT (varT "f") (Core.termLiteral (Core.literalBoolean true))),
+    termParseTest "the 'false' literal is still a literal"
+      "f false" (appT (varT "f") (Core.termLiteral (Core.literalBoolean false)))])
 
 doSugarGroup :: TypedTermDefinition TestGroup
 doSugarGroup = define "doSugarGroup" $

@@ -982,18 +982,21 @@
                     {"variable": "hydra.core.parse.core.listTerm"},
                     {
                       "application": {
-                        "function": {
+                        "function": {"typeApplication": {"body": {"variable": "hydra.core.parsers.try"}, "type": {"variable": "hydra.core.model.Term"}}},
+                        "argument": {
                           "application": {
                             "function": {
-                              "typeApplication": {
-                                "body": {"typeApplication": {"body": {"variable": "hydra.core.parsers.map"}, "type": {"variable": "hydra.core.model.Literal"}}},
-                                "type": {"variable": "hydra.core.model.Term"}}},
-                            "argument": {
-                              "lambda": {
-                                "parameter": "l",
-                                "domain": {"variable": "hydra.core.model.Literal"},
-                                "body": {"inject": {"typeName": "hydra.core.model.Term", "field": {"name": "literal", "term": {"variable": "l"}}}}}}}},
-                        "argument": {"variable": "hydra.core.parse.core.literalLit"}}},
+                              "application": {
+                                "function": {
+                                  "typeApplication": {
+                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.parsers.map"}, "type": {"variable": "hydra.core.model.Literal"}}},
+                                    "type": {"variable": "hydra.core.model.Term"}}},
+                                "argument": {
+                                  "lambda": {
+                                    "parameter": "l",
+                                    "domain": {"variable": "hydra.core.model.Literal"},
+                                    "body": {"inject": {"typeName": "hydra.core.model.Term", "field": {"name": "literal", "term": {"variable": "l"}}}}}}}},
+                            "argument": {"variable": "hydra.core.parse.core.literalLit"}}}}},
                     {
                       "application": {
                         "function": {"typeApplication": {"body": {"variable": "hydra.core.parsers.try"}, "type": {"variable": "hydra.core.model.Term"}}},
