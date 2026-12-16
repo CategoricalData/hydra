@@ -27,7 +27,7 @@ import Hydra.Sources.Ext (
   mainModules, dslSourceModules,
   hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
   hydraPythonModules, hydraScalaModules, hydraLispModules,
-  hydraPgModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
+  hydraPgModules, hydraPgTestModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
   hydraBuildModules, hydraBuildTestModules, hydraExtPackageModules)
 import qualified Hydra.Sources.Demos.GenPG.Transform as GenPGTransform
 import qualified Hydra.Sources.Test.All as TestAll
@@ -55,7 +55,7 @@ flushPut s = putStrLn s >> hFlush stdout
 fullDslUniverse :: [Module]
 fullDslUniverse = concat
   [ mainModules, dslSourceModules, hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules
-  , hydraTypeScriptModules, hydraPythonModules, hydraScalaModules, hydraLispModules, hydraPgModules
+  , hydraTypeScriptModules, hydraPythonModules, hydraScalaModules, hydraLispModules, hydraPgModules, hydraPgTestModules
   , hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules, hydraBuildModules, hydraBuildTestModules, hydraExtPackageModules
   , [GenPGTransform.module_], TestAll.testModules ]
 

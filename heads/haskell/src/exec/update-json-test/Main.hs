@@ -12,7 +12,7 @@ module Main where
 import Hydra.Generation (writeTestModulesJson)
 import Hydra.PackageRouting (defaultDistJsonRoot, buildRoutingMap, namespaceToPackageMaybeIn)
 import Hydra.Sources.All (mainModules)
-import Hydra.Sources.Ext (extRoutingInput, hydraBuildModules, hydraBuildTestModules, hydraPgModules, hydraPgTestModules, hydraRocqModules)
+import Hydra.Sources.Ext (extRoutingInput, hydraBuildModules, hydraBuildTestModules, hydraPgModules, hydraPgTestModules, hydraRocqModules, hydraRdfModules)
 import Hydra.Sources.Test.All (testModules)
 import Hydra.TextualSources (substituteTextualSources)
 import System.Environment (getArgs)
@@ -36,6 +36,7 @@ main = do
   -- modules) -- hydra-rocq's own .hydra conversion (#711) needs its main modules present here too,
   -- purely so that validation can find them; it contributes nothing to allTestModulesDsl.
   let allMainModulesDsl = mainModules ++ hydraBuildModules ++ hydraPgModules ++ hydraRocqModules
+                          ++ hydraRdfModules
       allTestModulesDsl = testModules ++ hydraBuildTestModules ++ hydraPgTestModules
 
   -- #837: modules a package declares in package.json "textualSources" (kernel main AND test modules) are
