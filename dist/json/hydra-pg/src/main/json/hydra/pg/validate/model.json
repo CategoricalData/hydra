@@ -2,10 +2,18 @@
   "name": "hydra.pg.validate.model",
   "metadata": {"description": "Validation functions for property graphs", "comments": [], "seeAlso": [], "provisions": []},
   "dependencies": [
-    {"module": "hydra.pg.model"},
-    {"module": "hydra.pg.error.model"},
+    {"module": "hydra.core.lib.equality"},
+    {"module": "hydra.core.lib.lists"},
+    {"module": "hydra.core.lib.logic"},
+    {"module": "hydra.core.lib.maps"},
+    {"module": "hydra.core.lib.optionals"},
+    {"module": "hydra.core.lib.ordering"},
+    {"module": "hydra.core.lib.pairs"},
+    {"module": "hydra.core.lib.sets"},
+    {"module": "hydra.core.model"},
     {"module": "hydra.core.validation"},
-    {"module": "hydra.core.model"}],
+    {"module": "hydra.pg.error.model"},
+    {"module": "hydra.pg.model"}],
   "definitions": [
     {
       "term": {

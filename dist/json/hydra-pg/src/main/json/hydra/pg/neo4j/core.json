@@ -6,11 +6,20 @@
     "seeAlso": [],
     "provisions": []},
   "dependencies": [
-    {"module": "hydra.pg.neo4j.model"},
-    {"module": "hydra.pg.model"},
-    {"module": "hydra.core.model"},
     {"module": "hydra.core.formatting"},
-    {"module": "hydra.core.util"}],
+    {"module": "hydra.core.lib.eithers"},
+    {"module": "hydra.core.lib.equality"},
+    {"module": "hydra.core.lib.lists"},
+    {"module": "hydra.core.lib.logic"},
+    {"module": "hydra.core.lib.maps"},
+    {"module": "hydra.core.lib.optionals"},
+    {"module": "hydra.core.lib.ordering"},
+    {"module": "hydra.core.lib.pairs"},
+    {"module": "hydra.core.lib.sets"},
+    {"module": "hydra.core.lib.strings"},
+    {"module": "hydra.core.util"},
+    {"module": "hydra.pg.model"},
+    {"module": "hydra.pg.neo4j.model"}],
   "definitions": [
     {
       "term": {

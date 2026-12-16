@@ -1,7 +1,7 @@
 {
   "name": "hydra.pg.encode.neo4j.model",
   "metadata": {"description": "Term encoders for hydra.pg.neo4j.model", "comments": [], "seeAlso": [], "provisions": []},
-  "dependencies": [{"module": "hydra.core.encode.model"}, {"module": "hydra.pg.neo4j.model"}],
+  "dependencies": [{"module": "hydra.pg.neo4j.model"}],
   "definitions": [
     {
       "term": {

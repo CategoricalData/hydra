@@ -7,9 +7,9 @@
     {"module": "hydra.core.rewriting"},
     {"module": "hydra.pg.mapping"},
     {"module": "hydra.core.util"},
-    {"module": "hydra.pg.decode.model"},
     {"module": "hydra.core.decode.coders"},
-    {"module": "hydra.core.decode.model"}],
+    {"module": "hydra.core.decode.model"},
+    {"module": "hydra.pg.decode.model"}],
   "definitions": [
     {
       "term": {

@@ -5,7 +5,7 @@
     "comments": [],
     "seeAlso": [],
     "provisions": []},
-  "dependencies": [{"module": "hydra.core.model"}, {"module": "hydra.rdf.syntax"}, {"module": "hydra.rdf.xml.schema"}],
+  "dependencies": [{"module": "hydra.rdf.syntax"}, {"module": "hydra.rdf.xml.schema"}],
   "definitions": [
     {
       "type": {

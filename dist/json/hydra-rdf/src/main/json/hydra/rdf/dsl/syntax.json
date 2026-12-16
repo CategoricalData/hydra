@@ -5,9 +5,7 @@
     {"module": "hydra.rdf.syntax"},
     {"module": "hydra.core.typed"},
     {"module": "hydra.rdf.encode.syntax"},
-    {"module": "hydra.rdf.decode.syntax"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.rdf.decode.syntax"}],
   "definitions": [
     {
       "term": {

@@ -5,9 +5,7 @@
     {"module": "hydra.pg.model"},
     {"module": "hydra.core.typed"},
     {"module": "hydra.pg.encode.model"},
-    {"module": "hydra.pg.decode.model"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.pg.decode.model"}],
   "definitions": [
     {
       "term": {

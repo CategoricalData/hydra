@@ -1,7 +1,7 @@
 {
   "name": "hydra.pg.encode.model",
   "metadata": {"description": "Term encoders for hydra.pg.model", "comments": [], "seeAlso": [], "provisions": []},
-  "dependencies": [{"module": "hydra.core.encode.model"}, {"module": "hydra.pg.model"}],
+  "dependencies": [{"module": "hydra.pg.model"}],
   "definitions": [
     {
       "term": {
