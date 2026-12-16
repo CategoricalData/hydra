@@ -30,6 +30,7 @@ import qualified Data.List                    as L
 import qualified Data.Map                     as M
 
 import Hydra.Core.Testing
+import qualified Hydra.Sources.Kernel.Terms.Inference as InferenceModule
 import qualified Hydra.Sources.Kernel.Terms.Unification as UnificationModule
 
 
@@ -40,7 +41,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([UnificationModule.ns, Lexical.ns, PrintCore.ns] ++ kernelTypesModuleNames),
+            moduleDependencies = unqualifiedDep <$> ([InferenceModule.ns, UnificationModule.ns, Lexical.ns, PrintCore.ns] ++ kernelTypesModuleNames),
             moduleMetadata = descriptionMetadata ((Just "Test cases for type and term unification operations"))}
   where
     definitions = [Phantoms.toDefinition allTests]
@@ -61,6 +62,7 @@ allTests = define "allTests" $
       variableOccursInTypeTests,
       unifyTypesTests,
       unifyTypesRigidTests,
+      expandTransparentAliasesInTypeTests,
       joinTypesTests,
       unifyTermsTests]
 
@@ -117,6 +119,71 @@ joinTypesFailCase cname left right = universalCase cname
     (Phantoms.lambda "cs" $ showConstraints (Phantoms.var "cs"))
     (UnificationModule.joinTypes @@ Lexical.emptyInferenceContext @@ left @@ right @@ Phantoms.string "test"))
   (Phantoms.string "failure")
+
+-- ============================================================
+-- expandTransparentAliasesInType tests (#901, #875)
+-- ============================================================
+
+-- | Universal expandTransparentAliasesInType test case over a schema of (name, body) pairs
+expandAliasesCase :: String -> [(String, TypedTerm Type)] -> TypedTerm Type -> TypedTerm Type -> TypedTerm TestCaseWithMetadata
+expandAliasesCase cname schemaPairs typ expected = universalCase cname
+  (PrintCore.type_ @@ (InferenceModule.expandTransparentAliasesInType @@ schemaMap @@ typ))
+  (PrintCore.type_ @@ expected)
+  where
+    schemaMap = Maps.fromList (Phantoms.list [Phantoms.pair (nm n) (T.mono b) | (n, b) <- schemaPairs])
+
+expandTransparentAliasesInTypeTests :: TypedTerm TestGroup
+expandTransparentAliasesInTypeTests = subgroup "expandTransparentAliasesInType" [
+  -- A bare alias (type Seq = list<int32>) is replaced by its body
+  expandAliasesCase "expand a bare alias"
+    [("Seq", T.list T.int32)]
+    (T.var "Seq")
+    (T.list T.int32),
+
+  expandAliasesCase "expand an alias nested in a list"
+    [("Seq", T.list T.int32)]
+    (T.list (T.var "Seq"))
+    (T.list (T.list T.int32)),
+
+  expandAliasesCase "expand an alias of an alias"
+    [("Seq", T.list T.int32), ("Seqs", T.list (T.var "Seq"))]
+    (T.var "Seqs")
+    (T.list (T.list T.int32)),
+
+  -- An alias of a bare primitive type (type Degrees = int32) expands too
+  expandAliasesCase "expand an alias of a primitive type"
+    [("Degrees", T.int32)]
+    (T.function (T.var "Degrees") (T.var "Degrees"))
+    (T.function T.int32 T.int32),
+
+  -- Nominal types keep their names: a record, a union and a wrapper are never expanded
+  expandAliasesCase "keep a record type name"
+    [("Person", T.record (nm "Person") [(nm "firstName", T.string)])]
+    (T.var "Person")
+    (T.var "Person"),
+
+  expandAliasesCase "keep a union type name"
+    [("Shape", T.union (nm "Shape") [(nm "circle", T.int32)])]
+    (T.list (T.var "Shape"))
+    (T.list (T.var "Shape")),
+
+  expandAliasesCase "keep a wrapper type name"
+    [("Degrees", T.wrap (nm "Degrees") T.int32)]
+    (T.function (T.var "Degrees") (T.var "Degrees"))
+    (T.function (T.var "Degrees") (T.var "Degrees")),
+
+  -- An alias whose body mentions a nominal type expands, and the nominal type inside keeps its name
+  expandAliasesCase "expand an alias of a list of records, keeping the record name"
+    [("People", T.list (T.var "Person")),
+     ("Person", T.record (nm "Person") [(nm "firstName", T.string)])]
+    (T.var "People")
+    (T.list (T.var "Person")),
+
+  -- A name that is not in the schema is a type variable and is left alone
+  expandAliasesCase "keep a type variable"
+    [("Seq", T.list T.int32)]
+    (T.list (T.var "a"))
+    (T.list (T.var "a"))]
 
 -- ============================================================
 -- variableOccursInType tests

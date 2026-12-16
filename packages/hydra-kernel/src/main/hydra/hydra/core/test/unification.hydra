@@ -2,6 +2,7 @@
 ## Test cases for type and term unification operations
 module hydra.core.test.unification
 
+import hydra.core.inference
 import hydra.core.lexical
 import hydra.core.lib.eithers as eithers
 import hydra.core.lib.lists as lists
@@ -1609,6 +1610,230 @@ term allTests =
                         (sets.fromList [Name{"t"}])
                         [TypeConstraint{left = Type{variable = Name{"Person"}}, right = Type{variable = Name{"t"}}, comment = "test"}]),
                 expected = λ_. "failure"}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "expandTransparentAliasesInType",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "expand a bare alias",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `type`
+                      (expandTransparentAliasesInType
+                        (maps.fromList
+                          [
+                            (
+                              Name{"Seq"},
+                              TypeScheme{
+                                variables = [],
+                                body = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                constraints = map{}})])
+                        Type{variable = Name{"Seq"}}),
+                expected = λ_. `type`
+                      Type{
+                        list = Type{
+                          literal = LiteralType{
+                            integer = IntegerType{
+                              `int32`}}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "expand an alias nested in a list",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `type`
+                      (expandTransparentAliasesInType
+                        (maps.fromList
+                          [
+                            (
+                              Name{"Seq"},
+                              TypeScheme{
+                                variables = [],
+                                body = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                constraints = map{}})])
+                        Type{
+                          list = Type{
+                            variable = Name{"Seq"}}}),
+                expected = λ_. `type`
+                      Type{
+                        list = Type{
+                          list = Type{
+                            literal = LiteralType{
+                              integer = IntegerType{
+                                `int32`}}}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "expand an alias of an alias",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `type`
+                      (expandTransparentAliasesInType
+                        (maps.fromList
+                          [
+                            (
+                              Name{"Seq"},
+                              TypeScheme{
+                                variables = [],
+                                body = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                constraints = map{}}),
+                            (Name{"Seqs"}, TypeScheme{variables = [], body = Type{list = Type{variable = Name{"Seq"}}}, constraints = map{}})])
+                        Type{variable = Name{"Seqs"}}),
+                expected = λ_. `type`
+                      Type{
+                        list = Type{
+                          list = Type{
+                            literal = LiteralType{
+                              integer = IntegerType{
+                                `int32`}}}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "expand an alias of a primitive type",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `type`
+                      (expandTransparentAliasesInType
+                        (maps.fromList
+                          [
+                            (
+                              Name{"Degrees"},
+                              TypeScheme{variables = [], body = Type{literal = LiteralType{integer = IntegerType{`int32`}}}, constraints = map{}})])
+                        Type{
+                          function = FunctionType{
+                            domain = Type{
+                              variable = Name{"Degrees"}},
+                            codomain = Type{
+                              variable = Name{"Degrees"}}}}),
+                expected = λ_. `type`
+                      Type{
+                        function = FunctionType{
+                          domain = Type{
+                            literal = LiteralType{
+                              integer = IntegerType{
+                                `int32`}}},
+                          codomain = Type{
+                            literal = LiteralType{
+                              integer = IntegerType{
+                                `int32`}}}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "keep a record type name",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `type`
+                      (expandTransparentAliasesInType
+                        (maps.fromList
+                          [
+                            (
+                              Name{"Person"},
+                              TypeScheme{
+                                variables = [],
+                                body = Type{record = [FieldType{name = Name{"firstName"}, type = Type{literal = LiteralType{`string`}}}]},
+                                constraints = map{}})])
+                        Type{variable = Name{"Person"}}),
+                expected = λ_. `type` Type{variable = Name{"Person"}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "keep a union type name",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `type`
+                      (expandTransparentAliasesInType
+                        (maps.fromList
+                          [
+                            (
+                              Name{"Shape"},
+                              TypeScheme{
+                                variables = [],
+                                body = Type{
+                                  union = [FieldType{name = Name{"circle"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                constraints = map{}})])
+                        Type{
+                          list = Type{
+                            variable = Name{"Shape"}}}),
+                expected = λ_. `type`
+                      Type{
+                        list = Type{
+                          variable = Name{"Shape"}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "keep a wrapper type name",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `type`
+                      (expandTransparentAliasesInType
+                        (maps.fromList
+                          [
+                            (
+                              Name{"Degrees"},
+                              TypeScheme{
+                                variables = [],
+                                body = Type{wrap = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                constraints = map{}})])
+                        Type{
+                          function = FunctionType{
+                            domain = Type{
+                              variable = Name{"Degrees"}},
+                            codomain = Type{
+                              variable = Name{"Degrees"}}}}),
+                expected = λ_. `type`
+                      Type{
+                        function = FunctionType{
+                          domain = Type{
+                            variable = Name{"Degrees"}},
+                          codomain = Type{
+                            variable = Name{"Degrees"}}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "expand an alias of a list of records, keeping the record name",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `type`
+                      (expandTransparentAliasesInType
+                        (maps.fromList
+                          [
+                            (Name{"People"}, TypeScheme{variables = [], body = Type{list = Type{variable = Name{"Person"}}}, constraints = map{}}),
+                            (
+                              Name{"Person"},
+                              TypeScheme{
+                                variables = [],
+                                body = Type{record = [FieldType{name = Name{"firstName"}, type = Type{literal = LiteralType{`string`}}}]},
+                                constraints = map{}})])
+                        Type{variable = Name{"People"}}),
+                expected = λ_. `type`
+                      Type{
+                        list = Type{
+                          variable = Name{"Person"}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "keep a type variable",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `type`
+                      (expandTransparentAliasesInType
+                        (maps.fromList
+                          [
+                            (
+                              Name{"Seq"},
+                              TypeScheme{
+                                variables = [],
+                                body = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                constraints = map{}})])
+                        Type{
+                          list = Type{
+                            variable = Name{"a"}}}),
+                expected = λ_. `type`
+                      Type{
+                        list = Type{
+                          variable = Name{"a"}}}}},
             tags = [],
             provisions = []}]},
       TestGroup{
