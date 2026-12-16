@@ -170,7 +170,10 @@ in the textual syntax with named parameters (`primitive isAlpha (char: int32) : 
 Two tools enforce and support the dual-edit rule, one per direction:
 
 - **`bin/verify-hydra-sources.sh`** — the identity GUARD (parse `.hydra` → infer → compare
-  against the checked-in `dist/json`). Not run by CI; run it manually (or via the land process) before
+  against the checked-in `dist/json`). It requires `--package <name>` while more than one package is `.hydra`-sourced,
+  and prints that package in its final OK line. A file that exists only in the committed `dist/json` and is not module JSON
+  (no `definitions` key, such as the Haskell-written `coder-baseline.json`) is listed as "ignored (not module JSON)" and
+  does not fail the byte comparison. Not run by CI; run it manually (or via the land process) before
   landing a change. It catches drift between the two sides after the fact.
   It runs `update-json-main` and `update-json-test` with `stack exec`, which never rebuilds, so after editing the
   Haskell head build them first (`stack build hydra:update-json-main hydra:update-json-test` in `heads/haskell`;
@@ -400,7 +403,7 @@ to anything that *uses* the new definition's generated Haskell:
 2. Pass 1: `bin/sync.sh --hosts haskell --targets haskell` (Haskell is needed here because the DSL changed).
    Phase 1 substitutes the `.hydra` module for the DSL one and regenerates `dist/json` and `dist/haskell`,
    which now contain the new type and its generated DSL, encode and decode modules.
-3. Run `bin/verify-hydra-sources.sh` to confirm that the `.hydra` and DSL paths agree byte for byte.
+3. Run `bin/verify-hydra-sources.sh --package hydra-kernel` to confirm that the `.hydra` and DSL paths agree byte for byte.
 4. Pass 2: add the terms (DSL and `.hydra`) that use the new type, then sync again.
    A new term definition in a module that `Hydra.Kernel` re-exports may also need a `hiding` entry on that second pass.
 

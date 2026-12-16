@@ -5,7 +5,7 @@
 #
 # Usage (run under bin/with-stack-slot.sh; needs a built update-json-main):
 #   bin/verify-hydra-sources.sh [--package NAME] [--flip | --dsl] [--keep] [--heap 10g] [--min-mb 14000]
-# --package  which packages/<NAME>/package.json to check (default hydra-kernel, for backward compatibility).
+# --package  which packages/<NAME>/package.json to check; required when more than one package is .hydra-sourced.
 #            update-json-main always regenerates every package in the universe; this only scopes which package's
 #            dist/json/<NAME>/ subtree is flipped/compared.
 # --flip  temporarily sets "textualSources": "all" in packages/<NAME>/package.json for the run (restored on
@@ -22,7 +22,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PACKAGE=hydra-kernel
+PACKAGE=
 HEAP=10g
 MIN_MB=7000
 FLIP=0
@@ -40,6 +40,17 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+# More than one package is .hydra-sourced, so a run without --package is ambiguous: refuse it rather than silently
+# checking hydra-kernel (a defaulted run was once mistaken for hydra-build's check, #711).
+SOURCED=$(grep -l '"textualSources"' "$ROOT"/packages/*/package.json 2>/dev/null | sed 's#.*/packages/\(.*\)/package.json#\1#')
+if [ -z "$PACKAGE" ]; then
+  if [ "$(printf '%s\n' "$SOURCED" | grep -c .)" -gt 1 ]; then
+    echo "verify-hydra-sources: --package is required: more than one package is .hydra-sourced:" >&2
+    printf '  %s\n' $SOURCED >&2
+    exit 2
+  fi
+  PACKAGE=hydra-kernel
+fi
 PKG_JSON="$ROOT/packages/$PACKAGE/package.json"
 if [ ! -f "$PKG_JSON" ]; then
   echo "verify-hydra-sources: no such package: $PKG_JSON" >&2
@@ -138,7 +149,32 @@ echo "verify-hydra-sources: comparing $PACKAGE JSON ..."
 RC=0
 # --dsl compares structurally so .hydra-only definitions are tolerated; --flip/default stay byte-identical.
 same_tree() {
-  if [ "$DSL" = 1 ]; then python3 "$ROOT/bin/compare-dist-json-dsl.py" "$1" "$2"; else diff -r -q "$1" "$2"; fi
+  if [ "$DSL" = 1 ]; then python3 "$ROOT/bin/compare-dist-json-dsl.py" "$1" "$2"; return; fi
+  # A file present only in the committed tree that is not module JSON (no "definitions" key, e.g. the Haskell-written
+  # coder-baseline.json / expected-libraries.json that update-json-main prunes in the scratch run, #405) is not a
+  # .hydra/DSL difference: list it as ignored and require everything else to be byte-identical.
+  python3 - "$1" "$2" <<'PY'
+import json, os, re, subprocess, sys
+a, b = sys.argv[1], sys.argv[2]
+out = subprocess.run(["diff", "-rq", a, b], capture_output=True, text=True).stdout
+kept = []
+for line in out.splitlines():
+    m = re.match(r"Only in (.*): (.*)$", line)
+    path = os.path.join(m.group(1), m.group(2)) if m else None
+    ignore = False
+    if path and path.startswith(a + os.sep) and path.endswith(".json") and os.path.isfile(path):
+        try:
+            ignore = "definitions" not in json.load(open(path))
+        except Exception:
+            ignore = False
+    if ignore:
+        print("verify-hydra-sources: ignored (not module JSON): " + path[len(a) + 1:])
+    else:
+        kept.append(line)
+if kept:
+    print("\n".join(kept))
+sys.exit(1 if kept else 0)
+PY
 }
 if same_tree "$ROOT/dist/json/$PACKAGE/src/main/json" "$SCRATCH/json/$PACKAGE/src/main/json"; then
   if [ "$DSL" = 1 ]; then echo "verify-hydra-sources: main modules OK (no drift from the DSL twins)"; else echo "verify-hydra-sources: main modules OK (byte-identical to dist/json)"; fi
@@ -166,7 +202,7 @@ else
   RC=1
 fi
 if [ "$RC" = 0 ]; then
-  if [ "$DSL" = 1 ]; then echo "verify-hydra-sources: OK (the DSL regeneration agrees with dist/json; .hydra-only code is listed above, not an error)"
-  else echo "verify-hydra-sources: OK (the .hydra-sourced regeneration of main and test modules is byte-identical to dist/json)"; fi
+  if [ "$DSL" = 1 ]; then echo "verify-hydra-sources: OK ($PACKAGE: the DSL regeneration agrees with dist/json; .hydra-only code is listed above, not an error)"
+  else echo "verify-hydra-sources: OK ($PACKAGE: the .hydra-sourced regeneration of main and test modules is byte-identical to dist/json)"; fi
 fi
 exit $RC

@@ -252,7 +252,7 @@ Build the executables first, then re-run the guard:
 
 ```sh
 cd heads/haskell && stack build hydra:update-json-main hydra:update-json-test && cd ../..
-bin/verify-hydra-sources.sh --flip
+bin/verify-hydra-sources.sh --package hydra-kernel --flip
 ```
 
 `bin/reprint-hydra-sources.sh` calls the guard and has the same problem.

@@ -8,8 +8,8 @@
 # Steps, all under one build-slot hold:
 #   1. heads/haskell/bin/print-hydra-sources.sh: print every in-scope module from its Haskell DSL, with the
 #      printer's own print -> parse -> print fixpoint check.
-#   2. bin/verify-hydra-sources.sh --flip: the reprinted .hydra sources regenerate dist/json identically.
-#   3. bin/verify-hydra-sources.sh --dsl: the Haskell DSL twins still agree with dist/json.
+#   2. bin/verify-hydra-sources.sh --package hydra-kernel --flip: the reprinted .hydra sources regenerate dist/json identically.
+#   3. bin/verify-hydra-sources.sh --package hydra-kernel --dsl: the Haskell DSL twins still agree with dist/json.
 #   4. editors/vscode/tests/refresh-corpus.sh: refresh the VS Code grammar corpus copies and snapshots.
 #
 # Usage: bin/reprint-hydra-sources.sh [--no-verify] [--no-corpus] [--force]
@@ -53,9 +53,9 @@ echo "=== 1/4: reprinting .hydra sources from the DSL ==="
 
 if [ "$VERIFY" = 1 ]; then
   echo "=== 2/4: verify-hydra-sources --flip (.hydra -> dist/json identity) ==="
-  "$ROOT/bin/verify-hydra-sources.sh" --flip
+  "$ROOT/bin/verify-hydra-sources.sh" --package hydra-kernel --flip
   echo "=== 3/4: verify-hydra-sources --dsl (DSL -> dist/json identity) ==="
-  "$ROOT/bin/verify-hydra-sources.sh" --dsl
+  "$ROOT/bin/verify-hydra-sources.sh" --package hydra-kernel --dsl
 fi
 
 if [ "$CORPUS" = 1 ]; then
