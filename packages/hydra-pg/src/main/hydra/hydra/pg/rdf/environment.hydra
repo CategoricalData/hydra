@@ -1,0 +1,27 @@
+# hydra-syntax: 2
+## Environment types for property graph to RDF mapping
+module hydra.pg.rdf.environment
+
+import hydra.pg.model
+import hydra.rdf.syntax
+
+## The environment for property graph to RDF mapping
+type PgRdfEnvironment v = record{
+
+  ## A function which encodes a vertex id as an RDF IRI
+  encodeVertexId: v → Iri,
+
+  ## A function which encodes a vertex label as an RDF IRI
+  encodeVertexLabel: VertexLabel → Iri,
+
+  ## A function which encodes an edge id as an RDF IRI
+  encodeEdgeId: v → Iri,
+
+  ## A function which encodes an edge label as an RDF IRI
+  encodeEdgeLabel: EdgeLabel → Iri,
+
+  ## A function which encodes a property key as an RDF IRI
+  encodePropertyKey: PropertyKey → Iri,
+
+  ## A function which encodes a property value as an RDF literal
+  encodePropertyValue: v → Literal}

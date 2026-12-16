@@ -1,0 +1,192 @@
+# hydra-syntax: 2
+## A syntax model for the path algebra grammar by Angles et al. See the paper "Path-based Algebraic Foundations of Graph Query Languages" and the ANTLR grammar at https://github.com/pathalgebra/AlgebraParser
+module hydra.pg.gdblab.pathAlgebra.syntax
+
+## An RPQ alternation: either of two sub-expressions
+type Alternation = record{
+  left: Rpq,
+  right: Rpq}
+
+## A boolean operator combining complex conditions: and or or
+type BoolOp = union{
+  and: unit,
+  or: unit}
+
+## A comparison symbol used in a path algebra condition
+type CompareSym = union{
+  equal: unit,
+  notEqual: unit,
+  lessThan: unit,
+  greaterThan: unit,
+  lessThanOrEqual: unit,
+  greaterThanOrEqual: unit}
+
+## A complex condition: a simple condition or a compound of conditions
+type ComplexCondition = union{
+  simple: Condition,
+  compound: CompoundComplexCondition}
+
+## A complex path algebra function taking a name, an inner function, and an additional argument
+type ComplexFunction = record{
+  name: Text,
+  innerFunction: Function,
+  additionalArg: Text}
+
+## A compound complex condition combining a simple condition and another complex condition with a boolean operator
+type CompoundComplexCondition = record{
+  lhs: Condition,
+  operator: BoolOp,
+  rhs: ComplexCondition}
+
+## An RPQ concatenation: two sub-expressions in sequence
+type Concatenation = record{
+  left: Rpq,
+  right: Rpq}
+
+## A path algebra condition: a function, a comparison symbol, and a value
+type Condition = record{
+  function: Function,
+  compareSym: CompareSym,
+  value: Text}
+
+## The direction of an edge pattern: outgoing, incoming, or undirected
+type EdgeDirection = union{
+  outgoing: unit,
+  incoming: unit,
+  undirected: unit}
+
+## A pattern matching an edge, with a direction and an optional regular path query
+type EdgePattern = record{
+  direction: EdgeDirection,
+  rpq: optional Rpq}
+
+## A path algebra function: simple, nested, or complex
+type Function = union{
+  simple: SimpleFunction,
+  nested: NestedFunction,
+  complex: ComplexFunction}
+
+## A group-by clause, wrapping a group-by option
+type GroupBy = wrap GroupByOption
+
+## The grouping dimension of a group-by clause
+type GroupByOption = union{
+  source: unit,
+  target: unit,
+  length: unit,
+  sourceTarget: unit,
+  sourceLength: unit,
+  targetLength: unit,
+  sourceTargetLength: unit}
+
+## The group-count projection of a path query: all groups, or a limited number
+type GroupProj = union{
+  all: unit,
+  limited: Number}
+
+## An edge label
+type Label = string
+
+## A nested path algebra function taking a name and an inner function
+type NestedFunction = record{
+  name: Text,
+  innerFunction: Function}
+
+## A pattern matching a node, with an optional binding variable
+type NodePattern = record{
+  variable: optional Variable}
+
+## A numeric literal
+type Number = bigint
+
+## An order-by clause, wrapping an order-by option
+type OrderBy = wrap OrderByOption
+
+## The ordering dimension of an order-by clause
+type OrderByOption = union{
+  partition: unit,
+  group: unit,
+  path: unit,
+  partitionGroup: unit,
+  partitionPath: unit,
+  groupPath: unit,
+  partitionGroupPath: unit}
+
+## The path-count projection of a path query: all paths, or a limited number
+type PartProj = union{
+  all: unit,
+  limited: Number}
+
+## The name bound to a matched path
+type PathName = string
+
+## A pattern matching a path: a name, start node, edge, end node, and an optional condition
+type PathPattern = record{
+  pathName: PathName,
+  startNode: NodePattern,
+  edge: EdgePattern,
+  endNode: NodePattern,
+  condition: optional ComplexCondition}
+
+## The path projection of a path query: all paths, or a limited number
+type PathProj = union{
+  all: unit,
+  limited: Number}
+
+## A path algebra query: a projection, optional restrictor, path pattern, and optional grouping/ordering
+type PathQuery = record{
+  projection: Projection,
+  restrictorExt: optional RestrictorExt,
+  pathPattern: PathPattern,
+  groupBy: optional GroupBy,
+  orderBy: optional OrderBy}
+
+## An RPQ one-or-more repetition of a sub-expression, with an optional restrictor
+type Plus = record{
+  expression: Rpq,
+  restrictor: optional RpqRestrictor}
+
+## The projection of a path query: part, group, and path projections
+type Projection = record{
+  partProj: PartProj,
+  groupProj: GroupProj,
+  pathProj: PathProj}
+
+## A path restrictor: walk, trail, simple, acyclic, or shortest
+type RestrictorExt = union{
+  walk: unit,
+  trail: unit,
+  simple: unit,
+  acyclic: unit,
+  shortest: unit}
+
+## A regular path query expression
+type Rpq = union{
+  parenthesis: Rpq,
+  label: Label,
+  negated: Label,
+  reverse: Label,
+  optional: Rpq,
+  plus: Plus,
+  star: Star,
+  concatenation: Concatenation,
+  alternation: Alternation}
+
+## A restrictor applied to a regular path query, wrapping a restrictor extension
+type RpqRestrictor = wrap RestrictorExt
+
+## A simple path algebra function taking a name and a single argument
+type SimpleFunction = record{
+  name: Text,
+  argument: Text}
+
+## An RPQ zero-or-more repetition of a sub-expression, with an optional restrictor
+type Star = record{
+  expression: Rpq,
+  restrictor: optional RpqRestrictor}
+
+## A text literal
+type Text = string
+
+## A variable name bound in a path pattern
+type Variable = string

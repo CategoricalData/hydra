@@ -1,0 +1,193 @@
+# hydra-syntax: 2
+## A mapping between Hydra's property-graph model (hydra.pg.model, TinkerPop-shaped) and the Neo4j model (hydra.pg.neo4j.model). It is not an isomorphism and not invertible: ids and values are bridged by caller-supplied conversions (Neo4jMapping); a Neo4j relationship type expands into a property-graph edge label conditionally on the schema; and multi-label nodes, which Hydra's single-label vertices cannot represent, are rejected.
+module hydra.pg.neo4j.core
+
+import hydra.core.formatting
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.ordering as ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.util
+import hydra.pg.model
+import hydra.pg.neo4j.model
+
+## Compute the property-graph edge label for a Neo4j relationship type, given the schema and endpoint labels.
+term edgeLabelForRelationship = λgt, startLabel, endLabel, relType.
+  let typeStr := RelationshipType/ relType, matching := lists.filter
+      (λret. equal
+          (RelationshipType/
+            (RelationshipElementType/type ret))
+          typeStr)
+      (GraphType/relationships gt), camelType := convertCase
+      CaseConvention{upperSnake}
+      CaseConvention{camel}
+      typeStr, startStr := NodeLabel/ startLabel, endStr := NodeLabel/ endLabel, expanded := strings.concat
+      [
+        decapitalize (convertCase CaseConvention{pascal} CaseConvention{camel} startStr),
+        capitalize camelType,
+        capitalize (convertCase CaseConvention{pascal} CaseConvention{camel} endStr)]
+  in EdgeLabel{ifElse
+    (ordering.gt
+      (lists.length matching)
+      1:int32)
+    expanded
+    camelType}
+
+## Convert a property-graph edge to a Neo4j relationship (edge label -> UPPER_SNAKE type).
+term edgeToRelationship = λmapping, edge. eithers.bind
+    (Neo4jMapping/encodeId mapping (Edge/id edge))
+    (λeid. eithers.bind
+        (Neo4jMapping/encodeId mapping (Edge/out edge))
+        (λstartId. eithers.bind
+            (Neo4jMapping/encodeId mapping (Edge/in edge))
+            (λendId. eithers.bind
+                ((λmapping, props. eithers.map
+                    (λpairs. maps.fromList pairs)
+                    (eithers.mapList
+                      (λentry. eithers.map
+                          (λencoded. (Key{PropertyKey/ (first entry)}, encoded))
+                          (Neo4jMapping/encodeValue
+                            mapping
+                            (second entry)))
+                      (maps.toList props)))
+                  mapping
+                  (Edge/properties edge))
+                (λprops. right Relationship{
+                    id = eid,
+                    properties = props,
+                    type = RelationshipType{convertCase
+                      CaseConvention{
+                        camel}
+                      CaseConvention{
+                        upperSnake}
+                      (EdgeLabel/ (Edge/label edge))},
+                    start = startId,
+                    end = endId}))))
+
+## Convert a whole property-graph Graph to a Neo4j graph (nodes and relationships).
+term graphToNeo4j = λmapping, graph. eithers.bind
+    (eithers.mapList (λv. vertexToNode mapping v) (maps.elems (Graph/vertices graph)))
+    (λnodes. eithers.bind
+        (eithers.mapList
+          (λe. edgeToRelationship mapping e)
+          (maps.elems (Graph/edges graph)))
+        (λrels. right (nodes, rels)))
+
+## Convert a Neo4j graph (nodes and relationships) to property-graph vertices and edges against a GraphType.
+term neo4jToGraph = λmapping, gt, nodes, rels.
+  let labelOf := (λnodes.
+      let m := maps.fromList
+          (lists.map
+            (λn. (ElementId/ (Node/id n), sets.toList (Node/labels n)))
+            nodes)
+      in λeid. match
+          (maps.lookup (ElementId/ eid) m)
+          (left (strings.concat
+            ["no node with id ", ElementId/ eid]))
+          (λlabels. ifElse
+              (equal (lists.length labels) 1:int32)
+              (right (withDefault
+                NodeLabel{""}
+                (lists.head labels)))
+              (left (strings.concat
+                ["endpoint node is not single-labeled: ", ElementId/ eid]))))
+      nodes
+  in eithers.bind
+    (eithers.mapList (λn. nodeToVertex mapping n) nodes)
+    (λvertices. eithers.bind
+        (eithers.mapList
+          (λr. eithers.bind
+              (labelOf (Relationship/start r))
+              (λstartLabel. eithers.bind
+                  (labelOf (Relationship/end r))
+                  (λendLabel. relationshipToEdge
+                      mapping
+                      gt
+                      startLabel
+                      endLabel
+                      r)))
+          rels)
+        (λedges. right (vertices, edges)))
+
+## Convert a Neo4j node to a property-graph vertex; fails on a multi-label node.
+term nodeToVertex = λmapping, node.
+  let labels := sets.toList (Node/labels node), soleLabel := withDefault NodeLabel{""} (lists.head labels)
+  in ifElse
+    (equal (lists.length labels) 1:int32)
+    (eithers.bind
+      (Neo4jMapping/decodeId mapping (Node/id node))
+      (λvid. eithers.bind
+          ((λmapping, props. eithers.map
+              (λpairs. maps.fromList pairs)
+              (eithers.mapList
+                (λentry. eithers.map
+                    (λdecoded. (PropertyKey{Key/ (first entry)}, decoded))
+                    (Neo4jMapping/decodeValue mapping (second entry)))
+                (maps.toList props)))
+            mapping
+            (Node/properties node))
+          (λprops. right Vertex{
+              label = VertexLabel{NodeLabel/ soleLabel},
+              id = vid,
+              properties = props})))
+    (left (strings.concat
+      ["cannot map a multi-label Neo4j node to a single-label property-graph vertex: ", ElementId/ (Node/id node)]))
+
+## Convert a Neo4j relationship to a property-graph edge, expanding the type via the schema and endpoint labels.
+term relationshipToEdge = λmapping, gt, startLabel, endLabel, rel. eithers.bind
+    (Neo4jMapping/decodeId mapping (Relationship/id rel))
+    (λeid. eithers.bind
+        (Neo4jMapping/decodeId
+          mapping
+          (Relationship/start rel))
+        (λoutId. eithers.bind
+            (Neo4jMapping/decodeId
+              mapping
+              (Relationship/end rel))
+            (λinId. eithers.bind
+                ((λmapping, props. eithers.map
+                    (λpairs. maps.fromList pairs)
+                    (eithers.mapList
+                      (λentry. eithers.map
+                          (λdecoded. (PropertyKey{Key/ (first entry)}, decoded))
+                          (Neo4jMapping/decodeValue
+                            mapping
+                            (second entry)))
+                      (maps.toList props)))
+                  mapping
+                  (Relationship/properties rel))
+                (λprops. right Edge{
+                    label = edgeLabelForRelationship
+                        gt
+                        startLabel
+                        endLabel
+                        (Relationship/type rel),
+                    id = eid,
+                    out = outId,
+                    in = inId,
+                    properties = props}))))
+
+## Convert a property-graph vertex to a Neo4j node (single label -> singleton label set).
+term vertexToNode = λmapping, vertex. eithers.bind
+    (Neo4jMapping/encodeId mapping (Vertex/id vertex))
+    (λeid. eithers.bind
+        ((λmapping, props. eithers.map
+            (λpairs. maps.fromList pairs)
+            (eithers.mapList
+              (λentry. eithers.map
+                  (λencoded. (Key{PropertyKey/ (first entry)}, encoded))
+                  (Neo4jMapping/encodeValue mapping (second entry)))
+              (maps.toList props)))
+          mapping
+          (Vertex/properties vertex))
+        (λprops. right Node{
+            id = eid,
+            labels = sets.singleton
+                NodeLabel{VertexLabel/ (Vertex/label vertex)},
+            properties = props}))

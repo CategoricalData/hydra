@@ -1,0 +1,173 @@
+# hydra-syntax: 2
+## Mappings from property graph schemas to SHACL shapes graphs, and from property graph data to RDF graphs
+module hydra.pg.rdf.mappings
+
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.pg.model
+import hydra.pg.rdf.environment
+import hydra.rdf.shacl.model
+import hydra.rdf.syntax as syntax
+import hydra.rdf.utils
+
+## Convert edge types into property shape constraints for a given vertex label
+term edgeTypesToPropertyShapes = λencodeVertexLabel, encodeEdgeLabel, vertexLabel, edgeTypes. lists.concat
+    (lists.map
+      (λet.
+        let outLabel := EdgeType/out et, matchesVertex := equal
+            (VertexLabel/ outLabel)
+            (VertexLabel/ vertexLabel) in
+        let edgeShape := CommonConstraint{
+          property = sets.singleton
+              Reference{
+                anonymous = PropertyShape{
+                  common = CommonProperties{
+                    constraints = sets.singleton
+                        CommonConstraint{
+                          class = sets.singleton syntax.RdfsClass{unit}},
+                    message = emptyLangStrings,
+                    severity = Severity{
+                      violation},
+                    targetClass = sets.empty,
+                    targetNode = sets.empty,
+                    targetObjectsOf = sets.empty,
+                    targetSubjectsOf = sets.empty},
+                  constraints = sets.empty,
+                  description = emptyLangStrings,
+                  name = emptyLangStrings,
+                  path = encodeEdgeLabel (EdgeType/label et)}}} in
+        ifElse matchesVertex [edgeShape] [])
+      edgeTypes)
+
+## Encode a property graph edge as an RDF description
+term encodeEdge = λenv, edge.
+  let elab := Edge/label edge, eout := Edge/out edge, ein := Edge/in edge, subj := syntax.Resource{iri = PgRdfEnvironment/encodeVertexId env eout}, obj := syntax.Node{iri = PgRdfEnvironment/encodeVertexId env ein}, pred := PgRdfEnvironment/encodeEdgeLabel env elab
+  in syntax.Description{
+    subject = resourceToNode subj,
+    graph = syntax.Graph{sets.singleton
+      syntax.Triple{
+        subject = subj,
+        predicate = pred,
+        object = obj}}}
+
+## Encode a lazy property graph as an RDF graph
+term encodeLazyGraph = λenv, lg.
+  let vertexDescs := lists.map (encodeVertex env) (LazyGraph/vertices lg), edgeDescs := lists.map (encodeEdge env) (LazyGraph/edges lg), allDescs := lists.concat [vertexDescs, edgeDescs]
+  in descriptionsToGraph allDescs
+
+## Encode a property graph vertex as an RDF description
+term encodeVertex = λenv, vertex.
+  let vlab := Vertex/label vertex, vid := Vertex/id vertex, vprops := Vertex/properties vertex, subj := syntax.Resource{iri = PgRdfEnvironment/encodeVertexId env vid}, rtype := syntax.Node{iri = PgRdfEnvironment/encodeVertexLabel env vlab}, typeTriple := syntax.Triple{
+    subject = subj,
+    predicate = rdfIri "type",
+    object = rtype}, propTriples := lists.map
+      (λkv.
+        let key := first kv, val := second kv, pred := PgRdfEnvironment/encodePropertyKey env key, obj := syntax.Node{
+          literal = PgRdfEnvironment/encodePropertyValue
+              env
+              val}
+        in syntax.Triple{
+          subject = subj,
+          predicate = pred,
+          object = obj})
+      (maps.toList vprops), allTriples := lists.cons typeTriple propTriples
+  in syntax.Description{
+    subject = resourceToNode subj,
+    graph = syntax.Graph{sets.fromList allTriples}}
+
+## Convert a property graph schema to a SHACL shapes graph
+term graphSchemaToShapesGraph = λencodeType, encodeVertexLabel, encodeEdgeLabel, encodeKey, schema.
+  let vertexTypes := maps.elems (GraphSchema/vertices schema), edgeTypes := maps.elems (GraphSchema/edges schema), defs := lists.map
+      (λvt.
+        let baseDef := vertexTypeToNodeShape
+            encodeType
+            encodeVertexLabel
+            encodeKey
+            vt, edgeShapes := edgeTypesToPropertyShapes
+            encodeVertexLabel
+            encodeEdgeLabel
+            (VertexType/label vt)
+            edgeTypes, baseShape := Definition/target baseDef, baseNode := case Shape baseShape {
+            node ns = ns,
+            property _ = NodeShape{
+              common = CommonProperties{
+                constraints = sets.empty,
+                message = emptyLangStrings,
+                severity = Severity{
+                  violation},
+                targetClass = sets.empty,
+                targetNode = sets.empty,
+                targetObjectsOf = sets.empty,
+                targetSubjectsOf = sets.empty}}}, baseCommon := NodeShape/common baseNode, mergedConstraints := sets.union
+            (CommonProperties/constraints baseCommon)
+            (sets.fromList edgeShapes), updatedCommon := CommonProperties{
+          constraints = mergedConstraints,
+          deactivated = CommonProperties/deactivated baseCommon,
+          message = CommonProperties/message baseCommon,
+          severity = CommonProperties/severity baseCommon,
+          targetClass = CommonProperties/targetClass baseCommon,
+          targetNode = CommonProperties/targetNode baseCommon,
+          targetObjectsOf = CommonProperties/targetObjectsOf
+              baseCommon,
+          targetSubjectsOf = CommonProperties/targetSubjectsOf
+              baseCommon}, updatedShape := Shape{
+          node = NodeShape{
+            common = updatedCommon}}
+        in Definition{
+          iri = Definition/iri baseDef,
+          target = updatedShape})
+      vertexTypes
+  in ShapesGraph{sets.fromList defs}
+
+## Convert a property type to a SHACL property shape
+term propertyTypeToPropertyShape = λencodeType, encodeKey, pt.
+  let key := PropertyType/key pt, path := encodeKey key, `required_` := PropertyType/required pt, dtIri := encodeType (PropertyType/value pt), constraints := sets.singleton
+      CommonConstraint{datatype = dtIri}, propConstraints := ifElse
+      `required_`
+      (sets.singleton
+        PropertyShapeConstraint{
+          minCount = 1:bigint})
+      sets.empty
+  in PropertyShape{
+    common = CommonProperties{
+      constraints = constraints,
+      message = emptyLangStrings,
+      severity = Severity{
+        violation},
+      targetClass = sets.empty,
+      targetNode = sets.empty,
+      targetObjectsOf = sets.empty,
+      targetSubjectsOf = sets.empty},
+    constraints = propConstraints,
+    description = emptyLangStrings,
+    name = emptyLangStrings,
+    path = path}
+
+## Convert a vertex type to a SHACL node shape definition
+term vertexTypeToNodeShape = λencodeType, encodeLabel, encodeKey, vt.
+  let label := VertexType/label vt, labelIri := encodeLabel label, propTypes := VertexType/properties vt, propShapes := lists.map
+      (λpt. CommonConstraint{
+          property = sets.singleton
+              Reference{
+                anonymous = propertyTypeToPropertyShape
+                    encodeType
+                    encodeKey
+                    pt}})
+      propTypes, common := CommonProperties{
+    constraints = sets.fromList propShapes,
+    message = emptyLangStrings,
+    severity = Severity{
+      violation},
+    targetClass = sets.singleton syntax.RdfsClass{unit},
+    targetNode = sets.empty,
+    targetObjectsOf = sets.empty,
+    targetSubjectsOf = sets.empty}
+  in Definition{
+    iri = labelIri,
+    target = Shape{
+      node = NodeShape{
+        common = common}}}

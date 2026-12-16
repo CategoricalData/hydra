@@ -1,0 +1,149 @@
+# hydra-syntax: 2
+## Error types for Neo4j property graph validation
+module hydra.pg.error.neo4j
+
+import hydra.pg.neo4j.model
+
+## An error indicating that a Neo4j property graph is invalid
+type InvalidGraphError = union{
+
+  ## A node in the graph is invalid
+  node: InvalidGraphNodeError,
+
+  ## A relationship in the graph is invalid
+  relationship: InvalidGraphRelationshipError}
+
+## An invalid node within a graph, identified by its element id
+type InvalidGraphNodeError = record{
+
+  ## The element id of the invalid node
+  id: ElementId,
+
+  ## The specific error
+  error: InvalidNodeError}
+
+## An invalid relationship within a graph, identified by its element id
+type InvalidGraphRelationshipError = record{
+
+  ## The element id of the invalid relationship
+  id: ElementId,
+
+  ## The specific error
+  error: InvalidRelationshipError}
+
+## An error indicating that a node is invalid
+type InvalidNodeError = union{
+
+  ## A key constraint is violated
+  keyViolation: KeyError,
+
+  ## The node is missing a label implied by its node element type
+  missingImpliedLabel: MissingLabelError,
+
+  ## The node is missing a property required by a property existence constraint
+  missingProperty: PropertyExistenceError,
+
+  ## The node's labels do not match any node element type in the graph type
+  noSuchLabel: NoSuchLabelError,
+
+  ## A property uniqueness constraint is violated
+  uniquenessViolation: PropertyUniquenessError,
+
+  ## A property of the node violates a property type constraint
+  wrongPropertyType: PropertyTypeError}
+
+## An error indicating that a relationship is invalid
+type InvalidRelationshipError = union{
+
+  ## The end node does not exist in the graph
+  endNodeNotFound: unit,
+
+  ## A key constraint is violated
+  keyViolation: KeyError,
+
+  ## The relationship is missing a property required by a property existence constraint
+  missingProperty: PropertyExistenceError,
+
+  ## The relationship's type is declared, but its endpoint labels match none of the declared source/target patterns for that type
+  noMatchingPattern: NoMatchingPatternError,
+
+  ## The relationship's type does not match any relationship element type in the graph type
+  noSuchType: NoSuchRelationshipTypeError,
+
+  ## The start node does not exist in the graph
+  startNodeNotFound: unit,
+
+  ## A property uniqueness constraint is violated
+  uniquenessViolation: PropertyUniquenessError,
+
+  ## A property of the relationship violates a property type constraint
+  wrongPropertyType: PropertyTypeError}
+
+## An error indicating that a key constraint is violated: the listed properties do not all exist, or their combined values are not unique
+type KeyError = record{
+
+  ## The properties that constitute the key
+  properties: list Key}
+
+## An error indicating that a node is missing a label implied by its node element type
+type MissingLabelError = record{
+
+  ## The implied label that was not present on the node
+  label: NodeLabel}
+
+## An error indicating that a relationship's endpoint labels match none of the declared source/target patterns for its relationship type
+type NoMatchingPatternError = record{
+
+  ## The declared source/target label patterns for the relationship's type
+  allowedPatterns: list RelationshipPattern,
+
+  ## The labels of the relationship's actual start node
+  actualStartLabels: list NodeLabel,
+
+  ## The labels of the relationship's actual end node
+  actualEndLabels: list NodeLabel}
+
+## An error indicating that no node element type matches a node's labels
+type NoSuchLabelError = record{
+
+  ## The labels of the node for which no node element type was found
+  labels: list NodeLabel}
+
+## An error indicating that a relationship type does not match any relationship element type
+type NoSuchRelationshipTypeError = record{
+
+  ## The relationship type that was not found
+  type: RelationshipType}
+
+## An error indicating that an element is missing a property required by a property existence constraint
+type PropertyExistenceError = record{
+
+  ## The key of the missing property
+  key: Key}
+
+## An error indicating that a property's value violates a property type constraint
+type PropertyTypeError = record{
+
+  ## The key of the property
+  key: Key,
+
+  ## The type the property's value was required to have
+  expectedType: ValueType,
+
+  ## The actual value of the property
+  value: Value}
+
+## An error indicating that a property uniqueness constraint is violated: the combined values of the listed properties are not unique
+type PropertyUniquenessError = record{
+
+  ## The properties whose combined values must be unique
+  properties: list Key}
+
+## A declared source/target label pattern for a relationship type, used in NoMatchingPatternError
+type RelationshipPattern = record{
+
+  ## The required start-node label
+  startLabel: NodeLabel,
+
+  ## The required end-node label
+  endLabel: NodeLabel}

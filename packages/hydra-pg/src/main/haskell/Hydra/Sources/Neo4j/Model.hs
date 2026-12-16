@@ -26,7 +26,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [Core.ns],
+            moduleDependencies = unqualifiedDep <$> [],
             moduleMetadata = descriptionMetadata (Just ("A data model for Neo4j-flavored property graphs, "
               ++ "aligned with the types of the Neo4j Java driver (org.neo4j.driver) at the instance level "
               ++ "and with Neo4j's constraints and graph types at the schema level."))}

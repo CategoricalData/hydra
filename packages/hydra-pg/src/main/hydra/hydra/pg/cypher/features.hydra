@@ -1,0 +1,924 @@
+# hydra-syntax: 2
+## A model for characterizing OpenCypher queries and implementations in terms of included features.Based on the OpenCypher grammar and the list of standard Cypher functions at https://neo4j.com/docs/cypher-manual/current/functions. Current as of August 2024.
+module hydra.pg.cypher.features
+
+## Aggregate functions
+type AggregateFunctionFeatures = record{
+
+  ## The avg() function / AVG. Returns the average of a set of DURATION values.; Returns the average of a set of FLOAT values.; Returns the average of a set of INTEGER values.
+  avg: boolean,
+
+  ## The collect() function / COLLECT. Returns a list containing the values returned by an expression.
+  collect: boolean,
+
+  ## The count() function / COUNT. Returns the number of values or rows.
+  count: boolean,
+
+  ## The max() function / MAX. Returns the maximum value in a set of values.
+  max: boolean,
+
+  ## The min() function / MIN. Returns the minimum value in a set of values.
+  min: boolean,
+
+  ## The percentileCont() function. Returns the percentile of a value over a group using linear interpolation.
+  percentileCont: boolean,
+
+  ## The percentileDisc() function. Returns the nearest FLOAT value to the given percentile over a group using a rounding method.; Returns the nearest INTEGER value to the given percentile over a group using a rounding method.
+  percentileDisc: boolean,
+
+  ## The stdev() function. Returns the standard deviation for the given value over a group for a sample of a population.
+  stdev: boolean,
+
+  ## The stdevp() function. Returns the standard deviation for the given value over a group for an entire population.
+  stdevp: boolean,
+
+  ## The sum() function / SUM. Returns the sum of a set of DURATION values.; Returns the sum of a set of FLOAT values.; Returns the sum of a set of INTEGER values.
+  sum: boolean}
+
+## Arithmetic operations
+type ArithmeticFeatures = record{
+
+  ## The + operator
+  plus: boolean,
+
+  ## The - operator
+  minus: boolean,
+
+  ## The * operator
+  multiply: boolean,
+
+  ## The / operator
+  divide: boolean,
+
+  ## The % operator
+  modulus: boolean,
+
+  ## The ^ operator
+  powerOf: boolean}
+
+## Various kinds of atomic expressions
+type AtomFeatures = record{
+
+  ## CASE expressions
+  caseExpression: boolean,
+
+  ## The COUNT (*) expression
+  count: boolean,
+
+  ## Existential subqueries
+  existentialSubquery: boolean,
+
+  ## Function invocation
+  functionInvocation: boolean,
+
+  ## Parameter expressions
+  parameter: boolean,
+
+  ## Pattern comprehensions
+  patternComprehension: boolean,
+
+  ## Relationship patterns as subexpressions
+  patternPredicate: boolean,
+
+  ## Variable expressions (note: included by most if not all implementations).
+  variable: boolean}
+
+## Comparison operators and functions
+type ComparisonFeatures = record{
+
+  ## The = comparison operator
+  equal: boolean,
+
+  ## The > comparison operator
+  greaterThan: boolean,
+
+  ## The >= comparison operator
+  greaterThanOrEqual: boolean,
+
+  ## The < comparison operator
+  lessThan: boolean,
+
+  ## The <= comparison operator
+  lessThanOrEqual: boolean,
+
+  ## The <> comparison operator
+  notEqual: boolean}
+
+## A set of features which characterize an OpenCypher query or implementation. Any features which are omitted from the set are assumed to be unsupported or nonrequired.
+type CypherFeatures = record{
+
+  ## Arithmetic operations
+  arithmetic: ArithmeticFeatures,
+
+  ## Various kinds of atomic expressions
+  atom: AtomFeatures,
+
+  ## Comparison operators and functions
+  comparison: ComparisonFeatures,
+
+  ## Delete operations
+  delete: DeleteFeatures,
+
+  ## Standard Cypher functions
+  function: FunctionFeatures,
+
+  ## List functionality
+  list: ListFeatures,
+
+  ## Various types of literal values
+  literal: LiteralFeatures,
+
+  ## Logical operations
+  logical: LogicalFeatures,
+
+  ## Match queries
+  match: MatchFeatures,
+
+  ## Merge operations
+  merge: MergeFeatures,
+
+  ## Node patterns
+  nodePattern: NodePatternFeatures,
+
+  ## IS NULL / IS NOT NULL checks
+  null: NullFeatures,
+
+  ## Path functions only found in OpenCypher
+  path: PathFeatures,
+
+  ## Procedure calls
+  procedureCall: ProcedureCallFeatures,
+
+  ## Projections
+  projection: ProjectionFeatures,
+
+  ## Quantifier expressions
+  quantifier: QuantifierFeatures,
+
+  ## Range literals within relationship patterns
+  rangeLiteral: RangeLiteralFeatures,
+
+  ## Specific syntax related to reading data from the graph.
+  reading: ReadingFeatures,
+
+  ## Relationship directions / arrow patterns
+  relationshipDirection: RelationshipDirectionFeatures,
+
+  ## Relationship patterns
+  relationshipPattern: RelationshipPatternFeatures,
+
+  ## REMOVE operations
+  remove: RemoveFeatures,
+
+  ## Set definitions
+  set: SetFeatures,
+
+  ## String functions/keywords only found in OpenCypher
+  string: StringFeatures,
+
+  ## Specific syntax related to updating data in the graph
+  updating: UpdatingFeatures}
+
+## Database functions
+type DatabaseFunctionFeatures = record{
+
+  ## The db.nameFromElementId() function. Resolves the database name from the given element id. Introduced in 5.12.
+  dbNameFromElementId: boolean}
+
+## Delete operations
+type DeleteFeatures = record{
+
+  ## The basic DELETE clause
+  delete: boolean,
+
+  ## The DETACH DELETE clause
+  detachDelete: boolean}
+
+## Standard Cypher functions
+type FunctionFeatures = record{
+
+  ## Aggregate functions
+  aggregateFunction: AggregateFunctionFeatures,
+
+  ## Database functions
+  databaseFunction: DatabaseFunctionFeatures,
+
+  ## GenAI functions
+  genAIFunction: GenAIFunctionFeatures,
+
+  ## Graph functions
+  graphFunction: GraphFunctionFeatures,
+
+  ## List functions
+  listFunction: ListFunctionFeatures,
+
+  ## Load CSV functions
+  loadCSVFunction: LoadCSVFunctionFeatures,
+
+  ## Logarithmic functions
+  logarithmicFunction: LogarithmicFunctionFeatures,
+
+  ## Numeric functions
+  numericFunction: NumericFunctionFeatures,
+
+  ## Predicate functions
+  predicateFunction: PredicateFunctionFeatures,
+
+  ## Scalar functions
+  scalarFunction: ScalarFunctionFeatures,
+
+  ## Spatial functions
+  spatialFunction: SpatialFunctionFeatures,
+
+  ## String functions
+  stringFunction: StringFunctionFeatures,
+
+  ## Temporal duration functions
+  temporalDurationFunction: TemporalDurationFunctionFeatures,
+
+  ## Temporal instant functions
+  temporalInstantFunction: TemporalInstantFunctionFeatures,
+
+  ## Trigonometric functions
+  trigonometricFunction: TrigonometricFunctionFeatures,
+
+  ## Vector functions
+  vectorFunction: VectorFunctionFeatures}
+
+## GenAI functions
+type GenAIFunctionFeatures = record{
+
+  ## The genai.vector.encode() function. Encode a given resource as a vector using the named provider. Introduced in 5.17.
+  genaiVectorEncode: boolean}
+
+## Graph functions
+type GraphFunctionFeatures = record{
+
+  ## The graph.byElementId() function. Resolves the constituent graph to which a given element id belongs. Introduced in 5.13.
+  graphByElementId: boolean,
+
+  ## The graph.byName() function. Resolves a constituent graph by name.
+  graphByName: boolean,
+
+  ## The graph.names() function. Returns a list containing the names of all graphs in the current composite database.
+  graphNames: boolean,
+
+  ## The graph.propertiesByName() function. Returns a map containing the properties associated with the given graph.
+  graphPropertiesByName: boolean}
+
+## List functionality
+type ListFeatures = record{
+
+  ## Basic list comprehensions
+  listComprehension: boolean,
+
+  ## List range comprehensions (e.g. [1..10])
+  listRange: boolean}
+
+## List functions
+type ListFunctionFeatures = record{
+
+  ## The keys() function. Returns a LIST<STRING> containing the STRING representations for all the property names of a MAP.; Returns a LIST<STRING> containing the STRING representations for all the property names of a NODE.; Returns a LIST<STRING> containing the STRING representations for all the property names of a RELATIONSHIP.
+  keys: boolean,
+
+  ## The labels() function. Returns a LIST<STRING> containing the STRING representations for all the labels of a NODE.
+  labels: boolean,
+
+  ## The nodes() function. Returns a LIST<NODE> containing all the NODE values in a PATH.
+  nodes: boolean,
+
+  ## The range() function. Returns a LIST<INTEGER> comprising all INTEGER values within a specified range.; Returns a LIST<INTEGER> comprising all INTEGER values within a specified range created with step length.
+  range: boolean,
+
+  ## The reduce() function. Runs an expression against individual elements of a LIST<ANY>, storing the result of the expression in an accumulator.
+  reduce: boolean,
+
+  ## The relationships() function. Returns a LIST<RELATIONSHIP> containing all the RELATIONSHIP values in a PATH.
+  relationships: boolean,
+
+  ## The reverse() function. Returns a LIST<ANY> in which the order of all elements in the given LIST<ANY> have been reversed.
+  reverse: boolean,
+
+  ## The tail() function. Returns all but the first element in a LIST<ANY>.
+  tail: boolean,
+
+  ## The toBooleanList() function. Converts a LIST<ANY> of values to a LIST<BOOLEAN> values. If any values are not convertible to BOOLEAN they will be null in the LIST<BOOLEAN> returned.
+  toBooleanList: boolean,
+
+  ## The toFloatList() function. Converts a LIST<ANY> to a LIST<FLOAT> values. If any values are not convertible to FLOAT they will be null in the LIST<FLOAT> returned.
+  toFloatList: boolean,
+
+  ## The toIntegerList() function. Converts a LIST<ANY> to a LIST<INTEGER> values. If any values are not convertible to INTEGER they will be null in the LIST<INTEGER> returned.
+  toIntegerList: boolean,
+
+  ## The toStringList() function. Converts a LIST<ANY> to a LIST<STRING> values. If any values are not convertible to STRING they will be null in the LIST<STRING> returned.
+  toStringList: boolean}
+
+## Various types of literal values
+type LiteralFeatures = record{
+
+  ## Boolean literals (note: included by most if not all implementations).
+  boolean: boolean,
+
+  ## Double-precision floating-point literals
+  double: boolean,
+
+  ## Integer literals
+  integer: boolean,
+
+  ## List literals
+  list: boolean,
+
+  ## Map literals
+  map: boolean,
+
+  ## The NULL literal
+  null: boolean,
+
+  ## String literals (note: included by most if not all implementations).
+  string: boolean}
+
+## Load CSV functions
+type LoadCSVFunctionFeatures = record{
+
+  ## The file() function. Returns the absolute path of the file that LOAD CSV is using.
+  file: boolean,
+
+  ## The linenumber() function. Returns the line number that LOAD CSV is currently using.
+  linenumber: boolean}
+
+## Logarithmic functions
+type LogarithmicFunctionFeatures = record{
+
+  ## The e() function. Returns the base of the natural logarithm, e.
+  e: boolean,
+
+  ## The exp() function. Returns e^n, where e is the base of the natural logarithm, and n is the value of the argument expression.
+  exp: boolean,
+
+  ## The log() function. Returns the natural logarithm of a FLOAT.
+  log: boolean,
+
+  ## The log10() function. Returns the common logarithm (base 10) of a FLOAT.
+  log10: boolean,
+
+  ## The sqrt() function. Returns the square root of a FLOAT.
+  sqrt: boolean}
+
+## Logical operations
+type LogicalFeatures = record{
+
+  ## The AND operator
+  and: boolean,
+
+  ## The NOT operator
+  not: boolean,
+
+  ## The OR operator
+  or: boolean,
+
+  ## The XOR operator
+  xor: boolean}
+
+## Match queries
+type MatchFeatures = record{
+
+  ## The basic (non-optional) MATCH clause
+  match: boolean,
+
+  ## OPTIONAL MATCH
+  optionalMatch: boolean}
+
+## Merge operations
+type MergeFeatures = record{
+
+  ## The basic MERGE clause
+  merge: boolean,
+
+  ## MERGE with the ON CREATE action
+  mergeOnCreate: boolean,
+
+  ## MERGE with the ON MATCH action
+  mergeOnMatch: boolean}
+
+## Node patterns
+type NodePatternFeatures = record{
+
+  ## Specifying multiple labels in a node pattern
+  multipleLabels: boolean,
+
+  ## Specifying a parameter as part of a node pattern
+  parameter: boolean,
+
+  ## Specifying a key/value map of properties in a node pattern
+  propertyMap: boolean,
+
+  ## Binding a variable to a node in a node pattern (note: included by most if not all implementations).
+  variableNode: boolean,
+
+  ## Omitting labels from a node pattern
+  wildcardLabel: boolean}
+
+## IS NULL / IS NOT NULL checks
+type NullFeatures = record{
+
+  ## The IS NULL operator
+  isNull: boolean,
+
+  ## The IS NOT NULL operator
+  isNotNull: boolean}
+
+## Numeric functions
+type NumericFunctionFeatures = record{
+
+  ## The abs() function. Returns the absolute value of a FLOAT.; Returns the absolute value of an INTEGER.
+  abs: boolean,
+
+  ## The ceil() function. Returns the smallest FLOAT that is greater than or equal to a number and equal to an INTEGER.
+  ceil: boolean,
+
+  ## The floor() function. Returns the largest FLOAT that is less than or equal to a number and equal to an INTEGER.
+  floor: boolean,
+
+  ## The isNaN() function. Returns true if the floating point number is NaN.; Returns true if the integer number is NaN.
+  isNaN: boolean,
+
+  ## The rand() function. Returns a random FLOAT in the range from 0 (inclusive) to 1 (exclusive).
+  rand: boolean,
+
+  ## The round() function. Returns the value of a number rounded to the nearest INTEGER.; Returns the value of a number rounded to the specified precision using rounding mode HALF_UP.; Returns the value of a number rounded to the specified precision with the specified rounding mode.
+  round: boolean,
+
+  ## The sign() function. Returns the signum of a FLOAT: 0 if the number is 0, -1 for any negative number, and 1 for any positive number.; Returns the signum of an INTEGER: 0 if the number is 0, -1 for any negative number, and 1 for any positive number.
+  sign: boolean}
+
+## Path functions only found in OpenCypher
+type PathFeatures = record{
+
+  ## The shortestPath() function
+  shortestPath: boolean}
+
+## Predicate functions
+type PredicateFunctionFeatures = record{
+
+  ## The all() function. Returns true if the predicate holds for all elements in the given LIST<ANY>.
+  all: boolean,
+
+  ## The any() function. Returns true if the predicate holds for at least one element in the given LIST<ANY>.
+  any: boolean,
+
+  ## The exists() function. Returns true if a match for the pattern exists in the graph.
+  exists: boolean,
+
+  ## The isEmpty() function. Checks whether a LIST<ANY> is empty.; Checks whether a MAP is empty.; Checks whether a STRING is empty.
+  isEmpty: boolean,
+
+  ## The none() function. Returns true if the predicate holds for no element in the given LIST<ANY>.
+  none: boolean,
+
+  ## The single() function. Returns true if the predicate holds for exactly one of the elements in the given LIST<ANY>.
+  single: boolean}
+
+## Procedure calls
+type ProcedureCallFeatures = record{
+
+  ## CALL within a query
+  inQueryCall: boolean,
+
+  ## Standalone / top-level CALL
+  standaloneCall: boolean,
+
+  ## The YIELD clause in CALL
+  yield: boolean}
+
+## Projections
+type ProjectionFeatures = record{
+
+  ## The LIMIT clause
+  limit: boolean,
+
+  ## The ORDER BY clause
+  orderBy: boolean,
+
+  ## The DISTINCT keyword
+  projectDistinct: boolean,
+
+  ## The * projection
+  projectAll: boolean,
+
+  ## The AS keyword
+  projectAs: boolean,
+
+  ## The SKIP clause
+  skip: boolean,
+
+  ## The ASC/ASCENDING and DESC/DESCENDING keywords
+  sortOrder: boolean}
+
+## Quantifier expressions
+type QuantifierFeatures = record{
+
+  ## The ALL quantifier
+  all: boolean,
+
+  ## The ANY quantifier
+  any: boolean,
+
+  ## The NONE quantifier
+  none: boolean,
+
+  ## The SINGLE quantifier
+  single: boolean}
+
+## Range literals within relationship patterns
+type RangeLiteralFeatures = record{
+
+  ## Range literals with both lower and upper bounds
+  bounds: boolean,
+
+  ## Range literals providing an exact number of repetitions
+  exactRange: boolean,
+
+  ## Range literals with a lower bound (only)
+  lowerBound: boolean,
+
+  ## The * range literal
+  starRange: boolean,
+
+  ## Range literals with an upper bound (only)
+  upperBound: boolean}
+
+## Specific syntax related to reading data from the graph.
+type ReadingFeatures = record{
+
+  ## The UNION operator
+  union: boolean,
+
+  ## The UNION ALL operator
+  unionAll: boolean,
+
+  ## The UNWIND clause
+  unwind: boolean}
+
+## Relationship directions / arrow patterns
+type RelationshipDirectionFeatures = record{
+
+  ## The two-headed arrow (<-[]->) relationship direction
+  both: boolean,
+
+  ## The left arrow (<-[]-) relationship direction
+  left: boolean,
+
+  ## The headless arrow (-[]-) relationship direction
+  neither: boolean,
+
+  ## The right arrow (-[]->) relationship direction
+  right: boolean}
+
+## Relationship patterns
+type RelationshipPatternFeatures = record{
+
+  ## Specifying a disjunction of multiple types in a relationship pattern
+  multipleTypes: boolean,
+
+  ## Binding a variable to a relationship in a relationship pattern (note: included by most if not all implementations).
+  variableRelationship: boolean,
+
+  ## Omitting types from a relationship pattern
+  wildcardType: boolean}
+
+## REMOVE operations
+type RemoveFeatures = record{
+
+  ## REMOVE Variable:NodeLabels
+  byLabel: boolean,
+
+  ## REMOVE PropertyExpression
+  byProperty: boolean}
+
+## Scalar functions
+type ScalarFunctionFeatures = record{
+
+  ## The char_length() function. Returns the number of Unicode characters in a STRING.
+  `char_length`: boolean,
+
+  ## The character_length() function. Returns the number of Unicode characters in a STRING.
+  `character_length`: boolean,
+
+  ## The coalesce() function. Returns the first non-null value in a list of expressions.
+  coalesce: boolean,
+
+  ## The elementId() function. Returns a node identifier, unique within a specific transaction and DBMS.; Returns a relationship identifier, unique within a specific transaction and DBMS.
+  elementId: boolean,
+
+  ## The endNode() function. Returns a relationship identifier, unique within a specific transaction and DBMS.
+  endNode: boolean,
+
+  ## The head() function. Returns the first element in a LIST<ANY>.
+  head: boolean,
+
+  ## The id() function. [Deprecated] Returns the id of a NODE. Replaced by elementId().; [Deprecated] Returns the id of a RELATIONSHIP. Replaced by elementId().
+  id: boolean,
+
+  ## The last() function. Returns the last element in a LIST<ANY>.
+  last: boolean,
+
+  ## The length() function. Returns the length of a PATH.
+  length: boolean,
+
+  ## The nullIf() function. Returns null if the two given parameters are equivalent, otherwise returns the value of the first parameter.
+  nullIf: boolean,
+
+  ## The properties() function. Returns a MAP containing all the properties of a MAP.; Returns a MAP containing all the properties of a NODE.; Returns a MAP containing all the properties of a RELATIONSHIP.
+  properties: boolean,
+
+  ## The randomUUID() function. Generates a random UUID.
+  randomUUID: boolean,
+
+  ## The size() function. Returns the number of items in a LIST<ANY>.; Returns the number of Unicode characters in a STRING.
+  size: boolean,
+
+  ## The startNode() function. Returns the start NODE of a RELATIONSHIP.
+  startNode: boolean,
+
+  ## The toBoolean() function. Converts a STRING value to a BOOLEAN value.; Converts a BOOLEAN value to a BOOLEAN value.; Converts an INTEGER value to a BOOLEAN value.
+  toBoolean: boolean,
+
+  ## The toBooleanOrNull() function. Converts a value to a BOOLEAN value, or null if the value cannot be converted.
+  toBooleanOrNull: boolean,
+
+  ## The toFloat() function. Converts an INTEGER value to a FLOAT value.; Converts a STRING value to a FLOAT value.
+  toFloat: boolean,
+
+  ## The toFloatOrNull() function. Converts a value to a FLOAT value, or null if the value cannot be converted.
+  toFloatOrNull: boolean,
+
+  ## The toInteger() function. Converts a FLOAT value to an INTEGER value.; Converts a BOOLEAN value to an INTEGER value.; Converts a STRING value to an INTEGER value.
+  toInteger: boolean,
+
+  ## The toIntegerOrNull() function. Converts a value to an INTEGER value, or null if the value cannot be converted.
+  toIntegerOrNull: boolean,
+
+  ## The type() function. Returns a STRING representation of the RELATIONSHIP type.
+  type: boolean,
+
+  ## The valueType() function. Returns a STRING representation of the most precise value type that the given expression evaluates to.
+  valueType: boolean}
+
+## Set definitions
+type SetFeatures = record{
+
+  ## Defining a set using PropertyExpression = Expression
+  propertyEquals: boolean,
+
+  ## Defining a set using Variable = Expression
+  variableEquals: boolean,
+
+  ## Defining a set using Variable += Expression
+  variablePlusEquals: boolean,
+
+  ## Defining a set using Variable:NodeLabels
+  variableWithNodeLabels: boolean}
+
+## Spatial functions
+type SpatialFunctionFeatures = record{
+
+  ## The point.distance() function. Returns a FLOAT representing the geodesic distance between any two points in the same CRS.
+  pointDistance: boolean,
+
+  ## The point() function. Returns a 2D point object, given two coordinate values in the Cartesian coordinate system.; Returns a 3D point object, given three coordinate values in the Cartesian coordinate system.; Returns a 2D point object, given two coordinate values in the WGS 84 geographic coordinate system.; Returns a 3D point object, given three coordinate values in the WGS 84 geographic coordinate system.
+  point: boolean,
+
+  ## The point.withinBBox() function. Returns true if the provided point is within the bounding box defined by the two provided points, lowerLeft and upperRight.
+  pointWithinBBox: boolean}
+
+## String functions/keywords only found in OpenCypher
+type StringFeatures = record{
+
+  ## The contains() function / CONTAINS
+  contains: boolean,
+
+  ## The endsWith() function / ENDS WITH
+  endsWith: boolean,
+
+  ## The in() function / IN
+  in: boolean,
+
+  ## The startsWith() function / STARTS WITH
+  startsWith: boolean}
+
+## String functions
+type StringFunctionFeatures = record{
+
+  ## The btrim() function. Returns the given STRING with leading and trailing whitespace removed.; Returns the given STRING with leading and trailing trimCharacterString characters removed. Introduced in 5.20.
+  btrim: boolean,
+
+  ## The left() function. Returns a STRING containing the specified number (INTEGER) of leftmost characters in the given STRING.
+  left: boolean,
+
+  ## The lower() function. Returns the given STRING in lowercase. This function is an alias to the toLower() function, and it was introduced as part of Cypher's GQL conformance. Introduced in 5.21.
+  lower: boolean,
+
+  ## The ltrim() function. Returns the given STRING with leading whitespace removed.; Returns the given STRING with leading trimCharacterString characters removed. Introduced in 5.20.
+  ltrim: boolean,
+
+  ## The normalize() function. Returns the given STRING normalized according to the normalization CypherFunctionForm NFC. Introduced in 5.17.; Returns the given STRING normalized according to the specified normalization CypherFunctionForm. Introduced in 5.17.
+  normalize: boolean,
+
+  ## The replace() function. Returns a STRING in which all occurrences of a specified search STRING in the given STRING have been replaced by another (specified) replacement STRING.
+  replace: boolean,
+
+  ## The reverse() function. Returns a STRING in which the order of all characters in the given STRING have been reversed.
+  reverse: boolean,
+
+  ## The right() function. Returns a STRING containing the specified number of rightmost characters in the given STRING.
+  right: boolean,
+
+  ## The rtrim() function. Returns the given STRING with trailing whitespace removed.; Returns the given STRING with trailing trimCharacterString characters removed. Introduced in 5.20.
+  rtrim: boolean,
+
+  ## The split() function. Returns a LIST<STRING> resulting from the splitting of the given STRING around matches of the given delimiter.; Returns a LIST<STRING> resulting from the splitting of the given STRING around matches of any of the given delimiters.
+  split: boolean,
+
+  ## The substring() function. Returns a substring of the given STRING, beginning with a 0-based index start.; Returns a substring of a given length from the given STRING, beginning with a 0-based index start.
+  substring: boolean,
+
+  ## The toLower() function. Returns the given STRING in lowercase.
+  toLower: boolean,
+
+  ## The toString() function. Converts an INTEGER, FLOAT, BOOLEAN, POINT or temporal type (i.e. DATE, ZONED TIME, LOCAL TIME, ZONED DATETIME, LOCAL DATETIME or DURATION) value to a STRING.
+  toString: boolean,
+
+  ## The toStringOrNull() function. Converts an INTEGER, FLOAT, BOOLEAN, POINT or temporal type (i.e. DATE, ZONED TIME, LOCAL TIME, ZONED DATETIME, LOCAL DATETIME or DURATION) value to a STRING, or null if the value cannot be converted.
+  toStringOrNull: boolean,
+
+  ## The toUpper() function. Returns the given STRING in uppercase.
+  toUpper: boolean,
+
+  ## The trim() function. Returns the given STRING with leading and trailing whitespace removed.; Returns the given STRING with the leading and/or trailing trimCharacterString character removed. Introduced in 5.20.
+  trim: boolean,
+
+  ## The upper() function. Returns the given STRING in uppercase. This function is an alias to the toUpper() function, and it was introduced as part of Cypher's GQL conformance. Introduced in 5.21.
+  upper: boolean}
+
+## Temporal duration functions
+type TemporalDurationFunctionFeatures = record{
+
+  ## The duration() function. Constructs a DURATION value.
+  duration: boolean,
+
+  ## The duration.between() function. Computes the DURATION between the from instant (inclusive) and the to instant (exclusive) in logical units.
+  durationBetween: boolean,
+
+  ## The duration.inDays() function. Computes the DURATION between the from instant (inclusive) and the to instant (exclusive) in days.
+  durationInDays: boolean,
+
+  ## The duration.inMonths() function. Computes the DURATION between the from instant (inclusive) and the to instant (exclusive) in months.
+  durationInMonths: boolean,
+
+  ## The duration.inSeconds() function. Computes the DURATION between the from instant (inclusive) and the to instant (exclusive) in seconds.
+  durationInSeconds: boolean}
+
+## Temporal instant functions
+type TemporalInstantFunctionFeatures = record{
+
+  ## The date() function. Creates a DATE instant.
+  date: boolean,
+
+  ## The date.realtime() function. Returns the current DATE instant using the realtime clock.
+  dateRealtime: boolean,
+
+  ## The date.statement() function. Returns the current DATE instant using the statement clock.
+  dateStatement: boolean,
+
+  ## The date.transaction() function. Returns the current DATE instant using the transaction clock.
+  dateTransaction: boolean,
+
+  ## The date.truncate() function. Truncates the given temporal value to a DATE instant using the specified unit.
+  dateTruncate: boolean,
+
+  ## The datetime() function. Creates a ZONED DATETIME instant.
+  datetime: boolean,
+
+  ## The datetime.fromepoch() function. Creates a ZONED DATETIME given the seconds and nanoseconds since the start of the epoch.
+  datetimeFromepoch: boolean,
+
+  ## The datetime.fromepochmillis() function. Creates a ZONED DATETIME given the milliseconds since the start of the epoch.
+  datetimeFromepochmillis: boolean,
+
+  ## The datetime.realtime() function. Returns the current ZONED DATETIME instant using the realtime clock.
+  datetimeRealtime: boolean,
+
+  ## The datetime.statement() function. Returns the current ZONED DATETIME instant using the statement clock.
+  datetimeStatement: boolean,
+
+  ## The datetime.transaction() function. Returns the current ZONED DATETIME instant using the transaction clock.
+  datetimeTransaction: boolean,
+
+  ## The datetime.truncate() function. Truncates the given temporal value to a ZONED DATETIME instant using the specified unit.
+  datetimeTruncate: boolean,
+
+  ## The localdatetime() function. Creates a LOCAL DATETIME instant.
+  localdatetime: boolean,
+
+  ## The localdatetime.realtime() function. Returns the current LOCAL DATETIME instant using the realtime clock.
+  localdatetimeRealtime: boolean,
+
+  ## The localdatetime.statement() function. Returns the current LOCAL DATETIME instant using the statement clock.
+  localdatetimeStatement: boolean,
+
+  ## The localdatetime.transaction() function. Returns the current LOCAL DATETIME instant using the transaction clock.
+  localdatetimeTransaction: boolean,
+
+  ## The localdatetime.truncate() function. Truncates the given temporal value to a LOCAL DATETIME instant using the specified unit.
+  localdatetimeTruncate: boolean,
+
+  ## The localtime() function. Creates a LOCAL TIME instant.
+  localtime: boolean,
+
+  ## The localtime.realtime() function. Returns the current LOCAL TIME instant using the realtime clock.
+  localtimeRealtime: boolean,
+
+  ## The localtime.statement() function. Returns the current LOCAL TIME instant using the statement clock.
+  localtimeStatement: boolean,
+
+  ## The localtime.transaction() function. Returns the current LOCAL TIME instant using the transaction clock.
+  localtimeTransaction: boolean,
+
+  ## The localtime.truncate() function. Truncates the given temporal value to a LOCAL TIME instant using the specified unit.
+  localtimeTruncate: boolean,
+
+  ## The time() function. Creates a ZONED TIME instant.
+  time: boolean,
+
+  ## The time.realtime() function. Returns the current ZONED TIME instant using the realtime clock.
+  timeRealtime: boolean,
+
+  ## The time.statement() function. Returns the current ZONED TIME instant using the statement clock.
+  timeStatement: boolean,
+
+  ## The time.transaction() function. Returns the current ZONED TIME instant using the transaction clock.
+  timeTransaction: boolean,
+
+  ## The time.truncate() function. Truncates the given temporal value to a ZONED TIME instant using the specified unit.
+  timeTruncate: boolean}
+
+## Trigonometric functions
+type TrigonometricFunctionFeatures = record{
+
+  ## The acos() function. Returns the arccosine of a FLOAT in radians.
+  acos: boolean,
+
+  ## The asin() function. Returns the arcsine of a FLOAT in radians.
+  asin: boolean,
+
+  ## The atan() function. Returns the arctangent of a FLOAT in radians.
+  atan: boolean,
+
+  ## The atan2() function. Returns the arctangent2 of a set of coordinates in radians.
+  atan2: boolean,
+
+  ## The cos() function. Returns the cosine of a FLOAT.
+  cos: boolean,
+
+  ## The cot() function. Returns the cotangent of a FLOAT.
+  cot: boolean,
+
+  ## The degrees() function. Converts radians to degrees.
+  degrees: boolean,
+
+  ## The haversin() function. Returns half the versine of a number.
+  haversin: boolean,
+
+  ## The pi() function. Returns the mathematical constant pi.
+  pi: boolean,
+
+  ## The radians() function. Converts degrees to radians.
+  radians: boolean,
+
+  ## The sin() function. Returns the sine of a FLOAT.
+  sin: boolean,
+
+  ## The tan() function. Returns the tangent of a FLOAT.
+  tan: boolean}
+
+## Specific syntax related to updating data in the graph
+type UpdatingFeatures = record{
+
+  ## The CREATE clause
+  create: boolean,
+
+  ## The SET clause
+  set: boolean,
+
+  ## Multi-part queries using WITH
+  with: boolean}
+
+## Vector functions
+type VectorFunctionFeatures = record{
+
+  ## The vector.similarity.cosine() function. Returns a FLOAT representing the similarity between the argument vectors based on their cosine.
+  vectorSimilarityCosine: boolean,
+
+  ## The vector.similarity.euclidean() function. Returns a FLOAT representing the similarity between the argument vectors based on their Euclidean distance.
+  vectorSimilarityEuclidean: boolean}

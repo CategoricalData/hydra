@@ -92,7 +92,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Serialization.ns] L.++ (DotSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.serialization", ModuleName "hydra.pg.graphviz.dot"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Serialization functions for converting Graphviz DOT AST to abstract expressions")}
   where
     definitions = [

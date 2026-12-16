@@ -94,7 +94,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ((kernelTypesModuleNames L.++ [GraphsonSyntax.ns, JsonModel.ns])),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.json.model", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.strings", ModuleName "hydra.pg.graphson.syntax"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Encoding functions for converting GraphSON syntax to JSON.")}
   where
     definitions = [

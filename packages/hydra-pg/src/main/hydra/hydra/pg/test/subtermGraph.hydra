@@ -1,0 +1,827 @@
+# hydra-syntax: 2
+## Test cases for the property-graph encoding of a term graph
+module hydra.pg.test.subtermGraph
+
+import hydra.core.graph as graph
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.paths
+import hydra.core.print.model
+import hydra.core.subterms
+import hydra.core.testing
+import hydra.pg.model as model
+import hydra.pg.subtermGraph
+
+## Test cases for the SubtermGraph (term-graph) to property-graph encoding
+term allTests =
+  TestGroup{
+    name = "subtermGraph",
+    subgroups = [
+      TestGroup{
+        name = "helpers",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "termNodeIdTerm (root, empty path)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `term`
+                      (termNodeIdTerm
+                        TermNodeId{
+                          root = Name{"x"},
+                          path = SubtermPath{[]}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          string = "x"}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "termAttributeLinkTag (literal)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. termAttributeLinkTag
+                      TermAttributeLink{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            int32 = 1:int32}}},
+                expected = λ_. "literal"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "erasedStepText (listElement drops its index)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. erasedStepText
+                      SubtermStep{listElement = 7:int32},
+                expected = λ_. "listElement"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "erasedStepText (recordField keeps the field name)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. erasedStepText
+                      SubtermStep{
+                        recordField = Name{"age"}},
+                expected = λ_. "age"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "termAttributeLinkTag (every variant, in the order of the specification table)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. strings.join
+                      ","
+                      (lists.map
+                        (λa. termAttributeLinkTag a)
+                        [
+                          TermAttributeLink{casesTypeName = Name{"T"}},
+                          TermAttributeLink{injectTypeName = Name{"T"}},
+                          TermAttributeLink{lambdaDomainGiven = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                          TermAttributeLink{lambdaParameter = Name{"p"}},
+                          TermAttributeLink{
+                            letBindingTypeSchemeGiven = (
+                                Name{"x"},
+                                TypeScheme{
+                                  variables = [],
+                                  body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                  constraints = maps.empty})},
+                          TermAttributeLink{literal = Literal{string = "s"}},
+                          TermAttributeLink{projectFieldName = Name{"f"}},
+                          TermAttributeLink{projectTypeName = Name{"T"}},
+                          TermAttributeLink{recordTypeName = Name{"T"}},
+                          TermAttributeLink{typeApplicationType = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                          TermAttributeLink{typeLambdaParameter = Name{"a"}},
+                          TermAttributeLink{unwrapTypeName = Name{"T"}},
+                          TermAttributeLink{wrapTypeName = Name{"T"}}]),
+                expected = λ_. "casesTypeName,injectTypeName,lambdaDomainGiven,lambdaParameter,letBindingTypeSchemeGiven,literal,projectFieldName,projectTypeName,recordTypeName,typeApplicationType,typeLambdaParameter,unwrapTypeName,wrapTypeName"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "termAttributeLinkValue (a type name is a string literal of the name)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `term`
+                      (termAttributeLinkValue
+                        TermAttributeLink{
+                          recordTypeName = Name{"Point"}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          string = "Point"}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "termAttributeLinkValue (a given lambda domain is the printed type)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `term`
+                      (termAttributeLinkValue
+                        TermAttributeLink{
+                          lambdaDomainGiven = Type{
+                            literal = LiteralType{
+                              integer = IntegerType{
+                                `int32`}}}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          string = `type`
+                              Type{
+                                literal = LiteralType{
+                                  integer = IntegerType{
+                                    `int32`}}}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "termAttributeLinkValue (a let binding's type scheme is '<name>: <type scheme>')",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `term`
+                      (termAttributeLinkValue
+                        TermAttributeLink{
+                          letBindingTypeSchemeGiven = (
+                              Name{"x"},
+                              TypeScheme{
+                                variables = [],
+                                body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                constraints = maps.empty})}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          string = strings.concat
+                              [
+                                "x",
+                                ": ",
+                                typeScheme
+                                  TypeScheme{
+                                    variables = [],
+                                    body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                    constraints = maps.empty}]}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "termAttributeLinkValue (a literal is the literal itself)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `term`
+                      (termAttributeLinkValue
+                        TermAttributeLink{
+                          literal = Literal{
+                            integer = IntegerValue{
+                              int32 = 1:int32}}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            int32 = 1:int32}}}}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "end-to-end (graphToTermGraph -> encodeTermGraph)",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "literal-only graph: one vertex",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.Graph/vertices
+                            (encodeTermGraph
+                              (eithers.either
+                                (λe. TermGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (graphToTermGraph
+                                  graph.Graph{
+                                    boundTerms = maps.fromList
+                                        [(Name{"x"}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})],
+                                    boundTypes = maps.fromList
+                                        [
+                                          (
+                                            Name{"x"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                              constraints = maps.empty})],
+                                    classConstraints = maps.empty,
+                                    lambdaVariables = sets.empty,
+                                    metadata = maps.empty,
+                                    primitives = maps.empty,
+                                    schemaTypes = maps.empty,
+                                    typeVariables = sets.empty})))))),
+                expected = λ_. printInt32 1:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "literal-only graph: zero edges",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.Graph/edges
+                            (encodeTermGraph
+                              (eithers.either
+                                (λe. TermGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (graphToTermGraph
+                                  graph.Graph{
+                                    boundTerms = maps.fromList
+                                        [(Name{"x"}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}})],
+                                    boundTypes = maps.fromList
+                                        [
+                                          (
+                                            Name{"x"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                              constraints = maps.empty})],
+                                    classConstraints = maps.empty,
+                                    lambdaVariables = sets.empty,
+                                    metadata = maps.empty,
+                                    primitives = maps.empty,
+                                    schemaTypes = maps.empty,
+                                    typeVariables = sets.empty})))))),
+                expected = λ_. printInt32 0:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "reference graph: two vertices (x and y)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.Graph/vertices
+                            (encodeTermGraph
+                              (eithers.either
+                                (λe. TermGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (graphToTermGraph
+                                  graph.Graph{
+                                    boundTerms = maps.fromList
+                                        [
+                                          (Name{"x"}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}),
+                                          (Name{"y"}, Term{list = [Term{variable = Name{"x"}}]})],
+                                    boundTypes = maps.fromList
+                                        [
+                                          (
+                                            Name{"x"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                              constraints = maps.empty}),
+                                          (
+                                            Name{"y"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                              constraints = maps.empty})],
+                                    classConstraints = maps.empty,
+                                    lambdaVariables = sets.empty,
+                                    metadata = maps.empty,
+                                    primitives = maps.empty,
+                                    schemaTypes = maps.empty,
+                                    typeVariables = sets.empty})))))),
+                expected = λ_. printInt32 2:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "reference graph: one edge (y references x)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.Graph/edges
+                            (encodeTermGraph
+                              (eithers.either
+                                (λe. TermGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (graphToTermGraph
+                                  graph.Graph{
+                                    boundTerms = maps.fromList
+                                        [
+                                          (Name{"x"}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}),
+                                          (Name{"y"}, Term{list = [Term{variable = Name{"x"}}]})],
+                                    boundTypes = maps.fromList
+                                        [
+                                          (
+                                            Name{"x"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                              constraints = maps.empty}),
+                                          (
+                                            Name{"y"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                              constraints = maps.empty})],
+                                    classConstraints = maps.empty,
+                                    lambdaVariables = sets.empty,
+                                    metadata = maps.empty,
+                                    primitives = maps.empty,
+                                    schemaTypes = maps.empty,
+                                    typeVariables = sets.empty})))))),
+                expected = λ_. printInt32 1:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "two roots referencing x at the same path: two distinct edges",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.Graph/edges
+                            (encodeTermGraph
+                              (eithers.either
+                                (λe. TermGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (graphToTermGraph
+                                  graph.Graph{
+                                    boundTerms = maps.fromList
+                                        [
+                                          (Name{"x"}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}),
+                                          (Name{"y"}, Term{list = [Term{variable = Name{"x"}}]}),
+                                          (Name{"z"}, Term{list = [Term{variable = Name{"x"}}]})],
+                                    boundTypes = maps.fromList
+                                        [
+                                          (
+                                            Name{"x"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                              constraints = maps.empty}),
+                                          (
+                                            Name{"y"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                              constraints = maps.empty}),
+                                          (
+                                            Name{"z"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                              constraints = maps.empty})],
+                                    classConstraints = maps.empty,
+                                    lambdaVariables = sets.empty,
+                                    metadata = maps.empty,
+                                    primitives = maps.empty,
+                                    schemaTypes = maps.empty,
+                                    typeVariables = sets.empty})))))),
+                expected = λ_. printInt32 2:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "reference edge label is qualified by the out-label and carries no index",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. strings.join
+                      ","
+                      (lists.map
+                        (λe. model.EdgeLabel/ (model.Edge/label e))
+                        (maps.elems
+                          (model.Graph/edges
+                            (encodeTermGraph
+                              (eithers.either
+                                (λe. TermGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (graphToTermGraph
+                                  graph.Graph{
+                                    boundTerms = maps.fromList
+                                        [
+                                          (Name{"x"}, Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}),
+                                          (Name{"y"}, Term{list = [Term{variable = Name{"x"}}]})],
+                                    boundTypes = maps.fromList
+                                        [
+                                          (
+                                            Name{"x"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                              constraints = maps.empty}),
+                                          (
+                                            Name{"y"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                              constraints = maps.empty})],
+                                    classConstraints = maps.empty,
+                                    lambdaVariables = sets.empty,
+                                    metadata = maps.empty,
+                                    primitives = maps.empty,
+                                    schemaTypes = maps.empty,
+                                    typeVariables = sets.empty})))))),
+                expected = λ_. "list int32.listElement"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "nested list: three vertices (indexed steps are not folded)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.Graph/vertices
+                            (encodeTermGraph
+                              (eithers.either
+                                (λe. TermGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (graphToTermGraph
+                                  graph.Graph{
+                                    boundTerms = maps.fromList
+                                        [(Name{"n"}, Term{list = [Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}]})],
+                                    boundTypes = maps.fromList
+                                        [
+                                          (
+                                            Name{"n"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{list = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}},
+                                              constraints = maps.empty})],
+                                    classConstraints = maps.empty,
+                                    lambdaVariables = sets.empty,
+                                    metadata = maps.empty,
+                                    primitives = maps.empty,
+                                    schemaTypes = maps.empty,
+                                    typeVariables = sets.empty})))))),
+                expected = λ_. printInt32 3:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "nested list: two containment edges",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.Graph/edges
+                            (encodeTermGraph
+                              (eithers.either
+                                (λe. TermGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (graphToTermGraph
+                                  graph.Graph{
+                                    boundTerms = maps.fromList
+                                        [(Name{"n"}, Term{list = [Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}]}]})],
+                                    boundTypes = maps.fromList
+                                        [
+                                          (
+                                            Name{"n"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{list = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}},
+                                              constraints = maps.empty})],
+                                    classConstraints = maps.empty,
+                                    lambdaVariables = sets.empty,
+                                    metadata = maps.empty,
+                                    primitives = maps.empty,
+                                    schemaTypes = maps.empty,
+                                    typeVariables = sets.empty})))))),
+                expected = λ_. printInt32 2:int32}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "properties and attributes of line data",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "a Point vertex has exactly the properties @recordTypeName, x and y",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. strings.join
+                      "|"
+                      (lists.map
+                        (λv. strings.join
+                            ","
+                            (lists.sort
+                              (lists.map
+                                (λk. model.PropertyKey/ k)
+                                (maps.keys (model.Vertex/properties v)))))
+                        (lists.filter
+                          (λv. equal
+                              (model.VertexLabel/
+                                (model.Vertex/label v))
+                              "Point")
+                          (maps.elems
+                            (model.Graph/vertices
+                              (encodeTermGraph
+                                (eithers.either
+                                  (λe. TermGraph{roots = maps.empty})
+                                  (λtg. tg)
+                                  (graphToTermGraph
+                                    graph.Graph{
+                                      boundTerms = maps.fromList
+                                          [
+                                            (
+                                              Name{"l"},
+                                              Term{
+                                                record = Record{
+                                                  typeName = Name{"Line"},
+                                                  fields = [
+                                                    Field{
+                                                      name = Name{"from"},
+                                                      term = Term{
+                                                        record = Record{
+                                                          typeName = Name{"Point"},
+                                                          fields = [
+                                                            Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                            Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                    Field{
+                                                      name = Name{"to"},
+                                                      term = Term{
+                                                        record = Record{
+                                                          typeName = Name{"Point"},
+                                                          fields = [
+                                                            Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                            Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                      boundTypes = maps.fromList
+                                          [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                      classConstraints = maps.empty,
+                                      lambdaVariables = sets.empty,
+                                      metadata = maps.empty,
+                                      primitives = maps.empty,
+                                      schemaTypes = maps.fromList
+                                          [
+                                            (
+                                              Name{"Point"},
+                                              TypeScheme{
+                                                variables = [],
+                                                body = Type{
+                                                  record = [
+                                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                                constraints = maps.empty}),
+                                            (
+                                              Name{"Line"},
+                                              TypeScheme{
+                                                variables = [],
+                                                body = Type{
+                                                  record = [
+                                                    FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                    FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                                constraints = maps.empty})],
+                                      typeVariables = sets.empty}))))))),
+                expected = λ_. "@recordTypeName,x,y|@recordTypeName,x,y"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "the Line vertex has exactly the property @recordTypeName",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. strings.join
+                      "|"
+                      (lists.map
+                        (λv. strings.join
+                            ","
+                            (lists.sort
+                              (lists.map
+                                (λk. model.PropertyKey/ k)
+                                (maps.keys (model.Vertex/properties v)))))
+                        (lists.filter
+                          (λv. equal
+                              (model.VertexLabel/
+                                (model.Vertex/label v))
+                              "Line")
+                          (maps.elems
+                            (model.Graph/vertices
+                              (encodeTermGraph
+                                (eithers.either
+                                  (λe. TermGraph{roots = maps.empty})
+                                  (λtg. tg)
+                                  (graphToTermGraph
+                                    graph.Graph{
+                                      boundTerms = maps.fromList
+                                          [
+                                            (
+                                              Name{"l"},
+                                              Term{
+                                                record = Record{
+                                                  typeName = Name{"Line"},
+                                                  fields = [
+                                                    Field{
+                                                      name = Name{"from"},
+                                                      term = Term{
+                                                        record = Record{
+                                                          typeName = Name{"Point"},
+                                                          fields = [
+                                                            Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                            Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                    Field{
+                                                      name = Name{"to"},
+                                                      term = Term{
+                                                        record = Record{
+                                                          typeName = Name{"Point"},
+                                                          fields = [
+                                                            Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                            Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                      boundTypes = maps.fromList
+                                          [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                      classConstraints = maps.empty,
+                                      lambdaVariables = sets.empty,
+                                      metadata = maps.empty,
+                                      primitives = maps.empty,
+                                      schemaTypes = maps.fromList
+                                          [
+                                            (
+                                              Name{"Point"},
+                                              TypeScheme{
+                                                variables = [],
+                                                body = Type{
+                                                  record = [
+                                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                                constraints = maps.empty}),
+                                            (
+                                              Name{"Line"},
+                                              TypeScheme{
+                                                variables = [],
+                                                body = Type{
+                                                  record = [
+                                                    FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                    FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                                constraints = maps.empty})],
+                                      typeVariables = sets.empty}))))))),
+                expected = λ_. "@recordTypeName"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "the @recordTypeName of a vertex is the name of its record type, as a string",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. strings.join
+                      ","
+                      (lists.map
+                        (λv. match
+                            (maps.lookup
+                              model.PropertyKey{"@recordTypeName"}
+                              (model.Vertex/properties v))
+                            ""
+                            (λt. `term` t))
+                        (lists.filter
+                          (λv. equal
+                              (model.VertexLabel/
+                                (model.Vertex/label v))
+                              "Point")
+                          (maps.elems
+                            (model.Graph/vertices
+                              (encodeTermGraph
+                                (eithers.either
+                                  (λe. TermGraph{roots = maps.empty})
+                                  (λtg. tg)
+                                  (graphToTermGraph
+                                    graph.Graph{
+                                      boundTerms = maps.fromList
+                                          [
+                                            (
+                                              Name{"l"},
+                                              Term{
+                                                record = Record{
+                                                  typeName = Name{"Line"},
+                                                  fields = [
+                                                    Field{
+                                                      name = Name{"from"},
+                                                      term = Term{
+                                                        record = Record{
+                                                          typeName = Name{"Point"},
+                                                          fields = [
+                                                            Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                            Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                    Field{
+                                                      name = Name{"to"},
+                                                      term = Term{
+                                                        record = Record{
+                                                          typeName = Name{"Point"},
+                                                          fields = [
+                                                            Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                            Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                      boundTypes = maps.fromList
+                                          [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                      classConstraints = maps.empty,
+                                      lambdaVariables = sets.empty,
+                                      metadata = maps.empty,
+                                      primitives = maps.empty,
+                                      schemaTypes = maps.fromList
+                                          [
+                                            (
+                                              Name{"Point"},
+                                              TypeScheme{
+                                                variables = [],
+                                                body = Type{
+                                                  record = [
+                                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                                constraints = maps.empty}),
+                                            (
+                                              Name{"Line"},
+                                              TypeScheme{
+                                                variables = [],
+                                                body = Type{
+                                                  record = [
+                                                    FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                    FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                                constraints = maps.empty})],
+                                      typeVariables = sets.empty}))))))),
+                expected = λ_. strings.join
+                      ","
+                      [`term` Term{literal = Literal{string = "Point"}}, `term` Term{literal = Literal{string = "Point"}}]}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "a leaf field is folded, whole, under the bare field name",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. strings.join
+                      ","
+                      (lists.sort
+                        (lists.map
+                          (λv. match
+                              (maps.lookup
+                                model.PropertyKey{"x"}
+                                (model.Vertex/properties v))
+                              ""
+                              (λt. `term` t))
+                          (lists.filter
+                            (λv. equal
+                                (model.VertexLabel/
+                                  (model.Vertex/label v))
+                                "Point")
+                            (maps.elems
+                              (model.Graph/vertices
+                                (encodeTermGraph
+                                  (eithers.either
+                                    (λe. TermGraph{roots = maps.empty})
+                                    (λtg. tg)
+                                    (graphToTermGraph
+                                      graph.Graph{
+                                        boundTerms = maps.fromList
+                                            [
+                                              (
+                                                Name{"l"},
+                                                Term{
+                                                  record = Record{
+                                                    typeName = Name{"Line"},
+                                                    fields = [
+                                                      Field{
+                                                        name = Name{"from"},
+                                                        term = Term{
+                                                          record = Record{
+                                                            typeName = Name{"Point"},
+                                                            fields = [
+                                                              Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                              Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                      Field{
+                                                        name = Name{"to"},
+                                                        term = Term{
+                                                          record = Record{
+                                                            typeName = Name{"Point"},
+                                                            fields = [
+                                                              Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                              Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                        boundTypes = maps.fromList
+                                            [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                        classConstraints = maps.empty,
+                                        lambdaVariables = sets.empty,
+                                        metadata = maps.empty,
+                                        primitives = maps.empty,
+                                        schemaTypes = maps.fromList
+                                            [
+                                              (
+                                                Name{"Point"},
+                                                TypeScheme{
+                                                  variables = [],
+                                                  body = Type{
+                                                    record = [
+                                                      FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                      FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                                  constraints = maps.empty}),
+                                              (
+                                                Name{"Line"},
+                                                TypeScheme{
+                                                  variables = [],
+                                                  body = Type{
+                                                    record = [
+                                                      FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                      FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                                  constraints = maps.empty})],
+                                        typeVariables = sets.empty})))))))),
+                expected = λ_. strings.join
+                      ","
+                      [
+                        `term` Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}},
+                        `term` Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}},
+            tags = [],
+            provisions = []}]}],
+    cases = []}

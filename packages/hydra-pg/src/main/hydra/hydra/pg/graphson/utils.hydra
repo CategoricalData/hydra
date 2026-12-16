@@ -1,0 +1,122 @@
+# hydra-syntax: 2
+## Utility functions for GraphSON encoding and property graph conversion.
+module hydra.pg.graphson.utils
+
+import hydra.core.errors
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.maps
+import hydra.core.lib.optionals
+import hydra.core.lib.pairs
+import hydra.core.model as core.model
+import hydra.core.strip
+import hydra.pg.graphson.construct
+import hydra.pg.graphson.syntax as syntax
+import hydra.pg.model as pg.model
+
+## Convert a list of property graph elements to a list of vertices with their adjacent edges
+term elementsToVerticesWithAdjacentEdges = λels.
+  let partitioned := lists.foldl
+      (λacc, el. case pg.model.Element el {
+          vertex v = (lists.cons v (first acc), second acc),
+          edge e = (first acc, lists.cons e (second acc))})
+      ([], [])
+      els in
+  let vertices := lists.reverse (first partitioned) in
+  let edges := lists.reverse (second partitioned) in
+  let vertexMap0 := fromList
+      (lists.map
+        (λv. (pg.model.Vertex/id v, pg.model.VertexWithAdjacentEdges{vertex = v, ins = [], outs = []}))
+        vertices) in
+  let vertexMap1 := lists.foldl
+      (λvmap, edge.
+        let label := pg.model.Edge/label edge in
+        let edgeId := pg.model.Edge/id edge in
+        let outV := pg.model.Edge/out edge in
+        let inV := pg.model.Edge/in edge in
+        let props := pg.model.Edge/properties edge in
+        let adjEdgeOut := pg.model.AdjacentEdge{
+          label = label,
+          id = edgeId,
+          vertex = inV,
+          properties = props} in
+        let adjEdgeIn := pg.model.AdjacentEdge{
+          label = label,
+          id = edgeId,
+          vertex = outV,
+          properties = props} in
+        let vmap1 := match
+            (lookup outV vmap)
+            vmap
+            (λvae. insert
+                outV
+                pg.model.VertexWithAdjacentEdges{
+                  vertex = pg.model.VertexWithAdjacentEdges/vertex
+                      vae,
+                  ins = pg.model.VertexWithAdjacentEdges/ins vae,
+                  outs = lists.cons
+                      adjEdgeOut
+                      (pg.model.VertexWithAdjacentEdges/outs
+                        vae)}
+                vmap) in
+        match
+          (lookup inV vmap1)
+          vmap1
+          (λvae. insert
+              inV
+              pg.model.VertexWithAdjacentEdges{
+                vertex = pg.model.VertexWithAdjacentEdges/vertex
+                    vae,
+                ins = lists.cons
+                    adjEdgeIn
+                    (pg.model.VertexWithAdjacentEdges/ins vae),
+                outs = pg.model.VertexWithAdjacentEdges/outs
+                    vae}
+              vmap1))
+      vertexMap0
+      edges in
+  elems vertexMap1
+
+## Encode a Hydra Literal as a GraphSON Value. Every integer width and decimal maps to one of the modeled Value slots (byte/short/integer/long/char/bigInteger/bigDecimal); int8 and uint16 have no dedicated GraphSON slot and widen through bigint into short/char respectively.
+term encodeLiteralValue = λlit. case core.model.Literal lit {
+    binary b = right syntax.Value{binary = binaryToBase64 b},
+    boolean b = right syntax.Value{boolean = b},
+    float fv = case core.model.FloatValue fv {
+        float32 f = right syntax.Value{
+            float = syntax.FloatValue{
+              finite = f}},
+        float64 f = right syntax.Value{
+            double = syntax.DoubleValue{
+              finite = f}},
+        _ = left Error{other = OtherError{"unsupported float type"}}},
+    integer iv = case core.model.IntegerValue iv {
+        bigint i = right syntax.Value{bigInteger = i},
+        int8 i = right syntax.Value{
+            short = bigintToInt16 (int8ToBigint i)},
+        int16 i = right syntax.Value{short = i},
+        int32 i = right syntax.Value{integer = i},
+        int64 i = right syntax.Value{long = i},
+        uint8 i = right syntax.Value{byte = i},
+        uint16 i = right syntax.Value{
+            char = bigintToUint32 (uint16ToBigint i)},
+        uint32 i = right syntax.Value{char = i},
+        uint64 i = right syntax.Value{bigInteger = uint64ToBigint i},
+        _ = left Error{other = OtherError{"unsupported integer type"}}},
+    decimal d = right syntax.Value{bigDecimal = syntax.BigDecimalValue{printDecimal d}},
+    string s = right syntax.Value{string = s},
+    _ = left Error{other = OtherError{"unsupported literal type for GraphSON encoding"}}}
+
+## Encode a String value as a GraphSON Value
+term encodeStringValue = λs. right syntax.Value{string = s}
+
+## Encode a Hydra Term as a GraphSON Value. Supports literals and unit values.
+term encodeTermValue = λ`term`. case core.model.Term (deannotateTerm `term`) {
+    literal lit = encodeLiteralValue lit,
+    unit _ = right syntax.Value{null},
+    _ = left Error{other = OtherError{"unsupported term variant for GraphSON encoding"}}}
+
+## Convert property graph elements to a list of GraphSON JSON values
+term pgElementsToGraphson = λencodeValue, els. eithers.mapList
+    (pgVertexWithAdjacentEdgesToJson encodeValue)
+    (elementsToVerticesWithAdjacentEdges els)

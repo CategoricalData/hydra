@@ -1,0 +1,546 @@
+# hydra-syntax: 2
+## A Cypher model based on the OpenCypher specification (version 23), copyright Neo Technology, available at:
+##   https://opencypher.org/resources/
+module hydra.pg.cypher.openCypher
+
+## An additive expression: a multiply/divide/modulo expression with zero or more +/- terms
+type AddOrSubtractExpression = record{
+  left: MultiplyDivideModuloExpression,
+  right: list AddOrSubtractRightHandSide}
+
+## An additive operator: + or -
+type AddOrSubtractOperator = union{
+  add: unit,
+  subtract: unit}
+
+## An additive operator applied to a right-hand multiply/divide/modulo expression
+type AddOrSubtractRightHandSide = record{
+  operator: AddOrSubtractOperator,
+  expression: MultiplyDivideModuloExpression}
+
+## A conjunction of NOT expressions
+type AndExpression = wrap (list NotExpression)
+
+## A pattern part with no bound path variable
+type AnonymousPatternPart = wrap PatternElement
+
+## An atomic expression: a literal, variable, parenthesized expression, or function-like construct
+type Atom = union{
+  literal: Literal,
+  parameter: Parameter,
+  case: CaseExpression,
+  countStar: unit,
+  listComprehension: ListComprehension,
+  patternComprehension: PatternComprehension,
+  quantifier: Quantifier,
+  patternPredicate: PatternPredicate,
+  parenthesized: ParenthesizedExpression,
+  functionInvocation: FunctionInvocation,
+  existentialSubquery: ExistentialSubquery,
+  variable: Variable}
+
+## One WHEN/THEN alternative of a CASE expression
+type CaseAlternative = record{
+  condition: Expression,
+  result: Expression}
+
+## A CASE expression, with an optional test and one or more alternatives
+type CaseExpression = record{
+  expression: optional Expression,
+  alternatives: list CaseAlternative,
+  else: optional Expression}
+
+## A comparison expression: an add/subtract expression with zero or more partial comparisons
+type ComparisonExpression = record{
+  left: StringListNullPredicateExpression,
+  right: list PartialComparisonExpression}
+
+## A comparison operator: equality, inequality, or an ordering relation
+type ComparisonOperator = union{
+  eq: unit,
+  neq: unit,
+  lt: unit,
+  gt: unit,
+  lte: unit,
+  gte: unit}
+
+## A CREATE clause creating a pattern
+type Create = wrap Pattern
+
+## A DELETE clause, optionally DETACH, removing nodes or relationships
+type Delete = record{
+  detach: boolean,
+  expressions: list Expression}
+
+## An EXISTS subquery pattern with an optional WHERE clause
+type ExistentialSubquery = union{
+  regular: RegularQuery,
+  pattern: PatternWhere}
+
+## A procedure call with an explicit, parenthesized argument list
+type ExplicitProcedureInvocation = record{
+  name: QualifiedName,
+  arguments: list Expression}
+
+## The top-level openCypher expression production: an OR expression
+type Expression = wrap OrExpression
+
+## An id-in-collection clause with an optional WHERE filter
+type FilterExpression = record{
+  idInColl: IdInColl,
+  where: optional Where}
+
+## A function call: a qualified name, an optional DISTINCT, and arguments
+type FunctionInvocation = record{
+  name: QualifiedName,
+  distinct: boolean,
+  arguments: list Expression}
+
+## A variable bound over a list expression, as in x IN list
+type IdInColl = record{
+  variable: Variable,
+  expression: Expression}
+
+## A procedure call with no argument list, taking its arguments from bound variables
+type ImplicitProcedureInvocation = wrap QualifiedName
+
+## An in-query CALL to a procedure
+type InQueryCall = record{
+  call: ExplicitProcedureInvocation,
+  yieldItems: optional YieldItems}
+
+## A key-value pair in a map literal
+type KeyValuePair = record{
+  key: PropertyKeyName,
+  value: Expression}
+
+## A LIMIT clause limiting the number of results
+type Limit = wrap Expression
+
+## A list comprehension: a filter expression with an optional projection
+type ListComprehension = record{
+  left: FilterExpression,
+  right: optional Expression}
+
+## A list literal
+type ListLiteral = wrap (list Expression)
+
+## A list operator applied to a non-arithmetic operator expression: indexing or slicing
+type ListOperatorExpression = union{
+  single: Expression,
+  range: RangeExpression}
+
+## A list operator or property lookup applied to an atom
+type ListOperatorExpressionOrPropertyLookup = union{
+  list: ListOperatorExpression,
+  property: PropertyLookup}
+
+## An IN predicate testing list membership
+type ListPredicateExpression = wrap AddOrSubtractExpression
+
+## A literal value: a number, string, boolean, null, list, or map
+type Literal = union{
+  boolean: boolean,
+  null: unit,
+  number: NumberLiteral,
+  string: StringLiteral,
+  list: ListLiteral,
+  map: MapLiteral}
+
+## A map literal
+type MapLiteral = wrap (list KeyValuePair)
+
+## A MATCH clause, optionally OPTIONAL, over a pattern with an optional WHERE clause
+type Match = record{
+  optional: boolean,
+  pattern: Pattern,
+  where: optional Where}
+
+## Either a MATCH or a CREATE, used within a MERGE action
+type MatchOrCreate = union{
+  match: unit,
+  create: unit}
+
+## A MERGE clause matching or creating a pattern, with optional merge actions
+type Merge = record{
+  patternPart: PatternPart,
+  actions: list MergeAction}
+
+## An ON MATCH or ON CREATE action attached to a MERGE clause
+type MergeAction = record{
+  action: MatchOrCreate,
+  set: Set}
+
+## A multi-part query: one or more WITH-delimited parts followed by a single-part query
+type MultiPartQuery = record{
+  with: list WithClause,
+  body: SinglePartQuery}
+
+## A multiplicative expression: a power expression with zero or more multiply, divide, or modulo terms
+type MultiplyDivideModuloExpression = record{
+  left: PowerOfExpression,
+  right: list MultiplyDivideModuloRightHandSide}
+
+## A multiplicative operator: *, /, or %
+type MultiplyDivideModuloOperator = union{
+  multiply: unit,
+  divide: unit,
+  modulo: unit}
+
+## A multiplicative operator applied to a right-hand power expression
+type MultiplyDivideModuloRightHandSide = record{
+  operator: MultiplyDivideModuloOperator,
+  expression: PowerOfExpression}
+
+## A single node label
+type NodeLabel = wrap string
+
+## One or more node labels attached to a node pattern
+type NodeLabels = wrap (list NodeLabel)
+
+## A node pattern: an optional variable, node labels, and properties
+type NodePattern = record{
+  variable: optional Variable,
+  labels: optional NodeLabels,
+  properties: optional Properties}
+
+## A node pattern followed by a chain of pattern-element continuations
+type NodePatternChain = record{
+  nodePattern: NodePattern,
+  chain: list PatternElementChain}
+
+## An atom followed by zero or more list operators, property lookups, or node labels
+type NonArithmeticOperatorExpression = record{
+  atom: Atom,
+  listsAndLookups: list ListOperatorExpressionOrPropertyLookup,
+  labels: optional NodeLabels}
+
+## A possibly-negated comparison expression
+type NotExpression = record{
+  not: boolean,
+  expression: ComparisonExpression}
+
+## An IS NULL or IS NOT NULL predicate
+type NullPredicateExpression = wrap boolean
+
+## A numeric literal: a double or an integer
+type NumberLiteral = union{
+  double: float64,
+  integer: bigint}
+
+## A disjunction of XOR expressions
+type OrExpression = wrap (list XorExpression)
+
+## An ORDER BY clause
+type Order = wrap (list SortItem)
+
+## A named or positional query parameter
+type Parameter = union{
+  symbolic: string,
+  integer: bigint}
+
+## A parenthesized expression
+type ParenthesizedExpression = wrap Expression
+
+## A comparison operator applied to a right-hand add/subtract expression
+type PartialComparisonExpression = record{
+  operator: ComparisonOperator,
+  right: StringListNullPredicateExpression}
+
+## A graph pattern: one or more pattern parts
+type Pattern = wrap (list PatternPart)
+
+## A pattern comprehension: a pattern with optional filter and projection expressions
+type PatternComprehension = record{
+  variable: optional Variable,
+  pattern: RelationshipsPattern,
+  where: optional Where,
+  right: Expression}
+
+## A pattern element: a node pattern chain or a parenthesized pattern element
+type PatternElement = union{
+  chained: NodePatternChain,
+  parenthesized: PatternElement}
+
+## A relationship pattern followed by the node pattern it connects to
+type PatternElementChain = record{
+  relationship: RelationshipPattern,
+  node: NodePattern}
+
+## One part of a graph pattern, optionally bound to a variable
+type PatternPart = record{
+  variable: optional Variable,
+  pattern: AnonymousPatternPart}
+
+## A pattern used as a boolean existence predicate
+type PatternPredicate = wrap RelationshipsPattern
+
+## A pattern together with an optional WHERE clause, used in an existential subquery
+type PatternWhere = record{
+  pattern: Pattern,
+  where: optional Where}
+
+## An exponentiation expression: a unary expression with zero or more ^ terms
+type PowerOfExpression = wrap (list UnaryAddOrSubtractExpression)
+
+## A procedure invocation: explicit (with arguments) or implicit
+type ProcedureInvocation = union{
+  explicit: ExplicitProcedureInvocation,
+  implicit: ImplicitProcedureInvocation}
+
+## The name of a single field yielded by a procedure
+type ProcedureResultField = wrap string
+
+## The body of a WITH or RETURN clause: distinctness, projection items, and ordering/paging
+type ProjectionBody = record{
+  distinct: boolean,
+  projectionItems: ProjectionItems,
+  order: optional Order,
+  skip: optional Skip,
+  limit: optional Limit}
+
+## One item of a projection: an expression, optionally aliased
+type ProjectionItem = record{
+  expression: Expression,
+  variable: optional Variable}
+
+## The list of items in a projection, or a star for all variables
+type ProjectionItems = record{
+  star: boolean,
+  explicit: list ProjectionItem}
+
+## A property map or parameter attached to a node or relationship pattern
+type Properties = union{
+  map: MapLiteral,
+  parameter: Parameter}
+
+## A property assignment of the form property = expression
+type PropertyEquals = record{
+  lhs: PropertyExpression,
+  rhs: Expression}
+
+## An atom followed by one or more property lookups
+type PropertyExpression = record{
+  atom: Atom,
+  lookups: list PropertyLookup}
+
+## The name of a property key
+type PropertyKeyName = wrap string
+
+## A single property access, as in .property
+type PropertyLookup = wrap PropertyKeyName
+
+## A namespace-qualified function or procedure name
+type QualifiedName = record{
+  namespace: string,
+  local: string}
+
+## A quantifier over a list predicate: all, any, none, or single
+type Quantifier = record{
+  operator: QuantifierOperator,
+  expression: FilterExpression}
+
+## The keyword of a quantifier: ALL, ANY, NONE, or SINGLE
+type QuantifierOperator = union{
+  all: unit,
+  any: unit,
+  none: unit,
+  single: unit}
+
+## An openCypher query: a regular query or a standalone procedure call
+type Query = union{
+  regular: RegularQuery,
+  standalone: StandaloneCall}
+
+## The bracketed range of a list-slice operator
+type RangeExpression = record{
+  start: optional Expression,
+  end: optional Expression}
+
+## A variable-length relationship range, as in *1..3
+type RangeLiteral = record{
+  start: optional bigint,
+  end: optional bigint}
+
+## A reading clause: MATCH, UNWIND, or an in-query CALL
+type ReadingClause = union{
+  match: Match,
+  unwind: Unwind,
+  inQueryCall: InQueryCall}
+
+## A regular openCypher query: a single query, optionally unioned with further queries
+type RegularQuery = record{
+  head: SingleQuery,
+  rest: list Union}
+
+## The name of a relationship type
+type RelTypeName = wrap string
+
+## The bracketed detail of a relationship pattern: variable, types, range, and properties
+type RelationshipDetail = record{
+  variable: optional Variable,
+  types: optional RelationshipTypes,
+  range: optional RangeLiteral,
+  properties: optional Properties}
+
+## A relationship pattern: direction markers around an optional relationship detail
+type RelationshipPattern = record{
+  leftArrow: boolean,
+  detail: optional RelationshipDetail,
+  rightArrow: boolean}
+
+## The relationship type disjunction of a relationship pattern
+type RelationshipTypes = wrap (list RelTypeName)
+
+## A relationship pattern chain anchored at a node pattern
+type RelationshipsPattern = record{
+  nodePattern: NodePattern,
+  chain: list PatternElementChain}
+
+## A REMOVE clause removing properties or labels
+type Remove = wrap (list RemoveItem)
+
+## One item of a REMOVE clause
+type RemoveItem = union{
+  variableLabels: VariableAndNodeLabels,
+  property: PropertyExpression}
+
+## The RETURN clause: a projection body producing the query's result
+type Return = wrap ProjectionBody
+
+## A SET clause updating properties or labels
+type Set = wrap (list SetItem)
+
+## One item of a SET clause
+type SetItem = union{
+  property: PropertyEquals,
+  variableEqual: VariableEquals,
+  variablePlusEqual: VariablePlusEquals,
+  variableLabels: VariableAndNodeLabels}
+
+## A single-part query: reading and updating clauses followed by an optional RETURN clause
+type SinglePartQuery = record{
+  reading: list ReadingClause,
+  updating: list UpdatingClause,
+  return: optional Return}
+
+## A single openCypher query: a single-part query or a multi-part query
+type SingleQuery = union{
+  singlePart: SinglePartQuery,
+  multiPart: MultiPartQuery}
+
+## A SKIP clause limiting the starting offset of results
+type Skip = wrap Expression
+
+## One item of an ORDER BY clause: an expression and its sort order
+type SortItem = record{
+  expression: Expression,
+  order: optional SortOrder}
+
+## The sort order of a sort item: ascending or descending
+type SortOrder = union{
+  ascending: unit,
+  descending: unit}
+
+## A standalone CALL statement invoking a procedure without a surrounding query
+type StandaloneCall = record{
+  call: ProcedureInvocation,
+  yieldItems: optional StarOrYieldItems}
+
+## The result-selection clause of a standalone CALL: a star, or explicit YIELD items
+type StarOrYieldItems = union{
+  star: unit,
+  items: YieldItems}
+
+## An add/subtract expression with zero or more string, list, or null predicates
+type StringListNullPredicateExpression = record{
+  left: AddOrSubtractExpression,
+  right: list StringListNullPredicateRightHandSide}
+
+## A string, list, or null predicate applied to an expression
+type StringListNullPredicateRightHandSide = union{
+  string: StringPredicateExpression,
+  list: ListPredicateExpression,
+  null: NullPredicateExpression}
+
+## A string literal
+type StringLiteral = wrap string
+
+## A string predicate: STARTS WITH, ENDS WITH, or CONTAINS
+type StringPredicateExpression = record{
+  operator: StringPredicateOperator,
+  expression: AddOrSubtractExpression}
+
+## A string predicate operator: STARTS WITH, ENDS WITH, or CONTAINS
+type StringPredicateOperator = union{
+  startsWith: unit,
+  endsWith: unit,
+  contains: unit}
+
+## A unary plus or minus applied to a list-operator expression
+type UnaryAddOrSubtractExpression = record{
+  operator: optional AddOrSubtractOperator,
+  expression: NonArithmeticOperatorExpression}
+
+## A UNION combining a single query with a preceding query, with optional ALL semantics
+type Union = record{
+  all: boolean,
+  query: SingleQuery}
+
+## An UNWIND clause expanding a list expression into bound rows
+type Unwind = record{
+  expression: Expression,
+  variable: Variable}
+
+## An updating clause: CREATE, MERGE, SET, DELETE, or REMOVE
+type UpdatingClause = union{
+  create: Create,
+  merge: Merge,
+  delete: Delete,
+  set: Set,
+  remove: Remove}
+
+## A variable name
+type Variable = wrap string
+
+## A variable together with node labels to set, as in SET n:Label
+type VariableAndNodeLabels = record{
+  variable: Variable,
+  labels: NodeLabels}
+
+## A variable assignment of the form variable = expression
+type VariableEquals = record{
+  lhs: Variable,
+  rhs: Expression}
+
+## A variable increment assignment of the form variable += expression
+type VariablePlusEquals = record{
+  lhs: Variable,
+  rhs: Expression}
+
+## A WHERE clause filtering by an expression
+type Where = wrap Expression
+
+## The WITH keyword clause: a projection body carrying values forward
+type With = record{
+  projection: ProjectionBody,
+  where: optional Where}
+
+## A WITH clause carrying projected values forward, with optional WHERE filtering
+type WithClause = record{
+  reading: list ReadingClause,
+  updating: list UpdatingClause,
+  with: With}
+
+## An exclusive-or of AND expressions
+type XorExpression = wrap (list AndExpression)
+
+## One yielded field of a procedure call, with an optional alias
+type YieldItem = record{
+  field: optional ProcedureResultField,
+  variable: Variable}
+
+## The YIELD items of a standalone CALL, with an optional WHERE clause
+type YieldItems = record{
+  items: list YieldItem,
+  where: optional Where}

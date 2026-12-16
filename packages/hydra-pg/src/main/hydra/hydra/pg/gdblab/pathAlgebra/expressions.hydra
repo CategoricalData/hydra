@@ -1,0 +1,230 @@
+# hydra-syntax: 2
+## Algebraic expression trees for the path algebra by Angles et al., extended for GQL support
+module hydra.pg.gdblab.pathAlgebra.expressions
+
+## A conjunction of two selection conditions
+type AndCondition = record{
+  left: SelectionCondition,
+  right: SelectionCondition}
+
+## Base path expressions that extract paths from graph
+type BaseExpression = union{
+
+  ## Paths0(G): all paths of length 0 (nodes)
+  paths0: GraphReference,
+
+  ## Paths1(G): all paths of length 1 (edges)
+  paths1: GraphReference,
+
+  ## Paths*(G): all paths in graph (infinite without restrictions)
+  pathsStar: GraphReference}
+
+## Comparison operators for property conditions
+type ComparisonOperator = union{
+  equal: unit,
+  notEqual: unit,
+  lessThan: unit,
+  lessThanOrEqual: unit,
+  greaterThan: unit,
+  greaterThanOrEqual: unit}
+
+## Reference to an edge property: edge.property
+type EdgePropertyRef = record{
+  element: PathElement,
+  property: string}
+
+## Reference to a property graph
+type GraphReference = wrap string
+
+## Grouping criteria corresponding to paper's γ variants
+type GroupByCriterion = union{
+  none: unit,
+  source: unit,
+  target: unit,
+  length: unit,
+  sourceTarget: unit,
+  sourceLength: unit,
+  targetLength: unit,
+  sourceTargetLength: unit}
+
+## Group-by operator: γ_criterion(expression)
+type GroupByExpression = record{
+  criterion: GroupByCriterion,
+  expression: PathExpression}
+
+## Join operator: expr1 ⊲⊳ expr2
+type JoinExpression = record{
+  left: PathExpression,
+  right: PathExpression}
+
+## Conditions on node/edge labels: label(node(i)) = v
+type LabelCondition = record{
+  target: PathElement,
+  value: string}
+
+## Condition on path length: len() = i
+type LengthCondition = record{
+  length: int32}
+
+## Literal values for comparisons
+type LiteralValue = union{
+  string: string,
+  integer: int32,
+  float: float64,
+  boolean: boolean}
+
+## Reference to a node property: node.property
+type NodePropertyRef = record{
+  element: PathElement,
+  property: string}
+
+## The negation of a selection condition
+type NotCondition = record{
+  condition: SelectionCondition}
+
+## A disjunction of two selection conditions
+type OrCondition = record{
+  left: SelectionCondition,
+  right: SelectionCondition}
+
+## Ordering criteria corresponding to paper's τ variants
+type OrderByCriterion = union{
+  partition: unit,
+  group: unit,
+  path: unit,
+  partitionGroup: unit,
+  partitionPath: unit,
+  groupPath: unit,
+  partitionGroupPath: unit}
+
+## Order-by operator: τ_criterion(solutionSpace)
+type OrderByExpression = record{
+  criterion: OrderByCriterion,
+  expression: SolutionSpaceExpression}
+
+## References to elements within a path
+type PathElement = union{
+  node: int32,
+  edge: int32,
+  first: unit,
+  last: unit}
+
+## A path algebra expression that evaluates to a set of paths
+type PathExpression = union{
+
+  ## Base case: extract paths from graph
+  base: BaseExpression,
+
+  ## Selection operator (σ): filter paths by condition
+  selection: SelectionExpression,
+
+  ## Join operator (⊲⊳): concatenate compatible paths
+  join: JoinExpression,
+
+  ## Union operator (∪): combine path sets
+  union: UnionExpression,
+
+  ## Recursive operator (φ): compute transitive closure with semantics
+  recursive: RecursiveExpression,
+
+  ## Group-by operator (γ): organize paths into solution space
+  groupBy: GroupByExpression,
+
+  ## Order-by operator (τ): sort solution space
+  orderBy: OrderByExpression,
+
+  ## Projection operator (π): extract paths from solution space
+  projection: ProjectionExpression}
+
+## Reference to path-level properties: length, etc.
+type PathPropertyRef = union{
+  length: unit,
+  startNode: unit,
+  endNode: unit}
+
+## Path semantics for recursive operations
+type PathSemantics = union{
+  walk: unit,
+  trail: unit,
+  acyclic: unit,
+  simple: unit,
+  shortest: unit}
+
+## Projection operator: π_(#P,#G,#A)(solutionSpace)
+type ProjectionExpression = record{
+  partitions: ProjectionSpec,
+  groups: ProjectionSpec,
+  paths: ProjectionSpec,
+  expression: SolutionSpaceExpression}
+
+## Projection specification: * or specific number
+type ProjectionSpec = union{
+  all: unit,
+  limited: int32}
+
+## Property comparison conditions: node(i).prop > v, etc.
+type PropertyComparisonCondition = record{
+  target: PathElement,
+  property: string,
+  operator: ComparisonOperator,
+  value: LiteralValue}
+
+## Property equality conditions: node(i).prop = v
+type PropertyCondition = record{
+  target: PathElement,
+  property: string,
+  value: LiteralValue}
+
+## Extract properties from path elements
+type PropertyExtraction = record{
+  alias: optional string,
+  source: PropertySource}
+
+## Source of a property value
+type PropertySource = union{
+  nodeProperty: NodePropertyRef,
+  edgeProperty: EdgePropertyRef,
+  pathProperty: PathPropertyRef}
+
+## Complete query with path algebra and result projection
+type QueryExpression = record{
+  pathExpression: PathExpression,
+  resultProjection: optional ResultProjection}
+
+## Recursive operator with path semantics
+type RecursiveExpression = record{
+  semantics: PathSemantics,
+  expression: PathExpression}
+
+## Extract specific values from paths for RETURN clause
+type ResultProjection = record{
+  projections: list PropertyExtraction}
+
+## Conditions for filtering paths
+type SelectionCondition = union{
+  simple: SimpleCondition,
+  and: AndCondition,
+  or: OrCondition,
+  not: NotCondition}
+
+## Selection operator: σ_condition(expression)
+type SelectionExpression = record{
+  condition: SelectionCondition,
+  expression: PathExpression}
+
+## Atomic selection conditions
+type SimpleCondition = union{
+  labelEquals: LabelCondition,
+  propertyEquals: PropertyCondition,
+  propertyComparison: PropertyComparisonCondition,
+  lengthEquals: LengthCondition}
+
+## Expressions that work with solution spaces
+type SolutionSpaceExpression = union{
+  groupBy: GroupByExpression,
+  orderBy: OrderByExpression}
+
+## Union operator: expr1 ∪ expr2
+type UnionExpression = record{
+  left: PathExpression,
+  right: PathExpression}

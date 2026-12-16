@@ -92,7 +92,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([PrintPaths.ns, Names.ns, Rewriting.ns, Subterms.ns] L.++ (DotSyntax.ns:kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.names", ModuleName "hydra.core.packaging", ModuleName "hydra.core.paths", ModuleName "hydra.core.print.paths", ModuleName "hydra.core.rewriting", ModuleName "hydra.core.subterms", ModuleName "hydra.pg.graphviz.dot"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Functions for converting Hydra terms to Graphviz DOT graphs")}
   where
     definitions = [

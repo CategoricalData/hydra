@@ -22,7 +22,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [Neo4jModel.ns],
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.pg.neo4j.model"],
             moduleMetadata = descriptionMetadata (Just "Error types for Neo4j property graph validation")}
   where
     definitions = [

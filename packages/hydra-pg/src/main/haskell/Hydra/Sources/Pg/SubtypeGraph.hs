@@ -71,8 +71,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$>
-              ([PrintPaths.ns, PrintCore.ns] L.++ (PgModel.ns:kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.errors", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.paths", ModuleName "hydra.core.print.model", ModuleName "hydra.core.print.paths", ModuleName "hydra.pg.model"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just
               ("The property-graph schema of a type graph (hydra.core.paths.TypeGraph): the subtype-graph"
                <> " analogue of hydra.pg.subtermGraph. Every graph encoded by encodeTermGraph from terms of"

@@ -1,0 +1,172 @@
+# hydra-syntax: 2
+## Utility functions for property graph operations
+module hydra.pg.utils
+
+import hydra.core.coders
+import hydra.core.extract.model
+import hydra.core.graph as graph
+import hydra.core.json.model
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.model
+import hydra.core.print.model as print.model
+import hydra.pg.coder
+import hydra.pg.mapping
+import hydra.pg.model as model
+
+## Default Tinkerpop annotation schema
+term defaultTinkerpopAnnotations =
+  AnnotationSchema{
+    vertexLabel = "vertexLabel",
+    edgeLabel = "edgeLabel",
+    vertexId = "vertexId",
+    edgeId = "edgeId",
+    propertyKey = "key",
+    propertyValue = "value",
+    outVertex = "outVertex",
+    outVertexLabel = "outVertexLabel",
+    inVertex = "inVertex",
+    inVertexLabel = "inVertexLabel",
+    outEdge = "outEdge",
+    outEdgeLabel = "outEdgeLabel",
+    inEdge = "inEdge",
+    inEdgeLabel = "inEdgeLabel",
+    ignore = "ignore"}
+
+## Example property graph schema with string values
+term examplePgSchema =
+  Schema{
+    vertexIdTypes = Coder{encode = λ_. right unit, decode = λ_. right Type{`unit`}},
+    vertexIds = Coder{encode = λt. expString t, decode = λs. right Term{literal = Literal{string = s}}},
+    edgeIdTypes = Coder{encode = λ_. right unit, decode = λ_. right Type{`unit`}},
+    edgeIds = Coder{encode = λt. expString t, decode = λs. right Term{literal = Literal{string = s}}},
+    propertyTypes = Coder{encode = λ_. right unit, decode = λ_. right Type{`unit`}},
+    propertyValues = Coder{
+      encode = λt. expString t,
+      decode = λs. right Term{literal = Literal{string = s}}},
+    annotations = defaultTinkerpopAnnotations,
+    defaultVertexId = "defaultVertexId",
+    defaultEdgeId = "defaultEdgeId"}
+
+## Extract a string from a term using the empty graph
+term expString = λ`term`. `string`
+    graph.Graph{
+      boundTerms = maps.empty,
+      boundTypes = maps.empty,
+      classConstraints = maps.empty,
+      lambdaVariables = sets.empty,
+      metadata = maps.empty,
+      primitives = maps.empty,
+      schemaTypes = maps.empty,
+      typeVariables = sets.empty}
+    `term`
+
+## Get all elements from a lazy graph
+term lazyGraphToElements = λlg. lists.concat2
+    (lists.map (λx. model.Element{vertex = x}) (model.LazyGraph/vertices lg))
+    (lists.map (λx. model.Element{edge = x}) (model.LazyGraph/edges lg))
+
+## Convert a property graph element to JSON
+term pgElementToJson = λschema, el. case model.Element el {
+    vertex vertex = eithers.bind
+        (Coder/decode (Schema/vertexIds schema) (model.Vertex/id vertex))
+        (λ`term`.
+          let labelJson := Value{
+            string = model.VertexLabel/
+                (model.Vertex/label vertex)}
+          in eithers.map
+            (λpropsJson. Value{
+                object = givens
+                    [given ("label", labelJson), given ("id", Value{string = print.model.term `term`}), propsJson]})
+            ((λschema, pairs. ifElse
+                (maps.isEmpty pairs)
+                (right none)
+                (eithers.map
+                  (λp. given ("properties", Value{object = p}))
+                  (eithers.mapList
+                    (λpair.
+                      let key := first pair, v := second pair
+                      in eithers.bind
+                        (Coder/decode
+                          (Schema/propertyValues schema)
+                          v)
+                        (λ`term`. right (model.PropertyKey/ key, Value{string = print.model.term `term`})))
+                    (maps.toList pairs))))
+              schema
+              (model.Vertex/properties vertex))),
+    edge edge = eithers.bind
+        (Coder/decode (Schema/edgeIds schema) (model.Edge/id edge))
+        (λ`term`. eithers.bind
+            (Coder/decode
+              (Schema/vertexIds schema)
+              (model.Edge/out edge))
+            (λtermOut. eithers.bind
+                (Coder/decode
+                  (Schema/vertexIds schema)
+                  (model.Edge/in edge))
+                (λtermIn.
+                  let labelJson := Value{
+                    string = model.EdgeLabel/ (model.Edge/label edge)}
+                  in eithers.map
+                    (λpropsJson. Value{
+                        object = givens
+                            [
+                              given ("label", labelJson),
+                              given ("id", Value{string = print.model.term `term`}),
+                              given ("out", Value{string = print.model.term termOut}),
+                              given ("in", Value{string = print.model.term termIn}),
+                              propsJson]})
+                    ((λschema, pairs. ifElse
+                        (maps.isEmpty pairs)
+                        (right none)
+                        (eithers.map
+                          (λp. given ("properties", Value{object = p}))
+                          (eithers.mapList
+                            (λpair.
+                              let key := first pair, v := second pair
+                              in eithers.bind
+                                (Coder/decode
+                                  (Schema/propertyValues schema)
+                                  v)
+                                (λ`term`. right (model.PropertyKey/ key, Value{string = print.model.term `term`})))
+                            (maps.toList pairs))))
+                      schema
+                      (model.Edge/properties edge)))))}
+
+## Convert a list of property graph elements to JSON
+term pgElementsToJson = λschema, els. eithers.map
+    (λ`els'`. Value{array = `els'`})
+    (eithers.mapList (λel. pgElementToJson schema el) els)
+
+## Get all elements from a property graph
+term propertyGraphElements = λg. lists.concat2
+    (lists.map (λx. model.Element{vertex = x}) (maps.elems (model.Graph/vertices g)))
+    (lists.map (λx. model.Element{edge = x}) (maps.elems (model.Graph/edges g)))
+
+## Convert a type-annotated term to property graph elements
+term typeApplicationTermToPropertyGraph = λschema, typ, vidType, eidType, cx, g. eithers.bind
+    (elementCoder
+      none
+      schema
+      typ
+      vidType
+      eidType
+      cx
+      g)
+    (λadapter. right (λ`term`. eithers.map
+          (λtree.
+            let flattenTree := λt. lists.cons
+                  (model.ElementTree/self t)
+                  (lists.concat
+                    (lists.map
+                      flattenTree
+                      (model.ElementTree/dependencies t)))
+            in flattenTree tree)
+          (Coder/encode
+            (Adapter/coder adapter)
+            `term`)))

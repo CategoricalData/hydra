@@ -1,0 +1,137 @@
+# hydra-syntax: 2
+## A common model for pattern-matching queries over property graphs
+module hydra.pg.query
+
+import hydra.pg.model
+
+## An aggregation query over a property graph
+type AggregationQuery = union{
+  count: unit}
+
+## A non-empty sequence of queries applied in order
+type ApplicationQuery = wrap ((list Query)@{minLength = 1:int32})
+
+## An associative expression: a binary operator applied to a non-empty list of operands
+type AssociativeExpression = record{
+  operator: BinaryOperator,
+  operands: (list Expression)@{minLength = 1:int32}}
+
+## A binary boolean operator: and, or, or xor
+type BinaryBooleanOperator = union{
+  and: unit,
+  or: unit,
+  xor: unit}
+
+## A binary expression: a left operand, an operator, and a right operand
+type BinaryExpression = record{
+  left: Expression,
+  operator: BinaryOperator,
+  right: Expression}
+
+## A binary operator: boolean, comparison, or exponentiation
+type BinaryOperator = union{
+  boolean: BinaryBooleanOperator,
+  comparison: ComparisonOperator,
+  power: unit}
+
+## A variable bound to the result of a query
+type Binding = record{
+  key: Variable,
+  value: Query}
+
+## A comparison operator: equal, not-equal, or an ordering relation
+type ComparisonOperator = union{
+  eq: unit,
+  neq: unit,
+  lt: unit,
+  lte: unit,
+  gt: unit,
+  gte: unit}
+
+## A pattern matching an edge, its direction, optional label, properties, and adjacent vertex
+type EdgeProjectionPattern = record{
+  direction: Direction,
+  label: optional EdgeLabel,
+  properties: list PropertyPattern,
+  vertex: optional VertexPattern}
+
+## An expression in a property graph query
+type Expression = union{
+  associative: AssociativeExpression,
+  binary: BinaryExpression,
+  property: PropertyProjection,
+  unary: UnaryExpression,
+  variable: Variable,
+  vertex: VertexPattern}
+
+## A let query: variable bindings evaluated in an environment query
+type LetQuery = record{
+  bindings: list Binding,
+  environment: Query}
+
+## A pattern-matching query, with optional matching semantics and a filter condition
+type MatchQuery = record{
+  optional: boolean,
+  pattern: list Projection,
+  where: optional Expression}
+
+## A projected expression, optionally bound to a variable
+type Projection = record{
+  value: Expression,
+  as: optional Variable}
+
+## A set of projections, optionally including all fields
+type Projections = record{
+  all: boolean,
+  explicit: list Projection}
+
+## A pattern matching a property by key against a value pattern
+type PropertyPattern = record{
+  key: PropertyKey,
+  value: PropertyValuePattern}
+
+## A projection of a property, by key, from a base expression
+type PropertyProjection = record{
+  base: Expression,
+  key: PropertyKey}
+
+## A property value
+type PropertyValue = wrap string
+
+## A pattern matching a property value: a variable binding or a literal value
+type PropertyValuePattern = union{
+  variable: PropertyKey,
+  value: string}
+
+## A property graph query
+type Query = union{
+  application: ApplicationQuery,
+  aggregate: AggregationQuery,
+  LetQuery: LetQuery,
+  match: MatchQuery,
+  select: SelectQuery,
+  value: string}
+
+## A select query, with optional distinctness and a set of projections
+type SelectQuery = record{
+  distinct: boolean,
+  projection: Projections}
+
+## A unary expression: an operator applied to a single operand
+type UnaryExpression = record{
+  operator: UnaryOperator,
+  operand: Expression}
+
+## A unary operator: negation
+type UnaryOperator = union{
+  negate: unit}
+
+## A query variable name
+type Variable = wrap string
+
+## A pattern matching a vertex, its optional binding variable and label, properties, and adjacent edges
+type VertexPattern = record{
+  variable: optional Variable,
+  label: optional VertexLabel,
+  properties: list PropertyPattern,
+  edges: list EdgeProjectionPattern}

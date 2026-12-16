@@ -1,0 +1,67 @@
+# hydra-syntax: 2
+## String representations of hydra.pg.error.model types
+module hydra.pg.print.error
+
+import hydra.core.lib.strings
+import hydra.pg.error.model
+import hydra.pg.model
+
+## Print an invalid edge error as a string
+term invalidEdgeError = λe. case InvalidEdgeError e {
+    id v = concat2 "invalid id: " (invalidValueError v),
+    inVertexLabel w = concat2 "wrong in-vertex label: " (wrongVertexLabelError w),
+    inVertexNotFound _ = "in-vertex not found",
+    label l = noSuchEdgeLabelError l,
+    outVertexLabel w = concat2 "wrong out-vertex label: " (wrongVertexLabelError w),
+    outVertexNotFound _ = "out-vertex not found",
+    property p = invalidElementPropertyError p}
+
+## Print an invalid element property error as a string
+term invalidElementPropertyError = λe. concat
+    [
+      "property ",
+      PropertyKey/ (InvalidElementPropertyError/key e),
+      ": ",
+      invalidPropertyError (InvalidElementPropertyError/error e)]
+
+## Print an invalid graph edge error as a string, given a value printer
+term invalidGraphEdgeError = λprintValue, e. concat
+    ["edge ", printValue (InvalidGraphEdgeError/id e), ": ", invalidEdgeError (InvalidGraphEdgeError/error e)]
+
+## Print an invalid graph error as a string, given a value printer
+term invalidGraphError = λprintValue, e. case InvalidGraphError e {
+    edge ge = invalidGraphEdgeError printValue ge,
+    vertex gv = invalidGraphVertexError printValue gv}
+
+## Print an invalid graph vertex error as a string, given a value printer
+term invalidGraphVertexError = λprintValue, e. concat
+    ["vertex ", printValue (InvalidGraphVertexError/id e), ": ", invalidVertexError (InvalidGraphVertexError/error e)]
+
+## Print an invalid property error as a string
+term invalidPropertyError = λe. case InvalidPropertyError e {
+    invalidValue v = concat2 "invalid value: " (invalidValueError v),
+    missingRequired k = concat2 "missing required property: " (PropertyKey/ k),
+    unexpectedKey k = concat2 "unexpected property key: " (PropertyKey/ k)}
+
+## Print an invalid value error as a string
+term invalidValueError = λe. concat ["expected ", InvalidValueError/expectedType e, ", got ", InvalidValueError/value e]
+
+## Print an invalid vertex error as a string
+term invalidVertexError = λe. case InvalidVertexError e {
+    id v = concat2 "invalid id: " (invalidValueError v),
+    label l = noSuchVertexLabelError l,
+    property p = invalidElementPropertyError p}
+
+## Print a no-such-edge-label error as a string
+term noSuchEdgeLabelError = λe. concat ["no such edge label: ", EdgeLabel/ (NoSuchEdgeLabelError/label e)]
+
+## Print a no-such-vertex-label error as a string
+term noSuchVertexLabelError = λe. concat ["no such vertex label: ", VertexLabel/ (NoSuchVertexLabelError/label e)]
+
+## Print a wrong-vertex-label error as a string
+term wrongVertexLabelError = λe. concat
+    [
+      "expected vertex label ",
+      VertexLabel/ (WrongVertexLabelError/expected e),
+      ", got ",
+      VertexLabel/ (WrongVertexLabelError/actual e)]

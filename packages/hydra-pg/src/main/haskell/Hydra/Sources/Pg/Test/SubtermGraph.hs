@@ -43,7 +43,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([LiteralsModule.ns, PrintCore.ns, PrintPaths.ns, Subterms.ns, SubtermGraphEncoder.ns] L.++ (PgModel.ns:kernelTypesModuleNames)),
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.core.graph", ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.paths", ModuleName "hydra.core.print.model", ModuleName "hydra.core.subterms", ModuleName "hydra.core.testing", ModuleName "hydra.pg.model", ModuleName "hydra.pg.subtermGraph"],
             moduleMetadata = descriptionMetadata (Just "Test cases for the property-graph encoding of a term graph")}
   where
     definitions = [Phantoms.toDefinition allTests]

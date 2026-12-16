@@ -1,0 +1,102 @@
+# hydra-syntax: 2
+## A syntax model for TinkerPop's GraphSON format. This model is designed to be as inclusive as possible, supporting GraphSON 4.0 as well as earlier versions. See https://github.com/apache/tinkerpop/blob/master/docs/src/dev/io/graphson.asciidoc.
+module hydra.pg.graphson.syntax
+
+## A GraphSON edge as referenced from an adjacent vertex, with its own properties
+type AdjacentEdge = record{
+  id: Value,
+  vertexId: Value,
+  properties: map PropertyKey Value}
+
+## A GraphSON big-decimal value, represented as a string
+type BigDecimalValue = wrap string
+
+## A GraphSON composite value tagged with a GraphSON type name
+type CompositeTypedValue = record{
+  type: TypeName,
+  fields: Map}
+
+## A GraphSON date-time value, represented as a string
+type DateTime = wrap string
+
+## A GraphSON double-precision floating-point value, including IEEE special values
+type DoubleValue = union{
+  finite: float64,
+  infinity: unit,
+  negativeInfinity: unit,
+  notANumber: unit}
+
+## A GraphSON duration value, represented as a string
+type Duration = wrap string
+
+## A GraphSON edge label, represented as a string
+type EdgeLabel = wrap string
+
+## A GraphSON single-precision floating-point value, including IEEE special values
+type FloatValue = union{
+  finite: float32,
+  infinity: unit,
+  negativeInfinity: unit,
+  notANumber: unit}
+
+## A GraphSON map, represented as a list of key/value pairs
+type Map = wrap (list ValuePair)
+
+## A GraphSON primitive value tagged with a GraphSON type name
+type PrimitiveTypedValue = record{
+  type: TypeName,
+  value: string}
+
+## A GraphSON property key, represented as a string
+type PropertyKey = wrap string
+
+## A GraphSON type name, represented as a string
+type TypeName = wrap string
+
+## A GraphSON UUID value, represented as a string
+type Uuid = wrap string
+
+## A GraphSON value, covering the subset of GraphSON value types this model supports
+type Value = union{
+  bigDecimal: BigDecimalValue,
+  bigInteger: bigint,
+  binary: string,
+  boolean: boolean,
+  byte: uint8,
+  char: uint32,
+  composite: CompositeTypedValue,
+  dateTime: DateTime,
+  double: DoubleValue,
+  duration: Duration,
+  float: FloatValue,
+  integer: int32,
+  list: list Value,
+  long: int64,
+  map: Map,
+  null: unit,
+  primitive: PrimitiveTypedValue,
+  set: list Value,
+  short: int16,
+  string: string,
+  uuid: Uuid}
+
+## A key/value pair in a GraphSON map
+type ValuePair = record{
+  first: Value,
+  second: Value}
+
+## A GraphSON vertex, with its incident edges and properties
+type Vertex = record{
+  id: Value,
+  label: optional VertexLabel,
+  inEdges: map EdgeLabel ((list AdjacentEdge)@{minLength = 1:int32}),
+  outEdges: map EdgeLabel ((list AdjacentEdge)@{minLength = 1:int32}),
+  properties: map PropertyKey ((list VertexPropertyValue)@{minLength = 1:int32})}
+
+## A GraphSON vertex label, represented as a string
+type VertexLabel = wrap string
+
+## A GraphSON vertex property value, with an optional property id
+type VertexPropertyValue = record{
+  id: optional Value,
+  value: Value}

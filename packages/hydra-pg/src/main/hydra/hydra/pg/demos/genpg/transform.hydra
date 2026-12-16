@@ -1,0 +1,412 @@
+# hydra-syntax: 2
+## Functions for transforming property graph mappings into property graph elements.
+module hydra.pg.demos.genpg.transform
+
+import hydra.core.coders
+import hydra.core.extract.model
+import hydra.core.lib.chars
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.reduction
+import hydra.core.relational
+import hydra.core.rewriting
+import hydra.core.strip
+import hydra.core.tabular
+import hydra.pg.model
+
+## Concatenate two pairs of lists
+term concatPairs = λacc, p. (lists.concat2 (first acc) (first p), lists.concat2 (second acc) (second p))
+
+## Decode a single cell value based on its column type
+term decodeCell = λcolType, mvalue.
+  let cname := ColumnName/ (ColumnType/name colType) in
+  let typ := ColumnType/type colType in
+  let decodeValue := λvalue.
+      let parseError := strings.concat
+          ["Invalid value for column ", cname, ": ", value]
+      in case Type typ {
+        literal lt = case LiteralType lt {
+            boolean _ = optionals.match
+                (parseBoolean value)
+                (left parseError)
+                (λparsed. right (given Term{
+                    literal = Literal{
+                      boolean = parsed}})),
+            float ft = case FloatType ft {
+                float32 _ = optionals.match
+                    (parseFloat32 value)
+                    (left parseError)
+                    (λparsed. right (given Term{
+                        literal = Literal{
+                          float = FloatValue{
+                            float32 = parsed}}})),
+                float64 _ = optionals.match
+                    (parseFloat64 value)
+                    (left parseError)
+                    (λparsed. right (given Term{
+                        literal = Literal{
+                          float = FloatValue{
+                            float64 = parsed}}})),
+                _ = left (strings.concat
+                    ["Unsupported float type for column ", cname])},
+            integer it = case IntegerType it {
+                int32 _ = optionals.match
+                    (parseInt32 value)
+                    (left parseError)
+                    (λparsed. right (given Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            int32 = parsed}}})),
+                int64 _ = optionals.match
+                    (parseInt64 value)
+                    (left parseError)
+                    (λparsed. right (given Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            int64 = parsed}}})),
+                _ = left (strings.concat
+                    ["Unsupported integer type for column ", cname])},
+            string _ = right (given Term{
+                literal = Literal{
+                  string = value}}),
+            _ = left (strings.concat
+                ["Unsupported literal type for column ", cname])},
+        _ = left (strings.concat
+            ["Unsupported type for column ", cname])} in
+  optionals.match mvalue (right none) decodeValue
+
+## Decode a single data row based on column types
+term decodeRow = λcolTypes, row.
+  let cells := DataRow/ row
+  in eithers.map
+    (λdecodedCells. wrap(DataRow){decodedCells})
+    (eithers.mapList
+      (λpair.
+        let colType := first pair in
+        let mvalue := second pair in
+        decodeCell colType mvalue)
+      (lists.zip colTypes cells))
+
+## Decode a table of strings into a table of terms based on column type specifications
+term decodeTable = λtableType, table.
+  let colTypes := TableType/columns tableType in
+  let header := Table/header table in
+  let rows := Table/data table in
+  eithers.map
+    (λdecodedRows. Table{header = header, data = decodedRows})
+    (eithers.mapList (λrow. decodeRow colTypes row) rows)
+
+## Check if an element is an edge
+term elementIsEdge = λel. case Element el {edge _ = true, _ = false}
+
+## Check if an element is a vertex
+term elementIsVertex = λel. case Element el {vertex _ = true, _ = false}
+
+## Group element specifications by their source table
+term elementSpecsByTable = λgraph.
+  let vertices := LazyGraph/vertices graph in
+  let edges := LazyGraph/edges graph in
+  eithers.bind
+    (eithers.mapList (λv. eithers.map (λt. (t, v)) (tableForVertex v)) vertices)
+    (λvertexPairs. eithers.bind
+        (eithers.mapList
+          (λe. eithers.map (λt. (t, e)) (tableForEdge e))
+          edges)
+        (λedgePairs.
+          let addVertex := λm, p.
+              let table := first p in
+              let v := second p in
+              let existing := maps.lookup table m in
+              let current := optionals.withDefault ([], []) existing in
+              maps.insert
+                table
+                (lists.cons v (first current), second current)
+                m in
+          let addEdge := λm, p.
+              let table := first p in
+              let e := second p in
+              let existing := maps.lookup table m in
+              let current := optionals.withDefault ([], []) existing in
+              maps.insert
+                table
+                (first current, lists.cons e (second current))
+                m in
+          let vertexMap := lists.foldl
+              addVertex
+              maps.empty
+              vertexPairs in
+          right (lists.foldl addEdge vertexMap edgePairs)))
+
+## Evaluate an edge specification against a record term to produce an optional edge
+term evaluateEdge = λcx, g, edgeSpec, `record`.
+  let label := Edge/label edgeSpec in
+  let idSpec := Edge/id edgeSpec in
+  let outSpec := Edge/out edgeSpec in
+  let inSpec := Edge/in edgeSpec in
+  let propSpecs := Edge/properties edgeSpec in
+  eithers.bind
+    (reduceTerm
+      cx
+      g
+      true
+      Term{
+        application = Application{
+          function = idSpec,
+          argument = `record`}})
+    (λid. eithers.bind
+        (eithers.bind
+          (reduceTerm
+            cx
+            g
+            true
+            Term{
+              application = Application{
+                function = outSpec,
+                argument = `record`}})
+          (λ`__term`. optionalTerm (λt. right t) g `__term`))
+        (λmOutId. eithers.bind
+            (eithers.bind
+              (reduceTerm
+                cx
+                g
+                true
+                Term{
+                  application = Application{
+                    function = inSpec,
+                    argument = `record`}})
+              (λ`__term`. optionalTerm (λt. right t) g `__term`))
+            (λmInId. eithers.bind
+                (evaluateProperties cx g propSpecs `record`)
+                (λprops. right (optionals.bind
+                    mOutId
+                    (λoutId. optionals.map
+                        (λinId. Edge{
+                            label = label,
+                            id = id,
+                            out = outId,
+                            in = inId,
+                            properties = props})
+                        mInId))))))
+
+## Evaluate property specifications against a record term
+term evaluateProperties = λcx, g, specs, `record`.
+  let extractMaybe := λk, `term`. case Term `term` {
+        optional mv = right (optionals.map (λv. (k, v)) mv)}
+  in eithers.map
+    (λpairs. maps.fromList (optionals.givens pairs))
+    (eithers.mapList
+      (λpair.
+        let k := first pair in
+        let spec := second pair in
+        eithers.bind
+          (reduceTerm
+            cx
+            g
+            true
+            Term{
+              application = Application{
+                function = spec,
+                argument = `record`}})
+          (λvalue. extractMaybe k (deannotateTerm value)))
+      (maps.toList specs))
+
+## Evaluate a vertex specification against a record term to produce an optional vertex
+term evaluateVertex = λcx, g, vertexSpec, `record`.
+  let label := Vertex/label vertexSpec in
+  let idSpec := Vertex/id vertexSpec in
+  let propSpecs := Vertex/properties vertexSpec in
+  eithers.bind
+    (eithers.bind
+      (reduceTerm
+        cx
+        g
+        true
+        Term{
+          application = Application{
+            function = idSpec,
+            argument = `record`}})
+      (λ`__term`. optionalTerm (λt. right t) g `__term`))
+    (λmId. eithers.bind
+        (evaluateProperties cx g propSpecs `record`)
+        (λprops. right (optionals.map
+            (λid. Vertex{
+                label = label,
+                id = id,
+                properties = props})
+            mId)))
+
+## Find table names referenced in a term by looking for record projections
+term findTablesInTerm = λ`term`. foldOverTerm
+    TraversalOrder{pre}
+    (λnames, t. case Term t {
+        project proj = sets.insert (Name/ (Projection/typeName proj)) names,
+        _ = names})
+    sets.empty
+    `term`
+
+## Find table names referenced in multiple terms
+term findTablesInTerms = λterms. sets.unions (lists.map findTablesInTerm terms)
+
+## Check if any element in a list satisfies a predicate
+term listAny = λpred, xs. not (lists.isEmpty (lists.filter pred xs))
+
+## Construct a LazyGraph from vertices and edges
+term makeLazyGraph = λvertices, edges. LazyGraph{vertices = vertices, edges = edges}
+
+## Normalize a CSV field value - empty becomes Nothing
+term normalizeField = λs. ifElse (strings.isEmpty s) none (given s)
+
+## Process a single character during CSV parsing
+term parseCsvChar = λstate, c.
+  let acc := first (first state) in
+  let field := second (first state) in
+  let inQuotes := second state in
+  ifElse
+    (equal c 34:int32)
+    (ifElse
+      inQuotes
+      ((acc, field), false)
+      (ifElse
+        (strings.isEmpty field)
+        ((acc, field), true)
+        ((acc, strings.concat2 field "\""), inQuotes)))
+    (ifElse
+      (and (equal c 44:int32) (not inQuotes))
+      ((lists.cons (normalizeField field) acc, ""), false)
+      ((acc, strings.concat2 field (strings.fromList [c])), inQuotes))
+
+## Parse a CSV line into fields. Empty fields become Nothing.
+term parseCsvLine = λline.
+  let chars := strings.toList line in
+  let initState := (([], ""), false) in
+  let finalState := lists.foldl parseCsvChar initState chars in
+  let acc := first (first finalState) in
+  let field := second (first finalState) in
+  let inQuotes := second finalState in
+  ifElse
+    inQuotes
+    (left "Unclosed quoted field")
+    (right (lists.reverse (lists.cons (normalizeField field) acc)))
+
+## Parse a single CSV line, returning Nothing for empty lines
+term parseSingleLine = λline.
+  let trimmed := stripWhitespace line
+  in ifElse
+    (strings.isEmpty trimmed)
+    (right none)
+    (eithers.map (λx. given x) (parseCsvLine trimmed))
+
+## Parse raw CSV lines into a Table of strings
+term parseTableLines = λhasHeader, rawLines. eithers.bind
+    (eithers.mapList (λln. parseSingleLine ln) rawLines)
+    (λparsedRows.
+      let rows := optionals.givens parsedRows
+      in ifElse
+        hasHeader
+        (optionals.match
+          (lists.uncons rows)
+          (left "empty rows: cannot parse header")
+          (λp.
+            let headerRow := first p, dataRows := second p
+            in ifElse
+              (listAny (λm. optionals.isNone m) headerRow)
+              (left "null header column(s)")
+              (right Table{
+                header = given HeaderRow{optionals.givens headerRow},
+                data = lists.map
+                    (λr. wrap(DataRow){r})
+                    dataRows})))
+        (right Table{data = lists.map (λr. wrap(DataRow){r}) rows}))
+
+## Strip leading and trailing whitespace from a string
+term stripWhitespace = λs.
+  let chars := strings.toList s in
+  let isSpaceChar := λc. isSpace c in
+  let trimLeft := lists.dropWhile isSpaceChar chars in
+  let trimRight := lists.reverse (lists.dropWhile isSpaceChar (lists.reverse trimLeft)) in
+  strings.fromList trimRight
+
+## Get the table name for an edge specification. Returns an error if not exactly one table is referenced.
+term tableForEdge = λedge.
+  let label := Edge/label edge in
+  let id := Edge/id edge in
+  let outId := Edge/out edge in
+  let inId := Edge/in edge in
+  let props := Edge/properties edge in
+  let tables := findTablesInTerms (lists.concat2 [id, outId, inId] (maps.elems props)) in
+  ifElse
+    (equal (sets.size tables) 1:int32)
+    (optionals.match
+      (lists.head (sets.toList tables))
+      (left "unreachable: empty tables set")
+      (λx. right x))
+    (left (strings.concat
+      ["Specification for ", EdgeLabel/ label, " edges has wrong number of tables"]))
+
+## Get the table name for a vertex specification. Returns an error if not exactly one table is referenced.
+term tableForVertex = λvertex.
+  let label := Vertex/label vertex in
+  let id := Vertex/id vertex in
+  let props := Vertex/properties vertex in
+  let tables := findTablesInTerms (lists.cons id (maps.elems props)) in
+  ifElse
+    (equal (sets.size tables) 1:int32)
+    (optionals.match
+      (lists.head (sets.toList tables))
+      (left "unreachable: empty tables set")
+      (λx. right x))
+    (left (strings.concat
+      ["Specification for ", VertexLabel/ label, " vertices has wrong number of tables"]))
+
+## Build a map from table name to table type
+term tableTypesByName = λtableTypes. maps.fromList (lists.map (λt. (TableType/name t, t)) tableTypes)
+
+## Convert a data row to a record term given a table type
+term termRowToRecord = λtableType, row.
+  let tname := RelationName/ (TableType/name tableType) in
+  let colTypes := TableType/columns tableType in
+  let cells := DataRow/ row in
+  Term{
+    record = Record{
+      typeName = wrap(Name){tname},
+      fields = lists.zipWith
+          (λcolType, mvalue.
+            let cname := ColumnName/ (ColumnType/name colType)
+            in Field{
+              name = wrap(Name){cname},
+              term = Term{
+                optional = mvalue}})
+          colTypes
+          cells}}
+
+## Transform a record through vertex and edge specifications to produce vertices and edges
+term transformRecord = λcx, g, vspecs, especs, `record`. eithers.bind
+    (eithers.mapList
+      (λspec. evaluateVertex cx g spec `record`)
+      vspecs)
+    (λmVertices. eithers.bind
+        (eithers.mapList
+          (λspec. evaluateEdge cx g spec `record`)
+          especs)
+        (λmEdges. right (optionals.givens mVertices, optionals.givens mEdges)))
+
+## Transform all rows from a table through vertex/edge specifications
+term transformTableRows = λcx, g, vspecs, especs, tableType, rows. eithers.map
+    (λpairs. lists.foldl concatPairs ([], []) pairs)
+    (eithers.mapList
+      (λrow. transformRecord
+          cx
+          g
+          vspecs
+          especs
+          (termRowToRecord tableType row))
+      rows)

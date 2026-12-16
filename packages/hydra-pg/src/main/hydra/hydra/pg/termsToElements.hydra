@@ -1,0 +1,392 @@
+# hydra-syntax: 2
+## Functions for mapping Hydra terms to property graph elements using mapping specifications
+module hydra.pg.termsToElements
+
+import hydra.core.annotations
+import hydra.core.coders
+import hydra.core.errors
+import hydra.core.extract.model as extract.model
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.print.model as print.model
+import hydra.core.resolution
+import hydra.core.strip
+import hydra.pg.mapping
+import hydra.pg.model
+
+## Apply a parsed pattern to a term, producing string terms
+term applyPattern = λcx, firstLit, pairs, `term`. ifElse
+    (lists.isEmpty pairs)
+    (right [Term{literal = Literal{string = firstLit}}])
+    (eithers.bind
+      (eithers.mapList
+        (λpp. eithers.map
+            (λterms. (lists.map (λt. termToString t) terms, second pp))
+            (evalPath cx (first pp) `term`))
+        pairs)
+      (λevaluated. right (lists.map
+          (λs. Term{literal = Literal{string = s}})
+          (lists.foldl
+            (λaccum, ep.
+              let pStrs := first ep, litP := second ep
+              in lists.concat
+                (lists.map
+                  (λpStr. lists.map
+                      (λa. strings.concat2
+                          (strings.concat2 a pStr)
+                          litP)
+                      accum)
+                  pStrs))
+            [firstLit]
+            evaluated))))
+
+## Decode an edge label from a term
+term decodeEdgeLabel = λcx, g, t. eithers.map (λ`_x`. wrap(EdgeLabel){`_x`}) (extract.model.string g t)
+
+## Decode an edge specification from a term
+term decodeEdgeSpec = λcx, g, `term`. readRecord
+    cx
+    g
+    (λfields. eithers.bind
+        (readField cx fields Name{"label"} (decodeEdgeLabel cx g))
+        (λ`_a`. eithers.bind
+            (readField cx fields Name{"id"} (decodeValueSpec cx g))
+            (λ`_b`. eithers.bind
+                (readField cx fields Name{"out"} (decodeValueSpec cx g))
+                (λ`_c`. eithers.bind
+                    (readField
+                      cx
+                      fields
+                      Name{"in"}
+                      (decodeValueSpec cx g))
+                    (λ`_d`. eithers.map
+                        (λ`_e`. EdgeSpec{
+                            label = `_a`,
+                            id = `_b`,
+                            out = `_c`,
+                            in = `_d`,
+                            properties = `_e`})
+                        (readField
+                          cx
+                          fields
+                          Name{"properties"}
+                          (expectList cx g decodePropertySpec)))))))
+    `term`
+
+## Decode an element specification from a term
+term decodeElementSpec = λcx, g, `term`. readInjection
+    cx
+    g
+    [
+      (Name{"vertex"}, λt. eithers.map (λ`_x`. ElementSpec{vertex = `_x`}) (decodeVertexSpec cx g t)),
+      (Name{"edge"}, λt. eithers.map (λ`_x`. ElementSpec{edge = `_x`}) (decodeEdgeSpec cx g t))]
+    `term`
+
+## Decode a property key from a term
+term decodePropertyKey = λcx, g, t. eithers.map (λ`_x`. wrap(PropertyKey){`_x`}) (extract.model.string g t)
+
+## Decode a property specification from a term
+term decodePropertySpec = λcx, g, `term`. readRecord
+    cx
+    g
+    (λfields. eithers.bind
+        (readField cx fields Name{"key"} (decodePropertyKey cx g))
+        (λ`_a`. eithers.map
+            (λ`_b`. PropertySpec{key = `_a`, value = `_b`})
+            (readField cx fields Name{"value"} (decodeValueSpec cx g))))
+    `term`
+
+## Decode a value specification from a term
+term decodeValueSpec = λcx, g, `term`. case Term (deannotateTerm `term`) {
+    literal lit = case Literal lit {
+        string s = right ValueSpec{pattern = s},
+        _ = readInjection
+            cx
+            g
+            [
+              (Name{"value"}, λ_. right ValueSpec{value}),
+              (Name{"pattern"}, λt. eithers.map (λ`_x`. ValueSpec{pattern = `_x`}) (extract.model.string g t))]
+            `term`},
+    _ = readInjection
+        cx
+        g
+        [
+          (Name{"value"}, λ_. right ValueSpec{value}),
+          (Name{"pattern"}, λt. eithers.map (λ`_x`. ValueSpec{pattern = `_x`}) (extract.model.string g t))]
+        `term`}
+
+## Decode a vertex label from a term
+term decodeVertexLabel = λcx, g, t. eithers.map (λ`_x`. wrap(VertexLabel){`_x`}) (extract.model.string g t)
+
+## Decode a vertex specification from a term
+term decodeVertexSpec = λcx, g, `term`. readRecord
+    cx
+    g
+    (λfields. eithers.bind
+        (readField cx fields Name{"label"} (decodeVertexLabel cx g))
+        (λ`_a`. eithers.bind
+            (readField cx fields Name{"id"} (decodeValueSpec cx g))
+            (λ`_b`. eithers.map
+                (λ`_c`. VertexSpec{
+                    label = `_a`,
+                    id = `_b`,
+                    properties = `_c`})
+                (readField
+                  cx
+                  fields
+                  Name{"properties"}
+                  (expectList cx g decodePropertySpec)))))
+    `term`
+
+## Evaluate a path (list of steps) on a term, returning all resulting terms
+term evalPath = λcx, path, `term`. match
+    (lists.uncons path)
+    (right [`term`])
+    (λp. eithers.bind
+        (evalStep cx (first p) `term`)
+        (λresults. eithers.map
+            (λxs. lists.concat xs)
+            (eithers.mapList (evalPath cx (second p)) results)))
+
+## Evaluate a single step of a path traversal on a term
+term evalStep = λcx, step, `term`. ifElse
+    (strings.isEmpty step)
+    (right [`term`])
+    (case Term (deannotateTerm `term`) {
+      list terms = eithers.map
+          (λxs. lists.concat xs)
+          (eithers.mapList (evalStep cx step) terms),
+      optional mt = match mt (right []) (λt. evalStep cx step t),
+      record rec = match
+          (maps.lookup wrap(Name){step} (fieldMap (Record/fields rec)))
+          (left Error{
+            other = OtherError{strings.concat2
+              (strings.concat2 "No such field " step)
+              " in record"}})
+          (λt. right [t]),
+      inject inj = ifElse
+          (equal (Name/ (Field/name (Injection/field inj))) step)
+          (evalStep cx step (Field/term (Injection/field inj)))
+          (right []),
+      wrap wt = evalStep cx step (WrappedTerm/body wt),
+      _ = left Error{
+          other = OtherError{strings.concat2
+            "Can't traverse through term for step "
+            step}}})
+
+## Extract a list from a term and apply a decoder to each element
+term expectList = λcx, g, f, `term`. eithers.bind
+    (extract.model.list g `term`)
+    (λelems. eithers.mapList (f cx g) elems)
+
+## Parse an edge id pattern from a value spec and schema
+term parseEdgeIdPattern = λcx, g, schema, spec. eithers.bind
+    (parseValueSpec cx g spec)
+    (λfun. right (λ`cx'`, `term`. eithers.bind
+          (fun `cx'` `term`)
+          (λterms. eithers.mapList
+              (Coder/encode (Schema/edgeIds schema))
+              terms)))
+
+## Parse an edge specification into a label and encoder function
+term parseEdgeSpec = λcx, g, schema, spec.
+  let label := EdgeSpec/label spec, id := EdgeSpec/id spec, outV := EdgeSpec/out spec, inV := EdgeSpec/in spec, props := EdgeSpec/properties spec
+  in eithers.bind
+    (parseEdgeIdPattern cx g schema id)
+    (λgetId. eithers.bind
+        (parseVertexIdPattern cx g schema outV)
+        (λgetOut. eithers.bind
+            (parseVertexIdPattern cx g schema inV)
+            (λgetIn. eithers.bind
+                (eithers.mapList
+                  (parsePropertySpec cx g schema)
+                  props)
+                (λgetProps. right (
+                    Label{edge = label},
+                    λ`cx'`, `term`. eithers.bind
+                        (requireUnique `cx'` "edge id" (getId `cx'`) `term`)
+                        (λtid. eithers.bind
+                            (requireUnique `cx'` "vertex id" (getOut `cx'`) `term`)
+                            (λtout. eithers.bind
+                                (requireUnique `cx'` "edge id" (getIn `cx'`) `term`)
+                                (λtin. eithers.bind
+                                    (eithers.map
+                                      (λ`_xs`. maps.fromList `_xs`)
+                                      (eithers.mapList
+                                        (λgf. requireUnique `cx'` "property key" (gf `cx'`) `term`)
+                                        getProps))
+                                    (λtprops. right [Element{edge = Edge{label = label, id = tid, out = tout, in = tin, properties = tprops}}])))))))))
+
+## Parse an element specification into a label and encoder function
+term parseElementSpec = λcx, g, schema, spec. case ElementSpec spec {
+    vertex vspec = parseVertexSpec cx g schema vspec,
+    edge espec = parseEdgeSpec cx g schema espec}
+
+## Parse a string pattern into a function that traverses terms
+term parsePattern = λcx, `_g`, pat.
+  let segments := strings.splitOn "${" pat, firstLit := withDefault pat (lists.head segments), rest := lists.drop 1:int32 segments, parsed := lists.map
+      (λseg.
+        let parts := strings.splitOn "}" seg, pathStr := withDefault "" (lists.head parts), litPart := strings.join "}" (lists.drop 1:int32 parts), pathSteps := strings.splitOn "/" pathStr
+        in (pathSteps, litPart))
+      rest
+  in right (λ`cx'`, `term`. applyPattern `cx'` firstLit parsed `term`)
+
+## Parse a property specification into an encoder function
+term parsePropertySpec = λcx, g, schema, spec.
+  let key := PropertySpec/key spec, value := PropertySpec/value spec
+  in eithers.bind
+    (parseValueSpec cx g value)
+    (λfun. right (λ`cx'`, `term`. eithers.bind
+          (fun `cx'` `term`)
+          (λresults. eithers.bind
+              (eithers.mapList
+                (Coder/encode
+                  (Schema/propertyValues schema))
+                results)
+              (λvalues. right (lists.map (λv. (key, v)) values)))))
+
+## Parse a value specification into a function that processes terms
+term parseValueSpec = λcx, g, spec. case ValueSpec spec {
+    value _ = right (λ`_cx`, `term`. right [`term`]),
+    pattern pat = parsePattern cx g pat}
+
+## Parse a vertex id pattern from a value spec and schema
+term parseVertexIdPattern = λcx, g, schema, spec. eithers.bind
+    (parseValueSpec cx g spec)
+    (λfun. right (λ`cx'`, `term`. eithers.bind
+          (fun `cx'` `term`)
+          (λterms. eithers.mapList
+              (Coder/encode (Schema/vertexIds schema))
+              terms)))
+
+## Parse a vertex specification into a label and encoder function
+term parseVertexSpec = λcx, g, schema, spec.
+  let label := VertexSpec/label spec, id := VertexSpec/id spec, props := VertexSpec/properties spec
+  in eithers.bind
+    (parseVertexIdPattern cx g schema id)
+    (λgetId. eithers.bind
+        (eithers.mapList (parsePropertySpec cx g schema) props)
+        (λgetProps. right (
+            Label{vertex = label},
+            λ`cx'`, `term`. eithers.bind
+                (requireUnique `cx'` "vertex id" (getId `cx'`) `term`)
+                (λtid. eithers.bind
+                    (eithers.map
+                      (λ`_xs`. maps.fromList `_xs`)
+                      (eithers.mapList (λgf. requireUnique `cx'` "property key" (gf `cx'`) `term`) getProps))
+                    (λtprops. right [Element{vertex = Vertex{label = label, id = tid, properties = tprops}}])))))
+
+## Read a field from a map of fields by name
+term readField = λcx, fields, fname, fun. match
+    (maps.lookup fname fields)
+    (left Error{
+      other = OtherError{strings.concat2 "no such field: " (Name/ fname)}})
+    fun
+
+## Read an injection (union value) from a term
+term readInjection = λcx, g, `cases`, encoded. eithers.bind
+    (extract.model.map
+      (λk. eithers.map (λ`_n`. wrap(Name){`_n`}) (extract.model.string g k))
+      (λ`_v`. right `_v`)
+      g
+      encoded)
+    (λmp.
+      let entries := maps.toList mp
+      in match
+        (lists.head entries)
+        (left Error{other = OtherError{"empty injection"}})
+        (λf.
+          let key := first f, val := second f, matching := lists.filter (λc. equal (first c) key) `cases`
+          in match
+            (lists.head matching)
+            (left Error{
+              other = OtherError{strings.concat2
+                "unexpected field: "
+                (Name/ key)}})
+            (λm. let handler := second m in handler val)))
+
+## Read a record from a term as a map of field names to values
+term readRecord = λcx, g, cons, `term`. eithers.bind
+    (extract.model.map
+      (λk. eithers.map (λ`_n`. wrap(Name){`_n`}) (extract.model.string g k))
+      (λ`_v`. right `_v`)
+      g
+      `term`)
+    cons
+
+## Require exactly one result from a list-producing function
+term requireUnique = λcx, context, fun, `term`. eithers.bind
+    (fun `term`)
+    (λresults. ifElse
+        (lists.isEmpty results)
+        (left Error{
+          other = OtherError{strings.concat2
+            "No value found: "
+            context}})
+        (ifElse
+          (equal (lists.length results) 1:int32)
+          (match
+            (lists.head results)
+            (left Error{
+              other = OtherError{strings.concat2
+                "Multiple values found: "
+                context}})
+            (λx. right x))
+          (left Error{
+            other = OtherError{strings.concat2
+              "Multiple values found: "
+              context}})))
+
+## Create an adapter that maps terms to property graph elements using a mapping specification
+term termToElementsAdapter = λcx, g, schema, typ.
+  let `key_elements` := Name{"elements"}
+  in match
+    (getTypeAnnotation `key_elements` typ)
+    (right Adapter{
+      isLossy = false,
+      source = typ,
+      target = [],
+      coder = Coder{
+        encode = λ`_t`. right [],
+        decode = λ`_els`. left Error{
+              other = OtherError{"no corresponding element type"}}}})
+    (λ`term`. eithers.bind
+        (expectList cx g decodeElementSpec `term`)
+        (λspecTerms. eithers.bind
+            (eithers.mapList
+              (parseElementSpec cx g schema)
+              specTerms)
+            (λspecs.
+              let labels := lists.distinct
+                  (lists.map (λ`_p`. first `_p`) specs), encoders := lists.map (λ`_p`. second `_p`) specs
+              in right Adapter{
+                isLossy = false,
+                source = typ,
+                target = labels,
+                coder = Coder{
+                  encode = λt. eithers.map
+                        (λ`_xs`. lists.concat `_xs`)
+                        (eithers.mapList (λe. e cx t) encoders),
+                  decode = λ`_els`. left Error{
+                        other = OtherError{"element decoding is not yet supported"}}}})))
+
+## Convert a term to its string representation
+term termToString = λ`term`. case Term (deannotateTerm `term`) {
+    literal lit = case Literal lit {
+        string s = s,
+        boolean b = ifElse b "true" "false",
+        integer i = case IntegerValue i {int32 n = printInt32 n, _ = print.model.term `term`},
+        float f = case FloatValue f {
+            float64 n = printFloat64 n,
+            _ = print.model.term `term`},
+        _ = print.model.term `term`},
+    optional mt = match mt "none" (λt. termToString t),
+    _ = print.model.term `term`}

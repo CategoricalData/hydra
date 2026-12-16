@@ -1,0 +1,381 @@
+# hydra-syntax: 2
+## A data model for Neo4j-flavored property graphs, aligned with the types of the Neo4j Java driver (org.neo4j.driver) at the instance level and with Neo4j's constraints and graph types at the schema level.
+module hydra.pg.neo4j.model
+
+## A Neo4j schema constraint, as one of the four constraint types Neo4j supports. The node-vs-relationship flavor is determined by the element type the constraint is attached to, not by the constraint itself.
+type Constraint = union{
+
+  ## A key constraint
+  key: KeyConstraint,
+
+  ## A property existence constraint
+  propertyExistence: PropertyExistenceConstraint,
+
+  ## A property type constraint
+  propertyType: PropertyTypeConstraint,
+
+  ## A property uniqueness constraint
+  propertyUniqueness: PropertyUniquenessConstraint}
+
+## A named constraint. The name is optional at authoring time; Neo4j auto-generates one if it is not supplied. The name is operational metadata (used to reference the constraint for dropping, idempotent creation, and reporting) and has no effect on what the constraint enforces.
+type ConstraintDefinition = record{
+
+  ## An optional name for the constraint
+  name: optional string,
+
+  ## The constraint itself
+  body: Constraint}
+
+## Either a node or a relationship; the common supertype of the two kinds of graph element. A bare union with no fields of its own: the id and properties live on each variant. Named Element (not Entity, the driver's interface name) to avoid the Neo4j docs' use of "entity" for a node's real-world referent, and to match hydra.pg.model and the root of elementId.
+type Element = union{
+
+  ## The element is a node
+  node: Node,
+
+  ## The element is a relationship
+  relationship: Relationship}
+
+## The element id of a node or relationship (the driver's String-valued elementId())
+type ElementId = wrap string
+
+## A Neo4j graph type: a holistic schema for a graph, made up of node element types and relationship element types (Neo4j's GRAPH TYPE feature).
+type GraphType = record{
+
+  ## The node element types of the graph type
+  nodes: list NodeElementType,
+
+  ## The relationship element types of the graph type
+  relationships: list RelationshipElementType}
+
+## A temporal amount, following the Neo4j driver's IsoDuration. The four components are kept separate and non-normalized, since a month is not a fixed number of days.
+type IsoDuration = record{
+
+  ## A number of months
+  months: int64,
+
+  ## A number of days
+  days: int64,
+
+  ## A number of seconds
+  seconds: int64,
+
+  ## A number of nanoseconds of the second
+  nanoseconds: int32}
+
+## A key in a property map or value map. Used for all maps, following the driver's single key notion (MapAccessor.keys()/get(String key)); there is no distinct "property key" type.
+type Key = wrap string
+
+## A key constraint: the listed properties must all exist and their combined values must be unique. Neo4j's primary-key analog, combining existence and uniqueness over a set of properties. Applies to a node label or a relationship type depending on where it is attached.
+type KeyConstraint = record{
+
+  ## The properties whose combination must exist and be unique
+  properties: list Key}
+
+## A date without a time or time zone, following java.time.LocalDate (the driver's asLocalDate())
+type LocalDate = record{
+
+  ## The year
+  year: int32,
+
+  ## The month of the year
+  month: int32,
+
+  ## The day of the month
+  day: int32}
+
+## A date and time without a time zone, following java.time.LocalDateTime (the driver's asLocalDateTime())
+type LocalDateTime = record{
+
+  ## The date part
+  date: LocalDate,
+
+  ## The time part
+  time: LocalTime}
+
+## A time of day without a time zone, following java.time.LocalTime (the driver's asLocalTime())
+type LocalTime = record{
+
+  ## The hour of the day
+  hour: int32,
+
+  ## The minute of the hour
+  minute: int32,
+
+  ## The second of the minute
+  second: int32,
+
+  ## The nanosecond of the second
+  nanosecond: int32}
+
+## The caller-supplied conversions a mapping between Hydra's property-graph model (hydra.pg.model) and this Neo4j model needs: a pair of partial functions converting property-graph values to and from Neo4j element ids, and another pair converting them to and from Neo4j property values. Errors are plain strings for now; once issue #518 generalizes the kernel Coder, these four fields collapse to two Coders. Failures (e.g. a value with no Neo4j representation) surface via the Either.
+type Neo4jMapping v = record{
+
+  ## Encode a property-graph value as a Neo4j element id
+  encodeId: v → either string ElementId,
+
+  ## Decode a Neo4j element id as a property-graph value
+  decodeId: ElementId → either string v,
+
+  ## Encode a property-graph value as a Neo4j property value
+  encodeValue: v → either string Value,
+
+  ## Decode a Neo4j property value as a property-graph value
+  decodeValue: Value → either string v}
+
+## A node; a graph element with a set of labels and a map of properties
+type Node = record{
+
+  ## The element id of the node
+  id: ElementId,
+
+  ## The set of labels of the node (a node may have zero or more labels)
+  labels: set NodeLabel,
+
+  ## The properties of the node
+  properties: map Key Value}
+
+## A node element type within a graph type: an identifying label, any implied labels it entails, and the constraints on its properties. A node's typed properties are expressed as property type constraints (and existence constraints for non-null ones), since Neo4j has no untyped property declaration.
+type NodeElementType = record{
+
+  ## The identifying label of the node element type
+  identifyingLabel: NodeLabel,
+
+  ## Labels that a node of this type must also have (label implication)
+  impliedLabels: set NodeLabel,
+
+  ## The constraints on nodes of this type
+  constraints: list ConstraintDefinition}
+
+## A label applied to a node. Nodes carry a set of labels; relationships have a single type (see RelationshipType), so there is no relationship-label concept.
+type NodeLabel = wrap string
+
+## A time of day with a UTC offset, following java.time.OffsetTime (the driver's asOffsetTime()). Distinct from LocalTime by virtue of the offset.
+type OffsetTime = record{
+
+  ## The local time
+  time: LocalTime,
+
+  ## The offset from UTC
+  offset: ZoneOffset}
+
+## A path through the graph: a start node followed by a sequence of segments. The node sequence is the start node followed by each segment's end node; a zero-length path has an empty segment list. Each segment carries full node and relationship objects, so a path is self-contained.
+type Path = record{
+
+  ## The first node of the path
+  start: Node,
+
+  ## The segments of the path, in order (empty for a zero-length path)
+  segments: list Segment}
+
+## A spatial point, following the Neo4j driver's Point. The coordinate reference system is given by the srid, which also determines the units and dimensionality: under WGS-84 (srid 4326/4979), x is longitude and y is latitude in decimal degrees and z is height in meters; under Cartesian (srid 7203/9157), the units are unspecified. A two-dimensional point omits z.
+type Point = record{
+
+  ## The identifier of the coordinate reference system for this point
+  srid: SpatialReferenceIdentifier,
+
+  ## The x coordinate (longitude under WGS-84)
+  x: float64,
+
+  ## The y coordinate (latitude under WGS-84)
+  y: float64,
+
+  ## The z coordinate (height under WGS-84); absent for a two-dimensional point
+  z: optional float64}
+
+## A property existence constraint: the given property must exist (be non-null).
+type PropertyExistenceConstraint = record{
+
+  ## The property that must exist
+  property: Key}
+
+## A property type constraint: the given property must have the given value type.
+type PropertyTypeConstraint = record{
+
+  ## The property that is constrained
+  property: Key,
+
+  ## The type the property's value must have
+  type: ValueType}
+
+## A property uniqueness constraint: the combined values of the listed properties must be unique. Unlike a key constraint, it does not require the properties to exist.
+type PropertyUniquenessConstraint = record{
+
+  ## The properties whose combined values must be unique
+  properties: list Key}
+
+## A relationship; a directed graph element with a single type, connecting a start node to an end node. Relationships are always stored directed; undirected traversal is a query-level concern.
+type Relationship = record{
+
+  ## The element id of the relationship
+  id: ElementId,
+
+  ## The properties of the relationship
+  properties: map Key Value,
+
+  ## The type of the relationship
+  type: RelationshipType,
+
+  ## The element id of the start node
+  start: ElementId,
+
+  ## The element id of the end node
+  end: ElementId}
+
+## A relationship element type within a graph type: a relationship type, the node labels it may connect, and the constraints on its properties.
+type RelationshipElementType = record{
+
+  ## The relationship type
+  type: RelationshipType,
+
+  ## The label of the start node
+  startLabel: NodeLabel,
+
+  ## The label of the end node
+  endLabel: NodeLabel,
+
+  ## The constraints on relationships of this type
+  constraints: list ConstraintDefinition}
+
+## The type of a relationship. A relationship has exactly one type.
+type RelationshipType = wrap string
+
+## One step of a path: a relationship and the node it arrives at. The segment's implicit start is the previous segment's end node, or the path's start node for the first segment, so it is not stored here.
+type Segment = record{
+
+  ## The relationship traversed in this segment
+  relationship: Relationship,
+
+  ## The node this segment arrives at
+  end: Node}
+
+## A spatial reference identifier (SRID): an integer naming the coordinate reference system in which a point's coordinates are expressed. Neo4j supports four: WGS-84 (4326), WGS-84 3D (4979), Cartesian (7203), and Cartesian 3D (9157).
+type SpatialReferenceIdentifier = wrap int32
+
+## A Neo4j value: the general container for instance data, analogous to Hydra's Term. It can represent anything the driver's Value can be (the full TypeSystem), including structural and result-shaped values such as maps, nodes, relationships, paths, and null. Which values are valid as a stored property is a schema/validation concern, not a restriction on Value itself.
+type Value = union{
+
+  ## A boolean value
+  boolean: boolean,
+
+  ## A byte array
+  bytes: binary,
+
+  ## A date
+  date: LocalDate,
+
+  ## A date and time with a zone
+  dateTime: ZonedDateTime,
+
+  ## A temporal amount
+  duration: IsoDuration,
+
+  ## A 64-bit floating-point number
+  float: float64,
+
+  ## A 64-bit integer
+  integer: int64,
+
+  ## A list of values
+  list: list Value,
+
+  ## A date and time without a zone
+  localDateTime: LocalDateTime,
+
+  ## A time of day without a zone
+  localTime: LocalTime,
+
+  ## A map from keys to values
+  map: map Key Value,
+
+  ## A node
+  node: Node,
+
+  ## A null value
+  null: unit,
+
+  ## A path
+  path: Path,
+
+  ## A spatial point
+  point: Point,
+
+  ## A relationship
+  relationship: Relationship,
+
+  ## A string value
+  string: string,
+
+  ## A time of day with a UTC offset
+  time: OffsetTime}
+
+## A Neo4j property type, as used in property type constraints and graph type property declarations (the IS :: <TYPE> expression language). Atoms mirror the scalar, temporal, and spatial kinds of Value; lists, vectors, and closed unions compose them.
+type ValueType = union{
+
+  ## The BOOLEAN type
+  boolean: unit,
+
+  ## The STRING type
+  string: unit,
+
+  ## The INTEGER type
+  integer: unit,
+
+  ## The FLOAT type
+  float: unit,
+
+  ## The DATE type
+  date: unit,
+
+  ## The LOCAL TIME type
+  localTime: unit,
+
+  ## The ZONED TIME type
+  zonedTime: unit,
+
+  ## The LOCAL DATETIME type
+  localDateTime: unit,
+
+  ## The ZONED DATETIME type
+  zonedDateTime: unit,
+
+  ## The DURATION type
+  duration: unit,
+
+  ## The POINT type
+  point: unit,
+
+  ## A LIST type, with the given element type
+  list: ValueType,
+
+  ## A VECTOR type, with an element type and a dimension
+  vector: VectorType,
+
+  ## A closed union of the given types
+  union: list ValueType}
+
+## A Neo4j VECTOR type: an element type and a fixed dimension.
+type VectorType = record{
+
+  ## The element type of the vector
+  element: ValueType,
+
+  ## The dimension (length) of the vector
+  dimension: int32}
+
+## A time-zone identifier, following java.time.ZoneId: an IANA region id such as "Europe/Paris" (it may also be a fixed-offset string).
+type ZoneId = wrap string
+
+## An offset from UTC, following java.time.ZoneOffset, expressed as a total number of seconds (for example, +01:00 is 3600).
+type ZoneOffset = wrap int32
+
+## A date and time with a time zone, following java.time.ZonedDateTime (the driver's asZonedDateTime()). It keeps both the resolved offset and the zone: the zone determines the offset rules, while the offset is the concrete UTC delta at this instant.
+type ZonedDateTime = record{
+
+  ## The local date and time
+  dateTime: LocalDateTime,
+
+  ## The resolved offset from UTC at this instant
+  offset: ZoneOffset,
+
+  ## The time zone
+  zone: ZoneId}

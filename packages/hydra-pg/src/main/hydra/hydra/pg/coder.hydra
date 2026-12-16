@@ -1,0 +1,799 @@
+# hydra-syntax: 2
+## Property graph element coders for mapping Hydra terms to property graph elements
+module hydra.pg.coder
+
+import hydra.core.annotations
+import hydra.core.coders
+import hydra.core.errors
+import hydra.core.extract.model
+import hydra.core.graph as graph
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.resolution
+import hydra.core.strip
+import hydra.pg.mapping
+import hydra.pg.model
+import hydra.pg.termsToElements
+
+## Check a condition, returning an error if false
+term check = λ`_cx`, b, e. ifElse b (right unit) e
+
+## Check that a record name matches the expected name
+term checkRecordName = λcx, expected, actual. check
+    cx
+    (or
+      (equal (Name/ expected) "placeholder")
+      (equal (Name/ actual) (Name/ expected)))
+    (left Error{
+      other = OtherError{strings.concat2
+        (strings.concat2
+          (strings.concat2
+            "Expected record of type "
+            (Name/ expected))
+          ", found record of type ")
+        (Name/ actual)}})
+
+## Construct an edge coder from components
+term constructEdgeCoder = λcx, g, parentLabel, schema, source, vidType, eidType, dir, name, fields, propAdapters, mOutSpec, mInSpec. eithers.bind
+    (findLabelString
+      cx
+      g
+      source
+      name
+      Name{AnnotationSchema/edgeLabel
+        (Schema/annotations schema)})
+    (λlabelStr.
+      let label := wrap(EdgeLabel){labelStr}, vertexIdsSchema := Schema/vertexIds schema
+      in eithers.bind
+        (edgeIdAdapter
+          cx
+          g
+          schema
+          eidType
+          name
+          Name{AnnotationSchema/edgeId
+            (Schema/annotations schema)}
+          fields)
+        (λidAdapter. eithers.bind
+            (optionals.match
+              mOutSpec
+              (right none)
+              (λs. eithers.map
+                  (λx. given x)
+                  (projectionAdapter
+                    cx
+                    g
+                    vidType
+                    vertexIdsSchema
+                    s
+                    "out")))
+            (λoutIdAdapter. eithers.bind
+                (optionals.match
+                  mInSpec
+                  (right none)
+                  (λs. eithers.map
+                      (λx. given x)
+                      (projectionAdapter
+                        cx
+                        g
+                        vidType
+                        vertexIdsSchema
+                        s
+                        "in")))
+                (λinIdAdapter. eithers.bind
+                    (optionals.match
+                      mOutSpec
+                      (right none)
+                      (λs. eithers.map
+                          (λx. given x)
+                          (findIncidentVertexAdapter
+                            cx
+                            g
+                            schema
+                            vidType
+                            eidType
+                            s)))
+                    (λoutVertexAdapter. eithers.bind
+                        (optionals.match
+                          mInSpec
+                          (right none)
+                          (λs. eithers.map
+                              (λx. given x)
+                              (findIncidentVertexAdapter
+                                cx
+                                g
+                                schema
+                                vidType
+                                eidType
+                                s)))
+                        (λinVertexAdapter.
+                          let vertexAdapters := optionals.givens
+                              [outVertexAdapter, inVertexAdapter]
+                          in eithers.bind
+                            (optionals.match
+                              mOutSpec
+                              (right parentLabel)
+                              (λspec. optionals.match
+                                  (second (second spec))
+                                  (left Error{
+                                    other = OtherError{"no out-vertex label"}})
+                                  (λa. right wrap(VertexLabel){a})))
+                            (λoutLabel. eithers.bind
+                                (optionals.match
+                                  mInSpec
+                                  (right parentLabel)
+                                  (λspec. optionals.match
+                                      (second (second spec))
+                                      (left Error{
+                                        other = OtherError{"no in-vertex label"}})
+                                      (λa. right wrap(VertexLabel){a})))
+                                (λinLabel. right (edgeCoder
+                                    cx
+                                    g
+                                    dir
+                                    schema
+                                    source
+                                    eidType
+                                    name
+                                    label
+                                    outLabel
+                                    inLabel
+                                    idAdapter
+                                    outIdAdapter
+                                    inIdAdapter
+                                    propAdapters
+                                    vertexAdapters)))))))))
+
+## Construct a vertex coder from components
+term constructVertexCoder = λcx, g, schema, source, vidType, eidType, name, fields, propAdapters. eithers.bind
+    (findLabelString
+      cx
+      g
+      source
+      name
+      Name{AnnotationSchema/vertexLabel
+        (Schema/annotations schema)})
+    (λlabelStr.
+      let label := wrap(VertexLabel){labelStr}
+      in eithers.bind
+        (vertexIdAdapter
+          cx
+          g
+          schema
+          vidType
+          name
+          Name{AnnotationSchema/vertexId
+            (Schema/annotations schema)}
+          fields)
+        (λidAdapter. eithers.bind
+            (findAdjacenEdgeAdapters
+              cx
+              g
+              schema
+              vidType
+              eidType
+              label
+              Direction{
+                out}
+              fields)
+            (λoutEdgeAdapters. eithers.bind
+                (findAdjacenEdgeAdapters
+                  cx
+                  g
+                  schema
+                  vidType
+                  eidType
+                  label
+                  Direction{
+                    `in`}
+                  fields)
+                (λinEdgeAdapters. right (vertexCoder
+                    cx
+                    g
+                    schema
+                    source
+                    vidType
+                    name
+                    label
+                    idAdapter
+                    propAdapters
+                    (lists.concat2
+                      outEdgeAdapters
+                      inEdgeAdapters))))))
+
+## Create an edge coder given all components
+term edgeCoder = λcx, g, dir, schema, source, eidType, tname, label, outLabel, inLabel, mIdAdapter, outAdapter, inAdapter, propAdapters, vertexAdapters.
+  let et := EdgeType{
+    label = label,
+    id = eidType,
+    out = outLabel,
+    in = inLabel,
+    properties = propertyTypes propAdapters}
+  in Adapter{
+    isLossy = true,
+    source = source,
+    target = elementTypeTreeEdge et [],
+    coder = Coder{
+      encode = λ`term`.
+          let deannot := deannotateTerm `term`, unwrapped := case Term deannot {
+              optional mt = optionals.withDefault deannot mt,
+              _ = deannot}, rec := case Term unwrapped {
+              record r = r}
+          in eithers.bind
+            (checkRecordName
+              cx
+              tname
+              (Record/typeName rec))
+            (λ`_chk`.
+              let fieldsm := fieldMap (Record/fields rec)
+              in eithers.bind
+                (optionals.match
+                  mIdAdapter
+                  (right (Schema/defaultEdgeId schema))
+                  (selectEdgeId cx fieldsm))
+                (λedgeId. eithers.bind
+                    (encodeProperties cx fieldsm propAdapters)
+                    (λprops.
+                      let getVertexId := λdirCheck, adapter. optionals.match
+                            (ifElse (equal dir dirCheck) none adapter)
+                            (right (Schema/defaultVertexId schema))
+                            (selectVertexId cx fieldsm)
+                      in eithers.bind
+                        (getVertexId Direction{
+                          out} outAdapter)
+                        (λoutId. eithers.bind
+                            (getVertexId Direction{
+                              `in`} inAdapter)
+                            (λinId. eithers.bind
+                                (eithers.map
+                                  (λxs. optionals.givens xs)
+                                  (eithers.mapList
+                                    (λva.
+                                      let fname := first va, ad := second va
+                                      in optionals.match
+                                        (maps.lookup fname fieldsm)
+                                        (right none)
+                                        (λfterm. eithers.map
+                                            (λx. given x)
+                                            (Coder/encode (Adapter/coder ad) fterm)))
+                                    vertexAdapters))
+                                (λdeps. right (elementTreeEdge
+                                    Edge{
+                                      label = label,
+                                      id = edgeId,
+                                      out = outId,
+                                      in = inId,
+                                      properties = props}
+                                    deps))))))),
+      decode = λ_. left Error{
+            other = OtherError{"edge decoding is not yet supported"}}}}
+
+## Create an edge id adapter
+term edgeIdAdapter = λcx, g, schema, eidType, name, idKey, fields. eithers.bind
+    (findIdProjectionSpec cx false name idKey fields)
+    (λmIdSpec. optionals.match
+        mIdSpec
+        (right none)
+        (λidSpec. eithers.map
+            (λx. given x)
+            (projectionAdapter
+              cx
+              g
+              eidType
+              (Schema/edgeIds schema)
+              idSpec
+              "id")))
+
+## Construct an element adapter for a given type, interpreting it either as a vertex specification or an edge specification
+term elementCoder = λmparent, schema, source, vidType, eidType, cx, g.
+  let dir := optionals.match
+      mparent
+      Direction{both}
+      (λp. first p), parentLabel := optionals.match
+      mparent
+      VertexLabel{"NOLABEL"}
+      (λp. second p)
+  in case Type (deannotateType source) {
+    optional ot = elementCoder
+        mparent
+        schema
+        ot
+        vidType
+        eidType
+        cx
+        g,
+    record fields = let name := Name{"placeholder"}, outVertexKey := Name{AnnotationSchema/outVertex
+        (Schema/annotations schema)}, outVertexLabelKey := Name{AnnotationSchema/outVertexLabel
+        (Schema/annotations schema)}, inVertexKey := Name{AnnotationSchema/inVertex
+        (Schema/annotations schema)}, inVertexLabelKey := Name{AnnotationSchema/inVertexLabel
+        (Schema/annotations schema)}
+      in eithers.bind
+        (findProjectionSpec
+          cx
+          g
+          name
+          outVertexKey
+          outVertexLabelKey
+          fields)
+        (λmOutSpec. eithers.bind
+            (findProjectionSpec
+              cx
+              g
+              name
+              inVertexKey
+              inVertexLabelKey
+              fields)
+            (λmInSpec.
+              let `kind` := ifElse
+                  (hasVertexAdapters dir mOutSpec mInSpec)
+                  ElementKind{
+                    edge}
+                  ElementKind{
+                    vertex}
+              in eithers.bind
+                (findPropertySpecs
+                  cx
+                  g
+                  schema
+                  `kind`
+                  fields)
+                (λpropSpecs. eithers.bind
+                    (eithers.mapList
+                      (propertyAdapter cx g schema)
+                      propSpecs)
+                    (λpropAdapters. case ElementKind `kind` {
+                        vertex _ = constructVertexCoder
+                            cx
+                            g
+                            schema
+                            source
+                            vidType
+                            eidType
+                            name
+                            fields
+                            propAdapters,
+                        edge _ = constructEdgeCoder
+                            cx
+                            g
+                            parentLabel
+                            schema
+                            source
+                            vidType
+                            eidType
+                            dir
+                            name
+                            fields
+                            propAdapters
+                            mOutSpec
+                            mInSpec})))),
+    _ = left Error{
+        other = OtherError{strings.concat2
+          (strings.concat2
+            (strings.concat2
+              "Expected "
+              "record type")
+            ", found: ")
+          "other type"}}}
+
+## Create an element tree for an edge
+term elementTreeEdge = λedge, deps. ElementTree{self = Element{edge = edge}, dependencies = deps}
+
+## Create an element tree for a vertex
+term elementTreeVertex = λvertex, deps. ElementTree{self = Element{vertex = vertex}, dependencies = deps}
+
+## Create an element type tree for an edge type
+term elementTypeTreeEdge = λetype, deps. ElementTypeTree{self = ElementType{edge = etype}, dependencies = deps}
+
+## Create an element type tree for a vertex type
+term elementTypeTreeVertex = λvtype, deps. ElementTypeTree{self = ElementType{vertex = vtype}, dependencies = deps}
+
+## Encode all properties from a field map using property adapters
+term encodeProperties = λcx, fields, adapters. eithers.map
+    (λprops. maps.fromList
+        (lists.map
+          (λprop. (Property/key prop, Property/value prop))
+          props))
+    (eithers.map
+      (λxs. optionals.givens xs)
+      (eithers.mapList (encodeProperty cx fields) adapters))
+
+## Encode a single property from a field map using a property adapter
+term encodeProperty = λcx, fields, adapter.
+  let fname := FieldType/name (Adapter/source adapter), ftyp := deannotateType (FieldType/type (Adapter/source adapter)), isMaybe := case Type ftyp {optional _ = true, _ = false}, encodeValue := λv. eithers.map
+        (λx. given x)
+        (Coder/encode
+          (Adapter/coder adapter)
+          Field{name = fname, term = v})
+  in optionals.match
+    (maps.lookup fname fields)
+    (ifElse
+      isMaybe
+      (right none)
+      (left Error{
+        other = OtherError{strings.concat2
+          "expected field not found in record: "
+          (Name/ fname)}}))
+    (λvalue. ifElse
+        isMaybe
+        (case Term (deannotateTerm value) {
+          optional ov = optionals.match ov (right none) encodeValue,
+          _ = encodeValue value})
+        (encodeValue value))
+
+## Extract a string from a term
+term extractString = λcx, g, t. `string` g t
+
+## Find adjacent edge adapters for a given direction
+term findAdjacenEdgeAdapters = λcx, g, schema, vidType, eidType, parentLabel, dir, fields. eithers.map
+    (λxs. optionals.givens xs)
+    (eithers.mapList
+      (λfield.
+        let key := Name{case Direction dir {
+          out _ = AnnotationSchema/outEdgeLabel
+              (Schema/annotations schema),
+          in _ = AnnotationSchema/inEdgeLabel
+              (Schema/annotations schema)}}
+        in optionals.match
+          (getTypeAnnotation
+            key
+            (FieldType/type field))
+          (right none)
+          (λa. eithers.bind
+              (extractString cx g a)
+              (λlabelStr. eithers.bind
+                  (elementCoder
+                    (given (dir, parentLabel))
+                    schema
+                    (FieldType/type field)
+                    vidType
+                    eidType
+                    cx
+                    g)
+                  (λelad. right (given (dir, (field, (wrap(EdgeLabel){labelStr}, elad))))))))
+      fields)
+
+## Find an id projection spec for a field
+term findIdProjectionSpec = λcx, required, tname, idKey, fields. eithers.bind
+    (findSingleFieldWithAnnotationKey cx tname idKey fields)
+    (λmid. optionals.match
+        mid
+        (ifElse
+          required
+          (left Error{
+            other = OtherError{strings.concat2
+              (strings.concat2 "no " (Name/ idKey))
+              " field"}})
+          (right none))
+        (λmi. eithers.map
+            (λspec. given (mi, (spec, optionals.map (λs. strings.toUpper s) none)))
+            (optionals.match
+              (getTypeAnnotation idKey (FieldType/type mi))
+              (right ValueSpec{value})
+              (decodeValueSpec
+                cx
+                graph.Graph{
+                  boundTerms = maps.empty,
+                  boundTypes = maps.empty,
+                  classConstraints = maps.empty,
+                  lambdaVariables = sets.empty,
+                  metadata = maps.empty,
+                  primitives = maps.empty,
+                  schemaTypes = maps.empty,
+                  typeVariables = sets.empty}))))
+
+## Find an incident vertex adapter for a projection spec
+term findIncidentVertexAdapter = λcx, g, schema, vidType, eidType, spec.
+  let field := first spec
+  in eithers.bind
+    (elementCoder
+      none
+      schema
+      (FieldType/type field)
+      vidType
+      eidType
+      cx
+      g)
+    (λadapter. right (FieldType/name field, adapter))
+
+## Find a label string from annotations or the type name
+term findLabelString = λcx, g, source, tname, labelKey. optionals.match
+    (getTypeAnnotation labelKey source)
+    (right (Name/ tname))
+    (extractString cx g)
+
+## Find a projection spec for a field
+term findProjectionSpec = λcx, g, tname, key, aliasKey, fields. eithers.bind
+    (findSingleFieldWithAnnotationKey cx tname key fields)
+    (λmfield. optionals.match
+        mfield
+        (right none)
+        (λfield. optionals.match
+            (getTypeAnnotation
+              key
+              (FieldType/type field))
+            (left Error{
+              other = OtherError{"findProjectionSpec: missing type annotation for key"}})
+            (λannot. eithers.bind
+                (decodeValueSpec cx g annot)
+                (λspec. eithers.bind
+                    (optionals.match
+                      (getTypeAnnotation
+                        aliasKey
+                        (FieldType/type field))
+                      (right none)
+                      (λt. eithers.map
+                          (λx. given x)
+                          (extractString cx g t)))
+                    (λalias. right (given (field, (spec, alias))))))))
+
+## Find property specs for element fields
+term findPropertySpecs = λcx, g, schema, `kind`, fields. eithers.mapList
+    (λfield.
+      let propKeyKey := Name{AnnotationSchema/propertyKey
+        (Schema/annotations schema)}, propValueKey := Name{AnnotationSchema/propertyValue
+        (Schema/annotations schema)}
+      in eithers.bind
+        (optionals.match
+          (getTypeAnnotation propKeyKey (FieldType/type field))
+          (right none)
+          (λa. eithers.map (λx. given x) (extractString cx g a)))
+        (λalias. eithers.bind
+            (optionals.match
+              (getTypeAnnotation
+                propValueKey
+                (FieldType/type field))
+              (right ValueSpec{value})
+              (decodeValueSpec cx g))
+            (λvalues. right (field, (values, alias)))))
+    (lists.filter
+      (λfield.
+        let annots := Schema/annotations schema, ignoreKey := Name{AnnotationSchema/ignore annots}, specialKeys := case ElementKind `kind` {
+            vertex _ = [
+              Name{AnnotationSchema/vertexId annots},
+              Name{AnnotationSchema/outEdgeLabel annots},
+              Name{AnnotationSchema/inEdgeLabel annots}],
+            edge _ = [Name{AnnotationSchema/edgeId annots}, Name{AnnotationSchema/outVertex annots}, Name{AnnotationSchema/inVertex annots}]}, allKeys := lists.concat [[ignoreKey], specialKeys], hasSpecialAnnotation := lists.foldl
+            (λb, k. or
+                b
+                (optionals.isGiven
+                  (getTypeAnnotation
+                    k
+                    (FieldType/type field))))
+            false
+            allKeys, hasSpecialFieldName := lists.foldl
+            (λb, k. or b (equal (FieldType/name field) k))
+            false
+            specialKeys
+        in not (or hasSpecialAnnotation hasSpecialFieldName))
+      fields)
+
+## Find a single field with a given annotation key
+term findSingleFieldWithAnnotationKey = λcx, tname, key, fields.
+  let matches := lists.filter
+      (λf. optionals.isGiven
+          (getTypeAnnotation key (FieldType/type f)))
+      fields
+  in ifElse
+    (gt (lists.length matches) 1:int32)
+    (left Error{
+      other = OtherError{strings.concat2
+        (strings.concat2
+          (strings.concat2
+            "Multiple fields marked as '"
+            (Name/ key))
+          "' in record type ")
+        (Name/ tname)}})
+    (right (lists.head matches))
+
+## Determine whether the spec has vertex adapters based on direction and out/in specs
+term hasVertexAdapters = λdir, mOutSpec, mInSpec. case Direction dir {
+    out _ = optionals.isGiven mInSpec,
+    in _ = optionals.isGiven mOutSpec,
+    both _ = and
+        (optionals.isGiven mOutSpec)
+        (optionals.isGiven mInSpec)}
+
+## Create a projection adapter from a projection spec
+term projectionAdapter = λcx, g, idtype, coder, spec, key.
+  let field := first spec, values := first (second spec)
+  in eithers.bind
+    (parseValueSpec cx g values)
+    (λtraversal. right (
+        FieldType/name field,
+        Adapter{
+          isLossy = true,
+          source = FieldType/type field,
+          target = idtype,
+          coder = Coder{
+            encode = λtyp. eithers.bind
+                  (traverseToSingleTerm cx (strings.concat2 key "-projection") (traversal cx) typ)
+                  (λt. Coder/encode coder t),
+            decode = λ_. left Error{
+                  other = OtherError{strings.concat2
+                    (strings.concat2 "edge '" key)
+                    "' decoding is not yet supported"}}}}))
+
+## Create a property adapter from a property spec
+term propertyAdapter = λcx, g, schema, spec.
+  let tfield := first spec, values := first (second spec), alias := second (second spec), key := PropertyKey{optionals.withDefault
+    (Name/ (FieldType/name tfield))
+    alias}, ftyp := deannotateType (FieldType/type tfield), isMaybe := case Type ftyp {optional _ = true, _ = false}
+  in eithers.bind
+    (Coder/encode (Schema/propertyTypes schema) (FieldType/type tfield))
+    (λpt. eithers.bind
+        (parseValueSpec cx g values)
+        (λtraversal. right Adapter{
+            isLossy = true,
+            source = tfield,
+            target = PropertyType{
+              key = key,
+              value = pt,
+              required = not isMaybe},
+            coder = Coder{
+              encode = λdfield. eithers.bind
+                    (traverseToSingleTerm
+                      cx
+                      "property traversal"
+                      (traversal cx)
+                      (Field/term dfield))
+                    (λresult. eithers.bind
+                        (Coder/encode
+                          (Schema/propertyValues schema)
+                          result)
+                        (λvalue. right Property{
+                            key = key,
+                            value = value})),
+              decode = λ_. left Error{
+                    other = OtherError{"property decoding is not yet supported"}}}}))
+
+## Extract property types from property adapters
+term propertyTypes = λpropAdapters. lists.map
+    (λa. PropertyType{
+        key = PropertyType/key (Adapter/target a),
+        value = PropertyType/value (Adapter/target a),
+        required = PropertyType/required (Adapter/target a)})
+    propAdapters
+
+## Select an edge id from record fields using an id adapter
+term selectEdgeId = λcx, fields, ad.
+  let fname := first ad, adapter := second ad
+  in optionals.match
+    (maps.lookup fname fields)
+    (left Error{
+      other = OtherError{strings.concat2
+        (strings.concat2 "no " (Name/ fname))
+        " in record"}})
+    (λt. Coder/encode (Adapter/coder adapter) t)
+
+## Select a vertex id from record fields using an id adapter
+term selectVertexId = λcx, fields, ad.
+  let fname := first ad, adapter := second ad
+  in optionals.match
+    (maps.lookup fname fields)
+    (left Error{
+      other = OtherError{strings.concat2
+        (strings.concat2 "no " (Name/ fname))
+        " in record"}})
+    (λt. Coder/encode (Adapter/coder adapter) t)
+
+## Traverse to a single term, failing if zero or multiple terms are found
+term traverseToSingleTerm = λcx, desc, traversal, `term`. eithers.bind
+    (traversal `term`)
+    (λterms. ifElse
+        (lists.isEmpty terms)
+        (left Error{
+          other = OtherError{strings.concat2
+            desc
+            " did not resolve to a term"}})
+        (ifElse
+          (equal (lists.length terms) 1:int32)
+          (optionals.match
+            (lists.head terms)
+            (left Error{
+              other = OtherError{strings.concat2
+                desc
+                " resolved to multiple terms"}})
+            (λx. right x))
+          (left Error{
+            other = OtherError{strings.concat2
+              desc
+              " resolved to multiple terms"}})))
+
+## Create a vertex coder given all components
+term vertexCoder = λcx, g, schema, source, vidType, tname, vlabel, idAdapter, propAdapters, edgeAdapters.
+  let vtype := VertexType{
+    label = vlabel,
+    id = vidType,
+    properties = propertyTypes propAdapters}, depTypes := lists.map
+      (λea. Adapter/target
+          (second (second (second ea))))
+      edgeAdapters, target := elementTypeTreeVertex vtype depTypes
+  in Adapter{
+    isLossy = true,
+    source = source,
+    target = target,
+    coder = Coder{
+      encode = λ`term`.
+          let deannot := deannotateTerm `term`, unwrapped := case Term deannot {
+              optional mt = optionals.withDefault deannot mt,
+              _ = deannot}, rec := case Term unwrapped {
+              record r = r}, fmap := fieldMap (Record/fields rec)
+          in eithers.bind
+            (selectVertexId cx fmap idAdapter)
+            (λvid. eithers.bind
+                (encodeProperties cx fmap propAdapters)
+                (λprops. eithers.bind
+                    (eithers.map
+                      (λxs. lists.concat xs)
+                      (eithers.mapList
+                        (λea.
+                          let eaDir := first ea, eaField := first (second ea), eaLabel := first (second (second ea)), eaAdapter := second (second (second ea))
+                          in optionals.match
+                            (maps.lookup
+                              (FieldType/name eaField)
+                              fmap)
+                            (right [])
+                            (λfterm. eithers.map
+                                (λtree. case Element (ElementTree/self tree) {
+                                    vertex vtx = let otherid := Vertex/id vtx, edgeid := Schema/defaultEdgeId schema, outId := case Direction eaDir {
+                                          out _ = vid,
+                                          in _ = otherid}, inId := case Direction eaDir {
+                                          out _ = otherid,
+                                          in _ = vid}, edge := Element{
+                                        edge = Edge{
+                                          label = eaLabel,
+                                          id = edgeid,
+                                          out = outId,
+                                          in = inId,
+                                          properties = maps.empty}}
+                                      in [ElementTree{self = edge, dependencies = [tree]}],
+                                    edge edg = let fixedEdge := case Direction eaDir {
+                                          out _ = Edge{
+                                            label = Edge/label edg,
+                                            id = Edge/id edg,
+                                            out = vid,
+                                            in = Edge/in edg,
+                                            properties = Edge/properties edg},
+                                          in _ = Edge{
+                                            label = Edge/label edg,
+                                            id = Edge/id edg,
+                                            out = Edge/out edg,
+                                            in = vid,
+                                            properties = Edge/properties edg}}
+                                      in [ElementTree{self = Element{edge = fixedEdge}, dependencies = ElementTree/dependencies tree}]})
+                                (Coder/encode
+                                  (Adapter/coder eaAdapter)
+                                  fterm)))
+                        edgeAdapters))
+                    (λdeps. right (elementTreeVertex
+                        Vertex{
+                          label = vlabel,
+                          id = vid,
+                          properties = props}
+                        deps)))),
+      decode = λ_. left Error{
+            other = OtherError{"vertex decoding is not yet supported"}}}}
+
+## Create a vertex id adapter
+term vertexIdAdapter = λcx, g, schema, vidType, name, idKey, fields. eithers.bind
+    (findIdProjectionSpec cx true name idKey fields)
+    (λmIdSpec. optionals.match
+        mIdSpec
+        (left Error{
+          other = OtherError{"vertexIdAdapter: no id projection spec"}})
+        (λidSpec. projectionAdapter
+            cx
+            g
+            vidType
+            (Schema/vertexIds schema)
+            idSpec
+            "id"))

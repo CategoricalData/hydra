@@ -100,7 +100,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([ExtractCore.ns, PgCoder.ns, PrintCore.ns] L.++ (PgModel.ns:PgMapping.ns:JsonModel.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.coders", ModuleName "hydra.core.extract.model", ModuleName "hydra.core.graph", ModuleName "hydra.core.json.model", ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.model", ModuleName "hydra.core.print.model", ModuleName "hydra.pg.coder", ModuleName "hydra.pg.mapping", ModuleName "hydra.pg.model"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Utility functions for property graph operations")}
   where
     definitions = [

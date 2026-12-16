@@ -1,0 +1,1032 @@
+# hydra-syntax: 2
+## A Gremlin model, based on the Apache TinkerPop Gremlin ANTLR grammar (version 3.8.1). This is a streamlined model: it preserves the semantics of the grammar (steps, predicates, arguments, literals) while collapsing pure parser-production artifacts (single-use 'XAndY'/'XOrY' glue types and left-recursion 'rest' continuations) so that the representation maps cleanly onto TinkerPop's native traversal model.
+module hydra.pg.tinkerpop.gremlin
+
+## The arguments of a Gremlin as() step
+type AsArgs = record{
+  first: StringArgument,
+  rest: list StringNullableArgument}
+
+## The arguments of a Gremlin barrier() step
+type BarrierArgs = union{
+  consumer: TraversalSackMethodArgument,
+  int: IntegerArgument}
+
+## A Gremlin boolean argument: a literal value or a bound variable
+type BooleanArgument = union{
+  value: boolean,
+  variable: Identifier}
+
+## The arguments of a Gremlin by() modulator
+type ByArgs = union{
+  order: TraversalOrderArgument,
+  token: TraversalTokenArgument,
+  other: ByOtherArgs}
+
+## The arguments of a Gremlin by() modulator taking another traversal or comparator
+type ByOtherArgs = union{
+  comparator: optional TraversalComparatorArgument,
+  function: TraversalFunctionArgument,
+  string: StringArgument,
+  traversal: NestedTraversal}
+
+## A cardinality value together with a property map, as used in a merge step
+type CardinalityAndMap = record{
+  cardinality: TraversalCardinalityArgument,
+  object: GenericLiteralMapNullableArgument}
+
+## A cardinality value together with key-value object pairs, as used in a property() step
+type CardinalityAndObjects = record{
+  cardinality: TraversalCardinalityArgument,
+  objects: (list GenericLiteralArgument)@{minLength = 2:int32}}
+
+## A Gremlin traversal expressed as a chain of method calls
+type ChainedTraversal = wrap ((list TraversalMethod)@{minLength = 1:int32})
+
+## The arguments of a Gremlin choose() step
+type ChooseArgs = union{
+  function: TraversalFunctionArgument,
+  predicateTraversal: PredicateOrTraversalChoice,
+  traversal: NestedTraversal}
+
+## The arguments of a Gremlin concat() step
+type ConcatArgs = union{
+  traversal: (list NestedTraversal)@{minLength = 1:int32},
+  string: (list StringNullableArgument)@{minLength = 1:int32}}
+
+## A Gremlin configuration map
+type Configuration = record{
+  key: KeywordOrIdentifier,
+  value: GenericLiteralArgument}
+
+## The named constants used by the Gremlin connectedComponent() step
+type ConnectedComponentConstants = union{
+  component: unit,
+  edges: unit,
+  propertyName: unit}
+
+## The arguments of a Gremlin dateAdd() step
+type DateAddArgs = record{
+  unit: TraversalDTArgument,
+  duration: IntegerArgument}
+
+## A Gremlin date argument: a literal value or a bound variable
+type DateArgument = union{
+  value: DateLiteral,
+  variable: Identifier}
+
+## The arguments of a Gremlin dateDiff() step
+type DateDiffArgs = union{
+  traversal: NestedTraversal,
+  date: DateArgument}
+
+## A Gremlin date literal
+type DateLiteral = wrap (optional StringArgument)
+
+## The arguments of a Gremlin dedup() step
+type DedupArgs = union{
+  scopeString: ScopeStringArgs,
+  string: (list StringNullableArgument)@{minLength = 1:int32}}
+
+## A direction argument together with a variadic list of further arguments
+type DirectionAndVarargs = record{
+  direction: TraversalDirectionArgument,
+  varargs: list StringNullableArgument}
+
+## A Gremlin floating-point argument: a literal value or a bound variable
+type FloatArgument = union{
+  value: FloatLiteral,
+  variable: Identifier}
+
+## A Gremlin floating-point literal
+type FloatLiteral = union{
+  float: float32,
+  double: float64,
+  big: decimal}
+
+## The arguments of a Gremlin fold() step
+type FoldArgs = record{
+  seed: GenericLiteralArgument,
+  biFunction: TraversalBiFunctionArgument}
+
+## The arguments of a Gremlin from() modulator
+type FromArgs = union{
+  string: StringArgument,
+  vertex: StructureVertexArgument,
+  traversal: NestedTraversal}
+
+## A Gremlin generic literal: any of the supported literal forms
+type GenericLiteral = union{
+  numeric: NumericLiteral,
+  boolean: boolean,
+  string: string,
+  date: DateLiteral,
+  null: unit,
+  nan: unit,
+  inf: unit,
+  traversalToken: TraversalToken,
+  traversalCardinality: TraversalCardinality,
+  traversalDirection: TraversalDirection,
+  traversalMerge: TraversalMerge,
+  traversalPick: TraversalPick,
+  traversalDT: TraversalDT,
+  traversalGType: TraversalGType,
+  structureVertex: StructureVertex,
+  genericLiteralSet: GenericLiteralSet,
+  genericLiteralCollection: GenericLiteralCollection,
+  genericLiteralRange: GenericLiteralRange,
+  nestedTraversal: NestedTraversal,
+  terminatedTraversal: TerminatedTraversal,
+  genericLiteralMap: GenericLiteralMap}
+
+## A Gremlin generic-literal argument: a literal value or a bound variable
+type GenericLiteralArgument = union{
+  value: GenericLiteral,
+  variable: Identifier}
+
+## A Gremlin literal collection: a list, set, or map literal
+type GenericLiteralCollection = wrap (list GenericLiteral)
+
+## A Gremlin list literal
+type GenericLiteralList = wrap (list GenericLiteral)
+
+## A Gremlin list-literal argument: a literal value or a bound variable
+type GenericLiteralListArgument = union{
+  value: GenericLiteralList,
+  variable: Identifier}
+
+## A Gremlin map literal
+type GenericLiteralMap = wrap (list MapEntry)
+
+## A Gremlin map-literal argument: a literal value or a bound variable
+type GenericLiteralMapArgument = union{
+  value: GenericLiteralMap,
+  variable: Identifier}
+
+## A Gremlin optional map-literal argument: a literal value, a bound variable, or null
+type GenericLiteralMapNullableArgument = union{
+  value: optional GenericLiteralMap,
+  variable: Identifier}
+
+## A Gremlin literal range expression
+type GenericLiteralRange = union{
+  integer: IntegerRange,
+  string: StringRange}
+
+## A Gremlin set literal
+type GenericLiteralSet = wrap (list GenericLiteral)
+
+## The arguments of a Gremlin has() step
+type HasArgs = union{
+  string: HasArgsWithKey,
+  traversalToken: HasArgsWithToken}
+
+## The arguments of a Gremlin has() step qualified by a property key
+type HasArgsWithKey = record{
+  key: StringNullableArgument,
+  value: optional HasValueClause}
+
+## The arguments of a Gremlin has() step qualified by a traversal token
+type HasArgsWithToken = record{
+  token: TraversalTokenArgument,
+  value: HasValueClause}
+
+## The value-matching clause of a Gremlin has() step
+type HasValueClause = union{
+  object: GenericLiteralArgument,
+  predicate: TraversalPredicate,
+  traversal: NestedTraversal,
+  keyObject: StringKeyAndObject,
+  keyPredicate: StringKeyAndPredicate}
+
+## A Gremlin identifier
+type Identifier = wrap string
+
+## A Gremlin integer argument: a literal value or a bound variable
+type IntegerArgument = union{
+  value: IntegerLiteral,
+  variable: Identifier}
+
+## A Gremlin integer literal
+type IntegerLiteral = union{
+  byte: int8,
+  short: int16,
+  int: int32,
+  long: int64,
+  big: bigint}
+
+## A Gremlin integer range expression
+type IntegerRange = record{
+  left: IntegerLiteral,
+  right: IntegerLiteral}
+
+## The named keys accepted by a Gremlin io() step's options
+type IoOptionsKeys = union{
+  reader: unit,
+  writer: unit}
+
+## The named values accepted by a Gremlin io() step's options
+type IoOptionsValues = union{
+  gryo: unit,
+  graphson: unit,
+  graphml: unit}
+
+## A reserved Gremlin keyword
+type Keyword = union{
+  edges: unit,
+  keys: unit,
+  new: unit,
+  values: unit}
+
+## A Gremlin keyword or a plain identifier
+type KeywordOrIdentifier = union{
+  keyword: Keyword,
+  identifier: Identifier}
+
+## A key-value entry in a Gremlin map literal
+type MapEntry = union{
+  key: MapKey,
+  value: GenericLiteral}
+
+## The key of a Gremlin map entry
+type MapKey = union{
+  string: string,
+  numeric: NumericLiteral,
+  traversalToken: TraversalToken,
+  traversalDirection: TraversalDirection,
+  set: GenericLiteralSet,
+  collection: GenericLiteralCollection,
+  map: GenericLiteralMap,
+  keyword: Keyword,
+  identifier: Identifier}
+
+## The arguments of a Gremlin mergeV()/mergeE() step
+type MergeArgs = union{
+  map: GenericLiteralMapNullableArgument,
+  traversal: NestedTraversal}
+
+## A merge option expressed as a map
+type MergeMapOption = record{
+  merge: TraversalMergeArgument,
+  map: GenericLiteralMapNullableArgument,
+  cardinality: optional TraversalCardinality}
+
+## A merge option expressed as a nested traversal
+type MergeTraversalOption = record{
+  merge: TraversalMergeArgument,
+  traversal: NestedTraversal}
+
+## A traversal nested within another traversal step's arguments
+type NestedTraversal = union{
+  root: RootTraversal,
+  chained: ChainedTraversal,
+  anonymous: ChainedTraversal}
+
+## A Gremlin numeric argument: a literal value or a bound variable
+type NumericArgument = union{
+  value: NumericLiteral,
+  variable: Identifier}
+
+## A Gremlin numeric literal: an integer or a float
+type NumericLiteral = union{
+  integer: IntegerLiteral,
+  float: FloatLiteral}
+
+## An object argument together with a nested traversal
+type ObjectAndTraversal = record{
+  object: GenericLiteralArgument,
+  traversal: NestedTraversal}
+
+## The arguments of a Gremlin option() step
+type OptionArgs = union{
+  predicateTraversal: PredicateAndTraversal,
+  mergeMap: MergeMapOption,
+  mergeTraversal: MergeTraversalOption,
+  objectTraversal: ObjectAndTraversal,
+  traversal: NestedTraversal}
+
+## The named constants used by the Gremlin pageRank() step
+type PageRankConstants = union{
+  edges: unit,
+  times: unit,
+  propertyName: unit}
+
+## The named constants used by the Gremlin peerPressure() step
+type PeerPressureConstants = union{
+  edges: unit,
+  times: unit,
+  propertyName: unit}
+
+## A Pop value together with a nested traversal
+type PopAndTraversal = record{
+  pop: TraversalPopArgument,
+  traversal: NestedTraversal}
+
+## A predicate together with a nested traversal
+type PredicateAndTraversal = record{
+  predicate: TraversalPredicate,
+  traversal: NestedTraversal}
+
+## A traversal predicate or a plain object argument
+type PredicateOrObject = union{
+  predicate: TraversalPredicate,
+  object: GenericLiteralArgument}
+
+## A traversal predicate or a variadic list of object arguments
+type PredicateOrObjects = union{
+  predicate: TraversalPredicate,
+  objects: list GenericLiteralArgument}
+
+## A traversal predicate or a variadic list of string arguments
+type PredicateOrStrings = union{
+  predicate: TraversalPredicate,
+  strings: (list StringNullableArgument)@{minLength = 1:int32}}
+
+## A traversal predicate or a nested traversal
+type PredicateOrTraversal = union{
+  predicate: TraversalPredicate,
+  traversal: NestedTraversal}
+
+## A choice between a traversal predicate and a nested traversal, used in filter steps
+type PredicateOrTraversalChoice = record{
+  predicate: TraversalPredicate,
+  true: NestedTraversal,
+  false: optional NestedTraversal}
+
+## The arguments of a Gremlin property() step
+type PropertyArgs = union{
+  cardinalityObjects: CardinalityAndObjects,
+  objects: (list GenericLiteralArgument)@{minLength = 2:int32},
+  object: GenericLiteralMapNullableArgument,
+  cardinalityObject: CardinalityAndMap}
+
+## A Gremlin query
+type Query = union{
+  traversalSource: TraversalSourceQuery,
+  rootTraversal: RootTraversalQuery,
+  toString: unit,
+  empty: unit}
+
+## A sequence of Gremlin queries
+type QueryList = wrap ((list Query)@{minLength = 1:int32})
+
+## The arguments of a Gremlin range() step
+type RangeArgs = record{
+  scope: optional TraversalScopeArgument,
+  min: IntegerArgument,
+  max: IntegerArgument}
+
+## A Gremlin range-valued argument
+type RangeArgument = record{
+  min: GenericLiteralArgument,
+  max: GenericLiteralArgument}
+
+## The arguments of a Gremlin repeat() step
+type RepeatArgs = record{
+  string: optional StringArgument,
+  traversal: NestedTraversal}
+
+## The arguments of a Gremlin replace() step
+type ReplaceArgs = record{
+  scope: optional TraversalScopeArgument,
+  from: StringNullableArgument,
+  to: StringNullableArgument}
+
+## A Gremlin root-level traversal expression
+type RootTraversal = record{
+  source: TraversalSource,
+  spawnMethod: TraversalSourceSpawnMethod,
+  chained: list TraversalMethod}
+
+## A query rooted at a Gremlin traversal source
+type RootTraversalQuery = record{
+  root: RootTraversal,
+  terminalMethod: optional TraversalTerminalMethod}
+
+## The scope argument of a Gremlin sample() step
+type SampleByScope = record{
+  scope: optional TraversalScopeArgument,
+  integer: IntegerArgument}
+
+## A Scope value together with an integer argument
+type ScopeAndInteger = record{
+  scope: optional TraversalScopeArgument,
+  integer: IntegerArgument}
+
+## A Scope value together with string arguments
+type ScopeStringArgs = record{
+  scope: TraversalScopeArgument,
+  strings: list StringNullableArgument}
+
+## The arguments of a Gremlin select() step
+type SelectArgs = union{
+  column: TraversalColumnArgument,
+  popStrings: SelectByKeys,
+  popTraversal: PopAndTraversal,
+  strings: (list StringArgument)@{minLength = 1:int32},
+  traversal: NestedTraversal}
+
+## The keys selected by a Gremlin select() step
+type SelectByKeys = record{
+  pop: TraversalPopArgument,
+  keys: (list StringArgument)@{minLength = 1:int32}}
+
+## The arguments of a Gremlin call() service invocation
+type ServiceArguments = union{
+  map: optional GenericLiteralMapArgument,
+  traversal: optional NestedTraversal}
+
+## A Gremlin call() service invocation
+type ServiceCall = record{
+  service: StringArgument,
+  arguments: ServiceArguments}
+
+## The named constants used by the Gremlin shortestPath() step
+type ShortestPathConstants = union{
+  target: unit,
+  edges: unit,
+  distance: unit,
+  maxDistance: unit,
+  includeEdges: unit}
+
+## The arguments of a Gremlin split() step
+type SplitArgs = record{
+  scope: optional TraversalScopeArgument,
+  delimiter: StringNullableArgument}
+
+## A string argument together with an object argument
+type StringAndObject = record{
+  key: StringArgument,
+  value: GenericLiteralArgument}
+
+## A string argument together with an optional object argument
+type StringAndOptionalObject = record{
+  key: StringArgument,
+  value: optional GenericLiteralArgument}
+
+## A Gremlin string argument: a literal value or a bound variable
+type StringArgument = union{
+  value: string,
+  variable: Identifier}
+
+## A string argument or a nested traversal
+type StringArgumentOrNestedTraversal = union{
+  string: StringArgument,
+  traversal: NestedTraversal}
+
+## A string key together with an object value
+type StringKeyAndObject = record{
+  key: StringNullableArgument,
+  object: GenericLiteralArgument}
+
+## A string key together with a traversal predicate
+type StringKeyAndPredicate = record{
+  key: StringNullableArgument,
+  predicate: TraversalPredicate}
+
+## A Gremlin optional string argument: a literal value, a bound variable, or null
+type StringNullableArgument = union{
+  value: optional string,
+  variable: Identifier}
+
+## A Gremlin string range expression
+type StringRange = record{
+  left: string,
+  right: string}
+
+## A Gremlin structure-level vertex reference
+type StructureVertex = record{
+  new: boolean,
+  id: GenericLiteralArgument,
+  label: StringArgument}
+
+## A Gremlin structure-vertex argument: a literal value or a bound variable
+type StructureVertexArgument = union{
+  value: StructureVertex,
+  variable: Identifier}
+
+## The arguments of a Gremlin substring() step
+type SubstringArgs = record{
+  scope: optional TraversalScopeArgument,
+  start: IntegerArgument,
+  end: optional IntegerArgument}
+
+## The arguments of a Gremlin tail() step
+type TailArgs = record{
+  scope: optional TraversalScopeArgument,
+  integer: optional IntegerArgument}
+
+## A Gremlin traversal terminated by a terminal method
+type TerminatedTraversal = record{
+  root: RootTraversal,
+  terminal: TraversalTerminalMethod}
+
+## The arguments of a Gremlin to() modulator
+type ToArgs = union{
+  direction: DirectionAndVarargs,
+  string: StringArgument,
+  vertex: StructureVertexArgument,
+  traversal: NestedTraversal}
+
+## A single part of a Gremlin transaction statement
+type TransactionPart = union{
+  begin: unit,
+  commit: unit,
+  rollback: unit}
+
+## A Gremlin BiFunction argument: a named function or a bound variable
+type TraversalBiFunctionArgument = union{
+  value: TraversalOperator,
+  variable: Identifier}
+
+## A Gremlin property cardinality: single, list, or set
+type TraversalCardinality = union{
+  single: GenericLiteral,
+  set: GenericLiteral,
+  list: GenericLiteral}
+
+## A Gremlin cardinality argument: a literal value or a bound variable
+type TraversalCardinalityArgument = union{
+  value: TraversalCardinality,
+  variable: Identifier}
+
+## A Gremlin traversal column selector: keys or values
+type TraversalColumn = union{
+  keys: unit,
+  values: unit}
+
+## A Gremlin column argument: a literal value or a bound variable
+type TraversalColumnArgument = union{
+  value: TraversalColumn,
+  variable: Identifier}
+
+## A Gremlin comparator argument: a named comparator or a bound variable
+type TraversalComparatorArgument = union{
+  value: TraversalOrder,
+  variable: Identifier}
+
+## A Gremlin date/time unit
+type TraversalDT = union{
+  second: unit,
+  minute: unit,
+  hour: unit,
+  day: unit}
+
+## A Gremlin date/time-unit argument: a literal value or a bound variable
+type TraversalDTArgument = union{
+  value: TraversalDT,
+  variable: Identifier}
+
+## A Gremlin edge direction: in, out, or both
+type TraversalDirection = union{
+  in: unit,
+  out: unit,
+  both: unit,
+  from: unit,
+  to: unit}
+
+## A Gremlin direction argument: a literal value or a bound variable
+type TraversalDirectionArgument = union{
+  value: TraversalDirection,
+  variable: Identifier}
+
+## A Gremlin named function reference
+type TraversalFunction = union{
+  token: TraversalToken,
+  column: TraversalColumn}
+
+## A Gremlin function argument: a named function or a bound variable
+type TraversalFunctionArgument = union{
+  value: TraversalFunction,
+  variable: Identifier}
+
+## A Gremlin graph type constant
+type TraversalGType = union{
+  bigDecimal: unit,
+  bigDecimalU: unit,
+  bigInt: unit,
+  bigIntU: unit,
+  binary: unit,
+  binaryU: unit,
+  boolean: unit,
+  booleanU: unit,
+  byte: unit,
+  byteU: unit,
+  char: unit,
+  charU: unit,
+  dateTime: unit,
+  dateTimeU: unit,
+  double: unit,
+  doubleU: unit,
+  duration: unit,
+  durationU: unit,
+  edge: unit,
+  edgeU: unit,
+  float: unit,
+  floatU: unit,
+  graph: unit,
+  graphU: unit,
+  int: unit,
+  intU: unit,
+  list: unit,
+  listU: unit,
+  long: unit,
+  longU: unit,
+  map: unit,
+  mapU: unit,
+  null: unit,
+  nullU: unit,
+  number: unit,
+  numberU: unit,
+  path: unit,
+  pathU: unit,
+  property: unit,
+  propertyU: unit,
+  set: unit,
+  setU: unit,
+  short: unit,
+  shortU: unit,
+  string: unit,
+  stringU: unit,
+  tree: unit,
+  treeU: unit,
+  uuid: unit,
+  uuidL: unit,
+  vertex: unit,
+  vertexU: unit,
+  vproperty: unit,
+  vpropertyU: unit}
+
+## A Gremlin graph-type argument: a literal value or a bound variable
+type TraversalGTypeArgument = union{
+  value: TraversalGType,
+  variable: Identifier}
+
+## A Gremlin merge-option selector
+type TraversalMerge = union{
+  onCreate: unit,
+  onMatch: unit,
+  outV: unit,
+  inV: unit}
+
+## A Gremlin merge-option argument: a literal value or a bound variable
+type TraversalMergeArgument = union{
+  value: TraversalMerge,
+  variable: Identifier}
+
+## A single method call within a Gremlin traversal
+type TraversalMethod = union{
+  v: (list GenericLiteralArgument)@{minLength = 1:int32},
+  e: (list GenericLiteralArgument)@{minLength = 1:int32},
+  addE: StringArgumentOrNestedTraversal,
+  addV: optional StringArgumentOrNestedTraversal,
+  mergeE: MergeArgs,
+  mergeV: MergeArgs,
+  aggregate: StringArgument,
+  all: TraversalPredicate,
+  and: list NestedTraversal,
+  any: TraversalPredicate,
+  as: AsArgs,
+  asBool: unit,
+  asDate: unit,
+  asNumber: optional TraversalGTypeArgument,
+  asString: optional TraversalScopeArgument,
+  barrier: optional BarrierArgs,
+  both: (list StringNullableArgument)@{minLength = 1:int32},
+  bothE: (list StringNullableArgument)@{minLength = 1:int32},
+  bothV: unit,
+  branch: NestedTraversal,
+  by: ByArgs,
+  call: ServiceCall,
+  cap: AsArgs,
+  choose: ChooseArgs,
+  coalesce: list NestedTraversal,
+  coin: NumericArgument,
+  combine: GenericLiteralArgument,
+  concat: ConcatArgs,
+  conjoin: StringArgument,
+  connectedComponent: unit,
+  constant: GenericLiteralArgument,
+  count: optional TraversalScopeArgument,
+  cyclicPath: unit,
+  dateAdd: DateAddArgs,
+  dateDiff: DateDiffArgs,
+  dedup: DedupArgs,
+  difference: GenericLiteralArgument,
+  discard: unit,
+  disjunct: GenericLiteralArgument,
+  drop: unit,
+  element: (list StringNullableArgument)@{minLength = 1:int32},
+  elementMap: (list StringNullableArgument)@{minLength = 1:int32},
+  emit: optional PredicateOrTraversal,
+  fail: optional StringArgument,
+  filter: PredicateOrTraversal,
+  flatMap: NestedTraversal,
+  fold: optional FoldArgs,
+  format: StringArgument,
+  from: FromArgs,
+  group: optional StringArgument,
+  groupCount: optional StringArgument,
+  has: HasArgs,
+  hasId: PredicateOrObjects,
+  hasKey: PredicateOrStrings,
+  hasLabel: PredicateOrStrings,
+  hasNot: StringNullableArgument,
+  hasValue: PredicateOrObjects,
+  id: unit,
+  identity: unit,
+  in: (list StringNullableArgument)@{minLength = 1:int32},
+  inE: (list StringNullableArgument)@{minLength = 1:int32},
+  inV: unit,
+  index: unit,
+  inject: (list GenericLiteralArgument)@{minLength = 1:int32},
+  intersect: GenericLiteralArgument,
+  is: PredicateOrObject,
+  key: unit,
+  label: unit,
+  length: optional TraversalScopeArgument,
+  limit: ScopeAndInteger,
+  local: NestedTraversal,
+  loops: optional StringArgument,
+  lTrim: optional TraversalScopeArgument,
+  map: NestedTraversal,
+  match: list NestedTraversal,
+  math: StringArgument,
+  max: optional TraversalScopeArgument,
+  mean: optional TraversalScopeArgument,
+  merge: GenericLiteralArgument,
+  min: optional TraversalScopeArgument,
+  none: TraversalPredicate,
+  not: NestedTraversal,
+  option: OptionArgs,
+  optional: NestedTraversal,
+  or: list NestedTraversal,
+  order: optional TraversalScopeArgument,
+  otherV: unit,
+  out: (list StringNullableArgument)@{minLength = 1:int32},
+  outE: (list StringNullableArgument)@{minLength = 1:int32},
+  outV: unit,
+  pageRank: optional NumericArgument,
+  path: unit,
+  peerPressure: unit,
+  product: GenericLiteralArgument,
+  profile: optional StringArgument,
+  project: AsArgs,
+  properties: (list StringNullableArgument)@{minLength = 1:int32},
+  property: PropertyArgs,
+  propertyMap: (list StringNullableArgument)@{minLength = 1:int32},
+  range: RangeArgs,
+  read: unit,
+  repeat: RepeatArgs,
+  replace: ReplaceArgs,
+  reverse: unit,
+  rTrim: optional TraversalScopeArgument,
+  sack: optional TraversalBiFunctionArgument,
+  sample: SampleByScope,
+  select: SelectArgs,
+  shortestPath: unit,
+  sideEffect: NestedTraversal,
+  simplePath: unit,
+  skip: ScopeAndInteger,
+  split: SplitArgs,
+  subgraph: StringArgument,
+  substring: SubstringArgs,
+  sum: optional TraversalScopeArgument,
+  tail: optional TailArgs,
+  timeLimit: IntegerArgument,
+  times: IntegerArgument,
+  to: ToArgs,
+  toE: DirectionAndVarargs,
+  toLower: optional TraversalScopeArgument,
+  toUpper: optional TraversalScopeArgument,
+  toV: TraversalDirectionArgument,
+  tree: optional StringArgument,
+  trim: optional TraversalScopeArgument,
+  unfold: unit,
+  union: list NestedTraversal,
+  until: PredicateOrTraversal,
+  value: unit,
+  valueMap: ValueMapArgs,
+  values: (list StringNullableArgument)@{minLength = 1:int32},
+  where: WhereArgs,
+  with: WithArgs,
+  write: unit}
+
+## A Gremlin traversal operator
+type TraversalOperator = union{
+  addAll: unit,
+  and: unit,
+  assign: unit,
+  div: unit,
+  max: unit,
+  min: unit,
+  minus: unit,
+  mult: unit,
+  or: unit,
+  sum: unit,
+  sumLong: unit}
+
+## A Gremlin sort order: ascending, descending, or shuffle
+type TraversalOrder = union{
+  asc: unit,
+  desc: unit,
+  shuffle: unit}
+
+## A Gremlin order argument: a literal value or a bound variable
+type TraversalOrderArgument = union{
+  value: TraversalOrder,
+  variable: Identifier}
+
+## A Gremlin Pick selector: any or none
+type TraversalPick = union{
+  any: unit,
+  none: unit,
+  unproductive: unit}
+
+## A Gremlin Pop selector: first, last, all, or mixed
+type TraversalPop = union{
+  first: unit,
+  last: unit,
+  all: unit,
+  mixed: unit}
+
+## A Gremlin Pop argument: a literal value or a bound variable
+type TraversalPopArgument = union{
+  value: TraversalPop,
+  variable: Identifier}
+
+## A Gremlin traversal predicate
+type TraversalPredicate = union{
+  eq: GenericLiteralArgument,
+  neq: GenericLiteralArgument,
+  lt: GenericLiteralArgument,
+  lte: GenericLiteralArgument,
+  gt: GenericLiteralArgument,
+  gte: GenericLiteralArgument,
+  inside: RangeArgument,
+  outside: RangeArgument,
+  between: RangeArgument,
+  within: optional GenericLiteralArgument,
+  without: optional GenericLiteralArgument,
+  not: TraversalPredicate,
+  startingWith: StringArgument,
+  notStartingWith: StringArgument,
+  endingWith: StringArgument,
+  notEndingWith: StringArgument,
+  containing: StringArgument,
+  notContaining: StringArgument,
+  regex: StringArgument,
+  notRegex: StringArgument,
+  typeOf: TypeOfArg,
+  and: TwoTraversalPredicates,
+  or: TwoTraversalPredicates,
+  negate: TraversalPredicate}
+
+## A Gremlin sack-method argument: a named function or a bound variable
+type TraversalSackMethodArgument = union{
+  value: unit,
+  variable: Identifier}
+
+## A Gremlin traversal scope: local or global
+type TraversalScope = union{
+  local: unit,
+  global: unit}
+
+## A Gremlin scope argument: a literal value or a bound variable
+type TraversalScopeArgument = union{
+  value: TraversalScope,
+  variable: Identifier}
+
+## A Gremlin traversal source: g, or a variable bound to one
+type TraversalSource = wrap (list TraversalSourceSelfMethod)
+
+## A query built from a Gremlin traversal source
+type TraversalSourceQuery = record{
+  source: TraversalSource,
+  transactionPart: optional TransactionPart}
+
+## A traversal-source configuration method that returns the same source
+type TraversalSourceSelfMethod = union{
+  withBulk: boolean,
+  withPath: unit,
+  withSack: WithSackArgs,
+  withSideEffect: StringAndObject,
+  withStrategies: (list TraversalStrategy)@{minLength = 1:int32},
+  withoutStrategies: (list Identifier)@{minLength = 1:int32},
+  with: StringAndOptionalObject}
+
+## A traversal-source method that spawns a new traversal
+type TraversalSourceSpawnMethod = union{
+  addE: StringArgumentOrNestedTraversal,
+  addV: optional StringArgumentOrNestedTraversal,
+  e: (list GenericLiteralArgument)@{minLength = 1:int32},
+  v: (list GenericLiteralArgument)@{minLength = 1:int32},
+  mergeV: MergeArgs,
+  mergeE: MergeArgs,
+  inject: (list GenericLiteralArgument)@{minLength = 1:int32},
+  io: StringArgument,
+  call: optional ServiceCall,
+  union: list NestedTraversal}
+
+## A Gremlin traversal strategy reference
+type TraversalStrategy = record{
+  new: boolean,
+  class: Identifier,
+  configurations: list Configuration}
+
+## A terminal method that ends a Gremlin traversal, such as next() or toList()
+type TraversalTerminalMethod = union{
+  explain: unit,
+  iterate: unit,
+  hasNext: unit,
+  tryNext: unit,
+  next: optional IntegerLiteral,
+  toList: unit,
+  toSet: unit,
+  toBulkSet: unit}
+
+## A Gremlin element token: id, label, key, or value
+type TraversalToken = union{
+  id: unit,
+  label: unit,
+  key: unit,
+  value: unit}
+
+## A Gremlin token argument: a literal value or a bound variable
+type TraversalTokenArgument = union{
+  value: TraversalToken,
+  variable: Identifier}
+
+## A pair of traversal predicates, as used in a between-style filter
+type TwoTraversalPredicates = record{
+  left: TraversalPredicate,
+  right: TraversalPredicate}
+
+## The argument of a Gremlin type-checking predicate
+type TypeOfArg = union{
+  gType: TraversalGType,
+  string: StringArgument}
+
+## The arguments of a Gremlin valueMap() step
+type ValueMapArgs = union{
+  string: (list StringNullableArgument)@{minLength = 1:int32},
+  boolean: ValueMapBooleanArgs}
+
+## The boolean-flag arguments of a Gremlin valueMap() step
+type ValueMapBooleanArgs = record{
+  value: BooleanArgument,
+  keys: optional ((list StringNullableArgument)@{minLength = 1:int32})}
+
+## The arguments of a Gremlin where() step
+type WhereArgs = union{
+  predicate: WhereWithPredicateArgs,
+  string: StringArgument,
+  traversal: NestedTraversal}
+
+## The arguments of a Gremlin where() step qualified by a predicate
+type WhereWithPredicateArgs = record{
+  leftArg: optional StringArgument,
+  predicate: TraversalPredicate}
+
+## The arguments of a Gremlin with() modulator
+type WithArgs = record{
+  keys: WithArgsKeys,
+  values: optional WithArgsValues}
+
+## The named keys accepted by a Gremlin with() modulator
+type WithArgsKeys = union{
+  withOption: WithOptionKeys,
+  string: StringArgument}
+
+## The named values accepted by a Gremlin with() modulator
+type WithArgsValues = union{
+  withOptions: WithOptionsValues,
+  io: IoOptionsValues,
+  object: GenericLiteralArgument}
+
+## The named option keys accepted by a Gremlin with() modulator
+type WithOptionKeys = union{
+  shortestPath: ShortestPathConstants,
+  connectedComponent: ConnectedComponentConstants,
+  pageRank: PageRankConstants,
+  peerPressure: PeerPressureConstants,
+  io: IoOptionsKeys,
+  withOptionsTokens: unit,
+  withOptionsIndexer: unit}
+
+## The named option values accepted by a Gremlin with() modulator
+type WithOptionsValues = union{
+  tokens: unit,
+  none: unit,
+  ids: unit,
+  labels: unit,
+  keys: unit,
+  values: unit,
+  all: unit,
+  list: unit,
+  map: unit}
+
+## The arguments of a Gremlin withSack() step
+type WithSackArgs = record{
+  initialValue: GenericLiteralArgument,
+  biFunction: optional TraversalBiFunctionArgument}

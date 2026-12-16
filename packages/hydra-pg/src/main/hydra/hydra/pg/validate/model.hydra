@@ -1,0 +1,397 @@
+# hydra-syntax: 2
+## Validation functions for property graphs
+module hydra.pg.validate.model
+
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.model
+import hydra.core.validation
+import hydra.pg.error.model
+import hydra.pg.model
+
+## Append a rule-tagged InvalidEdgeError finding to a ValidationResult.
+term appendFindingEdge = λp, acc, finding. optionals.match
+    finding
+    acc
+    (λrp.
+      let ruleName := first rp in
+      let payload := second rp in
+      let errs := ValidationResult/errors acc in
+      let wrns := ValidationResult/warnings acc in
+      ifElse
+        (sets.member ruleName (ValidationProfile/errorRules p))
+        (ifElse
+          (lt (lists.length errs) (ValidationProfile/maxErrors p))
+          ValidationResult{
+            errors = lists.concat2 errs (lists.singleton payload),
+            warnings = wrns}
+          acc)
+        (ifElse
+          (sets.member ruleName (ValidationProfile/warningRules p))
+          (ifElse
+            (lt (lists.length wrns) (ValidationProfile/maxWarnings p))
+            ValidationResult{
+              errors = errs,
+              warnings = lists.concat2
+                  wrns
+                  (lists.singleton payload)}
+            acc)
+          acc))
+
+## Append a rule-tagged InvalidGraphError finding to a ValidationResult.
+term appendFindingGraph = λp, acc, finding. optionals.match
+    finding
+    acc
+    (λrp.
+      let ruleName := first rp in
+      let payload := second rp in
+      let errs := ValidationResult/errors acc in
+      let wrns := ValidationResult/warnings acc in
+      ifElse
+        (sets.member ruleName (ValidationProfile/errorRules p))
+        (ifElse
+          (lt (lists.length errs) (ValidationProfile/maxErrors p))
+          ValidationResult{
+            errors = lists.concat2 errs (lists.singleton payload),
+            warnings = wrns}
+          acc)
+        (ifElse
+          (sets.member ruleName (ValidationProfile/warningRules p))
+          (ifElse
+            (lt (lists.length wrns) (ValidationProfile/maxWarnings p))
+            ValidationResult{
+              errors = errs,
+              warnings = lists.concat2
+                  wrns
+                  (lists.singleton payload)}
+            acc)
+          acc))
+
+## Append a rule-tagged InvalidElementPropertyError finding to a ValidationResult.
+term appendFindingProperty = λp, acc, finding. optionals.match
+    finding
+    acc
+    (λrp.
+      let ruleName := first rp in
+      let payload := second rp in
+      let errs := ValidationResult/errors acc in
+      let wrns := ValidationResult/warnings acc in
+      ifElse
+        (sets.member ruleName (ValidationProfile/errorRules p))
+        (ifElse
+          (lt (lists.length errs) (ValidationProfile/maxErrors p))
+          ValidationResult{
+            errors = lists.concat2
+                errs
+                (lists.singleton payload),
+            warnings = wrns}
+          acc)
+        (ifElse
+          (sets.member ruleName (ValidationProfile/warningRules p))
+          (ifElse
+            (lt (lists.length wrns) (ValidationProfile/maxWarnings p))
+            ValidationResult{
+              errors = errs,
+              warnings = lists.concat2
+                  wrns
+                  (lists.singleton payload)}
+            acc)
+          acc))
+
+## Append a rule-tagged InvalidVertexError finding to a ValidationResult, classifying as error or warning per the profile and respecting maxErrors/maxWarnings bounds.
+term appendFindingVertex = λp, acc, finding. optionals.match
+    finding
+    acc
+    (λrp.
+      let ruleName := first rp in
+      let payload := second rp in
+      let errs := ValidationResult/errors acc in
+      let wrns := ValidationResult/warnings acc in
+      ifElse
+        (sets.member ruleName (ValidationProfile/errorRules p))
+        (ifElse
+          (lt (lists.length errs) (ValidationProfile/maxErrors p))
+          ValidationResult{
+            errors = lists.concat2
+                errs
+                (lists.singleton payload),
+            warnings = wrns}
+          acc)
+        (ifElse
+          (sets.member ruleName (ValidationProfile/warningRules p))
+          (ifElse
+            (lt (lists.length wrns) (ValidationProfile/maxWarnings p))
+            ValidationResult{
+              errors = errs,
+              warnings = lists.concat2
+                  wrns
+                  (lists.singleton payload)}
+            acc)
+          acc))
+
+## The default validation profile for property-graph validation. Every PG rule classified as an error; no warnings; maxErrors=1, maxWarnings=20.
+term defaultPgProfile =
+  ValidationProfile{
+    errorRules = sets.fromList
+        [
+          Name{"hydra.pg.error.model.InvalidVertexError.id"},
+          Name{"hydra.pg.error.model.InvalidVertexError.label"},
+          Name{"hydra.pg.error.model.InvalidVertexError.property"},
+          Name{"hydra.pg.error.model.InvalidEdgeError.id"},
+          Name{"hydra.pg.error.model.InvalidEdgeError.inVertexLabel"},
+          Name{"hydra.pg.error.model.InvalidEdgeError.inVertexNotFound"},
+          Name{"hydra.pg.error.model.InvalidEdgeError.label"},
+          Name{"hydra.pg.error.model.InvalidEdgeError.outVertexLabel"},
+          Name{"hydra.pg.error.model.InvalidEdgeError.outVertexNotFound"},
+          Name{"hydra.pg.error.model.InvalidEdgeError.property"},
+          Name{"hydra.pg.error.model.InvalidPropertyError.invalidValue"},
+          Name{"hydra.pg.error.model.InvalidPropertyError.missingRequired"},
+          Name{"hydra.pg.error.model.InvalidPropertyError.unexpectedKey"}],
+    warningRules = sets.empty,
+    maxErrors = 1:int32,
+    maxWarnings = 20:int32}
+
+## True iff the given rule name appears in the profile's errorRules or warningRules.
+term enabledPg = λp, ruleName. or
+    (sets.member ruleName (ValidationProfile/errorRules p))
+    (sets.member ruleName (ValidationProfile/warningRules p))
+
+## Validate an edge against its EdgeType under the given ValidationProfile, returning a ValidationResult InvalidEdgeError.
+term validateEdge = λp, checkValue, labelForVertexId, typ, el. lists.foldl
+    (λacc, guarded. ifElse
+        (gte
+          (lists.length (ValidationResult/errors acc))
+          (ValidationProfile/maxErrors p))
+        acc
+        (appendFindingEdge p acc guarded))
+    ValidationResult{errors = [], warnings = []}
+    [
+      ifElse
+        (enabledPg p Name{"hydra.pg.error.model.InvalidEdgeError.label"})
+        (optionals.map
+          (λf. (Name{"hydra.pg.error.model.InvalidEdgeError.label"}, f))
+          (let expected := EdgeType/label typ, actual := Edge/label el
+          in ifElse
+            (equal (EdgeLabel/ actual) (EdgeLabel/ expected))
+            none
+            (given InvalidEdgeError{label = NoSuchEdgeLabelError{label = actual}})))
+        none,
+      ifElse
+        (enabledPg p Name{"hydra.pg.error.model.InvalidEdgeError.id"})
+        (optionals.map
+          (λf. (Name{"hydra.pg.error.model.InvalidEdgeError.id"}, f))
+          (optionals.map (λerr. InvalidEdgeError{id = err}) (checkValue (EdgeType/id typ) (Edge/id el))))
+        none,
+      ifElse
+        (enabledPg p Name{"hydra.pg.error.model.InvalidEdgeError.property"})
+        (optionals.map
+          (λf. (Name{"hydra.pg.error.model.InvalidEdgeError.property"}, f))
+          (optionals.map
+            (λerr. InvalidEdgeError{property = err})
+            (lists.head (ValidationResult/errors (validateProperties p checkValue (EdgeType/properties typ) (Edge/properties el))))))
+        none,
+      ifElse
+        (enabledPg p Name{"hydra.pg.error.model.InvalidEdgeError.outVertexNotFound"})
+        (optionals.map
+          (λf. (Name{"hydra.pg.error.model.InvalidEdgeError.outVertexNotFound"}, f))
+          (optionals.match
+            labelForVertexId
+            none
+            (λf. optionals.match (f (Edge/out el)) (given InvalidEdgeError{outVertexNotFound}) (λ`_label`. none))))
+        none,
+      ifElse
+        (enabledPg p Name{"hydra.pg.error.model.InvalidEdgeError.outVertexLabel"})
+        (optionals.map
+          (λf. (Name{"hydra.pg.error.model.InvalidEdgeError.outVertexLabel"}, f))
+          (optionals.match
+            labelForVertexId
+            none
+            (λf. optionals.match
+                (f (Edge/out el))
+                none
+                (λlabel. ifElse
+                    (equal (VertexLabel/ label) (VertexLabel/ (EdgeType/out typ)))
+                    none
+                    (given InvalidEdgeError{
+                      outVertexLabel = WrongVertexLabelError{
+                        expected = EdgeType/out typ,
+                        actual = label}})))))
+        none,
+      ifElse
+        (enabledPg p Name{"hydra.pg.error.model.InvalidEdgeError.inVertexNotFound"})
+        (optionals.map
+          (λf. (Name{"hydra.pg.error.model.InvalidEdgeError.inVertexNotFound"}, f))
+          (optionals.match
+            labelForVertexId
+            none
+            (λf. optionals.match (f (Edge/in el)) (given InvalidEdgeError{inVertexNotFound}) (λ`_label`. none))))
+        none,
+      ifElse
+        (enabledPg p Name{"hydra.pg.error.model.InvalidEdgeError.inVertexLabel"})
+        (optionals.map
+          (λf. (Name{"hydra.pg.error.model.InvalidEdgeError.inVertexLabel"}, f))
+          (optionals.match
+            labelForVertexId
+            none
+            (λf. optionals.match
+                (f (Edge/in el))
+                none
+                (λlabel. ifElse
+                    (equal (VertexLabel/ label) (VertexLabel/ (EdgeType/in typ)))
+                    none
+                    (given InvalidEdgeError{
+                      inVertexLabel = WrongVertexLabelError{
+                        expected = EdgeType/in typ,
+                        actual = label}})))))
+        none]
+
+## Validate a property graph against a GraphSchema under the given ValidationProfile, threading a ValidationResult InvalidGraphError accumulator. Errors hard-stop traversal once maxErrors is reached.
+term validateGraph = λp, acc0, checkValue, schema, graph.
+  let labelForVertexId := given (λi. optionals.map
+        Vertex/label
+        (maps.lookup i (Graph/vertices graph))), vertexFindings := lists.bind
+      (maps.elems (Graph/vertices graph))
+      (λel.
+        let tOpt := maps.lookup
+            (Vertex/label el)
+            (GraphSchema/vertices schema), perVertex := optionals.match
+            tOpt
+            ValidationResult{
+              errors = [InvalidVertexError{label = NoSuchVertexLabelError{label = Vertex/label el}}],
+              warnings = []}
+            (λt. validateVertex p checkValue t el)
+        in lists.map
+          (λve. InvalidGraphError{
+              vertex = InvalidGraphVertexError{
+                id = Vertex/id el,
+                error = ve}})
+          (ValidationResult/errors perVertex)), edgeFindings := lists.bind
+      (maps.elems (Graph/edges graph))
+      (λel.
+        let tOpt := maps.lookup
+            (Edge/label el)
+            (GraphSchema/edges schema), perEdge := optionals.match
+            tOpt
+            ValidationResult{
+              errors = [InvalidEdgeError{label = NoSuchEdgeLabelError{label = Edge/label el}}],
+              warnings = []}
+            (λt. validateEdge
+                p
+                checkValue
+                labelForVertexId
+                t
+                el)
+        in lists.map
+          (λee. InvalidGraphError{
+              edge = InvalidGraphEdgeError{
+                id = Edge/id el,
+                error = ee}})
+          (ValidationResult/errors perEdge)) in
+  let liftedErrs := lists.concat2 vertexFindings edgeFindings, newErrs := lists.take
+      (ValidationProfile/maxErrors p)
+      (lists.concat2
+        (ValidationResult/errors acc0)
+        liftedErrs) in
+  ValidationResult{
+    errors = newErrs,
+    warnings = ValidationResult/warnings acc0}
+
+## Validate a map of properties against a list of PropertyType under the given ValidationProfile, returning a ValidationResult InvalidElementPropertyError.
+term validateProperties = λp, checkValue, types, props.
+  let m := maps.fromList
+      (lists.map
+        (λpt. (PropertyType/key pt, PropertyType/value pt))
+        types), missingChecks := lists.map
+      (λt. ifElse
+          (enabledPg
+            p
+            Name{"hydra.pg.error.model.InvalidPropertyError.missingRequired"})
+          (optionals.map
+            (λf. (Name{"hydra.pg.error.model.InvalidPropertyError.missingRequired"}, f))
+            (ifElse
+              (PropertyType/required t)
+              (optionals.match
+                (maps.lookup (PropertyType/key t) props)
+                (given InvalidElementPropertyError{
+                  key = PropertyType/key t,
+                  error = InvalidPropertyError{
+                    missingRequired = PropertyType/key t}})
+                (λ_. none))
+              none))
+          none)
+      types, valueChecks := lists.bind
+      (maps.toList props)
+      (λkv.
+        let key := first kv, val := second kv
+        in [
+          ifElse
+            (enabledPg p Name{"hydra.pg.error.model.InvalidPropertyError.unexpectedKey"})
+            (optionals.map
+              (λf. (Name{"hydra.pg.error.model.InvalidPropertyError.unexpectedKey"}, f))
+              (optionals.match
+                (maps.lookup key m)
+                (given InvalidElementPropertyError{key = key, error = InvalidPropertyError{unexpectedKey = key}})
+                (λ_. none)))
+            none,
+          ifElse
+            (enabledPg p Name{"hydra.pg.error.model.InvalidPropertyError.invalidValue"})
+            (optionals.map
+              (λf. (Name{"hydra.pg.error.model.InvalidPropertyError.invalidValue"}, f))
+              (optionals.match
+                (maps.lookup key m)
+                none
+                (λtyp. optionals.map
+                    (λerr. InvalidElementPropertyError{key = key, error = InvalidPropertyError{invalidValue = err}})
+                    (checkValue typ val))))
+            none])
+  in lists.foldl
+    (λacc, guarded. ifElse
+        (gte
+          (lists.length (ValidationResult/errors acc))
+          (ValidationProfile/maxErrors p))
+        acc
+        (appendFindingProperty p acc guarded))
+    ValidationResult{errors = [], warnings = []}
+    (lists.concat2 missingChecks valueChecks)
+
+## Validate a vertex against its VertexType under the given ValidationProfile, returning a ValidationResult InvalidVertexError.
+term validateVertex = λp, checkValue, typ, el. lists.foldl
+    (λacc, guarded. ifElse
+        (gte
+          (lists.length (ValidationResult/errors acc))
+          (ValidationProfile/maxErrors p))
+        acc
+        (appendFindingVertex p acc guarded))
+    ValidationResult{errors = [], warnings = []}
+    [
+      ifElse
+        (enabledPg p Name{"hydra.pg.error.model.InvalidVertexError.label"})
+        (optionals.map
+          (λf. (Name{"hydra.pg.error.model.InvalidVertexError.label"}, f))
+          (let expected := VertexType/label typ, actual := Vertex/label el
+          in ifElse
+            (equal (VertexLabel/ actual) (VertexLabel/ expected))
+            none
+            (given InvalidVertexError{label = NoSuchVertexLabelError{label = actual}})))
+        none,
+      ifElse
+        (enabledPg p Name{"hydra.pg.error.model.InvalidVertexError.id"})
+        (optionals.map
+          (λf. (Name{"hydra.pg.error.model.InvalidVertexError.id"}, f))
+          (optionals.map (λerr. InvalidVertexError{id = err}) (checkValue (VertexType/id typ) (Vertex/id el))))
+        none,
+      ifElse
+        (enabledPg p Name{"hydra.pg.error.model.InvalidVertexError.property"})
+        (optionals.map
+          (λf. (Name{"hydra.pg.error.model.InvalidVertexError.property"}, f))
+          (optionals.map
+            (λerr. InvalidVertexError{property = err})
+            (lists.head
+              (ValidationResult/errors (validateProperties p checkValue (VertexType/properties typ) (Vertex/properties el))))))
+        none]

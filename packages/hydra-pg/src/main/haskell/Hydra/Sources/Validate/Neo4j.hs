@@ -35,7 +35,7 @@ module_ :: Module
 module_ = Module {
             moduleName = (ModuleName "hydra.pg.validate.neo4j"),
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> [Neo4jModel.ns, ErrorNeo4j.ns, ModuleName "hydra.core.validation", ModuleName "hydra.core.model"],
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering", ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.model", ModuleName "hydra.core.validation", ModuleName "hydra.pg.error.neo4j", ModuleName "hydra.pg.neo4j.model"],
             moduleMetadata = descriptionMetadata (Just "Validation functions for Neo4j property graphs")}
   where
    definitions = [

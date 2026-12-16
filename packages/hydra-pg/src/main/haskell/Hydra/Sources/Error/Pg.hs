@@ -19,7 +19,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [PgModel.ns],
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.pg.model"],
             moduleMetadata = descriptionMetadata (Just "Error types for property graph validation")}
   where
     definitions = [

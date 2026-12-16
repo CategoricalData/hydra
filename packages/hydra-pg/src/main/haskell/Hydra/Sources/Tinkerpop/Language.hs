@@ -93,7 +93,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Strip.ns] L.++ (TinkerpopFeatures.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.coders", ModuleName "hydra.core.file", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.model", ModuleName "hydra.core.strip", ModuleName "hydra.core.util", ModuleName "hydra.core.variants", ModuleName "hydra.pg.tinkerpop.features"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Language constraints based on TinkerPop Graph.Features")}
   where
     definitions = [

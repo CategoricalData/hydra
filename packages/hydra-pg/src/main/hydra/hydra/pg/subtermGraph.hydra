@@ -1,0 +1,212 @@
+# hydra-syntax: 2
+## The property-graph encoding of a term graph (hydra.core.subterms.TermGraph): a total, lossless map from the already-built, already-classified term-graph view of a typed graph onto hydra.pg's element model. No bespoke term traversal; this module consumes only the TermGraph interface.
+module hydra.pg.subtermGraph
+
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.paths
+import hydra.core.print.model
+import hydra.core.print.paths
+import hydra.pg.model
+
+## Encode a term graph as a property graph: a vertex per non-leaf node, an edge per non-primitive variable reference, printed subterm paths as edge labels/ids and property keys
+term encodeTermGraph = λtg.
+  let roots := TermGraph/roots tg in
+  let rootResults := lists.map
+      (λnt.
+        let name := first nt, node := second nt, emptyPath := SubtermPath{[]}, sub := encodeTermNode name emptyPath node, rootVertex := Vertex{
+          label = VertexLabel{nodeLabel node},
+          id = termNodeIdTerm
+              TermNodeId{
+                root = name,
+                path = emptyPath},
+          properties = first sub}
+        in (lists.concat2 [rootVertex] (first (second sub)), second (second sub)))
+      (maps.toList roots) in
+  let allVertices := lists.concat (lists.map first rootResults) in
+  let allEdges := lists.concat (lists.map second rootResults) in
+  Graph{
+    vertices = maps.fromList (lists.map (λv. (Vertex/id v, v)) allVertices),
+    edges = maps.fromList (lists.map (λe. (Edge/id e, e)) allEdges)}
+
+## Encode one term-graph node into (this node's own properties, descendant vertices, descendant edges)
+term encodeTermNode = λroot, path, node.
+  let nid := TermNodeId{root = root, path = path} in
+  let steps := SubtermPath/ path in
+  let links := TermNode/links node in
+  let childPathFor := λstep. SubtermPath{lists.concat2 steps [step]} in
+  let ownerLabel := nodeLabel node in
+  let keyFor := λstep. PropertyKey{optionals.match
+        (subtermStepIndex step)
+        (erasedStepText step)
+        (λi. strings.concat
+            [erasedStepText step, ":", printInt32 i])} in
+  let edgeLabelFor := λstep. EdgeLabel{strings.concat
+        [ownerLabel, ".", erasedStepText step]} in
+  let edgePropsFor := λstep. optionals.match
+        (subtermStepIndex step)
+        maps.empty
+        (λi. maps.fromList
+            [(PropertyKey{"index"}, Term{literal = Literal{integer = IntegerValue{int32 = i}}})]) in
+  let attrKeyFor := λa. PropertyKey{strings.concat ["@", termAttributeLinkTag a]} in
+  let perLink := lists.map
+      (λlink. case TermLink link {
+          attribute a = (given (attrKeyFor a, termAttributeLinkValue a), ([], [])),
+          subterm sl = let step := SubtermLink/step sl, child := SubtermLink/child sl, childPath := childPathFor step
+            in ifElse
+              (and
+                (isLeafNode child)
+                (optionals.isNone (subtermStepIndex step)))
+              (given (keyFor step, TermNode/term child), ([], []))
+              (let sub := encodeTermNode root childPath child, childEdge := Edge{
+                label = edgeLabelFor step,
+                id = Term{
+                  literal = Literal{
+                    string = strings.concat
+                        [Name/ root, "#", subtermPath childPath]}},
+                out = termNodeIdTerm nid,
+                in = termNodeIdTerm
+                    TermNodeId{
+                      root = root,
+                      path = childPath},
+                properties = edgePropsFor step}, childVertex := Vertex{
+                label = VertexLabel{nodeLabel child},
+                id = termNodeIdTerm
+                    TermNodeId{
+                      root = root,
+                      path = childPath},
+                properties = first sub}
+              in (none, (lists.concat2 [childVertex] (first (second sub)), lists.concat2 [childEdge] (second (second sub))))),
+          reference rl = let step := TermReferenceLink/step rl, target := TermReferenceLink/target rl, edgePath := childPathFor step, edgeKey := subtermPath edgePath, noVertices := [], noEdges := [], noProp := none
+            in optionals.match
+              (termReferenceNodeId target)
+              (optionals.match
+                (termReferencePrimitiveName target)
+                (noProp, (noVertices, noEdges))
+                (λpname. (given (keyFor step, Term{literal = Literal{string = Name/ pname}}), (noVertices, noEdges))))
+              (λtargetId.
+                let edge := Edge{
+                  label = edgeLabelFor step,
+                  id = Term{
+                    literal = Literal{
+                      string = strings.concat
+                          [Name/ root, "#", edgeKey]}},
+                  out = termNodeIdTerm nid,
+                  in = termNodeIdTerm targetId,
+                  properties = edgePropsFor step}
+                in (noProp, (noVertices, [edge])))})
+      links in
+  let ownProps := maps.fromList (optionals.mapOptional first perLink) in
+  let descendants := lists.map second perLink in
+  (ownProps, (lists.concat (lists.map first descendants), lists.concat (lists.map second descendants)))
+
+## The path-erased text of a subterm step: indexes dropped, field and case names kept
+term erasedStepText = λstep. case SubtermStep step {
+    injectField n = Name/ n,
+    listElement _ = "listElement",
+    mapEntry _ = "mapEntry",
+    optionalGiven _ = "optionalElement",
+    recordField n = Name/ n,
+    setElement _ = "setElement",
+    _ = subtermStep step}
+
+## Whether a term consists only of literals, unit and collections thereof
+term isDataLikeTerm = λt.
+  let all := λts. lists.foldl (λacc, x. and acc (isDataLikeTerm x)) true ts
+  in case Term t {
+    annotated at = isDataLikeTerm (AnnotatedTerm/body at),
+    either e = eithers.either (λl. isDataLikeTerm l) (λr. isDataLikeTerm r) e,
+    list els = all els,
+    literal _ = true,
+    map m = all (lists.concat (lists.map (λkv. [first kv, second kv]) (maps.toList m))),
+    optional m = optionals.match m true (λx. isDataLikeTerm x),
+    pair p = all [first p, second p],
+    set s = all (sets.toList s),
+    unit _ = true,
+    _ = false}
+
+## Whether a term-graph node's term is data-like, and so folds into a parent property rather than its own vertex
+term isLeafNode = λnode. isDataLikeTerm (TermNode/term node)
+
+## The vertex label of a term-graph node: its nominal type name if it has one, else its printed type
+term nodeLabel = λnode.
+  let names := optionals.mapOptional
+      (λlink. case TermLink link {
+          attribute a = case TermAttributeLink a {
+              injectTypeName n = given (Name/ n),
+              recordTypeName n = given (Name/ n),
+              wrapTypeName n = given (Name/ n),
+              _ = none},
+          _ = none})
+      (TermNode/links node)
+  in optionals.match (lists.uncons names) (`type` (TermNode/type node)) (λuc. first uc)
+
+## The index of a list-element, set-element or map-entry step; Nothing for every other step
+term subtermStepIndex = λstep. case SubtermStep step {listElement i = given i, mapEntry i = given i, setElement i = given i, _ = none}
+
+## The variant tag of a term attribute link, used to disambiguate same-path attribute keys
+term termAttributeLinkTag = λattr. case TermAttributeLink attr {
+    casesTypeName _ = "casesTypeName",
+    injectTypeName _ = "injectTypeName",
+    lambdaDomainGiven _ = "lambdaDomainGiven",
+    lambdaParameter _ = "lambdaParameter",
+    letBindingTypeSchemeGiven _ = "letBindingTypeSchemeGiven",
+    literal _ = "literal",
+    projectFieldName _ = "projectFieldName",
+    projectTypeName _ = "projectTypeName",
+    recordTypeName _ = "recordTypeName",
+    typeApplicationType _ = "typeApplicationType",
+    typeLambdaParameter _ = "typeLambdaParameter",
+    unwrapTypeName _ = "unwrapTypeName",
+    wrapTypeName _ = "wrapTypeName"}
+
+## Encode a term attribute link's payload as a term
+term termAttributeLinkValue = λattr. case TermAttributeLink attr {
+    casesTypeName n = Term{literal = Literal{string = Name/ n}},
+    injectTypeName n = Term{literal = Literal{string = Name/ n}},
+    lambdaDomainGiven t = Term{literal = Literal{string = `type` t}},
+    lambdaParameter n = Term{literal = Literal{string = Name/ n}},
+    letBindingTypeSchemeGiven p = Term{
+      literal = Literal{
+        string = strings.concat
+            [Name/ (first p), ": ", typeScheme (second p)]}},
+    literal l = Term{literal = l},
+    projectFieldName n = Term{literal = Literal{string = Name/ n}},
+    projectTypeName n = Term{literal = Literal{string = Name/ n}},
+    recordTypeName n = Term{literal = Literal{string = Name/ n}},
+    typeApplicationType t = Term{literal = Literal{string = `type` t}},
+    typeLambdaParameter n = Term{literal = Literal{string = Name/ n}},
+    unwrapTypeName n = Term{literal = Literal{string = Name/ n}},
+    wrapTypeName n = Term{literal = Literal{string = Name/ n}}}
+
+## Encode a TermNodeId as a term: the root binding name, plus '#' and the printed path if non-empty
+term termNodeIdTerm = λnid.
+  let root := TermNodeId/root nid in
+  let path := TermNodeId/path nid in
+  let steps := SubtermPath/ path in
+  Term{
+    literal = Literal{
+      string = ifElse
+          (lists.isEmpty steps)
+          (Name/ root)
+          (strings.concat [Name/ root, "#", subtermPath path])}}
+
+## The binder node id of a lambda- or let-bound variable reference; Nothing for a primitive reference
+term termReferenceNodeId = λref. case TermReference ref {
+    lambda lv = given (LambdaVariableReference/boundByNode lv),
+    let lv = given (LetVariableReference/bindingNode lv),
+    primitive _ = none}
+
+## The primitive's name, for a primitive reference; Nothing otherwise
+term termReferencePrimitiveName = λref. case TermReference ref {
+    lambda _ = none,
+    let _ = none,
+    primitive p = given (PrimitiveReference/name p)}

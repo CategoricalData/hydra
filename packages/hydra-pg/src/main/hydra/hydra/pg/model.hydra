@@ -1,0 +1,176 @@
+# hydra-syntax: 2
+## A typed property graph data model. Property graphs are parameterized a type for property and id values, while property graph schemas are parameterized by a type for property and id types
+module hydra.pg.model
+
+## An edge which is adjacent to a given vertex. Only the other endpoint of the edge is provided.
+type AdjacentEdge v = record{
+
+  ## The label of the edge
+  label: EdgeLabel,
+
+  ## The unique identifier of the edge
+  id: v,
+
+  ## The id of the other vertex adjacent to the edge
+  vertex: v,
+
+  ## A key/value map of edge properties
+  properties: map PropertyKey v}
+
+## The direction of an edge or edge pattern
+type Direction = union{
+  out: unit,
+  in: unit,
+  both: unit,
+  undirected: unit}
+
+## An edge
+type Edge v = record{
+
+  ## The label of the edge
+  label: EdgeLabel,
+
+  ## The unique identifier of the edge
+  id: v,
+
+  ## The id of the out-vertex (tail) of the edge
+  out: v,
+
+  ## The id of the in-vertex (head) of the edge
+  in: v,
+
+  ## A key/value map of edge properties
+  properties: map PropertyKey v}
+
+## The label of an edge
+type EdgeLabel = wrap string
+
+## The type of an edge
+type EdgeType t = record{
+
+  ## The label of any edge of this edge type
+  label: EdgeLabel,
+
+  ## The type of the id of any edge of this edge type
+  id: t,
+
+  ## The label of the out-vertex (tail) of any edge of this edge type
+  out: VertexLabel,
+
+  ## The label of the in-vertex (head) of any edge of this edge type
+  in: VertexLabel,
+
+  ## A list of property types. The types are ordered for the sake of applications in which property order is significant.
+  properties: list (PropertyType t)}
+
+## Either a vertex or an edge
+type Element v = union{
+  vertex: Vertex v,
+  edge: Edge v}
+
+## The kind of an element: vertex or edge
+type ElementKind = union{
+  vertex: unit,
+  edge: unit}
+
+## An element together with its dependencies in some context
+type ElementTree v = record{
+  self: Element v,
+  dependencies: list (ElementTree v)}
+
+## The type of a vertex or edge
+type ElementType t = union{
+  vertex: VertexType t,
+  edge: EdgeType t}
+
+## An element type together with its dependencies in some context
+type ElementTypeTree t = record{
+  self: ElementType t,
+  dependencies: list (ElementTypeTree t)}
+
+## A graph; a self-contained collection of vertices and edges
+type Graph v = record{
+  vertices: map v (Vertex v),
+  edges: map v (Edge v)}
+
+## A graph schema; a vertex and edge types for the vertices and edges of a graph conforming to the schema
+type GraphSchema t = record{
+
+  ## A unique vertex type for each vertex label which may occur in a graph
+  vertices: map VertexLabel (VertexType t),
+
+  ## A unique edge type for each edge label which may occur in a graph
+  edges: map EdgeLabel (EdgeType t)}
+
+## Either a vertex or edge label
+type Label = union{
+  vertex: VertexLabel,
+  edge: EdgeLabel}
+
+## A graph which does not assume that vertex or edge ids are unique. This is useful in mappings because the id specifications for vertices and/or edges may be non-unique.
+type LazyGraph v = record{
+  vertices: list (Vertex v),
+  edges: list (Edge v)}
+
+## A key/value property
+type Property v = record{
+
+  ## They key of the property
+  key: PropertyKey,
+
+  ## The value of the property
+  value: v}
+
+## A property key
+type PropertyKey = wrap string
+
+## The type of a property
+type PropertyType t = record{
+
+  ## A property's key
+  key: PropertyKey,
+
+  ## The type of a property's value
+  value: t,
+
+  ## Whether the property is required; values may be omitted from a property map otherwise
+  required: boolean}
+
+## A vertex
+type Vertex v = record{
+
+  ## The label of the vertex
+  label: VertexLabel,
+
+  ## The unique identifier of the vertex
+  id: v,
+
+  ## A key/value map of vertex properties
+  properties: map PropertyKey v}
+
+## The label of a vertex. The default (null) vertex is represented by the empty string
+type VertexLabel = wrap string
+
+## The type of a vertex
+type VertexType t = record{
+
+  ## The label of any vertex of this vertex type
+  label: VertexLabel,
+
+  ## The type of the id of any vertex of this vertex type
+  id: t,
+
+  ## A list of property types. The types are ordered for the sake of applications in which property order is significant.
+  properties: list (PropertyType t)}
+
+## A vertex together with any outgoing and/or incoming edges; a vertex object
+type VertexWithAdjacentEdges v = record{
+
+  ## The focus vertex
+  vertex: Vertex v,
+
+  ## An adjacency list of edges in which the focus vertex is the head (in-vertex) of the edge
+  ins: list (AdjacentEdge v),
+
+  ## An adjacency list of edges in which the focus vertex is the tail (out-vertex) of the edge
+  outs: list (AdjacentEdge v)}

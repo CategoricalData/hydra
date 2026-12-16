@@ -25,7 +25,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ((ErrorPg.ns:PgModelSource.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.core.lib.strings", ModuleName "hydra.pg.error.model", ModuleName "hydra.pg.model"],
             moduleMetadata = descriptionMetadata (Just "String representations of hydra.pg.error.model types")}
   where
     definitions = [

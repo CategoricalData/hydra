@@ -23,7 +23,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [Core.ns],
+            moduleDependencies = unqualifiedDep <$> [],
             moduleMetadata = descriptionMetadata (Just ("A Gremlin model, based on the Apache TinkerPop Gremlin ANTLR grammar "
       ++ "(version 3.8.1). This is a streamlined model: it preserves the semantics of the grammar "
       ++ "(steps, predicates, arguments, literals) while collapsing pure parser-production artifacts "

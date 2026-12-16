@@ -1,0 +1,10 @@
+# hydra-syntax: 2
+## The test suite for hydra-pg, combining its test groups.
+module hydra.pg.test.testSuite
+
+import hydra.core.testing
+import hydra.pg.test.subtermGraph as subtermGraph
+import hydra.pg.test.subtypeGraph as subtypeGraph
+
+## The group of all hydra-pg tests
+term allTests = TestGroup{name = "pg", subgroups = [subtermGraph.allTests, subtypeGraph.allTests], cases = []}

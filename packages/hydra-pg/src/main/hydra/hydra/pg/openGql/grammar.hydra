@@ -1,0 +1,3275 @@
+# hydra-syntax: 2
+## A GQL model based on the OpenGQL ANTLR grammar, version 15b256b (2024-09-05), available at: https://github.com/opengql/grammar/blob/main/GQL.g4
+module hydra.pg.openGql.grammar
+
+## A GQL abbreviated edge pattern: one of a fixed set of alternatives
+type AbbreviatedEdgePattern = union{
+  leftArrow: unit,
+  tilde: unit,
+  rightArrow: unit,
+  leftArrowTilde: unit,
+  tildeRightArrow: unit,
+  leftMinusRight: unit,
+  minusSign: unit}
+
+## A GQL absolute catalog schema reference: one of several alternative forms
+type AbsoluteCatalogSchemaReference = union{
+  root: unit,
+  directoryAndSchema: AbsoluteDirectoryAndSchema}
+
+## A GQL absolute directory and schema
+type AbsoluteDirectoryAndSchema = record{
+  directoryPath: AbsoluteDirectoryPath,
+  schemaName: SchemaName}
+
+## An optional GQL absolute directory path
+type AbsoluteDirectoryPath = optional SimpleDirectoryPath
+
+## A GQL absolute value expression, equivalent to a value expression
+type AbsoluteValueExpression = ValueExpression
+
+## A GQL addition subtraction numeric value expression
+type AddSubNumericValueExpression = record{
+  left: NumericValueExpression,
+  operator: AddSubtractOperator,
+  right: NumericValueExpression}
+
+## A GQL addition subtract expression
+type AddSubtractExpr = record{
+  left: ValueExpression,
+  operator: AddSubtractOperator,
+  right: ValueExpression}
+
+## A GQL addition subtract operator: one of a fixed set of alternatives
+type AddSubtractOperator = union{
+  add: unit,
+  subtract: unit}
+
+## A GQL aggregate function: one of several alternative forms
+type AggregateFunction = union{
+  countAll: unit,
+  generalSetFunction: GeneralSetFunction,
+  binarySetFunction: BinarySetFunction}
+
+## A GQL aggregating value expression, equivalent to a value expression
+type AggregatingValueExpression = ValueExpression
+
+## A GQL all different predicate
+type AllDifferentPredicate = record{
+  references: (list ElementVariableReference)@{minLength = 1:int32}}
+
+## A GQL all parameters or characteristics
+type AllParametersOrCharacteristics = record{
+  all: boolean,
+  type: ParametersOrCharacteristics}
+
+## A GQL all path search
+type AllPathSearch = record{
+  mode: optional PathMode,
+  orPaths: optional PathOrPaths}
+
+## A GQL all shortest path search
+type AllShortestPathSearch = record{
+  mode: optional PathMode,
+  orPaths: optional PathOrPaths}
+
+## A GQL ambient linear data modifying statement: one of several alternative forms
+type AmbientLinearDataModifyingStatement = union{
+  simple: AmbientLinearDataModifyingStatementBody,
+  nested: NestedDataModifyingProcedureSpecification}
+
+## A GQL ambient linear data modifying statement body
+type AmbientLinearDataModifyingStatementBody = record{
+  simpleAccess: SimpleLinearDataAccessingStatement,
+  primitiveResult: optional PrimitiveResultStatement}
+
+## A GQL ambient linear query statement: one of several alternative forms
+type AmbientLinearQueryStatement = union{
+  simple: AmbientLinearQueryStatementSimpleAndPrimitiveResult,
+  nested: NestedQuerySpecification}
+
+## A GQL ambient linear query statement simple and primitive result
+type AmbientLinearQueryStatementSimpleAndPrimitiveResult = record{
+  simple: optional SimpleLinearQueryStatement,
+  primitiveResult: PrimitiveResultStatement}
+
+## A GQL any path search
+type AnyPathSearch = record{
+  numberOfPaths: optional NumberOfPaths,
+  mode: optional PathMode,
+  orPaths: optional PathOrPaths}
+
+## A GQL any record type
+type AnyRecordType = record{
+  any: boolean,
+  notNull: boolean}
+
+## A GQL any shortest path search
+type AnyShortestPathSearch = record{
+  mode: optional PathMode,
+  orPaths: optional PathOrPaths}
+
+## A GQL approximate numeric literal: one of several alternative forms
+type ApproximateNumericLiteral = union{
+  scientificWithSuffix: string,
+  scientificWithoutSuffix: string,
+  commonWithSuffix: string,
+  integerWithSuffix: string}
+
+## A GQL approximate numeric type: one of several alternative forms
+type ApproximateNumericType = union{
+  float16: Float16Type,
+  float32: Float32Type,
+  float64: Float64Type,
+  float128: Float128Type,
+  float256: Float256Type,
+  floatWithPrecision: FloatTypeWithPrecision,
+  real: RealType,
+  doubleWithPrecision: DoubleTypeWithPrecision}
+
+## A GQL arc type pointing left, equivalent to a edge type filler
+type ArcTypePointingLeft = EdgeTypeFiller
+
+## A GQL arc type pointing right, equivalent to a edge type filler
+type ArcTypePointingRight = EdgeTypeFiller
+
+## A GQL arc type undirected, equivalent to a edge type filler
+type ArcTypeUndirected = EdgeTypeFiller
+
+## A GQL at schema clause, equivalent to a schema reference
+type AtSchemaClause = SchemaReference
+
+## A GQL big int type
+type BigIntType = record{
+  notNull: boolean}
+
+## A GQL big integer type
+type BigIntegerType = record{
+  notNull: boolean}
+
+## A GQL binary exact numeric type: one of several alternative forms
+type BinaryExactNumericType = union{
+  signed: SignedBinaryExactNumericType,
+  unsigned: UnsignedBinaryExactNumericType}
+
+## A GQL binary set function
+type BinarySetFunction = record{
+  functionType: BinarySetFunctionType,
+  dependentValue: DependentValueExpression,
+  independentValue: IndependentValueExpression}
+
+## A GQL binary set function type: one of a fixed set of alternatives
+type BinarySetFunctionType = union{
+  percentileCont: unit,
+  percentileDisc: unit}
+
+## A GQL binary type
+type BinaryType = record{
+  fixedLength: optional FixedLength,
+  notNull: boolean}
+
+## A GQL binding equals value
+type BindingEqualsValue = record{
+  binding: BindingVariable,
+  value: ValueExpression}
+
+## A GQL binding table expression: one of several alternative forms
+type BindingTableExpression = union{
+  nested: NestedBindingTableQuerySpecification,
+  object: ObjectExpressionPrimary,
+  table: BindingTableReference,
+  name: ObjectNameOrBindingVariable}
+
+## A GQL binding table initializer
+type BindingTableInitializer = unit
+
+## A GQL binding table name: one of several alternative forms
+type BindingTableName = union{
+  regularIdentifier: string,
+  delimitedBindingTableName: DelimitedBindingTableName}
+
+## A GQL binding table reference: one of several alternative forms
+type BindingTableReference = union{
+  parentAndTableName: ParentAndTableName,
+  delimitedBindingTableName: DelimitedBindingTableName,
+  parameterSpecification: ReferenceParameterSpecification}
+
+## A GQL binding table reference value type
+type BindingTableReferenceValueType = record{
+  bindingTableType: BindingTableType,
+  notNull: boolean}
+
+## A GQL binding table type
+type BindingTableType = record{
+  binding: boolean,
+  fieldTypes: FieldTypesSpecification}
+
+## A GQL binding table variable definition
+type BindingTableVariableDefinition = record{
+  binding: boolean,
+  variable: BindingVariable,
+  initializer: OptTypedBindingTableInitializer}
+
+## A GQL binding variable
+type BindingVariable = string
+
+## A GQL binding variable definition: one of several alternative forms
+type BindingVariableDefinition = union{
+  graph: GraphVariableDefinition,
+  table: BindingTableVariableDefinition,
+  value: ValueVariableDefinition}
+
+type BindingVariableDefinitionBlock = (list BindingVariableDefinition)@{description = "A list of GQL binding variable definition block elements", minLength = 1:int32}
+
+## A GQL binding variable reference, equivalent to a binding variable
+type BindingVariableReference = BindingVariable
+
+type BindingVariableReferenceList = (list BindingVariableReference)@{description = "A list of GQL binding variable reference list elements", minLength = 1:int32}
+
+## A GQL boolean literal: one of a fixed set of alternatives
+type BooleanLiteral = union{
+  true: unit,
+  false: unit,
+  unknown: unit}
+
+## A GQL boolean type
+type BooleanType = record{
+  notNull: boolean}
+
+## A GQL boolean value expression, equivalent to a value expression
+type BooleanValueExpression = ValueExpression
+
+## A GQL byte length expression, equivalent to a byte string value expression
+type ByteLengthExpression = ByteStringValueExpression
+
+## A GQL byte string literal
+type ByteStringLiteral = string
+
+## A GQL byte string type: one of several alternative forms
+type ByteStringType = union{
+  bytesType: BytesType,
+  binaryType: BinaryType,
+  varbinaryType: VarbinaryType}
+
+## A GQL byte string value expression, equivalent to a value expression
+type ByteStringValueExpression = ValueExpression
+
+## A GQL bytes type
+type BytesType = record{
+  minLength: optional MinLength,
+  maxLength: optional MaxLength,
+  notNull: boolean}
+
+## A GQL call catalog modifying procedure statement, equivalent to a call procedure statement
+type CallCatalogModifyingProcedureStatement = CallProcedureStatement
+
+## A GQL call data modifying procedure statement, equivalent to a call procedure statement
+type CallDataModifyingProcedureStatement = CallProcedureStatement
+
+## A GQL call procedure statement
+type CallProcedureStatement = record{
+  optional: boolean,
+  call: ProcedureCall}
+
+## A GQL call query statement, equivalent to a call procedure statement
+type CallQueryStatement = CallProcedureStatement
+
+## A GQL cardinality argument expression, equivalent to a value expression
+type CardinalityArgumentExpression = ValueExpression
+
+## A GQL cardinality expression: one of several alternative forms
+type CardinalityExpression = union{
+  cardinality: CardinalityArgumentExpression,
+  size: ListValueExpression}
+
+## A GQL case: one of a fixed set of alternatives
+type Case = union{
+  upper: unit,
+  lower: unit}
+
+## A GQL case abbreviation: one of several alternative forms
+type CaseAbbreviation = union{
+  nullIf: NullIfAbbreviation,
+  coalesce: (list ValueExpression)@{minLength = 1:int32}}
+
+## A GQL case expression: one of several alternative forms
+type CaseExpression = union{
+  abbreviation: CaseAbbreviation,
+  specification: CaseSpecification}
+
+## A GQL case operand: one of several alternative forms
+type CaseOperand = union{
+  valueExpression: NonParenthesizedPrimaryValueExpression,
+  elementReference: ElementVariableReference}
+
+## A GQL case specification: one of several alternative forms
+type CaseSpecification = union{
+  simple: SimpleCase,
+  searched: SearchedCase}
+
+## A GQL cast operand: one of several alternative forms
+type CastOperand = union{
+  valueExpression: ValueExpression,
+  nullLiteral: unit}
+
+## A GQL cast specification
+type CastSpecification = record{
+  operand: CastOperand,
+  target: CastTarget}
+
+## A GQL cast target, equivalent to a value type
+type CastTarget = ValueType
+
+## A GQL catalog graph parent and name
+type CatalogGraphParentAndName = record{
+  parentReference: optional CatalogObjectParentReference,
+  graphName: GraphName}
+
+## A GQL catalog graph type parent and name
+type CatalogGraphTypeParentAndName = record{
+  parentReference: optional CatalogObjectParentReference,
+  graphTypeName: GraphTypeName}
+
+## A GQL catalog object parent reference: one of several alternative forms
+type CatalogObjectParentReference = union{
+  schemaAndObjects: SchemaAndObjects,
+  objectsOnly: (list ObjectName)@{minLength = 1:int32}}
+
+## A GQL catalog procedure parent and name
+type CatalogProcedureParentAndName = record{
+  parentReference: optional CatalogObjectParentReference,
+  procedureName: ProcedureName}
+
+## A GQL catalog schema parent and name, equivalent to a absolute directory and schema
+type CatalogSchemaParentAndName = AbsoluteDirectoryAndSchema
+
+## A GQL ceiling function, equivalent to a numeric value expression
+type CeilingFunction = NumericValueExpression
+
+## A GQL char length expression, equivalent to a character string value expression
+type CharLengthExpression = CharacterStringValueExpression
+
+## A GQL char type
+type CharType = record{
+  fixedLength: optional FixedLength,
+  notNull: boolean}
+
+## A GQL character or byte string function: one of several alternative forms
+type CharacterOrByteStringFunction = union{
+  sub: SubCharacterOrByteString,
+  trimSingle: TrimSingleCharacterOrByteString,
+  fold: FoldCharacterString,
+  trimMultiCharacter: TrimMultiCharacterCharacterString,
+  normalize: NormalizeCharacterString}
+
+## A GQL character string literal
+type CharacterStringLiteral = string
+
+## A GQL character string type: one of several alternative forms
+type CharacterStringType = union{
+  stringType: StringType,
+  charType: CharType,
+  varcharType: VarcharType}
+
+## A GQL character string value expression, equivalent to a value expression
+type CharacterStringValueExpression = ValueExpression
+
+## A GQL closed dynamic union type alt1
+type ClosedDynamicUnionTypeAlt1 = record{
+  anyValue: optional boolean,
+  valueTypes: (list ValueType)@{minLength = 1:int32}}
+
+## A GQL closed dynamic union type alt2
+type ClosedDynamicUnionTypeAlt2 = record{
+  valueTypes: (list ValueType)@{minLength = 1:int32}}
+
+## A GQL closed edge reference value type
+type ClosedEdgeReferenceValueType = record{
+  edgeTypeSpec: EdgeTypeSpecification,
+  notNull: boolean}
+
+## A GQL closed graph reference value type
+type ClosedGraphReferenceValueType = record{
+  property: boolean,
+  nestedSpec: NestedGraphTypeSpecification,
+  notNull: boolean}
+
+## A GQL closed node reference value type
+type ClosedNodeReferenceValueType = record{
+  nodeTypeSpec: NodeTypeSpecification,
+  notNull: boolean}
+
+## A GQL commit command
+type CommitCommand = unit
+
+## A GQL common logarithm, equivalent to a numeric value expression
+type CommonLogarithm = NumericValueExpression
+
+## A GQL comp op: one of a fixed set of alternatives
+type CompOp = union{
+  equals: unit,
+  notEquals: unit,
+  lessThan: unit,
+  greaterThan: unit,
+  lessThanOrEquals: unit,
+  greaterThanOrEquals: unit}
+
+## A GQL comparison expression
+type ComparisonExpr = record{
+  valueExpression: ValueExpression,
+  comparison: ComparisonPredicatePart2}
+
+## A GQL comparison predicate part2
+type ComparisonPredicatePart2 = record{
+  compOp: CompOp,
+  valueExpression: ValueExpression}
+
+## A GQL composite query expression: one of several alternative forms
+type CompositeQueryExpression = union{
+  simple: CompositeQueryExpressionConjunction,
+  primary: CompositeQueryPrimary}
+
+## A GQL composite query expression conjunction
+type CompositeQueryExpressionConjunction = record{
+  left: CompositeQueryExpression,
+  conjunction: QueryConjunction,
+  right: CompositeQueryPrimary}
+
+## A GQL composite query primary, equivalent to a linear query statement
+type CompositeQueryPrimary = LinearQueryStatement
+
+## A GQL composite query statement, equivalent to a composite query expression
+type CompositeQueryStatement = CompositeQueryExpression
+
+## A GQL concatenation expression
+type ConcatenationExpr = record{
+  left: ValueExpression,
+  right: ValueExpression}
+
+## A GQL conjunction label expression
+type ConjunctionLabelExpression = record{
+  left: LabelExpression,
+  right: LabelExpression}
+
+## A GQL conjunctive expression
+type ConjunctiveExpr = record{
+  left: ValueExpression,
+  right: ValueExpression}
+
+## A GQL connector pointing right: one of a fixed set of alternatives
+type ConnectorPointingRight = union{
+  to: unit,
+  rightArrow: unit}
+
+## A GQL connector undirected: one of a fixed set of alternatives
+type ConnectorUndirected = union{
+  to: unit,
+  tilde: unit}
+
+## A GQL copy of graph type, equivalent to a graph type reference
+type CopyOfGraphType = GraphTypeReference
+
+## A GQL counted shortest group search
+type CountedShortestGroupSearch = record{
+  numberOfGroups: optional NumberOfGroups,
+  mode: optional PathMode,
+  orPaths: optional PathOrPaths,
+  groups: boolean}
+
+## A GQL counted shortest path search
+type CountedShortestPathSearch = record{
+  numberOfPaths: NumberOfPaths,
+  mode: optional PathMode,
+  orPaths: optional PathOrPaths}
+
+## A GQL create graph option: one of several alternative forms
+type CreateGraphOption = union{
+  graphIfNotExists: boolean,
+  orReplace: unit}
+
+## A GQL create graph statement
+type CreateGraphStatement = record{
+  createOption: CreateGraphOption,
+  parentAndName: CatalogGraphParentAndName,
+  type: GraphTypeOption,
+  source: optional GraphSource}
+
+## A GQL create graph type option: one of several alternative forms
+type CreateGraphTypeOption = union{
+  typeIfNotExists: boolean,
+  orReplace: unit}
+
+## A GQL create graph type statement
+type CreateGraphTypeStatement = record{
+  createOption: CreateGraphTypeOption,
+  parentAndName: CatalogGraphTypeParentAndName,
+  source: GraphTypeSource}
+
+## A GQL create schema statement
+type CreateSchemaStatement = record{
+  ifNotExists: boolean,
+  parentAndName: CatalogSchemaParentAndName}
+
+## A GQL current graph: one of a fixed set of alternatives
+type CurrentGraph = union{
+  graph: unit,
+  propertyGraph: unit}
+
+## A GQL date function: one of several alternative forms
+type DateFunction = union{
+  currentDate: unit,
+  dateWithParams: optional DateFunctionParameters}
+
+## A GQL date function parameters: one of several alternative forms
+type DateFunctionParameters = union{
+  dateString: DateString,
+  recordConstructor: RecordConstructor}
+
+## A GQL date literal, equivalent to a date string
+type DateLiteral = DateString
+
+## A GQL date string, equivalent to a character string literal
+type DateString = CharacterStringLiteral
+
+## A GQL date type
+type DateType = record{
+  notNull: boolean}
+
+## A GQL datetime function: one of several alternative forms
+type DatetimeFunction = union{
+  currentTimestamp: unit,
+  zonedDatetimeWithParams: optional DatetimeFunctionParameters}
+
+## A GQL datetime function parameters: one of several alternative forms
+type DatetimeFunctionParameters = union{
+  datetimeString: DatetimeString,
+  recordConstructor: RecordConstructor}
+
+## A GQL datetime literal, equivalent to a datetime string
+type DatetimeLiteral = DatetimeString
+
+## A GQL datetime string, equivalent to a character string literal
+type DatetimeString = CharacterStringLiteral
+
+## A GQL datetime subtraction
+type DatetimeSubtraction = record{
+  parameters: DatetimeSubtractionParameters,
+  temporalDurationQualifier: optional TemporalDurationQualifier}
+
+## A GQL datetime subtraction parameters
+type DatetimeSubtractionParameters = record{
+  expression1: DatetimeValueExpression1,
+  expression2: DatetimeValueExpression2}
+
+## A GQL datetime type: one of several alternative forms
+type DatetimeType = union{
+  zonedDatetime: ZonedDatetimeType,
+  timestampWithTimeZone: TimestampWithTimeZoneType}
+
+## A GQL datetime value expression, equivalent to a value expression
+type DatetimeValueExpression = ValueExpression
+
+## A GQL datetime value expression1, equivalent to a datetime value expression
+type DatetimeValueExpression1 = DatetimeValueExpression
+
+## A GQL datetime value expression2, equivalent to a datetime value expression
+type DatetimeValueExpression2 = DatetimeValueExpression
+
+## A GQL datetime value function: one of several alternative forms
+type DatetimeValueFunction = union{
+  dateFunction: DateFunction,
+  timeFunction: TimeFunction,
+  datetimeFunction: DatetimeFunction,
+  localtimeFunction: LocaltimeFunction,
+  localdatetimeFunction: LocaldatetimeFunction}
+
+## An optional GQL decimal exact numeric type
+type DecimalExactNumericType = optional PrecisionAndScale
+
+## A GQL delete item, equivalent to a value expression
+type DeleteItem = ValueExpression
+
+type DeleteItemList = (list DeleteItem)@{description = "A list of GQL delete item list elements", minLength = 1:int32}
+
+## A GQL delete statement
+type DeleteStatement = record{
+  detach: optional DetachOption,
+  items: DeleteItemList}
+
+## A GQL delimited binding table name
+type DelimitedBindingTableName = string
+
+## A GQL delimited graph name
+type DelimitedGraphName = string
+
+## A GQL dependent value expression
+type DependentValueExpression = record{
+  setQuantifier: optional SetQuantifier,
+  numericValue: NumericValueExpression}
+
+## A GQL destination node type alias
+type DestinationNodeTypeAlias = string
+
+## A GQL destination node type reference: one of several alternative forms
+type DestinationNodeTypeReference = union{
+  alias: DestinationNodeTypeAlias,
+  filler: optional NodeTypeFiller}
+
+## A GQL destination predicate
+type DestinationPredicate = record{
+  nodeReference: NodeReference,
+  not: boolean,
+  destinationOf: EdgeReference}
+
+## A GQL detach option: one of a fixed set of alternatives
+type DetachOption = union{
+  detach: unit,
+  noDetach: unit}
+
+## A GQL different edges match mode, equivalent to a edge bindings or edges
+type DifferentEdgesMatchMode = EdgeBindingsOrEdges
+
+## A GQL directed predicate
+type DirectedPredicate = record{
+  elementVariableReference: ElementVariableReference,
+  directedPart: DirectedPredicatePart2}
+
+## A GQL directed predicate part2
+type DirectedPredicatePart2 = record{
+  not: boolean}
+
+## A GQL directory name
+type DirectoryName = string
+
+## A GQL disjunction label expression
+type DisjunctionLabelExpression = record{
+  left: LabelExpression,
+  right: LabelExpression}
+
+## A GQL disjunctive expression
+type DisjunctiveExpr = record{
+  left: ValueExpression,
+  operator: DisjunctiveOperator,
+  right: ValueExpression}
+
+## A GQL disjunctive operator: one of a fixed set of alternatives
+type DisjunctiveOperator = union{
+  or: unit,
+  xor: unit}
+
+## A GQL double type with precision
+type DoubleTypeWithPrecision = record{
+  precision: boolean,
+  notNull: boolean}
+
+## A GQL drop graph statement
+type DropGraphStatement = record{
+  ifExists: boolean,
+  parentAndName: CatalogGraphParentAndName}
+
+## A GQL drop graph type statement
+type DropGraphTypeStatement = record{
+  ifExists: boolean,
+  parentAndName: CatalogGraphTypeParentAndName}
+
+## A GQL drop schema statement
+type DropSchemaStatement = record{
+  ifExists: boolean,
+  parentAndName: CatalogSchemaParentAndName}
+
+## A GQL duration function, equivalent to a duration function parameters
+type DurationFunction = DurationFunctionParameters
+
+## A GQL duration function parameters: one of several alternative forms
+type DurationFunctionParameters = union{
+  durationString: DurationString,
+  recordConstructor: RecordConstructor}
+
+## A GQL duration literal, equivalent to a duration string
+type DurationLiteral = DurationString
+
+## A GQL duration string, equivalent to a character string literal
+type DurationString = CharacterStringLiteral
+
+## A GQL duration value expression, equivalent to a value expression
+type DurationValueExpression = ValueExpression
+
+## A GQL duration value function: one of several alternative forms
+type DurationValueFunction = union{
+  durationFunction: DurationFunction,
+  absoluteValue: AbsoluteValueExpression}
+
+## A GQL dynamic parameter specification, equivalent to a parameter name
+type DynamicParameterSpecification = ParameterName
+
+## A GQL dynamic property value type
+type DynamicPropertyValueType = record{
+  any: optional boolean,
+  property: unit,
+  value: unit,
+  notNull: boolean}
+
+## A GQL edge bindings or edges: one of several alternative forms
+type EdgeBindingsOrEdges = union{
+  edgeBindings: boolean,
+  edges: unit}
+
+## A GQL edge key label set with content
+type EdgeKeyLabelSetWithContent = record{
+  keyLabelSet: EdgeTypeKeyLabelSet,
+  impliedContent: optional EdgeTypeImpliedContent}
+
+## A GQL edge kind: one of a fixed set of alternatives
+type EdgeKind = union{
+  directed: unit,
+  undirected: unit}
+
+## A GQL edge kind and synonym
+type EdgeKindAndSynonym = record{
+  kind: optional EdgeKind,
+  synonym: EdgeSynonym,
+  typeName: optional EdgeTypeName}
+
+## A GQL edge label set with properties
+type EdgeLabelSetWithProperties = record{
+  labelSet: EdgeTypeLabelSet,
+  propertyTypes: EdgeTypePropertyTypes}
+
+## A GQL edge pattern: one of several alternative forms
+type EdgePattern = union{
+  fullEdge: FullEdgePattern,
+  abbreviatedEdge: AbbreviatedEdgePattern}
+
+## A GQL edge reference, equivalent to a element variable reference
+type EdgeReference = ElementVariableReference
+
+## A GQL edge reference value expression, equivalent to a primary value expression
+type EdgeReferenceValueExpression = PrimaryValueExpression
+
+## A GQL edge reference value type: one of several alternative forms
+type EdgeReferenceValueType = union{
+  open: OpenEdgeReferenceValueType,
+  closed: ClosedEdgeReferenceValueType}
+
+## A GQL edge synonym: one of a fixed set of alternatives
+type EdgeSynonym = union{
+  edge: unit,
+  relationship: unit}
+
+## A GQL edge type filler: one of several alternative forms
+type EdgeTypeFiller = union{
+  keyLabelSetWithContent: EdgeKeyLabelSetWithContent,
+  impliedContent: EdgeTypeImpliedContent}
+
+## A GQL edge type implied content: one of several alternative forms
+type EdgeTypeImpliedContent = union{
+  labelSet: EdgeTypeLabelSet,
+  propertyTypes: EdgeTypePropertyTypes,
+  labelSetWithProperties: EdgeLabelSetWithProperties}
+
+## An optional GQL edge type key label set
+type EdgeTypeKeyLabelSet = optional LabelSetPhrase
+
+## A GQL edge type label set, equivalent to a label set phrase
+type EdgeTypeLabelSet = LabelSetPhrase
+
+## A GQL edge type name
+type EdgeTypeName = string
+
+## A GQL edge type name with filler
+type EdgeTypeNameWithFiller = record{
+  typeName: EdgeTypeName,
+  filler: optional EdgeTypeFiller}
+
+## A GQL edge type pattern
+type EdgeTypePattern = record{
+  kindAndSynonym: optional EdgeKindAndSynonym,
+  patternType: EdgeTypePatternType}
+
+## A GQL edge type pattern directed: one of several alternative forms
+type EdgeTypePatternDirected = union{
+  pointingRight: EdgeTypePatternPointingRight,
+  pointingLeft: EdgeTypePatternPointingLeft}
+
+## A GQL edge type pattern pointing left
+type EdgeTypePatternPointingLeft = record{
+  destination: DestinationNodeTypeReference,
+  arc: ArcTypePointingLeft,
+  source: SourceNodeTypeReference}
+
+## A GQL edge type pattern pointing right
+type EdgeTypePatternPointingRight = record{
+  source: SourceNodeTypeReference,
+  arc: ArcTypePointingRight,
+  destination: DestinationNodeTypeReference}
+
+## A GQL edge type pattern type: one of several alternative forms
+type EdgeTypePatternType = union{
+  directed: EdgeTypePatternDirected,
+  undirected: EdgeTypePatternUndirected}
+
+## A GQL edge type pattern undirected
+type EdgeTypePatternUndirected = record{
+  source: SourceNodeTypeReference,
+  arc: ArcTypeUndirected,
+  destination: DestinationNodeTypeReference}
+
+## A GQL edge type phrase
+type EdgeTypePhrase = record{
+  kind: EdgeKind,
+  synonym: EdgeSynonym,
+  typeNameAndFiller: EdgeTypePhraseFiller,
+  endpointPair: EndpointPairPhrase}
+
+## A GQL edge type phrase filler: one of several alternative forms
+type EdgeTypePhraseFiller = union{
+  typeNameWithFiller: EdgeTypeNameWithFiller,
+  fillerOnly: EdgeTypeFiller}
+
+## A GQL edge type property types, equivalent to a property types specification
+type EdgeTypePropertyTypes = PropertyTypesSpecification
+
+## A GQL edge type specification: one of several alternative forms
+type EdgeTypeSpecification = union{
+  pattern: EdgeTypePattern,
+  phrase: EdgeTypePhrase}
+
+## A GQL edges synonym: one of a fixed set of alternatives
+type EdgesSynonym = union{
+  edges: unit,
+  relationships: unit}
+
+## A GQL element bindings or elements: one of several alternative forms
+type ElementBindingsOrElements = union{
+  elementBindings: boolean,
+  elements: unit}
+
+## A GQL element id function, equivalent to a element variable reference
+type ElementIdFunction = ElementVariableReference
+
+## A GQL element pattern: one of several alternative forms
+type ElementPattern = union{
+  node: NodePattern,
+  edge: EdgePattern}
+
+## A GQL element pattern filler
+type ElementPatternFiller = record{
+  variableDeclaration: optional ElementVariableDeclaration,
+  isLabelExpression: optional IsLabelExpression,
+  predicate: optional ElementPatternPredicate}
+
+## A GQL element pattern predicate: one of several alternative forms
+type ElementPatternPredicate = union{
+  whereClause: ElementPatternWhereClause,
+  propertySpecification: ElementPropertySpecification}
+
+## A GQL element pattern where clause, equivalent to a search condition
+type ElementPatternWhereClause = SearchCondition
+
+## A GQL element property specification, equivalent to a property key value pair list
+type ElementPropertySpecification = PropertyKeyValuePairList
+
+type ElementTypeList = (list ElementTypeSpecification)@{description = "A list of GQL element type list elements", minLength = 1:int32}
+
+## A GQL element type specification: one of several alternative forms
+type ElementTypeSpecification = union{
+  nodeType: NodeTypeSpecification,
+  edgeType: EdgeTypeSpecification}
+
+## A GQL element variable, equivalent to a binding variable
+type ElementVariable = BindingVariable
+
+## A GQL element variable declaration
+type ElementVariableDeclaration = record{
+  temp: optional boolean,
+  variable: ElementVariable}
+
+## A GQL element variable reference, equivalent to a binding variable reference
+type ElementVariableReference = BindingVariableReference
+
+## A GQL elements function, equivalent to a path value expression
+type ElementsFunction = PathValueExpression
+
+## A GQL else clause, equivalent to a result
+type ElseClause = Result
+
+## A GQL empty type
+type EmptyType = unit
+
+## A GQL end transaction command: one of several alternative forms
+type EndTransactionCommand = union{
+  rollback: RollbackCommand,
+  commit: CommitCommand}
+
+## A GQL endpoint pair: one of several alternative forms
+type EndpointPair = union{
+  directedPair: EndpointPairDirected,
+  undirectedPair: EndpointPairUndirected}
+
+## A GQL endpoint pair directed: one of several alternative forms
+type EndpointPairDirected = union{
+  pointingRight: EndpointPairPointingRight,
+  pointingLeft: EndpointPairPointingLeft}
+
+## A GQL endpoint pair phrase, equivalent to a endpoint pair
+type EndpointPairPhrase = EndpointPair
+
+## A GQL endpoint pair pointing left
+type EndpointPairPointingLeft = record{
+  destinationAlias: DestinationNodeTypeAlias,
+  sourceAlias: SourceNodeTypeAlias}
+
+## A GQL endpoint pair pointing right
+type EndpointPairPointingRight = record{
+  sourceAlias: SourceNodeTypeAlias,
+  connector: ConnectorPointingRight,
+  destinationAlias: DestinationNodeTypeAlias}
+
+## A GQL endpoint pair undirected
+type EndpointPairUndirected = record{
+  sourceAlias: SourceNodeTypeAlias,
+  connector: ConnectorUndirected,
+  destinationAlias: DestinationNodeTypeAlias}
+
+## A GQL exact numeric literal: one of several alternative forms
+type ExactNumericLiteral = union{
+  scientificWithSuffix: string,
+  commonWithSuffix: string,
+  commonWithoutSuffix: string,
+  integerWithSuffix: string,
+  unsignedInteger: UnsignedInteger}
+
+## A GQL exact numeric type: one of several alternative forms
+type ExactNumericType = union{
+  binary: BinaryExactNumericType,
+  decimal: DecimalExactNumericType}
+
+## A GQL exists predicate: one of several alternative forms
+type ExistsPredicate = union{
+  graphPatternBrace: GraphPattern,
+  graphPatternParen: GraphPattern,
+  matchBlockBrace: MatchStatementBlock,
+  matchBlockParen: MatchStatementBlock,
+  nestedQuery: NestedQuerySpecification}
+
+## A GQL exponential function, equivalent to a numeric value expression
+type ExponentialFunction = NumericValueExpression
+
+## A GQL field
+type Field = record{
+  name: FieldName,
+  value: ValueExpression}
+
+type FieldList = (list Field)@{description = "A list of GQL field list elements", minLength = 1:int32}
+
+## A GQL field name
+type FieldName = string
+
+## A GQL field type
+type FieldType = record{
+  fieldName: FieldName,
+  typed: optional Typed,
+  valueType: ValueType}
+
+type FieldTypeList = (list FieldType)@{description = "A list of GQL field type list elements", minLength = 1:int32}
+
+## An optional GQL field types specification
+type FieldTypesSpecification = optional FieldTypeList
+
+## An optional GQL fields specification
+type FieldsSpecification = optional FieldList
+
+## A GQL filter statement: one of several alternative forms
+type FilterStatement = union{
+  whereClause: WhereClause,
+  searchCondition: SearchCondition}
+
+## A GQL fixed length, equivalent to a unsigned integer
+type FixedLength = UnsignedInteger
+
+## A GQL fixed quantifier, equivalent to a unsigned integer
+type FixedQuantifier = UnsignedInteger
+
+## A GQL float128 type
+type Float128Type = record{
+  notNull: boolean}
+
+## A GQL float16 type
+type Float16Type = record{
+  notNull: boolean}
+
+## A GQL float256 type
+type Float256Type = record{
+  notNull: boolean}
+
+## A GQL float32 type
+type Float32Type = record{
+  notNull: boolean}
+
+## A GQL float64 type
+type Float64Type = record{
+  notNull: boolean}
+
+## A GQL float type with precision
+type FloatTypeWithPrecision = record{
+  precisionAndScale: optional PrecisionAndScale,
+  notNull: boolean}
+
+## A GQL floor function, equivalent to a numeric value expression
+type FloorFunction = NumericValueExpression
+
+## A GQL focused linear data modifying statement: one of several alternative forms
+type FocusedLinearDataModifyingStatement = union{
+  simple: FocusedLinearDataModifyingStatementBody,
+  nested: FocusedNestedDataModifyingProcedureSpecification}
+
+## A GQL focused linear data modifying statement body
+type FocusedLinearDataModifyingStatementBody = record{
+  useGraph: UseGraphClause,
+  simpleAccess: SimpleLinearDataAccessingStatement,
+  primitiveResult: optional PrimitiveResultStatement}
+
+## A GQL focused linear query and primitive result statement part
+type FocusedLinearQueryAndPrimitiveResultStatementPart = record{
+  useGraph: UseGraphClause,
+  simple: SimpleLinearQueryStatement,
+  primitiveResult: PrimitiveResultStatement}
+
+## A GQL focused linear query statement: one of several alternative forms
+type FocusedLinearQueryStatement = union{
+  parts: FocusedLinearQueryStatementPartsAndResult,
+  primitive: FocusedPrimitiveResultStatement,
+  nested: FocusedNestedQuerySpecification,
+  select: SelectStatement}
+
+## A GQL focused linear query statement part
+type FocusedLinearQueryStatementPart = record{
+  useGraph: UseGraphClause,
+  simple: SimpleLinearQueryStatement}
+
+## A GQL focused linear query statement parts and result
+type FocusedLinearQueryStatementPartsAndResult = record{
+  parts: list FocusedLinearQueryStatementPart,
+  result: FocusedLinearQueryAndPrimitiveResultStatementPart}
+
+## A GQL focused nested data modifying procedure specification
+type FocusedNestedDataModifyingProcedureSpecification = record{
+  useGraph: UseGraphClause,
+  nestedSpec: NestedDataModifyingProcedureSpecification}
+
+## A GQL focused nested query specification
+type FocusedNestedQuerySpecification = record{
+  useGraph: UseGraphClause,
+  nested: NestedQuerySpecification}
+
+## A GQL focused primitive result statement
+type FocusedPrimitiveResultStatement = record{
+  useGraph: UseGraphClause,
+  primitiveResult: PrimitiveResultStatement}
+
+## A GQL fold character string
+type FoldCharacterString = record{
+  case: Case,
+  valueExpression: ValueExpression}
+
+## A GQL for item
+type ForItem = record{
+  alias: ForItemAlias,
+  source: ForItemSource}
+
+## A GQL for item alias, equivalent to a binding variable
+type ForItemAlias = BindingVariable
+
+## A GQL for item source, equivalent to a value expression
+type ForItemSource = ValueExpression
+
+## A GQL for ordinality or offset
+type ForOrdinalityOrOffset = record{
+  type: OrdinalityOrOffsetType,
+  variable: BindingVariable}
+
+## A GQL for statement
+type ForStatement = record{
+  item: ForItem,
+  ordinalityOrOffset: optional ForOrdinalityOrOffset}
+
+## A GQL full edge any direction, equivalent to a element pattern filler
+type FullEdgeAnyDirection = ElementPatternFiller
+
+## A GQL full edge left or right, equivalent to a element pattern filler
+type FullEdgeLeftOrRight = ElementPatternFiller
+
+## A GQL full edge left or undirected, equivalent to a element pattern filler
+type FullEdgeLeftOrUndirected = ElementPatternFiller
+
+## A GQL full edge pattern: one of several alternative forms
+type FullEdgePattern = union{
+  pointingLeft: FullEdgePointingLeft,
+  undirected: FullEdgeUndirected,
+  pointingRight: FullEdgePointingRight,
+  leftOrUndirected: FullEdgeLeftOrUndirected,
+  undirectedOrRight: FullEdgeUndirectedOrRight,
+  leftOrRight: FullEdgeLeftOrRight,
+  anyDirection: FullEdgeAnyDirection}
+
+## A GQL full edge pointing left, equivalent to a element pattern filler
+type FullEdgePointingLeft = ElementPatternFiller
+
+## A GQL full edge pointing right, equivalent to a element pattern filler
+type FullEdgePointingRight = ElementPatternFiller
+
+## A GQL full edge undirected, equivalent to a element pattern filler
+type FullEdgeUndirected = ElementPatternFiller
+
+## A GQL full edge undirected or right, equivalent to a element pattern filler
+type FullEdgeUndirectedOrRight = ElementPatternFiller
+
+## A GQL general literal: one of several alternative forms
+type GeneralLiteral = union{
+  boolean: BooleanLiteral,
+  characterString: CharacterStringLiteral,
+  byteString: ByteStringLiteral,
+  temporal: TemporalLiteral,
+  duration: DurationLiteral,
+  nullLiteral: NullLiteral,
+  list: ListLiteral,
+  record: RecordLiteral}
+
+## A GQL general logarithm argument, equivalent to a numeric value expression
+type GeneralLogarithmArgument = NumericValueExpression
+
+## A GQL general logarithm base, equivalent to a numeric value expression
+type GeneralLogarithmBase = NumericValueExpression
+
+## A GQL general logarithm function
+type GeneralLogarithmFunction = record{
+  base: GeneralLogarithmBase,
+  argument: GeneralLogarithmArgument}
+
+## A GQL general quantifier
+type GeneralQuantifier = record{
+  lowerBound: optional LowerBound,
+  upperBound: optional UpperBound}
+
+## A GQL general set function
+type GeneralSetFunction = record{
+  functionType: GeneralSetFunctionType,
+  setQuantifier: optional SetQuantifier,
+  valueExpression: ValueExpression}
+
+## A GQL general set function type: one of a fixed set of alternatives
+type GeneralSetFunctionType = union{
+  avg: unit,
+  count: unit,
+  max: unit,
+  min: unit,
+  sum: unit,
+  collectList: unit,
+  stddevSamp: unit,
+  stddevPop: unit}
+
+## A GQL general value specification: one of several alternative forms
+type GeneralValueSpecification = union{
+  dynamicParameterSpecification: DynamicParameterSpecification,
+  sessionUser: unit}
+
+## A GQL gql program
+type GqlProgram = record{
+  activity: optional ProgramActivity,
+  close: optional SessionCloseCommand}
+
+## A GQL graph and nested query specification
+type GraphAndNestedQuerySpecification = record{
+  graphExpression: GraphExpression,
+  nested: NestedQuerySpecification}
+
+## A GQL graph expression: one of several alternative forms
+type GraphExpression = union{
+  object: ObjectExpressionPrimary,
+  reference: GraphReference,
+  name: ObjectNameOrBindingVariable,
+  current: CurrentGraph}
+
+## A GQL graph initializer
+type GraphInitializer = unit
+
+## A GQL graph name
+type GraphName = string
+
+## A GQL graph pattern
+type GraphPattern = record{
+  matchMode: optional MatchMode,
+  pathPatterns: PathPatternList,
+  keepClause: optional KeepClause,
+  whereClause: optional GraphPatternWhereClause}
+
+## A GQL graph pattern binding table
+type GraphPatternBindingTable = record{
+  pattern: GraphPattern,
+  yieldClause: optional GraphPatternYieldClause}
+
+## A GQL graph pattern quantifier: one of several alternative forms
+type GraphPatternQuantifier = union{
+  asterisk: unit,
+  plusSign: unit,
+  fixed: FixedQuantifier,
+  general: GeneralQuantifier}
+
+## A GQL graph pattern where clause, equivalent to a search condition
+type GraphPatternWhereClause = SearchCondition
+
+## A GQL graph pattern yield clause, equivalent to a graph pattern yield item list
+type GraphPatternYieldClause = GraphPatternYieldItemList
+
+## A GQL graph pattern yield item, equivalent to a binding variable reference
+type GraphPatternYieldItem = BindingVariableReference
+
+## A GQL graph pattern yield item list: one of several alternative forms
+type GraphPatternYieldItemList = union{
+  items: (list GraphPatternYieldItem)@{minLength = 1:int32},
+  noBindings: unit}
+
+## A GQL graph reference: one of several alternative forms
+type GraphReference = union{
+  parentAndGraphName: ParentAndGraphName,
+  delimitedGraphName: DelimitedGraphName,
+  homeGraph: HomeGraph,
+  parameterSpecification: ReferenceParameterSpecification}
+
+## A GQL graph reference value type: one of several alternative forms
+type GraphReferenceValueType = union{
+  open: OpenGraphReferenceValueType,
+  closed: ClosedGraphReferenceValueType}
+
+## A GQL graph source, equivalent to a graph expression
+type GraphSource = GraphExpression
+
+## A GQL graph type like graph, equivalent to a graph expression
+type GraphTypeLikeGraph = GraphExpression
+
+## A GQL graph type name
+type GraphTypeName = string
+
+## A GQL graph type option: one of several alternative forms
+type GraphTypeOption = union{
+  openGraphType: OpenGraphType,
+  ofGraphType: OfGraphType}
+
+## A GQL graph type reference: one of several alternative forms
+type GraphTypeReference = union{
+  parentAndTypeName: CatalogGraphTypeParentAndName,
+  parameterSpecification: ReferenceParameterSpecification}
+
+## A GQL graph type source: one of several alternative forms
+type GraphTypeSource = union{
+  copyOf: CopyOfGraphType,
+  likeGraph: GraphTypeLikeGraph,
+  nestedSpecification: NestedGraphTypeSpecification}
+
+## A GQL graph type specification body, equivalent to a element type list
+type GraphTypeSpecificationBody = ElementTypeList
+
+## A GQL graph variable definition
+type GraphVariableDefinition = record{
+  variable: BindingVariable,
+  initializer: OptTypedGraphInitializer}
+
+## A GQL group by clause, equivalent to a grouping element list
+type GroupByClause = GroupingElementList
+
+## A GQL grouping element, equivalent to a binding variable reference
+type GroupingElement = BindingVariableReference
+
+## A GQL grouping element list: one of several alternative forms
+type GroupingElementList = union{
+  elements: (list GroupingElement)@{minLength = 1:int32},
+  emptySet: unit}
+
+## A GQL having clause, equivalent to a search condition
+type HavingClause = SearchCondition
+
+## A GQL home graph: one of a fixed set of alternatives
+type HomeGraph = union{
+  homePropertyGraph: unit,
+  homeGraph: unit}
+
+## A GQL identifier
+type Identifier = string
+
+## A GQL immaterial value type: one of several alternative forms
+type ImmaterialValueType = union{
+  nullType: NullType,
+  emptyType: EmptyType}
+
+## A GQL implies: one of a fixed set of alternatives
+type Implies = union{
+  rightDoubleArrow: unit,
+  implies: unit}
+
+## A GQL independent value expression, equivalent to a numeric value expression
+type IndependentValueExpression = NumericValueExpression
+
+## A GQL inline procedure call
+type InlineProcedureCall = record{
+  scope: optional VariableScopeClause,
+  nested: NestedProcedureSpecification}
+
+## A GQL insert edge and node
+type InsertEdgeAndNode = record{
+  edge: InsertEdgePattern,
+  node: InsertNodePattern}
+
+## A GQL insert edge pattern: one of several alternative forms
+type InsertEdgePattern = union{
+  pointingLeft: InsertEdgePointingLeft,
+  pointingRight: InsertEdgePointingRight,
+  undirected: InsertEdgeUndirected}
+
+## An optional GQL insert edge pointing left
+type InsertEdgePointingLeft = optional InsertElementPatternFiller
+
+## An optional GQL insert edge pointing right
+type InsertEdgePointingRight = optional InsertElementPatternFiller
+
+## An optional GQL insert edge undirected
+type InsertEdgeUndirected = optional InsertElementPatternFiller
+
+## A GQL insert element pattern filler
+type InsertElementPatternFiller = record{
+  variableDeclaration: optional ElementVariableDeclaration,
+  labelAndProperties: optional LabelAndPropertySetSpecification}
+
+## A GQL insert graph pattern, equivalent to a insert path pattern list
+type InsertGraphPattern = InsertPathPatternList
+
+## An optional GQL insert node pattern
+type InsertNodePattern = optional InsertElementPatternFiller
+
+## A GQL insert path pattern
+type InsertPathPattern = record{
+  startNode: InsertNodePattern,
+  edgesAndNodes: list InsertEdgeAndNode}
+
+type InsertPathPatternList = (list InsertPathPattern)@{description = "A list of GQL insert path pattern list elements", minLength = 1:int32}
+
+## A GQL insert statement, equivalent to a insert graph pattern
+type InsertStatement = InsertGraphPattern
+
+## A GQL int128 type
+type Int128Type = record{
+  notNull: boolean}
+
+## A GQL int16 type
+type Int16Type = record{
+  notNull: boolean}
+
+## A GQL int256 type
+type Int256Type = record{
+  notNull: boolean}
+
+## A GQL int32 type
+type Int32Type = record{
+  notNull: boolean}
+
+## A GQL int64 type
+type Int64Type = record{
+  notNull: boolean}
+
+## A GQL int8 type
+type Int8Type = record{
+  notNull: boolean}
+
+## A GQL int with precision
+type IntWithPrecision = record{
+  precision: optional Precision,
+  notNull: boolean}
+
+## A GQL integer128 type
+type Integer128Type = record{
+  notNull: boolean}
+
+## A GQL integer16 type
+type Integer16Type = record{
+  notNull: boolean}
+
+## A GQL integer256 type
+type Integer256Type = record{
+  notNull: boolean}
+
+## A GQL integer32 type
+type Integer32Type = record{
+  notNull: boolean}
+
+## A GQL integer64 type
+type Integer64Type = record{
+  notNull: boolean}
+
+## A GQL integer8 type
+type Integer8Type = record{
+  notNull: boolean}
+
+## A GQL integer with precision
+type IntegerWithPrecision = record{
+  precision: optional Precision,
+  notNull: boolean}
+
+## A GQL is label expression
+type IsLabelExpression = record{
+  isOrColon: IsOrColon,
+  label: LabelExpression}
+
+## A GQL is labeled or colon: one of several alternative forms
+type IsLabeledOrColon = union{
+  not: boolean,
+  colon: unit}
+
+## A GQL is not expression
+type IsNotExpr = record{
+  valueExpression: ValueExpression,
+  not: boolean,
+  truthValue: TruthValue}
+
+## A GQL is or colon: one of a fixed set of alternatives
+type IsOrColon = union{
+  is: unit,
+  colon: unit}
+
+## A GQL is or colon with labels
+type IsOrColonWithLabels = record{
+  isOrColon: IsOrColon,
+  labels: LabelSetSpecification}
+
+## A GQL keep clause, equivalent to a path pattern prefix
+type KeepClause = PathPatternPrefix
+
+## A GQL label and property set specification
+type LabelAndPropertySetSpecification = record{
+  isOrColon: optional IsOrColon,
+  labelSet: optional LabelSetSpecification,
+  propertySpecification: optional ElementPropertySpecification}
+
+## A GQL label expression: one of several alternative forms
+type LabelExpression = union{
+  negation: LabelExpression,
+  conjunction: ConjunctionLabelExpression,
+  disjunction: DisjunctionLabelExpression,
+  name: LabelName,
+  wildcard: unit,
+  parenthesized: LabelExpression}
+
+## A GQL label name
+type LabelName = string
+
+## A GQL label set phrase: one of several alternative forms
+type LabelSetPhrase = union{
+  singleLabel: LabelName,
+  multipleLabels: LabelSetSpecification,
+  isOrColonWithLabels: IsOrColonWithLabels}
+
+type LabelSetSpecification = (list LabelName)@{description = "A list of GQL label set specification elements", minLength = 1:int32}
+
+## A GQL labeled predicate
+type LabeledPredicate = record{
+  elementVariableReference: ElementVariableReference,
+  labeledPart: LabeledPredicatePart2}
+
+## A GQL labeled predicate part2
+type LabeledPredicatePart2 = record{
+  isLabeledOrColon: IsLabeledOrColon,
+  labelExpression: LabelExpression}
+
+## A GQL length expression: one of several alternative forms
+type LengthExpression = union{
+  char: CharLengthExpression,
+  byte: ByteLengthExpression,
+  path: PathLengthExpression}
+
+## A GQL let statement, equivalent to a let variable definition list
+type LetStatement = LetVariableDefinitionList
+
+## A GQL let value expression
+type LetValueExpression = record{
+  letVariables: LetVariableDefinitionList,
+  valueExpression: ValueExpression}
+
+## A GQL let variable definition: one of several alternative forms
+type LetVariableDefinition = union{
+  valueVariable: ValueVariableDefinition,
+  bindingEqualsValue: BindingEqualsValue}
+
+type LetVariableDefinitionList = (list LetVariableDefinition)@{description = "A list of GQL let variable definition list elements", minLength = 1:int32}
+
+## A GQL limit clause, equivalent to a non negative integer specification
+type LimitClause = NonNegativeIntegerSpecification
+
+type LinearCatalogModifyingStatement = (list SimpleCatalogModifyingStatement)@{description = "A list of GQL linear catalog modifying statement elements", minLength = 1:int32}
+
+## A GQL linear data modifying statement: one of several alternative forms
+type LinearDataModifyingStatement = union{
+  focused: FocusedLinearDataModifyingStatement,
+  ambient: AmbientLinearDataModifyingStatement}
+
+## A GQL linear query statement: one of several alternative forms
+type LinearQueryStatement = union{
+  focused: FocusedLinearQueryStatement,
+  ambient: AmbientLinearQueryStatement}
+
+## A GQL list element, equivalent to a value expression
+type ListElement = ValueExpression
+
+type ListElementList = (list ListElement)@{description = "A list of GQL list element list elements", minLength = 1:int32}
+
+## A GQL list literal, equivalent to a list value constructor by enumeration
+type ListLiteral = ListValueConstructorByEnumeration
+
+## A GQL list value constructor, equivalent to a list value constructor by enumeration
+type ListValueConstructor = ListValueConstructorByEnumeration
+
+## A GQL list value constructor by enumeration
+type ListValueConstructorByEnumeration = record{
+  listValueTypeName: optional ListValueTypeName,
+  elements: optional ListElementList}
+
+## A GQL list value expression, equivalent to a value expression
+type ListValueExpression = ValueExpression
+
+## A GQL list value function: one of several alternative forms
+type ListValueFunction = union{
+  trim: TrimListFunction,
+  elements: ElementsFunction}
+
+## A GQL list value type alt1
+type ListValueTypeAlt1 = record{
+  typeName: ListValueTypeName,
+  valueType: ValueType,
+  maxLength: optional MaxLength,
+  notNull: boolean}
+
+## A GQL list value type alt2
+type ListValueTypeAlt2 = record{
+  valueType: ValueType,
+  typeName: ListValueTypeName,
+  maxLength: optional MaxLength,
+  notNull: boolean}
+
+## A GQL list value type alt3
+type ListValueTypeAlt3 = record{
+  typeName: ListValueTypeName,
+  maxLength: optional MaxLength,
+  notNull: boolean}
+
+## A GQL list value type name
+type ListValueTypeName = record{
+  group: boolean,
+  synonym: ListValueTypeNameSynonym}
+
+## A GQL list value type name synonym: one of a fixed set of alternatives
+type ListValueTypeNameSynonym = union{
+  list: unit,
+  array: unit}
+
+## A GQL local datetime type
+type LocalDatetimeType = record{
+  notNull: boolean}
+
+## A GQL local datetime type choice: one of several alternative forms
+type LocalDatetimeTypeChoice = union{
+  localDatetime: LocalDatetimeType,
+  timestampWithoutTimeZone: TimestampWithoutTimeZoneType}
+
+## A GQL local node type alias
+type LocalNodeTypeAlias = string
+
+## A GQL local time type
+type LocalTimeType = record{
+  notNull: boolean}
+
+## A GQL local time type choice: one of several alternative forms
+type LocalTimeTypeChoice = union{
+  localTime: LocalTimeType,
+  timeWithoutTimeZone: TimeWithoutTimeZoneType}
+
+## A GQL localdatetime function: one of several alternative forms
+type LocaldatetimeFunction = union{
+  localTimestamp: unit,
+  localDatetimeWithParams: optional DatetimeFunctionParameters}
+
+## An optional GQL localtime function
+type LocaltimeFunction = optional TimeFunctionParameters
+
+## A GQL lower bound, equivalent to a unsigned integer
+type LowerBound = UnsignedInteger
+
+## A GQL match mode: one of several alternative forms
+type MatchMode = union{
+  repeatableElements: RepeatableElementsMatchMode,
+  differentEdges: DifferentEdgesMatchMode}
+
+## A GQL match statement: one of several alternative forms
+type MatchStatement = union{
+  simple: SimpleMatchStatement,
+  optional: OptionalMatchStatement}
+
+type MatchStatementBlock = (list MatchStatement)@{description = "A list of GQL match statement block elements", minLength = 1:int32}
+
+## A GQL max length, equivalent to a unsigned integer
+type MaxLength = UnsignedInteger
+
+## A GQL min length, equivalent to a unsigned integer
+type MinLength = UnsignedInteger
+
+## A GQL modulus expression
+type ModulusExpression = record{
+  dividend: NumericValueExpressionDividend,
+  divisor: NumericValueExpressionDivisor}
+
+## A GQL mul div numeric value expression
+type MulDivNumericValueExpression = record{
+  left: NumericValueExpression,
+  operator: MultDivOperator,
+  right: NumericValueExpression}
+
+## A GQL mult div expression
+type MultDivExpr = record{
+  left: ValueExpression,
+  operator: MultDivOperator,
+  right: ValueExpression}
+
+## A GQL mult div operator: one of a fixed set of alternatives
+type MultDivOperator = union{
+  multiply: unit,
+  divide: unit}
+
+## A GQL named procedure call
+type NamedProcedureCall = record{
+  reference: ProcedureReference,
+  arguments: optional ProcedureArgumentList,
+  yield: optional YieldClause}
+
+## A GQL natural logarithm, equivalent to a numeric value expression
+type NaturalLogarithm = NumericValueExpression
+
+## A GQL nested binding table query specification
+type NestedBindingTableQuerySpecification = unit
+
+## A GQL nested data modifying procedure specification, equivalent to a procedure body
+type NestedDataModifyingProcedureSpecification = ProcedureBody
+
+## A GQL nested graph type specification, equivalent to a graph type specification body
+type NestedGraphTypeSpecification = GraphTypeSpecificationBody
+
+## A GQL nested procedure specification, equivalent to a procedure specification
+type NestedProcedureSpecification = ProcedureSpecification
+
+## A GQL nested query specification, equivalent to a procedure body
+type NestedQuerySpecification = ProcedureBody
+
+## A GQL next statement
+type NextStatement = record{
+  yieldClause: optional YieldClause,
+  statement: Statement}
+
+## A GQL node key label set with content
+type NodeKeyLabelSetWithContent = record{
+  keyLabelSet: NodeTypeKeyLabelSet,
+  impliedContent: optional NodeTypeImpliedContent}
+
+## A GQL node label set with properties
+type NodeLabelSetWithProperties = record{
+  labelSet: NodeTypeLabelSet,
+  propertyTypes: NodeTypePropertyTypes}
+
+## A GQL node pattern, equivalent to a element pattern filler
+type NodePattern = ElementPatternFiller
+
+## A GQL node reference, equivalent to a element variable reference
+type NodeReference = ElementVariableReference
+
+## A GQL node reference value expression, equivalent to a primary value expression
+type NodeReferenceValueExpression = PrimaryValueExpression
+
+## A GQL node reference value type: one of several alternative forms
+type NodeReferenceValueType = union{
+  open: OpenNodeReferenceValueType,
+  closed: ClosedNodeReferenceValueType}
+
+## A GQL node synonym: one of a fixed set of alternatives
+type NodeSynonym = union{
+  node: unit,
+  vertex: unit}
+
+## A GQL node synonym and type name
+type NodeSynonymAndTypeName = record{
+  nodeSynonym: NodeSynonym,
+  typeName: optional NodeTypeName}
+
+## A GQL node type filler: one of several alternative forms
+type NodeTypeFiller = union{
+  keyLabelSet: NodeKeyLabelSetWithContent,
+  impliedContent: NodeTypeImpliedContent}
+
+## A GQL node type implied content: one of several alternative forms
+type NodeTypeImpliedContent = union{
+  labelSet: NodeTypeLabelSet,
+  propertyTypes: NodeTypePropertyTypes,
+  labelSetWithProperties: NodeLabelSetWithProperties}
+
+## An optional GQL node type key label set
+type NodeTypeKeyLabelSet = optional LabelSetPhrase
+
+## A GQL node type label set, equivalent to a label set phrase
+type NodeTypeLabelSet = LabelSetPhrase
+
+## A GQL node type name
+type NodeTypeName = string
+
+## A GQL node type name with filler
+type NodeTypeNameWithFiller = record{
+  typeName: NodeTypeName,
+  filler: optional NodeTypeFiller}
+
+## A GQL node type pattern
+type NodeTypePattern = record{
+  synonymAndTypeName: optional NodeSynonymAndTypeName,
+  alias: optional LocalNodeTypeAlias,
+  filler: optional NodeTypeFiller}
+
+## A GQL node type phrase
+type NodeTypePhrase = record{
+  synonym: NodeSynonym,
+  typePhraseFiller: NodeTypePhraseFiller,
+  alias: optional LocalNodeTypeAlias}
+
+## A GQL node type phrase filler: one of several alternative forms
+type NodeTypePhraseFiller = union{
+  typeName: NodeTypeNameWithFiller,
+  fillerOnly: NodeTypeFiller}
+
+## A GQL node type property types, equivalent to a property types specification
+type NodeTypePropertyTypes = PropertyTypesSpecification
+
+## A GQL node type specification: one of several alternative forms
+type NodeTypeSpecification = union{
+  pattern: NodeTypePattern,
+  phrase: NodeTypePhrase}
+
+## A GQL non negative integer specification: one of several alternative forms
+type NonNegativeIntegerSpecification = union{
+  unsignedInteger: UnsignedInteger,
+  dynamicParameterSpecification: DynamicParameterSpecification}
+
+## A GQL non parenthesized primary value expression: one of several alternative forms
+type NonParenthesizedPrimaryValueExpression = union{
+  special: NonParenthesizedPrimaryValueExpressionSpecialCase,
+  bindingVariable: BindingVariableReference}
+
+## A GQL non parenthesized primary value expression special case: one of several alternative forms
+type NonParenthesizedPrimaryValueExpressionSpecialCase = union{
+  aggregateFunction: AggregateFunction,
+  unsignedValueSpecification: UnsignedValueSpecification,
+  pathValueConstructor: PathValueConstructor,
+  propertyReference: PropertyReference,
+  valueQueryExpression: ValueQueryExpression,
+  caseExpression: CaseExpression,
+  castSpecification: CastSpecification,
+  elementIdFunction: ElementIdFunction,
+  letValueExpression: LetValueExpression}
+
+## A GQL normal form: one of a fixed set of alternatives
+type NormalForm = union{
+  nfc: unit,
+  nfd: unit,
+  nfkc: unit,
+  nfkd: unit}
+
+## A GQL normalize character string
+type NormalizeCharacterString = record{
+  valueExpression: ValueExpression,
+  normalForm: optional NormalForm}
+
+## A GQL normalized predicate expression
+type NormalizedPredicateExpr = record{
+  valueExpression: ValueExpression,
+  normalizedPredicate: NormalizedPredicatePart2}
+
+## A GQL normalized predicate part2
+type NormalizedPredicatePart2 = record{
+  not: boolean,
+  normalForm: optional NormalForm}
+
+## A GQL not expression, equivalent to a value expression
+type NotExpr = ValueExpression
+
+## A GQL not null
+type NotNull = unit
+
+## A GQL null if abbreviation
+type NullIfAbbreviation = record{
+  first: ValueExpression,
+  second: ValueExpression}
+
+## A GQL null literal
+type NullLiteral = unit
+
+## A GQL null ordering: one of a fixed set of alternatives
+type NullOrdering = union{
+  nullsFirst: unit,
+  nullsLast: unit}
+
+## A GQL null predicate
+type NullPredicate = record{
+  valueExpression: PrimaryValueExpression,
+  nullPart: NullPredicatePart2}
+
+## A GQL null predicate part2
+type NullPredicatePart2 = record{
+  not: boolean}
+
+## A GQL null type
+type NullType = unit
+
+## A GQL number of groups, equivalent to a non negative integer specification
+type NumberOfGroups = NonNegativeIntegerSpecification
+
+## A GQL number of paths, equivalent to a non negative integer specification
+type NumberOfPaths = NonNegativeIntegerSpecification
+
+## A GQL numeric type: one of several alternative forms
+type NumericType = union{
+  exact: ExactNumericType,
+  approximate: ApproximateNumericType}
+
+## A GQL numeric value expression: one of several alternative forms
+type NumericValueExpression = union{
+  signed: SignedNumericValueExpression,
+  multiplicationOrDivision: MulDivNumericValueExpression,
+  additionOrSubtraction: AddSubNumericValueExpression,
+  primary: PrimaryValueExpression,
+  function: NumericValueFunction}
+
+## A GQL numeric value expression base, equivalent to a numeric value expression
+type NumericValueExpressionBase = NumericValueExpression
+
+## A GQL numeric value expression dividend, equivalent to a numeric value expression
+type NumericValueExpressionDividend = NumericValueExpression
+
+## A GQL numeric value expression divisor, equivalent to a numeric value expression
+type NumericValueExpressionDivisor = NumericValueExpression
+
+## A GQL numeric value expression exponent, equivalent to a numeric value expression
+type NumericValueExpressionExponent = NumericValueExpression
+
+## A GQL numeric value function: one of several alternative forms
+type NumericValueFunction = union{
+  length: LengthExpression,
+  cardinality: CardinalityExpression,
+  absoluteValue: AbsoluteValueExpression,
+  modulus: ModulusExpression,
+  trigonometric: TrigonometricFunction,
+  logarithm: GeneralLogarithmFunction,
+  commonLogarithm: CommonLogarithm,
+  naturalLogarithm: NaturalLogarithm,
+  exponential: ExponentialFunction,
+  power: PowerFunction,
+  squareRoot: SquareRoot,
+  floor: FloorFunction,
+  ceiling: CeilingFunction}
+
+## A GQL object expression primary: one of several alternative forms
+type ObjectExpressionPrimary = union{
+  variable: PrimaryValueExpression,
+  parenthesized: ParenthesizedValueExpression,
+  nonParenthesized: NonParenthesizedPrimaryValueExpressionSpecialCase}
+
+## A GQL object name
+type ObjectName = string
+
+## A GQL object name or binding variable
+type ObjectNameOrBindingVariable = string
+
+## A GQL of graph type: one of several alternative forms
+type OfGraphType = union{
+  likeGraph: GraphTypeLikeGraph,
+  reference: TypedGraphTypeReference,
+  nested: TypedNestedGraphTypeSpecification}
+
+## A GQL offset and optional limit
+type OffsetAndOptionalLimit = record{
+  offset: OffsetClause,
+  limit: optional LimitClause}
+
+## A GQL offset clause
+type OffsetClause = record{
+  synonym: OffsetSynonym,
+  value: NonNegativeIntegerSpecification}
+
+## A GQL offset synonym: one of a fixed set of alternatives
+type OffsetSynonym = union{
+  offset: unit,
+  skipReservedWord: unit}
+
+## A GQL open dynamic union type
+type OpenDynamicUnionType = record{
+  value: boolean,
+  notNull: boolean}
+
+## A GQL open edge reference value type
+type OpenEdgeReferenceValueType = record{
+  any: boolean,
+  edgeSynonym: EdgeSynonym,
+  notNull: boolean}
+
+## A GQL open graph reference value type
+type OpenGraphReferenceValueType = record{
+  any: optional boolean,
+  property: boolean,
+  notNull: boolean}
+
+## A GQL open graph type
+type OpenGraphType = record{
+  typed: optional Typed,
+  graph: boolean}
+
+## A GQL open node reference value type
+type OpenNodeReferenceValueType = record{
+  any: boolean,
+  nodeSynonym: NodeSynonym,
+  notNull: boolean}
+
+## A GQL opt typed binding table initializer
+type OptTypedBindingTableInitializer = record{
+  type: optional TypedBindingTableReferenceValueType,
+  initializer: BindingTableInitializer}
+
+## A GQL opt typed graph initializer
+type OptTypedGraphInitializer = record{
+  type: optional TypedGraphReferenceValueType,
+  initializer: GraphInitializer}
+
+## A GQL opt typed value initializer
+type OptTypedValueInitializer = record{
+  type: optional TypedValueType,
+  initializer: ValueInitializer}
+
+## A GQL optional match statement, equivalent to a optional operand
+type OptionalMatchStatement = OptionalOperand
+
+## A GQL optional operand: one of several alternative forms
+type OptionalOperand = union{
+  simple: SimpleMatchStatement,
+  braceBlock: MatchStatementBlock,
+  parenBlock: MatchStatementBlock}
+
+## A GQL order by and optional offset and limit
+type OrderByAndOptionalOffsetAndLimit = record{
+  orderBy: OrderByClause,
+  offset: optional OffsetClause,
+  limit: optional LimitClause}
+
+## A GQL order by and page statement: one of several alternative forms
+type OrderByAndPageStatement = union{
+  orderByAndOptionalOffsetAndLimit: OrderByAndOptionalOffsetAndLimit,
+  offsetAndOptionalLimit: OffsetAndOptionalLimit,
+  limitOnly: LimitClause}
+
+## A GQL order by clause, equivalent to a sort specification list
+type OrderByClause = SortSpecificationList
+
+## A GQL ordering specification: one of a fixed set of alternatives
+type OrderingSpecification = union{
+  ascending: unit,
+  descending: unit}
+
+## A GQL ordinality or offset type: one of a fixed set of alternatives
+type OrdinalityOrOffsetType = union{
+  ordinality: unit,
+  offset: unit}
+
+## A GQL parameter name
+type ParameterName = string
+
+## A GQL parameter session specification
+type ParameterSessionSpecification = record{
+  parameter: boolean,
+  sessionParameterSpecification: SessionParameterSpecification}
+
+## A GQL parameters or characteristics: one of a fixed set of alternatives
+type ParametersOrCharacteristics = union{
+  parameters: unit,
+  characteristics: unit}
+
+## A GQL parent and graph name
+type ParentAndGraphName = record{
+  parentReference: CatalogObjectParentReference,
+  graphName: GraphName}
+
+## A GQL parent and table name
+type ParentAndTableName = record{
+  parentReference: CatalogObjectParentReference,
+  tableName: BindingTableName}
+
+## A GQL parenthesized path pattern expression
+type ParenthesizedPathPatternExpression = record{
+  subpathDeclaration: optional SubpathVariableDeclaration,
+  pathMode: optional PathModePrefix,
+  expression: PathPatternExpression,
+  whereClause: optional ParenthesizedPathPatternWhereClause}
+
+## A GQL parenthesized path pattern where clause, equivalent to a search condition
+type ParenthesizedPathPatternWhereClause = SearchCondition
+
+## A GQL parenthesized value expression, equivalent to a value expression
+type ParenthesizedValueExpression = ValueExpression
+
+## A GQL path element list
+type PathElementList = record{
+  start: PathElementListStart,
+  steps: list PathElementListStep}
+
+## A GQL path element list start, equivalent to a node reference value expression
+type PathElementListStart = NodeReferenceValueExpression
+
+## A GQL path element list step
+type PathElementListStep = record{
+  edgeReference: EdgeReferenceValueExpression,
+  nodeReference: NodeReferenceValueExpression}
+
+## A GQL path factor: one of several alternative forms
+type PathFactor = union{
+  primary: PathPrimary,
+  quantifiedPrimary: QuantifiedPathPrimary,
+  questionedPrimary: QuestionedPathPrimary}
+
+## A GQL path length expression, equivalent to a path value expression
+type PathLengthExpression = PathValueExpression
+
+## A GQL path mode: one of a fixed set of alternatives
+type PathMode = union{
+  walk: unit,
+  trail: unit,
+  simple: unit,
+  acyclic: unit}
+
+## A GQL path mode prefix
+type PathModePrefix = record{
+  mode: PathMode,
+  orPaths: optional PathOrPaths}
+
+## A GQL path or paths: one of a fixed set of alternatives
+type PathOrPaths = union{
+  path: unit,
+  paths: unit}
+
+## A GQL path pattern
+type PathPattern = record{
+  variableDeclaration: optional PathVariableDeclaration,
+  prefix: optional PathPatternPrefix,
+  expression: PathPatternExpression}
+
+## A GQL path pattern expression: one of several alternative forms
+type PathPatternExpression = union{
+  term: PathTerm,
+  multisetAlternation: (list PathTerm)@{minLength = 1:int32},
+  patternUnion: (list PathTerm)@{minLength = 1:int32}}
+
+type PathPatternList = (list PathPattern)@{description = "A list of GQL path pattern list elements", minLength = 1:int32}
+
+## A GQL path pattern prefix: one of several alternative forms
+type PathPatternPrefix = union{
+  modePrefix: PathModePrefix,
+  searchPrefix: PathSearchPrefix}
+
+## A GQL path primary: one of several alternative forms
+type PathPrimary = union{
+  elementPattern: ElementPattern,
+  parenthesizedExpression: ParenthesizedPathPatternExpression,
+  simplifiedExpression: SimplifiedPathPatternExpression}
+
+## A GQL path search prefix: one of several alternative forms
+type PathSearchPrefix = union{
+  all: AllPathSearch,
+  any: AnyPathSearch,
+  shortest: ShortestPathSearch}
+
+type PathTerm = (list PathFactor)@{description = "A list of GQL path term elements", minLength = 1:int32}
+
+## A GQL path value constructor, equivalent to a path value constructor by enumeration
+type PathValueConstructor = PathValueConstructorByEnumeration
+
+## A GQL path value constructor by enumeration, equivalent to a path element list
+type PathValueConstructorByEnumeration = PathElementList
+
+## A GQL path value expression, equivalent to a value expression
+type PathValueExpression = ValueExpression
+
+## A GQL path value type
+type PathValueType = record{
+  notNull: boolean}
+
+## A GQL path variable, equivalent to a binding variable
+type PathVariable = BindingVariable
+
+## A GQL path variable declaration, equivalent to a path variable
+type PathVariableDeclaration = PathVariable
+
+## A GQL path variable reference, equivalent to a binding variable reference
+type PathVariableReference = BindingVariableReference
+
+## A GQL power function
+type PowerFunction = record{
+  base: NumericValueExpressionBase,
+  exponent: NumericValueExpressionExponent}
+
+## A GQL precision, equivalent to a unsigned decimal integer
+type Precision = UnsignedDecimalInteger
+
+## A GQL precision and scale
+type PrecisionAndScale = record{
+  precision: Precision,
+  scale: optional Scale,
+  notNull: boolean}
+
+## A GQL predefined schema reference: one of a fixed set of alternatives
+type PredefinedSchemaReference = union{
+  homeSchema: unit,
+  currentSchema: unit,
+  period: unit}
+
+## A GQL predefined type: one of several alternative forms
+type PredefinedType = union{
+  booleanType: BooleanType,
+  characterStringType: CharacterStringType,
+  byteStringType: ByteStringType,
+  numericType: NumericType,
+  temporalType: TemporalType,
+  referenceValueType: ReferenceValueType,
+  immaterialValueType: ImmaterialValueType}
+
+## A GQL predicate: one of several alternative forms
+type Predicate = union{
+  existsPredicate: ExistsPredicate,
+  nullPredicate: NullPredicate,
+  valueTypePredicate: ValueTypePredicate,
+  directedPredicate: DirectedPredicate,
+  labeledPredicate: LabeledPredicate,
+  sourceDestinationPredicate: SourceDestinationPredicate,
+  allDifferentPredicate: AllDifferentPredicate,
+  samePredicate: SamePredicate,
+  propertyExistsPredicate: PropertyExistsPredicate}
+
+## A GQL primary value expression: one of several alternative forms
+type PrimaryValueExpression = union{
+  parenthesized: ParenthesizedValueExpression,
+  aggregateFunction: AggregateFunction,
+  unsignedValueSpecification: UnsignedValueSpecification,
+  pathValueConstructor: PathValueConstructor,
+  propertyReference: PropertyReference,
+  valueQueryExpression: ValueQueryExpression,
+  caseExpression: CaseExpression,
+  castSpecification: CastSpecification,
+  elementIdFunction: ElementIdFunction,
+  letValueExpression: LetValueExpression,
+  bindingVariableReference: BindingVariableReference}
+
+## A GQL primitive catalog modifying statement: one of several alternative forms
+type PrimitiveCatalogModifyingStatement = union{
+  createSchema: CreateSchemaStatement,
+  dropSchema: DropSchemaStatement,
+  createGraph: CreateGraphStatement,
+  dropGraph: DropGraphStatement,
+  createGraphType: CreateGraphTypeStatement,
+  dropGraphType: DropGraphTypeStatement}
+
+## A GQL primitive data modifying statement: one of several alternative forms
+type PrimitiveDataModifyingStatement = union{
+  insert: InsertStatement,
+  set: SetStatement,
+  remove: RemoveStatement,
+  delete: DeleteStatement}
+
+## A GQL primitive query statement: one of several alternative forms
+type PrimitiveQueryStatement = union{
+  match: MatchStatement,
+  let: LetStatement,
+  for: ForStatement,
+  filter: FilterStatement,
+  orderByAndPage: OrderByAndPageStatement}
+
+## A GQL primitive result statement: one of several alternative forms
+type PrimitiveResultStatement = union{
+  returnAndOptionalOrderBy: ReturnAndOptionalOrderByAndPage,
+  finish: unit}
+
+## A GQL procedure and maybe end
+type ProcedureAndMaybeEnd = record{
+  procedure: ProcedureSpecification,
+  end: optional EndTransactionCommand}
+
+## A GQL procedure argument, equivalent to a value expression
+type ProcedureArgument = ValueExpression
+
+type ProcedureArgumentList = (list ProcedureArgument)@{description = "A list of GQL procedure argument list elements", minLength = 1:int32}
+
+## A GQL procedure body
+type ProcedureBody = record{
+  atSchema: optional AtSchemaClause,
+  bindings: optional BindingVariableDefinitionBlock,
+  statements: StatementBlock}
+
+## A GQL procedure call: one of several alternative forms
+type ProcedureCall = union{
+  inline: InlineProcedureCall,
+  named: NamedProcedureCall}
+
+## A GQL procedure name
+type ProcedureName = string
+
+## A GQL procedure reference: one of several alternative forms
+type ProcedureReference = union{
+  parentAndProcedureName: CatalogProcedureParentAndName,
+  parameterSpecification: ReferenceParameterSpecification}
+
+## A GQL procedure specification, equivalent to a procedure body
+type ProcedureSpecification = ProcedureBody
+
+## A GQL program activity: one of several alternative forms
+type ProgramActivity = union{
+  session: SessionActivity,
+  transaction: TransactionActivity}
+
+## A GQL property exists predicate
+type PropertyExistsPredicate = record{
+  elementVariableReference: ElementVariableReference,
+  propertyName: PropertyName}
+
+## A GQL property key value pair
+type PropertyKeyValuePair = record{
+  name: PropertyName,
+  value: ValueExpression}
+
+type PropertyKeyValuePairList = (list PropertyKeyValuePair)@{description = "A list of GQL property key value pair list elements", minLength = 1:int32}
+
+## A GQL property name
+type PropertyName = string
+
+## A GQL property reference
+type PropertyReference = record{
+  valueExpression: PrimaryValueExpression,
+  propertyName: PropertyName}
+
+## A GQL property type
+type PropertyType = record{
+  name: PropertyName,
+  typed: optional Typed,
+  valueType: PropertyValueType}
+
+type PropertyTypeList = (list PropertyType)@{description = "A list of GQL property type list elements", minLength = 1:int32}
+
+## An optional GQL property types specification
+type PropertyTypesSpecification = optional PropertyTypeList
+
+## A GQL property value type, equivalent to a value type
+type PropertyValueType = ValueType
+
+## A GQL quantified path primary
+type QuantifiedPathPrimary = record{
+  primary: PathPrimary,
+  quantifier: GraphPatternQuantifier}
+
+## A GQL query conjunction: one of several alternative forms
+type QueryConjunction = union{
+  setOperator: SetOperator,
+  otherwise: unit}
+
+## A GQL questioned path primary, equivalent to a path primary
+type QuestionedPathPrimary = PathPrimary
+
+## A GQL real type
+type RealType = record{
+  notNull: boolean}
+
+## A GQL record constructor, equivalent to a fields specification
+type RecordConstructor = FieldsSpecification
+
+## A GQL record literal, equivalent to a record constructor
+type RecordLiteral = RecordConstructor
+
+## A GQL record type: one of several alternative forms
+type RecordType = union{
+  anyRecord: AnyRecordType,
+  specifiedRecord: SpecifiedRecordType}
+
+## A GQL reference parameter specification
+type ReferenceParameterSpecification = unit
+
+## A GQL reference value type: one of several alternative forms
+type ReferenceValueType = union{
+  graph: GraphReferenceValueType,
+  bindingTable: BindingTableReferenceValueType,
+  node: NodeReferenceValueType,
+  edge: EdgeReferenceValueType}
+
+## A GQL regular identifier
+type RegularIdentifier = string
+
+## A GQL relative catalog schema reference: one of several alternative forms
+type RelativeCatalogSchemaReference = union{
+  predefinedReference: PredefinedSchemaReference,
+  directoryAndSchema: RelativeDirectoryAndSchema}
+
+## A GQL relative directory and schema
+type RelativeDirectoryAndSchema = record{
+  directoryPath: RelativeDirectoryPath,
+  schemaName: SchemaName}
+
+## A GQL relative directory path
+type RelativeDirectoryPath = record{
+  parentDirectories: int32,
+  simplePath: optional SimpleDirectoryPath}
+
+## A GQL remove item: one of several alternative forms
+type RemoveItem = union{
+  property: RemovePropertyItem,
+  label: RemoveLabelItem}
+
+type RemoveItemList = (list RemoveItem)@{description = "A list of GQL remove item list elements", minLength = 1:int32}
+
+## A GQL remove label item
+type RemoveLabelItem = record{
+  variable: BindingVariableReference,
+  isOrColon: IsOrColon,
+  label: LabelName}
+
+## A GQL remove property item
+type RemovePropertyItem = record{
+  variable: BindingVariableReference,
+  propertyName: PropertyName}
+
+## A GQL remove statement, equivalent to a remove item list
+type RemoveStatement = RemoveItemList
+
+## A GQL repeatable elements match mode, equivalent to a element bindings or elements
+type RepeatableElementsMatchMode = ElementBindingsOrElements
+
+## A GQL result: one of several alternative forms
+type Result = union{
+  simple: ResultExpression,
+  nullLiteral: unit}
+
+## A GQL result expression, equivalent to a value expression
+type ResultExpression = ValueExpression
+
+## A GQL return and optional order by and page
+type ReturnAndOptionalOrderByAndPage = record{
+  return: ReturnStatement,
+  orderByAndPage: optional OrderByAndPageStatement}
+
+## A GQL return item
+type ReturnItem = record{
+  expression: AggregatingValueExpression,
+  alias: optional ReturnItemAlias}
+
+## A GQL return item alias
+type ReturnItemAlias = string
+
+type ReturnItemList = (list ReturnItem)@{description = "A list of GQL return item list elements", minLength = 1:int32}
+
+## A GQL return items: one of several alternative forms
+type ReturnItems = union{
+  asterisk: unit,
+  itemList: ReturnItemList}
+
+## A GQL return items and group by
+type ReturnItemsAndGroupBy = record{
+  quantifier: optional SetQuantifier,
+  items: ReturnItems,
+  groupBy: optional GroupByClause}
+
+## A GQL return statement, equivalent to a return statement body
+type ReturnStatement = ReturnStatementBody
+
+## A GQL return statement body: one of several alternative forms
+type ReturnStatementBody = union{
+  items: ReturnItemsAndGroupBy,
+  noBindings: unit}
+
+## A GQL rollback command
+type RollbackCommand = unit
+
+## A GQL same predicate
+type SamePredicate = record{
+  references: (list ElementVariableReference)@{minLength = 1:int32}}
+
+## A GQL scale, equivalent to a unsigned decimal integer
+type Scale = UnsignedDecimalInteger
+
+## A GQL schema and objects
+type SchemaAndObjects = record{
+  schemaReference: SchemaReference,
+  objects: list ObjectName}
+
+## A GQL schema name
+type SchemaName = string
+
+## A GQL schema reference: one of several alternative forms
+type SchemaReference = union{
+  absoluteReference: AbsoluteCatalogSchemaReference,
+  relativeReference: RelativeCatalogSchemaReference,
+  parameterSpecification: ReferenceParameterSpecification}
+
+## A GQL search condition, equivalent to a boolean value expression
+type SearchCondition = BooleanValueExpression
+
+## A GQL searched case
+type SearchedCase = record{
+  whenClauses: (list SearchedWhenClause)@{minLength = 1:int32},
+  elseClause: optional ElseClause}
+
+## A GQL searched when clause
+type SearchedWhenClause = record{
+  searchCondition: SearchCondition,
+  result: Result}
+
+## A GQL select graph match
+type SelectGraphMatch = record{
+  graphExpression: GraphExpression,
+  matchStatement: MatchStatement}
+
+type SelectGraphMatchList = (list SelectGraphMatch)@{description = "A list of GQL select graph match list elements", minLength = 1:int32}
+
+## A GQL select item
+type SelectItem = record{
+  expression: AggregatingValueExpression,
+  alias: optional SelectItemAlias}
+
+## A GQL select item alias
+type SelectItemAlias = string
+
+type SelectItemList = (list SelectItem)@{description = "A list of GQL select item list elements", minLength = 1:int32}
+
+## A GQL select items: one of several alternative forms
+type SelectItems = union{
+  asterisk: unit,
+  itemList: SelectItemList}
+
+## A GQL select query specification: one of several alternative forms
+type SelectQuerySpecification = union{
+  nested: NestedQuerySpecification,
+  graphAndNested: GraphAndNestedQuerySpecification}
+
+## A GQL select statement
+type SelectStatement = record{
+  quantifier: optional SetQuantifier,
+  items: SelectItems,
+  body: optional SelectStatementBodyAndClauses}
+
+## A GQL select statement body: one of several alternative forms
+type SelectStatementBody = union{
+  graphMatchList: SelectGraphMatchList,
+  querySpecification: SelectQuerySpecification}
+
+## A GQL select statement body and clauses
+type SelectStatementBodyAndClauses = record{
+  body: SelectStatementBody,
+  where: optional WhereClause,
+  groupBy: optional GroupByClause,
+  having: optional HavingClause,
+  orderBy: optional OrderByClause,
+  offset: optional OffsetClause,
+  limit: optional LimitClause}
+
+## A GQL session activity: one of several alternative forms
+type SessionActivity = union{
+  reset: (list SessionResetCommand)@{minLength = 1:int32},
+  setAndResetCommands: SessionSetAndResetCommands}
+
+## A GQL session close command
+type SessionCloseCommand = unit
+
+## A GQL session parameter specification, equivalent to a parameter name
+type SessionParameterSpecification = ParameterName
+
+## A GQL session reset arguments: one of several alternative forms
+type SessionResetArguments = union{
+  parametersOrCharacteristics: AllParametersOrCharacteristics,
+  schema: unit,
+  graph: unit,
+  timeZone: unit,
+  parameterSessionSpecification: ParameterSessionSpecification}
+
+## An optional GQL session reset command
+type SessionResetCommand = optional SessionResetArguments
+
+## A GQL session set and reset commands
+type SessionSetAndResetCommands = record{
+  set: (list SessionSetCommand)@{minLength = 1:int32},
+  reset: list SessionResetCommand}
+
+## A GQL session set binding table parameter clause
+type SessionSetBindingTableParameterClause = record{
+  binding: boolean,
+  param: SessionSetParameterName,
+  init: OptTypedBindingTableInitializer}
+
+## A GQL session set command: one of several alternative forms
+type SessionSetCommand = union{
+  schema: SessionSetSchemaClause,
+  graph: SessionSetGraphClause,
+  timeZone: SessionSetTimeZoneClause,
+  parameter: SessionSetParameterClause}
+
+## A GQL session set graph clause, equivalent to a graph expression
+type SessionSetGraphClause = GraphExpression
+
+## A GQL session set graph parameter clause
+type SessionSetGraphParameterClause = record{
+  graph: SessionSetParameterName,
+  initializer: OptTypedGraphInitializer}
+
+## A GQL session set parameter clause: one of several alternative forms
+type SessionSetParameterClause = union{
+  graph: SessionSetGraphParameterClause,
+  bindings: SessionSetBindingTableParameterClause,
+  value: SessionSetValueParameterClause}
+
+## A GQL session set parameter name
+type SessionSetParameterName = record{
+  ifNotExists: boolean,
+  parameter: SessionParameterSpecification}
+
+## A GQL session set schema clause, equivalent to a schema reference
+type SessionSetSchemaClause = SchemaReference
+
+## A GQL session set time zone clause, equivalent to a set time zone value
+type SessionSetTimeZoneClause = SetTimeZoneValue
+
+## A GQL session set value parameter clause
+type SessionSetValueParameterClause = record{
+  value: SessionSetParameterName,
+  initializer: OptTypedValueInitializer}
+
+## A GQL set all properties item
+type SetAllPropertiesItem = record{
+  variable: BindingVariableReference,
+  properties: optional PropertyKeyValuePairList}
+
+## A GQL set item: one of several alternative forms
+type SetItem = union{
+  property: SetPropertyItem,
+  allProperties: SetAllPropertiesItem,
+  label: SetLabelItem}
+
+type SetItemList = (list SetItem)@{description = "A list of GQL set item list elements", minLength = 1:int32}
+
+## A GQL set label item
+type SetLabelItem = record{
+  variable: BindingVariableReference,
+  isOrColon: IsOrColon,
+  label: LabelName}
+
+## A GQL set operator
+type SetOperator = record{
+  operatorType: SetOperatorType,
+  quantifier: optional SetQuantifier}
+
+## A GQL set operator type: one of a fixed set of alternatives
+type SetOperatorType = union{
+  union: unit,
+  except: unit,
+  intersect: unit}
+
+## A GQL set property item
+type SetPropertyItem = record{
+  variable: BindingVariableReference,
+  propertyName: PropertyName,
+  value: ValueExpression}
+
+## A GQL set quantifier: one of a fixed set of alternatives
+type SetQuantifier = union{
+  distinct: unit,
+  all: unit}
+
+## A GQL set statement, equivalent to a set item list
+type SetStatement = SetItemList
+
+## A GQL set time zone value, equivalent to a time zone string
+type SetTimeZoneValue = TimeZoneString
+
+## A GQL shortest path search: one of several alternative forms
+type ShortestPathSearch = union{
+  allShortest: AllShortestPathSearch,
+  anyShortest: AnyShortestPathSearch,
+  countedShortest: CountedShortestPathSearch,
+  countedShortestGroup: CountedShortestGroupSearch}
+
+## A GQL side: one of a fixed set of alternatives
+type Side = union{
+  left: unit,
+  right: unit}
+
+## A GQL sign: one of a fixed set of alternatives
+type Sign = union{
+  plus: unit,
+  minus: unit}
+
+## A GQL signed binary exact numeric type: one of several alternative forms
+type SignedBinaryExactNumericType = union{
+  int8: Int8Type,
+  int16: Int16Type,
+  int32: Int32Type,
+  int64: Int64Type,
+  int128: Int128Type,
+  int256: Int256Type,
+  smallInt: SmallIntType,
+  intWithPrecision: IntWithPrecision,
+  bigInt: BigIntType,
+  signedVerboseType: SignedVerboseBinaryExactNumericType}
+
+## A GQL signed expression
+type SignedExpr = record{
+  sign: Sign,
+  valueExpression: ValueExpression}
+
+## A GQL signed numeric value expression
+type SignedNumericValueExpression = record{
+  sign: Sign,
+  expression: NumericValueExpression}
+
+## A GQL signed verbose binary exact numeric type
+type SignedVerboseBinaryExactNumericType = record{
+  signed: boolean,
+  verboseType: VerboseBinaryExactNumericType}
+
+## A GQL simple case
+type SimpleCase = record{
+  caseOperand: CaseOperand,
+  whenClauses: (list SimpleWhenClause)@{minLength = 1:int32},
+  elseClause: optional ElseClause}
+
+## A GQL simple catalog modifying statement: one of several alternative forms
+type SimpleCatalogModifyingStatement = union{
+  primitive: PrimitiveCatalogModifyingStatement,
+  callProcedure: CallCatalogModifyingProcedureStatement}
+
+## A GQL simple data accessing statement: one of several alternative forms
+type SimpleDataAccessingStatement = union{
+  query: SimpleQueryStatement,
+  modifying: SimpleDataModifyingStatement}
+
+## A GQL simple data modifying statement: one of several alternative forms
+type SimpleDataModifyingStatement = union{
+  primitive: PrimitiveDataModifyingStatement,
+  callProcedure: CallDataModifyingProcedureStatement}
+
+type SimpleDirectoryPath = (list DirectoryName)@{description = "A list of GQL simple directory path elements", minLength = 1:int32}
+
+type SimpleLinearDataAccessingStatement = (list SimpleDataAccessingStatement)@{description = "A list of GQL simple linear data accessing statement elements", minLength = 1:int32}
+
+type SimpleLinearQueryStatement = (list SimpleQueryStatement)@{description = "A list of GQL simple linear query statement elements", minLength = 1:int32}
+
+## A GQL simple match statement, equivalent to a graph pattern binding table
+type SimpleMatchStatement = GraphPatternBindingTable
+
+## A GQL simple query statement: one of several alternative forms
+type SimpleQueryStatement = union{
+  primitive: PrimitiveQueryStatement,
+  call: CallQueryStatement}
+
+## A GQL simple when clause
+type SimpleWhenClause = record{
+  whenOperands: WhenOperandList,
+  result: Result}
+
+## A GQL simplified concatenation
+type SimplifiedConcatenation = record{
+  initialTerm: SimplifiedTerm,
+  nextFactor: SimplifiedFactorLow}
+
+## A GQL simplified conjunction
+type SimplifiedConjunction = record{
+  left: SimplifiedFactorLow,
+  right: SimplifiedFactorHigh}
+
+## A GQL simplified contents: one of several alternative forms
+type SimplifiedContents = union{
+  term: SimplifiedTerm,
+  pathUnion: SimplifiedPathUnion,
+  multisetAlternation: SimplifiedMultisetAlternation}
+
+## A GQL simplified defaulting any direction, equivalent to a simplified contents
+type SimplifiedDefaultingAnyDirection = SimplifiedContents
+
+## A GQL simplified defaulting left, equivalent to a simplified contents
+type SimplifiedDefaultingLeft = SimplifiedContents
+
+## A GQL simplified defaulting left or right, equivalent to a simplified contents
+type SimplifiedDefaultingLeftOrRight = SimplifiedContents
+
+## A GQL simplified defaulting left or undirected, equivalent to a simplified contents
+type SimplifiedDefaultingLeftOrUndirected = SimplifiedContents
+
+## A GQL simplified defaulting right, equivalent to a simplified contents
+type SimplifiedDefaultingRight = SimplifiedContents
+
+## A GQL simplified defaulting undirected, equivalent to a simplified contents
+type SimplifiedDefaultingUndirected = SimplifiedContents
+
+## A GQL simplified defaulting undirected or right, equivalent to a simplified contents
+type SimplifiedDefaultingUndirectedOrRight = SimplifiedContents
+
+## A GQL simplified direction override: one of several alternative forms
+type SimplifiedDirectionOverride = union{
+  overrideLeft: SimplifiedOverrideLeft,
+  overrideUndirected: SimplifiedOverrideUndirected,
+  overrideRight: SimplifiedOverrideRight,
+  overrideLeftOrUndirected: SimplifiedOverrideLeftOrUndirected,
+  overrideUndirectedOrRight: SimplifiedOverrideUndirectedOrRight,
+  overrideLeftOrRight: SimplifiedOverrideLeftOrRight,
+  overrideAnyDirection: SimplifiedOverrideAnyDirection}
+
+## A GQL simplified factor high: one of several alternative forms
+type SimplifiedFactorHigh = union{
+  tertiary: SimplifiedTertiary,
+  quantified: SimplifiedQuantified,
+  questioned: SimplifiedQuestioned}
+
+## A GQL simplified factor low: one of several alternative forms
+type SimplifiedFactorLow = union{
+  factorHigh: SimplifiedFactorHigh,
+  conjunction: SimplifiedConjunction}
+
+type SimplifiedMultisetAlternation = (list SimplifiedTerm)@{description = "A list of GQL simplified multiset alternation elements", minLength = 1:int32}
+
+## A GQL simplified negation, equivalent to a simplified primary
+type SimplifiedNegation = SimplifiedPrimary
+
+## A GQL simplified override any direction, equivalent to a simplified secondary
+type SimplifiedOverrideAnyDirection = SimplifiedSecondary
+
+## A GQL simplified override left, equivalent to a simplified secondary
+type SimplifiedOverrideLeft = SimplifiedSecondary
+
+## A GQL simplified override left or right, equivalent to a simplified secondary
+type SimplifiedOverrideLeftOrRight = SimplifiedSecondary
+
+## A GQL simplified override left or undirected, equivalent to a simplified secondary
+type SimplifiedOverrideLeftOrUndirected = SimplifiedSecondary
+
+## A GQL simplified override right, equivalent to a simplified secondary
+type SimplifiedOverrideRight = SimplifiedSecondary
+
+## A GQL simplified override undirected, equivalent to a simplified secondary
+type SimplifiedOverrideUndirected = SimplifiedSecondary
+
+## A GQL simplified override undirected or right, equivalent to a simplified secondary
+type SimplifiedOverrideUndirectedOrRight = SimplifiedSecondary
+
+## A GQL simplified path pattern expression: one of several alternative forms
+type SimplifiedPathPatternExpression = union{
+  left: SimplifiedDefaultingLeft,
+  undirected: SimplifiedDefaultingUndirected,
+  right: SimplifiedDefaultingRight,
+  leftOrUndirected: SimplifiedDefaultingLeftOrUndirected,
+  undirectedOrRight: SimplifiedDefaultingUndirectedOrRight,
+  leftOrRight: SimplifiedDefaultingLeftOrRight,
+  anyDirection: SimplifiedDefaultingAnyDirection}
+
+type SimplifiedPathUnion = (list SimplifiedTerm)@{description = "A list of GQL simplified path union elements", minLength = 1:int32}
+
+## A GQL simplified primary: one of several alternative forms
+type SimplifiedPrimary = union{
+  labelName: LabelName,
+  parenthesizedContents: SimplifiedContents}
+
+## A GQL simplified quantified
+type SimplifiedQuantified = record{
+  tertiary: SimplifiedTertiary,
+  quantifier: GraphPatternQuantifier}
+
+## A GQL simplified questioned, equivalent to a simplified tertiary
+type SimplifiedQuestioned = SimplifiedTertiary
+
+## A GQL simplified secondary: one of several alternative forms
+type SimplifiedSecondary = union{
+  primary: SimplifiedPrimary,
+  negation: SimplifiedNegation}
+
+## A GQL simplified term: one of several alternative forms
+type SimplifiedTerm = union{
+  factorLow: SimplifiedFactorLow,
+  concatenation: SimplifiedConcatenation}
+
+## A GQL simplified tertiary: one of several alternative forms
+type SimplifiedTertiary = union{
+  directionOverride: SimplifiedDirectionOverride,
+  secondary: SimplifiedSecondary}
+
+## A GQL small int type
+type SmallIntType = record{
+  notNull: boolean}
+
+## A GQL small integer type
+type SmallIntegerType = record{
+  notNull: boolean}
+
+## A GQL sort key, equivalent to a aggregating value expression
+type SortKey = AggregatingValueExpression
+
+## A GQL sort specification
+type SortSpecification = record{
+  sortKey: SortKey,
+  ordering: optional OrderingSpecification,
+  nullOrdering: optional NullOrdering}
+
+type SortSpecificationList = (list SortSpecification)@{description = "A list of GQL sort specification list elements", minLength = 1:int32}
+
+## A GQL source destination predicate: one of several alternative forms
+type SourceDestinationPredicate = union{
+  sourcePredicate: SourcePredicate,
+  destinationPredicate: DestinationPredicate}
+
+## A GQL source node type alias
+type SourceNodeTypeAlias = string
+
+## A GQL source node type reference: one of several alternative forms
+type SourceNodeTypeReference = union{
+  alias: SourceNodeTypeAlias,
+  filler: optional NodeTypeFiller}
+
+## A GQL source predicate
+type SourcePredicate = record{
+  not: boolean,
+  sourceOf: EdgeReference}
+
+## A GQL specified record type
+type SpecifiedRecordType = record{
+  record: boolean,
+  fieldTypes: FieldTypesSpecification,
+  notNull: boolean}
+
+## A GQL square root, equivalent to a numeric value expression
+type SquareRoot = NumericValueExpression
+
+## A GQL start and maybe procedure and maybe end
+type StartAndMaybeProcedureAndMaybeEnd = record{
+  start: StartTransactionCommand,
+  procedureAndEnd: optional ProcedureAndMaybeEnd}
+
+## An optional GQL start transaction command
+type StartTransactionCommand = optional TransactionCharacteristics
+
+## A GQL statement: one of several alternative forms
+type Statement = union{
+  linearCatalogModifying: LinearCatalogModifyingStatement,
+  linearDataModifying: LinearDataModifyingStatement,
+  compositeQuery: CompositeQueryStatement}
+
+## A GQL statement block
+type StatementBlock = record{
+  statement: Statement,
+  nextStatements: list NextStatement}
+
+## A GQL string length, equivalent to a numeric value expression
+type StringLength = NumericValueExpression
+
+## A GQL string type
+type StringType = record{
+  minLength: optional MinLength,
+  maxLength: optional MaxLength,
+  notNull: boolean}
+
+## A GQL subtraction character or byte string
+type SubCharacterOrByteString = record{
+  side: Side,
+  valueExpression: ValueExpression,
+  stringLength: StringLength}
+
+## A GQL subpath variable
+type SubpathVariable = string
+
+## A GQL subpath variable declaration, equivalent to a subpath variable
+type SubpathVariableDeclaration = SubpathVariable
+
+## A GQL temporal duration qualifier: one of a fixed set of alternatives
+type TemporalDurationQualifier = union{
+  yearToMonth: unit,
+  dayToSecond: unit}
+
+## A GQL temporal duration type
+type TemporalDurationType = record{
+  qualifier: TemporalDurationQualifier,
+  notNull: boolean}
+
+## A GQL temporal instant type: one of several alternative forms
+type TemporalInstantType = union{
+  datetimeType: DatetimeType,
+  localDatetimeTypeChoice: LocalDatetimeTypeChoice,
+  dateType: DateType,
+  timeType: TimeType,
+  localTimeTypeChoice: LocalTimeTypeChoice}
+
+## A GQL temporal literal: one of several alternative forms
+type TemporalLiteral = union{
+  date: DateLiteral,
+  time: TimeLiteral,
+  datetime: DatetimeLiteral}
+
+## A GQL temporal type: one of several alternative forms
+type TemporalType = union{
+  instantType: TemporalInstantType,
+  durationType: TemporalDurationType}
+
+## A GQL time function: one of several alternative forms
+type TimeFunction = union{
+  currentTime: unit,
+  zonedTimeWithParams: optional TimeFunctionParameters}
+
+## A GQL time function parameters: one of several alternative forms
+type TimeFunctionParameters = union{
+  timeString: TimeString,
+  recordConstructor: RecordConstructor}
+
+## A GQL time literal, equivalent to a time string
+type TimeLiteral = TimeString
+
+## A GQL time string, equivalent to a character string literal
+type TimeString = CharacterStringLiteral
+
+## A GQL time type: one of several alternative forms
+type TimeType = union{
+  zonedTime: ZonedTimeType,
+  timeWithTimeZone: TimeWithTimeZoneType}
+
+## A GQL time with time zone type
+type TimeWithTimeZoneType = record{
+  notNull: boolean}
+
+## A GQL time without time zone type
+type TimeWithoutTimeZoneType = record{
+  notNull: boolean}
+
+## A GQL time zone string, equivalent to a character string literal
+type TimeZoneString = CharacterStringLiteral
+
+## A GQL timestamp with time zone type
+type TimestampWithTimeZoneType = record{
+  notNull: boolean}
+
+## A GQL timestamp without time zone type
+type TimestampWithoutTimeZoneType = record{
+  notNull: boolean}
+
+## A GQL transaction access mode: one of a fixed set of alternatives
+type TransactionAccessMode = union{
+  readOnly: unit,
+  readWrite: unit}
+
+## A GQL transaction activity: one of several alternative forms
+type TransactionActivity = union{
+  start: StartAndMaybeProcedureAndMaybeEnd,
+  procedure: ProcedureAndMaybeEnd,
+  end: EndTransactionCommand}
+
+type TransactionCharacteristics = (list TransactionMode)@{description = "A list of GQL transaction characteristics elements", minLength = 1:int32}
+
+## A GQL transaction mode, equivalent to a transaction access mode
+type TransactionMode = TransactionAccessMode
+
+## A GQL trigonometric function
+type TrigonometricFunction = record{
+  name: TrigonometricFunctionName,
+  value: NumericValueExpression}
+
+## A GQL trigonometric function name: one of a fixed set of alternatives
+type TrigonometricFunctionName = union{
+  sin: unit,
+  cos: unit,
+  tan: unit,
+  cot: unit,
+  sinh: unit,
+  cosh: unit,
+  tanh: unit,
+  asin: unit,
+  acos: unit,
+  atan: unit,
+  degrees: unit,
+  radians: unit}
+
+## A GQL trim character or byte string, equivalent to a value expression
+type TrimCharacterOrByteString = ValueExpression
+
+## A GQL trim character or byte string source, equivalent to a value expression
+type TrimCharacterOrByteStringSource = ValueExpression
+
+## A GQL trim list function
+type TrimListFunction = record{
+  listValue: ListValueExpression,
+  numericValue: NumericValueExpression}
+
+## A GQL trim multi character character string
+type TrimMultiCharacterCharacterString = record{
+  trimType: TrimType,
+  valueExpression: ValueExpression,
+  optionalValueExpression: optional ValueExpression}
+
+## A GQL trim operands
+type TrimOperands = record{
+  specification: optional TrimSpecification,
+  characterOrByteString: optional TrimCharacterOrByteString,
+  source: TrimCharacterOrByteStringSource}
+
+## A GQL trim single character or byte string, equivalent to a trim operands
+type TrimSingleCharacterOrByteString = TrimOperands
+
+## A GQL trim specification: one of a fixed set of alternatives
+type TrimSpecification = union{
+  leading: unit,
+  trailing: unit,
+  both: unit}
+
+## A GQL trim type: one of a fixed set of alternatives
+type TrimType = union{
+  btrim: unit,
+  ltrim: unit,
+  rtrim: unit}
+
+## A GQL truth value, equivalent to a boolean literal
+type TruthValue = BooleanLiteral
+
+## A GQL typed
+type Typed = unit
+
+## A GQL typed binding table reference value type
+type TypedBindingTableReferenceValueType = record{
+  typed: optional Typed,
+  valueType: BindingTableReferenceValueType}
+
+## A GQL typed graph reference value type
+type TypedGraphReferenceValueType = record{
+  typed: optional Typed,
+  valueType: GraphReferenceValueType}
+
+## A GQL typed graph type reference
+type TypedGraphTypeReference = record{
+  typed: optional Typed,
+  reference: GraphTypeReference}
+
+## A GQL typed nested graph type specification
+type TypedNestedGraphTypeSpecification = record{
+  typed: optional Typed,
+  graph: boolean,
+  specification: NestedGraphTypeSpecification}
+
+## A GQL typed value type
+type TypedValueType = record{
+  typed: optional Typed,
+  valueType: ValueType}
+
+## A GQL u big int type
+type UBigIntType = record{
+  notNull: boolean}
+
+## A GQL u small int type
+type USmallIntType = record{
+  notNull: boolean}
+
+## A GQL uint128 type
+type Uint128Type = record{
+  notNull: boolean}
+
+## A GQL uint16 type
+type Uint16Type = record{
+  notNull: boolean}
+
+## A GQL uint256 type
+type Uint256Type = record{
+  notNull: boolean}
+
+## A GQL uint32 type
+type Uint32Type = record{
+  notNull: boolean}
+
+## A GQL uint64 type
+type Uint64Type = record{
+  notNull: boolean}
+
+## A GQL uint8 type
+type Uint8Type = record{
+  notNull: boolean}
+
+## A GQL uint with precision
+type UintWithPrecision = record{
+  precision: optional Precision,
+  notNull: boolean}
+
+## A GQL unsigned binary exact numeric type: one of several alternative forms
+type UnsignedBinaryExactNumericType = union{
+  uint8: Uint8Type,
+  uint16: Uint16Type,
+  uint32: Uint32Type,
+  uint64: Uint64Type,
+  uint128: Uint128Type,
+  uint256: Uint256Type,
+  uSmallInt: USmallIntType,
+  uintWithPrecision: UintWithPrecision,
+  uBigInt: UBigIntType,
+  unsigned: VerboseBinaryExactNumericType}
+
+## A GQL unsigned decimal integer
+type UnsignedDecimalInteger = string
+
+## A GQL unsigned integer: one of several alternative forms
+type UnsignedInteger = union{
+  decimal: string,
+  hexadecimal: string,
+  octal: string,
+  binary: string}
+
+## A GQL unsigned literal: one of several alternative forms
+type UnsignedLiteral = union{
+  numeric: UnsignedNumericLiteral,
+  general: GeneralLiteral}
+
+## A GQL unsigned numeric literal: one of several alternative forms
+type UnsignedNumericLiteral = union{
+  exact: ExactNumericLiteral,
+  approximate: ApproximateNumericLiteral}
+
+## A GQL unsigned value specification: one of several alternative forms
+type UnsignedValueSpecification = union{
+  unsignedLiteral: UnsignedLiteral,
+  generalValueSpecification: GeneralValueSpecification}
+
+## A GQL upper bound, equivalent to a unsigned integer
+type UpperBound = UnsignedInteger
+
+## A GQL use graph clause, equivalent to a graph expression
+type UseGraphClause = GraphExpression
+
+## A GQL value expression: one of several alternative forms
+type ValueExpression = union{
+  signed: SignedExpr,
+  multDiv: MultDivExpr,
+  addSubtract: AddSubtractExpr,
+  concatenation: ConcatenationExpr,
+  not: NotExpr,
+  isNot: IsNotExpr,
+  conjunctive: ConjunctiveExpr,
+  disjunctive: DisjunctiveExpr,
+  comparison: ComparisonExpr,
+  predicate: Predicate,
+  normalizedPredicate: NormalizedPredicateExpr,
+  propertyGraph: GraphExpression,
+  bindingTable: BindingTableExpression,
+  valueFunction: ValueFunction,
+  primary: PrimaryValueExpression}
+
+## A GQL value function: one of several alternative forms
+type ValueFunction = union{
+  numeric: NumericValueFunction,
+  datetimeSubtraction: DatetimeSubtraction,
+  datetime: DatetimeValueFunction,
+  duration: DurationValueFunction,
+  characterOrByteString: CharacterOrByteStringFunction,
+  list: ListValueFunction}
+
+## A GQL value initializer
+type ValueInitializer = unit
+
+## A GQL value query expression, equivalent to a nested query specification
+type ValueQueryExpression = NestedQuerySpecification
+
+## A GQL value type: one of several alternative forms
+type ValueType = union{
+  predefinedType: PredefinedType,
+  pathValueType: PathValueType,
+  listValueTypeAlt1: ListValueTypeAlt1,
+  listValueTypeAlt2: ListValueTypeAlt2,
+  listValueTypeAlt3: ListValueTypeAlt3,
+  recordType: RecordType,
+  openDynamicUnionType: OpenDynamicUnionType,
+  dynamicPropertyValueType: DynamicPropertyValueType,
+  closedDynamicUnionTypeAlt1: ClosedDynamicUnionTypeAlt1,
+  closedDynamicUnionTypeAlt2: ClosedDynamicUnionTypeAlt2}
+
+## A GQL value type predicate
+type ValueTypePredicate = record{
+  valueExpression: PrimaryValueExpression,
+  valueTypePart: ValueTypePredicatePart2}
+
+## A GQL value type predicate part2
+type ValueTypePredicatePart2 = record{
+  not: boolean,
+  typed: Typed,
+  valueType: ValueType}
+
+## A GQL value variable definition
+type ValueVariableDefinition = record{
+  variable: BindingVariable,
+  initializer: OptTypedValueInitializer}
+
+## A GQL varbinary type
+type VarbinaryType = record{
+  maxLength: optional MaxLength,
+  notNull: boolean}
+
+## A GQL varchar type
+type VarcharType = record{
+  maxLength: optional MaxLength,
+  notNull: boolean}
+
+## An optional GQL variable scope clause
+type VariableScopeClause = optional BindingVariableReferenceList
+
+## A GQL verbose binary exact numeric type: one of several alternative forms
+type VerboseBinaryExactNumericType = union{
+  integer8: Integer8Type,
+  integer16: Integer16Type,
+  integer32: Integer32Type,
+  integer64: Integer64Type,
+  integer128: Integer128Type,
+  integer256: Integer256Type,
+  smallInteger: SmallIntegerType,
+  integerWithPrecision: IntegerWithPrecision,
+  bigInteger: BigIntegerType}
+
+## A GQL when operand: one of several alternative forms
+type WhenOperand = union{
+  valueExpression: NonParenthesizedPrimaryValueExpression,
+  comparison: ComparisonPredicatePart2,
+  nullPredicate: NullPredicatePart2,
+  valueTypePredicate: ValueTypePredicatePart2,
+  normalizedPredicate: NormalizedPredicatePart2,
+  directedPredicate: DirectedPredicatePart2,
+  labeledPredicate: LabeledPredicatePart2,
+  sourcePredicate: SourcePredicate,
+  destinationPredicate: DestinationPredicate}
+
+type WhenOperandList = (list WhenOperand)@{description = "A list of GQL when operand list elements", minLength = 1:int32}
+
+## A GQL where clause, equivalent to a search condition
+type WhereClause = SearchCondition
+
+## A GQL yield clause, equivalent to a yield item list
+type YieldClause = YieldItemList
+
+## A GQL yield item
+type YieldItem = record{
+  name: YieldItemName,
+  alias: optional YieldItemAlias}
+
+## A GQL yield item alias, equivalent to a binding variable
+type YieldItemAlias = BindingVariable
+
+type YieldItemList = (list YieldItem)@{description = "A list of GQL yield item list elements", minLength = 1:int32}
+
+## A GQL yield item name, equivalent to a field name
+type YieldItemName = FieldName
+
+## A GQL zoned datetime type
+type ZonedDatetimeType = record{
+  notNull: boolean}
+
+## A GQL zoned time type
+type ZonedTimeType = record{
+  notNull: boolean}

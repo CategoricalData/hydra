@@ -23,7 +23,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> (namespaces ++ kernelTypesModuleNames),
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.core.testing", ModuleName "hydra.pg.test.subtermGraph", ModuleName "hydra.pg.test.subtypeGraph"],
             moduleMetadata = descriptionMetadata (Just "The test suite for hydra-pg, combining its test groups.")}
   where
     definitions = [Phantoms.toDefinition allTests]

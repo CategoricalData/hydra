@@ -1,0 +1,103 @@
+# hydra-syntax: 2
+## Serialization functions for converting Graphviz DOT AST to abstract expressions
+module hydra.pg.graphviz.serde
+
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.strings as strings
+import hydra.core.serialization
+import hydra.pg.graphviz.dot
+
+## Convert an attribute list to an expression
+term attrListToExpr = λal. spaceSep
+    (lists.map
+      (λalist. brackets
+          squareBrackets
+          inlineStyle
+          (commaSep inlineStyle (lists.map equalityPairToExpr alist)))
+      (AttrList/ al))
+
+## Convert an attribute statement to an expression
+term attrStmtToExpr = λ`as`.
+  let t := AttrStmt/type `as`, attr := AttrStmt/attributes `as`
+  in spaceSep [attrTypeToExpr t, attrListToExpr attr]
+
+## Convert an attribute type to an expression
+term attrTypeToExpr = λt. case AttrType t {graph _ = cst "graph", node _ = cst "node", edge _ = cst "edge"}
+
+## Convert a compass point to an expression
+term compassPtToExpr = λp. case CompassPt p {
+    n _ = cst "n",
+    ne _ = cst "ne",
+    e _ = cst "e",
+    se _ = cst "se",
+    s _ = cst "s",
+    sw _ = cst "sw",
+    w _ = cst "w",
+    nw _ = cst "nw",
+    c _ = cst "c",
+    none _ = cst "none"}
+
+## Convert an edge statement to an expression
+term edgeStmtToExpr = λdirected, es.
+  let l := EdgeStmt/left es, r := EdgeStmt/right es, attr := EdgeStmt/attributes es, arrow := ifElse directed "->" "--", rhsParts := lists.concat
+      (lists.map (λn. [cst arrow, nodeOrSubgraphToExpr directed n]) r), attrParts := optionals.match attr [] (λa. [attrListToExpr a])
+  in spaceSep (lists.concat [[nodeOrSubgraphToExpr directed l], rhsParts, attrParts])
+
+## Convert an equality pair to an expression
+term equalityPairToExpr = λeq.
+  let l := EqualityPair/left eq, r := EqualityPair/right eq
+  in spaceSep [idToExpr l, cst "=", idToExpr r]
+
+## Convert a graph to an expression
+term graphToExpr = λg.
+  let strict := Graph/strict g, directed := Graph/directed g, stmts := Graph/statements g, graphKeyword := ifElse directed "digraph" "graph", graphExpr := ifElse strict (spaceSep [cst "strict", cst graphKeyword]) (cst graphKeyword), body := brackets
+      curlyBraces
+      fullBlockStyle
+      (symbolSep ";" fullBlockStyle (lists.map (stmtToExpr directed) stmts))
+  in spaceSep [graphExpr, body]
+
+## Convert an identifier to an expression
+term idToExpr = λi. cst (strings.concat ["\"", Id/ i, "\""])
+
+## Convert a node identifier to an expression
+term nodeIdToExpr = λnid.
+  let i := NodeId/id nid, mp := NodeId/port nid
+  in noSep (optionals.givens [optionals.given (idToExpr i), optionals.map portToExpr mp])
+
+## Convert a node or subgraph to an expression
+term nodeOrSubgraphToExpr = λdirected, ns. case NodeOrSubgraph ns {node n = nodeIdToExpr n, subgraph sg = subgraphToExpr directed sg}
+
+## Convert a node statement to an expression
+term nodeStmtToExpr = λns.
+  let i := NodeStmt/id ns, attr := NodeStmt/attributes ns
+  in spaceSep
+    (optionals.givens [optionals.given (nodeIdToExpr i), optionals.map attrListToExpr attr])
+
+## Convert a port to an expression
+term portToExpr = λp.
+  let mi := Port/id p, mp := Port/position p, pre := optionals.match mi [] (λi. [cst ":", idToExpr i]), suf := optionals.match mp [] (λcp. [cst ":", compassPtToExpr cp])
+  in noSep (lists.concat [pre, suf])
+
+## Convert a statement to an expression
+term stmtToExpr = λdirected, s. case Stmt s {
+    node n = nodeStmtToExpr n,
+    edge e = edgeStmtToExpr directed e,
+    attr a = attrStmtToExpr a,
+    equals eq = equalityPairToExpr eq,
+    subgraph sg = subgraphToExpr directed sg}
+
+## Convert a subgraph identifier to an expression
+term subgraphIdToExpr = λsid. spaceSep
+    (optionals.givens
+      [optionals.given (cst "subgraph"), optionals.map idToExpr (SubgraphId/ sid)])
+
+## Convert a subgraph to an expression
+term subgraphToExpr = λdirected, sg.
+  let mid := Subgraph/subgraphId sg, stmts := Subgraph/statements sg, body := brackets
+      curlyBraces
+      inlineStyle
+      (spaceSep (lists.map (stmtToExpr directed) stmts))
+  in spaceSep
+    (optionals.givens [optionals.map subgraphIdToExpr mid, optionals.given body])

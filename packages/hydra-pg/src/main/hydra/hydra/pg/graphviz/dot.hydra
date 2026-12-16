@@ -1,0 +1,87 @@
+# hydra-syntax: 2
+## A model from the Graphviz DOT graph description language. Based on the grammar at https://graphviz.org/doc/info/lang.html
+module hydra.pg.graphviz.dot
+
+## A Graphviz DOT attribute list: one or more comma/semicolon-separated lists of key-value pairs
+type AttrList = wrap ((list ((list EqualityPair)@{minLength = 1:int32}))@{minLength = 1:int32})
+
+## A Graphviz DOT attribute statement applying default attributes to graph, node, or edge elements
+type AttrStmt = record{
+  type: AttrType,
+  attributes: AttrList}
+
+## The target of a Graphviz DOT attribute statement: graph, node, or edge
+type AttrType = union{
+  graph: unit,
+  node: unit,
+  edge: unit}
+
+## A Graphviz DOT compass point, used to select a specific side of a node for edge attachment
+type CompassPt = union{
+  n: unit,
+  ne: unit,
+  e: unit,
+  se: unit,
+  s: unit,
+  sw: unit,
+  w: unit,
+  nw: unit,
+  c: unit,
+  none: unit}
+
+## A Graphviz DOT edge statement connecting a chain of nodes or subgraphs
+type EdgeStmt = record{
+  left: NodeOrSubgraph,
+  right: (list NodeOrSubgraph)@{minLength = 1:int32},
+  attributes: optional AttrList}
+
+## A Graphviz DOT key = value pair
+type EqualityPair = record{
+  left: Id,
+  right: Id}
+
+## A Graphviz DOT graph: an optionally strict, optionally directed graph with an optional ID and a list of statements
+type Graph = record{
+  strict: boolean,
+  directed: boolean,
+  id: optional Id,
+  statements: list Stmt}
+
+## A Graphviz DOT identifier
+type Id = wrap string
+
+## A Graphviz DOT node identifier, with an optional port
+type NodeId = record{
+  id: Id,
+  port: optional Port}
+
+## A Graphviz DOT node or subgraph, as an edge endpoint
+type NodeOrSubgraph = union{
+  node: NodeId,
+  subgraph: Subgraph}
+
+## A Graphviz DOT node statement, with an optional attribute list
+type NodeStmt = record{
+  id: NodeId,
+  attributes: optional AttrList}
+
+## A Graphviz DOT port: an optional identifier and/or compass point specifying an edge attachment point
+type Port = record{
+  id: optional Id,
+  position: optional CompassPt}
+
+## A Graphviz DOT statement: a node, edge, attribute, equality, or subgraph statement
+type Stmt = union{
+  node: NodeStmt,
+  edge: EdgeStmt,
+  attr: AttrStmt,
+  equals: EqualityPair,
+  subgraph: Subgraph}
+
+## A Graphviz DOT subgraph, with an optional ID and a list of statements
+type Subgraph = record{
+  subgraphId: optional SubgraphId,
+  statements: list Stmt}
+
+## The optional identifier of a Graphviz DOT subgraph
+type SubgraphId = wrap (optional Id)

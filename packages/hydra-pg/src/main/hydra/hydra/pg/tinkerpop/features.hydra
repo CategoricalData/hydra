@@ -1,0 +1,213 @@
+# hydra-syntax: 2
+## A model derived from TinkerPop's Graph.Features. See
+##   https://tinkerpop.apache.org/javadocs/current/core/org/apache/tinkerpop/gremlin/structure/Graph.Features.html
+##
+## An interface that represents the capabilities of a Graph implementation.
+## By default all methods of features return true and it is up to implementers to disable feature they don't support.
+## Users should check features prior to using various functions of TinkerPop to help ensure code portability across implementations.
+## For example, a common usage would be to check if a graph supports transactions prior to calling the commit method on Graph.tx().
+module hydra.pg.tinkerpop.features
+
+import hydra.core.model
+
+## Base interface for features that relate to supporting different data types.
+type DataTypeFeatures = record{
+
+  ## Supports setting of an array of boolean values.
+  supportsBooleanArrayValues: boolean,
+
+  ## Supports setting of a boolean value.
+  supportsBooleanValues: boolean,
+
+  ## Supports setting of an array of byte values.
+  supportsByteArrayValues: boolean,
+
+  ## Supports setting of a byte value.
+  supportsByteValues: boolean,
+
+  ## Supports setting of an array of double values.
+  supportsDoubleArrayValues: boolean,
+
+  ## Supports setting of a double value.
+  supportsDoubleValues: boolean,
+
+  ## Supports setting of an array of float values.
+  supportsFloatArrayValues: boolean,
+
+  ## Supports setting of a float value.
+  supportsFloatValues: boolean,
+
+  ## Supports setting of an array of integer values.
+  supportsIntegerArrayValues: boolean,
+
+  ## Supports setting of a integer value.
+  supportsIntegerValues: boolean,
+
+  ## Supports setting of an array of long values.
+  supportsLongArrayValues: boolean,
+
+  ## Supports setting of a long value.
+  supportsLongValues: boolean,
+
+  ## Supports setting of a Map value.
+  supportsMapValues: boolean,
+
+  ## Supports setting of a List value.
+  supportsMixedListValues: boolean,
+
+  ## Supports setting of a Java serializable value.
+  supportsSerializableValues: boolean,
+
+  ## Supports setting of an array of string values.
+  supportsStringArrayValues: boolean,
+
+  ## Supports setting of a string value.
+  supportsStringValues: boolean,
+
+  ## Supports setting of a List value.
+  supportsUniformListValues: boolean}
+
+## Features that are related to Edge operations.
+type EdgeFeatures = record{
+
+  elementFeatures: ElementFeatures,
+
+  properties: EdgePropertyFeatures,
+
+  ## Determines if an Edge can be added to a Vertex.
+  supportsAddEdges: boolean,
+
+  ## Determines if an Edge can be removed from a Vertex.
+  supportsRemoveEdges: boolean,
+
+  ## Determines if the Graph implementation uses upsert functionality as opposed to insert functionality for Vertex.addEdge(String, Vertex, Object...).
+  supportsUpsert: boolean}
+
+## Features that are related to Edge Property objects.
+type EdgePropertyFeatures = record{
+  propertyFeatures: PropertyFeatures}
+
+## Features that are related to Element objects.
+type ElementFeatures = record{
+
+  ## Determines if an Element allows properties to be added.
+  supportsAddProperty: boolean,
+
+  ## Determines if an Element any Java object is a suitable identifier.
+  supportsAnyIds: boolean,
+
+  ## Determines if an Element has a specific custom object as their internal representation.
+  supportsCustomIds: boolean,
+
+  ## Determines if an Element has numeric identifiers as their internal representation.
+  supportsNumericIds: boolean,
+
+  ## Determines if an Element allows properties to be removed.
+  supportsRemoveProperty: boolean,
+
+  ## Determines if an Element has string identifiers as their internal representation.
+  supportsStringIds: boolean,
+
+  ## Determines if an Element can have a user defined identifier.
+  supportsUserSuppliedIds: boolean,
+
+  ## Determines if an Element has UUID identifiers as their internal representation.
+  supportsUuidIds: boolean}
+
+## Additional features which are needed for the complete specification of language constraints in Hydra, above and beyond TinkerPop Graph.Features
+type ExtraFeatures a = record{
+  supportsMapKey: Type → boolean}
+
+## An interface that represents the capabilities of a Graph implementation. By default all methods of features return true and it is up to implementers to disable feature they don't support. Users should check features prior to using various functions of TinkerPop to help ensure code portability across implementations. For example, a common usage would be to check if a graph supports transactions prior to calling the commit method on Graph.tx().
+##
+## As an additional notice to Graph Providers, feature methods will be used by the test suite to determine which tests will be ignored and which will be executed, therefore proper setting of these features is essential to maximizing the amount of testing performed by the suite. Further note, that these methods may be called by the TinkerPop core code to determine what operations may be appropriately executed which will have impact on features utilized by users.
+type Features = record{
+
+  ## Gets the features related to edge operation.
+  edge: EdgeFeatures,
+
+  ## Gets the features related to graph operation.
+  graph: GraphFeatures,
+
+  ## Gets the features related to vertex operation.
+  vertex: VertexFeatures}
+
+## Features specific to a operations of a graph.
+type GraphFeatures = record{
+
+  ## Determines if the Graph implementation supports GraphComputer based processing.
+  supportsComputer: boolean,
+
+  ## Determines if the Graph implementation supports more than one connection to the same instance at the same time.
+  supportsConcurrentAccess: boolean,
+
+  ## Determines if the Graph implementations supports read operations as executed with the GraphTraversalSource.io(String) step.
+  supportsIoRead: boolean,
+
+  ## Determines if the Graph implementations supports write operations as executed with the GraphTraversalSource.io(String) step.
+  supportsIoWrite: boolean,
+
+  ## Determines if the Graph implementation supports persisting it's contents natively to disk.
+  supportsPersistence: boolean,
+
+  ## Determines if the Graph implementation supports threaded transactions which allow a transaction to be executed across multiple threads via Transaction.createThreadedTx().
+  supportsThreadedTransactions: boolean,
+
+  ## Determines if the Graph implementations supports transactions.
+  supportsTransactions: boolean,
+
+  ## Gets the features related to graph sideEffects operation.
+  variables: VariableFeatures}
+
+## A base interface for Edge or Vertex Property features.
+type PropertyFeatures = record{
+
+  dataTypeFeatures: DataTypeFeatures,
+
+  ## Determines if an Element allows for the processing of at least one data type defined by the features.
+  supportsProperties: boolean}
+
+## Features for Graph.Variables.
+type VariableFeatures = record{
+
+  dataTypeFeatures: DataTypeFeatures,
+
+  ## If any of the features on Graph.Features.VariableFeatures is true then this value must be true.
+  supportsVariables: boolean}
+
+## Features that are related to Vertex operations.
+type VertexFeatures = record{
+
+  elementFeatures: ElementFeatures,
+
+  properties: VertexPropertyFeatures,
+
+  ## Determines if a Vertex can be added to the Graph.
+  supportsAddVertices: boolean,
+
+  ## Determines if a Vertex can support non-unique values on the same key.
+  supportsDuplicateMultiProperties: boolean,
+
+  ## Determines if a Vertex can support properties on vertex properties.
+  supportsMetaProperties: boolean,
+
+  ## Determines if a Vertex can support multiple properties with the same key.
+  supportsMultiProperties: boolean,
+
+  ## Determines if a Vertex can be removed from the Graph.
+  supportsRemoveVertices: boolean,
+
+  ## Determines if the Graph implementation uses upsert functionality as opposed to insert functionality for Graph.addVertex(String).
+  supportsUpsert: boolean}
+
+## Features that are related to Vertex Property objects.
+type VertexPropertyFeatures = record{
+
+  dataTypeFeatures: DataTypeFeatures,
+
+  propertyFeatures: PropertyFeatures,
+
+  elementFeatures: ElementFeatures,
+
+  ## Determines if a VertexProperty allows properties to be removed.
+  supportsRemove: boolean}

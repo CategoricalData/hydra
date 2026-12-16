@@ -1,0 +1,286 @@
+# hydra-syntax: 2
+## Functions for converting Hydra terms to Graphviz DOT graphs
+module hydra.pg.graphviz.coder
+
+import hydra.core.lib.eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.names
+import hydra.core.packaging
+import hydra.core.paths
+import hydra.core.print.paths
+import hydra.core.rewriting
+import hydra.core.subterms
+import hydra.pg.graphviz.dot
+
+## Collect (target binding, printed path) for every let-reference in a term node's tree
+term collectLetRefs = λpath, node.
+  let steps := SubtermPath/ path
+  in lists.concat
+    (lists.map
+      (λlink. case TermLink link {
+          reference rl = case TermReference (TermReferenceLink/target rl) {
+              let lv = [(LetVariableReference/variable lv, subtermPath SubtermPath{lists.concat2 steps [TermReferenceLink/step rl]})],
+              _ = []},
+          subterm sl = collectLetRefs
+              SubtermPath{lists.concat2 steps [SubtermLink/step sl]}
+              (SubtermLink/child sl),
+          _ = []})
+      (TermNode/links node))
+
+## Convert a typed graph to a subterm-style (link-view) DOT graph
+term graphToSubtermDotGraph = λgraph. Graph{
+    strict = false,
+    directed = true,
+    statements = graphToSubtermDotStmts standardNamespaces graph}
+
+## Convert a typed graph to binding-level DOT statements over the term graph
+term graphToSubtermDotStmts = λnamespaces, graph. `either`
+    (λ_. [])
+    (λtg.
+      let roots := TermGraph/roots tg, names := maps.keys roots, labelsVisited := lists.foldl
+          (λacc, name.
+            let accLabels := first acc, accVisited := second acc, raw := compactName namespaces name, uniq := chooseUniqueLabel accVisited raw
+            in (maps.insert name uniq accLabels, sets.insert uniq accVisited))
+          (maps.empty, sets.empty)
+          names, labels := first labelsVisited, labelOf := λname. withDefault
+            (Name/ name)
+            (maps.lookup name labels), nodeStmt := λname. Stmt{
+            node = NodeStmt{
+              id = toNodeId Id{labelOf name},
+              attributes = given AttrList{[[labelAttr (labelOf name)]]}}}, edgeStmtsForRoot := λnm, node.
+          let srcLabel := labelOf nm
+          in lists.map
+            (λnt. toEdgeStmt
+                wrap(Id){srcLabel}
+                Id{labelOf (first nt)}
+                (given AttrList{[[labelAttr (second nt)]]}))
+            (collectLetRefs SubtermPath{[]} node)
+      in lists.concat2
+        (lists.map nodeStmt names)
+        (lists.concat
+          (lists.map
+            (λnt. edgeStmtsForRoot (first nt) (second nt))
+            (maps.toList roots))))
+    (graphToTermGraph graph)
+
+## Create a DOT label attribute
+term labelAttr = λlab. EqualityPair{left = Id{"label"}, right = wrap(Id){lab}}
+
+## Create DOT label attributes with a node style
+term labelAttrs = λstyle, lab.
+  let styleAttrs := ifElse
+      (equal style nodeStyleSimple)
+      []
+      (ifElse
+        (equal style nodeStyleElement)
+        [
+          EqualityPair{left = Id{"style"}, right = Id{"filled"}},
+          EqualityPair{left = Id{"fillcolor"}, right = Id{"lightyellow"}}]
+        (ifElse
+          (equal style nodeStyleVariable)
+          [EqualityPair{left = Id{"style"}, right = Id{"filled"}}, EqualityPair{left = Id{"fillcolor"}, right = Id{"lightcyan"}}]
+          [EqualityPair{left = Id{"style"}, right = Id{"filled"}}, EqualityPair{left = Id{"fillcolor"}, right = Id{"linen"}}]))
+  in AttrList{[lists.concat2 [labelAttr lab] styleAttrs]}
+
+## The 'element' node style
+term nodeStyleElement = "element"
+
+## The 'primitive' node style
+term nodeStylePrimitive = "primitive"
+
+## The 'simple' node style
+term nodeStyleSimple = "simple"
+
+## The 'variable' node style
+term nodeStyleVariable = "variable"
+
+## Construct a map from namespace to prefix for all standard libraries
+term standardNamespaces =
+  map{
+    ModuleName{"hydra.core.lib.chars"} = "chars",
+    ModuleName{"hydra.core.lib.effects"} = "effects",
+    ModuleName{"hydra.core.lib.eithers"} = "eithers",
+    ModuleName{"hydra.core.lib.equality"} = "equality",
+    ModuleName{"hydra.core.lib.files"} = "files",
+    ModuleName{"hydra.core.lib.functions"} = "functions",
+    ModuleName{"hydra.core.lib.hashing"} = "hashing",
+    ModuleName{"hydra.core.lib.lists"} = "lists",
+    ModuleName{"hydra.core.lib.literals"} = "literals",
+    ModuleName{"hydra.core.lib.logic"} = "logic",
+    ModuleName{"hydra.core.lib.maps"} = "maps",
+    ModuleName{"hydra.core.lib.math"} = "math",
+    ModuleName{"hydra.core.lib.optionals"} = "optionals",
+    ModuleName{"hydra.core.lib.ordering"} = "ordering",
+    ModuleName{"hydra.core.lib.pairs"} = "pairs",
+    ModuleName{"hydra.core.lib.regex"} = "regex",
+    ModuleName{"hydra.core.lib.sets"} = "sets",
+    ModuleName{"hydra.core.lib.strings"} = "strings",
+    ModuleName{"hydra.core.lib.system"} = "system",
+    ModuleName{"hydra.core.lib.text"} = "text"}
+
+## Compute a label and node style for a term
+term termLabel = λcompact, namespaces, `term`.
+  let simpleLabel := λlab. (lab, nodeStyleSimple)
+  in case Term `term` {
+    annotated _ = simpleLabel "@{}",
+    application _ = simpleLabel (ifElse compact "$" "apply"),
+    lambda _ = simpleLabel (ifElse compact "λ" "lambda"),
+    project proj = simpleLabel
+        (strings.concat
+          ["{", compactName namespaces (Projection/typeName proj), "}.", Name/ (Projection/fieldName proj)]),
+    cases cs = simpleLabel
+        (strings.concat
+          ["cases_{", compactName namespaces (CaseStatement/typeName cs), "}"]),
+    unwrap name = simpleLabel
+        (strings.concat
+          ["unwrap_{", compactName namespaces name, "}"]),
+    let _ = simpleLabel "let",
+    list _ = simpleLabel (ifElse compact "[]" "list"),
+    literal l = simpleLabel
+        (case Literal l {
+          binary s = binaryToBase64 s,
+          boolean b = printBoolean b,
+          integer i = case IntegerValue i {
+              bigint v = printBigint v,
+              int8 v = printInt8 v,
+              int16 v = printInt16 v,
+              int32 v = printInt32 v,
+              int64 v = printInt64 v,
+              uint8 v = printUint8 v,
+              uint16 v = printUint16 v,
+              uint32 v = printUint32 v,
+              uint64 v = printUint64 v,
+              _ = "?"},
+          float f = case FloatValue f {
+              float32 v = printFloat32 v,
+              float64 v = printFloat64 v,
+              _ = "?"},
+          string s = s,
+          _ = "?"}),
+    map _ = simpleLabel (ifElse compact "<,>" "map"),
+    optional _ = simpleLabel (ifElse compact "opt" "optional"),
+    record rec = simpleLabel
+        (strings.concat2
+          "∧"
+          (compactName namespaces (Record/typeName rec))),
+    typeLambda _ = simpleLabel "tyabs",
+    typeApplication _ = simpleLabel "tyapp",
+    inject inj = simpleLabel
+        (strings.concat2
+          "⊻"
+          (compactName namespaces (Injection/typeName inj))),
+    variable name = simpleLabel (compactName namespaces name),
+    wrap wt = simpleLabel
+        (strings.concat
+          ["(", compactName namespaces (WrappedTerm/typeName wt), ")"]),
+    _ = simpleLabel "?"}
+
+## Convert a term to a full DOT graph
+term termToDotGraph = λ`term`. Graph{
+    strict = false,
+    directed = true,
+    statements = termToDotStmts standardNamespaces `term`}
+
+## Convert a term to full DOT statements showing term structure
+term termToDotStmts = λnamespaces, `term`.
+  let encode := λmlabstyle, isElement, ids, mparent, stmtsVisited, accessorTerm.
+      let accessor := first accessorTerm, currentTerm := second accessorTerm, stmts := first stmtsVisited, visited := second stmtsVisited, termLS := termLabel true namespaces currentTerm, rawLabel := first termLS, termNodeStyle := second termLS, labelOf := λvis, t.
+          let tls := termLabel true namespaces t, l := first tls, s := second tls
+          in (chooseUniqueLabel vis l, s), labstyle := match
+          mlabstyle
+          (labelOf visited currentTerm)
+          (λls. ls), label := first labstyle, style := second labstyle, nodeStyle := ifElse
+          isElement
+          nodeStyleElement
+          termNodeStyle, selfId := wrap(Id){label}, selfVisited := sets.insert label visited, nodeStmt := Stmt{
+        node = NodeStmt{
+          id = toNodeId selfId,
+          attributes = given (labelAttrs nodeStyle rawLabel)}}, toAccessorEdgeStmt := λacc, sty, i1, i2. toEdgeStmt
+            i1
+            i2
+            (given (labelAttrs sty (subtermStep acc))), edgeAttrs := λlab. AttrList{[[EqualityPair{left = Id{"label"}, right = wrap(Id){lab}}]]}, parentStmt := match
+          mparent
+          []
+          (λparent. [toAccessorEdgeStmt accessor style parent selfId]), selfStmts := lists.concat
+          [stmts, [nodeStmt], parentStmt], dflt := lists.foldl
+          (encode none false ids (given selfId))
+          (selfStmts, selfVisited)
+          (subtermsWithSteps currentTerm)
+      in case Term currentTerm {
+        lambda lam = let v := Lambda/parameter lam, body := Lambda/body lam, vstr := Name/ v, varLabel := chooseUniqueLabel selfVisited vstr, varId := wrap(Id){varLabel}, visited1 := sets.insert varLabel selfVisited, ids1 := maps.insert v varId ids, varNodeStmt := Stmt{
+            node = NodeStmt{
+              id = toNodeId varId,
+              attributes = given (labelAttrs nodeStyleVariable vstr)}}, varEdgeStmt := Stmt{
+            edge = EdgeStmt{
+              left = toNodeOrSubgraph selfId,
+              right = [toNodeOrSubgraph varId],
+              attributes = given (edgeAttrs "var")}}
+          in encode
+            none
+            false
+            ids1
+            (given selfId)
+            (lists.concat [selfStmts, [varNodeStmt, varEdgeStmt]], visited1)
+            (SubtermStep{lambdaBody}, body),
+        let letExpr = let bindings := Let/bindings letExpr, env := Let/body letExpr, addBindingIds := λidsVis, binding.
+              let curIds := first idsVis, curVis := second idsVis, bname := Binding/name binding, bterm := Binding/term binding, bls := labelOf curVis bterm, blab := first bls
+              in (maps.insert bname wrap(Id){blab} curIds, sets.insert blab curVis), idsVis1 := lists.foldl
+              addBindingIds
+              (ids, visited)
+              bindings, ids1 := first idsVis1, addBindingTerm := λstVis, binding.
+              let bname := Binding/name binding, bterm := Binding/term binding, blab := Id/
+                  (withDefault
+                    Id{"?"}
+                    (maps.lookup bname ids1))
+              in encode
+                (given (blab, nodeStyleElement))
+                true
+                ids1
+                (given selfId)
+                stVis
+                (SubtermStep{letBinding = bname}, bterm), stmts1 := lists.foldl
+              addBindingTerm
+              (selfStmts, selfVisited)
+              bindings
+          in encode
+            none
+            false
+            ids1
+            (given selfId)
+            stmts1
+            (SubtermStep{letBody}, env),
+        variable name = match
+            (maps.lookup name ids)
+            dflt
+            (λi. (lists.concat2 stmts [toAccessorEdgeStmt accessor style (withDefault selfId mparent) i], visited)),
+        _ = dflt}
+  in first
+    (encode
+      none
+      false
+      maps.empty
+      none
+      ([], sets.empty)
+      (SubtermStep{annotatedBody}, `term`))
+
+## Create a DOT edge statement
+term toEdgeStmt = λi1, i2, attrs. Stmt{
+    edge = EdgeStmt{
+      left = toNodeOrSubgraph i1,
+      right = [toNodeOrSubgraph i2],
+      attributes = attrs}}
+
+## Create a DOT NodeId from an Id
+term toNodeId = λi. NodeId{id = i}
+
+## Create a DOT NodeOrSubgraph from an Id
+term toNodeOrSubgraph = λi. NodeOrSubgraph{node = toNodeId i}

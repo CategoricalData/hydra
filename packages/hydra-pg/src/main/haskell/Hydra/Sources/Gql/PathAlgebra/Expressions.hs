@@ -26,7 +26,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> (kernelTypesModuleNames),
+            moduleDependencies = unqualifiedDep <$> [],
             moduleMetadata = descriptionMetadata (Just "Algebraic expression trees for the path algebra by Angles et al., extended for GQL support")}
   where
     -- Alphabetical order by local type name, per the definition-ordering style guide

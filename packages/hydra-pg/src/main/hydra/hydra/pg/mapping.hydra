@@ -1,0 +1,90 @@
+# hydra-syntax: 2
+## A model for property graph mapping specifications. See https://github.com/CategoricalData/hydra/wiki/Property-graphs
+module hydra.pg.mapping
+
+import hydra.core.coders
+import hydra.core.model
+import hydra.pg.model
+
+## Configurable annotation keys for property graph mapping specifications
+type AnnotationSchema = record{
+  vertexLabel: string,
+  edgeLabel: string,
+  vertexId: string,
+  edgeId: string,
+  propertyKey: string,
+  propertyValue: string,
+  outVertex: string,
+  outVertexLabel: string,
+  inVertex: string,
+  inVertexLabel: string,
+  outEdge: string,
+  outEdgeLabel: string,
+  inEdge: string,
+  inEdgeLabel: string,
+  ignore: string}
+
+## A mapping specification producing edges of a specified label.
+type EdgeSpec = record{
+
+  ## The label of the target edges, which must conform to the edge type associated with that label.
+  label: EdgeLabel,
+
+  ## A specification of the id of each target edge
+  id: ValueSpec,
+
+  ## A specification of the out-vertex reference of each target edge
+  out: ValueSpec,
+
+  ## A specification of the in-vertex reference of each target edge
+  in: ValueSpec,
+
+  ## Zero or more property specifications for each target edge
+  properties: list PropertySpec}
+
+## Either a vertex specification or an edge specification
+type ElementSpec = union{
+  vertex: VertexSpec,
+  edge: EdgeSpec}
+
+## A mapping specification producing properties of a specified key, and values of the appropriate type.
+type PropertySpec = record{
+
+  ## The key of the target properties
+  key: PropertyKey,
+
+  ## A specification of the value of each target property, which must conform to the type associated with the property key
+  value: ValueSpec}
+
+## A set of mappings which translates between Hydra terms and annotations, and application-specific property graph types
+type Schema s t v e = record{
+  vertexIdTypes: Coder Type t e,
+  vertexIds: Coder Term v e,
+  edgeIdTypes: Coder Type t e,
+  edgeIds: Coder Term v e,
+  propertyTypes: Coder Type t e,
+  propertyValues: Coder Term v e,
+  annotations: AnnotationSchema,
+  defaultVertexId: v,
+  defaultEdgeId: v}
+
+## A mapping specification producing values (usually literal values) whose type is understood in context
+type ValueSpec = union{
+
+  ## A trivial no-op specification which passes the entire value
+  value: unit,
+
+  ## A compact path representing the function, e.g. engine-${engineInfo/model/name}
+  pattern: string}
+
+## A mapping specification producing vertices of a specified label
+type VertexSpec = record{
+
+  ## The label of the target vertices, which must conform to the vertex type associated with that label.
+  label: VertexLabel,
+
+  ## A specification of the id of each target vertex
+  id: ValueSpec,
+
+  ## Zero or more property specifications for each target vertex
+  properties: list PropertySpec}

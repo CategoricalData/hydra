@@ -29,7 +29,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [RdfSyntax.ns, PgModel.ns, Core.ns],
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.pg.model", ModuleName "hydra.rdf.syntax"],
             moduleMetadata = descriptionMetadata (Just "Environment types for property graph to RDF mapping")}
   where
     definitions = [

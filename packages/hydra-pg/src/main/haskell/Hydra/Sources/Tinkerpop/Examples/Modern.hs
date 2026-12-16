@@ -38,7 +38,7 @@ module_ = Module {
     moduleDefinitions = [
       Phantoms.toDefinition modernGraph,
       Phantoms.toDefinition modernSchema],
-    moduleDependencies = Bootstrap.unqualifiedDep <$> [KernelCore.ns, PgModel.ns],
+    moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.model", ModuleName "hydra.pg.model"],
     moduleMetadata = Bootstrap.descriptionMetadata $ Just
       "The TinkerPop \"Modern\" property graph (schema and data), encoded as Hydra terms. The canonical example graph used throughout Apache TinkerPop documentation."}
 

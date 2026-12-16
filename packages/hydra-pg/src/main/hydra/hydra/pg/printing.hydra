@@ -1,0 +1,48 @@
+# hydra-syntax: 2
+## Printing functions for property graph elements
+module hydra.pg.printing
+
+import hydra.core.lib.lists as lists
+import hydra.core.lib.maps as maps
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+import hydra.pg.model
+
+## Print an edge using the provided value printer
+term printEdge = λprintValue, edge.
+  let label := EdgeLabel/ (Edge/label edge), id := printValue (Edge/id edge), outId := printValue (Edge/out edge), inId := printValue (Edge/in edge), props := strings.join
+      ", "
+      (lists.map
+        (λp. printProperty printValue (first p) (second p))
+        (maps.toList (Edge/properties edge)))
+  in strings.concat
+    [id, ": ", "(", outId, ")-[:", label, " {", props, "}]->(", inId, ")"]
+
+## Print a graph using the provided value printer
+term printGraph = λprintValue, graph. printLazyGraph
+    printValue
+    LazyGraph{
+      vertices = maps.elems (Graph/vertices graph),
+      edges = maps.elems (Graph/edges graph)}
+
+## Print a lazy graph using the provided value printer
+term printLazyGraph = λprintValue, lg.
+  let vertices := LazyGraph/vertices lg, edges := LazyGraph/edges lg
+  in strings.concat
+    [
+      "vertices:",
+      strings.concat (lists.map (λv. strings.concat ["\n\t", printVertex printValue v]) vertices),
+      "\nedges:",
+      strings.concat (lists.map (λe. strings.concat ["\n\t", printEdge printValue e]) edges)]
+
+## Print a property using the provided value printer
+term printProperty = λprintValue, key, value. strings.concat [PropertyKey/ key, ": ", printValue value]
+
+## Print a vertex using the provided value printer
+term printVertex = λprintValue, vertex.
+  let label := VertexLabel/ (Vertex/label vertex), id := printValue (Vertex/id vertex), props := strings.join
+      ", "
+      (lists.map
+        (λp. printProperty printValue (first p) (second p))
+        (maps.toList (Vertex/properties vertex)))
+  in strings.concat [id, ": (", label, ": {", props, "})"]

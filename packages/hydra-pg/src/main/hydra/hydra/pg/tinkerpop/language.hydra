@@ -1,0 +1,139 @@
+# hydra-syntax: 2
+## Language constraints based on TinkerPop Graph.Features
+module hydra.pg.tinkerpop.language
+
+import hydra.core.coders
+import hydra.core.file
+import hydra.core.lib.logic
+import hydra.core.lib.optionals
+import hydra.core.lib.sets
+import hydra.core.model
+import hydra.core.strip
+import hydra.core.util
+import hydra.core.variants
+import hydra.pg.tinkerpop.features
+
+## Populate language constraints based on TinkerPop Graph.Features
+term tinkerpopLanguage = λname, features, extras.
+  let vpFeatures := VertexPropertyFeatures/dataTypeFeatures
+      (VertexFeatures/properties (Features/vertex features)), cond := λv, b. ifElse b (`given` v) none, supportsLists := or
+      (DataTypeFeatures/supportsBooleanArrayValues
+        vpFeatures)
+      (or
+        (DataTypeFeatures/supportsByteArrayValues
+          vpFeatures)
+        (or
+          (DataTypeFeatures/supportsDoubleArrayValues
+            vpFeatures)
+          (or
+            (DataTypeFeatures/supportsFloatArrayValues
+              vpFeatures)
+            (or
+              (DataTypeFeatures/supportsIntegerArrayValues
+                vpFeatures)
+              (or
+                (DataTypeFeatures/supportsLongArrayValues
+                  vpFeatures)
+                (DataTypeFeatures/supportsStringArrayValues
+                  vpFeatures)))))), supportsLiterals := true, supportsMaps := DataTypeFeatures/supportsMapValues vpFeatures, literalVariants := fromList
+      (givens
+        [
+          cond LiteralVariant{`binary`} (DataTypeFeatures/supportsByteArrayValues vpFeatures),
+          cond LiteralVariant{`boolean`} (DataTypeFeatures/supportsBooleanValues vpFeatures),
+          cond
+            LiteralVariant{float}
+            (or (DataTypeFeatures/supportsFloatValues vpFeatures) (DataTypeFeatures/supportsDoubleValues vpFeatures)),
+          cond
+            LiteralVariant{integer}
+            (or (DataTypeFeatures/supportsIntegerValues vpFeatures) (DataTypeFeatures/supportsLongValues vpFeatures)),
+          cond LiteralVariant{`string`} (DataTypeFeatures/supportsStringValues vpFeatures)]), floatTypes := fromList
+      (givens
+        [
+          cond FloatType{`float32`} (DataTypeFeatures/supportsFloatValues vpFeatures),
+          cond FloatType{`float64`} (DataTypeFeatures/supportsDoubleValues vpFeatures)]), integerTypes := fromList
+      (givens
+        [
+          cond IntegerType{`int32`} (DataTypeFeatures/supportsIntegerValues vpFeatures),
+          cond IntegerType{`int64`} (DataTypeFeatures/supportsLongValues vpFeatures)]), termVariants := fromList
+      (givens
+        [
+          cond TermVariant{`list`} supportsLists,
+          cond TermVariant{literal} supportsLiterals,
+          cond TermVariant{`map`} supportsMaps,
+          `given` TermVariant{`optional`}]), typeVariants := fromList
+      (givens
+        [
+          cond TypeVariant{`list`} supportsLists,
+          cond TypeVariant{literal} supportsLiterals,
+          cond TypeVariant{`map`} supportsMaps,
+          `given` TypeVariant{`optional`},
+          `given` TypeVariant{`wrap`}]), typePredicate := λtyp.
+      let dt := deannotateType typ
+      in case Type dt {
+        list t = case Type (deannotateType t) {
+            literal lt = case LiteralType lt {
+                boolean _ = DataTypeFeatures/supportsBooleanArrayValues
+                    vpFeatures,
+                float ft = case FloatType ft {
+                    float64 _ = DataTypeFeatures/supportsDoubleArrayValues
+                        vpFeatures,
+                    float32 _ = DataTypeFeatures/supportsFloatArrayValues
+                        vpFeatures,
+                    _ = false},
+                integer it = case IntegerType it {
+                    uint8 _ = DataTypeFeatures/supportsByteArrayValues
+                        vpFeatures,
+                    int32 _ = DataTypeFeatures/supportsIntegerArrayValues
+                        vpFeatures,
+                    int64 _ = DataTypeFeatures/supportsLongArrayValues
+                        vpFeatures,
+                    _ = false},
+                string _ = DataTypeFeatures/supportsStringArrayValues
+                    vpFeatures,
+                _ = false},
+            _ = false},
+        literal _ = true,
+        map mt = ExtraFeatures/supportsMapKey
+            extras
+            (MapType/keys mt),
+        wrap _ = true,
+        optional ot = case Type (deannotateType ot) {
+            literal _ = true,
+            _ = false},
+        _ = true}
+  in Language{
+    name = name,
+    constraints = LanguageConstraints{
+      literalVariants = literalVariants,
+      floatTypes = floatTypes,
+      integerTypes = integerTypes,
+      termVariants = termVariants,
+      typeVariants = typeVariants,
+      types = typePredicate},
+    supportedFeatures = fromList
+        [
+          LanguageFeature{partialApplication},
+          LanguageFeature{nestedCaseStatements},
+          LanguageFeature{nestedPolymorphicLetBindings}],
+    caseConventions = CaseConventions{
+      constant = CaseConvention{
+        upperSnake},
+      directory = CaseConvention{
+        lowerSnake},
+      enumValue = CaseConvention{
+        pascal},
+      field = CaseConvention{
+        camel},
+      file = CaseConvention{
+        lowerSnake},
+      module = CaseConvention{
+        lowerSnake},
+      term = CaseConvention{
+        camel},
+      termVariable = CaseConvention{
+        camel},
+      type = CaseConvention{
+        pascal},
+      typeVariable = CaseConvention{
+        pascal}},
+    defaultFileExtension = FileExtension{"groovy"}}

@@ -1,0 +1,412 @@
+# hydra-syntax: 2
+## Validation functions for Neo4j property graphs
+module hydra.pg.validate.neo4j
+
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.model
+import hydra.core.validation
+import hydra.pg.error.neo4j
+import hydra.pg.neo4j.model
+
+## All Neo4j validation rule names, as fully qualified 'hydra.pg.error.neo4j.<UnionType>.<variant>' strings.
+term allNeo4jRuleNames =
+  [
+    Name{"hydra.pg.error.neo4j.InvalidNodeError.keyViolation"},
+    Name{"hydra.pg.error.neo4j.InvalidNodeError.missingImpliedLabel"},
+    Name{"hydra.pg.error.neo4j.InvalidNodeError.missingProperty"},
+    Name{"hydra.pg.error.neo4j.InvalidNodeError.noSuchLabel"},
+    Name{"hydra.pg.error.neo4j.InvalidNodeError.uniquenessViolation"},
+    Name{"hydra.pg.error.neo4j.InvalidNodeError.wrongPropertyType"},
+    Name{"hydra.pg.error.neo4j.InvalidRelationshipError.endNodeNotFound"},
+    Name{"hydra.pg.error.neo4j.InvalidRelationshipError.keyViolation"},
+    Name{"hydra.pg.error.neo4j.InvalidRelationshipError.missingProperty"},
+    Name{"hydra.pg.error.neo4j.InvalidRelationshipError.noMatchingPattern"},
+    Name{"hydra.pg.error.neo4j.InvalidRelationshipError.noSuchType"},
+    Name{"hydra.pg.error.neo4j.InvalidRelationshipError.startNodeNotFound"},
+    Name{"hydra.pg.error.neo4j.InvalidRelationshipError.uniquenessViolation"},
+    Name{"hydra.pg.error.neo4j.InvalidRelationshipError.wrongPropertyType"}]
+
+## Append a rule-tagged InvalidNodeError finding to a ValidationResult, classifying as error or warning per the profile and respecting maxErrors/maxWarnings bounds.
+term appendFindingNode = λp, acc, finding. optionals.match
+    finding
+    acc
+    (λrp.
+      let ruleName := first rp in
+      let payload := second rp in
+      let errs := ValidationResult/errors acc in
+      let wrns := ValidationResult/warnings acc in
+      ifElse
+        (sets.member ruleName (ValidationProfile/errorRules p))
+        (ifElse
+          (lt (lists.length errs) (ValidationProfile/maxErrors p))
+          ValidationResult{
+            errors = lists.concat2 errs (lists.singleton payload),
+            warnings = wrns}
+          acc)
+        (ifElse
+          (sets.member ruleName (ValidationProfile/warningRules p))
+          (ifElse
+            (lt (lists.length wrns) (ValidationProfile/maxWarnings p))
+            ValidationResult{
+              errors = errs,
+              warnings = lists.concat2
+                  wrns
+                  (lists.singleton payload)}
+            acc)
+          acc))
+
+## Append a rule-tagged InvalidRelationshipError finding to a ValidationResult.
+term appendFindingRelationship = λp, acc, finding. optionals.match
+    finding
+    acc
+    (λrp.
+      let ruleName := first rp in
+      let payload := second rp in
+      let errs := ValidationResult/errors acc in
+      let wrns := ValidationResult/warnings acc in
+      ifElse
+        (sets.member ruleName (ValidationProfile/errorRules p))
+        (ifElse
+          (lt (lists.length errs) (ValidationProfile/maxErrors p))
+          ValidationResult{
+            errors = lists.concat2
+                errs
+                (lists.singleton payload),
+            warnings = wrns}
+          acc)
+        (ifElse
+          (sets.member ruleName (ValidationProfile/warningRules p))
+          (ifElse
+            (lt (lists.length wrns) (ValidationProfile/maxWarnings p))
+            ValidationResult{
+              errors = errs,
+              warnings = lists.concat2
+                  wrns
+                  (lists.singleton payload)}
+            acc)
+          acc))
+
+## The default (open-world) validation profile for Neo4j validation. Every rule except the closed-world noSuchLabel/noSuchType rules is classified as an error; no warnings; maxErrors=1, maxWarnings=20.
+term defaultNeo4jProfile =
+  ValidationProfile{
+    errorRules = sets.fromList
+        [
+          Name{"hydra.pg.error.neo4j.InvalidNodeError.keyViolation"},
+          Name{"hydra.pg.error.neo4j.InvalidNodeError.missingImpliedLabel"},
+          Name{"hydra.pg.error.neo4j.InvalidNodeError.missingProperty"},
+          Name{"hydra.pg.error.neo4j.InvalidNodeError.uniquenessViolation"},
+          Name{"hydra.pg.error.neo4j.InvalidNodeError.wrongPropertyType"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.endNodeNotFound"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.keyViolation"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.missingProperty"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.noMatchingPattern"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.startNodeNotFound"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.uniquenessViolation"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.wrongPropertyType"}],
+    warningRules = sets.empty,
+    maxErrors = 1:int32,
+    maxWarnings = 20:int32}
+
+## True iff the given rule name appears in the profile's errorRules or warningRules.
+term enabledNeo4j = λp, ruleName. or
+    (sets.member ruleName (ValidationProfile/errorRules p))
+    (sets.member ruleName (ValidationProfile/warningRules p))
+
+## Given a list of nodes, return a function from element id to that node's labels (or nothing if no node has that id).
+term labelsForId = λnodes.
+  let m := maps.fromList (lists.map (λn. (ElementId/ (Node/id n), Node/labels n)) nodes)
+  in λeid. maps.lookup (ElementId/ eid) m
+
+## True iff the given Value has the kind required by the given ValueType.
+term matchesValueType = λvt, v. case ValueType vt {
+    boolean _ = case Value v {boolean _ = true, _ = false},
+    string _ = case Value v {string _ = true, _ = false},
+    integer _ = case Value v {integer _ = true, _ = false},
+    float _ = case Value v {float _ = true, _ = false},
+    date _ = case Value v {date _ = true, _ = false},
+    localTime _ = case Value v {localTime _ = true, _ = false},
+    zonedTime _ = case Value v {time _ = true, _ = false},
+    localDateTime _ = case Value v {localDateTime _ = true, _ = false},
+    zonedDateTime _ = case Value v {dateTime _ = true, _ = false},
+    duration _ = case Value v {duration _ = true, _ = false},
+    point _ = case Value v {point _ = true, _ = false},
+    list inner = case Value v {
+        list xs = lists.foldl
+            (λacc, x. and acc (matchesValueType inner x))
+            true
+            xs,
+        _ = false},
+    vector _ = case Value v {list _ = true, _ = false},
+    union members = lists.foldl (λacc, m. or acc (matchesValueType m v)) false members}
+
+## The strict (closed-world) validation profile for Neo4j validation. Like the default, but a node or relationship that matches no element type is also an error.
+term strictNeo4jProfile =
+  ValidationProfile{
+    errorRules = sets.fromList
+        [
+          Name{"hydra.pg.error.neo4j.InvalidNodeError.keyViolation"},
+          Name{"hydra.pg.error.neo4j.InvalidNodeError.missingImpliedLabel"},
+          Name{"hydra.pg.error.neo4j.InvalidNodeError.missingProperty"},
+          Name{"hydra.pg.error.neo4j.InvalidNodeError.noSuchLabel"},
+          Name{"hydra.pg.error.neo4j.InvalidNodeError.uniquenessViolation"},
+          Name{"hydra.pg.error.neo4j.InvalidNodeError.wrongPropertyType"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.endNodeNotFound"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.keyViolation"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.missingProperty"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.noMatchingPattern"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.noSuchType"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.startNodeNotFound"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.uniquenessViolation"},
+          Name{"hydra.pg.error.neo4j.InvalidRelationshipError.wrongPropertyType"}],
+    warningRules = sets.empty,
+    maxErrors = 1:int32,
+    maxWarnings = 20:int32}
+
+## Validate a Neo4j graph (nodes and relationships) against a GraphType under the given ValidationProfile, returning a ValidationResult InvalidGraphError. Each element is validated element-wise and its findings lifted into graph-level findings tagged with the element id. Cross-element uniqueness/key checks are not yet performed.
+term validateGraph = λp, gt, nodes, rels.
+  let resolver := given (labelsForId nodes), nodeFindings := lists.bind
+      nodes
+      (λn. lists.map
+          (λe. InvalidGraphError{
+              node = InvalidGraphNodeError{
+                id = Node/id n,
+                error = e}})
+          (ValidationResult/errors (validateNode p gt n))), relFindings := lists.bind
+      rels
+      (λr. lists.map
+          (λe. InvalidGraphError{
+              relationship = InvalidGraphRelationshipError{
+                id = Relationship/id r,
+                error = e}})
+          (ValidationResult/errors
+            (validateRelationship p resolver gt r))) in
+  let allErrs := lists.take
+      (ValidationProfile/maxErrors p)
+      (lists.concat2 nodeFindings relFindings) in
+  ValidationResult{errors = allErrs, warnings = []}
+
+## Validate a node against a GraphType under the given ValidationProfile, returning a ValidationResult InvalidNodeError. The node is checked against every node element type whose identifying label it carries; a node matching none is valid unless the closed-world noSuchLabel rule is enabled.
+term validateNode = λp, gt, el.
+  let nodeLabels := Node/labels el, props := Node/properties el, matches := lists.filter
+      (λnet. sets.member (NodeElementType/identifyingLabel net) nodeLabels)
+      (GraphType/nodes gt), noMatchCheck := ifElse
+      (enabledNeo4j
+        p
+        Name{"hydra.pg.error.neo4j.InvalidNodeError.noSuchLabel"})
+      (optionals.map
+        (λf. (Name{"hydra.pg.error.neo4j.InvalidNodeError.noSuchLabel"}, f))
+        (ifElse
+          (lists.isEmpty matches)
+          (given InvalidNodeError{
+            noSuchLabel = NoSuchLabelError{
+              labels = sets.toList nodeLabels}})
+          none))
+      none, matchChecks := lists.bind
+      matches
+      (λnet. lists.concat2
+          (lists.map
+            (λlab. ifElse
+                (enabledNeo4j
+                  p
+                  Name{"hydra.pg.error.neo4j.InvalidNodeError.missingImpliedLabel"})
+                (optionals.map
+                  (λf. (Name{"hydra.pg.error.neo4j.InvalidNodeError.missingImpliedLabel"}, f))
+                  (ifElse
+                    (sets.member lab nodeLabels)
+                    none
+                    (given InvalidNodeError{
+                      missingImpliedLabel = MissingLabelError{
+                        label = lab}})))
+                none)
+            (sets.toList (NodeElementType/impliedLabels net)))
+          (lists.bind
+            (NodeElementType/constraints net)
+            (λcd. case Constraint (ConstraintDefinition/body cd) {
+                propertyExistence ec = [
+                  ifElse
+                    (enabledNeo4j p Name{"hydra.pg.error.neo4j.InvalidNodeError.missingProperty"})
+                    (optionals.map
+                      (λf. (Name{"hydra.pg.error.neo4j.InvalidNodeError.missingProperty"}, f))
+                      (optionals.match
+                        (maps.lookup (PropertyExistenceConstraint/property ec) props)
+                        (given InvalidNodeError{missingProperty = PropertyExistenceError{key = PropertyExistenceConstraint/property ec}})
+                        (λ_. none)))
+                    none],
+                key kc = lists.map
+                    (λk. ifElse
+                        (enabledNeo4j
+                          p
+                          Name{"hydra.pg.error.neo4j.InvalidNodeError.missingProperty"})
+                        (optionals.map
+                          (λf. (Name{"hydra.pg.error.neo4j.InvalidNodeError.missingProperty"}, f))
+                          (optionals.match
+                            (maps.lookup k props)
+                            (given InvalidNodeError{
+                              missingProperty = PropertyExistenceError{
+                                key = k}})
+                            (λ_. none)))
+                        none)
+                    (KeyConstraint/properties kc),
+                propertyType tc = [
+                  ifElse
+                    (enabledNeo4j p Name{"hydra.pg.error.neo4j.InvalidNodeError.wrongPropertyType"})
+                    (optionals.map
+                      (λf. (Name{"hydra.pg.error.neo4j.InvalidNodeError.wrongPropertyType"}, f))
+                      (optionals.match
+                        (maps.lookup (PropertyTypeConstraint/property tc) props)
+                        none
+                        (λval. ifElse
+                            (matchesValueType (PropertyTypeConstraint/type tc) val)
+                            none
+                            (given InvalidNodeError{
+                              wrongPropertyType = PropertyTypeError{
+                                key = PropertyTypeConstraint/property tc,
+                                expectedType = PropertyTypeConstraint/type tc,
+                                value = val}}))))
+                    none],
+                propertyUniqueness _ = []})))
+  in lists.foldl
+    (λacc, guarded. ifElse
+        (gte
+          (lists.length (ValidationResult/errors acc))
+          (ValidationProfile/maxErrors p))
+        acc
+        (appendFindingNode p acc guarded))
+    ValidationResult{errors = [], warnings = []}
+    (lists.cons noMatchCheck matchChecks)
+
+## Validate a relationship against a GraphType under the given ValidationProfile, returning a ValidationResult InvalidRelationshipError. Endpoint labels select the applicable (possibly overloaded) relationship element type; property constraints of the matched type are enforced.
+term validateRelationship = λp, labelsForId, gt, rel.
+  let relType := Relationship/type rel, props := Relationship/properties rel, startLabels := optionals.match
+      labelsForId
+      none
+      (λf. f (Relationship/start rel)), endLabels := optionals.match
+      labelsForId
+      none
+      (λf. f (Relationship/end rel)), candidates := lists.filter
+      (λret. equal
+          (RelationshipType/
+            (RelationshipElementType/type ret))
+          (RelationshipType/ relType))
+      (GraphType/relationships gt), matched := lists.filter
+      (λret. and
+          (optionals.match
+            startLabels
+            true
+            (λls. sets.member
+                (RelationshipElementType/startLabel ret)
+                ls))
+          (optionals.match
+            endLabels
+            true
+            (λls. sets.member
+                (RelationshipElementType/endLabel ret)
+                ls)))
+      candidates, noSuchTypeCheck := ifElse
+      (enabledNeo4j
+        p
+        Name{"hydra.pg.error.neo4j.InvalidRelationshipError.noSuchType"})
+      (optionals.map
+        (λf. (Name{"hydra.pg.error.neo4j.InvalidRelationshipError.noSuchType"}, f))
+        (ifElse
+          (lists.isEmpty candidates)
+          (given InvalidRelationshipError{
+            noSuchType = NoSuchRelationshipTypeError{
+              type = relType}})
+          none))
+      none, noPatternCheck := ifElse
+      (enabledNeo4j
+        p
+        Name{"hydra.pg.error.neo4j.InvalidRelationshipError.noMatchingPattern"})
+      (optionals.map
+        (λf. (Name{"hydra.pg.error.neo4j.InvalidRelationshipError.noMatchingPattern"}, f))
+        (ifElse
+          (and
+            (not (lists.isEmpty candidates))
+            (and
+              (and
+                (optionals.isGiven startLabels)
+                (optionals.isGiven endLabels))
+              (lists.isEmpty matched)))
+          (given InvalidRelationshipError{
+            noMatchingPattern = NoMatchingPatternError{
+              allowedPatterns = lists.map
+                  (λret. RelationshipPattern{
+                      startLabel = RelationshipElementType/startLabel ret,
+                      endLabel = RelationshipElementType/endLabel ret})
+                  candidates,
+              actualStartLabels = optionals.match
+                  startLabels
+                  []
+                  (λls. sets.toList ls),
+              actualEndLabels = optionals.match
+                  endLabels
+                  []
+                  (λls. sets.toList ls)}})
+          none))
+      none, propChecks := lists.bind
+      matched
+      (λret. lists.bind
+          (RelationshipElementType/constraints ret)
+          (λcd. case Constraint (ConstraintDefinition/body cd) {
+              propertyExistence ec = [
+                ifElse
+                  (enabledNeo4j p Name{"hydra.pg.error.neo4j.InvalidRelationshipError.missingProperty"})
+                  (optionals.map
+                    (λf. (Name{"hydra.pg.error.neo4j.InvalidRelationshipError.missingProperty"}, f))
+                    (optionals.match
+                      (maps.lookup (PropertyExistenceConstraint/property ec) props)
+                      (given InvalidRelationshipError{
+                        missingProperty = PropertyExistenceError{
+                          key = PropertyExistenceConstraint/property ec}})
+                      (λ_. none)))
+                  none],
+              key kc = lists.map
+                  (λk. ifElse
+                      (enabledNeo4j
+                        p
+                        Name{"hydra.pg.error.neo4j.InvalidRelationshipError.missingProperty"})
+                      (optionals.map
+                        (λf. (Name{"hydra.pg.error.neo4j.InvalidRelationshipError.missingProperty"}, f))
+                        (optionals.match
+                          (maps.lookup k props)
+                          (given InvalidRelationshipError{
+                            missingProperty = PropertyExistenceError{
+                              key = k}})
+                          (λ_. none)))
+                      none)
+                  (KeyConstraint/properties kc),
+              propertyType tc = [
+                ifElse
+                  (enabledNeo4j p Name{"hydra.pg.error.neo4j.InvalidRelationshipError.wrongPropertyType"})
+                  (optionals.map
+                    (λf. (Name{"hydra.pg.error.neo4j.InvalidRelationshipError.wrongPropertyType"}, f))
+                    (optionals.match
+                      (maps.lookup (PropertyTypeConstraint/property tc) props)
+                      none
+                      (λval. ifElse
+                          (matchesValueType (PropertyTypeConstraint/type tc) val)
+                          none
+                          (given InvalidRelationshipError{
+                            wrongPropertyType = PropertyTypeError{
+                              key = PropertyTypeConstraint/property tc,
+                              expectedType = PropertyTypeConstraint/type tc,
+                              value = val}}))))
+                  none],
+              propertyUniqueness _ = []}))
+  in lists.foldl
+    (λacc, guarded. ifElse
+        (gte
+          (lists.length (ValidationResult/errors acc))
+          (ValidationProfile/maxErrors p))
+        acc
+        (appendFindingRelationship p acc guarded))
+    ValidationResult{errors = [], warnings = []}
+    (lists.cons noSuchTypeCheck (lists.cons noPatternCheck propChecks))

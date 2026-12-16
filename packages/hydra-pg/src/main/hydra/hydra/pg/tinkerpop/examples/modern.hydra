@@ -1,0 +1,114 @@
+# hydra-syntax: 2
+## The TinkerPop "Modern" property graph (schema and data), encoded as Hydra terms. The canonical example graph used throughout Apache TinkerPop documentation.
+module hydra.pg.tinkerpop.examples.modern
+
+import hydra.core.model
+import hydra.pg.model
+
+## The TinkerPop Modern property graph data, with int32 Literal ids
+term modernGraph =
+  Graph{
+    vertices = map{
+      Literal{integer = IntegerValue{int32 = 1:int32}} = Vertex{
+        label = VertexLabel{"person"},
+        id = Literal{integer = IntegerValue{int32 = 1:int32}},
+        properties = map{
+          PropertyKey{"age"} = Literal{integer = IntegerValue{int32 = 29:int32}},
+          PropertyKey{"name"} = Literal{string = "marko"}}},
+      Literal{integer = IntegerValue{int32 = 2:int32}} = Vertex{
+        label = VertexLabel{"person"},
+        id = Literal{integer = IntegerValue{int32 = 2:int32}},
+        properties = map{
+          PropertyKey{"age"} = Literal{integer = IntegerValue{int32 = 27:int32}},
+          PropertyKey{"name"} = Literal{string = "vadas"}}},
+      Literal{integer = IntegerValue{int32 = 3:int32}} = Vertex{
+        label = VertexLabel{"software"},
+        id = Literal{integer = IntegerValue{int32 = 3:int32}},
+        properties = map{
+          PropertyKey{"lang"} = Literal{string = "java"},
+          PropertyKey{"name"} = Literal{string = "lop"}}},
+      Literal{integer = IntegerValue{int32 = 4:int32}} = Vertex{
+        label = VertexLabel{"person"},
+        id = Literal{integer = IntegerValue{int32 = 4:int32}},
+        properties = map{
+          PropertyKey{"age"} = Literal{integer = IntegerValue{int32 = 32:int32}},
+          PropertyKey{"name"} = Literal{string = "josh"}}},
+      Literal{integer = IntegerValue{int32 = 5:int32}} = Vertex{
+        label = VertexLabel{"software"},
+        id = Literal{integer = IntegerValue{int32 = 5:int32}},
+        properties = map{
+          PropertyKey{"lang"} = Literal{string = "java"},
+          PropertyKey{"name"} = Literal{string = "ripple"}}},
+      Literal{integer = IntegerValue{int32 = 6:int32}} = Vertex{
+        label = VertexLabel{"person"},
+        id = Literal{integer = IntegerValue{int32 = 6:int32}},
+        properties = map{
+          PropertyKey{"age"} = Literal{integer = IntegerValue{int32 = 35:int32}},
+          PropertyKey{"name"} = Literal{string = "peter"}}}},
+    edges = map{
+      Literal{integer = IntegerValue{int32 = 7:int32}} = Edge{
+        label = EdgeLabel{"knows"},
+        id = Literal{integer = IntegerValue{int32 = 7:int32}},
+        out = Literal{integer = IntegerValue{int32 = 1:int32}},
+        in = Literal{integer = IntegerValue{int32 = 2:int32}},
+        properties = map{PropertyKey{"weight"} = Literal{float = FloatValue{float64 = 0.5:float64}}}},
+      Literal{integer = IntegerValue{int32 = 8:int32}} = Edge{
+        label = EdgeLabel{"knows"},
+        id = Literal{integer = IntegerValue{int32 = 8:int32}},
+        out = Literal{integer = IntegerValue{int32 = 1:int32}},
+        in = Literal{integer = IntegerValue{int32 = 4:int32}},
+        properties = map{PropertyKey{"weight"} = Literal{float = FloatValue{float64 = 1.0:float64}}}},
+      Literal{integer = IntegerValue{int32 = 9:int32}} = Edge{
+        label = EdgeLabel{"created"},
+        id = Literal{integer = IntegerValue{int32 = 9:int32}},
+        out = Literal{integer = IntegerValue{int32 = 1:int32}},
+        in = Literal{integer = IntegerValue{int32 = 3:int32}},
+        properties = map{PropertyKey{"weight"} = Literal{float = FloatValue{float64 = 0.4:float64}}}},
+      Literal{integer = IntegerValue{int32 = 10:int32}} = Edge{
+        label = EdgeLabel{"created"},
+        id = Literal{integer = IntegerValue{int32 = 10:int32}},
+        out = Literal{integer = IntegerValue{int32 = 4:int32}},
+        in = Literal{integer = IntegerValue{int32 = 5:int32}},
+        properties = map{PropertyKey{"weight"} = Literal{float = FloatValue{float64 = 1.0:float64}}}},
+      Literal{integer = IntegerValue{int32 = 11:int32}} = Edge{
+        label = EdgeLabel{"created"},
+        id = Literal{integer = IntegerValue{int32 = 11:int32}},
+        out = Literal{integer = IntegerValue{int32 = 4:int32}},
+        in = Literal{integer = IntegerValue{int32 = 3:int32}},
+        properties = map{PropertyKey{"weight"} = Literal{float = FloatValue{float64 = 0.4:float64}}}},
+      Literal{integer = IntegerValue{int32 = 12:int32}} = Edge{
+        label = EdgeLabel{"created"},
+        id = Literal{integer = IntegerValue{int32 = 12:int32}},
+        out = Literal{integer = IntegerValue{int32 = 6:int32}},
+        in = Literal{integer = IntegerValue{int32 = 3:int32}},
+        properties = map{PropertyKey{"weight"} = Literal{float = FloatValue{float64 = 0.2:float64}}}}}}
+
+## The TinkerPop Modern property graph schema, with LiteralType property/id types
+term modernSchema =
+  GraphSchema{
+    vertices = map{
+      VertexLabel{"person"} = VertexType{
+        label = VertexLabel{"person"},
+        id = LiteralType{integer = IntegerType{`int32`}},
+        properties = [
+          PropertyType{key = PropertyKey{"name"}, value = LiteralType{`string`}, required = true},
+          PropertyType{key = PropertyKey{"age"}, value = LiteralType{integer = IntegerType{`int32`}}, required = false}]},
+      VertexLabel{"software"} = VertexType{
+        label = VertexLabel{"software"},
+        id = LiteralType{integer = IntegerType{`int32`}},
+        properties = [
+          PropertyType{key = PropertyKey{"name"}, value = LiteralType{`string`}, required = true},
+          PropertyType{key = PropertyKey{"lang"}, value = LiteralType{`string`}, required = true}]}},
+    edges = map{
+      EdgeLabel{"created"} = EdgeType{
+        label = EdgeLabel{"created"},
+        id = LiteralType{integer = IntegerType{`int32`}},
+        out = VertexLabel{"person"},
+        in = VertexLabel{"software"},
+        properties = [PropertyType{key = PropertyKey{"weight"}, value = LiteralType{float = FloatType{`float64`}}, required = true}]},
+      EdgeLabel{"knows"} = EdgeType{
+        label = EdgeLabel{"knows"},
+        id = LiteralType{integer = IntegerType{`int32`}},
+        out = VertexLabel{"person"},
+        in = VertexLabel{"person"},
+        properties = [PropertyType{key = PropertyKey{"weight"}, value = LiteralType{float = FloatType{`float64`}}, required = true}]}}}

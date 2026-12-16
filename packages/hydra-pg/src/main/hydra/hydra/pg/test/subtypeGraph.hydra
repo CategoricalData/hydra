@@ -1,0 +1,1430 @@
+# hydra-syntax: 2
+## Test cases for the property-graph schema of a type graph
+module hydra.pg.test.subtypeGraph
+
+import hydra.core.graph as graph
+import hydra.core.lib.eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.paths
+import hydra.core.subterms
+import hydra.core.testing
+import hydra.pg.model as model
+import hydra.pg.subtermGraph
+import hydra.pg.subtypeGraph
+
+## Test cases for the SubtypeGraph (type-graph) to property-graph schema derivation
+term allTests =
+  TestGroup{
+    name = "subtypeGraph",
+    subgroups = [
+      TestGroup{
+        name = "helpers",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "erasedTypeStepText (map keys are the entry pair's first component)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. erasedTypeStepText SubtypeStep{mapKeys},
+                expected = λ_. "pairFirst"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "erasedTypeStepText (recordField keeps the field name)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. erasedTypeStepText
+                      SubtypeStep{
+                        recordField = Name{"age"}},
+                expected = λ_. "age"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "isDataLikeType (list of int32)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printBoolean
+                      (isDataLikeType
+                        Type{
+                          list = Type{
+                            literal = LiteralType{
+                              integer = IntegerType{
+                                `int32`}}}}),
+                expected = λ_. "true"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "isDataLikeType (list of a named type)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printBoolean
+                      (isDataLikeType
+                        Type{
+                          list = Type{
+                            variable = Name{"Point"}}}),
+                expected = λ_. "false"}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "end-to-end (schemaToTypeGraph -> encodeTypeGraph)",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "point: one vertex type",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.GraphSchema/vertices
+                            (encodeTypeGraph
+                              (`either`
+                                (λe. TypeGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (schemaToTypeGraph
+                                  (maps.fromList
+                                    [
+                                      (
+                                        Name{"Point"},
+                                        Type{
+                                          record = [
+                                            FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                            FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]})]))))))),
+                expected = λ_. printInt32 1:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "point: no edge types",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.GraphSchema/edges
+                            (encodeTypeGraph
+                              (`either`
+                                (λe. TypeGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (schemaToTypeGraph
+                                  (maps.fromList
+                                    [
+                                      (
+                                        Name{"Point"},
+                                        Type{
+                                          record = [
+                                            FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                            FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]})]))))))),
+                expected = λ_. printInt32 0:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "point: two property types",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (lists.concat
+                          (lists.map
+                            (λv. ifElse
+                                (equal
+                                  (model.VertexLabel/
+                                    (model.VertexType/label v))
+                                  "Point")
+                                (model.VertexType/properties v)
+                                [])
+                            (maps.elems
+                              (model.GraphSchema/vertices
+                                (encodeTypeGraph
+                                  (`either`
+                                    (λe. TypeGraph{roots = maps.empty})
+                                    (λtg. tg)
+                                    (schemaToTypeGraph
+                                      (maps.fromList
+                                        [
+                                          (
+                                            Name{"Point"},
+                                            Type{
+                                              record = [
+                                                FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]})]))))))))),
+                expected = λ_. printInt32 2:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "line: two vertex types (Line, Point)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.GraphSchema/vertices
+                            (encodeTypeGraph
+                              (`either`
+                                (λe. TypeGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (schemaToTypeGraph
+                                  (maps.fromList
+                                    [
+                                      (
+                                        Name{"Point"},
+                                        Type{
+                                          record = [
+                                            FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                            FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}),
+                                      (
+                                        Name{"Line"},
+                                        Type{
+                                          record = [
+                                            FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                            FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]})]))))))),
+                expected = λ_. printInt32 2:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "line: two edge types (Line.from, Line.to)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.GraphSchema/edges
+                            (encodeTypeGraph
+                              (`either`
+                                (λe. TypeGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (schemaToTypeGraph
+                                  (maps.fromList
+                                    [
+                                      (
+                                        Name{"Point"},
+                                        Type{
+                                          record = [
+                                            FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                            FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}),
+                                      (
+                                        Name{"Line"},
+                                        Type{
+                                          record = [
+                                            FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                            FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]})]))))))),
+                expected = λ_. printInt32 2:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "bag: three vertex types (Bag, list<Point>, Point)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.GraphSchema/vertices
+                            (encodeTypeGraph
+                              (`either`
+                                (λe. TypeGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (schemaToTypeGraph
+                                  (maps.fromList
+                                    [
+                                      (
+                                        Name{"Point"},
+                                        Type{
+                                          record = [
+                                            FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                            FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}),
+                                      (Name{"Bag"}, Type{record = [FieldType{name = Name{"items"}, type = Type{list = Type{variable = Name{"Point"}}}}]})]))))))),
+                expected = λ_. printInt32 3:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "bag: two edge types (Bag.items, list<Point>.listElement)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.GraphSchema/edges
+                            (encodeTypeGraph
+                              (`either`
+                                (λe. TypeGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (schemaToTypeGraph
+                                  (maps.fromList
+                                    [
+                                      (
+                                        Name{"Point"},
+                                        Type{
+                                          record = [
+                                            FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                            FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}),
+                                      (Name{"Bag"}, Type{record = [FieldType{name = Name{"items"}, type = Type{list = Type{variable = Name{"Point"}}}}]})]))))))),
+                expected = λ_. printInt32 2:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "scores: a data-like list is a property, not a vertex type",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.GraphSchema/vertices
+                            (encodeTypeGraph
+                              (`either`
+                                (λe. TypeGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (schemaToTypeGraph
+                                  (maps.fromList
+                                    [
+                                      (
+                                        Name{"Scores"},
+                                        Type{
+                                          record = [FieldType{name = Name{"values"}, type = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}]})]))))))),
+                expected = λ_. printInt32 1:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "scores: the list is one property type",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (lists.concat
+                          (lists.map
+                            (λv. ifElse
+                                (equal
+                                  (model.VertexLabel/
+                                    (model.VertexType/label v))
+                                  "Scores")
+                                (model.VertexType/properties v)
+                                [])
+                            (maps.elems
+                              (model.GraphSchema/vertices
+                                (encodeTypeGraph
+                                  (`either`
+                                    (λe. TypeGraph{roots = maps.empty})
+                                    (λtg. tg)
+                                    (schemaToTypeGraph
+                                      (maps.fromList
+                                        [
+                                          (
+                                            Name{"Scores"},
+                                            Type{
+                                              record = [FieldType{name = Name{"values"}, type = Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}]})]))))))))),
+                expected = λ_. printInt32 1:int32}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "conformance (encodeTermGraph conforms to encodeTypeGraph)",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "line data: instance vertex labels",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. strings.join
+                      ","
+                      (lists.sort
+                        (lists.map
+                          (λv. model.VertexLabel/
+                              (model.Vertex/label v))
+                          (maps.elems
+                            (model.Graph/vertices
+                              (encodeTermGraph
+                                (`either`
+                                  (λe. TermGraph{roots = maps.empty})
+                                  (λtg. tg)
+                                  (graphToTermGraph
+                                    graph.Graph{
+                                      boundTerms = maps.fromList
+                                          [
+                                            (
+                                              Name{"l"},
+                                              Term{
+                                                record = Record{
+                                                  typeName = Name{"Line"},
+                                                  fields = [
+                                                    Field{
+                                                      name = Name{"from"},
+                                                      term = Term{
+                                                        record = Record{
+                                                          typeName = Name{"Point"},
+                                                          fields = [
+                                                            Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                            Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                    Field{
+                                                      name = Name{"to"},
+                                                      term = Term{
+                                                        record = Record{
+                                                          typeName = Name{"Point"},
+                                                          fields = [
+                                                            Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                            Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                      boundTypes = maps.fromList
+                                          [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                      classConstraints = maps.empty,
+                                      lambdaVariables = sets.empty,
+                                      metadata = maps.empty,
+                                      primitives = maps.empty,
+                                      schemaTypes = maps.fromList
+                                          [
+                                            (
+                                              Name{"Point"},
+                                              TypeScheme{
+                                                variables = [],
+                                                body = Type{
+                                                  record = [
+                                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                                constraints = maps.empty}),
+                                            (
+                                              Name{"Line"},
+                                              TypeScheme{
+                                                variables = [],
+                                                body = Type{
+                                                  record = [
+                                                    FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                    FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                                constraints = maps.empty})],
+                                      typeVariables = sets.empty}))))))),
+                expected = λ_. "Line,Point,Point"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "line data: schema vertex labels",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. strings.join
+                      ","
+                      (lists.sort
+                        (lists.map
+                          (λl. model.VertexLabel/ l)
+                          (maps.keys
+                            (model.GraphSchema/vertices
+                              (encodeTypeGraph
+                                (`either`
+                                  (λe. TypeGraph{roots = maps.empty})
+                                  (λtg. tg)
+                                  (schemaToTypeGraph
+                                    (maps.fromList
+                                      [
+                                        (
+                                          Name{"Point"},
+                                          Type{
+                                            record = [
+                                              FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                              FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}),
+                                        (
+                                          Name{"Line"},
+                                          Type{
+                                            record = [
+                                              FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                              FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]})])))))))),
+                expected = λ_. "Line,Point"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "line data: instance edge labels",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. strings.join
+                      ","
+                      (lists.sort
+                        (lists.map
+                          (λe. model.EdgeLabel/ (model.Edge/label e))
+                          (maps.elems
+                            (model.Graph/edges
+                              (encodeTermGraph
+                                (`either`
+                                  (λe. TermGraph{roots = maps.empty})
+                                  (λtg. tg)
+                                  (graphToTermGraph
+                                    graph.Graph{
+                                      boundTerms = maps.fromList
+                                          [
+                                            (
+                                              Name{"l"},
+                                              Term{
+                                                record = Record{
+                                                  typeName = Name{"Line"},
+                                                  fields = [
+                                                    Field{
+                                                      name = Name{"from"},
+                                                      term = Term{
+                                                        record = Record{
+                                                          typeName = Name{"Point"},
+                                                          fields = [
+                                                            Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                            Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                    Field{
+                                                      name = Name{"to"},
+                                                      term = Term{
+                                                        record = Record{
+                                                          typeName = Name{"Point"},
+                                                          fields = [
+                                                            Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                            Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                      boundTypes = maps.fromList
+                                          [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                      classConstraints = maps.empty,
+                                      lambdaVariables = sets.empty,
+                                      metadata = maps.empty,
+                                      primitives = maps.empty,
+                                      schemaTypes = maps.fromList
+                                          [
+                                            (
+                                              Name{"Point"},
+                                              TypeScheme{
+                                                variables = [],
+                                                body = Type{
+                                                  record = [
+                                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                                constraints = maps.empty}),
+                                            (
+                                              Name{"Line"},
+                                              TypeScheme{
+                                                variables = [],
+                                                body = Type{
+                                                  record = [
+                                                    FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                    FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                                constraints = maps.empty})],
+                                      typeVariables = sets.empty}))))))),
+                expected = λ_. "Line.from,Line.to"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "line data: schema edge labels",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. strings.join
+                      ","
+                      (lists.sort
+                        (lists.map
+                          (λl. model.EdgeLabel/ l)
+                          (maps.keys
+                            (model.GraphSchema/edges
+                              (encodeTypeGraph
+                                (`either`
+                                  (λe. TypeGraph{roots = maps.empty})
+                                  (λtg. tg)
+                                  (schemaToTypeGraph
+                                    (maps.fromList
+                                      [
+                                        (
+                                          Name{"Point"},
+                                          Type{
+                                            record = [
+                                              FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                              FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}),
+                                        (
+                                          Name{"Line"},
+                                          Type{
+                                            record = [
+                                              FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                              FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]})])))))))),
+                expected = λ_. "Line.from,Line.to"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "line data: three vertices (the Line and its two Points)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.Graph/vertices
+                            (encodeTermGraph
+                              (`either`
+                                (λe. TermGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (graphToTermGraph
+                                  graph.Graph{
+                                    boundTerms = maps.fromList
+                                        [
+                                          (
+                                            Name{"l"},
+                                            Term{
+                                              record = Record{
+                                                typeName = Name{"Line"},
+                                                fields = [
+                                                  Field{
+                                                    name = Name{"from"},
+                                                    term = Term{
+                                                      record = Record{
+                                                        typeName = Name{"Point"},
+                                                        fields = [
+                                                          Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                          Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                  Field{
+                                                    name = Name{"to"},
+                                                    term = Term{
+                                                      record = Record{
+                                                        typeName = Name{"Point"},
+                                                        fields = [
+                                                          Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                          Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                    boundTypes = maps.fromList
+                                        [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                    classConstraints = maps.empty,
+                                    lambdaVariables = sets.empty,
+                                    metadata = maps.empty,
+                                    primitives = maps.empty,
+                                    schemaTypes = maps.fromList
+                                        [
+                                          (
+                                            Name{"Point"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{
+                                                record = [
+                                                  FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                  FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                              constraints = maps.empty}),
+                                          (
+                                            Name{"Line"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{
+                                                record = [
+                                                  FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                  FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                              constraints = maps.empty})],
+                                    typeVariables = sets.empty})))))),
+                expected = λ_. printInt32 3:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "line data: no vertex label outside the schema's vertex types (by string)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (lists.filter
+                          (λl. not
+                              (lists.member
+                                l
+                                (lists.map
+                                  (λk. model.VertexLabel/ k)
+                                  (maps.keys
+                                    (model.GraphSchema/vertices
+                                      (encodeTypeGraph
+                                        (`either`
+                                          (λe. TypeGraph{
+                                              roots = maps.empty})
+                                          (λtg. tg)
+                                          (schemaToTypeGraph
+                                            (maps.fromList
+                                              [
+                                                (
+                                                  Name{"Point"},
+                                                  Type{
+                                                    record = [
+                                                      FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                      FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}),
+                                                (
+                                                  Name{"Line"},
+                                                  Type{
+                                                    record = [
+                                                      FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                      FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]})])))))))))
+                          (lists.map
+                            (λv. model.VertexLabel/
+                                (model.Vertex/label v))
+                            (maps.elems
+                              (model.Graph/vertices
+                                (encodeTermGraph
+                                  (`either`
+                                    (λe. TermGraph{roots = maps.empty})
+                                    (λtg. tg)
+                                    (graphToTermGraph
+                                      graph.Graph{
+                                        boundTerms = maps.fromList
+                                            [
+                                              (
+                                                Name{"l"},
+                                                Term{
+                                                  record = Record{
+                                                    typeName = Name{"Line"},
+                                                    fields = [
+                                                      Field{
+                                                        name = Name{"from"},
+                                                        term = Term{
+                                                          record = Record{
+                                                            typeName = Name{"Point"},
+                                                            fields = [
+                                                              Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                              Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                      Field{
+                                                        name = Name{"to"},
+                                                        term = Term{
+                                                          record = Record{
+                                                            typeName = Name{"Point"},
+                                                            fields = [
+                                                              Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                              Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                        boundTypes = maps.fromList
+                                            [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                        classConstraints = maps.empty,
+                                        lambdaVariables = sets.empty,
+                                        metadata = maps.empty,
+                                        primitives = maps.empty,
+                                        schemaTypes = maps.fromList
+                                            [
+                                              (
+                                                Name{"Point"},
+                                                TypeScheme{
+                                                  variables = [],
+                                                  body = Type{
+                                                    record = [
+                                                      FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                      FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                                  constraints = maps.empty}),
+                                              (
+                                                Name{"Line"},
+                                                TypeScheme{
+                                                  variables = [],
+                                                  body = Type{
+                                                    record = [
+                                                      FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                      FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                                  constraints = maps.empty})],
+                                        typeVariables = sets.empty})))))))),
+                expected = λ_. printInt32 0:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "line data: no vertex label outside the schema's vertex types",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (lists.filter
+                          (λl. not
+                              (maps.member
+                                wrap(model.VertexLabel){l}
+                                (model.GraphSchema/vertices
+                                  (encodeTypeGraph
+                                    (`either`
+                                      (λe. TypeGraph{
+                                          roots = maps.empty})
+                                      (λtg. tg)
+                                      (schemaToTypeGraph
+                                        (maps.fromList
+                                          [
+                                            (
+                                              Name{"Point"},
+                                              Type{
+                                                record = [
+                                                  FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                  FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}),
+                                            (
+                                              Name{"Line"},
+                                              Type{
+                                                record = [
+                                                  FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                  FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]})])))))))
+                          (lists.map
+                            (λv. model.VertexLabel/
+                                (model.Vertex/label v))
+                            (maps.elems
+                              (model.Graph/vertices
+                                (encodeTermGraph
+                                  (`either`
+                                    (λe. TermGraph{roots = maps.empty})
+                                    (λtg. tg)
+                                    (graphToTermGraph
+                                      graph.Graph{
+                                        boundTerms = maps.fromList
+                                            [
+                                              (
+                                                Name{"l"},
+                                                Term{
+                                                  record = Record{
+                                                    typeName = Name{"Line"},
+                                                    fields = [
+                                                      Field{
+                                                        name = Name{"from"},
+                                                        term = Term{
+                                                          record = Record{
+                                                            typeName = Name{"Point"},
+                                                            fields = [
+                                                              Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                              Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                      Field{
+                                                        name = Name{"to"},
+                                                        term = Term{
+                                                          record = Record{
+                                                            typeName = Name{"Point"},
+                                                            fields = [
+                                                              Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                              Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                        boundTypes = maps.fromList
+                                            [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                        classConstraints = maps.empty,
+                                        lambdaVariables = sets.empty,
+                                        metadata = maps.empty,
+                                        primitives = maps.empty,
+                                        schemaTypes = maps.fromList
+                                            [
+                                              (
+                                                Name{"Point"},
+                                                TypeScheme{
+                                                  variables = [],
+                                                  body = Type{
+                                                    record = [
+                                                      FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                      FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                                  constraints = maps.empty}),
+                                              (
+                                                Name{"Line"},
+                                                TypeScheme{
+                                                  variables = [],
+                                                  body = Type{
+                                                    record = [
+                                                      FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                      FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                                  constraints = maps.empty})],
+                                        typeVariables = sets.empty})))))))),
+                expected = λ_. printInt32 0:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "line data: every edge's endpoints carry the labels of its edge type",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (lists.filter
+                          (λe. match
+                              (maps.lookup
+                                model.EdgeLabel{model.EdgeLabel/ (model.Edge/label e)}
+                                (model.GraphSchema/edges
+                                  (encodeTypeGraph
+                                    (`either`
+                                      (λe. TypeGraph{
+                                          roots = maps.empty})
+                                      (λtg. tg)
+                                      (schemaToTypeGraph
+                                        (maps.fromList
+                                          [
+                                            (
+                                              Name{"Point"},
+                                              Type{
+                                                record = [
+                                                  FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                  FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}),
+                                            (
+                                              Name{"Line"},
+                                              Type{
+                                                record = [
+                                                  FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                  FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]})]))))))
+                              true
+                              (λet. not
+                                  (and
+                                    (equal
+                                      (match
+                                        (maps.lookup
+                                          (model.Edge/out e)
+                                          (model.Graph/vertices
+                                            (encodeTermGraph
+                                              (`either`
+                                                (λe. TermGraph{
+                                                    roots = maps.empty})
+                                                (λtg. tg)
+                                                (graphToTermGraph
+                                                  graph.Graph{
+                                                    boundTerms = maps.fromList
+                                                        [
+                                                          (
+                                                            Name{"l"},
+                                                            Term{
+                                                              record = Record{
+                                                                typeName = Name{"Line"},
+                                                                fields = [
+                                                                  Field{
+                                                                    name = Name{"from"},
+                                                                    term = Term{
+                                                                      record = Record{
+                                                                        typeName = Name{"Point"},
+                                                                        fields = [
+                                                                          Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                                          Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                                  Field{
+                                                                    name = Name{"to"},
+                                                                    term = Term{
+                                                                      record = Record{
+                                                                        typeName = Name{"Point"},
+                                                                        fields = [
+                                                                          Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                                          Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                                    boundTypes = maps.fromList
+                                                        [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                                    classConstraints = maps.empty,
+                                                    lambdaVariables = sets.empty,
+                                                    metadata = maps.empty,
+                                                    primitives = maps.empty,
+                                                    schemaTypes = maps.fromList
+                                                        [
+                                                          (
+                                                            Name{"Point"},
+                                                            TypeScheme{
+                                                              variables = [],
+                                                              body = Type{
+                                                                record = [
+                                                                  FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                                  FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                                              constraints = maps.empty}),
+                                                          (
+                                                            Name{"Line"},
+                                                            TypeScheme{
+                                                              variables = [],
+                                                              body = Type{
+                                                                record = [
+                                                                  FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                                  FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                                              constraints = maps.empty})],
+                                                    typeVariables = sets.empty})))))
+                                        ""
+                                        (λv. model.VertexLabel/
+                                            (model.Vertex/label v)))
+                                      (model.VertexLabel/
+                                        (model.EdgeType/out et)))
+                                    (equal
+                                      (match
+                                        (maps.lookup
+                                          (model.Edge/in e)
+                                          (model.Graph/vertices
+                                            (encodeTermGraph
+                                              (`either`
+                                                (λe. TermGraph{
+                                                    roots = maps.empty})
+                                                (λtg. tg)
+                                                (graphToTermGraph
+                                                  graph.Graph{
+                                                    boundTerms = maps.fromList
+                                                        [
+                                                          (
+                                                            Name{"l"},
+                                                            Term{
+                                                              record = Record{
+                                                                typeName = Name{"Line"},
+                                                                fields = [
+                                                                  Field{
+                                                                    name = Name{"from"},
+                                                                    term = Term{
+                                                                      record = Record{
+                                                                        typeName = Name{"Point"},
+                                                                        fields = [
+                                                                          Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                                          Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                                  Field{
+                                                                    name = Name{"to"},
+                                                                    term = Term{
+                                                                      record = Record{
+                                                                        typeName = Name{"Point"},
+                                                                        fields = [
+                                                                          Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                                          Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                                    boundTypes = maps.fromList
+                                                        [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                                    classConstraints = maps.empty,
+                                                    lambdaVariables = sets.empty,
+                                                    metadata = maps.empty,
+                                                    primitives = maps.empty,
+                                                    schemaTypes = maps.fromList
+                                                        [
+                                                          (
+                                                            Name{"Point"},
+                                                            TypeScheme{
+                                                              variables = [],
+                                                              body = Type{
+                                                                record = [
+                                                                  FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                                  FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                                              constraints = maps.empty}),
+                                                          (
+                                                            Name{"Line"},
+                                                            TypeScheme{
+                                                              variables = [],
+                                                              body = Type{
+                                                                record = [
+                                                                  FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                                  FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                                              constraints = maps.empty})],
+                                                    typeVariables = sets.empty})))))
+                                        ""
+                                        (λv. model.VertexLabel/
+                                            (model.Vertex/label v)))
+                                      (model.VertexLabel/
+                                        (model.EdgeType/in et))))))
+                          (maps.elems
+                            (model.Graph/edges
+                              (encodeTermGraph
+                                (`either`
+                                  (λe. TermGraph{roots = maps.empty})
+                                  (λtg. tg)
+                                  (graphToTermGraph
+                                    graph.Graph{
+                                      boundTerms = maps.fromList
+                                          [
+                                            (
+                                              Name{"l"},
+                                              Term{
+                                                record = Record{
+                                                  typeName = Name{"Line"},
+                                                  fields = [
+                                                    Field{
+                                                      name = Name{"from"},
+                                                      term = Term{
+                                                        record = Record{
+                                                          typeName = Name{"Point"},
+                                                          fields = [
+                                                            Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                            Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                    Field{
+                                                      name = Name{"to"},
+                                                      term = Term{
+                                                        record = Record{
+                                                          typeName = Name{"Point"},
+                                                          fields = [
+                                                            Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                            Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                      boundTypes = maps.fromList
+                                          [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                      classConstraints = maps.empty,
+                                      lambdaVariables = sets.empty,
+                                      metadata = maps.empty,
+                                      primitives = maps.empty,
+                                      schemaTypes = maps.fromList
+                                          [
+                                            (
+                                              Name{"Point"},
+                                              TypeScheme{
+                                                variables = [],
+                                                body = Type{
+                                                  record = [
+                                                    FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                    FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                                constraints = maps.empty}),
+                                            (
+                                              Name{"Line"},
+                                              TypeScheme{
+                                                variables = [],
+                                                body = Type{
+                                                  record = [
+                                                    FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                    FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                                constraints = maps.empty})],
+                                      typeVariables = sets.empty}))))))),
+                expected = λ_. printInt32 0:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "line data: every plain property key of a vertex is a property type of its vertex type",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (lists.concat
+                          (lists.map
+                            (λv. lists.filter
+                                (λk. and
+                                    (equal
+                                      (lists.length (strings.splitOn "@" k))
+                                      1:int32)
+                                    (not
+                                      (lists.member
+                                        k
+                                        (match
+                                          (maps.lookup
+                                            (model.Vertex/label v)
+                                            (model.GraphSchema/vertices
+                                              (encodeTypeGraph
+                                                (`either`
+                                                  (λe. TypeGraph{
+                                                      roots = maps.empty})
+                                                  (λtg. tg)
+                                                  (schemaToTypeGraph
+                                                    (maps.fromList
+                                                      [
+                                                        (
+                                                          Name{"Point"},
+                                                          Type{
+                                                            record = [
+                                                              FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                              FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}),
+                                                        (
+                                                          Name{"Line"},
+                                                          Type{
+                                                            record = [
+                                                              FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                              FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]})]))))))
+                                          []
+                                          (λvt. lists.map
+                                              (λpt. model.PropertyKey/
+                                                  (model.PropertyType/key pt))
+                                              (model.VertexType/properties vt))))))
+                                (lists.map
+                                  (λpk. model.PropertyKey/ pk)
+                                  (maps.keys (model.Vertex/properties v))))
+                            (maps.elems
+                              (model.Graph/vertices
+                                (encodeTermGraph
+                                  (`either`
+                                    (λe. TermGraph{roots = maps.empty})
+                                    (λtg. tg)
+                                    (graphToTermGraph
+                                      graph.Graph{
+                                        boundTerms = maps.fromList
+                                            [
+                                              (
+                                                Name{"l"},
+                                                Term{
+                                                  record = Record{
+                                                    typeName = Name{"Line"},
+                                                    fields = [
+                                                      Field{
+                                                        name = Name{"from"},
+                                                        term = Term{
+                                                          record = Record{
+                                                            typeName = Name{"Point"},
+                                                            fields = [
+                                                              Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                              Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                      Field{
+                                                        name = Name{"to"},
+                                                        term = Term{
+                                                          record = Record{
+                                                            typeName = Name{"Point"},
+                                                            fields = [
+                                                              Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                              Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                        boundTypes = maps.fromList
+                                            [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                        classConstraints = maps.empty,
+                                        lambdaVariables = sets.empty,
+                                        metadata = maps.empty,
+                                        primitives = maps.empty,
+                                        schemaTypes = maps.fromList
+                                            [
+                                              (
+                                                Name{"Point"},
+                                                TypeScheme{
+                                                  variables = [],
+                                                  body = Type{
+                                                    record = [
+                                                      FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                      FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                                  constraints = maps.empty}),
+                                              (
+                                                Name{"Line"},
+                                                TypeScheme{
+                                                  variables = [],
+                                                  body = Type{
+                                                    record = [
+                                                      FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                      FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                                  constraints = maps.empty})],
+                                        typeVariables = sets.empty})))))))),
+                expected = λ_. printInt32 0:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "line data: two edges",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (maps.elems
+                          (model.Graph/edges
+                            (encodeTermGraph
+                              (`either`
+                                (λe. TermGraph{roots = maps.empty})
+                                (λtg. tg)
+                                (graphToTermGraph
+                                  graph.Graph{
+                                    boundTerms = maps.fromList
+                                        [
+                                          (
+                                            Name{"l"},
+                                            Term{
+                                              record = Record{
+                                                typeName = Name{"Line"},
+                                                fields = [
+                                                  Field{
+                                                    name = Name{"from"},
+                                                    term = Term{
+                                                      record = Record{
+                                                        typeName = Name{"Point"},
+                                                        fields = [
+                                                          Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                          Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                  Field{
+                                                    name = Name{"to"},
+                                                    term = Term{
+                                                      record = Record{
+                                                        typeName = Name{"Point"},
+                                                        fields = [
+                                                          Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                          Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                    boundTypes = maps.fromList
+                                        [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                    classConstraints = maps.empty,
+                                    lambdaVariables = sets.empty,
+                                    metadata = maps.empty,
+                                    primitives = maps.empty,
+                                    schemaTypes = maps.fromList
+                                        [
+                                          (
+                                            Name{"Point"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{
+                                                record = [
+                                                  FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                  FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                              constraints = maps.empty}),
+                                          (
+                                            Name{"Line"},
+                                            TypeScheme{
+                                              variables = [],
+                                              body = Type{
+                                                record = [
+                                                  FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                  FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                              constraints = maps.empty})],
+                                    typeVariables = sets.empty})))))),
+                expected = λ_. printInt32 2:int32}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "line data: no edge label outside the schema's edge types",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. printInt32
+                      (lists.length
+                        (lists.filter
+                          (λl. not
+                              (maps.member
+                                wrap(model.EdgeLabel){l}
+                                (model.GraphSchema/edges
+                                  (encodeTypeGraph
+                                    (`either`
+                                      (λe. TypeGraph{
+                                          roots = maps.empty})
+                                      (λtg. tg)
+                                      (schemaToTypeGraph
+                                        (maps.fromList
+                                          [
+                                            (
+                                              Name{"Point"},
+                                              Type{
+                                                record = [
+                                                  FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                  FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}),
+                                            (
+                                              Name{"Line"},
+                                              Type{
+                                                record = [
+                                                  FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                  FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]})])))))))
+                          (lists.map
+                            (λe. model.EdgeLabel/ (model.Edge/label e))
+                            (maps.elems
+                              (model.Graph/edges
+                                (encodeTermGraph
+                                  (`either`
+                                    (λe. TermGraph{roots = maps.empty})
+                                    (λtg. tg)
+                                    (graphToTermGraph
+                                      graph.Graph{
+                                        boundTerms = maps.fromList
+                                            [
+                                              (
+                                                Name{"l"},
+                                                Term{
+                                                  record = Record{
+                                                    typeName = Name{"Line"},
+                                                    fields = [
+                                                      Field{
+                                                        name = Name{"from"},
+                                                        term = Term{
+                                                          record = Record{
+                                                            typeName = Name{"Point"},
+                                                            fields = [
+                                                              Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}},
+                                                              Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}]}}},
+                                                      Field{
+                                                        name = Name{"to"},
+                                                        term = Term{
+                                                          record = Record{
+                                                            typeName = Name{"Point"},
+                                                            fields = [
+                                                              Field{name = Name{"x"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}},
+                                                              Field{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}]}}}]}})],
+                                        boundTypes = maps.fromList
+                                            [(Name{"l"}, TypeScheme{variables = [], body = Type{variable = Name{"Line"}}, constraints = maps.empty})],
+                                        classConstraints = maps.empty,
+                                        lambdaVariables = sets.empty,
+                                        metadata = maps.empty,
+                                        primitives = maps.empty,
+                                        schemaTypes = maps.fromList
+                                            [
+                                              (
+                                                Name{"Point"},
+                                                TypeScheme{
+                                                  variables = [],
+                                                  body = Type{
+                                                    record = [
+                                                      FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                                      FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]},
+                                                  constraints = maps.empty}),
+                                              (
+                                                Name{"Line"},
+                                                TypeScheme{
+                                                  variables = [],
+                                                  body = Type{
+                                                    record = [
+                                                      FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                                      FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]},
+                                                  constraints = maps.empty})],
+                                        typeVariables = sets.empty})))))))),
+                expected = λ_. printInt32 0:int32}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "encodeTypeGraphChecked",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "a function-typed field is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `either`
+                      (λe. "left")
+                      (λg. "right")
+                      (encodeTypeGraphChecked
+                        (`either`
+                          (λe. TypeGraph{roots = maps.empty})
+                          (λtg. tg)
+                          (schemaToTypeGraph
+                            (maps.fromList
+                              [
+                                (
+                                  Name{"Fn"},
+                                  Type{
+                                    record = [
+                                      FieldType{
+                                        name = Name{"f"},
+                                        type = Type{
+                                          function = FunctionType{
+                                            domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                            codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}}}]})])))),
+                expected = λ_. "left"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "a function-typed named type is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `either`
+                      (λe. "left")
+                      (λg. "right")
+                      (encodeTypeGraphChecked
+                        (`either`
+                          (λe. TypeGraph{roots = maps.empty})
+                          (λtg. tg)
+                          (schemaToTypeGraph
+                            (maps.fromList
+                              [
+                                (
+                                  Name{"F"},
+                                  Type{
+                                    function = FunctionType{
+                                      domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}},
+                                      codomain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}})])))),
+                expected = λ_. "left"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "a schema of records and named references is accepted",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `either`
+                      (λe. "left")
+                      (λg. "right")
+                      (encodeTypeGraphChecked
+                        (`either`
+                          (λe. TypeGraph{roots = maps.empty})
+                          (λtg. tg)
+                          (schemaToTypeGraph
+                            (maps.fromList
+                              [
+                                (
+                                  Name{"Point"},
+                                  Type{
+                                    record = [
+                                      FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                      FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}),
+                                (
+                                  Name{"Line"},
+                                  Type{
+                                    record = [
+                                      FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                      FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]})])))),
+                expected = λ_. "right"}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "type graph construction (schemaToTypeGraph)",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "a reference to an undeclared type name is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `either`
+                      (λe. "left")
+                      (λg. "right")
+                      (schemaToTypeGraph
+                        (maps.fromList
+                          [(Name{"Bad"}, Type{record = [FieldType{name = Name{"p"}, type = Type{variable = Name{"Missing"}}}]})])),
+                expected = λ_. "left"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "a schema whose references are all declared is accepted",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. `either`
+                      (λe. "left")
+                      (λg. "right")
+                      (schemaToTypeGraph
+                        (maps.fromList
+                          [
+                            (
+                              Name{"Point"},
+                              Type{
+                                record = [
+                                  FieldType{name = Name{"x"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}},
+                                  FieldType{name = Name{"y"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}]}),
+                            (
+                              Name{"Line"},
+                              Type{
+                                record = [
+                                  FieldType{name = Name{"from"}, type = Type{variable = Name{"Point"}}},
+                                  FieldType{name = Name{"to"}, type = Type{variable = Name{"Point"}}}]})])),
+                expected = λ_. "right"}},
+            tags = [],
+            provisions = []}]}],
+    cases = []}

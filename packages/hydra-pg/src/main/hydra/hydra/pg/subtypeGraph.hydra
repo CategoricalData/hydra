@@ -1,0 +1,200 @@
+# hydra-syntax: 2
+## The property-graph schema of a type graph (hydra.core.paths.TypeGraph): the subtype-graph analogue of hydra.pg.subtermGraph. Every graph encoded by encodeTermGraph from terms of the types in a schema conforms to the schema derived here from those types.
+module hydra.pg.subtypeGraph
+
+import hydra.core.errors
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.paths
+import hydra.core.print.model
+import hydra.core.print.paths
+import hydra.pg.model
+
+## Derive a property-graph schema from a type graph: the subtype-graph analogue of hydra.pg.subtermGraph.encodeTermGraph
+term encodeTypeGraph = λtg.
+  let roots := TypeGraph/roots tg in
+  let rootResults := lists.map
+      (λnt.
+        let name := first nt, node := second nt, sub := encodeTypeNode roots (Name/ name) node, rootVertexType := VertexType{
+          label = VertexLabel{Name/ name},
+          id = Type{
+            literal = LiteralType{
+              `string`}},
+          properties = first sub}
+        in (lists.concat2 [rootVertexType] (first (second sub)), second (second sub)))
+      (maps.toList roots) in
+  let allVertexTypes := lists.concat (lists.map first rootResults) in
+  let allEdgeTypes := lists.concat (lists.map second rootResults) in
+  GraphSchema{
+    vertices = maps.fromList
+        (lists.map (λv. (VertexType/label v, v)) allVertexTypes),
+    edges = maps.fromList (lists.map (λe. (EdgeType/label e, e)) allEdgeTypes)}
+
+## Derive a property-graph schema from a type graph, or fail listing the positions that cannot be represented
+term encodeTypeGraphChecked = λtg.
+  let unsupported := lists.concat
+      (lists.map
+        (λnt. ifElse
+            (isFunctionLikeType (TypeNode/type (second nt)))
+            [Name/ (first nt)]
+            (unsupportedPositions (Name/ (first nt)) (second nt)))
+        (maps.toList (TypeGraph/roots tg)))
+  in ifElse
+    (lists.isEmpty unsupported)
+    (right (encodeTypeGraph tg))
+    (left Error{
+      other = OtherError{strings.concat2
+        "type graph has positions that the property-graph schema does not represent: "
+        (strings.join ", " unsupported)}})
+
+## Encode one type-graph node into (its property types, descendant vertex types, descendant edge types)
+term encodeTypeNode = λroots, owner, node.
+  let ownerType := TypeNode/type node in
+  let links := TypeNode/links node in
+  let entry := mapEntryLabel ownerType in
+  let effOwner := optionals.match entry owner (λl. l) in
+  let required := not (isUnionType ownerType) in
+  let stringType := Type{literal = LiteralType{`string`}} in
+  let indexProperty := PropertyType{
+    key = PropertyKey{"index"},
+    value = Type{
+      literal = LiteralType{
+        integer = IntegerType{
+          `int32`}}},
+    required = true} in
+  let indexPropsFor := λstep. ifElse
+        (subtypeStepIndexed step)
+        [indexProperty]
+        [] in
+  let propFor := λstep, ty. PropertyType{
+        key = PropertyKey{erasedTypeStepText step},
+        value = ty,
+        required = required} in
+  let edgeFor := λstep, target. EdgeType{
+        label = EdgeLabel{strings.concat
+          [effOwner, ".", erasedTypeStepText step]},
+        id = stringType,
+        out = wrap(VertexLabel){effOwner},
+        in = wrap(VertexLabel){target},
+        properties = indexPropsFor step} in
+  let noProp := none in
+  let noVertices := [] in
+  let noEdges := [] in
+  let nothingHere := (noProp, (noVertices, noEdges)) in
+  let perLink := lists.map
+      (λlink. case TypeLink link {
+          attribute a = case TypeAttributeLink a {
+              literal lt = (
+                  given PropertyType{key = PropertyKey{"@literal"}, value = Type{literal = lt}, required = true},
+                  (noVertices, noEdges)),
+              _ = nothingHere},
+          reference rl = let step := TypeReferenceLink/step rl, target := TypeReferenceLink/target rl
+            in case TypeReference target {
+              nominal nr = let name := NominalTypeReference/name nr, resolved := maps.lookup name roots, asProperty := and
+                    (not (subtypeStepIndexed step))
+                    (optionals.match
+                      resolved
+                      false
+                      (λrn. isDataLikeType (TypeNode/type rn)))
+                in ifElse
+                  asProperty
+                  (given (propFor step Type{variable = name}), (noVertices, noEdges))
+                  (noProp, (noVertices, [edgeFor step (Name/ name)])),
+              variable _ = nothingHere},
+          subtype sl = let step := SubtypeLink/step sl, child := SubtypeLink/child sl, childType := TypeNode/type child, childLabel := `type` childType
+            in ifElse
+              (isFunctionLikeType childType)
+              nothingHere
+              (ifElse
+                (and
+                  (isDataLikeType childType)
+                  (not (subtypeStepIndexed step)))
+                (given (propFor step childType), (noVertices, noEdges))
+                (let sub := encodeTypeNode roots childLabel child, childVertexType := VertexType{
+                  label = wrap(VertexLabel){childLabel},
+                  id = stringType,
+                  properties = first sub}
+                in (
+                  noProp,
+                  (lists.concat2 [childVertexType] (first (second sub)), lists.concat2 [edgeFor step childLabel] (second (second sub))))))})
+      links in
+  let ownProps := optionals.mapOptional first perLink in
+  let descendants := lists.map second perLink in
+  let descVertices := lists.concat (lists.map first descendants) in
+  let descEdges := lists.concat (lists.map second descendants) in
+  optionals.match
+    entry
+    (ownProps, (descVertices, descEdges))
+    (λentryLabel.
+      let entryVertexType := VertexType{
+        label = wrap(VertexLabel){entryLabel},
+        id = stringType,
+        properties = ownProps}, entryEdgeType := EdgeType{
+        label = EdgeLabel{strings.concat [owner, ".mapEntry"]},
+        id = stringType,
+        out = wrap(VertexLabel){owner},
+        in = wrap(VertexLabel){entryLabel},
+        properties = [indexProperty]}
+      in ([], (lists.concat2 [entryVertexType] descVertices, lists.concat2 [entryEdgeType] descEdges)))
+
+## The path-erased text of a subtype step; map keys and values are named for the entry pair's components
+term erasedTypeStepText = λstep. case SubtypeStep step {
+    mapKeys _ = "pairFirst",
+    mapValues _ = "pairSecond",
+    recordField n = Name/ n,
+    unionField n = Name/ n,
+    _ = subtypeStep step}
+
+## Whether a type consists only of literal types, unit and collections thereof
+term isDataLikeType = λt. case Type t {
+    annotated at = isDataLikeType (AnnotatedType/body at),
+    either e = and (isDataLikeType (EitherType/left e)) (isDataLikeType (EitherType/right e)),
+    list el = isDataLikeType el,
+    literal _ = true,
+    map m = and (isDataLikeType (MapType/keys m)) (isDataLikeType (MapType/values m)),
+    optional el = isDataLikeType el,
+    pair p = and (isDataLikeType (PairType/first p)) (isDataLikeType (PairType/second p)),
+    set el = isDataLikeType el,
+    unit _ = true,
+    _ = false}
+
+## Whether a type is a function type or a universally quantified type
+term isFunctionLikeType = λt. case Type t {
+    annotated at = isFunctionLikeType (AnnotatedType/body at),
+    forall _ = true,
+    function _ = true,
+    _ = false}
+
+## Whether a type is a union type
+term isUnionType = λt. case Type t {annotated at = isUnionType (AnnotatedType/body at), union _ = true, _ = false}
+
+## The printed entry-pair type of a map type; Nothing for any other type
+term mapEntryLabel = λt. case Type t {
+    annotated at = mapEntryLabel (AnnotatedType/body at),
+    map m = given (`type`
+        Type{pair = PairType{first = MapType/keys m, second = MapType/values m}}),
+    _ = none}
+
+## Whether a subtype step corresponds to an indexed term step (list or set element)
+term subtypeStepIndexed = λstep. case SubtypeStep step {listElement _ = true, setElement _ = true, _ = false}
+
+## The printed paths of the positions of a type node that the schema derivation does not represent
+term unsupportedPositions = λprefix, node. lists.concat
+    (lists.map
+      (λlink. case TypeLink link {
+          attribute _ = [],
+          reference rl = case TypeReference (TypeReferenceLink/target rl) {
+              nominal _ = [],
+              variable _ = [strings.concat [prefix, "/", subtypeStep (TypeReferenceLink/step rl)]]},
+          subtype sl = let here := strings.concat
+                [prefix, "/", subtypeStep (SubtypeLink/step sl)], child := SubtypeLink/child sl
+            in ifElse
+              (isFunctionLikeType (TypeNode/type child))
+              [here]
+              (unsupportedPositions here child)})
+      (TypeNode/links node))

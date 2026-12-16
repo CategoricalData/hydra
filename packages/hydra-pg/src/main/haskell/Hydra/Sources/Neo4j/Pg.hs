@@ -40,7 +40,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> [Neo4jModel.ns, ModuleName "hydra.pg.model", ModuleName "hydra.core.model", Formatting.ns, ModuleName "hydra.core.util"],
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.core.formatting", ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering", ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.util", ModuleName "hydra.pg.model", ModuleName "hydra.pg.neo4j.model"],
             moduleMetadata = descriptionMetadata (Just "A mapping between Hydra's property-graph model (hydra.pg.model, TinkerPop-shaped) and the Neo4j model (hydra.pg.neo4j.model). It is not an isomorphism and not invertible: ids and values are bridged by caller-supplied conversions (Neo4jMapping); a Neo4j relationship type expands into a property-graph edge label conditionally on the schema; and multi-label nodes, which Hydra's single-label vertices cannot represent, are rejected.")}
   where
    definitions = [

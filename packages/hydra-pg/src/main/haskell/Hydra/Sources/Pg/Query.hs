@@ -26,7 +26,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [PgModel.ns, Core.ns],
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.pg.model"],
             moduleMetadata = descriptionMetadata (Just ("A common model for pattern-matching queries over property graphs"))}
   where
     definitions = [

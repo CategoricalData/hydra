@@ -1,0 +1,94 @@
+# hydra-syntax: 2
+## Functions for constructing GraphSON vertices from property graph vertices.
+module hydra.pg.graphson.construct
+
+import hydra.core.coders
+import hydra.core.errors
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.lists as lists
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.pairs
+import hydra.pg.graphson.coder
+import hydra.pg.graphson.syntax as syntax
+import hydra.pg.model as model
+
+## Convert a property graph adjacent edge to a GraphSON adjacent edge
+term adjacentEdgeToGraphson = λencodeValue, edge.
+  let label := model.AdjacentEdge/label edge in
+  let edgeId := model.AdjacentEdge/id edge in
+  let vertexId := model.AdjacentEdge/vertex edge in
+  let props := model.AdjacentEdge/properties edge in
+  eithers.bind
+    (encodeValue edgeId)
+    (λgid. eithers.bind
+        (encodeValue vertexId)
+        (λgv. eithers.bind
+            (eithers.mapList
+              (edgePropertyToGraphson encodeValue)
+              (maps.toList props))
+            (λpropPairs. right (
+                syntax.EdgeLabel{model.EdgeLabel/ label},
+                syntax.AdjacentEdge{id = gid, vertexId = gv, properties = maps.fromList propPairs}))))
+
+## Aggregate a list of key-value pairs into a map where each key maps to a list of values
+term aggregateMap = λpairs. lists.foldl
+    (λm, p.
+      let k := first p in
+      let v := second p in
+      let existing := maps.lookup k m in
+      maps.insert k (match existing (lists.singleton v) (λvs. lists.cons v vs)) m)
+    maps.empty
+    pairs
+
+## Convert a property graph edge property to a GraphSON property
+term edgePropertyToGraphson = λencodeValue, prop. eithers.map
+    (λgv. (syntax.PropertyKey{model.PropertyKey/ (first prop)}, gv))
+    (encodeValue (second prop))
+
+## A coder that converts GraphSON vertices to JSON. Decoding is not supported.
+term graphsonVertexToJsonCoder =
+  Coder{
+    encode = λv. right (vertexToJson v),
+    decode = λ_. left Error{other = OtherError{"decoding GraphSON JSON is currently unsupported"}}}
+
+## Convert a property graph vertex with adjacent edges to a GraphSON vertex
+term pgVertexWithAdjacentEdgesToGraphsonVertex = λencodeValue, vae.
+  let vertex := model.VertexWithAdjacentEdges/vertex vae in
+  let ins := model.VertexWithAdjacentEdges/ins vae in
+  let outs := model.VertexWithAdjacentEdges/outs vae in
+  let label := model.Vertex/label vertex in
+  let vertexId := model.Vertex/id vertex in
+  let props := model.Vertex/properties vertex in
+  eithers.bind
+    (encodeValue vertexId)
+    (λgid. eithers.bind
+        (eithers.mapList
+          (vertexPropertyToGraphson encodeValue)
+          (maps.toList props))
+        (λpropPairs. eithers.bind
+            (eithers.mapList
+              (adjacentEdgeToGraphson encodeValue)
+              ins)
+            (λinPairs. eithers.bind
+                (eithers.mapList
+                  (adjacentEdgeToGraphson encodeValue)
+                  outs)
+                (λoutPairs. right syntax.Vertex{
+                    id = gid,
+                    label = given syntax.VertexLabel{model.VertexLabel/ label},
+                    inEdges = aggregateMap inPairs,
+                    outEdges = aggregateMap outPairs,
+                    properties = aggregateMap propPairs}))))
+
+## Convert a property graph vertex with adjacent edges to JSON
+term pgVertexWithAdjacentEdgesToJson = λencodeValue, vertex. eithers.bind
+    (pgVertexWithAdjacentEdgesToGraphsonVertex
+      encodeValue
+      vertex)
+    (λgVertex. right (vertexToJson gVertex))
+
+## Convert a property graph vertex property to a GraphSON vertex property
+term vertexPropertyToGraphson = λencodeValue, prop. eithers.map
+    (λgv. (syntax.PropertyKey{model.PropertyKey/ (first prop)}, syntax.VertexPropertyValue{value = gv}))
+    (encodeValue (second prop))

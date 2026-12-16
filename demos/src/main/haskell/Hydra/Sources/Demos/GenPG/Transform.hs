@@ -97,7 +97,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Reduction.ns, Rewriting.ns, Strip.ns, ExtractCore.ns] L.++ (kernelTypesModuleNames L.++ [PgModel.ns, TabularModel.ns, RelationalModel.ns])),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.coders", ModuleName "hydra.core.extract.model", ModuleName "hydra.core.lib.chars", ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.reduction", ModuleName "hydra.core.relational", ModuleName "hydra.core.rewriting", ModuleName "hydra.core.strip", ModuleName "hydra.core.tabular", ModuleName "hydra.pg.model"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Functions for transforming property graph mappings into property graph elements.")}
   where
     definitions = [

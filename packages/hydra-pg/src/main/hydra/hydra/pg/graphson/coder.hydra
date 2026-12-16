@@ -1,0 +1,128 @@
+# hydra-syntax: 2
+## Encoding functions for converting GraphSON syntax to JSON.
+module hydra.pg.graphson.coder
+
+import hydra.core.json.model as model
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+import hydra.pg.graphson.syntax as syntax
+
+## Convert a GraphSON AdjacentEdge to a JSON Value. The Bool indicates whether this is an outgoing edge.
+term adjacentEdgeToJson = λout, ae. toJsonObject
+    [
+      ("id", given (valueToJson (syntax.AdjacentEdge/id ae))),
+      ("inV", ifElse out (given (valueToJson (syntax.AdjacentEdge/vertexId ae))) none),
+      ("outV", ifElse out none (given (valueToJson (syntax.AdjacentEdge/vertexId ae)))),
+      ("properties", edgePropertyMapToJson (syntax.AdjacentEdge/properties ae))]
+
+## Convert a GraphSON DoubleValue to a JSON Value
+term doubleValueToJson =
+  cases(syntax.DoubleValue){
+    finite d = model.Value{number = float64ToDecimal d},
+    infinity _ = model.Value{string = "Infinity"},
+    negativeInfinity _ = model.Value{string = "-Infinity"},
+    notANumber _ = model.Value{string = "NaN"}}
+
+## Convert a map of edges by label to an optional JSON Value
+term edgeMapToJson = λout, m. ifElse
+    (maps.isEmpty m)
+    none
+    (given model.Value{
+      object = lists.map
+          (λp. (syntax.EdgeLabel/ (first p), model.Value{array = lists.map (adjacentEdgeToJson out) (second p)}))
+          (maps.toList m)})
+
+## Convert a map of edge properties to an optional JSON Value
+term edgePropertyMapToJson = λm. ifElse
+    (maps.isEmpty m)
+    none
+    (given model.Value{
+      object = lists.map
+          (λp. (syntax.PropertyKey/ (first p), valueToJson (second p)))
+          (maps.toList m)})
+
+## Convert a GraphSON FloatValue to a JSON Value
+term floatValueToJson =
+  cases(syntax.FloatValue){
+    finite f = model.Value{number = float32ToDecimal f},
+    infinity _ = model.Value{string = "Infinity"},
+    negativeInfinity _ = model.Value{string = "-Infinity"},
+    notANumber _ = model.Value{string = "NaN"}}
+
+## Convert a GraphSON Map to a JSON array of alternating keys and values
+term mapToJson = λm. model.Value{
+    array = lists.concat
+        (lists.map
+          (λvp. [valueToJson (syntax.ValuePair/first vp), valueToJson (syntax.ValuePair/second vp)])
+          (syntax.Map/ m))}
+
+## Create a JSON object from a list of key-value pairs, filtering out Nothing values
+term toJsonObject = λpairs. model.Value{
+    object = optionals.givens
+        (lists.map (λp. optionals.map (λv. (first p, v)) (second p)) pairs)}
+
+## Create a typed JSON object with @type and @value fields
+term typedValueToJson = λtypeName, valueJson. toJsonObject
+    [("@type", given model.Value{string = typeName}), ("@value", given valueJson)]
+
+## Convert a GraphSON Value to a JSON Value
+term valueToJson =
+  cases(syntax.Value){
+    bigDecimal bd = typedValueToJson "gx:BigDecimal" model.Value{string = syntax.BigDecimalValue/ bd},
+    bigInteger i = typedValueToJson "gx:BigInteger" model.Value{number = bigintToDecimal i},
+    binary b = typedValueToJson "gx:ByteBuffer" model.Value{string = b},
+    boolean b = model.Value{boolean = b},
+    byte b = typedValueToJson "gx:Byte" model.Value{number = bigintToDecimal (uint8ToBigint b)},
+    char c = typedValueToJson
+        "gx:Char"
+        model.Value{
+          string = strings.fromList
+              (lists.singleton (bigintToInt32 (uint32ToBigint c)))},
+    composite ctv = typedValueToJson
+        (syntax.TypeName/ (syntax.CompositeTypedValue/type ctv))
+        (mapToJson (syntax.CompositeTypedValue/fields ctv)),
+    dateTime dt = typedValueToJson "g:Date" model.Value{string = syntax.DateTime/ dt},
+    double dv = typedValueToJson "g:Double" (doubleValueToJson dv),
+    duration dur = typedValueToJson "gx:Duration" model.Value{string = syntax.Duration/ dur},
+    float fv = typedValueToJson "g:Float" (floatValueToJson fv),
+    integer i = typedValueToJson "g:Int32" model.Value{number = bigintToDecimal (int32ToBigint i)},
+    list vals = typedValueToJson "g:List" model.Value{array = lists.map valueToJson vals},
+    long l = typedValueToJson "g:Int64" model.Value{number = bigintToDecimal (int64ToBigint l)},
+    map m = typedValueToJson "g:Map" (mapToJson m),
+    null _ = model.Value{null},
+    primitive ptv = typedValueToJson
+        "g:PrimitivePdt"
+        model.Value{string = syntax.PrimitiveTypedValue/value ptv},
+    set vals = typedValueToJson "g:Set" model.Value{array = lists.map valueToJson vals},
+    short i = typedValueToJson "gx:Int16" model.Value{number = bigintToDecimal (int16ToBigint i)},
+    string s = model.Value{string = s},
+    uuid u = typedValueToJson "g:UUID" model.Value{string = syntax.Uuid/ u}}
+
+## Convert a map of vertex properties to an optional JSON Value
+term vertexPropertyMapToJson = λm. ifElse
+    (maps.isEmpty m)
+    none
+    (given model.Value{
+      object = lists.map
+          (λp. (syntax.PropertyKey/ (first p), model.Value{array = lists.map vertexPropertyValueToJson (second p)}))
+          (maps.toList m)})
+
+## Convert a GraphSON VertexPropertyValue to a JSON Value
+term vertexPropertyValueToJson = λvpv. toJsonObject
+    [
+      ("id", optionals.map valueToJson (syntax.VertexPropertyValue/id vpv)),
+      ("value", given (valueToJson (syntax.VertexPropertyValue/value vpv)))]
+
+## Convert a GraphSON Vertex to a JSON Value
+term vertexToJson = λv. toJsonObject
+    [
+      ("id", given (valueToJson (syntax.Vertex/id v))),
+      ("label", optionals.map (λlbl. model.Value{string = syntax.VertexLabel/ lbl}) (syntax.Vertex/label v)),
+      ("inE", edgeMapToJson false (syntax.Vertex/inEdges v)),
+      ("outE", edgeMapToJson true (syntax.Vertex/outEdges v)),
+      ("properties", vertexPropertyMapToJson (syntax.Vertex/properties v))]

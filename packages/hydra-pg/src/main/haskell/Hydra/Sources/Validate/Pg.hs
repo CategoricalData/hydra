@@ -32,7 +32,7 @@ module_ :: Module
 module_ = Module {
             moduleName = (ModuleName "hydra.pg.validate.model"),
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> [PgModel.ns, ErrorPg.ns, ModuleName "hydra.core.validation", ModuleName "hydra.core.model"],
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering", ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.model", ModuleName "hydra.core.validation", ModuleName "hydra.pg.error.model", ModuleName "hydra.pg.model"],
             moduleMetadata = descriptionMetadata (Just "Validation functions for property graphs")}
   where
    definitions = [

@@ -105,7 +105,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> (([RdfUtils.ns] L.++ (kernelTypesModuleNames L.++ [PgModel.ns, PgRdfEnvironment.ns, RdfSyntax.ns, ShaclModel.ns]))),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.pg.model", ModuleName "hydra.pg.rdf.environment", ModuleName "hydra.rdf.shacl.model", ModuleName "hydra.rdf.syntax", ModuleName "hydra.rdf.utils"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Mappings from property graph schemas to SHACL shapes graphs, and from property graph data to RDF graphs")}
   where
     definitions = [
