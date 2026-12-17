@@ -117,15 +117,24 @@ public class UpdateJson {
         // The dependencies' modules come from their dist/json, as written by an earlier run of this driver or by the
         // Haskell pipeline: every module file under src/main/json, so DSL wrappers resolve as well as manifest modules.
         List<Module> depModules = new ArrayList<>();
+        Set<String> depEncodingModules = new HashSet<>();
         for (String dep : dependencyClosure(hydraRoot, pkg)) {
-            depModules.addAll(loadMainModules(Paths.get(distJsonRoot, dep, "src", "main", "json")));
+            Path depJson = Paths.get(distJsonRoot, dep, "src", "main", "json");
+            depModules.addAll(loadMainModules(depJson));
+            depEncodingModules.addAll(encodingModuleNames(depJson));
         }
         if (!depModules.isEmpty()) {
             log(pkg + ": loaded " + depModules.size() + " dependency modules");
         }
         log(pkg + ": parsing .hydra sources");
 
-        List<Module> parsed = parseSources(pkgDir.resolve("src/main/hydra"), depModules);
+        // Bare names resolve against the dependencies' modules without their synthesized encoders and decoders, as in
+        // the Haskell pipeline, whose universe holds no derived modules: otherwise a bare `type` in a module importing
+        // hydra.core.print.model and hydra.core.decode.model is ambiguous (hydra.core.decode.model.type).
+        List<Module> parseUniverse = depModules.stream()
+            .filter(m -> !depEncodingModules.contains(m.name.value))
+            .collect(Collectors.toList());
+        List<Module> parsed = parseSources(pkgDir.resolve("src/main/hydra"), parseUniverse);
         Map<String, Module> byNs = new LinkedHashMap<>();
         for (Module m : parsed) {
             byNs.put(m.name.value, m);
@@ -496,6 +505,19 @@ public class UpdateJson {
             }
         }
         visiting.remove(pkg);
+    }
+
+    /** The names of the encoder and decoder modules synthesized for a dist/json main source root's package. */
+    private static Set<String> encodingModuleNames(Path root) throws IOException {
+        Object sources = PackageJson.read(root.resolve("manifest.json")).get("mainEncodingModules");
+        require(sources instanceof List, root.resolve("manifest.json") + ": expected a mainEncodingModules list");
+        Set<String> names = new HashSet<>();
+        for (Object source : (List<?>) sources) {
+            ModuleName name = new ModuleName((String) source);
+            names.add(hydra.core.Encoding.encodeModuleName(name).value);
+            names.add(hydra.core.Decoding.decodeModuleName(name).value);
+        }
+        return names;
     }
 
     /** Every module under a dist/json main source root (manifest.json excluded). */
