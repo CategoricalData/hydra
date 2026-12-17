@@ -780,8 +780,20 @@ inferTypeOfLambda = define "inferTypeOfLambda" $
   "body" <~ Core.lambdaBody (var "lambda") $
   "vdomResult" <~ Names.freshName @@ var "fcx" $
   "vdom" <~ Pairs.first (var "vdomResult") $
-  "fcx2" <~ Pairs.second (var "vdomResult") $
-  "dom" <~ Core.typeVariable (var "vdom") $
+  "fcx1" <~ Pairs.second (var "vdomResult") $
+  -- A declared domain is the parameter's type. Its free type variables other than schema type names are
+  -- instantiated with fresh variables (as for a binding's declared scheme), so annotations left by an earlier
+  -- inference pass do not clash on re-inference. A conflicting use of the parameter in the body fails unification.
+  "declared" <~ Optionals.match (Core.lambdaDomain (var "lambda"))
+    (pair (Core.typeVariable (var "vdom")) (var "fcx1"))
+    ("d" ~>
+      "flex" <~ Sets.toList (Sets.difference
+        (Variables.freeVariablesInType @@ var "d")
+        (Sets.fromList (Maps.keys $ Graph.graphSchemaTypes $ var "cx"))) $
+      "inst" <~ Resolution.instantiateTypeScheme @@ var "fcx1" @@ (Core.typeScheme (var "flex") (var "d") Maps.empty) $
+      pair (Core.typeSchemeBody $ Pairs.first $ var "inst") (Pairs.second $ var "inst")) $
+  "dom" <~ Pairs.first (var "declared") $
+  "fcx2" <~ Pairs.second (var "declared") $
   "cx2" <~ (extendContext @@ list [pair (var "var") (Core.typeScheme (list ([] :: [TypedTerm Name])) (var "dom") Maps.empty)] @@ var "cx") $
   -- Descend into the lambda body with lambdaBody step on the trace
   "fcxBody" <~ Names.pushSubtermStep @@ Paths.subtermStepLambdaBody @@ var "fcx2" $

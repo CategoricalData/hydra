@@ -72,6 +72,31 @@ testGroupForLambdas = define "testGroupForLambdas" $
         (lambda "x" $ int16 137)
         ["t0"] (T.function (T.var "t0") T.int16)],
 
+    subgroup "Lambdas with declared domains" [
+      expectMono 1 []
+        (lambdaTyped "x" T.string $ var "x")
+        (T.function T.string T.string),
+      expectMono 2 []
+        (lambdaTyped "x" T.int32 $ primitive DefMath.add @@ var "x" @@ int32 1)
+        (T.function T.int32 T.int32),
+      expectPoly 3 []
+        (lambdaTyped "x" (T.var "t0") $ var "x")
+        ["t0"] (T.function (T.var "t0") (T.var "t0")),
+      expectPoly 4 []
+        (lambdaTyped "x" (T.var "t0") $ lambdaTyped "y" (T.var "t0") $ list [var "x", var "y"])
+        ["t0"] (T.function (T.var "t0") (T.function (T.var "t0") (T.list $ T.var "t0"))),
+      -- A schema type name in a domain is a nominal type, not a free variable, so it is not instantiated
+      expectMono 5 []
+        (lambdaTyped "x" (Core.typeVariable TestTypes.testTypeLatLonName) $ var "x")
+        (T.function (Core.typeVariable TestTypes.testTypeLatLonName) (Core.typeVariable TestTypes.testTypeLatLonName)),
+      -- Documents current behavior (#924 covers rigid variables): free variables are freshened per lambda,
+      -- so the sharing the annotations suggest is not enforced
+      expectPoly 6 []
+        (lambdaTyped "x" (T.var "a") $ lambdaTyped "y" (T.var "a") $ var "x")
+        ["t0", "t1"] (T.function (T.var "t0") (T.function (T.var "t1") (T.var "t0"))),
+      expectFailure 7 []
+        (lambdaTyped "x" T.string $ primitive DefMath.add @@ var "x" @@ int32 1)],
+
     subgroup "Nested lambdas" [
       -- Type changed: add is now numeric-polymorphic (#566), so the operands are a numeric var.
       expectPolyConstrained 1 []
