@@ -86,7 +86,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.tabular.DataRow"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.tabular.DataRow"}, "argument": {"variable": "v"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -227,7 +227,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.tabular.Table"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.tabular.Table"}, "argument": {"variable": "v"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",

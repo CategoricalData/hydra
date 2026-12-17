@@ -341,7 +341,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.util.ModuleNames"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.util.ModuleNames"}, "argument": {"variable": "n"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",

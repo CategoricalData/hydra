@@ -400,14 +400,14 @@
         "name": "hydra.core.print.regex.printRegex",
         "signature": {
           "typeParameters": [],
-          "parameters": [{"name": "arg0", "type": {"list": {"variable": "hydra.core.regex.RegexSequence"}}, "isLazy": false}],
+          "parameters": [{"name": "arg0", "type": {"list": {"list": {"variable": "hydra.core.regex.Quantified"}}}, "isLazy": false}],
           "result": {"type": {"literal": "string"}}},
         "body": {
           "annotated": {
             "body": {
               "lambda": {
                 "parameter": "r",
-                "domain": {"list": {"variable": "hydra.core.regex.RegexSequence"}},
+                "domain": {"list": {"list": {"variable": "hydra.core.regex.Quantified"}}},
                 "body": {"application": {"function": {"variable": "hydra.core.print.regex.alternation"}, "argument": {"variable": "r"}}}}},
             "annotation": {
               "map": [

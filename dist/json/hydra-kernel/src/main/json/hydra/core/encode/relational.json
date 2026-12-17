@@ -69,7 +69,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.relational.ColumnSchema"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.relational.ColumnSchema"}, "argument": {"variable": "t"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -283,7 +283,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.relational.Relation"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.relational.Relation"}, "argument": {"variable": "v"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -395,7 +395,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.relational.RelationSchema"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.relational.RelationSchema"}, "argument": {"variable": "t"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -564,7 +564,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.relational.Relationship"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.relational.Relationship"}, "argument": {"variable": "v"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -659,7 +659,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.relational.Row"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.relational.Row"}, "argument": {"variable": "v"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",

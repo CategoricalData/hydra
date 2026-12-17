@@ -27,7 +27,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.pg.model.AdjacentEdge"},
+                    "domain": {"application": {"function": {"variable": "hydra.pg.model.AdjacentEdge"}, "argument": {"variable": "v"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -307,7 +307,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.pg.model.Edge"},
+                    "domain": {"application": {"function": {"variable": "hydra.pg.model.Edge"}, "argument": {"variable": "v"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -479,7 +479,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.pg.model.EdgeType"},
+                    "domain": {"application": {"function": {"variable": "hydra.pg.model.EdgeType"}, "argument": {"variable": "t"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -786,7 +786,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.pg.model.ElementTree"},
+                    "domain": {"application": {"function": {"variable": "hydra.pg.model.ElementTree"}, "argument": {"variable": "v"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -981,7 +981,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.pg.model.ElementTypeTree"},
+                    "domain": {"application": {"function": {"variable": "hydra.pg.model.ElementTypeTree"}, "argument": {"variable": "t"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -1081,7 +1081,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.pg.model.Graph"},
+                    "domain": {"application": {"function": {"variable": "hydra.pg.model.Graph"}, "argument": {"variable": "v"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -1213,7 +1213,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.pg.model.GraphSchema"},
+                    "domain": {"application": {"function": {"variable": "hydra.pg.model.GraphSchema"}, "argument": {"variable": "t"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -1422,7 +1422,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.pg.model.LazyGraph"},
+                    "domain": {"application": {"function": {"variable": "hydra.pg.model.LazyGraph"}, "argument": {"variable": "v"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -1539,7 +1539,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.pg.model.Property"},
+                    "domain": {"application": {"function": {"variable": "hydra.pg.model.Property"}, "argument": {"variable": "v"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -1647,7 +1647,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.pg.model.PropertyType"},
+                    "domain": {"application": {"function": {"variable": "hydra.pg.model.PropertyType"}, "argument": {"variable": "t"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -1741,7 +1741,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.pg.model.Vertex"},
+                    "domain": {"application": {"function": {"variable": "hydra.pg.model.Vertex"}, "argument": {"variable": "v"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -1891,7 +1891,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.pg.model.VertexType"},
+                    "domain": {"application": {"function": {"variable": "hydra.pg.model.VertexType"}, "argument": {"variable": "t"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -1998,7 +1998,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.pg.model.VertexWithAdjacentEdges"},
+                    "domain": {"application": {"function": {"variable": "hydra.pg.model.VertexWithAdjacentEdges"}, "argument": {"variable": "v"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",

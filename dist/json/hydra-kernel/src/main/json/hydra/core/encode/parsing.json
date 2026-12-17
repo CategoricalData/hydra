@@ -317,7 +317,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.parsing.ParseSuccess"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.parsing.ParseSuccess"}, "argument": {"variable": "a"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",

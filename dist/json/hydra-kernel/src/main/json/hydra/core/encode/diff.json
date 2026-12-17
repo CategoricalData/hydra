@@ -243,7 +243,10 @@
                     "body": {
                       "lambda": {
                         "parameter": "x",
-                        "domain": {"variable": "hydra.core.diff.Hole"},
+                        "domain": {
+                          "application": {
+                            "function": {"application": {"function": {"variable": "hydra.core.diff.Hole"}, "argument": {"variable": "t"}}},
+                            "argument": {"variable": "s"}}},
                         "body": {
                           "inject": {
                             "typeName": "hydra.core.model.Term",
@@ -338,7 +341,10 @@
                     "body": {
                       "lambda": {
                         "parameter": "x",
-                        "domain": {"variable": "hydra.core.diff.HoleFiller"},
+                        "domain": {
+                          "application": {
+                            "function": {"application": {"function": {"variable": "hydra.core.diff.HoleFiller"}, "argument": {"variable": "v"}}},
+                            "argument": {"variable": "s"}}},
                         "body": {
                           "inject": {
                             "typeName": "hydra.core.model.Term",
@@ -855,7 +861,13 @@
                         "body": {
                           "lambda": {
                             "parameter": "x",
-                            "domain": {"variable": "hydra.core.diff.MigrationPlan"},
+                            "domain": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {"application": {"function": {"variable": "hydra.core.diff.MigrationPlan"}, "argument": {"variable": "n"}}},
+                                    "argument": {"variable": "t"}}},
+                                "argument": {"variable": "s"}}},
                             "body": {
                               "inject": {
                                 "typeName": "hydra.core.model.Term",
@@ -1031,7 +1043,10 @@
                     "body": {
                       "lambda": {
                         "parameter": "x",
-                        "domain": {"variable": "hydra.core.diff.Mistyped"},
+                        "domain": {
+                          "application": {
+                            "function": {"application": {"function": {"variable": "hydra.core.diff.Mistyped"}, "argument": {"variable": "t"}}},
+                            "argument": {"variable": "v"}}},
                         "body": {
                           "inject": {
                             "typeName": "hydra.core.model.Term",
@@ -1120,7 +1135,13 @@
                         "body": {
                           "lambda": {
                             "parameter": "x",
-                            "domain": {"variable": "hydra.core.diff.SchemaHole"},
+                            "domain": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {"application": {"function": {"variable": "hydra.core.diff.SchemaHole"}, "argument": {"variable": "n"}}},
+                                    "argument": {"variable": "t"}}},
+                                "argument": {"variable": "s"}}},
                             "body": {
                               "inject": {
                                 "typeName": "hydra.core.model.Term",
@@ -1211,7 +1232,10 @@
                     "body": {
                       "lambda": {
                         "parameter": "x",
-                        "domain": {"variable": "hydra.core.diff.StepEdit"},
+                        "domain": {
+                          "application": {
+                            "function": {"application": {"function": {"variable": "hydra.core.diff.StepEdit"}, "argument": {"variable": "a"}}},
+                            "argument": {"variable": "s"}}},
                         "body": {
                           "inject": {
                             "typeName": "hydra.core.model.Term",

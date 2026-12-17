@@ -186,7 +186,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.validation.ValidationResult"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.validation.ValidationResult"}, "argument": {"variable": "e"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",

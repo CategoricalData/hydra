@@ -27,7 +27,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.typing.FunctionStructure"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.typing.FunctionStructure"}, "argument": {"variable": "env"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",

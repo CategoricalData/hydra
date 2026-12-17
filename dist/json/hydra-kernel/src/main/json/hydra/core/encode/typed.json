@@ -27,7 +27,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.typed.TypedBinding"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.typed.TypedBinding"}, "argument": {"variable": "a"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -101,7 +101,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.typed.TypedName"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.typed.TypedName"}, "argument": {"variable": "a"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -146,7 +146,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.typed.TypedTerm"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.typed.TypedTerm"}, "argument": {"variable": "a"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
@@ -191,7 +191,7 @@
                 "body": {
                   "lambda": {
                     "parameter": "x",
-                    "domain": {"variable": "hydra.core.typed.TypedTermDefinition"},
+                    "domain": {"application": {"function": {"variable": "hydra.core.typed.TypedTermDefinition"}, "argument": {"variable": "a"}}},
                     "body": {
                       "inject": {
                         "typeName": "hydra.core.model.Term",
