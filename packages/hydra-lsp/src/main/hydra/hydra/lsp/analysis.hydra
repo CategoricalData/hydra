@@ -1,0 +1,10 @@
+# hydra-syntax: 2
+## Pure analysis over Hydra source text for the language server
+module hydra.lsp.analysis
+
+import hydra.core.lib.eithers
+import hydra.core.parse.packaging
+import hydra.core.print.packaging
+
+## Canonical formatting: parse a module and print it back; nothing if the text does not parse
+term format = λtext. `either` (λ_. none) (λm. given (moduleDefinition m)) (parseModule text)

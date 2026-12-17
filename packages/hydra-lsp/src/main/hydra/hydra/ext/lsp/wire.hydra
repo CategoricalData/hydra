@@ -1,0 +1,155 @@
+# hydra-syntax: 2
+## Explicit translation between hydra.ext.lsp.protocol types and the LSP JSON wire format
+module hydra.ext.lsp.wire
+
+import hydra.core.json.model
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.strings as strings
+import hydra.ext.lsp.protocol
+
+## Decode textDocument/didChange params (full sync: every change carries the whole text)
+term decodeDidChange = λv. eithers.bind
+    (fieldObject "textDocument" v)
+    (λtd. eithers.bind
+        (fieldString "uri" td)
+        (λuri. eithers.bind
+            (fieldInt "version" td)
+            (λver. eithers.bind
+                (fieldObject "contentChanges" v)
+                (λcs. case Value cs {
+                    array xs = eithers.map
+                        (λtexts. DidChangeParams{
+                            textDocument = VersionedTextDocumentIdentifier{
+                              uri = uri,
+                              version = ver},
+                            contentChanges = lists.map
+                                (λt. TextDocumentContentChangeEvent{
+                                    text = t})
+                                texts})
+                        (eithers.mapList (fieldString "text") xs),
+                    _ = left "expected contentChanges array"}))))
+
+## Decode textDocument/didClose params
+term decodeDidClose = λv. eithers.bind
+    (fieldObject "textDocument" v)
+    (λtd. eithers.map
+        (λuri. DidCloseParams{textDocument = TextDocumentIdentifier{uri = uri}})
+        (fieldString "uri" td))
+
+## Decode textDocument/didOpen params
+term decodeDidOpen = λv. eithers.bind
+    (fieldObject "textDocument" v)
+    (λtd. eithers.bind
+        (fieldString "uri" td)
+        (λuri. eithers.bind
+            (fieldString "languageId" td)
+            (λlang. eithers.bind
+                (fieldInt "version" td)
+                (λver. eithers.bind
+                    (fieldString "text" td)
+                    (λtext. right DidOpenParams{
+                        textDocument = TextDocumentItem{
+                          uri = uri,
+                          languageId = lang,
+                          version = ver,
+                          text = text}})))))
+
+## Decode textDocument/formatting params; options default to tabSize 2 / insertSpaces true when absent
+term decodeFormatting = λv. eithers.bind
+    (fieldObject "textDocument" v)
+    (λtd. eithers.map
+        (λuri. DocumentFormattingParams{
+            textDocument = TextDocumentIdentifier{uri = uri},
+            options = FormattingOptions{
+              tabSize = 2:int32,
+              insertSpaces = true}})
+        (fieldString "uri" td))
+
+## A Diagnostic; absent optional fields are omitted, never null
+term encodeDiagnostic = λd. jsonObject
+    (lists.concat
+      [
+        [("range", encodeRange (Diagnostic/range d))],
+        match (Diagnostic/severity d) [] (λs. [("severity", encodeSeverity s)]),
+        match (Diagnostic/code d) [] (λc. [("code", Value{string = c})]),
+        match (Diagnostic/source d) [] (λs. [("source", Value{string = s})]),
+        [("message", Value{string = Diagnostic/message d})]])
+
+## InitializeResult: {capabilities:{textDocumentSync:<int>, documentFormattingProvider:<bool>}}
+term encodeInitializeResult = λr.
+  let caps := InitializeResult/capabilities r
+  in jsonObject
+    [
+      (
+        "capabilities",
+        jsonObject
+          [
+            ("textDocumentSync", encodeSyncKind (ServerCapabilities/textDocumentSync caps)),
+            ("documentFormattingProvider", Value{boolean = ServerCapabilities/documentFormattingProvider caps})])]
+
+## Params of textDocument/publishDiagnostics
+term encodePublishDiagnostics = λp. jsonObject
+    (lists.concat
+      [
+        [("uri", Value{string = PublishDiagnosticsParams/uri p})],
+        match (PublishDiagnosticsParams/version p) [] (λv. [("version", jsonInt v)]),
+        [("diagnostics", Value{array = lists.map encodeDiagnostic (PublishDiagnosticsParams/diagnostics p)})]])
+
+## A Range as {start:{line,character}, end:{line,character}}
+term encodeRange = λr. jsonObject
+    [
+      (
+        "start",
+        jsonObject
+          [("line", jsonInt (Position/line (Range/start r))), ("character", jsonInt (Position/character (Range/start r)))]),
+      (
+        "end",
+        jsonObject [("line", jsonInt (Position/line (Range/end r))), ("character", jsonInt (Position/character (Range/end r)))])]
+
+## DiagnosticSeverity as its LSP integer: error=1, warning=2, information=3, hint=4
+term encodeSeverity = λs. jsonInt
+    (case DiagnosticSeverity s {error _ = 1:int32, warning _ = 2:int32, information _ = 3:int32, hint _ = 4:int32})
+
+## TextDocumentSyncKind as its LSP integer: none=0, full=1, incremental=2
+term encodeSyncKind = λk. jsonInt
+    (case TextDocumentSyncKind k {none _ = 0:int32, full _ = 1:int32, incremental _ = 2:int32})
+
+## A TextEdit as {range, newText}
+term encodeTextEdit = λe. jsonObject
+    [("range", encodeRange (TextEdit/range e)), ("newText", Value{string = TextEdit/newText e})]
+
+## A required integer field of a JSON object
+term fieldInt = λk, v. eithers.bind
+    (lookupField k v)
+    (λx. case Value x {
+        number n = right (bigintToInt32 (decimalToBigint n)),
+        _ = left (strings.concat2 "expected a number for field: " k)})
+
+## A required object-valued field of a JSON object
+term fieldObject = λk, v. lookupField k v
+
+## A required string field of a JSON object
+term fieldString = λk, v. eithers.bind
+    (lookupField k v)
+    (λx. case Value x {string s = right s, _ = left (strings.concat2 "expected a string for field: " k)})
+
+## A JSON number from an int32
+term jsonInt = λi. Value{number = bigintToDecimal (int32ToBigint i)}
+
+## A JSON object from key/value pairs
+term jsonObject = λps. Value{object = ps}
+
+## A JSON string
+term jsonString = λs. Value{string = s}
+
+## Look up a key in a JSON object, failing if the value is not an object or the key is absent
+term lookupField = λk, v. case Value v {
+    object ps = match
+        (maps.lookup k (maps.fromList ps))
+        (left (strings.concat2 "missing field: " k))
+        (λx. right x),
+    _ = left "expected a JSON object"}

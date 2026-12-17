@@ -22,7 +22,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [JsonModel.ns, Core.ns],
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.core.json.model"],
             moduleMetadata = descriptionMetadata (Just ("A subset of the Language Server Protocol 3.17 types, sufficient for diagnostics and formatting. "
               ++ "Positions are 0-based; characters are UTF-16 code units. "
               ++ "Enumerations (e.g. DiagnosticSeverity) are unions; the JSON codec maps them to the protocol's integers "

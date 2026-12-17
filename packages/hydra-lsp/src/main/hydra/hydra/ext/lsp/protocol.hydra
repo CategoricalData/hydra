@@ -1,0 +1,112 @@
+# hydra-syntax: 2
+## A subset of the Language Server Protocol 3.17 types, sufficient for diagnostics and formatting. Positions are 0-based; characters are UTF-16 code units. Enumerations (e.g. DiagnosticSeverity) are unions; the JSON codec maps them to the protocol's integers (error=1, warning=2, information=3, hint=4; TextDocumentSyncKind none=0, full=1, incremental=2).
+module hydra.ext.lsp.protocol
+
+import hydra.core.json.model
+
+## A diagnostic, such as a compiler error or warning
+type Diagnostic = record{
+  range: Range,
+  severity: optional DiagnosticSeverity,
+  code: optional string,
+  source: optional string,
+  message: string}
+
+## The severity of a diagnostic; encoded on the wire as an integer 1-4
+type DiagnosticSeverity = union{
+  error: unit,
+  warning: unit,
+  information: unit,
+  hint: unit}
+
+## Parameters of textDocument/didChange
+type DidChangeParams = record{
+  textDocument: VersionedTextDocumentIdentifier,
+  contentChanges: list TextDocumentContentChangeEvent}
+
+## Parameters of textDocument/didClose
+type DidCloseParams = record{
+  textDocument: TextDocumentIdentifier}
+
+## Parameters of textDocument/didOpen
+type DidOpenParams = record{
+  textDocument: TextDocumentItem}
+
+## Parameters of textDocument/formatting
+type DocumentFormattingParams = record{
+  textDocument: TextDocumentIdentifier,
+  options: FormattingOptions}
+
+## Formatting options (subset)
+type FormattingOptions = record{
+  tabSize: int32,
+  insertSpaces: boolean}
+
+## Parameters of the initialize request (subset)
+type InitializeParams = record{
+  processId: optional int32,
+  rootUri: optional string}
+
+## The result of the initialize request
+type InitializeResult = record{
+  capabilities: ServerCapabilities}
+
+## A JSON-RPC 2.0 message envelope; params, result and error payloads are generic JSON, decoded by the handlers
+type JsonRpcMessage = record{
+  id: optional Value,
+  method: optional string,
+  params: optional Value,
+  result: optional Value,
+  error: optional Value}
+
+## A zero-based position in a text document; character is a UTF-16 code-unit offset
+type Position = record{
+  line: int32,
+  character: int32}
+
+## Parameters of textDocument/publishDiagnostics
+type PublishDiagnosticsParams = record{
+  uri: string,
+  version: optional int32,
+  diagnostics: list Diagnostic}
+
+## A range in a text document, from start (inclusive) to end (exclusive)
+type Range = record{
+  start: Position,
+  end: Position}
+
+## The capabilities this server advertises; only implemented features are listed
+type ServerCapabilities = record{
+  textDocumentSync: TextDocumentSyncKind,
+  documentFormattingProvider: boolean}
+
+## A content change; under full sync this is the entire new text
+type TextDocumentContentChangeEvent = record{
+  text: string}
+
+## Identifies a text document by URI
+type TextDocumentIdentifier = record{
+  uri: string}
+
+## An opened text document
+type TextDocumentItem = record{
+  uri: string,
+  languageId: string,
+  version: int32,
+  text: string}
+
+## How document changes are synced; encoded on the wire as an integer 0-2
+type TextDocumentSyncKind = union{
+  none: unit,
+  full: unit,
+  incremental: unit}
+
+## A textual edit applied to a document
+type TextEdit = record{
+  range: Range,
+  newText: string}
+
+## Identifies a specific version of a text document
+type VersionedTextDocumentIdentifier = record{
+  uri: string,
+  version: int32}

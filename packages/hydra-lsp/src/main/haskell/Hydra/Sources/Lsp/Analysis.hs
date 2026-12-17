@@ -95,7 +95,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> (ParsePackaging.ns:PrintPackaging.ns:KernelTypes.kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.parse.packaging", ModuleName "hydra.core.print.packaging"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Pure analysis over Hydra source text for the language server")}
   where
     definitions = [

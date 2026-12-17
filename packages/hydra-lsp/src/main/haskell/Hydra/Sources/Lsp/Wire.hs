@@ -99,7 +99,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> (LspProtocol.ns:JsonModelSource.ns:KernelTypes.kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.json.model", ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.strings", ModuleName "hydra.ext.lsp.protocol"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Explicit translation between hydra.ext.lsp.protocol types and the LSP JSON wire format")}
   where
     definitions = [
