@@ -24,21 +24,29 @@ import hydra.core.variables as variables
 #### variable wrt itself
 
 ```
-actual: print.model.term (differentiation.differentiateTerm model.Name{"x"} model.Term{variable = model.Name{"x"}})
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
+  (differentiation.differentiateTerm model.Name{"x"} model.Term{variable = model.Name{"x"}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 1.0:float64}}}
 ```
 
 #### variable wrt different variable
 
 ```
-actual: print.model.term (differentiation.differentiateTerm model.Name{"x"} model.Term{variable = model.Name{"y"}})
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
+  (differentiation.differentiateTerm model.Name{"x"} model.Term{variable = model.Name{"y"}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 0.0:float64}}}
 ```
 
 #### float64 literal
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{literal = model.Literal{float = model.FloatValue{float64 = 42.0:float64}}})
@@ -48,7 +56,9 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### zero literal
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{literal = model.Literal{float = model.FloatValue{float64 = 0.0:float64}}})
@@ -58,7 +68,9 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### identity function
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateFunction
     model.Term{
       lambda = model.Lambda{
@@ -79,7 +91,9 @@ expected: print.model.term
 #### constant function
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateFunction
     model.Term{
       lambda = model.Lambda{
@@ -100,10 +114,23 @@ expected: print.model.term
             float64 = 0.0:float64}}}}}
 ```
 
+#### function derivative of a non-function
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
+  (differentiation.differentiateFunction
+    model.Term{literal = model.Literal{float = model.FloatValue{float64 = 5.0:float64}}})
+expected: "error"
+```
+
 #### lambda binding different variable
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{
@@ -125,7 +152,9 @@ expected: print.model.term
 #### lambda shadowing differentiation variable
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{
@@ -149,7 +178,9 @@ expected: print.model.term
 #### sin of variable
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{
@@ -178,7 +209,9 @@ expected: print.model.term
 #### exp of variable
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{
@@ -207,7 +240,9 @@ expected: print.model.term
 #### sin of different variable
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{
@@ -238,7 +273,9 @@ expected: print.model.term
 #### add variable to itself
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{
@@ -270,7 +307,9 @@ expected: print.model.term
 #### multiply variable by itself
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{
@@ -318,7 +357,9 @@ expected: print.model.term
 #### subtract constant from variable
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{
@@ -352,10 +393,131 @@ expected: print.model.term
 
 ### chain rule
 
+#### application of an unknown variable
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
+  (differentiation.differentiateTerm
+    model.Name{"x"}
+    model.Term{
+      application = model.Application{
+        function = model.Term{variable = model.Name{"g"}},
+        argument = model.Term{variable = model.Name{"x"}}}})
+expected: "error"
+```
+
+#### application of an unknown binary primitive
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
+  (differentiation.differentiateTerm
+    model.Name{"x"}
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          application = model.Application{
+            function = model.Term{
+              variable = model.Name{"g"}},
+            argument = model.Term{
+              variable = model.Name{"x"}}}},
+        argument = model.Term{variable = model.Name{"x"}}}})
+expected: "error"
+```
+
+#### application of an unknown curried head
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
+  (differentiation.differentiateTerm
+    model.Name{"x"}
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          application = model.Application{
+            function = model.Term{
+              lambda = model.Lambda{
+                parameter = model.Name{"y"},
+                domain = none⟨model.Type⟩,
+                body = model.Term{
+                  variable = model.Name{"y"}}}},
+            argument = model.Term{
+              variable = model.Name{"x"}}}},
+        argument = model.Term{variable = model.Name{"x"}}}})
+expected: "error"
+```
+
+#### error inside a list element
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
+  (differentiation.differentiateTerm
+    model.Name{"x"}
+    model.Term{
+      list = [
+        model.Term{variable = model.Name{"x"}},
+        model.Term{
+          application = model.Application{
+            function = model.Term{variable = model.Name{"g"}},
+            argument = model.Term{variable = model.Name{"x"}}}}]})
+expected: "error"
+```
+
+#### application of a lambda
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
+  (differentiation.differentiateTerm
+    model.Name{"x"}
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"y"},
+            domain = none⟨model.Type⟩,
+            body = model.Term{
+              variable = model.Name{"y"}}}},
+        argument = model.Term{variable = model.Name{"x"}}}})
+expected: print.model.term
+  model.Term{
+    application = model.Application{
+      function = model.Term{
+        application = model.Application{
+          function = model.Term{
+            variable = model.Name{"hydra.core.lib.math.mulFloat64"}},
+          argument = model.Term{
+            application = model.Application{
+              function = model.Term{
+                lambda = model.Lambda{
+                  parameter = model.Name{"y"},
+                  domain = none⟨model.Type⟩,
+                  body = model.Term{
+                    literal = model.Literal{
+                      float = model.FloatValue{
+                        float64 = 1.0:float64}}}}},
+              argument = model.Term{
+                variable = model.Name{"x"}}}}}},
+      argument = model.Term{
+        literal = model.Literal{
+          float = model.FloatValue{
+            float64 = 1.0:float64}}}}}
+```
+
 #### nested sin(cos(x))
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{
@@ -419,7 +581,9 @@ expected: print.model.term
 #### list of terms
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{
@@ -436,7 +600,9 @@ expected: print.model.term
 #### pair of terms
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{
@@ -453,7 +619,10 @@ expected: print.model.term
 #### unit term
 
 ```
-actual: print.model.term (differentiation.differentiateTerm model.Name{"x"} model.Term{`unit`})
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
+  (differentiation.differentiateTerm model.Name{"x"} model.Term{`unit`})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 0.0:float64}}}
 ```
 
@@ -485,9 +654,14 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 3.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{variable = model.Name{"x"}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{variable = model.Name{"x"}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 1.0:float64}}}
 ```
 
@@ -517,12 +691,17 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 3.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                literal = model.Literal{
-                  float = model.FloatValue{
-                    float64 = 42.0:float64}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  literal = model.Literal{
+                    float = model.FloatValue{
+                      float64 = 42.0:float64}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 0.0:float64}}}
 ```
 
@@ -552,18 +731,23 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 3.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.add"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.add"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 2.0:float64}}}
 ```
 
@@ -593,18 +777,23 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 3.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.mul"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.mul"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 6.0:float64}}}
 ```
 
@@ -634,18 +823,23 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 5.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.mul"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.mul"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 10.0:float64}}}
 ```
 
@@ -675,20 +869,25 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 7.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.sub"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}},
-                  argument = model.Term{
-                    literal = model.Literal{
-                      float = model.FloatValue{
-                        float64 = 5.0:float64}}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.sub"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}},
+                    argument = model.Term{
+                      literal = model.Literal{
+                        float = model.FloatValue{
+                          float64 = 5.0:float64}}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 1.0:float64}}}
 ```
 
@@ -718,14 +917,19 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 0.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.sin"}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.sin"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 1.0:float64}}}
 ```
 
@@ -755,14 +959,19 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.5707963267948966:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.sin"}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.sin"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 6.12323399574e-17:float64}}}
 ```
 
@@ -792,14 +1001,19 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.cos"}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.cos"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = -0.841470984808:float64}}}
 ```
 
@@ -829,14 +1043,19 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 3.141592653589793:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.cos"}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.cos"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = -1.22464679915e-16:float64}}}
 ```
 
@@ -866,14 +1085,19 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 0.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.exp"}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.exp"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 1.0:float64}}}
 ```
 
@@ -903,14 +1127,19 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.exp"}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.exp"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 2.71828182846:float64}}}
 ```
 
@@ -940,14 +1169,19 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.log"}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.log"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 1.0:float64}}}
 ```
 
@@ -977,14 +1211,19 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 2.718281828459045:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.log"}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.log"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 0.367879441171:float64}}}
 ```
 
@@ -1014,14 +1253,19 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 4.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.sqrt"}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.sqrt"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 0.25:float64}}}
 ```
 
@@ -1051,20 +1295,25 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 2.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.pow"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}},
-                  argument = model.Term{
-                    literal = model.Literal{
-                      float = model.FloatValue{
-                        float64 = 3.0:float64}}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.pow"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}},
+                    argument = model.Term{
+                      literal = model.Literal{
+                        float = model.FloatValue{
+                          float64 = 3.0:float64}}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 12.0:float64}}}
 ```
 
@@ -1094,18 +1343,23 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 0.5:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.sin"}},
-                  argument = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.cos"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.sin"}},
+                    argument = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.cos"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = -0.30635890919:float64}}}
 ```
 
@@ -1135,18 +1389,23 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.sin"}},
-                  argument = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.cos"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.sin"}},
+                    argument = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.cos"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = -0.721606149063:float64}}}
 ```
 
@@ -1176,18 +1435,23 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 0.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.exp"}},
-                  argument = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.sin"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.exp"}},
+                    argument = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.sin"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 1.0:float64}}}
 ```
 
@@ -1217,22 +1481,27 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 3.141592653589793:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.mul"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}},
-                  argument = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.sin"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.mul"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}},
+                    argument = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.sin"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = -3.14159265359:float64}}}
 ```
 
@@ -1264,18 +1533,23 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 2.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.mul"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.mul"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 4.0:float64}}}
 ```
 
@@ -1305,14 +1579,19 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.sin"}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.sin"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 0.5403:float64}}}
 ```
 
@@ -1342,14 +1621,19 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 0.5:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.exp"}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.exp"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 1.6487:float64}}}
 ```
 
@@ -1379,20 +1663,25 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.5:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.pow"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}},
-                  argument = model.Term{
-                    literal = model.Literal{
-                      float = model.FloatValue{
-                        float64 = 3.0:float64}}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.pow"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}},
+                    argument = model.Term{
+                      literal = model.Literal{
+                        float = model.FloatValue{
+                          float64 = 3.0:float64}}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 6.75:float64}}}
 ```
 
@@ -1422,14 +1711,19 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 2.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.log"}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.log"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 0.5:float64}}}
 ```
 
@@ -1459,14 +1753,19 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.cos"}},
-                  argument = model.Term{
-                    variable = model.Name{"x"}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.cos"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = -0.84147:float64}}}
 ```
 
@@ -1496,18 +1795,23 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    variable = model.Name{"hydra.core.lib.math.sin"}},
-                  argument = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.cos"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.sin"}},
+                    argument = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.cos"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = -0.72161:float64}}}
 ```
 
@@ -1537,22 +1841,27 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 2.0:float64}}}
-            (differentiation.differentiateTerm
-              model.Name{"x"}
-              model.Term{
-                application = model.Application{
-                  function = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.mul"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}},
-                  argument = model.Term{
-                    application = model.Application{
-                      function = model.Term{
-                        variable = model.Name{"hydra.core.lib.math.sin"}},
-                      argument = model.Term{
-                        variable = model.Name{"x"}}}}}})}})
+            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:hydra.core.errors.Error. model.Term{
+                  literal = model.Literal{
+                    string = "differentiation failed"}})
+              (λt:model.Term. t)
+              (differentiation.differentiateTerm
+                model.Name{"x"}
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.mul"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}},
+                    argument = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.sin"}},
+                        argument = model.Term{
+                          variable = model.Name{"x"}}}}}}))}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 7.7004e-2:float64}}}
 ```
 
@@ -1561,7 +1870,9 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### add two variables
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.gradient
     model.Name{"Gradient"}
     [model.Name{"x"}, model.Name{"y"}]
@@ -1616,7 +1927,9 @@ expected: print.model.term
 #### product of two variables
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.gradient
     model.Name{"Gradient"}
     [model.Name{"x"}, model.Name{"y"}]
@@ -1703,7 +2016,9 @@ expected: print.model.term
 #### single variable partial
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.gradient
     model.Name{"Gradient"}
     [model.Name{"x"}, model.Name{"y"}]
@@ -1724,7 +2039,9 @@ expected: print.model.term
 #### constant
 
 ```
-actual: print.model.term
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "error")
+  (λt:model.Term. print.model.term t)
   (differentiation.gradient
     model.Name{"Gradient"}
     [model.Name{"x"}, model.Name{"y"}]

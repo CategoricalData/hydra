@@ -16,8 +16,8 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.checking.failures](checking.failures.md) | 0 | 0 |
 | [hydra.core.test.checking.fundamentals](checking.fundamentals.md) | 103 | 0 |
 | [hydra.core.test.checking.nominalTypes](checking.nominalTypes.md) | 131 | 0 |
-| [hydra.core.test.dependencies](dependencies.md) | 37 | 0 |
-| [hydra.core.test.differentiation](differentiation.md) | 50 | 0 |
+| [hydra.core.test.dependencies](dependencies.md) | 53 | 0 |
+| [hydra.core.test.differentiation](differentiation.md) | 56 | 0 |
 | [hydra.core.test.etaExpansion](etaExpansion.md) | 49 | 0 |
 | [hydra.core.test.formatting](formatting.md) | 28 | 0 |
 | [hydra.core.test.generation](generation.md) | 10 | 0 |
@@ -29,8 +29,8 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.inference.all](inference.all.md) | 0 | 0 |
 | [hydra.core.test.inference.annotations](inference.annotations.md) | 8 | 0 |
 | [hydra.core.test.inference.classes](inference.classes.md) | 64 | 0 |
-| [hydra.core.test.inference.failures](inference.failures.md) | 118 | 0 |
-| [hydra.core.test.inference.fundamentals](inference.fundamentals.md) | 99 | 0 |
+| [hydra.core.test.inference.failures](inference.failures.md) | 121 | 0 |
+| [hydra.core.test.inference.fundamentals](inference.fundamentals.md) | 106 | 0 |
 | [hydra.core.test.inference.idempotence](inference.idempotence.md) | 10 | 0 |
 | [hydra.core.test.inference.kernelExamples](inference.kernelExamples.md) | 3 | 0 |
 | [hydra.core.test.inference.nominalTypes](inference.nominalTypes.md) | 26 | 0 |
@@ -69,7 +69,7 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.subterms](subterms.md) | 65 | 0 |
 | [hydra.core.test.syntax](syntax.md) | 351 | 0 |
 | [hydra.core.test.testSuite](testSuite.md) | 0 | 0 |
-| [hydra.core.test.unification](unification.md) | 81 | 0 |
+| [hydra.core.test.unification](unification.md) | 89 | 0 |
 | [hydra.core.test.validate.all](validate.all.md) | 0 | 0 |
 | [hydra.core.test.validate.model](validate.model.md) | 35 | 0 |
 | [hydra.core.test.validate.packaging](validate.packaging.md) | 76 | 0 |

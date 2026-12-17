@@ -14,6 +14,7 @@ import hydra.core.lib.strings as strings
 import hydra.core.model as model
 import hydra.core.print.model as print.model
 import hydra.core.test.testGraph as testGraph
+import hydra.core.test.testTypes as testTypes
 import hydra.core.testing as testing
 ```
 
@@ -81,6 +82,252 @@ expected: print.model.typeScheme
             integer = model.IntegerType{
               `int16`}}}}},
     constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+```
+
+#### Lambdas with declared domains
+
+##### #1
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+      (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+          result)))
+  (inference.inferTypeOf
+    testGraph.testContext
+    testGraph.testGraph
+    model.Term{
+      lambda = model.Lambda{
+        parameter = model.Name{"x"},
+        domain = given model.Type{literal = model.LiteralType{`string`}},
+        body = model.Term{variable = model.Name{"x"}}}})
+expected: print.model.typeScheme
+  model.TypeScheme{
+    variables = []⟨model.Name⟩,
+    body = model.Type{
+      function = model.FunctionType{
+        domain = model.Type{
+          literal = model.LiteralType{
+            `string`}},
+        codomain = model.Type{
+          literal = model.LiteralType{
+            `string`}}}},
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+```
+
+##### #2
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+      (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+          result)))
+  (inference.inferTypeOf
+    testGraph.testContext
+    testGraph.testGraph
+    model.Term{
+      lambda = model.Lambda{
+        parameter = model.Name{"x"},
+        domain = given model.Type{
+            literal = model.LiteralType{
+              integer = model.IntegerType{
+                `int32`}}},
+        body = model.Term{
+          application = model.Application{
+            function = model.Term{
+              application = model.Application{
+                function = model.Term{
+                  variable = model.Name{"hydra.core.lib.math.add"}},
+                argument = model.Term{
+                  variable = model.Name{"x"}}}},
+            argument = model.Term{
+              literal = model.Literal{
+                integer = model.IntegerValue{
+                  int32 = 1:int32}}}}}}})
+expected: print.model.typeScheme
+  model.TypeScheme{
+    variables = []⟨model.Name⟩,
+    body = model.Type{
+      function = model.FunctionType{
+        domain = model.Type{
+          literal = model.LiteralType{
+            integer = model.IntegerType{
+              `int32`}}},
+        codomain = model.Type{
+          literal = model.LiteralType{
+            integer = model.IntegerType{
+              `int32`}}}}},
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+```
+
+##### #3
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+      (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+          result)))
+  (inference.inferTypeOf
+    testGraph.testContext
+    testGraph.testGraph
+    model.Term{
+      lambda = model.Lambda{
+        parameter = model.Name{"x"},
+        domain = given model.Type{variable = model.Name{"t0"}},
+        body = model.Term{variable = model.Name{"x"}}}})
+expected: print.model.typeScheme
+  model.TypeScheme{
+    variables = [model.Name{"t0"}],
+    body = model.Type{
+      function = model.FunctionType{
+        domain = model.Type{variable = model.Name{"t0"}},
+        codomain = model.Type{variable = model.Name{"t0"}}}},
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+```
+
+##### #4
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+      (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+          result)))
+  (inference.inferTypeOf
+    testGraph.testContext
+    testGraph.testGraph
+    model.Term{
+      lambda = model.Lambda{
+        parameter = model.Name{"x"},
+        domain = given model.Type{variable = model.Name{"t0"}},
+        body = model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"y"},
+            domain = given model.Type{
+                variable = model.Name{"t0"}},
+            body = model.Term{
+              list = [model.Term{variable = model.Name{"x"}}, model.Term{variable = model.Name{"y"}}]}}}}})
+expected: print.model.typeScheme
+  model.TypeScheme{
+    variables = [model.Name{"t0"}],
+    body = model.Type{
+      function = model.FunctionType{
+        domain = model.Type{variable = model.Name{"t0"}},
+        codomain = model.Type{
+          function = model.FunctionType{
+            domain = model.Type{
+              variable = model.Name{"t0"}},
+            codomain = model.Type{
+              list = model.Type{
+                variable = model.Name{"t0"}}}}}}},
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+```
+
+##### #5
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+      (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+          result)))
+  (inference.inferTypeOf
+    testGraph.testContext
+    testGraph.testGraph
+    model.Term{
+      lambda = model.Lambda{
+        parameter = model.Name{"x"},
+        domain = given model.Type{variable = testTypes.testTypeLatLonName},
+        body = model.Term{variable = model.Name{"x"}}}})
+expected: print.model.typeScheme
+  model.TypeScheme{
+    variables = []⟨model.Name⟩,
+    body = model.Type{
+      function = model.FunctionType{
+        domain = model.Type{
+          variable = testTypes.testTypeLatLonName},
+        codomain = model.Type{
+          variable = testTypes.testTypeLatLonName}}},
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+```
+
+##### #6
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+      (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+          result)))
+  (inference.inferTypeOf
+    testGraph.testContext
+    testGraph.testGraph
+    model.Term{
+      lambda = model.Lambda{
+        parameter = model.Name{"x"},
+        domain = given model.Type{variable = model.Name{"a"}},
+        body = model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"y"},
+            domain = given model.Type{
+                variable = model.Name{"a"}},
+            body = model.Term{
+              variable = model.Name{"x"}}}}}})
+expected: print.model.typeScheme
+  model.TypeScheme{
+    variables = [model.Name{"t0"}, model.Name{"t1"}],
+    body = model.Type{
+      function = model.FunctionType{
+        domain = model.Type{variable = model.Name{"t0"}},
+        codomain = model.Type{
+          function = model.FunctionType{
+            domain = model.Type{
+              variable = model.Name{"t1"}},
+            codomain = model.Type{
+              variable = model.Name{"t0"}}}}}},
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+```
+
+##### #7
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "FAIL")
+  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). strings.concat2
+      "unexpected: "
+      (print.model.typeScheme
+        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
+          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+            result))))
+  (inference.inferTypeOf
+    testGraph.testContext
+    testGraph.testGraph
+    model.Term{
+      lambda = model.Lambda{
+        parameter = model.Name{"x"},
+        domain = given model.Type{literal = model.LiteralType{`string`}},
+        body = model.Term{
+          application = model.Application{
+            function = model.Term{
+              application = model.Application{
+                function = model.Term{
+                  variable = model.Name{"hydra.core.lib.math.add"}},
+                argument = model.Term{
+                  variable = model.Name{"x"}}}},
+            argument = model.Term{
+              literal = model.Literal{
+                integer = model.IntegerValue{
+                  int32 = 1:int32}}}}}}})
+expected: "FAIL"
 ```
 
 #### Nested lambdas

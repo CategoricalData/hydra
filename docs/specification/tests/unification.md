@@ -1467,6 +1467,317 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
 expected: "failure"
 ```
 
+### unifyTypeConstraintsRigid
+
+#### rigid variable does not bind to a concrete type
+
+```
+actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:hydra.core.errors.UnificationError. "failure")
+  (λts:typing.TypeSubst. strings.concat
+      [
+        "{",
+        strings.join
+          ", "
+          (lists.map⟨(model.Name, model.Type)⟩⟨string⟩
+            (λp:(model.Name, model.Type). strings.concat
+                [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
+            (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
+        "}"])
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
+    lexical.emptyInferenceContext
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
+        (λn:model.Name. (
+            n,
+            model.TypeScheme{
+              variables = []⟨model.Name⟩,
+              body = model.Type{variable = n},
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+        []⟨model.Name⟩))
+    (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
+    [
+      typing.TypeConstraint{
+        left = model.Type{variable = model.Name{"t"}},
+        right = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
+        comment = "test"}])
+expected: "failure"
+```
+
+#### rigid variable does not bind to a concrete type (flipped)
+
+```
+actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:hydra.core.errors.UnificationError. "failure")
+  (λts:typing.TypeSubst. strings.concat
+      [
+        "{",
+        strings.join
+          ", "
+          (lists.map⟨(model.Name, model.Type)⟩⟨string⟩
+            (λp:(model.Name, model.Type). strings.concat
+                [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
+            (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
+        "}"])
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
+    lexical.emptyInferenceContext
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
+        (λn:model.Name. (
+            n,
+            model.TypeScheme{
+              variables = []⟨model.Name⟩,
+              body = model.Type{variable = n},
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+        []⟨model.Name⟩))
+    (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
+    [
+      typing.TypeConstraint{
+        left = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
+        right = model.Type{variable = model.Name{"t"}},
+        comment = "test"}])
+expected: "failure"
+```
+
+#### rigid variable unifies with itself
+
+```
+actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:hydra.core.errors.UnificationError. "failure")
+  (λts:typing.TypeSubst. strings.concat
+      [
+        "{",
+        strings.join
+          ", "
+          (lists.map⟨(model.Name, model.Type)⟩⟨string⟩
+            (λp:(model.Name, model.Type). strings.concat
+                [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
+            (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
+        "}"])
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
+    lexical.emptyInferenceContext
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
+        (λn:model.Name. (
+            n,
+            model.TypeScheme{
+              variables = []⟨model.Name⟩,
+              body = model.Type{variable = n},
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+        []⟨model.Name⟩))
+    (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
+    [
+      typing.TypeConstraint{
+        left = model.Type{variable = model.Name{"t"}},
+        right = model.Type{variable = model.Name{"t"}},
+        comment = "test"}])
+expected: strings.concat
+  [
+    "{",
+    strings.join
+      ", "
+      (lists.map⟨(model.Name, model.Type)⟩⟨string⟩
+        (λp:(model.Name, model.Type). strings.concat
+            [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
+        (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ typing.TypeSubst{map{}⟨model.Name⟩⟨model.Type⟩}))),
+    "}"]
+```
+
+#### two distinct rigid variables do not unify
+
+```
+actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:hydra.core.errors.UnificationError. "failure")
+  (λts:typing.TypeSubst. strings.concat
+      [
+        "{",
+        strings.join
+          ", "
+          (lists.map⟨(model.Name, model.Type)⟩⟨string⟩
+            (λp:(model.Name, model.Type). strings.concat
+                [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
+            (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
+        "}"])
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
+    lexical.emptyInferenceContext
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
+        (λn:model.Name. (
+            n,
+            model.TypeScheme{
+              variables = []⟨model.Name⟩,
+              body = model.Type{variable = n},
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+        []⟨model.Name⟩))
+    (sets.fromList⟨model.Name⟩ [model.Name{"s"}, model.Name{"t"}])
+    [
+      typing.TypeConstraint{
+        left = model.Type{variable = model.Name{"s"}},
+        right = model.Type{variable = model.Name{"t"}},
+        comment = "test"}])
+expected: "failure"
+```
+
+#### flexible variable binds to rigid variable (rigid on the right)
+
+```
+actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:hydra.core.errors.UnificationError. "failure")
+  (λts:typing.TypeSubst. strings.concat
+      [
+        "{",
+        strings.join
+          ", "
+          (lists.map⟨(model.Name, model.Type)⟩⟨string⟩
+            (λp:(model.Name, model.Type). strings.concat
+                [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
+            (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
+        "}"])
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
+    lexical.emptyInferenceContext
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
+        (λn:model.Name. (
+            n,
+            model.TypeScheme{
+              variables = []⟨model.Name⟩,
+              body = model.Type{variable = n},
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+        []⟨model.Name⟩))
+    (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
+    [
+      typing.TypeConstraint{
+        left = model.Type{variable = model.Name{"a"}},
+        right = model.Type{variable = model.Name{"t"}},
+        comment = "test"}])
+expected: strings.concat
+  [
+    "{",
+    strings.join
+      ", "
+      (lists.map⟨(model.Name, model.Type)⟩⟨string⟩
+        (λp:(model.Name, model.Type). strings.concat
+            [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
+        (maps.toList⟨model.Name⟩⟨model.Type⟩
+          (typing.TypeSubst/ typing.TypeSubst{map{model.Name{"a"} = model.Type{variable = model.Name{"t"}}}}))),
+    "}"]
+```
+
+#### flexible variable binds to rigid variable (rigid on the left)
+
+```
+actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:hydra.core.errors.UnificationError. "failure")
+  (λts:typing.TypeSubst. strings.concat
+      [
+        "{",
+        strings.join
+          ", "
+          (lists.map⟨(model.Name, model.Type)⟩⟨string⟩
+            (λp:(model.Name, model.Type). strings.concat
+                [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
+            (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
+        "}"])
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
+    lexical.emptyInferenceContext
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
+        (λn:model.Name. (
+            n,
+            model.TypeScheme{
+              variables = []⟨model.Name⟩,
+              body = model.Type{variable = n},
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+        []⟨model.Name⟩))
+    (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
+    [
+      typing.TypeConstraint{
+        left = model.Type{variable = model.Name{"t"}},
+        right = model.Type{variable = model.Name{"a"}},
+        comment = "test"}])
+expected: strings.concat
+  [
+    "{",
+    strings.join
+      ", "
+      (lists.map⟨(model.Name, model.Type)⟩⟨string⟩
+        (λp:(model.Name, model.Type). strings.concat
+            [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
+        (maps.toList⟨model.Name⟩⟨model.Type⟩
+          (typing.TypeSubst/ typing.TypeSubst{map{model.Name{"a"} = model.Type{variable = model.Name{"t"}}}}))),
+    "}"]
+```
+
+#### rigid variable does not bind to a schema name (rigid on the left)
+
+```
+actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:hydra.core.errors.UnificationError. "failure")
+  (λts:typing.TypeSubst. strings.concat
+      [
+        "{",
+        strings.join
+          ", "
+          (lists.map⟨(model.Name, model.Type)⟩⟨string⟩
+            (λp:(model.Name, model.Type). strings.concat
+                [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
+            (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
+        "}"])
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
+    lexical.emptyInferenceContext
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
+        (λn:model.Name. (
+            n,
+            model.TypeScheme{
+              variables = []⟨model.Name⟩,
+              body = model.Type{variable = n},
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+        [model.Name{"Person"}]))
+    (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
+    [
+      typing.TypeConstraint{
+        left = model.Type{variable = model.Name{"t"}},
+        right = model.Type{variable = model.Name{"Person"}},
+        comment = "test"}])
+expected: "failure"
+```
+
+#### rigid variable does not bind to a schema name (rigid on the right)
+
+```
+actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:hydra.core.errors.UnificationError. "failure")
+  (λts:typing.TypeSubst. strings.concat
+      [
+        "{",
+        strings.join
+          ", "
+          (lists.map⟨(model.Name, model.Type)⟩⟨string⟩
+            (λp:(model.Name, model.Type). strings.concat
+                [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
+            (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
+        "}"])
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
+    lexical.emptyInferenceContext
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
+        (λn:model.Name. (
+            n,
+            model.TypeScheme{
+              variables = []⟨model.Name⟩,
+              body = model.Type{variable = n},
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+        [model.Name{"Person"}]))
+    (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
+    [
+      typing.TypeConstraint{
+        left = model.Type{variable = model.Name{"Person"}},
+        right = model.Type{variable = model.Name{"t"}},
+        comment = "test"}])
+expected: "failure"
+```
+
 ### joinTypes
 
 #### join identical int32

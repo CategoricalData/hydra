@@ -7,13 +7,19 @@ Generated from the kernel test module `hydra.core.test.dependencies` (`packages/
 Names in the cases below are printed using these imports:
 
 ```
+import hydra.core.adapt as adapt
+import hydra.core.coders as coders
 import hydra.core.constants as constants
 import hydra.core.dependencies as dependencies
+import hydra.core.lexical as lexical
+import hydra.core.lib.eithers as eithers
 import hydra.core.lib.maps as maps
 import hydra.core.lib.pairs as pairs
 import hydra.core.lib.strings as strings
 import hydra.core.model as model
 import hydra.core.print.model as print.model
+import hydra.core.resolution as resolution
+import hydra.core.templates as templates
 import hydra.core.testing as testing
 ```
 
@@ -1473,4 +1479,322 @@ expected: print.model.list⟨list (model.Name, model.Term)⟩
                   map{
                     constants.keyType = model.Term{literal = model.Literal{string = "someType"}}}}}})⟨model.Name⟩⟨model.Term⟩],
     [(model.Name{"b"}, model.Term{literal = model.Literal{string = "bar"}})⟨model.Name⟩⟨model.Term⟩]]
+```
+
+### cycle guards
+
+#### inlineType: cyclic aliases are an error
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:model.Type. print.model.type v)
+  (dependencies.inlineType
+    map{model.Name{"A"} = model.Type{variable = model.Name{"B"}}, model.Name{"B"} = model.Type{variable = model.Name{"A"}}}
+    model.Type{variable = model.Name{"A"}})
+expected: "error"
+```
+
+#### inlineType: an acyclic alias is inlined
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:model.Type. print.model.type v)
+  (dependencies.inlineType
+    map{model.Name{"A"} = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
+    model.Type{variable = model.Name{"A"}})
+expected: print.model.type model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+```
+
+#### replaceTypedefs: cyclic aliases are an error
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:model.Type. print.model.type v)
+  (dependencies.replaceTypedefs
+    map{
+      model.Name{"A"} = model.TypeScheme{
+        variables = []⟨model.Name⟩,
+        body = model.Type{variable = model.Name{"B"}},
+        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩},
+      model.Name{"B"} = model.TypeScheme{
+        variables = []⟨model.Name⟩,
+        body = model.Type{variable = model.Name{"A"}},
+        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}
+    model.Type{variable = model.Name{"A"}})
+expected: "error"
+```
+
+#### replaceTypedefs: an acyclic alias is replaced
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:model.Type. print.model.type v)
+  (dependencies.replaceTypedefs
+    map{
+      model.Name{"A"} = model.TypeScheme{
+        variables = []⟨model.Name⟩,
+        body = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
+        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}
+    model.Type{list = model.Type{variable = model.Name{"A"}}})
+expected: print.model.type model.Type{list = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
+```
+
+#### stripAndDereferenceTerm: cyclic variables are an error
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:model.Term. print.model.term v)
+  (lexical.stripAndDereferenceTerm
+    (lexical.elementsToGraph
+      lexical.emptyGraph
+      map{}⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        model.Binding{
+          name = model.Name{"x"},
+          term = model.Term{variable = model.Name{"y"}},
+          typeScheme = none⟨model.TypeScheme⟩},
+        model.Binding{
+          name = model.Name{"y"},
+          term = model.Term{variable = model.Name{"x"}},
+          typeScheme = none⟨model.TypeScheme⟩}])
+    model.Term{variable = model.Name{"x"}})
+expected: "error"
+```
+
+#### stripAndDereferenceTerm: an acyclic chain is followed
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:model.Term. print.model.term v)
+  (lexical.stripAndDereferenceTerm
+    (lexical.elementsToGraph
+      lexical.emptyGraph
+      map{}⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        model.Binding{
+          name = model.Name{"x"},
+          term = model.Term{variable = model.Name{"y"}},
+          typeScheme = none⟨model.TypeScheme⟩},
+        model.Binding{
+          name = model.Name{"y"},
+          term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+          typeScheme = none⟨model.TypeScheme⟩}])
+    model.Term{variable = model.Name{"x"}})
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}
+```
+
+#### stripAndDereferenceTermEither: cyclic variables are an error
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:model.Term. print.model.term v)
+  (lexical.stripAndDereferenceTermEither
+    (lexical.elementsToGraph
+      lexical.emptyGraph
+      map{}⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        model.Binding{
+          name = model.Name{"x"},
+          term = model.Term{variable = model.Name{"y"}},
+          typeScheme = none⟨model.TypeScheme⟩},
+        model.Binding{
+          name = model.Name{"y"},
+          term = model.Term{variable = model.Name{"x"}},
+          typeScheme = none⟨model.TypeScheme⟩}])
+    model.Term{variable = model.Name{"x"}})
+expected: "error"
+```
+
+#### stripAndDereferenceTermEither: an acyclic chain is followed
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:model.Term. print.model.term v)
+  (lexical.stripAndDereferenceTermEither
+    (lexical.elementsToGraph
+      lexical.emptyGraph
+      map{}⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        model.Binding{
+          name = model.Name{"x"},
+          term = model.Term{variable = model.Name{"y"}},
+          typeScheme = none⟨model.TypeScheme⟩},
+        model.Binding{
+          name = model.Name{"y"},
+          term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+          typeScheme = none⟨model.TypeScheme⟩}])
+    model.Term{variable = model.Name{"x"}})
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}
+```
+
+#### resolveTerm: cyclic variables are an error
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨optional model.Term⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:optional model.Term. "ok")
+  (lexical.resolveTerm
+    (lexical.elementsToGraph
+      lexical.emptyGraph
+      map{}⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        model.Binding{
+          name = model.Name{"x"},
+          term = model.Term{variable = model.Name{"y"}},
+          typeScheme = none⟨model.TypeScheme⟩},
+        model.Binding{
+          name = model.Name{"y"},
+          term = model.Term{variable = model.Name{"x"}},
+          typeScheme = none⟨model.TypeScheme⟩}])
+    model.Name{"x"})
+expected: "error"
+```
+
+#### resolveTerm: an acyclic chain resolves
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨optional model.Term⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:optional model.Term. "ok")
+  (lexical.resolveTerm
+    (lexical.elementsToGraph
+      lexical.emptyGraph
+      map{}⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        model.Binding{
+          name = model.Name{"x"},
+          term = model.Term{variable = model.Name{"y"}},
+          typeScheme = none⟨model.TypeScheme⟩},
+        model.Binding{
+          name = model.Name{"y"},
+          term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+          typeScheme = none⟨model.TypeScheme⟩}])
+    model.Name{"x"})
+expected: "ok"
+```
+
+#### dereferenceSchemaType: cyclic aliases are an error
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨optional model.TypeScheme⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:optional model.TypeScheme. "ok")
+  (lexical.dereferenceSchemaType
+    model.Name{"A"}
+    map{
+      model.Name{"A"} = model.TypeScheme{
+        variables = []⟨model.Name⟩,
+        body = model.Type{variable = model.Name{"B"}},
+        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩},
+      model.Name{"B"} = model.TypeScheme{
+        variables = []⟨model.Name⟩,
+        body = model.Type{variable = model.Name{"A"}},
+        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}})
+expected: "error"
+```
+
+#### dereferenceSchemaType: an acyclic alias resolves
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨optional model.TypeScheme⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:optional model.TypeScheme. "ok")
+  (lexical.dereferenceSchemaType
+    model.Name{"A"}
+    map{
+      model.Name{"A"} = model.TypeScheme{
+        variables = []⟨model.Name⟩,
+        body = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
+        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}})
+expected: "ok"
+```
+
+#### matchUnion: cyclic variables are an error
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:model.Term. print.model.term v)
+  (lexical.matchUnion⟨model.Term⟩
+    (lexical.elementsToGraph
+      lexical.emptyGraph
+      map{}⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        model.Binding{
+          name = model.Name{"x"},
+          term = model.Term{variable = model.Name{"y"}},
+          typeScheme = none⟨model.TypeScheme⟩},
+        model.Binding{
+          name = model.Name{"y"},
+          term = model.Term{variable = model.Name{"x"}},
+          typeScheme = none⟨model.TypeScheme⟩}])
+    model.Name{"T"}
+    []⟨(model.Name, model.Term → either hydra.core.errors.Error model.Term)⟩
+    model.Term{variable = model.Name{"x"}})
+expected: "error"
+```
+
+#### fieldTypes: cyclic type references are an error
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨map model.Name model.Type⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:map model.Name model.Type. "ok")
+  (resolution.fieldTypes⟨hydra.core.typing.InferenceContext⟩
+    lexical.emptyInferenceContext
+    (lexical.elementsToGraph
+      lexical.emptyGraph
+      map{
+        model.Name{"A"} = model.TypeScheme{
+          variables = []⟨model.Name⟩,
+          body = model.Type{variable = model.Name{"B"}},
+          constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩},
+        model.Name{"B"} = model.TypeScheme{
+          variables = []⟨model.Name⟩,
+          body = model.Type{variable = model.Name{"A"}},
+          constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}
+      []⟨model.Binding⟩)
+    model.Type{variable = model.Name{"A"}})
+expected: "error"
+```
+
+#### instantiateTemplate: a self-referential type is an error
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:model.Term. "ok")
+  (templates.instantiateTemplate⟨hydra.core.typing.InferenceContext⟩
+    lexical.emptyInferenceContext
+    true
+    map{model.Name{"A"} = model.Type{variable = model.Name{"A"}}}
+    model.Name{"A"}
+    model.Type{variable = model.Name{"A"}})
+expected: "error"
+```
+
+#### adaptFloatType: an unsupported type with no supported alternative is an error
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨optional model.FloatType⟩⟨string⟩
+  (λ_:hydra.core.errors.Error. "error")
+  (λv:optional model.FloatType. "ok")
+  (adapt.adaptFloatType
+    coders.LanguageConstraints{
+      literalVariants = set{}⟨hydra.core.variants.LiteralVariant⟩,
+      floatTypes = set{}⟨model.FloatType⟩,
+      integerTypes = set{}⟨model.IntegerType⟩,
+      termVariants = set{}⟨hydra.core.variants.TermVariant⟩,
+      typeVariants = set{}⟨hydra.core.variants.TypeVariant⟩,
+      types = λ_:model.Type. true}
+    model.FloatType{`float32`})
+expected: "error"
 ```

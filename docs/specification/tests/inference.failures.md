@@ -2642,6 +2642,115 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
 expected: "FAIL"
 ```
 
+#### Rigid type variables (#924)
+
+##### #1
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "FAIL")
+  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). strings.concat2
+      "unexpected: "
+      (print.model.typeScheme
+        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
+          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+            result))))
+  (inference.inferTypeOf
+    testGraph.testContext
+    testGraph.testGraph
+    model.Term{
+      typeLambda = model.TypeLambda{
+        parameter = model.Name{"t"},
+        body = model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = given model.Type{
+                variable = model.Name{"t"}},
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.math.add"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 1:int32}}}}}}}}})
+expected: "FAIL"
+```
+
+##### #2
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "FAIL")
+  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). strings.concat2
+      "unexpected: "
+      (print.model.typeScheme
+        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
+          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+            result))))
+  (inference.inferTypeOf
+    testGraph.testContext
+    testGraph.testGraph
+    model.Term{
+      typeLambda = model.TypeLambda{
+        parameter = model.Name{"t"},
+        body = model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = given model.Type{
+                variable = model.Name{"t"}},
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      variable = model.Name{"hydra.core.lib.lists.cons"}},
+                    argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}}}}}})
+expected: "FAIL"
+```
+
+##### #3
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "FAIL")
+  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). strings.concat2
+      "unexpected: "
+      (print.model.typeScheme
+        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
+          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+            result))))
+  (inference.inferTypeOf
+    testGraph.testContext
+    testGraph.testGraph
+    model.Term{
+      typeLambda = model.TypeLambda{
+        parameter = model.Name{"s"},
+        body = model.Term{
+          typeLambda = model.TypeLambda{
+            parameter = model.Name{"t"},
+            body = model.Term{
+              lambda = model.Lambda{
+                parameter = model.Name{"x"},
+                domain = given model.Type{
+                    variable = model.Name{"s"}},
+                body = model.Term{
+                  lambda = model.Lambda{
+                    parameter = model.Name{"y"},
+                    domain = given model.Type{
+                        variable = model.Name{"t"}},
+                    body = model.Term{
+                      list = [model.Term{variable = model.Name{"x"}}, model.Term{variable = model.Name{"y"}}]}}}}}}}}})
+expected: "FAIL"
+```
+
 ### Let binding type mismatches
 
 #### Application type mismatches
