@@ -31,7 +31,9 @@ case "\$STUB" in
 esac
 STUB
 chmod +x "$TMP/update-json.sh"
-run() { STUB="$1" HYDRA_UPDATE_JSON="$TMP/update-json.sh" "$HYDRA_ROOT_DIR/bin/lib/java-phase1.sh" --root "$R" "${@:2}"; }
+# The local-host gate is stubbed too: $GATE (default false: dist/java missing or stale, so the published host).
+run() { STUB="$1" HYDRA_UPDATE_JSON="$TMP/update-json.sh" HYDRA_LOCAL_HOST_GATE="${GATE:-false}" \
+    "$HYDRA_ROOT_DIR/bin/lib/java-phase1.sh" --root "$R" "${@:2}"; }
 
 out="$(run body hydra-pg)" && fail "a Haskell-DSL package should not qualify"
 [ "$out" = "hydra-pg's sources changed and it is not .hydra-sourced, so the Java driver cannot regenerate it" ] \
@@ -55,5 +57,12 @@ rm -f "$TMP/calls"
 out="$(run sig hydra-kernel 2>/dev/null)" || fail "an interface change with .hydra-sourced dependents should stay Haskell-free: $out"
 [ "$(tr '\n' ' ' < "$TMP/calls")" = "--package hydra-kernel --package hydra-pg " ] \
     || fail "the dependent should be regenerated after the kernel: $(cat "$TMP/calls")"
+
+# With dist/java current, the driver parses on the local host.
+echo '{"name": "m", "definitions": [{"term": {"name": "f", "signature": "s1", "body": "b1"}}]}' > "$MOD"
+rm -f "$TMP/calls"
+out="$(GATE=true run body hydra-kernel 2>/dev/null)" || fail "a body-only edit on the local host should stay Haskell-free: $out"
+[ "$(cat "$TMP/calls")" = "--local-host --package hydra-kernel" ] \
+    || fail "the driver should run on the local host: $(cat "$TMP/calls")"
 
 echo "PASS: #672 Java Phase 1 regenerates qualifying packages and falls back when a dependent could go stale"

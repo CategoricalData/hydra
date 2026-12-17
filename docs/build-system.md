@@ -1378,8 +1378,10 @@ When the stamp no longer matches, as after a pull or rebase, it still accepts a 
 It also accepts a package whose sources and `dist/json` are as committed at `HEAD`, with the `dist/json` committed
 no earlier than the sources, because then the pair arrived together from git.
 A sync that finds the tree fresh records the stamp again.
-When sources did change, the Java driver (`bin/update-json.sh`, on the published host) regenerates the changed
-packages' `dist/json` instead of GHC, if it can (`bin/lib/java-phase1.sh`, #672).
+When sources did change, the Java driver (`bin/update-json.sh`) regenerates the changed packages' `dist/json`
+instead of GHC, if it can (`bin/lib/java-phase1.sh`, #672).
+The driver runs on the local host when the local `dist/java` is current with `dist/json`, so it parses with this
+tree's kernel, and on the published host otherwise, whose parser may not read `.hydra` printed since its release.
 It can for a package authored in `.hydra` (`"textualSources": "all"`), reading its dependencies from their
 `dist/json`; packages switch over as they are converted.
 Because the driver regenerates only the changed package, the sync stays Haskell-free only when the edit left that

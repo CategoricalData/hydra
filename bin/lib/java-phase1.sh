@@ -9,6 +9,10 @@
 # current only when the edit left the package's interface unchanged (bin/lib/json-interface.py) or every dependent
 # qualifies too, in which case they are regenerated after it.
 #
+# The driver runs on the local host (update-json.sh --local-host) when its dist/java is current with dist/json, so it
+# parses with this tree's kernel; otherwise on the published host, whose parser may not read .hydra printed after its
+# release. Either way, the sync's generation host is unaffected.
+#
 # Usage: bin/lib/java-phase1.sh [--root <hydra root>] <pkg>...
 set -euo pipefail
 
@@ -22,6 +26,7 @@ fi
 export HYDRA_ROOT_DIR="$HYDRA_ROOT"  # hydra-packages.py reads the registry there
 PACKAGES_PY="$HYDRA_ROOT/bin/lib/hydra-packages.py"
 UPDATE_JSON="${HYDRA_UPDATE_JSON:-$HYDRA_ROOT/bin/update-json.sh}"
+LOCAL_HOST_GATE="${HYDRA_LOCAL_HOST_GATE:-$HYDRA_ROOT/bin/lib/check-local-java-host-fresh.sh}"
 
 qualifies() {
     local manifest="$HYDRA_ROOT/packages/$1/package.json"
@@ -36,6 +41,15 @@ for pkg in "$@"; do
     fi
 done
 
+# Chosen before any package is regenerated, while dist/java can still be current with dist/json.
+HOST_FLAG=()
+if "$LOCAL_HOST_GATE" --root "$HYDRA_ROOT" >/dev/null 2>&1; then
+    HOST_FLAG=(--local-host)
+    echo "java-phase1: running the Java driver on the local host (dist/java is current)" >&2
+else
+    echo "java-phase1: running the Java driver on the published host (dist/java is missing or stale)" >&2
+fi
+
 # A queue in dependency order: a qualifying dependent of a package whose interface changed is regenerated after it.
 queue=" $(python3 "$PACKAGES_PY" topo "$@" | tr '\n' ' ') "
 regenerated=" "
@@ -47,7 +61,7 @@ while [ -n "${queue// /}" ]; do
     json="$HYDRA_ROOT/dist/json/$pkg/src/main/json"
     before=""
     [ -d "$json" ] && before="$(python3 "$HYDRA_ROOT/bin/lib/json-interface.py" "$json")"
-    if ! "$UPDATE_JSON" --package "$pkg" >&2; then
+    if ! "$UPDATE_JSON" ${HOST_FLAG[@]+"${HOST_FLAG[@]}"} --package "$pkg" >&2; then
         echo "the Java driver failed on $pkg"
         exit 1
     fi
