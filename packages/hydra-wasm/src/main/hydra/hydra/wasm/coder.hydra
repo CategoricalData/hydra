@@ -1,0 +1,1412 @@
+# hydra-syntax: 2
+## WebAssembly code generator: converts Hydra type and term modules to WAT source code
+module hydra.wasm.coder
+
+import hydra.core.analysis
+import hydra.core.coders
+import hydra.core.environment
+import hydra.core.errors
+import hydra.core.file
+import hydra.core.formatting
+import hydra.core.graph
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.math as math
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering as ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.names
+import hydra.core.packaging as packaging
+import hydra.core.rewriting
+import hydra.core.scoping
+import hydra.core.serialization
+import hydra.core.strip
+import hydra.core.util
+import hydra.wasm.serde
+import hydra.wasm.syntax as syntax
+
+## Build a module-level field-offset table from a Graph, mapping each record type to its (fieldName, byteOffset) pairs in declaration order
+term buildFieldOffsets = λg.
+  let recordFieldsOf := λt.
+      let stripped := deannotateType t
+      in case Type stripped {
+        record fts = given fts,
+        forall fa = let innerStripped := deannotateType (ForallType/body fa)
+          in case Type innerStripped {record fts = given fts, _ = none},
+        _ = none} in
+  let entryFor := λnameSchemePair.
+      let tname := first nameSchemePair in
+      let tscheme := second nameSchemePair in
+      let tbody := TypeScheme/body tscheme in
+      let mfields := recordFieldsOf tbody in
+      optionals.match
+        mfields
+        none
+        (λfts.
+          let namedOffsets := lists.map
+              (λp.
+                let i := first p in
+                let ft := second p in
+                (FieldType/name ft, math.mul i 4:int32))
+              (lists.zip
+                (lists.foldl
+                  (λacc, `_f`. lists.concat2 acc [lists.length acc])
+                  []
+                  fts)
+                fts)
+          in given (tname, namedOffsets)) in
+  let schemaTypesList := maps.toList (Graph/schemaTypes g) in
+  let entries := optionals.givens (lists.map entryFor schemaTypesList) in
+  maps.fromList entries
+
+## Build a universe-wide map from snake-cased function names to Wasm signatures
+term buildFunctionSignatures = λcx, g, termDefs.
+  let toSigEntry := λnameAndScheme.
+      let nm := first nameAndScheme in
+      let ts := second nameAndScheme in
+      let snakeName := convertCaseCamelToLowerSnake (Name/ nm) in
+      let sigEither := extractSignature
+          cx
+          g
+          (TypeScheme/body ts) in
+      eithers.either
+        (λ`_err`. none)
+        (λsig. given (snakeName, sig))
+        sigEither in
+  let primEntries := optionals.givens
+      (lists.map
+        (λkv. toSigEntry
+            (first kv, termSignatureToTypeScheme (packaging.PrimitiveDefinition/signature (Primitive/definition (second kv)))))
+        (maps.toList (Graph/primitives g))) in
+  let boundEntries := optionals.givens
+      (lists.map
+        (λkv. toSigEntry kv)
+        (maps.toList (Graph/boundTypes g))) in
+  let localEntries := optionals.givens
+      (lists.map
+        (λtd. optionals.bind
+            (optionals.map
+              termSignatureToTypeScheme
+              (packaging.TermDefinition/signature td))
+            (λts. toSigEntry
+                (packaging.TermDefinition/name td, ts)))
+        termDefs) in
+  maps.fromList (lists.concat [primEntries, boundEntries, localEntries])
+
+## Build a map from string literal to byte offset in the module's string data segment, plus the next 16-byte-aligned offset past the end of the segment
+term buildStringOffsets = λstrs.
+  let step := λacc, s.
+      let m := first acc in
+      let off := second acc in
+      let len := strings.length s in
+      (maps.insert s off m, math.add off (math.add 4:int32 len)) in
+  let final := lists.foldl step (maps.empty, 1024:int32) strs in
+  let rawEnd := second final in
+  let aligned := math.mul
+      (optionals.withDefault
+        0:int32
+        (math.div (math.add rawEnd 15:int32) 16:int32))
+      16:int32 in
+  (first final, aligned)
+
+## Build a universe-wide map from union type name to its variants' (name, tagIndex) pairs in declaration order
+term buildVariantIndexes = λg.
+  let unionFieldsOf := λt.
+      let stripped := deannotateType t
+      in case Type stripped {
+        union fts = given fts,
+        forall fa = let innerStripped := deannotateType (ForallType/body fa)
+          in case Type innerStripped {union fts = given fts, _ = none},
+        _ = none} in
+  let entryFor := λnameSchemePair.
+      let tname := first nameSchemePair in
+      let tscheme := second nameSchemePair in
+      let tbody := TypeScheme/body tscheme in
+      let mfields := unionFieldsOf tbody in
+      optionals.match
+        mfields
+        none
+        (λfts.
+          let namedIndexes := lists.map
+              (λp.
+                let i := first p in
+                let ft := second p in
+                (FieldType/name ft, i))
+              (lists.zip
+                (lists.foldl
+                  (λacc, `_f`. lists.concat2 acc [lists.length acc])
+                  []
+                  fts)
+                fts)
+          in given (tname, namedIndexes)) in
+  let schemaTypesList := maps.toList (Graph/schemaTypes g) in
+  let entries := optionals.givens (lists.map entryFor schemaTypesList) in
+  maps.fromList entries
+
+## Clamp a list of WASM value types to all-i32, matching the coder's single-i32-per-term stack invariant
+term clampValTypesToI32 = λvts. lists.map (λ`_vt`. syntax.ValType{i32}) vts
+
+## Collect all call targets from a list of instructions, recursing into block, loop, and if bodies
+term collectCallTargets = λinstrs. lists.foldl
+    (λacc, instr. case syntax.Instruction instr {
+        call v = sets.insert v acc,
+        block b = sets.union
+            acc
+            (collectCallTargets (syntax.BlockInstruction/body b)),
+        loop b = sets.union
+            acc
+            (collectCallTargets (syntax.BlockInstruction/body b)),
+        if i = sets.union
+            (sets.union
+              acc
+              (collectCallTargets (syntax.IfInstruction/then i)))
+            (collectCallTargets (syntax.IfInstruction/else i)),
+        _ = acc})
+    sets.empty
+    instrs
+
+## Collect all local variable names referenced by local.get and local.set in a list of instructions
+term collectInstructionLocals = λinstrs. lists.foldl
+    (λacc, instr. case syntax.Instruction instr {
+        localGet v = sets.insert v acc,
+        localSet v = sets.insert v acc,
+        localTee v = sets.insert v acc,
+        block b = sets.union
+            acc
+            (collectInstructionLocals
+              (syntax.BlockInstruction/body b)),
+        loop b = sets.union
+            acc
+            (collectInstructionLocals
+              (syntax.BlockInstruction/body b)),
+        if i = sets.union
+            (sets.union
+              acc
+              (collectInstructionLocals (syntax.IfInstruction/then i)))
+            (collectInstructionLocals (syntax.IfInstruction/else i)),
+        _ = acc})
+    sets.empty
+    instrs
+
+## Collect every distinct string literal reachable from a list of term definitions, as a deterministically sorted list
+term collectStrings = λtermDefs.
+  let collectOne := λacc, t. case Term t {
+        literal lit = case Literal lit {
+            string s = sets.insert s acc,
+            _ = acc},
+        _ = acc} in
+  let allStrings := lists.foldl
+      (λacc, td. foldOverTerm
+          TraversalOrder{pre}
+          collectOne
+          acc
+          (packaging.TermDefinition/body td))
+      sets.empty
+      termDefs in
+  sets.toList allStrings
+
+## Encode a function application as WASM instructions
+term encodeApplication = λcx, g, stringOffsets, fieldOffsets, variantIndexes, funcSigs, `term`.
+  let gathered := gatherArgs `term` [] in
+  let fun := first gathered in
+  let args := second gathered in
+  let dfun := deannotateTerm fun in
+  eithers.bind
+    (eithers.mapList
+      (λa. encodeTerm
+          cx
+          g
+          stringOffsets
+          fieldOffsets
+          variantIndexes
+          funcSigs
+          a)
+      args)
+    (λrealArgInstrs.
+      let flatRealArgInstrs := lists.concat realArgInstrs in
+      let droppedArgInstrs := lists.concat
+          (lists.map
+            (λai. lists.concat2
+                ai
+                [syntax.Instruction{drop}])
+            realArgInstrs) in
+      case Term dfun {
+        variable name = let rawName := Name/ name in
+          let lname := convertCaseCamelToLowerSnake rawName in
+          ifElse
+            (lists.isEmpty
+              (optionals.withDefault
+                []
+                (lists.tail (strings.splitOn "." rawName))))
+            (let mFirstArg := lists.head args in
+            let firstArgInstrs := optionals.match
+                mFirstArg
+                [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}]
+                (λ`_a`. optionals.withDefault
+                    []
+                    (lists.head realArgInstrs)) in
+            let extraArgDropInstrs := lists.concat
+                (lists.map
+                  (λai. lists.concat2
+                      ai
+                      [syntax.Instruction{drop}])
+                  (lists.drop 1:int32 realArgInstrs)) in
+            right (lists.concat
+              [
+                extraArgDropInstrs,
+                [
+                  syntax.Instruction{localGet = lname},
+                  syntax.Instruction{
+                    load = syntax.MemoryInstruction{
+                      type = syntax.ValType{i32},
+                      memArg = syntax.MemArg{offset = 4:int32, align = 2:int32}}}],
+                firstArgInstrs,
+                [
+                  syntax.Instruction{localGet = lname},
+                  syntax.Instruction{
+                    load = syntax.MemoryInstruction{
+                      type = syntax.ValType{i32},
+                      memArg = syntax.MemArg{offset = 0:int32, align = 2:int32}}},
+                  syntax.Instruction{callIndirect = syntax.TypeUse{index = given "__closure_1", params = [], results = []}}]]))
+            (let mSig := maps.lookup lname funcSigs in
+            let callerArgCount := lists.length args in
+            let calleeParamCount := optionals.match
+                mSig
+                callerArgCount
+                (λsig. lists.length (first sig)) in
+            let padCount := math.sub calleeParamCount callerArgCount in
+            let padInstrs := lists.concat
+                (lists.replicate
+                  (ifElse
+                    (ordering.gt padCount 0:int32)
+                    padCount
+                    0:int32)
+                  [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}]) in
+            right (lists.concat
+              [flatRealArgInstrs, padInstrs, [syntax.Instruction{call = lname}]])),
+        project proj = optionals.match
+            (lists.head args)
+            (right [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}])
+            (λfirstArg. eithers.bind
+                (encodeTerm
+                  cx
+                  g
+                  stringOffsets
+                  fieldOffsets
+                  variantIndexes
+                  funcSigs
+                  firstArg)
+                (λfirstArgInstrs. encodeProjection
+                    cx
+                    g
+                    fieldOffsets
+                    proj
+                    firstArgInstrs)),
+        cases cs = optionals.match
+            (lists.head args)
+            (right [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}])
+            (λfirstArg. eithers.bind
+                (encodeTerm
+                  cx
+                  g
+                  stringOffsets
+                  fieldOffsets
+                  variantIndexes
+                  funcSigs
+                  firstArg)
+                (λfirstArgInstrs. encodeCases
+                    cx
+                    g
+                    stringOffsets
+                    fieldOffsets
+                    variantIndexes
+                    funcSigs
+                    cs
+                    firstArgInstrs)),
+        lambda lam = let peeled := peelLambdaApp
+              Term{
+                lambda = lam}
+              args in
+          let paramNames := first peeled in
+          let innerBody := second peeled in
+          let bindInstrs := lists.concat
+              (lists.map
+                (λnp.
+                  let pname := convertCaseCamelToLowerSnake
+                      (Name/ (first np)) in
+                  let argInstrs := second np in
+                  lists.concat2
+                    argInstrs
+                    [syntax.Instruction{localSet = pname}])
+                (lists.zip paramNames realArgInstrs)) in
+          let extraArgInstrs := lists.concat
+              (lists.map
+                (λai. lists.concat2
+                    ai
+                    [syntax.Instruction{drop}])
+                (lists.drop
+                  (lists.length paramNames)
+                  realArgInstrs)) in
+          eithers.bind
+            (encodeTerm
+              cx
+              g
+              stringOffsets
+              fieldOffsets
+              variantIndexes
+              funcSigs
+              innerBody)
+            (λbodyInstrs. right (lists.concat
+                [bindInstrs, extraArgInstrs, bodyInstrs])),
+        _ = eithers.bind
+            (encodeTerm
+              cx
+              g
+              stringOffsets
+              fieldOffsets
+              variantIndexes
+              funcSigs
+              fun)
+            (λfunInstrs. right (lists.concat
+                [
+                  droppedArgInstrs,
+                  funInstrs,
+                  [syntax.Instruction{drop}, syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}]]))})
+
+## Encode a case statement (union elimination) as WASM instructions
+term encodeCases = λcx, g, stringOffsets, fieldOffsets, variantIndexes, funcSigs, cs, scrutineeInstrsRaw.
+  let tname := convertCaseCamelToLowerSnake
+      (localNameOf (CaseStatement/typeName cs)) in
+  let caseFields := CaseStatement/cases cs in
+  let scrutineeInstrs := ifElse
+      (lists.isEmpty scrutineeInstrsRaw)
+      [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}]
+      scrutineeInstrsRaw in
+  let prologue := lists.concat
+      [
+        scrutineeInstrs,
+        [
+          syntax.Instruction{localSet = "__rec_ptr"},
+          syntax.Instruction{localGet = "__rec_ptr"},
+          syntax.Instruction{
+            load = syntax.MemoryInstruction{
+              type = syntax.ValType{i32},
+              memArg = syntax.MemArg{offset = 4:int32, align = 2:int32}}},
+          syntax.Instruction{localSet = "v"},
+          syntax.Instruction{localGet = "__rec_ptr"},
+          syntax.Instruction{
+            load = syntax.MemoryInstruction{
+              type = syntax.ValType{i32},
+              memArg = syntax.MemArg{offset = 0:int32, align = 2:int32}}}]] in
+  eithers.bind
+    (eithers.mapList
+      (λcf.
+        let cfname := convertCaseCamelToLowerSnake
+            (Name/ (CaseAlternative/name cf)) in
+        let cfterm := CaseAlternative/handler cf in
+        eithers.bind
+          (encodeTerm
+            cx
+            g
+            stringOffsets
+            fieldOffsets
+            variantIndexes
+            funcSigs
+            Term{
+              application = Application{
+                function = cfterm,
+                argument = Term{
+                  variable = Name{"v"}}}})
+          (λarmBody. right (cfname, armBody)))
+      caseFields)
+    (λexplicitArms.
+      let defaultArmLabel := "_default" in
+      let mDefault := CaseStatement/default cs in
+      eithers.bind
+        (optionals.match
+          mDefault
+          (right [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}])
+          (λdefTerm. encodeTerm
+              cx
+              g
+              stringOffsets
+              fieldOffsets
+              variantIndexes
+              funcSigs
+              defTerm))
+        (λdefaultArmBody.
+          let arms := lists.concat2
+              explicitArms
+              [(defaultArmLabel, defaultArmBody)] in
+          let explicitLabelForName := λfname. optionals.withDefault
+                defaultArmLabel
+                (optionals.map
+                  first
+                  (lists.find
+                    (λarm. equal (first arm) fname)
+                    explicitArms)) in
+          let typeName := CaseStatement/typeName cs in
+          let mUnionVariants := maps.lookup typeName variantIndexes in
+          let brTableLabels := optionals.match
+              mUnionVariants
+              (lists.map first explicitArms)
+              (λvariantPairs.
+                let sorted := lists.sortBy second variantPairs
+                in lists.map
+                  (λnp.
+                    let fieldName := convertCaseCamelToLowerSnake
+                        (Name/ (first np))
+                    in explicitLabelForName fieldName)
+                  sorted) in
+          let endLabel := strings.concat2 "end_" tname in
+          let innerDispatch := lists.concat2
+              prologue
+              [syntax.Instruction{brTable = syntax.BrTableArgs{labels = brTableLabels, default = defaultArmLabel}}] in
+          let dispatch := lists.foldl
+              (λacc, arm.
+                let label := first arm in
+                let body := second arm in
+                lists.concat
+                  [
+                    [
+                      syntax.Instruction{
+                        block = syntax.BlockInstruction{
+                          label = given label,
+                          blockType = syntax.BlockType{empty},
+                          body = acc}}],
+                    body,
+                    [syntax.Instruction{br = endLabel}]])
+              innerDispatch
+              arms in
+          right [
+            syntax.Instruction{
+              block = syntax.BlockInstruction{
+                label = given endLabel,
+                blockType = syntax.BlockType{value = syntax.ValType{i32}},
+                body = dispatch}}]))
+
+## Encode a Hydra literal value as a WASM const instruction
+term encodeLiteral = λlit. case Literal lit {
+    binary _ = left Error{other = OtherError{"unsupported literal: binary"}},
+    decimal _ = left Error{other = OtherError{"unsupported literal: decimal"}},
+    boolean b = right syntax.Instruction{
+        const = syntax.ConstValue{
+          i32 = ifElse b 1:int32 0:int32}},
+    string `_s` = right syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}},
+    float `_fv` = right syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}},
+    integer iv = case IntegerValue iv {
+        int8 i = right syntax.Instruction{
+            const = syntax.ConstValue{
+              i32 = bigintToInt32 (int8ToBigint i)}},
+        int16 i = right syntax.Instruction{
+            const = syntax.ConstValue{
+              i32 = bigintToInt32 (int16ToBigint i)}},
+        int32 i = right syntax.Instruction{const = syntax.ConstValue{i32 = i}},
+        int64 `_i` = right syntax.Instruction{
+            const = syntax.ConstValue{
+              i32 = 0:int32}},
+        uint8 i = right syntax.Instruction{
+            const = syntax.ConstValue{
+              i32 = bigintToInt32 (uint8ToBigint i)}},
+        uint16 i = right syntax.Instruction{
+            const = syntax.ConstValue{
+              i32 = bigintToInt32 (uint16ToBigint i)}},
+        uint32 i = right syntax.Instruction{
+            const = syntax.ConstValue{
+              i32 = bigintToInt32 (uint32ToBigint i)}},
+        uint64 `_i` = right syntax.Instruction{
+            const = syntax.ConstValue{
+              i32 = 0:int32}},
+        bigint `_i` = right syntax.Instruction{
+            const = syntax.ConstValue{
+              i32 = 0:int32}}}}
+
+## Encode a Hydra literal type as a WASM value type
+term encodeLiteralType = λlt. case LiteralType lt {
+    binary _ = right syntax.ValType{i32},
+    boolean _ = right syntax.ValType{i32},
+    decimal _ = left Error{other = OtherError{"unsupported literal type: decimal"}},
+    float ft = case FloatType ft {
+        float32 _ = right syntax.ValType{f32},
+        float64 _ = right syntax.ValType{f64}},
+    integer it = case IntegerType it {
+        bigint _ = right syntax.ValType{i64},
+        int8 _ = right syntax.ValType{i32},
+        int16 _ = right syntax.ValType{i32},
+        int32 _ = right syntax.ValType{i32},
+        int64 _ = right syntax.ValType{i64},
+        uint8 _ = right syntax.ValType{i32},
+        uint16 _ = right syntax.ValType{i32},
+        uint32 _ = right syntax.ValType{i32},
+        uint64 _ = right syntax.ValType{i64}},
+    string _ = right syntax.ValType{i32}}
+
+## Encode a record projection as WASM instructions
+term encodeProjection = λcx, g, fieldOffsets, proj, scrutineeInstrs.
+  let typeName := Projection/typeName proj in
+  let fieldName := Projection/fieldName proj in
+  let mFields := maps.lookup typeName fieldOffsets in
+  let mOffset := optionals.match
+      mFields
+      none
+      (λpairs.
+        let matching := lists.filter
+            (λp. equal (first p) fieldName)
+            pairs
+        in optionals.map
+          second
+          (lists.head matching)) in
+  optionals.match
+    mOffset
+    (right (lists.concat
+      [
+        scrutineeInstrs,
+        ifElse (lists.isEmpty scrutineeInstrs) [] [syntax.Instruction{drop}],
+        [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}]]))
+    (λoff. right (lists.concat
+        [
+          ifElse (lists.isEmpty scrutineeInstrs) [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}] scrutineeInstrs,
+          [
+            syntax.Instruction{
+              load = syntax.MemoryInstruction{
+                type = syntax.ValType{i32},
+                memArg = syntax.MemArg{offset = off, align = 2:int32}}}]]))
+
+## Encode a Hydra term as a list of WASM instructions
+term encodeTerm = λcx, g, stringOffsets, fieldOffsets, variantIndexes, funcSigs, `term`. case Term `term` {
+    annotated at = encodeTerm
+        cx
+        g
+        stringOffsets
+        fieldOffsets
+        variantIndexes
+        funcSigs
+        (AnnotatedTerm/body at),
+    application app = encodeApplication
+        cx
+        g
+        stringOffsets
+        fieldOffsets
+        variantIndexes
+        funcSigs
+        Term{
+          application = app},
+    cases `_cs` = right [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}],
+    either e = let eitherTag := eithers.either
+          (λ`_lv`. 0:int32)
+          (λ`_rv`. 1:int32)
+          e in
+      let innerTerm := eithers.either (λlv. lv) (λrv. rv) e in
+      eithers.bind
+        (encodeTerm
+          cx
+          g
+          stringOffsets
+          fieldOffsets
+          variantIndexes
+          funcSigs
+          innerTerm)
+        (λpayloadInstrs. right (lists.concat
+            [
+              [syntax.Instruction{const = syntax.ConstValue{i32 = eitherTag}}],
+              payloadInstrs,
+              [
+                syntax.Instruction{const = syntax.ConstValue{i32 = 8:int32}},
+                syntax.Instruction{call = "__alloc"},
+                syntax.Instruction{localSet = "__rec_ptr"},
+                syntax.Instruction{localSet = "__rec_scratch"},
+                syntax.Instruction{localGet = "__rec_ptr"},
+                syntax.Instruction{localGet = "__rec_scratch"},
+                syntax.Instruction{
+                  store = syntax.MemoryInstruction{
+                    type = syntax.ValType{i32},
+                    memArg = syntax.MemArg{offset = 4:int32, align = 2:int32}}},
+                syntax.Instruction{localSet = "__rec_scratch"},
+                syntax.Instruction{localGet = "__rec_ptr"},
+                syntax.Instruction{localGet = "__rec_scratch"},
+                syntax.Instruction{
+                  store = syntax.MemoryInstruction{
+                    type = syntax.ValType{i32},
+                    memArg = syntax.MemArg{offset = 0:int32, align = 2:int32}}},
+                syntax.Instruction{localGet = "__rec_ptr"}]])),
+    inject inj = let typeName := Injection/typeName inj in
+      let field := Injection/field inj in
+      let fieldName := Field/name field in
+      let fterm := Field/term field in
+      let dterm := deannotateTerm fterm in
+      let isUnit := case Term dterm {
+          unit _ = true,
+          record rt = lists.isEmpty (Record/fields rt),
+          _ = false} in
+      let mVariants := maps.lookup typeName variantIndexes in
+      let tag := optionals.match
+          mVariants
+          0:int32
+          (λpairs.
+            let matching := lists.filter
+                (λp. equal (first p) fieldName)
+                pairs
+            in optionals.match
+              (lists.head matching)
+              0:int32
+              (λp. second p)) in
+      eithers.bind
+        (ifElse
+          isUnit
+          (right [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}])
+          (encodeTerm
+            cx
+            g
+            stringOffsets
+            fieldOffsets
+            variantIndexes
+            funcSigs
+            fterm))
+        (λpayloadInstrs. right (lists.concat
+            [
+              [syntax.Instruction{const = syntax.ConstValue{i32 = tag}}],
+              payloadInstrs,
+              [
+                syntax.Instruction{const = syntax.ConstValue{i32 = 8:int32}},
+                syntax.Instruction{call = "__alloc"},
+                syntax.Instruction{localSet = "__rec_ptr"},
+                syntax.Instruction{localSet = "__rec_scratch"},
+                syntax.Instruction{localGet = "__rec_ptr"},
+                syntax.Instruction{localGet = "__rec_scratch"},
+                syntax.Instruction{
+                  store = syntax.MemoryInstruction{
+                    type = syntax.ValType{i32},
+                    memArg = syntax.MemArg{offset = 4:int32, align = 2:int32}}},
+                syntax.Instruction{localSet = "__rec_scratch"},
+                syntax.Instruction{localGet = "__rec_ptr"},
+                syntax.Instruction{localGet = "__rec_scratch"},
+                syntax.Instruction{
+                  store = syntax.MemoryInstruction{
+                    type = syntax.ValType{i32},
+                    memArg = syntax.MemArg{offset = 0:int32, align = 2:int32}}},
+                syntax.Instruction{localGet = "__rec_ptr"}]])),
+    lambda lam = encodeTerm
+        cx
+        g
+        stringOffsets
+        fieldOffsets
+        variantIndexes
+        funcSigs
+        (Lambda/body lam),
+    let lt = let bindings := Let/bindings lt in
+      let body := Let/body lt in
+      eithers.bind
+        (eithers.mapList
+          (λb.
+            let bname := convertCaseCamelToLowerSnake
+                (Name/ (Binding/name b))
+            in eithers.bind
+              (encodeTerm
+                cx
+                g
+                stringOffsets
+                fieldOffsets
+                variantIndexes
+                funcSigs
+                (Binding/term b))
+              (λbval. right (lists.concat2
+                  bval
+                  [syntax.Instruction{localSet = bname}])))
+          bindings)
+        (λbindInstrs. eithers.bind
+            (encodeTerm
+              cx
+              g
+              stringOffsets
+              fieldOffsets
+              variantIndexes
+              funcSigs
+              body)
+            (λbodyInstrs. right (lists.concat2
+                (lists.concat bindInstrs)
+                bodyInstrs))),
+    list els = let numElems := lists.length els in
+      let listSize := math.mul
+          (math.add numElems 1:int32)
+          4:int32 in
+      eithers.bind
+        (eithers.mapList
+          (λel. encodeTerm
+              cx
+              g
+              stringOffsets
+              fieldOffsets
+              variantIndexes
+              funcSigs
+              el)
+          els)
+        (λencodedElems.
+          let allElemInstrs := lists.concat encodedElems in
+          let allocInstrs := [
+            syntax.Instruction{const = syntax.ConstValue{i32 = listSize}},
+            syntax.Instruction{call = "__alloc"},
+            syntax.Instruction{localSet = "__rec_ptr"}] in
+          let lengthStoreInstrs := [
+            syntax.Instruction{localGet = "__rec_ptr"},
+            syntax.Instruction{const = syntax.ConstValue{i32 = numElems}},
+            syntax.Instruction{
+              store = syntax.MemoryInstruction{
+                type = syntax.ValType{i32},
+                memArg = syntax.MemArg{offset = 0:int32, align = 2:int32}}}] in
+          let storeInstrs := lists.concat
+              (lists.map
+                (λi. [
+                    syntax.Instruction{localSet = "__rec_scratch"},
+                    syntax.Instruction{localGet = "__rec_ptr"},
+                    syntax.Instruction{localGet = "__rec_scratch"},
+                    syntax.Instruction{
+                      store = syntax.MemoryInstruction{
+                        type = syntax.ValType{i32},
+                        memArg = syntax.MemArg{
+                          offset = math.mul (math.add i 1:int32) 4:int32,
+                          align = 2:int32}}}])
+                (lists.foldl
+                  (λacc, `_e`. lists.cons (lists.length acc) acc)
+                  []
+                  els)) in
+          let finalInstrs := [syntax.Instruction{localGet = "__rec_ptr"}] in
+          right (lists.concat
+            [allElemInstrs, allocInstrs, lengthStoreInstrs, storeInstrs, finalInstrs])),
+    literal lit = case Literal lit {
+        string s = optionals.match
+            (maps.lookup s stringOffsets)
+            (right [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}])
+            (λoff. right [syntax.Instruction{const = syntax.ConstValue{i32 = off}}]),
+        _ = eithers.map
+            (λi. [i])
+            (encodeLiteral lit)},
+    map m = let mapEntries := maps.toList m in
+      let numMapEntries := lists.length mapEntries in
+      let mapWordCount := math.add
+          (math.mul numMapEntries 2:int32)
+          1:int32 in
+      let mapSize := math.mul mapWordCount 4:int32 in
+      eithers.bind
+        (eithers.mapList
+          (λkv. eithers.bind
+              (encodeTerm
+                cx
+                g
+                stringOffsets
+                fieldOffsets
+                variantIndexes
+                funcSigs
+                (first kv))
+              (λkInstrs. eithers.map
+                  (λvInstrs. lists.concat2 kInstrs vInstrs)
+                  (encodeTerm
+                    cx
+                    g
+                    stringOffsets
+                    fieldOffsets
+                    variantIndexes
+                    funcSigs
+                    (second kv))))
+          mapEntries)
+        (λencodedMapKVs.
+          let allMapKVInstrs := lists.concat encodedMapKVs in
+          let mapAllocInstrs := [
+            syntax.Instruction{const = syntax.ConstValue{i32 = mapSize}},
+            syntax.Instruction{call = "__alloc"},
+            syntax.Instruction{localSet = "__rec_ptr"}] in
+          let mapLengthStoreInstrs := [
+            syntax.Instruction{localGet = "__rec_ptr"},
+            syntax.Instruction{const = syntax.ConstValue{i32 = numMapEntries}},
+            syntax.Instruction{
+              store = syntax.MemoryInstruction{
+                type = syntax.ValType{i32},
+                memArg = syntax.MemArg{offset = 0:int32, align = 2:int32}}}] in
+          let numMapWords := math.mul numMapEntries 2:int32 in
+          let mapReverseIndices := lists.foldl
+              (λacc, `_i`. lists.cons (lists.length acc) acc)
+              []
+              (lists.replicate numMapWords unit) in
+          let mapStoreInstrs := lists.concat
+              (lists.map
+                (λj. [
+                    syntax.Instruction{localSet = "__rec_scratch"},
+                    syntax.Instruction{localGet = "__rec_ptr"},
+                    syntax.Instruction{localGet = "__rec_scratch"},
+                    syntax.Instruction{
+                      store = syntax.MemoryInstruction{
+                        type = syntax.ValType{i32},
+                        memArg = syntax.MemArg{
+                          offset = math.mul (math.add j 1:int32) 4:int32,
+                          align = 2:int32}}}])
+                mapReverseIndices) in
+          let mapFinalInstrs := [syntax.Instruction{localGet = "__rec_ptr"}] in
+          right (lists.concat
+            [allMapKVInstrs, mapAllocInstrs, mapLengthStoreInstrs, mapStoreInstrs, mapFinalInstrs])),
+    optional mt = optionals.match
+        mt
+        (right [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}])
+        (λval. encodeTerm
+            cx
+            g
+            stringOffsets
+            fieldOffsets
+            variantIndexes
+            funcSigs
+            val),
+    pair p = eithers.bind
+        (encodeTerm
+          cx
+          g
+          stringOffsets
+          fieldOffsets
+          variantIndexes
+          funcSigs
+          (first p))
+        (λfirstInstrs. eithers.bind
+            (encodeTerm
+              cx
+              g
+              stringOffsets
+              fieldOffsets
+              variantIndexes
+              funcSigs
+              (second p))
+            (λsecondInstrs. right (lists.concat
+                [
+                  firstInstrs,
+                  secondInstrs,
+                  [
+                    syntax.Instruction{const = syntax.ConstValue{i32 = 8:int32}},
+                    syntax.Instruction{call = "__alloc"},
+                    syntax.Instruction{localSet = "__rec_ptr"},
+                    syntax.Instruction{localSet = "__rec_scratch"},
+                    syntax.Instruction{localGet = "__rec_ptr"},
+                    syntax.Instruction{localGet = "__rec_scratch"},
+                    syntax.Instruction{
+                      store = syntax.MemoryInstruction{
+                        type = syntax.ValType{i32},
+                        memArg = syntax.MemArg{offset = 4:int32, align = 2:int32}}},
+                    syntax.Instruction{localSet = "__rec_scratch"},
+                    syntax.Instruction{localGet = "__rec_ptr"},
+                    syntax.Instruction{localGet = "__rec_scratch"},
+                    syntax.Instruction{
+                      store = syntax.MemoryInstruction{
+                        type = syntax.ValType{i32},
+                        memArg = syntax.MemArg{offset = 0:int32, align = 2:int32}}},
+                    syntax.Instruction{localGet = "__rec_ptr"}]]))),
+    project `_proj` = right [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}],
+    record rec = let recFields := Record/fields rec in
+      let numFields := lists.length recFields in
+      let recSize := math.mul numFields 4:int32 in
+      eithers.bind
+        (eithers.mapList
+          (λfld. encodeTerm
+              cx
+              g
+              stringOffsets
+              fieldOffsets
+              variantIndexes
+              funcSigs
+              (Field/term fld))
+          recFields)
+        (λencodedFields.
+          let allFieldInstrs := lists.concat encodedFields in
+          let allocInstrs := [
+            syntax.Instruction{const = syntax.ConstValue{i32 = recSize}},
+            syntax.Instruction{call = "__alloc"},
+            syntax.Instruction{localSet = "__rec_ptr"}] in
+          let storeInstrs := lists.concat
+              (lists.map
+                (λi. [
+                    syntax.Instruction{localSet = "__rec_scratch"},
+                    syntax.Instruction{localGet = "__rec_ptr"},
+                    syntax.Instruction{localGet = "__rec_scratch"},
+                    syntax.Instruction{
+                      store = syntax.MemoryInstruction{
+                        type = syntax.ValType{i32},
+                        memArg = syntax.MemArg{
+                          offset = math.mul i 4:int32,
+                          align = 2:int32}}}])
+                (lists.foldl
+                  (λacc, `_f`. lists.cons (lists.length acc) acc)
+                  []
+                  recFields)) in
+          let finalInstrs := [syntax.Instruction{localGet = "__rec_ptr"}] in
+          right (lists.concat
+            [allFieldInstrs, allocInstrs, storeInstrs, finalInstrs])),
+    set s = let setElems := sets.toList s in
+      let numSetElems := lists.length setElems in
+      let setSize := math.mul
+          (math.add numSetElems 1:int32)
+          4:int32 in
+      eithers.bind
+        (eithers.mapList
+          (λel. encodeTerm
+              cx
+              g
+              stringOffsets
+              fieldOffsets
+              variantIndexes
+              funcSigs
+              el)
+          setElems)
+        (λencodedSetElems.
+          let allSetElemInstrs := lists.concat encodedSetElems in
+          let setAllocInstrs := [
+            syntax.Instruction{const = syntax.ConstValue{i32 = setSize}},
+            syntax.Instruction{call = "__alloc"},
+            syntax.Instruction{localSet = "__rec_ptr"}] in
+          let setLengthStoreInstrs := [
+            syntax.Instruction{localGet = "__rec_ptr"},
+            syntax.Instruction{const = syntax.ConstValue{i32 = numSetElems}},
+            syntax.Instruction{
+              store = syntax.MemoryInstruction{
+                type = syntax.ValType{i32},
+                memArg = syntax.MemArg{offset = 0:int32, align = 2:int32}}}] in
+          let setStoreInstrs := lists.concat
+              (lists.map
+                (λi. [
+                    syntax.Instruction{localSet = "__rec_scratch"},
+                    syntax.Instruction{localGet = "__rec_ptr"},
+                    syntax.Instruction{localGet = "__rec_scratch"},
+                    syntax.Instruction{
+                      store = syntax.MemoryInstruction{
+                        type = syntax.ValType{i32},
+                        memArg = syntax.MemArg{
+                          offset = math.mul (math.add i 1:int32) 4:int32,
+                          align = 2:int32}}}])
+                (lists.foldl
+                  (λacc, `_e`. lists.cons (lists.length acc) acc)
+                  []
+                  setElems)) in
+          let setFinalInstrs := [syntax.Instruction{localGet = "__rec_ptr"}] in
+          right (lists.concat
+            [allSetElemInstrs, setAllocInstrs, setLengthStoreInstrs, setStoreInstrs, setFinalInstrs])),
+    typeApplication ta = encodeTerm
+        cx
+        g
+        stringOffsets
+        fieldOffsets
+        variantIndexes
+        funcSigs
+        (TypeApplicationTerm/body ta),
+    typeLambda tl = encodeTerm
+        cx
+        g
+        stringOffsets
+        fieldOffsets
+        variantIndexes
+        funcSigs
+        (TypeLambda/body tl),
+    unit _ = right [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}],
+    unwrap _ = right [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}],
+    variable name = let rawName := Name/ name in
+      let lname := convertCaseCamelToLowerSnake rawName in
+      ifElse
+        (lists.isEmpty
+          (optionals.withDefault
+            []
+            (lists.tail (strings.splitOn "." rawName))))
+        (right [syntax.Instruction{localGet = lname}])
+        (right [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}]),
+    wrap wt = encodeTerm
+        cx
+        g
+        stringOffsets
+        fieldOffsets
+        variantIndexes
+        funcSigs
+        (WrappedTerm/body wt),
+    _ = left Error{
+        other = OtherError{"unexpected term variant in WASM encoding"}}}
+
+## Encode a Hydra term definition as a WASM function
+term encodeTermDefinition = λcx, g, stringOffsets, fieldOffsets, variantIndexes, funcSigs, tdef.
+  let name := packaging.TermDefinition/name tdef in
+  let `term` := packaging.TermDefinition/body tdef in
+  let lname := convertCaseCamelToLowerSnake
+      (Name/ name) in
+  let typ := optionals.match
+      (optionals.map
+        termSignatureToTypeScheme
+        (packaging.TermDefinition/signature tdef))
+      Type{`unit`}
+      TypeScheme/body in
+  let extracted := extractLambdaParams `term` in
+  let paramNames := first extracted in
+  let innerBody := second extracted in
+  let lambdaParamNameStrs := lists.map
+      (λpn. convertCaseCamelToLowerSnake (Name/ pn))
+      paramNames in
+  eithers.bind
+    (extractParamTypes cx g typ)
+    (λtypeParams.
+      let typeParamCount := lists.length typeParams in
+      let lambdaParamCount := lists.length lambdaParamNameStrs in
+      let syntheticCount := ifElse
+          (ordering.gt
+            typeParamCount
+            lambdaParamCount)
+          (math.sub typeParamCount lambdaParamCount)
+          0:int32 in
+      let syntheticParamNames := ifElse
+          (ordering.gt syntheticCount 0:int32)
+          (lists.map
+            (λi. strings.concat2
+                "arg_synth_"
+                (printInt32 i))
+            (math.range 0:int32 syntheticCount))
+          [] in
+      let paramNameStrs := lists.concat2
+          lambdaParamNameStrs
+          syntheticParamNames in
+      let wasmParams := lists.map
+          (λpn. syntax.Param{
+              name = given pn,
+              type = syntax.ValType{
+                i32}})
+          paramNameStrs in
+      let initPrologue := lists.concat
+          (lists.map
+            (λsn. [syntax.Instruction{localGet = sn}, syntax.Instruction{drop}])
+            syntheticParamNames) in
+      let resultTypes := [syntax.ValType{i32}] in
+      let dBody := deannotateTerm innerBody in
+      let scrutineeInstrs := optionals.match
+          (lists.head paramNameStrs)
+          []
+          (λp0. [syntax.Instruction{localGet = p0}]) in
+      eithers.bind
+        (case Term dBody {
+          project proj = encodeProjection
+              cx
+              g
+              fieldOffsets
+              proj
+              scrutineeInstrs,
+          cases cs = encodeCases
+              cx
+              g
+              stringOffsets
+              fieldOffsets
+              variantIndexes
+              funcSigs
+              cs
+              scrutineeInstrs,
+          unwrap `_name` = right [syntax.Instruction{const = syntax.ConstValue{i32 = 0:int32}}],
+          _ = encodeTerm
+              cx
+              g
+              stringOffsets
+              fieldOffsets
+              variantIndexes
+              funcSigs
+              innerBody})
+        (λrawBodyInstrs.
+          let bodyInstrs := lists.concat2 initPrologue rawBodyInstrs in
+          let referencedLocals := collectInstructionLocals bodyInstrs in
+          let allLocalNames := sets.toList
+              (sets.difference
+                referencedLocals
+                (sets.fromList paramNameStrs)) in
+          let wasmLocals := lists.map
+              (λln. syntax.FuncLocal{
+                  name = given ln,
+                  type = syntax.ValType{
+                    i32}})
+              allLocalNames in
+          right syntax.ModuleField{
+            func = syntax.Func{
+              name = given lname,
+              typeUse = syntax.TypeUse{
+                params = wasmParams,
+                results = resultTypes},
+              locals = wasmLocals,
+              body = bodyInstrs}}))
+
+## Encode a Hydra type as a list of WASM result types, for function signatures
+term encodeType = λcx, g, t.
+  let typ := deannotateType t
+  in case Type typ {
+    annotated at = encodeType cx g (AnnotatedType/body at),
+    function ft = encodeType cx g (FunctionType/codomain ft),
+    unit _ = right [],
+    void _ = right [],
+    literal lt = eithers.map (λv. [v]) (encodeLiteralType lt),
+    forall fa = encodeType cx g (ForallType/body fa),
+    _ = right [syntax.ValType{i32}]}
+
+## Encode a Hydra type definition as WASM module fields
+term encodeTypeDefinition = λcx, g, tdef.
+  let name := packaging.TypeDefinition/name tdef in
+  let lname := convertCaseCamelToLowerSnake (localNameOf name) in
+  let typ := TypeScheme/body (packaging.TypeDefinition/body tdef) in
+  let dtyp := deannotateType typ in
+  case Type dtyp {
+    function ft = eithers.bind
+        (extractParamTypes cx g typ)
+        (λparamTypes. eithers.bind
+            (encodeType cx g typ)
+            (λresultTypes. right [
+                syntax.ModuleField{
+                  type = syntax.TypeDef{
+                    name = given lname,
+                    type = syntax.FuncType{params = paramTypes, results = resultTypes}}}])),
+    _ = right []}
+
+## Map a Hydra type to a WASM value type
+term encodeValType = λcx, g, t.
+  let typ := deannotateType t
+  in case Type typ {
+    annotated at = encodeValType cx g (AnnotatedType/body at),
+    application at = encodeValType cx g (ApplicationType/function at),
+    literal lt = encodeLiteralType lt,
+    unit _ = right syntax.ValType{i32},
+    void _ = right syntax.ValType{i32},
+    forall fa = encodeValType cx g (ForallType/body fa),
+    _ = right syntax.ValType{i32}}
+
+## Extract parameter names from nested lambdas, returning the params and the inner body
+term extractLambdaParams = λ`term`.
+  let stripped := deannotateTerm `term`
+  in case Term stripped {
+    lambda lam = let paramName := Lambda/parameter lam in
+      let body := Lambda/body lam in
+      let inner := extractLambdaParams body in
+      (lists.cons paramName (first inner), second inner),
+    cases `_cs` = ([Name{"arg_0"}], `term`),
+    project `_proj` = ([Name{"arg_0"}], `term`),
+    unwrap `_name` = ([Name{"arg_0"}], `term`),
+    typeLambda tl = extractLambdaParams (TypeLambda/body tl),
+    typeApplication ta = extractLambdaParams (TypeApplicationTerm/body ta),
+    _ = ([], `term`)}
+
+## Extract parameter types from a function type, returning a list of domain types
+term extractParamTypes = λcx, g, t.
+  let typ := deannotateType t
+  in case Type typ {
+    function ft = eithers.bind
+        (encodeValType cx g (FunctionType/domain ft))
+        (λdomType. eithers.bind
+            (extractParamTypes cx g (FunctionType/codomain ft))
+            (λrest. right (lists.cons domType rest))),
+    forall fa = extractParamTypes cx g (ForallType/body fa),
+    _ = right []}
+
+## Extract a complete function signature (params and results) from a Hydra type, clamped to i32
+term extractSignature = λcx, g, t. eithers.bind
+    (extractParamTypes cx g t)
+    (λparams. eithers.bind
+        (encodeType cx g t)
+        (λresults. right (clampValTypesToI32 params, clampValTypesToI32 results)))
+
+## Emit a single byte as a two-character lowercase hex escape prefixed with a backslash
+term hexEscapeString = λb.
+  let byte := optionals.withDefault 0:int32 (math.mod b 256:int32) in
+  let digitToHex := λd. ifElse
+        (ordering.lt d 10:int32)
+        (strings.fromList [math.add d 48:int32])
+        (strings.fromList [math.add d 87:int32]) in
+  strings.concat
+    [
+      "\\",
+      digitToHex (optionals.withDefault 0:int32 (math.div byte 16:int32)),
+      digitToHex (optionals.withDefault 0:int32 (math.mod byte 16:int32))]
+
+## Convert a Hydra module to a map of file paths to WAT source code strings
+term moduleToWasm = λmod, defs, cx, g.
+  let partitioned := partitionDefinitions defs in
+  let typeDefs := first partitioned in
+  let termDefs := second partitioned in
+  let stringList := collectStrings termDefs in
+  let stringOffsetsAndEnd := buildStringOffsets stringList in
+  let stringOffsets := first stringOffsetsAndEnd in
+  let stringEnd := second stringOffsetsAndEnd in
+  let dataField := stringDataSegment stringOffsets in
+  let fieldOffsets := buildFieldOffsets g in
+  let variantIndexes := buildVariantIndexes g in
+  let funcSigs := buildFunctionSignatures cx g termDefs in
+  eithers.bind
+    (eithers.mapList (encodeTypeDefinition cx g) typeDefs)
+    (λtypeFields. eithers.bind
+        (eithers.mapList
+          (encodeTermDefinition
+            cx
+            g
+            stringOffsets
+            fieldOffsets
+            variantIndexes
+            funcSigs)
+          termDefs)
+        (λtermFields.
+          let allFields := lists.concat2
+              (lists.concat typeFields)
+              termFields in
+          let bumpGlobal := syntax.ModuleField{
+            global = syntax.GlobalDef{
+              name = given "__bump_ptr",
+              type = syntax.GlobalType{
+                valType = syntax.ValType{
+                  i32},
+                mutable = true},
+              init = [syntax.Instruction{const = syntax.ConstValue{i32 = stringEnd}}]}} in
+          let allocFunc := syntax.ModuleField{
+            func = syntax.Func{
+              name = given "__alloc",
+              typeUse = syntax.TypeUse{
+                params = [syntax.Param{name = given "sz", type = syntax.ValType{i32}}],
+                results = [syntax.ValType{i32}]},
+              locals = [],
+              body = [
+                syntax.Instruction{globalGet = "__bump_ptr"},
+                syntax.Instruction{globalGet = "__bump_ptr"},
+                syntax.Instruction{localGet = "sz"},
+                syntax.Instruction{binop = syntax.NumericOp{type = syntax.ValType{i32}, name = "add"}},
+                syntax.Instruction{globalSet = "__bump_ptr"}]}} in
+          let memField := syntax.ModuleField{
+            memory = syntax.MemoryDef{
+              name = given "memory",
+              limits = syntax.Limits{
+                min = 2:int32}}} in
+          let memExport := syntax.ModuleField{
+            export = syntax.ExportDef{
+              name = "memory",
+              desc = syntax.ExportDesc{
+                memory = "memory"}}} in
+          let bumpExport := syntax.ModuleField{
+            export = syntax.ExportDef{
+              name = "__bump_ptr",
+              desc = syntax.ExportDesc{
+                global = "__bump_ptr"}}} in
+          let allocExport := syntax.ModuleField{
+            export = syntax.ExportDef{
+              name = "__alloc",
+              desc = syntax.ExportDesc{
+                func = "__alloc"}}} in
+          let closureType := syntax.ModuleField{
+            type = syntax.TypeDef{
+              name = given "__closure_1",
+              type = syntax.FuncType{
+                params = [syntax.ValType{i32}, syntax.ValType{i32}],
+                results = [syntax.ValType{i32}]}}} in
+          let closureTable := syntax.ModuleField{
+            table = syntax.TableDef{
+              name = given "__closure_table",
+              refType = syntax.RefType{
+                funcref},
+              limits = syntax.Limits{
+                min = 0:int32}}} in
+          let funcExports := lists.map
+              (λtd.
+                let ename := convertCaseCamelToLowerSnake
+                    (Name/ (packaging.TermDefinition/name td))
+                in syntax.ModuleField{
+                  export = syntax.ExportDef{
+                    name = ename,
+                    desc = syntax.ExportDesc{
+                      func = ename}}})
+              termDefs in
+          let allBodyInstrs := lists.concat
+              (lists.map
+                (λtf. case syntax.ModuleField tf {
+                    func fn = syntax.Func/body fn,
+                    _ = []})
+                termFields) in
+          let allCallTargets := collectCallTargets allBodyInstrs in
+          let localFuncNames := sets.insert
+              "__alloc"
+              (sets.fromList
+                (lists.map
+                  (λtd. convertCaseCamelToLowerSnake
+                      (Name/ (packaging.TermDefinition/name td)))
+                  termDefs)) in
+          let externalCalls := sets.toList
+              (sets.difference
+                allCallTargets
+                localFuncNames) in
+          let defaultSig := ([syntax.ValType{i32}], [syntax.ValType{i32}]) in
+          let importFields := lists.map
+              (λfname.
+                let parts := strings.splitOn "." fname in
+                let modName := strings.join
+                    "."
+                    (lists.reverse
+                      (optionals.withDefault
+                        []
+                        (lists.tail (lists.reverse parts)))) in
+                let sig := optionals.withDefault
+                    defaultSig
+                    (maps.lookup fname funcSigs) in
+                let sigParams := first sig in
+                let sigResults := second sig in
+                let wasmImportParams := lists.map
+                    (λvt. syntax.Param{
+                        type = vt})
+                    sigParams in
+                syntax.ModuleField{
+                  import = syntax.ImportDef{
+                    module = modName,
+                    name = fname,
+                    desc = syntax.ImportDesc{
+                      func = syntax.ImportFunc{
+                        name = given fname,
+                        typeUse = syntax.TypeUse{
+                          params = wasmImportParams,
+                          results = sigResults}}}}})
+              externalCalls in
+          let wasmMod := syntax.Module{
+            fields = lists.concat
+                [
+                  importFields,
+                  [closureType, memField, memExport, dataField, bumpGlobal, bumpExport, allocFunc, allocExport, closureTable],
+                  funcExports,
+                  allFields]} in
+          let code := printExpr
+              (parenthesize (moduleToExpr wasmMod)) in
+          let filePath := moduleNameToFilePath
+              CaseConvention{lowerSnake}
+              FileExtension{"wat"}
+              (packaging.Module/name mod) in
+          right (maps.singleton filePath code)))
+
+## Peel up to N outer lambdas from a term, where N is the number of given arguments
+term peelLambdaApp = λ`term`, args. ifElse
+    (lists.isEmpty args)
+    ([], `term`)
+    (let stripped := deannotateTerm `term`
+    in case Term stripped {
+      lambda lam = let paramName := Lambda/parameter lam in
+        let body := Lambda/body lam in
+        let restArgs := optionals.withDefault [] (lists.tail args) in
+        let inner := peelLambdaApp body restArgs in
+        (lists.cons paramName (first inner), second inner),
+      _ = ([], `term`)})
+
+## Build the WASM data segment module field for a string-offset map
+term stringDataSegment = λoffsets.
+  let entries := lists.sortBy second (maps.toList offsets) in
+  let bytesForEntry := λentry.
+      let s := first entry in
+      let len := strings.length s in
+      let lenBytes := [
+        optionals.withDefault 0:int32 (math.mod len 256:int32),
+        optionals.withDefault 0:int32 (math.mod (optionals.withDefault 0:int32 (math.div len 256:int32)) 256:int32),
+        optionals.withDefault 0:int32 (math.mod (optionals.withDefault 0:int32 (math.div len 65536:int32)) 256:int32),
+        optionals.withDefault 0:int32 (math.mod (optionals.withDefault 0:int32 (math.div len 16777216:int32)) 256:int32)] in
+      let contentBytes := strings.toList s in
+      let allBytes := lists.concat2 lenBytes contentBytes in
+      strings.concat
+        (lists.map (λb. hexEscapeString b) allBytes) in
+  let allHex := strings.concat (lists.map bytesForEntry entries) in
+  syntax.ModuleField{
+    data = syntax.DataSegment{
+      mode = syntax.DataMode{
+        active = [syntax.Instruction{const = syntax.ConstValue{i32 = 1024:int32}}]},
+      bytes = allHex}}

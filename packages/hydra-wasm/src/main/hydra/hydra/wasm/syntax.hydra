@@ -1,0 +1,531 @@
+# hydra-syntax: 2
+## A WebAssembly text format (WAT) syntax model, based on the WebAssembly spec (https://webassembly.github.io/spec/core/), retrieved 2026-04-06
+module hydra.wasm.syntax
+
+## A block or loop instruction with a label and body
+type BlockInstruction = record{
+
+  ## Optional block label
+  label: optional string,
+
+  ## The block's result type
+  blockType: BlockType,
+
+  ## The instructions in the block
+  body: list Instruction}
+
+## The type of a block, loop, or if instruction
+type BlockType = union{
+
+  ## No result
+  empty: unit,
+
+  ## Single result value type
+  value: ValType,
+
+  ## Full function type signature
+  typeUse: TypeUse}
+
+## Arguments for a branch table instruction
+type BrTableArgs = record{
+
+  ## Branch target labels
+  labels: list string,
+
+  ## Default branch target
+  default: string}
+
+## A constant value instruction
+type ConstValue = union{
+
+  ## A 32-bit integer constant
+  i32: int32,
+
+  ## A 64-bit integer constant
+  i64: int64,
+
+  ## A 32-bit float constant
+  f32: float32,
+
+  ## A 64-bit float constant
+  f64: float64}
+
+## The mode of a data segment
+type DataMode = union{
+
+  ## Active segment: loaded at the given offset expression
+  active: list Instruction,
+
+  ## Passive segment: must be explicitly loaded via memory.init
+  passive: unit}
+
+## A data segment for initializing memory
+type DataSegment = record{
+
+  ## Optional data segment name
+  name: optional string,
+
+  ## Whether this is an active or passive data segment
+  mode: DataMode,
+
+  ## The data bytes (as a string of escaped bytes)
+  bytes: string}
+
+## Active element segment parameters
+type ElemActive = record{
+
+  ## Table index
+  table: string,
+
+  ## Offset expression
+  offset: list Instruction}
+
+## The mode of an element segment
+type ElemMode = union{
+
+  ## Active segment: loaded at the given table index and offset
+  active: ElemActive,
+
+  ## Passive segment: must be explicitly loaded via table.init
+  passive: unit,
+
+  ## Declarative segment: declares function references for ref.func
+  declarative: unit}
+
+## An element segment for initializing tables
+type ElemSegment = record{
+
+  ## Optional element segment name
+  name: optional string,
+
+  ## Whether this is an active or passive element segment
+  mode: ElemMode,
+
+  ## The reference type of elements
+  type: RefType,
+
+  ## Initialization expressions (one per element)
+  init: list (list Instruction)}
+
+## An export declaration
+type ExportDef = record{
+
+  ## The exported name
+  name: string,
+
+  ## What is being exported
+  desc: ExportDesc}
+
+## An export descriptor identifying what is being exported
+type ExportDesc = union{
+
+  ## Export a function by name or index
+  func: string,
+
+  ## Export a memory by name or index
+  memory: string,
+
+  ## Export a table by name or index
+  table: string,
+
+  ## Export a global by name or index
+  global: string}
+
+## A function definition
+type Func = record{
+
+  ## Optional function name
+  name: optional string,
+
+  ## The function's type signature
+  typeUse: TypeUse,
+
+  ## Local variable declarations
+  locals: list FuncLocal,
+
+  ## The function body (a sequence of instructions)
+  body: list Instruction}
+
+## A local variable declaration within a function
+type FuncLocal = record{
+
+  ## Optional local name
+  name: optional string,
+
+  ## The local's value type
+  type: ValType}
+
+## A function type signature
+type FuncType = record{
+
+  ## Parameter types
+  params: list ValType,
+
+  ## Result types
+  results: list ValType}
+
+## A reference to a function type, either by index or inline
+type FuncTypeRef = union{
+
+  ## Reference by type index
+  index: string,
+
+  ## Inline function type
+  inline: FuncType}
+
+## A global variable definition
+type GlobalDef = record{
+
+  ## Optional global name
+  name: optional string,
+
+  ## The global's type (value type and mutability)
+  type: GlobalType,
+
+  ## Initialization expression
+  init: list Instruction}
+
+## A global variable type
+type GlobalType = record{
+
+  ## The value type
+  valType: ValType,
+
+  ## Whether the global is mutable
+  mutable: boolean}
+
+## An if-then-else instruction
+type IfInstruction = record{
+
+  ## Optional label for the if block
+  label: optional string,
+
+  ## The result type of the if
+  blockType: BlockType,
+
+  ## The 'then' branch instructions
+  then: list Instruction,
+
+  ## The 'else' branch instructions (may be empty)
+  else: list Instruction}
+
+## An import declaration
+type ImportDef = record{
+
+  ## The module name to import from
+  module: string,
+
+  ## The name of the imported entity
+  name: string,
+
+  ## The import descriptor (what kind of entity is imported)
+  desc: ImportDesc}
+
+## An import descriptor specifying the kind of imported entity
+type ImportDesc = union{
+
+  ## Import a function with the given type
+  func: ImportFunc,
+
+  ## Import a memory with the given limits
+  memory: ImportMemory,
+
+  ## Import a table
+  table: ImportTable,
+
+  ## Import a global variable
+  global: ImportGlobal}
+
+## A function import descriptor
+type ImportFunc = record{
+
+  ## Optional local name for the imported function
+  name: optional string,
+
+  ## The function's type
+  typeUse: TypeUse}
+
+## A global import descriptor
+type ImportGlobal = record{
+
+  ## Optional local name
+  name: optional string,
+
+  ## Global type
+  type: GlobalType}
+
+## A memory import descriptor
+type ImportMemory = record{
+
+  ## Optional local name
+  name: optional string,
+
+  ## Memory limits
+  limits: Limits}
+
+## A table import descriptor
+type ImportTable = record{
+
+  ## Optional local name
+  name: optional string,
+
+  ## Reference type
+  refType: RefType,
+
+  ## Table limits
+  limits: Limits}
+
+## A WebAssembly instruction
+type Instruction = union{
+
+  ## Push a constant value
+  const: ConstValue,
+
+  ## Get local variable by name or index
+  localGet: string,
+
+  ## Set local variable by name or index
+  localSet: string,
+
+  ## Set local variable and keep value on stack
+  localTee: string,
+
+  ## Get global variable by name or index
+  globalGet: string,
+
+  ## Set global variable by name or index
+  globalSet: string,
+
+  ## Load from memory (e.g., i32.load, f64.load)
+  load: MemoryInstruction,
+
+  ## Store to memory (e.g., i32.store, f64.store)
+  store: MemoryInstruction,
+
+  ## Unary numeric operation (e.g., i32.clz, f64.neg)
+  unop: NumericOp,
+
+  ## Binary numeric operation (e.g., i32.add, f64.mul)
+  binop: NumericOp,
+
+  ## Test operation (e.g., i32.eqz)
+  testop: NumericOp,
+
+  ## Comparison operation (e.g., i32.eq, f64.lt)
+  relop: NumericOp,
+
+  ## Type conversion (e.g., i32.wrap_i64, f64.convert_i32_s)
+  convert: string,
+
+  ## Call a function by name or index
+  call: string,
+
+  ## Indirect function call through a table
+  callIndirect: TypeUse,
+
+  ## A block instruction
+  block: BlockInstruction,
+
+  ## A loop instruction
+  loop: BlockInstruction,
+
+  ## An if-then-else instruction
+  if: IfInstruction,
+
+  ## Branch to a label
+  br: string,
+
+  ## Conditional branch to a label
+  brIf: string,
+
+  ## Branch table
+  brTable: BrTableArgs,
+
+  ## Return from the current function
+  return: unit,
+
+  ## Drop the top value from the stack
+  drop: unit,
+
+  ## Select one of two values based on a condition
+  select: unit,
+
+  ## Trap immediately
+  unreachable: unit,
+
+  ## No operation
+  nop: unit,
+
+  ## Get current memory size in pages
+  memorySize: unit,
+
+  ## Grow memory by a number of pages
+  memoryGrow: unit,
+
+  ## Null reference of the given type
+  refNull: RefType,
+
+  ## Test if a reference is null
+  refIsNull: unit,
+
+  ## A raw WAT instruction string (escape hatch)
+  raw: string}
+
+## Size limits for memories and tables
+type Limits = record{
+
+  ## Minimum size
+  min: int32,
+
+  ## Optional maximum size
+  max: optional int32}
+
+## Memory access arguments
+type MemArg = record{
+
+  ## Memory offset in bytes
+  offset: int32,
+
+  ## Alignment hint (power of 2)
+  align: int32}
+
+## A memory definition
+type MemoryDef = record{
+
+  ## Optional memory name
+  name: optional string,
+
+  ## Memory size limits (in pages of 64KB)
+  limits: Limits}
+
+## A memory load or store instruction
+type MemoryInstruction = record{
+
+  ## Value type to load or store
+  type: ValType,
+
+  ## Memory argument (offset and alignment)
+  memArg: MemArg}
+
+## A WebAssembly module, the top-level container
+type Module = record{
+
+  ## Optional module name
+  name: optional string,
+
+  ## The module's fields (types, functions, memories, tables, globals, imports, exports, etc.)
+  fields: list ModuleField}
+
+## A field within a WebAssembly module
+type ModuleField = union{
+
+  ## A type definition
+  type: TypeDef,
+
+  ## A function definition
+  func: Func,
+
+  ## A memory definition
+  memory: MemoryDef,
+
+  ## A table definition
+  table: TableDef,
+
+  ## A global variable definition
+  global: GlobalDef,
+
+  ## An import declaration
+  import: ImportDef,
+
+  ## An export declaration
+  export: ExportDef,
+
+  ## A data segment
+  data: DataSegment,
+
+  ## An element segment
+  elem: ElemSegment,
+
+  ## A start function index
+  start: string}
+
+## A typed numeric operation (used for unop, binop, testop, relop)
+type NumericOp = record{
+
+  ## Operand value type
+  type: ValType,
+
+  ## Operation name (e.g., add, sub, mul, eqz, lt_s)
+  name: string}
+
+## A function parameter declaration
+type Param = record{
+
+  ## Optional parameter name
+  name: optional string,
+
+  ## The parameter's value type
+  type: ValType}
+
+## A reference type for tables and reference instructions
+type RefType = union{
+
+  ## Function reference
+  funcref: unit,
+
+  ## External reference
+  externref: unit}
+
+## A table definition
+type TableDef = record{
+
+  ## Optional table name
+  name: optional string,
+
+  ## The reference type of table elements
+  refType: RefType,
+
+  ## Table size limits
+  limits: Limits}
+
+## A named type definition in the type section
+type TypeDef = record{
+
+  ## Optional type name
+  name: optional string,
+
+  ## The function type
+  type: FuncType}
+
+## A type use clause, referencing a type definition
+type TypeUse = record{
+
+  ## Optional type index reference
+  index: optional string,
+
+  ## Explicit parameter declarations (may augment or override type index)
+  params: list Param,
+
+  ## Explicit result types
+  results: list ValType}
+
+## A WebAssembly value type
+type ValType = union{
+
+  ## 32-bit integer
+  i32: unit,
+
+  ## 64-bit integer
+  i64: unit,
+
+  ## 32-bit float
+  f32: unit,
+
+  ## 64-bit float
+  f64: unit,
+
+  ## Function reference
+  funcref: unit,
+
+  ## External reference
+  externref: unit}

@@ -26,7 +26,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [Core.ns],
+            moduleDependencies = unqualifiedDep <$> [],
             moduleMetadata = descriptionMetadata (Just ("A WebAssembly text format (WAT) syntax model, based on the WebAssembly spec"
       ++ " (https://webassembly.github.io/spec/core/), retrieved 2026-04-06"))}
   where

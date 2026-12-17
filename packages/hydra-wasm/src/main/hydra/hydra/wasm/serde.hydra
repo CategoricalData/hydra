@@ -1,0 +1,265 @@
+# hydra-syntax: 2
+## WebAssembly serializer: converts WAT AST to concrete WAT text format
+module hydra.wasm.serde
+
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.strings as strings
+import hydra.core.serialization
+import hydra.wasm.syntax
+
+## Serialize a block or loop instruction to WAT
+term blockInstructionToExpr = λkeyword, b.
+  let label := BlockInstruction/label b, bt := BlockInstruction/blockType b, body := BlockInstruction/body b, labelStr := optionals.match label "" (λl. strings.concat2 " $" l), btPart := blockTypeToExpr bt, bodyParts := lists.map instructionToExpr body, header := spaceSep
+      (optionals.givens
+        [given (cst (strings.concat ["(", keyword, labelStr])), btPart])
+  in newlineSep
+    (lists.concat
+      [[header], lists.map (λp. cst (strings.concat2 "  " (printExpr p))) bodyParts, [cst ")"]])
+
+## Serialize a block type to WAT
+term blockTypeToExpr = λbt. case BlockType bt {
+    empty _ = none,
+    value vt = given (cst (strings.concat ["(result ", valTypeToStr vt, ")"])),
+    typeUse tu = given (typeUseToExpr tu)}
+
+## Serialize a constant value instruction to WAT
+term constValueToExpr = λc. case ConstValue c {
+    i32 v = cst (strings.concat2 "i32.const " (printInt32 v)),
+    i64 v = cst (strings.concat2 "i64.const " (printInt64 v)),
+    f32 v = cst (strings.concat2 "f32.const " (printFloat32 v)),
+    f64 v = cst (strings.concat2 "f64.const " (printFloat64 v))}
+
+## Serialize a data segment to WAT
+term dataSegmentToExpr = λd.
+  let name := DataSegment/name d, mode := DataSegment/mode d, bytes := DataSegment/bytes d, nameStr := optionals.match name "" (λn. strings.concat2 " $" n)
+  in case DataMode mode {
+    active offset = spaceSep
+        [
+          cst (strings.concat2 "(data" nameStr),
+          spaceSep [cst "(offset", spaceSep (lists.map instructionToExpr offset), cst ")"],
+          cst (strings.concat ["\"", bytes, "\")"])],
+    passive _ = spaceSep
+        [cst (strings.concat2 "(data" nameStr), cst (strings.concat ["\"", bytes, "\")"])]}
+
+## Serialize an export declaration to WAT
+term exportDefToExpr = λe.
+  let name := ExportDef/name e, desc := ExportDef/desc e
+  in spaceSep
+    [cst "(export", cst (strings.concat ["\"", name, "\""]), exportDescToExpr desc, cst ")"]
+
+## Serialize an export descriptor to WAT
+term exportDescToExpr = λdesc. case ExportDesc desc {
+    func f = cst (strings.concat ["(func $", f, ")"]),
+    memory m = cst (strings.concat ["(memory $", m, ")"]),
+    table t = cst (strings.concat ["(table $", t, ")"]),
+    global g = cst (strings.concat ["(global $", g, ")"])}
+
+## Serialize a local variable declaration to WAT
+term funcLocalToExpr = λl.
+  let name := FuncLocal/name l, typ := FuncLocal/type l, nameStr := optionals.match name "" (λn. strings.concat2 " $" n)
+  in cst (strings.concat ["(local", nameStr, " ", valTypeToStr typ, ")"])
+
+## Serialize a function definition to WAT
+term funcToExpr = λf.
+  let name := Func/name f, typeUse := Func/typeUse f, locals := Func/locals f, body := Func/body f, nameStr := optionals.match name "" (λn. strings.concat2 " $" n), headerStr := strings.concat2 "(func" nameStr, typeUsePart := typeUseToExpr typeUse, localParts := lists.map funcLocalToExpr locals, bodyParts := lists.map instructionToExpr body, innerParts := lists.concat2 localParts bodyParts
+  in ifElse
+    (lists.isEmpty innerParts)
+    (spaceSep [cst headerStr, typeUsePart, cst ")"])
+    (newlineSep
+      (lists.concat
+        [
+          [spaceSep [cst headerStr, typeUsePart]],
+          lists.map (λp. cst (strings.concat2 "  " (printExpr p))) innerParts,
+          [cst ")"]]))
+
+## Serialize a function type to WAT
+term funcTypeToExpr = λft.
+  let params := FuncType/params ft, results := FuncType/results ft, paramParts := lists.map
+      (λp. cst (strings.concat ["(param ", valTypeToStr p, ")"]))
+      params, resultParts := lists.map
+      (λr. cst (strings.concat ["(result ", valTypeToStr r, ")"]))
+      results
+  in spaceSep
+    (optionals.givens
+      [
+        given (cst "(func"),
+        ifElse (lists.isEmpty paramParts) none (given (spaceSep paramParts)),
+        ifElse (lists.isEmpty resultParts) none (given (spaceSep resultParts)),
+        given (cst ")")])
+
+## Serialize a global definition to WAT
+term globalDefToExpr = λg.
+  let name := GlobalDef/name g, gt := GlobalDef/type g, init := GlobalDef/init g, nameStr := optionals.match name "" (λn. strings.concat2 " $" n)
+  in spaceSep
+    [cst (strings.concat2 "(global" nameStr), globalTypeToExpr gt, spaceSep (lists.map instructionToExpr init), cst ")"]
+
+## Serialize a global type to WAT
+term globalTypeToExpr = λgt.
+  let vt := GlobalType/valType gt, mut := GlobalType/mutable gt
+  in ifElse mut (cst (strings.concat ["(mut ", valTypeToStr vt, ")"])) (cst (valTypeToStr vt))
+
+## Serialize an if instruction to WAT
+term ifInstructionToExpr = λi.
+  let label := IfInstruction/label i, bt := IfInstruction/blockType i, thenBranch := IfInstruction/then i, elseBranch := IfInstruction/else i, labelStr := optionals.match label "" (λl. strings.concat2 " $" l), btPart := blockTypeToExpr bt, thenParts := lists.map instructionToExpr thenBranch, elseParts := lists.map instructionToExpr elseBranch, header := spaceSep
+      (optionals.givens [given (cst (strings.concat ["(if", labelStr])), btPart]), thenBlock := newlineSep
+      (lists.concat
+        [[cst "(then"], lists.map (λp. cst (strings.concat2 "  " (printExpr p))) thenParts, [cst ")"]]), elseBlock := newlineSep
+      (lists.concat
+        [[cst "(else"], lists.map (λp. cst (strings.concat2 "  " (printExpr p))) elseParts, [cst ")"]])
+  in ifElse
+    (lists.isEmpty elseParts)
+    (newlineSep [header, thenBlock, cst ")"])
+    (newlineSep [header, thenBlock, elseBlock, cst ")"])
+
+## Serialize an import declaration to WAT
+term importDefToExpr = λi.
+  let modName := ImportDef/module i, name := ImportDef/name i, desc := ImportDef/desc i
+  in spaceSep
+    [
+      cst "(import",
+      cst (strings.concat ["\"", modName, "\""]),
+      cst (strings.concat ["\"", name, "\""]),
+      importDescToExpr desc,
+      cst ")"]
+
+## Serialize an import descriptor to WAT
+term importDescToExpr = λdesc. case ImportDesc desc {
+    func f = let name := ImportFunc/name f, tu := ImportFunc/typeUse f, nameStr := optionals.match name "" (λn. strings.concat2 " $" n)
+      in spaceSep [cst (strings.concat2 "(func" nameStr), typeUseToExpr tu, cst ")"],
+    memory m = let name := ImportMemory/name m, lim := ImportMemory/limits m, nameStr := optionals.match name "" (λn. strings.concat2 " $" n)
+      in spaceSep
+        [cst (strings.concat2 "(memory" nameStr), limitsToExpr lim, cst ")"],
+    table t = let name := ImportTable/name t, rt := ImportTable/refType t, lim := ImportTable/limits t, nameStr := optionals.match name "" (λn. strings.concat2 " $" n)
+      in spaceSep
+        [cst (strings.concat2 "(table" nameStr), limitsToExpr lim, cst (refTypeToStr rt), cst ")"],
+    global g = let name := ImportGlobal/name g, gt := ImportGlobal/type g, nameStr := optionals.match name "" (λn. strings.concat2 " $" n)
+      in spaceSep
+        [cst (strings.concat2 "(global" nameStr), globalTypeToExpr gt, cst ")"]}
+
+## Serialize an instruction to WAT
+term instructionToExpr = λinstr. case Instruction instr {
+    const c = constValueToExpr c,
+    localGet v = cst (strings.concat ["local.get $", v]),
+    localSet v = cst (strings.concat ["local.set $", v]),
+    localTee v = cst (strings.concat ["local.tee $", v]),
+    globalGet v = cst (strings.concat ["global.get $", v]),
+    globalSet v = cst (strings.concat ["global.set $", v]),
+    load ld = let vt := MemoryInstruction/type ld, ma := MemoryInstruction/memArg ld, off := MemArg/offset ma, offStr := ifElse
+          (equal off 0:int32)
+          ""
+          (strings.concat2 " offset=" (printInt32 off))
+      in cst (strings.concat [valTypeToStr vt, ".load", offStr]),
+    store st = let vt := MemoryInstruction/type st, ma := MemoryInstruction/memArg st, off := MemArg/offset ma, offStr := ifElse
+          (equal off 0:int32)
+          ""
+          (strings.concat2 " offset=" (printInt32 off))
+      in cst (strings.concat [valTypeToStr vt, ".store", offStr]),
+    unop op = let vt := NumericOp/type op, nm := NumericOp/name op
+      in cst (strings.concat [valTypeToStr vt, ".", nm]),
+    binop op = let vt := NumericOp/type op, nm := NumericOp/name op
+      in cst (strings.concat [valTypeToStr vt, ".", nm]),
+    testop op = let vt := NumericOp/type op, nm := NumericOp/name op
+      in cst (strings.concat [valTypeToStr vt, ".", nm]),
+    relop op = let vt := NumericOp/type op, nm := NumericOp/name op
+      in cst (strings.concat [valTypeToStr vt, ".", nm]),
+    convert c = cst c,
+    call f = cst (strings.concat ["call $", f]),
+    callIndirect tu = spaceSep [cst "call_indirect", typeUseToExpr tu],
+    block b = blockInstructionToExpr "block" b,
+    loop b = blockInstructionToExpr "loop" b,
+    if i = ifInstructionToExpr i,
+    br l = cst (strings.concat ["br $", l]),
+    brIf l = cst (strings.concat ["br_if $", l]),
+    brTable bt = let labels := BrTableArgs/labels bt, def := BrTableArgs/default bt
+      in cst
+        (strings.concat
+          ["br_table ", strings.join " " (lists.map (λl. strings.concat2 "$" l) labels), " $", def]),
+    return _ = cst "return",
+    drop _ = cst "drop",
+    select _ = cst "select",
+    unreachable _ = cst "unreachable",
+    nop _ = cst "nop",
+    memorySize _ = cst "memory.size",
+    memoryGrow _ = cst "memory.grow",
+    refNull rt = cst (strings.concat ["ref.null ", refTypeToStr rt]),
+    refIsNull _ = cst "ref.is_null",
+    raw s = cst s}
+
+## Serialize limits to WAT
+term limitsToExpr = λl.
+  let mn := Limits/min l, mx := Limits/max l
+  in spaceSep
+    (optionals.givens [given (cst (printInt32 mn)), optionals.map (λm. cst (printInt32 m)) mx])
+
+## Serialize a memory definition to WAT
+term memoryDefToExpr = λm.
+  let name := MemoryDef/name m, lim := MemoryDef/limits m, nameStr := optionals.match name "" (λn. strings.concat2 " $" n)
+  in spaceSep [cst (strings.concat2 "(memory" nameStr), limitsToExpr lim, cst ")"]
+
+## Serialize a module field to a WAT expression
+term moduleFieldToExpr = λfield. case ModuleField field {
+    type t = typeDefToExpr t,
+    func f = funcToExpr f,
+    memory m = memoryDefToExpr m,
+    table t = tableDefToExpr t,
+    global g = globalDefToExpr g,
+    import i = importDefToExpr i,
+    export e = exportDefToExpr e,
+    data d = dataSegmentToExpr d,
+    elem _ = cst ";; elem segment (not yet supported)",
+    start s = cst (strings.concat ["(start $", s, ")"])}
+
+## Serialize a WebAssembly module to a WAT expression
+term moduleToExpr = λmod.
+  let name := Module/name mod, fields := Module/fields mod, nameStr := optionals.match name "" (λn. strings.concat2 " $" n), fieldExprs := lists.map moduleFieldToExpr fields
+  in newlineSep
+    (lists.concat
+      [
+        [cst (strings.concat2 "(module" nameStr)],
+        lists.map (λfe. cst (strings.concat2 "  " (printExpr fe))) fieldExprs,
+        [cst ")"]])
+
+## Serialize a function parameter to WAT
+term paramToExpr = λp.
+  let name := Param/name p, typ := Param/type p, nameStr := optionals.match name "" (λn. strings.concat2 " $" n)
+  in cst (strings.concat ["(param", nameStr, " ", valTypeToStr typ, ")"])
+
+## Convert a reference type to its WAT string
+term refTypeToStr = λrt. case RefType rt {funcref _ = "funcref", externref _ = "externref"}
+
+## Serialize a table definition to WAT
+term tableDefToExpr = λt.
+  let name := TableDef/name t, rt := TableDef/refType t, lim := TableDef/limits t, nameStr := optionals.match name "" (λn. strings.concat2 " $" n)
+  in spaceSep
+    [cst (strings.concat2 "(table" nameStr), limitsToExpr lim, cst (refTypeToStr rt), cst ")"]
+
+## Convert a string to a WAT comment
+term toWatComment = λs. strings.concat [";; ", s]
+
+## Serialize a type definition to WAT
+term typeDefToExpr = λtd.
+  let name := TypeDef/name td, ft := TypeDef/type td, nameStr := optionals.match name "" (λn. strings.concat2 " $" n)
+  in spaceSep [cst (strings.concat2 "(type" nameStr), funcTypeToExpr ft, cst ")"]
+
+## Serialize a type use clause to WAT
+term typeUseToExpr = λtu.
+  let idx := TypeUse/index tu, params := TypeUse/params tu, results := TypeUse/results tu, idxPart := optionals.map (λi. cst (strings.concat ["(type $", i, ")"])) idx, paramParts := lists.map paramToExpr params, resultParts := lists.map
+      (λr. cst (strings.concat ["(result ", valTypeToStr r, ")"]))
+      results
+  in spaceSep
+    (optionals.givens
+      (lists.concat
+        [[idxPart], lists.map (λp. given p) paramParts, lists.map (λr. given r) resultParts]))
+
+## Convert a value type to its WAT string representation
+term valTypeToStr = λvt. case ValType vt {
+    i32 _ = "i32",
+    i64 _ = "i64",
+    f32 _ = "f32",
+    f64 _ = "f64",
+    funcref _ = "funcref",
+    externref _ = "externref"}
