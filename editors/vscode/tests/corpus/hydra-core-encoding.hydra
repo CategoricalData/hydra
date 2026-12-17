@@ -34,7 +34,10 @@ term applyForallParamsInOrder = λbase, params. lists.foldl
 term encodeBinding = λcx, graph, b. eithers.bind
     (decode.model.type graph (Binding/term b))
     (λtyp.
-      let rawBody := encodeTypeNamed (Binding/name b) typ in
+      let rawBody := encodeTypeNamed
+          (Binding/name b)
+          Type{variable = Binding/name b}
+          typ in
       let description := strings.concat ["Encoder for ", Name/ (Binding/name b)] in
       right Binding{
         name = encodeBindingName (Binding/name b),
@@ -492,13 +495,13 @@ term encodePairType = λpt. Term{
                   variable = Name{"p"}}}}}}}}}
 
 ## Generate an encoder for a record type (unnamed — should not be called directly)
-term encodeRecordType = λrt. encodeRecordTypeNamed Name{"unknown"} rt
+term encodeRecordType = λrt. encodeRecordTypeNamed Name{"unknown"} Type{variable = Name{"unknown"}} rt
 
-## Generate an encoder for a record type with the given element name
-term encodeRecordTypeNamed = λename, rt. Term{
+## Generate an encoder for a record type with the given element name and nominal input type
+term encodeRecordTypeNamed = λename, dom, rt. Term{
     lambda = Lambda{
       parameter = Name{"x"},
-      domain = given Type{variable = ename},
+      domain = given dom,
       body = Term{
         inject = Injection{
           typeName = Name{"hydra.core.model.Term"},
@@ -613,9 +616,9 @@ term encodeType = λtyp. case Type typ {
     variable typeName = Term{variable = encodeBindingName typeName},
     _ = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}
 
-## Generate an encoder term for a Type, with the element name for nominal types
-term encodeTypeNamed = λename, typ. case Type typ {
-    annotated at = encodeTypeNamed ename (AnnotatedType/body at),
+## Generate an encoder term for a Type, with the element name and the nominal input type (the element name applied to the type parameters bound so far) for nominal types
+term encodeTypeNamed = λename, dom, typ. case Type typ {
+    annotated at = encodeTypeNamed ename dom (AnnotatedType/body at),
     application appType = Term{
       application = Application{
         function = Term{
@@ -626,7 +629,7 @@ term encodeTypeNamed = λename, typ. case Type typ {
                 (ApplicationType/argument appType)}},
         argument = encodeType
             (ApplicationType/argument appType)}},
-    effect elemType = encodeTypeNamed ename elemType,
+    effect elemType = encodeTypeNamed ename dom elemType,
     either et = encodeEitherType et,
     forall ft = Term{
       lambda = Lambda{
@@ -640,6 +643,11 @@ term encodeTypeNamed = λename, typ. case Type typ {
                 variable = Name{"hydra.core.model.Term"}}}},
         body = encodeTypeNamed
             ename
+            Type{
+              application = ApplicationType{
+                function = dom,
+                argument = Type{
+                  variable = ForallType/parameter ft}}}
             (ForallType/body ft)}},
     function _ = Term{
       lambda = Lambda{
@@ -650,10 +658,10 @@ term encodeTypeNamed = λename, typ. case Type typ {
     map mt = encodeMapType mt,
     optional elemType = encodeOptionalType elemType,
     pair pt = encodePairType pt,
-    record rt = encodeRecordTypeNamed ename rt,
+    record rt = encodeRecordTypeNamed ename dom rt,
     set elemType = encodeSetType elemType,
     union rt = encodeUnionTypeNamed ename rt,
-    wrap wt = encodeWrappedTypeNamed ename wt,
+    wrap wt = encodeWrappedTypeNamed ename dom wt,
     unit _ = Term{
       lambda = Lambda{
         parameter = Name{"_"},
@@ -699,13 +707,13 @@ term encodeUnionTypeNamed = λename, rt. Term{
           rt}}
 
 ## Generate an encoder for a wrapped type (placeholder name)
-term encodeWrappedType = λwt. encodeWrappedTypeNamed Name{"unknown"} wt
+term encodeWrappedType = λwt. encodeWrappedTypeNamed Name{"unknown"} Type{variable = Name{"unknown"}} wt
 
-## Generate an encoder for a wrapped type with the given element name
-term encodeWrappedTypeNamed = λename, wt. Term{
+## Generate an encoder for a wrapped type with the given element name and nominal input type
+term encodeWrappedTypeNamed = λename, dom, wt. Term{
     lambda = Lambda{
       parameter = Name{"x"},
-      domain = given Type{variable = ename},
+      domain = given dom,
       body = Term{
         inject = Injection{
           typeName = Name{"hydra.core.model.Term"},

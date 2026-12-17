@@ -2,13 +2,19 @@
 ## Test cases for dependency analysis and let-term transformations
 module hydra.core.test.dependencies
 
+import hydra.core.adapt
+import hydra.core.coders
 import hydra.core.constants
 import hydra.core.dependencies
+import hydra.core.lexical
+import hydra.core.lib.eithers as eithers
 import hydra.core.lib.maps as maps
 import hydra.core.lib.pairs
 import hydra.core.lib.strings
 import hydra.core.model
 import hydra.core.print.model
+import hydra.core.resolution
+import hydra.core.templates
 import hydra.core.testing
 
 ## Test cases for dependency analysis and let-term transformations
@@ -1108,6 +1114,299 @@ term allTests =
                                       (λn. Term{variable = n})
                                       map{keyType = Term{literal = Literal{string = "someType"}}}}}})],
                         [(Name{"b"}, Term{literal = Literal{string = "bar"}})]]}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "cycle guards",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "inlineType: cyclic aliases are an error",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. `type` v)
+                      (inlineType
+                        map{
+                          Name{"A"} = Type{variable = Name{"B"}},
+                          Name{"B"} = Type{variable = Name{"A"}}}
+                        Type{variable = Name{"A"}}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "inlineType: an acyclic alias is inlined",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. `type` v)
+                      (inlineType
+                        map{
+                          Name{"A"} = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}
+                        Type{variable = Name{"A"}}),
+                expected = λ_. `type`
+                      Type{
+                        literal = LiteralType{
+                          integer = IntegerType{
+                            `int32`}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "replaceTypedefs: cyclic aliases are an error",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. `type` v)
+                      (replaceTypedefs
+                        map{
+                          Name{"A"} = TypeScheme{variables = [], body = Type{variable = Name{"B"}}, constraints = map{}},
+                          Name{"B"} = TypeScheme{variables = [], body = Type{variable = Name{"A"}}, constraints = map{}}}
+                        Type{variable = Name{"A"}}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "replaceTypedefs: an acyclic alias is replaced",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. `type` v)
+                      (replaceTypedefs
+                        map{
+                          Name{"A"} = TypeScheme{variables = [], body = Type{literal = LiteralType{integer = IntegerType{`int32`}}}, constraints = map{}}}
+                        Type{
+                          list = Type{
+                            variable = Name{"A"}}}),
+                expected = λ_. `type`
+                      Type{
+                        list = Type{
+                          literal = LiteralType{
+                            integer = IntegerType{
+                              `int32`}}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "stripAndDereferenceTerm: cyclic variables are an error",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. `term` v)
+                      (stripAndDereferenceTerm
+                        (elementsToGraph
+                          emptyGraph
+                          map{}
+                          [
+                            Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}},
+                            Binding{name = Name{"y"}, term = Term{variable = Name{"x"}}}])
+                        Term{variable = Name{"x"}}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "stripAndDereferenceTerm: an acyclic chain is followed",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. `term` v)
+                      (stripAndDereferenceTerm
+                        (elementsToGraph
+                          emptyGraph
+                          map{}
+                          [
+                            Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}},
+                            Binding{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}])
+                        Term{variable = Name{"x"}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            int32 = 1:int32}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "stripAndDereferenceTermEither: cyclic variables are an error",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. `term` v)
+                      (stripAndDereferenceTermEither
+                        (elementsToGraph
+                          emptyGraph
+                          map{}
+                          [
+                            Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}},
+                            Binding{name = Name{"y"}, term = Term{variable = Name{"x"}}}])
+                        Term{variable = Name{"x"}}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "stripAndDereferenceTermEither: an acyclic chain is followed",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. `term` v)
+                      (stripAndDereferenceTermEither
+                        (elementsToGraph
+                          emptyGraph
+                          map{}
+                          [
+                            Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}},
+                            Binding{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}])
+                        Term{variable = Name{"x"}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            int32 = 1:int32}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "resolveTerm: cyclic variables are an error",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. "ok")
+                      (resolveTerm
+                        (elementsToGraph
+                          emptyGraph
+                          map{}
+                          [
+                            Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}},
+                            Binding{name = Name{"y"}, term = Term{variable = Name{"x"}}}])
+                        Name{"x"}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "resolveTerm: an acyclic chain resolves",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. "ok")
+                      (resolveTerm
+                        (elementsToGraph
+                          emptyGraph
+                          map{}
+                          [
+                            Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}},
+                            Binding{name = Name{"y"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}])
+                        Name{"x"}),
+                expected = λ_. "ok"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "dereferenceSchemaType: cyclic aliases are an error",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. "ok")
+                      (dereferenceSchemaType
+                        Name{"A"}
+                        map{
+                          Name{"A"} = TypeScheme{variables = [], body = Type{variable = Name{"B"}}, constraints = map{}},
+                          Name{"B"} = TypeScheme{variables = [], body = Type{variable = Name{"A"}}, constraints = map{}}}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "dereferenceSchemaType: an acyclic alias resolves",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. "ok")
+                      (dereferenceSchemaType
+                        Name{"A"}
+                        map{
+                          Name{"A"} = TypeScheme{variables = [], body = Type{literal = LiteralType{integer = IntegerType{`int32`}}}, constraints = map{}}}),
+                expected = λ_. "ok"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "matchUnion: cyclic variables are an error",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. `term` v)
+                      (matchUnion
+                        (elementsToGraph
+                          emptyGraph
+                          map{}
+                          [
+                            Binding{name = Name{"x"}, term = Term{variable = Name{"y"}}},
+                            Binding{name = Name{"y"}, term = Term{variable = Name{"x"}}}])
+                        Name{"T"}
+                        []
+                        Term{variable = Name{"x"}}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "fieldTypes: cyclic type references are an error",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. "ok")
+                      (fieldTypes
+                        emptyInferenceContext
+                        (elementsToGraph
+                          emptyGraph
+                          map{
+                            Name{"A"} = TypeScheme{variables = [], body = Type{variable = Name{"B"}}, constraints = map{}},
+                            Name{"B"} = TypeScheme{variables = [], body = Type{variable = Name{"A"}}, constraints = map{}}}
+                          [])
+                        Type{variable = Name{"A"}}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "instantiateTemplate: a self-referential type is an error",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. "ok")
+                      (instantiateTemplate
+                        emptyInferenceContext
+                        true
+                        map{
+                          Name{"A"} = Type{variable = Name{"A"}}}
+                        Name{"A"}
+                        Type{variable = Name{"A"}}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "adaptFloatType: an unsupported type with no supported alternative is an error",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λ_. "error")
+                      (λv. "ok")
+                      (adaptFloatType
+                        LanguageConstraints{
+                          literalVariants = set{},
+                          floatTypes = set{},
+                          integerTypes = set{},
+                          termVariants = set{},
+                          typeVariants = set{},
+                          types = λ_. true}
+                        FloatType{`float32`}),
+                expected = λ_. "error"}},
             tags = [],
             provisions = []}]}],
     cases = []}

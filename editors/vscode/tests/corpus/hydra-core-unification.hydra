@@ -273,13 +273,21 @@ term unifyTerms = λnulls, l, r, comment. unifyTermConstraints
     wrap(TermSubst){maps.empty}
     [TermConstraint{left = l, right = r, comment = comment}]
 
+## Unify type constraints with no rigid type variables; see unifyTypeConstraintsRigid.
+term unifyTypeConstraints = λcx, schemaTypes, constraints. unifyTypeConstraintsRigid
+    cx
+    schemaTypes
+    sets.empty
+    constraints
+
 ## Robinson's algorithm, following https://www.cs.cornell.edu/courses/cs6110/2017sp/lectures/lec23.pdf
 ## Specifically this is an implementation of the following rules:
 ##   * Unify({(x, t)} ∪ E) = {t/x} Unify(E{t/x}) if x ∉ FV(t)
 ##   * Unify(∅) = I (the identity substitution x ↦ x)
 ##   * Unify({(x, x)} ∪ E) = Unify(E)
 ##   * Unify({(f(s1, ..., sn), f(t1, ..., tn))} ∪ E) = Unify({(s1, t1), ..., (sn, tn)} ∪ E))
-term unifyTypeConstraints = λcx, schemaTypes, constraints.
+## Variables in the rigid set (those bound by an enclosing type lambda) are never bound to anything but themselves.
+term unifyTypeConstraintsRigid = λcx, schemaTypes, rigid, constraints.
   let withConstraint := λc, rest.
       let sleft := deannotateType (TypeConstraint/left c) in
       let sright := deannotateType (TypeConstraint/right c) in
@@ -289,12 +297,13 @@ term unifyTypeConstraints = λcx, schemaTypes, constraints.
           let withResult := λs. composeTypeSubst subst s in
           eithers.map
             withResult
-            (unifyTypeConstraints
+            (unifyTypeConstraintsRigid
               cx
               schemaTypes
+              rigid
               (substituteInConstraints subst rest)) in
       let tryBinding := λv, t. ifElse
-            (variableOccursInType v t)
+            (sets.member v rigid)
             (left UnificationError{
               leftType = sleft,
               rightType = sright,
@@ -303,13 +312,31 @@ term unifyTypeConstraints = λcx, schemaTypes, constraints.
                     (strings.concat2
                       (strings.concat2
                         (strings.concat2
-                          (strings.concat2 "Variable " (Name/ v))
-                          " appears free in type ")
+                          (strings.concat2
+                            "Cannot bind rigid type variable "
+                            (Name/ v))
+                          " to type ")
                         (`type` t))
                       " (")
                     comment)
                   ")"})
-            (bind v t) in
+            (ifElse
+              (variableOccursInType v t)
+              (left UnificationError{
+                leftType = sleft,
+                rightType = sright,
+                message = strings.concat2
+                    (strings.concat2
+                      (strings.concat2
+                        (strings.concat2
+                          (strings.concat2
+                            (strings.concat2 "Variable " (Name/ v))
+                            " appears free in type ")
+                          (`type` t))
+                        " (")
+                      comment)
+                    ")"})
+              (bind v t)) in
       let isOpaqueSchemaType := λts. case Type (deannotateType (TypeScheme/body ts)) {
             record _ = true,
             union _ = true,
@@ -340,13 +367,15 @@ term unifyTypeConstraints = λcx, schemaTypes, constraints.
                   left = deannotateType (TypeScheme/body ts),
                   right = t,
                   comment = comment}
-                in unifyTypeConstraints
+                in unifyTypeConstraintsRigid
                   cx
                   schemaTypes
+                  rigid
                   (lists.cons bodyConstraint rest))) in
-      let noVars := let withConstraints := λconstraints2. unifyTypeConstraints
+      let noVars := let withConstraints := λconstraints2. unifyTypeConstraintsRigid
               cx
               schemaTypes
+              rigid
               (lists.concat2 constraints2 rest)
         in eithers.bind
           (joinTypes cx sleft sright comment)
@@ -355,29 +384,48 @@ term unifyTypeConstraints = λcx, schemaTypes, constraints.
         variable name = case Type sright {
             variable name2 = ifElse
                 (equal (Name/ name) (Name/ name2))
-                (unifyTypeConstraints cx schemaTypes rest)
+                (unifyTypeConstraintsRigid
+                  cx
+                  schemaTypes
+                  rigid
+                  rest)
                 (ifElse
-                  (isGiven (maps.lookup name schemaTypes))
+                  (sets.member name rigid)
                   (ifElse
-                    (isGiven (maps.lookup name2 schemaTypes))
-                    (left UnificationError{
-                      leftType = sleft,
-                      rightType = sright,
-                      message = strings.concat2
-                          (strings.concat2
-                            (strings.concat2
+                    (sets.member name2 rigid)
+                    (tryBinding name sright)
+                    (ifElse
+                      (isGiven (maps.lookup name2 schemaTypes))
+                      (tryBinding name sright)
+                      (bind name2 sleft)))
+                  (ifElse
+                    (sets.member name2 rigid)
+                    (ifElse
+                      (isGiven (maps.lookup name schemaTypes))
+                      (tryBinding name2 sleft)
+                      (bind name sright))
+                    (ifElse
+                      (isGiven (maps.lookup name schemaTypes))
+                      (ifElse
+                        (isGiven (maps.lookup name2 schemaTypes))
+                        (left UnificationError{
+                          leftType = sleft,
+                          rightType = sright,
+                          message = strings.concat2
                               (strings.concat2
                                 (strings.concat2
                                   (strings.concat2
-                                    "Attempted to unify schema names "
-                                    (Name/ name))
-                                  " and ")
-                                (Name/ name2))
-                              " (")
-                            comment)
-                          ")"})
-                    (bind name2 sleft))
-                  (bind name sright)),
+                                    (strings.concat2
+                                      (strings.concat2
+                                        "Attempted to unify schema names "
+                                        (Name/ name))
+                                      " and ")
+                                    (Name/ name2))
+                                  " (")
+                                comment)
+                              ")"})
+                        (bind name2 sleft))
+                      (bind name sright)))),
             _ = tryBindOrSchema name sright},
         _ = case Type sright {
             variable name = tryBindOrSchema name sleft,

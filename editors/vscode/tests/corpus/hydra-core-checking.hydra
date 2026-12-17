@@ -51,8 +51,8 @@ term applyTypeArgumentsToType = λcx, tx, typeArgs, t. optionals.match
     (λuc.
       let ah := first uc in
       let at := second uc in
-      case Type t {
-        forall ft = let v := ForallType/parameter ft in
+      let applyForall := λft.
+          let v := ForallType/parameter ft in
           let tbody := ForallType/body ft in
           applyTypeArgumentsToType
             cx
@@ -60,7 +60,9 @@ term applyTypeArgumentsToType = λcx, tx, typeArgs, t. optionals.match
             at
             (substInType
               TypeSubst{maps.singleton v ah}
-              tbody),
+              tbody) in
+      case Type t {
+        forall ft = applyForall ft,
         variable tname = eithers.either
             (λ_. left Error{
                 extraction = ExtractionError{
@@ -73,11 +75,7 @@ term applyTypeArgumentsToType = λcx, tx, typeArgs, t. optionals.match
               let schemaBody := deannotateType
                   (TypeScheme/body schemaType) in
               case Type schemaBody {
-                forall _ = applyTypeArgumentsToType
-                    cx
-                    tx
-                    typeArgs
-                    schemaBody,
+                forall ft2 = applyForall ft2,
                 _ = right t})
             (requireSchemaType
               cx
@@ -167,10 +165,12 @@ term checkSameType = λcx, tx, desc, types.
         unequalTypes = UnequalTypesError{
           types = types,
           description = desc}}}
-  in ifElse
+  in eithers.bind
     (typesAllEffectivelyEqual tx types)
-    (optionals.match (lists.head types) unequalErr (λt. right t))
-    unequalErr
+    (λallEqual. ifElse
+        allEqual
+        (optionals.match (lists.head types) unequalErr (λt. right t))
+        unequalErr)
 
 ## Sanity-check a type substitution arising from unification. Specifically, check that schema types have not been inappropriately unified with type variables inferred from terms. Paper: inference.tex, 'Checking the witness' (always-on invariant: a substitution may not bind a type name as if it were an inference variable).
 term checkTypeSubst = λcx, tx, subst.
@@ -184,24 +184,30 @@ term checkTypeSubst = λcx, tx, subst.
         union _ = true,
         wrap _ = true,
         _ = false} in
-  let badVars := sets.fromList
-      (lists.filter
-        (λv. optionals.match
-            (dereferenceSchemaType v (Graph/schemaTypes tx))
-            false
-            isNominal)
-        (sets.toList suspectVars)) in
-  let badPairs := lists.filter (λp. sets.member (first p) badVars) (maps.toList s) in
-  let printPair := λp. strings.concat2
-        (strings.concat2 (Name/ (first p)) " --> ")
-        (`type` (second p)) in
-  ifElse
-    (sets.isEmpty badVars)
-    (right subst)
-    (left Error{
-      checking = CheckingError{
-        incorrectUnification = IncorrectUnificationError{
-          substitution = subst}}})
+  eithers.bind
+    (eithers.mapList
+      (λv. eithers.map
+          (λmts. (v, optionals.match mts false isNominal))
+          (dereferenceSchemaType v (Graph/schemaTypes tx)))
+      (sets.toList suspectVars))
+    (λnominalFlags.
+      let badVars := sets.fromList
+          (lists.map
+            first
+            (lists.filter (λp. second p) nominalFlags)) in
+      let badPairs := lists.filter
+          (λp. sets.member (first p) badVars)
+          (maps.toList s) in
+      let printPair := λp. strings.concat2
+            (strings.concat2 (Name/ (first p)) " --> ")
+            (`type` (second p)) in
+      ifElse
+        (sets.isEmpty badVars)
+        (right subst)
+        (left Error{
+          checking = CheckingError{
+            incorrectUnification = IncorrectUnificationError{
+              substitution = subst}}}))
 
 ## Check if a type contains any type variable from the current scope
 term containsInScopeTypeVars = λtx, t.
@@ -231,11 +237,12 @@ term toFContext = λcx. maps.map typeSchemeToFType (Graph/boundTypes cx)
 ## Check whether two lists of types are effectively equal, disregarding type aliases
 term typeListsEffectivelyEqual = λtx, tlist1, tlist2. ifElse
     (equal (lists.length tlist1) (lists.length tlist2))
-    (lists.foldl
-      and
-      true
-      (lists.zipWith (typesEffectivelyEqual tx) tlist1 tlist2))
-    false
+    (eithers.map
+      (λbs. lists.foldl and true bs)
+      (eithers.mapList
+        (λp. typesEffectivelyEqual tx (first p) (second p))
+        (lists.zip tlist1 tlist2)))
+    (right false)
 
 ## Given a type context, reconstruct the type of a System F term. Paper: inference.tex, 'Checking the witness' -- the executable form of the System F typing judgment in the soundness theorem.
 term typeOf = λcx, tx, typeArgs, `term`.
@@ -278,14 +285,16 @@ term typeOfApplication = λcx, tx, typeArgs, app.
         forall ft = tryType cx0 (ForallType/body ft) targ,
         function ft = let dom := FunctionType/domain ft in
           let cod := FunctionType/codomain ft in
-          ifElse
+          eithers.bind
             (typesEffectivelyEqual tx dom targ)
-            (right (cod, cx0))
-            (left Error{
-              checking = CheckingError{
-                typeMismatch = TypeMismatchError{
-                  expectedType = dom,
-                  actualType = targ}}}),
+            (λdomEqual. ifElse
+                domEqual
+                (right (cod, cx0))
+                (left Error{
+                  checking = CheckingError{
+                    typeMismatch = TypeMismatchError{
+                      expectedType = dom,
+                      actualType = targ}}})),
         variable v = let nameResult := freshName cx0 in
           let freshN := first nameResult in
           let cx1 := second nameResult in
@@ -936,21 +945,24 @@ term typesAllEffectivelyEqual = λtx, tlist.
       tlist in
   ifElse
     anyContainsFreeVar
-    true
+    (right true)
     (ifElse
       (allEqual (lists.map (λt. normalizeTypeFreeVars t) tlist))
-      true
-      (allEqual
-        (lists.map
-          (λt. normalizeTypeFreeVars
-              (deannotateTypeRecursive (replaceTypedefs types t)))
-          tlist)))
+      (right true)
+      (eithers.map
+        (λreplaced. allEqual
+            (lists.map
+              (λt. normalizeTypeFreeVars (deannotateTypeRecursive t))
+              replaced))
+        (eithers.mapList (λt. replaceTypedefs types t) tlist)))
 
 ## Check whether two types are effectively equal, disregarding type aliases, forall quantifiers, and treating in-scope type variables as wildcards. Paper: inference.tex, 'Checking the witness' (effective equality, the type-level analogue of the referential-transparency equality of terms).
-term typesEffectivelyEqual = λtx, t1, t2. or
+term typesEffectivelyEqual = λtx, t1, t2. ifElse
     (containsInScopeTypeVars tx t1)
-    (or
+    (right true)
+    (ifElse
       (containsInScopeTypeVars tx t2)
+      (right true)
       (typesAllEffectivelyEqual
         tx
         [fullyStripAndNormalizeType t1, fullyStripAndNormalizeType t2]))

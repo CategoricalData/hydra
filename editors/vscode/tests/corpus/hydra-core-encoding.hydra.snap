@@ -223,7 +223,7 @@
 #     ^ source.hydra storage.type.function.lambda.hydra
 #      ^^^ source.hydra variable.parameter.hydra
 #         ^ source.hydra punctuation.separator.binder.hydra
->      let rawBody := encodeTypeNamed (Binding/name b) typ in
+>      let rawBody := encodeTypeNamed
 #^^^^^^ source.hydra
 #      ^^^ source.hydra keyword.control.hydra
 #         ^ source.hydra
@@ -232,16 +232,33 @@
 #                  ^^ source.hydra keyword.operator.assignment.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                    ^^ source.hydra
-#                                      ^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                             ^ source.hydra punctuation.definition.projection.hydra
-#                                              ^^^^ source.hydra variable.other.member.hydra
-#                                                  ^ source.hydra
-#                                                   ^ source.hydra variable.other.hydra
-#                                                    ^^ source.hydra
-#                                                      ^^^ source.hydra variable.other.hydra
-#                                                         ^ source.hydra
-#                                                          ^^ source.hydra keyword.control.hydra
+>          (Binding/name b)
+#^^^^^^^^^^^ source.hydra
+#           ^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                  ^ source.hydra punctuation.definition.projection.hydra
+#                   ^^^^ source.hydra variable.other.member.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra variable.other.hydra
+#                         ^^ source.hydra
+>          Type{variable = Binding/name b}
+#^^^^^^^^^^ source.hydra
+#          ^^^^ source.hydra entity.name.type.nominal.hydra
+#              ^ source.hydra punctuation.definition.fields.begin.hydra
+#               ^^^^^^^^ source.hydra variable.other.member.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra keyword.operator.equals.hydra
+#                         ^ source.hydra
+#                          ^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.projection.hydra
+#                                  ^^^^ source.hydra variable.other.member.hydra
+#                                      ^ source.hydra
+#                                       ^ source.hydra variable.other.hydra
+#                                        ^ source.hydra punctuation.definition.fields.end.hydra
+>          typ in
+#^^^^^^^^^^ source.hydra
+#          ^^^ source.hydra variable.other.hydra
+#             ^ source.hydra
+#              ^^ source.hydra keyword.control.hydra
 >      let description := strings.concat ["Encoder for ", Name/ (Binding/name b)] in
 #^^^^^^ source.hydra
 #      ^^^ source.hydra keyword.control.hydra
@@ -4817,7 +4834,7 @@
 >## Generate an encoder for a record type (unnamed — should not be called directly)
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term encodeRecordType = λrt. encodeRecordTypeNamed Name{"unknown"} rt
+>term encodeRecordType = λrt. encodeRecordTypeNamed Name{"unknown"} Type{variable = Name{"unknown"}} rt
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
@@ -4837,12 +4854,26 @@
 #                                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                  ^ source.hydra
-#                                                                   ^^ source.hydra variable.other.hydra
+#                                                                   ^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                       ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                                        ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                ^ source.hydra
+#                                                                                 ^ source.hydra keyword.operator.equals.hydra
+#                                                                                  ^ source.hydra
+#                                                                                   ^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                                       ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                         ^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                                 ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                  ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                   ^ source.hydra
+#                                                                                                    ^^ source.hydra variable.other.hydra
 >
->## Generate an encoder for a record type with the given element name
+>## Generate an encoder for a record type with the given element name and nominal input type
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term encodeRecordTypeNamed = λename, rt. Term{
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>term encodeRecordTypeNamed = λename, dom, rt. Term{
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
@@ -4853,11 +4884,14 @@
 #                              ^^^^^ source.hydra variable.parameter.hydra
 #                                   ^ source.hydra punctuation.separator.binder.hydra
 #                                    ^ source.hydra
-#                                     ^^ source.hydra variable.parameter.hydra
-#                                       ^ source.hydra punctuation.separator.binder.hydra
-#                                        ^ source.hydra
-#                                         ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                             ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                     ^^^ source.hydra variable.parameter.hydra
+#                                        ^ source.hydra punctuation.separator.binder.hydra
+#                                         ^ source.hydra
+#                                          ^^ source.hydra variable.parameter.hydra
+#                                            ^ source.hydra punctuation.separator.binder.hydra
+#                                             ^ source.hydra
+#                                              ^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                  ^ source.hydra punctuation.definition.fields.begin.hydra
 >    lambda = Lambda{
 #^^^^ source.hydra
 #    ^^^^^^ source.hydra variable.other.member.hydra
@@ -4879,7 +4913,7 @@
 #                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                           ^^ source.hydra
->      domain = given Type{variable = ename},
+>      domain = given dom,
 #^^^^^^ source.hydra
 #      ^^^^^^ source.hydra variable.other.member.hydra
 #            ^ source.hydra
@@ -4887,15 +4921,8 @@
 #              ^ source.hydra
 #               ^^^^^ source.hydra keyword.control.hydra
 #                    ^ source.hydra
-#                     ^^^^ source.hydra entity.name.type.nominal.hydra
-#                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                          ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra keyword.operator.equals.hydra
-#                                    ^ source.hydra
-#                                     ^^^^^ source.hydra variable.other.hydra
-#                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                           ^^ source.hydra
+#                     ^^^ source.hydra variable.other.hydra
+#                        ^^ source.hydra
 >      body = Term{
 #^^^^^^ source.hydra
 #      ^^^^ source.hydra variable.other.member.hydra
@@ -6152,10 +6179,10 @@
 #                                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                       ^^ source.hydra
 >
->## Generate an encoder term for a Type, with the element name for nominal types
+>## Generate an encoder term for a Type, with the element name and the nominal input type (the element name applied to the type parameters bound so far) for nominal types
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term encodeTypeNamed = λename, typ. case Type typ {
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>term encodeTypeNamed = λename, dom, typ. case Type typ {
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
@@ -6169,13 +6196,16 @@
 #                               ^^^ source.hydra variable.parameter.hydra
 #                                  ^ source.hydra punctuation.separator.binder.hydra
 #                                   ^ source.hydra
-#                                    ^^^^ source.hydra keyword.control.hydra
+#                                    ^^^ source.hydra variable.parameter.hydra
+#                                       ^ source.hydra punctuation.separator.binder.hydra
 #                                        ^ source.hydra
-#                                         ^^^^ source.hydra entity.name.type.hydra
+#                                         ^^^^ source.hydra keyword.control.hydra
 #                                             ^ source.hydra
-#                                              ^^^ source.hydra variable.other.hydra
-#                                                 ^^^ source.hydra
->    annotated at = encodeTypeNamed ename (AnnotatedType/body at),
+#                                              ^^^^ source.hydra entity.name.type.hydra
+#                                                  ^ source.hydra
+#                                                   ^^^ source.hydra variable.other.hydra
+#                                                      ^^^ source.hydra
+>    annotated at = encodeTypeNamed ename dom (AnnotatedType/body at),
 #^^^^ source.hydra
 #    ^^^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra
@@ -6186,13 +6216,15 @@
 #                   ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                  ^ source.hydra
 #                                   ^^^^^ source.hydra variable.other.hydra
-#                                        ^^ source.hydra
-#                                          ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                       ^ source.hydra punctuation.definition.projection.hydra
-#                                                        ^^^^ source.hydra variable.other.member.hydra
-#                                                            ^ source.hydra
-#                                                             ^^ source.hydra variable.other.hydra
-#                                                               ^^^ source.hydra
+#                                        ^ source.hydra
+#                                         ^^^ source.hydra variable.other.hydra
+#                                            ^^ source.hydra
+#                                              ^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                           ^ source.hydra punctuation.definition.projection.hydra
+#                                                            ^^^^ source.hydra variable.other.member.hydra
+#                                                                ^ source.hydra
+#                                                                 ^^ source.hydra variable.other.hydra
+#                                                                   ^^^ source.hydra
 >    application appType = Term{
 #^^^^ source.hydra
 #    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -6282,7 +6314,7 @@
 #                                              ^ source.hydra punctuation.definition.fields.end.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^^ source.hydra
->    effect elemType = encodeTypeNamed ename elemType,
+>    effect elemType = encodeTypeNamed ename dom elemType,
 #^^^^ source.hydra
 #    ^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra
@@ -6294,8 +6326,10 @@
 #                                     ^ source.hydra
 #                                      ^^^^^ source.hydra variable.other.hydra
 #                                           ^ source.hydra
-#                                            ^^^^^^^^ source.hydra variable.other.hydra
-#                                                    ^^ source.hydra
+#                                            ^^^ source.hydra variable.other.hydra
+#                                               ^ source.hydra
+#                                                ^^^^^^^^ source.hydra variable.other.hydra
+#                                                        ^^ source.hydra
 >    either et = encodeEitherType et,
 #^^^^ source.hydra
 #    ^^^^^^ source.hydra variable.other.member.hydra
@@ -6416,6 +6450,48 @@
 >            ename
 #^^^^^^^^^^^^ source.hydra
 #            ^^^^^ source.hydra variable.other.hydra
+>            Type{
+#^^^^^^^^^^^^ source.hydra
+#            ^^^^ source.hydra entity.name.type.nominal.hydra
+#                ^ source.hydra punctuation.definition.fields.begin.hydra
+>              application = ApplicationType{
+#^^^^^^^^^^^^^^ source.hydra
+#              ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                           ^ source.hydra punctuation.definition.fields.begin.hydra
+>                function = dom,
+#^^^^^^^^^^^^^^^^ source.hydra
+#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                        ^ source.hydra
+#                         ^ source.hydra keyword.operator.equals.hydra
+#                          ^ source.hydra
+#                           ^^^ source.hydra variable.other.hydra
+#                              ^^ source.hydra
+>                argument = Type{
+#^^^^^^^^^^^^^^^^ source.hydra
+#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                        ^ source.hydra
+#                         ^ source.hydra keyword.operator.equals.hydra
+#                          ^ source.hydra
+#                           ^^^^ source.hydra entity.name.type.nominal.hydra
+#                               ^ source.hydra punctuation.definition.fields.begin.hydra
+>                  variable = ForallType/parameter ft}}}
+#^^^^^^^^^^^^^^^^^^ source.hydra
+#                  ^^^^^^^^ source.hydra variable.other.member.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra keyword.operator.equals.hydra
+#                            ^ source.hydra
+#                             ^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                       ^ source.hydra punctuation.definition.projection.hydra
+#                                        ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                 ^ source.hydra
+#                                                  ^^ source.hydra variable.other.hydra
+#                                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                     ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 >            (ForallType/body ft)}},
 #^^^^^^^^^^^^ source.hydra
 #            ^ source.hydra
@@ -6541,7 +6617,7 @@
 #                            ^ source.hydra
 #                             ^^ source.hydra variable.other.hydra
 #                               ^^ source.hydra
->    record rt = encodeRecordTypeNamed ename rt,
+>    record rt = encodeRecordTypeNamed ename dom rt,
 #^^^^ source.hydra
 #    ^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra
@@ -6553,8 +6629,10 @@
 #                                     ^ source.hydra
 #                                      ^^^^^ source.hydra variable.other.hydra
 #                                           ^ source.hydra
-#                                            ^^ source.hydra variable.other.hydra
-#                                              ^^ source.hydra
+#                                            ^^^ source.hydra variable.other.hydra
+#                                               ^ source.hydra
+#                                                ^^ source.hydra variable.other.hydra
+#                                                  ^^ source.hydra
 >    set elemType = encodeSetType elemType,
 #^^^^ source.hydra
 #    ^^^ source.hydra variable.other.member.hydra
@@ -6581,7 +6659,7 @@
 #                                         ^ source.hydra
 #                                          ^^ source.hydra variable.other.hydra
 #                                            ^^ source.hydra
->    wrap wt = encodeWrappedTypeNamed ename wt,
+>    wrap wt = encodeWrappedTypeNamed ename dom wt,
 #^^^^ source.hydra
 #    ^^^^ source.hydra variable.other.member.hydra
 #        ^ source.hydra
@@ -6593,8 +6671,10 @@
 #                                    ^ source.hydra
 #                                     ^^^^^ source.hydra variable.other.hydra
 #                                          ^ source.hydra
-#                                           ^^ source.hydra variable.other.hydra
-#                                             ^^ source.hydra
+#                                           ^^^ source.hydra variable.other.hydra
+#                                              ^ source.hydra
+#                                               ^^ source.hydra variable.other.hydra
+#                                                 ^^ source.hydra
 >    unit _ = Term{
 #^^^^ source.hydra
 #    ^^^^ source.hydra variable.other.member.hydra
@@ -7025,7 +7105,7 @@
 >## Generate an encoder for a wrapped type (placeholder name)
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term encodeWrappedType = λwt. encodeWrappedTypeNamed Name{"unknown"} wt
+>term encodeWrappedType = λwt. encodeWrappedTypeNamed Name{"unknown"} Type{variable = Name{"unknown"}} wt
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
@@ -7045,12 +7125,26 @@
 #                                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                    ^ source.hydra
-#                                                                     ^^ source.hydra variable.other.hydra
+#                                                                     ^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                         ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                                          ^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                  ^ source.hydra
+#                                                                                   ^ source.hydra keyword.operator.equals.hydra
+#                                                                                    ^ source.hydra
+#                                                                                     ^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                                         ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                                                                          ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                                                                           ^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                    ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                                                     ^ source.hydra
+#                                                                                                      ^^ source.hydra variable.other.hydra
 >
->## Generate an encoder for a wrapped type with the given element name
+>## Generate an encoder for a wrapped type with the given element name and nominal input type
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term encodeWrappedTypeNamed = λename, wt. Term{
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>term encodeWrappedTypeNamed = λename, dom, wt. Term{
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
@@ -7061,11 +7155,14 @@
 #                               ^^^^^ source.hydra variable.parameter.hydra
 #                                    ^ source.hydra punctuation.separator.binder.hydra
 #                                     ^ source.hydra
-#                                      ^^ source.hydra variable.parameter.hydra
-#                                        ^ source.hydra punctuation.separator.binder.hydra
-#                                         ^ source.hydra
-#                                          ^^^^ source.hydra entity.name.type.nominal.hydra
-#                                              ^ source.hydra punctuation.definition.fields.begin.hydra
+#                                      ^^^ source.hydra variable.parameter.hydra
+#                                         ^ source.hydra punctuation.separator.binder.hydra
+#                                          ^ source.hydra
+#                                           ^^ source.hydra variable.parameter.hydra
+#                                             ^ source.hydra punctuation.separator.binder.hydra
+#                                              ^ source.hydra
+#                                               ^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                   ^ source.hydra punctuation.definition.fields.begin.hydra
 >    lambda = Lambda{
 #^^^^ source.hydra
 #    ^^^^^^ source.hydra variable.other.member.hydra
@@ -7087,7 +7184,7 @@
 #                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                          ^ source.hydra punctuation.definition.fields.end.hydra
 #                           ^^ source.hydra
->      domain = given Type{variable = ename},
+>      domain = given dom,
 #^^^^^^ source.hydra
 #      ^^^^^^ source.hydra variable.other.member.hydra
 #            ^ source.hydra
@@ -7095,15 +7192,8 @@
 #              ^ source.hydra
 #               ^^^^^ source.hydra keyword.control.hydra
 #                    ^ source.hydra
-#                     ^^^^ source.hydra entity.name.type.nominal.hydra
-#                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                          ^^^^^^^^ source.hydra variable.other.member.hydra
-#                                  ^ source.hydra
-#                                   ^ source.hydra keyword.operator.equals.hydra
-#                                    ^ source.hydra
-#                                     ^^^^^ source.hydra variable.other.hydra
-#                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                           ^^ source.hydra
+#                     ^^^ source.hydra variable.other.hydra
+#                        ^^ source.hydra
 >      body = Term{
 #^^^^^^ source.hydra
 #      ^^^^ source.hydra variable.other.member.hydra

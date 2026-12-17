@@ -4315,47 +4315,6 @@
 #                                                            ^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                                         ^^^^ source.hydra
 #                                                                             ^^ source.hydra keyword.control.hydra
->  let withDescDoc := optionals.match
-#^^ source.hydra
-#  ^^^ source.hydra keyword.control.hydra
-#     ^ source.hydra
-#      ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                 ^ source.hydra
-#                  ^^ source.hydra keyword.operator.assignment.hydra
-#                    ^ source.hydra
-#                     ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->      mdesc
-#^^^^^^ source.hydra
-#      ^^^^^ source.hydra variable.other.hydra
->      declStr
-#^^^^^^ source.hydra
-#      ^^^^^^^ source.hydra variable.other.hydra
->      (λd. strings.concat
-#^^^^^^^ source.hydra
-#       ^ source.hydra storage.type.function.lambda.hydra
-#        ^ source.hydra variable.parameter.hydra
-#         ^ source.hydra punctuation.separator.binder.hydra
-#          ^ source.hydra
-#           ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->          [strings.join "\n" (docCommentLinesOf d), "\n", declStr]) in
-#^^^^^^^^^^^ source.hydra
-#           ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                       ^ source.hydra
-#                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                         ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                            ^^ source.hydra
-#                              ^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                               ^ source.hydra
-#                                                ^ source.hydra variable.other.hydra
-#                                                 ^^^ source.hydra
-#                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                     ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                        ^^ source.hydra
-#                                                          ^^^^^^^ source.hydra variable.other.hydra
-#                                                                 ^^^ source.hydra
-#                                                                    ^^ source.hydra keyword.control.hydra
 >  (λwddDesc, wddMeta, wddDecl.
 #^^^ source.hydra
 #   ^ source.hydra storage.type.function.lambda.hydra
@@ -4979,47 +4938,6 @@
 #                                                                                                                ^^^^^^^ source.hydra variable.other.hydra
 #                                                                                                                       ^^^^^ source.hydra
 #                                                                                                                            ^^ source.hydra keyword.control.hydra
->  let withDescDoc := optionals.match
-#^^ source.hydra
-#  ^^^ source.hydra keyword.control.hydra
-#     ^ source.hydra
-#      ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                 ^ source.hydra
-#                  ^^ source.hydra keyword.operator.assignment.hydra
-#                    ^ source.hydra
-#                     ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->      mdesc
-#^^^^^^ source.hydra
-#      ^^^^^ source.hydra variable.other.hydra
->      declStr
-#^^^^^^ source.hydra
-#      ^^^^^^^ source.hydra variable.other.hydra
->      (λd. strings.concat
-#^^^^^^^ source.hydra
-#       ^ source.hydra storage.type.function.lambda.hydra
-#        ^ source.hydra variable.parameter.hydra
-#         ^ source.hydra punctuation.separator.binder.hydra
-#          ^ source.hydra
-#           ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->          [strings.join "\n" (docCommentLinesOf d), "\n", declStr]) in
-#^^^^^^^^^^^ source.hydra
-#           ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                       ^ source.hydra
-#                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                         ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                           ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                            ^^ source.hydra
-#                              ^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                               ^ source.hydra
-#                                                ^ source.hydra variable.other.hydra
-#                                                 ^^^ source.hydra
-#                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                                                     ^^ source.hydra string.quoted.double.hydra constant.character.escape.hydra
-#                                                       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                                                        ^^ source.hydra
-#                                                          ^^^^^^^ source.hydra variable.other.hydra
-#                                                                 ^^^ source.hydra
-#                                                                    ^^ source.hydra keyword.control.hydra
 >  (λwddDesc, wddMeta, wddDecl.
 #^^^ source.hydra
 #   ^ source.hydra storage.type.function.lambda.hydra

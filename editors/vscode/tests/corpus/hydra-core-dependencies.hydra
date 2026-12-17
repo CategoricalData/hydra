@@ -107,20 +107,30 @@ term flattenLetTerms = λ`term`.
         _ = rewritten} in
   rewriteTerm flatten `term`
 
-## Inline all type variables in a type using the provided schema (Either version). Note: this function is only appropriate for nonrecursive type definitions
+## Inline all type variables in a type using the provided schema (Either version). Note: this function is only appropriate for nonrecursive type definitions; a cycle of type references is an error
 term inlineType = λschema, typ.
-  let f := λrecurse, typ.
-      let afterRecurse := λtr. case Type tr {
-            variable v = match
-                (maps.lookup v schema)
-                (left Error{
-                  other = OtherError{strings.concat2
-                    "No such type in schema: "
-                    (Name/ v)}})
-                (inlineType schema),
-            _ = right tr}
-      in eithers.bind (recurse typ) (λtr. afterRecurse tr)
-  in rewriteTypeM f typ
+  let go := λvisited, t0.
+      let f := λrecurse, typ.
+          let afterRecurse := λtr. case Type tr {
+                variable v = ifElse
+                    (sets.member v visited)
+                    (left Error{
+                      other = OtherError{strings.concat2
+                        "cyclic type reference through "
+                        (Name/ v)}})
+                    (match
+                      (maps.lookup v schema)
+                      (left Error{
+                        other = OtherError{strings.concat2
+                          "No such type in schema: "
+                          (Name/ v)}})
+                      (go (sets.insert v visited))),
+                _ = right tr}
+          in eithers.bind
+            (recurse typ)
+            (λtr. afterRecurse tr)
+      in rewriteTypeM f t0
+  in go sets.empty typ
 
 ## Check whether a term is a lambda, possibly nested within let and/or annotation terms
 term isLambda = λ`term`. case Term (deannotateTerm `term`) {lambda _ = true, let lt = isLambda (Let/body lt), _ = false}
@@ -185,33 +195,43 @@ term pruneLet = λl.
   let prunedBindings := lists.filter (λb. sets.member (Binding/name b) reachable) (Let/bindings l) in
   Let{bindings = prunedBindings, body = Let/body l}
 
-## Replace all occurrences of simple typedefs (type aliases) with the aliased types, recursively
+## Replace all occurrences of simple typedefs (type aliases) with the aliased types, recursively; a cycle of aliases is an error
 term replaceTypedefs = λtypes, typ0.
-  let rewrite := λrecurse, typ. case Type typ {
-        annotated at = Type{
-          annotated = AnnotatedType{
-            body = rewrite recurse (AnnotatedType/body at),
-            annotation = AnnotatedType/annotation at}},
-        record _ = typ,
-        union _ = typ,
-        variable v = let forMono := λt. case Type t {
-                record _ = typ,
-                union _ = typ,
-                wrap _ = typ,
-                _ = rewrite recurse t} in
-          let forTypeScheme := λts.
-              let t := TypeScheme/body ts
-              in ifElse
-                (lists.isEmpty (TypeScheme/variables ts))
-                (forMono t)
-                typ in
-          match
-            (maps.lookup v types)
-            typ
-            (λts. forTypeScheme ts),
-        wrap _ = typ,
-        _ = recurse typ}
-  in rewriteType rewrite typ0
+  let go := λvisited, t0.
+      let rewrite := λrecurse, typ. case Type typ {
+            annotated at = eithers.bind
+                (rewrite recurse (AnnotatedType/body at))
+                (λbody. right Type{
+                    annotated = AnnotatedType{
+                      body = body,
+                      annotation = AnnotatedType/annotation at}}),
+            record _ = right typ,
+            union _ = right typ,
+            variable v = let forMono := λt. case Type t {
+                    record _ = right typ,
+                    union _ = right typ,
+                    wrap _ = right typ,
+                    _ = ifElse
+                        (sets.member v visited)
+                        (left Error{
+                          other = OtherError{strings.concat2
+                            "cyclic type alias through "
+                            (Name/ v)}})
+                        (go (sets.insert v visited) t)} in
+              let forTypeScheme := λts.
+                  let t := TypeScheme/body ts
+                  in ifElse
+                    (lists.isEmpty (TypeScheme/variables ts))
+                    (forMono t)
+                    (right typ) in
+              match
+                (maps.lookup v types)
+                (right typ)
+                (λts. forTypeScheme ts),
+            wrap _ = right typ,
+            _ = recurse typ}
+      in rewriteTypeM rewrite t0
+  in go sets.empty typ0
 
 ## Simplify terms by applying beta reduction where possible
 term simplifyTerm = λ`term`.

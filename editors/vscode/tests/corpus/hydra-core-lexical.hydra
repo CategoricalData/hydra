@@ -78,33 +78,48 @@ term chooseUniqueName = λreserved, name.
         candidate
   in tryName 1:int32
 
-## Resolve a schema type through a chain of zero or more typedefs
+## Resolve a schema type through a chain of zero or more typedefs, failing if the typedefs form a cycle
 term dereferenceSchemaType = λname, types.
-  let forType := λt. case Type t {
-        annotated at = forType (AnnotatedType/body at),
-        forall ft = optionals.map
-            (λts. TypeScheme{
-                variables = lists.cons
-                    (ForallType/parameter ft)
-                    (TypeScheme/variables ts),
-                body = TypeScheme/body ts,
-                constraints = TypeScheme/constraints ts})
-            (forType (ForallType/body ft)),
-        variable v = dereferenceSchemaType v types,
-        _ = given TypeScheme{
-            variables = [],
-            body = t,
-            constraints = maps.empty}}
-  in optionals.bind
-    (maps.lookup name types)
-    (λts. optionals.map
-        (λts2. TypeScheme{
-            variables = lists.concat2
-                (TypeScheme/variables ts)
-                (TypeScheme/variables ts2),
-            body = TypeScheme/body ts2,
-            constraints = TypeScheme/constraints ts2})
-        (forType (TypeScheme/body ts)))
+  let go := λvisited, n. ifElse
+        (sets.member n visited)
+        (left Error{
+          resolution = ResolutionError{
+            other = OtherResolutionError{strings.concat2
+              "cyclic reference through "
+              (Name/ n)}}})
+        (optionals.match
+          (maps.lookup n types)
+          (right none)
+          (λts.
+            let `visited'` := sets.insert n visited in
+            let forType := λt. case Type t {
+                  annotated at = forType (AnnotatedType/body at),
+                  forall ft = eithers.map
+                      (λmts. optionals.map
+                          (λts1. TypeScheme{
+                              variables = lists.cons
+                                  (ForallType/parameter ft)
+                                  (TypeScheme/variables ts1),
+                              body = TypeScheme/body ts1,
+                              constraints = TypeScheme/constraints ts1})
+                          mts)
+                      (forType (ForallType/body ft)),
+                  variable v = go `visited'` v,
+                  _ = right (given TypeScheme{
+                      variables = [],
+                      body = t,
+                      constraints = maps.empty})} in
+            eithers.map
+              (λmts2. optionals.map
+                  (λts2. TypeScheme{
+                      variables = lists.concat2
+                          (TypeScheme/variables ts)
+                          (TypeScheme/variables ts2),
+                      body = TypeScheme/body ts2,
+                      constraints = TypeScheme/constraints ts2})
+                  mts2)
+              (forType (TypeScheme/body ts))))
+  in go sets.empty name
 
 ## Look up a binding by name in a graph, returning Either an error or the binding
 term dereferenceVariable = λgraph, name. optionals.match
@@ -217,42 +232,53 @@ term matchRecord = λgraph, decode, `term`.
             expected = "record",
             actual = model.term `term`}}}}
 
-## Match a term against a union type, dispatching on the injected variant to the appropriate decoder. Variable terms are dereferenced through the graph before matching.
+## Match a term against a union type, dispatching on the injected variant to the appropriate decoder. Variable terms are dereferenced through the graph before matching; a cycle of variable references is an error.
 term matchUnion = λgraph, tname, pairs, `term`.
-  let stripped := deannotateAndDetypeTerm `term` in
   let mapping := maps.fromList pairs in
-  case Term stripped {
-    variable name = eithers.bind
-        (requireBinding graph name)
-        (λel. matchUnion graph tname pairs (Binding/term el)),
-    inject injection = let exp := let fname := Field/name (Injection/field injection) in
-        let val := Field/term (Injection/field injection) in
-        optionals.match
-          (maps.lookup fname mapping)
-          (left Error{
+  let go := λvisited, t.
+      let stripped := deannotateAndDetypeTerm t
+      in case Term stripped {
+        variable name = ifElse
+            (sets.member name visited)
+            (left Error{
+              resolution = ResolutionError{
+                other = OtherResolutionError{strings.concat2
+                  "cyclic reference through "
+                  (Name/ name)}}})
+            (eithers.bind
+              (requireBinding graph name)
+              (λel. go
+                  (sets.insert name visited)
+                  (Binding/term el))),
+        inject injection = let exp := let fname := Field/name (Injection/field injection) in
+            let val := Field/term (Injection/field injection) in
+            optionals.match
+              (maps.lookup fname mapping)
+              (left Error{
+                resolution = ResolutionError{
+                  noMatchingField = NoMatchingFieldError{
+                    fieldName = fname}}})
+              (λf. f val)
+          in ifElse
+            (equal
+              (Name/ (Injection/typeName injection))
+              (Name/ tname))
+            exp
+            (left Error{
+              resolution = ResolutionError{
+                unexpectedShape = UnexpectedShapeError{
+                  expected = strings.concat2
+                      "injection for type "
+                      (Name/ tname),
+                  actual = model.term t}}}),
+        _ = left Error{
             resolution = ResolutionError{
-              noMatchingField = NoMatchingFieldError{
-                fieldName = fname}}})
-          (λf. f val)
-      in ifElse
-        (equal
-          (Name/ (Injection/typeName injection))
-          (Name/ tname))
-        exp
-        (left Error{
-          resolution = ResolutionError{
-            unexpectedShape = UnexpectedShapeError{
-              expected = strings.concat2
-                  "injection for type "
-                  (Name/ tname),
-              actual = model.term `term`}}}),
-    _ = left Error{
-        resolution = ResolutionError{
-          unexpectedShape = UnexpectedShapeError{
-            expected = strings.concat2
-                "injection for type "
-                (Name/ tname),
-            actual = model.term stripped}}}}
+              unexpectedShape = UnexpectedShapeError{
+                expected = strings.concat2
+                    "injection for type "
+                    (Name/ tname),
+                actual = model.term stripped}}}} in
+  go sets.empty `term`
 
 ## Build a (fieldName, decoder) pair for a unit-valued union variant: the decoder ignores its argument and returns a fixed value
 term matchUnitField = λfname, x. (fname, λignored. right x)
@@ -301,41 +327,71 @@ term requirePrimitiveType = λtx, name.
           name = name}}})
     (λts. right ts)
 
-## Resolve a name to a term in the graph, following variable references, and fail if the name is not bound
-term requireTerm = λgraph, name. optionals.match
+## Resolve a name to a term in the graph, following variable references, and fail if the name is not bound or the references form a cycle
+term requireTerm = λgraph, name. eithers.bind
     (resolveTerm graph name)
-    (left Error{
-      resolution = ResolutionError{
-        noSuchBinding = NoSuchBindingError{
-          name = name}}})
-    (λx. right x)
+    (λmt. optionals.match
+        mt
+        (left Error{
+          resolution = ResolutionError{
+            noSuchBinding = NoSuchBindingError{
+              name = name}}})
+        (λx. right x))
 
 ## TODO: distinguish between lambda-bound and let-bound variables
 term resolveTerm = λgraph, name.
-  let recurse := λ`term`.
-      let stripped := deannotateTerm `term`
-      in case Term stripped {
-        variable `name'` = resolveTerm graph `name'`,
-        _ = given `term`}
-  in optionals.match (lookupTerm graph name) none recurse
+  let go := λvisited, n. ifElse
+        (sets.member n visited)
+        (left Error{
+          resolution = ResolutionError{
+            other = OtherResolutionError{strings.concat2
+              "cyclic reference through "
+              (Name/ n)}}})
+        (optionals.match
+          (lookupTerm graph n)
+          (right none)
+          (λ`term`.
+            let stripped := deannotateTerm `term`
+            in case Term stripped {
+              variable `name'` = go (sets.insert n visited) `name'`,
+              _ = right (given `term`)}))
+  in go sets.empty name
 
-## Strip annotations and type lambdas/applications from a term, then follow variable references through the graph until a non-variable term is reached
+## Strip annotations and type lambdas/applications from a term, then follow variable references through the graph until a non-variable term is reached; a cycle of variable references is an error
 term stripAndDereferenceTerm = λgraph, `term`.
-  let stripped := deannotateAndDetypeTerm `term`
-  in case Term stripped {
-    variable v = eithers.bind
-        (requireTerm graph v)
-        (λt. stripAndDereferenceTerm graph t),
-    _ = right stripped}
+  let go := λvisited, t.
+      let stripped := deannotateAndDetypeTerm t
+      in case Term stripped {
+        variable v = ifElse
+            (sets.member v visited)
+            (left Error{
+              resolution = ResolutionError{
+                other = OtherResolutionError{strings.concat2
+                  "cyclic reference through "
+                  (Name/ v)}}})
+            (eithers.bind
+              (requireTerm graph v)
+              (λ`t'`. go (sets.insert v visited) `t'`)),
+        _ = right stripped}
+  in go sets.empty `term`
 
-## Strip annotations and dereference variables, returning Either an error or the resolved term
+## Strip annotations and dereference variables, returning Either an error or the resolved term; a cycle of variable references is an error
 term stripAndDereferenceTermEither = λgraph, `term`.
-  let stripped := deannotateAndDetypeTerm `term`
-  in case Term stripped {
-    variable v = eithers.either
-        (λ`left_`. left `left_`)
-        (λbinding. stripAndDereferenceTermEither
-            graph
-            (Binding/term binding))
-        (dereferenceVariable graph v),
-    _ = right stripped}
+  let go := λvisited, t.
+      let stripped := deannotateAndDetypeTerm t
+      in case Term stripped {
+        variable v = ifElse
+            (sets.member v visited)
+            (left Error{
+              resolution = ResolutionError{
+                other = OtherResolutionError{strings.concat2
+                  "cyclic reference through "
+                  (Name/ v)}}})
+            (eithers.either
+              (λ`left_`. left `left_`)
+              (λbinding. go
+                  (sets.insert v visited)
+                  (Binding/term binding))
+              (dereferenceVariable graph v)),
+        _ = right stripped}
+  in go sets.empty `term`

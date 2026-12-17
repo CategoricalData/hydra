@@ -24,7 +24,9 @@ term allTests =
             name = "variable wrt itself",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{variable = Name{"x"}}),
@@ -39,7 +41,9 @@ term allTests =
             name = "variable wrt different variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{variable = Name{"y"}}),
@@ -54,7 +58,9 @@ term allTests =
             name = "float64 literal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{
@@ -72,7 +78,9 @@ term allTests =
             name = "zero literal",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{
@@ -90,7 +98,9 @@ term allTests =
             name = "identity function",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateFunction
                         Term{
                           lambda = Lambda{
@@ -111,7 +121,9 @@ term allTests =
             name = "constant function",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateFunction
                         Term{
                           lambda = Lambda{
@@ -131,10 +143,23 @@ term allTests =
             tags = [],
             provisions = []},
           TestCaseWithMetadata{
+            name = "function derivative of a non-function",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
+                      (differentiateFunction Term{literal = Literal{float = FloatValue{float64 = 5.0:float64}}}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
             name = "lambda binding different variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{
@@ -156,7 +181,9 @@ term allTests =
             name = "lambda shadowing differentiation variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{
@@ -182,7 +209,9 @@ term allTests =
             name = "sin of variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{
@@ -214,7 +243,9 @@ term allTests =
             name = "exp of variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{
@@ -246,7 +277,9 @@ term allTests =
             name = "sin of different variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{
@@ -282,7 +315,9 @@ term allTests =
             name = "add variable to itself",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{
@@ -316,7 +351,9 @@ term allTests =
             name = "multiply variable by itself",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{
@@ -366,7 +403,9 @@ term allTests =
             name = "subtract constant from variable",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{
@@ -403,10 +442,68 @@ term allTests =
         subgroups = [],
         cases = [
           TestCaseWithMetadata{
+            name = "application of an unknown variable",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
+                      (differentiateTerm Name{"x"} Term{application = Application{function = Term{variable = Name{"g"}}, argument = Term{variable = Name{"x"}}}}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "application of an unknown binary primitive",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
+                      (differentiateTerm Name{"x"} Term{application = Application{function = Term{application = Application{function = Term{variable = Name{"g"}}, argument = Term{variable = Name{"x"}}}}, argument = Term{variable = Name{"x"}}}}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "application of an unknown curried head",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
+                      (differentiateTerm Name{"x"} Term{application = Application{function = Term{application = Application{function = Term{lambda = Lambda{parameter = Name{"y"}, body = Term{variable = Name{"y"}}}}, argument = Term{variable = Name{"x"}}}}, argument = Term{variable = Name{"x"}}}}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "error inside a list element",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
+                      (differentiateTerm Name{"x"} Term{list = [Term{variable = Name{"x"}}, Term{application = Application{function = Term{variable = Name{"g"}}, argument = Term{variable = Name{"x"}}}}]}),
+                expected = λ_. "error"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "application of a lambda",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
+                      (differentiateTerm Name{"x"} Term{application = Application{function = Term{lambda = Lambda{parameter = Name{"y"}, body = Term{variable = Name{"y"}}}}, argument = Term{variable = Name{"x"}}}}),
+                expected = λ_. `term`
+                      Term{application = Application{function = Term{application = Application{function = Term{variable = Name{"hydra.core.lib.math.mulFloat64"}}, argument = Term{application = Application{function = Term{lambda = Lambda{parameter = Name{"y"}, body = Term{literal = Literal{float = FloatValue{float64 = 1.0:float64}}}}}, argument = Term{variable = Name{"x"}}}}}}, argument = Term{literal = Literal{float = FloatValue{float64 = 1.0:float64}}}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
             name = "nested sin(cos(x))",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{
@@ -473,7 +570,9 @@ term allTests =
             name = "list of terms",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{
@@ -489,7 +588,9 @@ term allTests =
             name = "pair of terms",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm
                         Name{"x"}
                         Term{
@@ -505,7 +606,9 @@ term allTests =
             name = "unit term",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (differentiateTerm Name{"x"} Term{`unit`}),
                 expected = λ_. `term`
                       Term{
@@ -545,10 +648,13 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 3.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
-                                    variable = Name{"x"}})}}),
+                                    variable = Name{"x"}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -583,12 +689,15 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 3.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     literal = Literal{
                                       float = FloatValue{
-                                        float64 = 42.0:float64}}})}}),
+                                        float64 = 42.0:float64}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -623,7 +732,10 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 3.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
@@ -634,7 +746,7 @@ term allTests =
                                           argument = Term{
                                             variable = Name{"x"}}}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -669,7 +781,10 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 3.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
@@ -680,7 +795,7 @@ term allTests =
                                           argument = Term{
                                             variable = Name{"x"}}}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -715,7 +830,10 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 5.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
@@ -726,7 +844,7 @@ term allTests =
                                           argument = Term{
                                             variable = Name{"x"}}}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -761,7 +879,10 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 7.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
@@ -774,7 +895,7 @@ term allTests =
                                       argument = Term{
                                         literal = Literal{
                                           float = FloatValue{
-                                            float64 = 5.0:float64}}}}})}}),
+                                            float64 = 5.0:float64}}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -809,14 +930,17 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 0.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.sin"}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -851,14 +975,17 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 1.5707963267948966:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.sin"}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -893,14 +1020,17 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 1.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.cos"}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -935,14 +1065,17 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 3.141592653589793:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.cos"}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -977,14 +1110,17 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 0.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.exp"}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1019,14 +1155,17 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 1.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.exp"}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1061,14 +1200,17 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 1.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.log"}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1103,14 +1245,17 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 2.718281828459045:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.log"}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1145,14 +1290,17 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 4.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.sqrt"}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1187,7 +1335,10 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 2.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
@@ -1200,7 +1351,7 @@ term allTests =
                                       argument = Term{
                                         literal = Literal{
                                           float = FloatValue{
-                                            float64 = 3.0:float64}}}}})}}),
+                                            float64 = 3.0:float64}}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1235,7 +1386,10 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 0.5:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
@@ -1246,7 +1400,7 @@ term allTests =
                                           function = Term{
                                             variable = Name{"hydra.core.lib.math.cos"}},
                                           argument = Term{
-                                            variable = Name{"x"}}}}}})}}),
+                                            variable = Name{"x"}}}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1281,7 +1435,10 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 1.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
@@ -1292,7 +1449,7 @@ term allTests =
                                           function = Term{
                                             variable = Name{"hydra.core.lib.math.cos"}},
                                           argument = Term{
-                                            variable = Name{"x"}}}}}})}}),
+                                            variable = Name{"x"}}}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1327,7 +1484,10 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 0.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
@@ -1338,7 +1498,7 @@ term allTests =
                                           function = Term{
                                             variable = Name{"hydra.core.lib.math.sin"}},
                                           argument = Term{
-                                            variable = Name{"x"}}}}}})}}),
+                                            variable = Name{"x"}}}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1373,7 +1533,10 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 3.141592653589793:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
@@ -1388,7 +1551,7 @@ term allTests =
                                           function = Term{
                                             variable = Name{"hydra.core.lib.math.sin"}},
                                           argument = Term{
-                                            variable = Name{"x"}}}}}})}}),
+                                            variable = Name{"x"}}}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1427,7 +1590,10 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 2.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
@@ -1438,7 +1604,7 @@ term allTests =
                                           argument = Term{
                                             variable = Name{"x"}}}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1473,14 +1639,17 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 1.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.sin"}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1515,14 +1684,17 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 0.5:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.exp"}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1557,7 +1729,10 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 1.5:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
@@ -1570,7 +1745,7 @@ term allTests =
                                       argument = Term{
                                         literal = Literal{
                                           float = FloatValue{
-                                            float64 = 3.0:float64}}}}})}}),
+                                            float64 = 3.0:float64}}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1605,14 +1780,17 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 2.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.log"}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1647,14 +1825,17 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 1.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
                                       function = Term{
                                         variable = Name{"hydra.core.lib.math.cos"}},
                                       argument = Term{
-                                        variable = Name{"x"}}}})}}),
+                                        variable = Name{"x"}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1689,7 +1870,10 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 1.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
@@ -1700,7 +1884,7 @@ term allTests =
                                           function = Term{
                                             variable = Name{"hydra.core.lib.math.cos"}},
                                           argument = Term{
-                                            variable = Name{"x"}}}}}})}}),
+                                            variable = Name{"x"}}}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1735,7 +1919,10 @@ term allTests =
                                   literal = Literal{
                                     float = FloatValue{
                                       float64 = 2.0:float64}}}
-                                (differentiateTerm
+                                (eithers.either
+                                  (λe. Term{literal = Literal{string = "differentiation failed"}})
+                                  (λt. t)
+                                  (differentiateTerm
                                   Name{"x"}
                                   Term{
                                     application = Application{
@@ -1750,7 +1937,7 @@ term allTests =
                                           function = Term{
                                             variable = Name{"hydra.core.lib.math.sin"}},
                                           argument = Term{
-                                            variable = Name{"x"}}}}}})}}),
+                                            variable = Name{"x"}}}}}}))}}),
                 expected = λ_. `term`
                       Term{
                         literal = Literal{
@@ -1766,7 +1953,9 @@ term allTests =
             name = "add two variables",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (gradient
                         Name{"Gradient"}
                         [Name{"x"}, Name{"y"}]
@@ -1823,7 +2012,9 @@ term allTests =
             name = "product of two variables",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (gradient
                         Name{"Gradient"}
                         [Name{"x"}, Name{"y"}]
@@ -1912,7 +2103,9 @@ term allTests =
             name = "single variable partial",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (gradient
                         Name{"Gradient"}
                         [Name{"x"}, Name{"y"}]
@@ -1930,7 +2123,9 @@ term allTests =
             name = "constant",
             case = TestCase{
               universal = UniversalTestCase{
-                actual = λ_. `term`
+                actual = λ_. eithers.either
+                      (λe. "error")
+                      (λt. `term` t)
                       (gradient
                         Name{"Gradient"}
                         [Name{"x"}, Name{"y"}]
