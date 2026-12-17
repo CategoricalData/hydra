@@ -12,7 +12,7 @@ module Main where
 import Hydra.Generation (writeTestModulesJson)
 import Hydra.PackageRouting (defaultDistJsonRoot, buildRoutingMap, namespaceToPackageMaybeIn)
 import Hydra.Sources.All (mainModules)
-import Hydra.Sources.Ext (extRoutingInput, hydraBuildModules, hydraBuildTestModules, hydraPgModules, hydraPgTestModules, hydraRocqModules, hydraRdfModules)
+import Hydra.Sources.Ext (extRoutingInput, hydraBuildModules, hydraBuildTestModules, hydraPgModules, hydraPgTestModules, hydraRocqModules, hydraRdfModules, hydraLspModules, hydraGoModules, hydraRustModules, hydraWasmModules)
 import Hydra.Sources.Test.All (testModules)
 import Hydra.TextualSources (substituteTextualSources)
 import System.Environment (getArgs)
@@ -37,6 +37,7 @@ main = do
   -- purely so that validation can find them; it contributes nothing to allTestModulesDsl.
   let allMainModulesDsl = mainModules ++ hydraBuildModules ++ hydraPgModules ++ hydraRocqModules
                           ++ hydraRdfModules
+                          ++ hydraLspModules ++ hydraGoModules ++ hydraRustModules ++ hydraWasmModules
       allTestModulesDsl = testModules ++ hydraBuildTestModules ++ hydraPgTestModules
 
   -- #837: modules a package declares in package.json "textualSources" (kernel main AND test modules) are
