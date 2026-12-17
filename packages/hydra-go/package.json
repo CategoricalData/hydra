@@ -4,6 +4,7 @@
   "description": "Go support for Hydra",
   "sourceLanguage": "haskell",
   "dependencies": ["hydra-kernel"],
+  "textualSources": "all",
   "publishable": false,
   "modules": {"list": {"main": ["hydra.go.language", "hydra.go.syntax"], "test": []}},
   "generation": {"dsl": {"select": "types"}}

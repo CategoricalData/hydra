@@ -1,0 +1,171 @@
+# hydra-syntax: 2
+## Language constraints and reserved words for Go 1.22+
+module hydra.go.language
+
+import hydra.core.coders
+import hydra.core.file
+import hydra.core.lib.lists
+import hydra.core.lib.sets
+import hydra.core.model
+import hydra.core.util
+import hydra.core.variants
+
+## Language constraints for Go 1.22+
+term goLanguage = let literalVariants := fromList
+    [
+      LiteralVariant{`binary`},
+      LiteralVariant{`boolean`},
+      LiteralVariant{float},
+      LiteralVariant{integer},
+      LiteralVariant{`string`}], floatTypes := fromList [FloatType{`float32`}, FloatType{`float64`}], integerTypes := fromList
+    [
+      IntegerType{`bigint`},
+      IntegerType{`int8`},
+      IntegerType{`int16`},
+      IntegerType{`int32`},
+      IntegerType{`int64`},
+      IntegerType{`uint8`},
+      IntegerType{`uint16`},
+      IntegerType{`uint32`},
+      IntegerType{`uint64`}], termVariants := fromList
+    [
+      TermVariant{annotated},
+      TermVariant{application},
+      TermVariant{`either`},
+      TermVariant{`cases`},
+      TermVariant{lambda},
+      TermVariant{`project`},
+      TermVariant{`unwrap`},
+      TermVariant{`let`},
+      TermVariant{`list`},
+      TermVariant{literal},
+      TermVariant{`map`},
+      TermVariant{`optional`},
+      TermVariant{pair},
+      TermVariant{`record`},
+      TermVariant{`set`},
+      TermVariant{typeApplication},
+      TermVariant{typeLambda},
+      TermVariant{`inject`},
+      TermVariant{`unit`},
+      TermVariant{variable},
+      TermVariant{`wrap`}], typeVariants := fromList
+    [
+      TypeVariant{annotated},
+      TypeVariant{application},
+      TypeVariant{`either`},
+      TypeVariant{function},
+      TypeVariant{`forall`},
+      TypeVariant{`list`},
+      TypeVariant{literal},
+      TypeVariant{`map`},
+      TypeVariant{`optional`},
+      TypeVariant{pair},
+      TypeVariant{`record`},
+      TypeVariant{`set`},
+      TypeVariant{`union`},
+      TypeVariant{`unit`},
+      TypeVariant{variable},
+      TypeVariant{`void`},
+      TypeVariant{`wrap`}], typePredicate := λ_. true
+in Language{
+  name = LanguageName{"hydra.go"},
+  constraints = LanguageConstraints{
+    literalVariants = literalVariants,
+    floatTypes = floatTypes,
+    integerTypes = integerTypes,
+    termVariants = termVariants,
+    typeVariants = typeVariants,
+    types = typePredicate},
+  supportedFeatures = fromList
+      [
+        LanguageFeature{partialApplication},
+        LanguageFeature{nestedCaseStatements},
+        LanguageFeature{nestedPolymorphicLetBindings}],
+  caseConventions = CaseConventions{
+    constant = CaseConvention{upperSnake},
+    directory = CaseConvention{lowerSnake},
+    enumValue = CaseConvention{pascal},
+    field = CaseConvention{camel},
+    file = CaseConvention{lowerSnake},
+    module = CaseConvention{lowerSnake},
+    term = CaseConvention{camel},
+    termVariable = CaseConvention{camel},
+    type = CaseConvention{pascal},
+    typeVariable = CaseConvention{pascal}},
+  defaultFileExtension = FileExtension{"go"}}
+
+## A set of reserved words in Go
+term goReservedWords = let goKeywords := [
+    "break",
+    "case",
+    "chan",
+    "const",
+    "continue",
+    "default",
+    "defer",
+    "else",
+    "fallthrough",
+    "for",
+    "func",
+    "go",
+    "goto",
+    "if",
+    "import",
+    "interface",
+    "map",
+    "package",
+    "range",
+    "return",
+    "select",
+    "struct",
+    "switch",
+    "type",
+    "var"]@{
+    description = "Go keywords, as enumerated at https://go.dev/ref/spec#Keywords"}, goPredeclaredIdentifiers := [
+    "any",
+    "bool",
+    "byte",
+    "comparable",
+    "complex64",
+    "complex128",
+    "error",
+    "float32",
+    "float64",
+    "int",
+    "int8",
+    "int16",
+    "int32",
+    "int64",
+    "rune",
+    "string",
+    "uint",
+    "uint8",
+    "uint16",
+    "uint32",
+    "uint64",
+    "uintptr",
+    "true",
+    "false",
+    "iota",
+    "nil",
+    "append",
+    "cap",
+    "clear",
+    "close",
+    "complex",
+    "copy",
+    "delete",
+    "imag",
+    "len",
+    "make",
+    "max",
+    "min",
+    "new",
+    "panic",
+    "print",
+    "println",
+    "real",
+    "recover"]@{
+    description = "Predeclared identifiers in Go, as enumerated at https://go.dev/ref/spec#Predeclared_identifiers"}, hydraGoKeywords := ["Node", "Maybe", "Either", "Left", "Right", "Just", "Nothing", "Unit", "Pair"]@{description = "Reserved words which are specific to Hydra-Go"}
+in fromList (concat [goKeywords, goPredeclaredIdentifiers, hydraGoKeywords])

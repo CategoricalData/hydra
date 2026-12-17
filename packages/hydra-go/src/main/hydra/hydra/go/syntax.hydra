@@ -1,0 +1,668 @@
+# hydra-syntax: 2
+## A Go syntax model, based on the Go Language Specification retrieved on 2025-02-05 from https://go.dev/ref/spec
+module hydra.go.syntax
+
+## A Go additive operator: +, -, |, or ^
+type AddOp = union{
+  add: unit,
+  subtract: unit,
+  bitwiseOr: unit,
+  bitwiseXor: unit}
+
+## A Go type alias declaration: identifier = Type
+type AliasDecl = record{
+  name: Identifier,
+  type: Type}
+
+## A top-level Go declaration together with its preceding comment
+type AnnotatedDeclaration = record{
+  comment: string,
+  declaration: TopLevelDecl}
+
+## The argument list of a Go call expression, with an optional leading type argument and an optional trailing ellipsis for spread calls
+type Arguments = record{
+  typeArg: optional Type,
+  expressions: list Expression,
+  ellipsis: boolean}
+
+## A Go array type: a fixed length and an element type
+type ArrayType = record{
+  length: Expression,
+  element: Type}
+
+## A Go assignment operator: plain =, or an additive/multiplicative compound assignment
+type AssignOp = union{
+  simple: unit,
+  add: AddOp,
+  mul: MulOp}
+
+## A Go assignment statement: a left-hand expression list, an assignment operator, and a right-hand expression list
+type Assignment = record{
+  lhs: (list Expression)@{minLength = 1:int32},
+  op: AssignOp,
+  rhs: (list Expression)@{minLength = 1:int32}}
+
+## A Go basic literal: an integer, floating-point, imaginary, rune, or string literal
+type BasicLit = union{
+  int: IntLit,
+  float: FloatLit,
+  imaginary: ImaginaryLit,
+  rune: RuneLit,
+  string: StringLit}
+
+## A Go binary expression: a left operand, a binary operator, and a right operand
+type BinaryExpr = record{
+  left: Expression,
+  op: BinaryOp,
+  right: Expression}
+
+## A Go binary operator, covering logical, relational, additive, and multiplicative operators
+type BinaryOp = union{
+  or: unit,
+  and: unit,
+  equal: unit,
+  notEqual: unit,
+  less: unit,
+  lessEqual: unit,
+  greater: unit,
+  greaterEqual: unit,
+  add: unit,
+  subtract: unit,
+  bitwiseOr: unit,
+  bitwiseXor: unit,
+  multiply: unit,
+  divide: unit,
+  remainder: unit,
+  leftShift: unit,
+  rightShift: unit,
+  bitwiseAnd: unit,
+  bitClear: unit}
+
+## A Go block: a brace-delimited list of statements
+type Block = wrap (list Statement)
+
+## A Go break statement, with an optional target label
+type BreakStmt = wrap (optional Identifier)
+
+## A Go call expression: a function together with its arguments
+type CallExpr = record{
+  function: PrimaryExpr,
+  arguments: Arguments}
+
+## The direction of a Go channel type: bidirectional, send-only, or receive-only
+type ChannelDirection = union{
+  bidirectional: unit,
+  send: unit,
+  receive: unit}
+
+## A Go channel type: a direction and an element type
+type ChannelType = record{
+  direction: ChannelDirection,
+  element: Type}
+
+## A Go communication case in a select statement: a send, a receive, or the default case
+type CommCase = union{
+  send: SendStmt,
+  receive: ReceiveCase,
+  default: unit}
+
+## A Go communication clause: a comm case together with its statement list
+type CommClause = record{
+  case: CommCase,
+  statements: list Statement}
+
+## A Go composite literal: a literal type together with its literal value
+type CompositeLit = record{
+  type: LiteralType,
+  value: LiteralValue}
+
+## A Go constant declaration: one or more constant specs
+type ConstDecl = wrap ((list ConstSpec)@{minLength = 1:int32})
+
+## A Go constant spec: a list of names, an optional type, and a list of value expressions
+type ConstSpec = record{
+  names: (list Identifier)@{minLength = 1:int32},
+  type: optional Type,
+  values: list Expression}
+
+## A Go continue statement, with an optional target label
+type ContinueStmt = wrap (optional Identifier)
+
+## A Go type conversion expression: a target type applied to an expression
+type Conversion = record{
+  type: Type,
+  expression: Expression}
+
+## A Go declaration: a constant, type, or variable declaration
+type Declaration = union{
+  const: ConstDecl,
+  type: TypeDecl,
+  var: VarDecl}
+
+## A Go defer statement, wrapping the deferred expression
+type DeferStmt = wrap Expression
+
+## A Go composite-literal element: an expression or a nested literal value
+type Element = union{
+  expression: Expression,
+  literal: LiteralValue}
+
+## A non-empty list of keyed elements in a Go composite literal
+type ElementList = wrap ((list KeyedElement)@{minLength = 1:int32})
+
+## The else clause of a Go if statement: another if statement or a block
+type ElseClause = union{
+  if: IfStmt,
+  block: Block}
+
+## A Go embedded (anonymous) struct field: a type name, an optional pointer marker, and an optional tag
+type EmbeddedField = record{
+  pointer: boolean,
+  type: TypeName,
+  tag: optional Tag}
+
+## A Go empty statement
+type EmptyStmt = wrap unit
+
+## A case clause of a Go expression switch: an optional expression list (absent for default) and a statement list
+type ExprCaseClause = record{
+  case: optional ((list Expression)@{minLength = 1:int32}),
+  statements: list Statement}
+
+## A Go expression switch statement: an optional init statement, an optional tag expression, and its case clauses
+type ExprSwitchStmt = record{
+  init: optional SimpleStmt,
+  expression: optional Expression,
+  cases: list ExprCaseClause}
+
+## A Go expression: a unary expression, or a binary expression combining two expressions
+type Expression = union{
+  unary: UnaryExpr,
+  binary: BinaryExpr}
+
+## A Go expression statement, wrapping a single expression
+type ExpressionStmt = wrap Expression
+
+## A Go fallthrough statement
+type FallthroughStmt = wrap unit
+
+## A Go struct field declaration: a named field or an embedded field
+type FieldDecl = union{
+  named: NamedField,
+  embedded: EmbeddedField}
+
+## A Go floating-point literal, in decimal or hexadecimal form
+type FloatLit = wrap float64
+
+## A Go C-style for-loop clause: an optional init statement, an optional condition, and an optional post statement
+type ForClause = record{
+  init: optional SimpleStmt,
+  condition: optional Expression,
+  post: optional SimpleStmt}
+
+## The header of a Go for statement: a bare condition, a for clause, or a range clause
+type ForClauseOrRange = union{
+  condition: Expression,
+  clause: ForClause,
+  range: RangeClause}
+
+## A Go for statement: an optional loop header and a body block
+type ForStmt = record{
+  clause: optional ForClauseOrRange,
+  body: Block}
+
+## A Go three-index slice expression, with low, high, and max bounds
+type FullSlice = record{
+  low: optional Expression,
+  high: Expression,
+  max: Expression}
+
+## The body of a Go function: a block
+type FunctionBody = wrap Block
+
+## A Go top-level function declaration: a name, optional type parameters, a signature, and an optional body
+type FunctionDecl = record{
+  name: Identifier,
+  typeParams: optional TypeParameters,
+  signature: Signature,
+  body: optional FunctionBody}
+
+## A Go function literal: a signature together with its body
+type FunctionLit = record{
+  signature: Signature,
+  body: FunctionBody}
+
+## A Go function type: a signature
+type FunctionType = wrap Signature
+
+## A Go go statement, launching the given expression as a goroutine
+type GoStmt = wrap Expression
+
+## A Go goto statement, naming its target label
+type GotoStmt = wrap Identifier
+
+## A Go identifier: a letter followed by letters and unicode digits
+type Identifier = wrap string
+
+## A Go if statement: an optional init statement, a condition, a then block, and an optional else clause
+type IfStmt = record{
+  init: optional SimpleStmt,
+  condition: Expression,
+  then: Block,
+  else: optional ElseClause}
+
+## A Go imaginary literal: a decimal or floating-point literal suffixed with 'i'
+type ImaginaryLit = wrap float64
+
+## The optional alias of a Go import spec: a dot for a dot import, or an identifier for a named alias
+type ImportAlias = union{
+  dot: unit,
+  name: Identifier}
+
+## A Go import declaration: one or more import specs
+type ImportDecl = wrap ((list ImportSpec)@{minLength = 1:int32})
+
+## The path string of a Go import spec
+type ImportPath = wrap StringLit
+
+## A Go import spec: an optional dot or package-name alias together with an import path
+type ImportSpec = record{
+  alias: optional ImportAlias,
+  path: ImportPath}
+
+## A Go increment or decrement statement: an expression followed by ++ or --
+type IncDecStmt = record{
+  expression: Expression,
+  increment: boolean}
+
+## A Go index expression's bracketed index
+type Index = wrap ((list Expression)@{minLength = 1:int32})
+
+## A Go index expression: a primary expression subscripted by an index
+type IndexExpr = record{
+  expr: PrimaryExpr,
+  index: Expression}
+
+## A Go integer literal, in decimal, binary, octal, or hexadecimal form
+type IntLit = wrap bigint
+
+## A Go interface element: a method element or a type element
+type InterfaceElem = union{
+  method: MethodElem,
+  type: TypeElem}
+
+## A Go interface type: a brace-delimited list of interface elements
+type InterfaceType = wrap (list InterfaceElem)
+
+## A Go interpreted (double-quoted) string literal
+type InterpretedStringLit = wrap string
+
+## The key of a Go keyed element: a field name, an expression, or a literal value
+type Key = union{
+  field: Identifier,
+  expression: Expression,
+  literal: LiteralValue}
+
+## A Go composite-literal element with an optional key
+type KeyedElement = record{
+  key: optional Key,
+  element: Element}
+
+## A Go labeled statement: a label together with the statement it labels
+type LabeledStmt = record{
+  label: Identifier,
+  statement: Statement}
+
+## A Go literal: a basic literal, a composite literal, or a function literal
+type Literal = union{
+  basic: BasicLit,
+  composite: CompositeLit,
+  function: FunctionLit}
+
+## The type of a Go composite literal: a struct, array, elided-length array, slice, map, or named type
+type LiteralType = union{
+  struct: StructType,
+  array: ArrayType,
+  inferredArray: Type,
+  slice: SliceType,
+  map: MapType,
+  name: TypeName}
+
+## A Go composite literal's brace-delimited value: an optional element list
+type LiteralValue = wrap (list KeyedElement)
+
+## A Go map type: a key type and an element type
+type MapType = record{
+  key: Type,
+  value: Type}
+
+## A Go method declaration: a receiver, a method name, a signature, and an optional body
+type MethodDecl = record{
+  receiver: Receiver,
+  name: Identifier,
+  signature: Signature,
+  body: optional FunctionBody}
+
+## A Go interface method element: a method name together with its signature
+type MethodElem = record{
+  name: Identifier,
+  signature: Signature}
+
+## A Go method expression: a receiver type together with a method name
+type MethodExpr = record{
+  receiver: Type,
+  method: Identifier}
+
+## A Go source file: a package clause, imports, and top-level declarations
+type Module = record{
+  package: PackageClause,
+  imports: list ImportDecl,
+  declarations: list TopLevelDecl}
+
+## A Go multiplicative operator: *, /, %, <<, >>, &, or &^
+type MulOp = union{
+  multiply: unit,
+  divide: unit,
+  remainder: unit,
+  leftShift: unit,
+  rightShift: unit,
+  bitwiseAnd: unit,
+  bitClear: unit}
+
+## A Go named struct field: a list of names, a type, and an optional tag
+type NamedField = record{
+  names: (list Identifier)@{minLength = 1:int32},
+  type: Type,
+  tag: optional Tag}
+
+## A Go operand: a literal, an operand name with optional type arguments, or a parenthesized expression
+type Operand = union{
+  literal: Literal,
+  named: OperandName,
+  paren: Expression}
+
+## A Go operand name: a plain identifier or a package-qualified identifier
+type OperandName = record{
+  name: QualifiedIdent,
+  typeArgs: list Type}
+
+## A Go package clause, naming the package
+type PackageClause = wrap Identifier
+
+## A Go parameter declaration: an optional identifier list, an optional variadic marker, and a type
+type ParameterDecl = record{
+  names: list Identifier,
+  variadic: boolean,
+  type: Type}
+
+## A Go parameter list, parenthesized and comma-separated
+type Parameters = wrap (list ParameterDecl)
+
+## A Go pointer type: a pointer to a base type
+type PointerType = wrap Type
+
+## A Go primary expression: an operand, conversion, or method expression, possibly followed by a selector, index, slice, type assertion, or call
+type PrimaryExpr = union{
+  operand: Operand,
+  conversion: Conversion,
+  methodExpr: MethodExpr,
+  selector: SelectorExpr,
+  index: IndexExpr,
+  slice: SliceExpr,
+  typeAssertion: TypeAssertionExpr,
+  call: CallExpr}
+
+## A Go qualified identifier: a package name together with an identifier
+type QualifiedIdent = record{
+  package: optional Identifier,
+  name: Identifier}
+
+## A Go range clause: an optional assignment or short variable declaration over a ranged expression
+type RangeClause = record{
+  vars: optional RangeVars,
+  expression: Expression}
+
+## The loop variables of a Go range clause: an assignment or a short variable declaration
+type RangeVars = union{
+  assign: (list Expression)@{minLength = 1:int32},
+  declare: (list Identifier)@{minLength = 1:int32}}
+
+## A Go raw (back-quoted) string literal
+type RawStringLit = wrap string
+
+## A Go receive case in a select statement, with an optional assignment or declaration
+type ReceiveCase = record{
+  vars: optional RangeVars,
+  expression: Expression}
+
+## The receiver of a Go method declaration: a single non-variadic parameter
+type Receiver = record{
+  name: optional Identifier,
+  type: Type}
+
+## A Go relational operator: ==, !=, <, <=, >, or >=
+type RelOp = union{
+  equal: unit,
+  notEqual: unit,
+  less: unit,
+  lessEqual: unit,
+  greater: unit,
+  greaterEqual: unit}
+
+## The result of a Go function signature: a parameter list or a bare type
+type Result = union{
+  parameters: Parameters,
+  type: Type}
+
+## A Go return statement, with an optional expression list
+type ReturnStmt = wrap (list Expression)
+
+## A Go rune literal
+type RuneLit = wrap int32
+
+## A Go select statement: a brace-delimited list of communication clauses
+type SelectStmt = wrap (list CommClause)
+
+## A Go selector: a dot followed by an identifier
+type Selector = wrap Identifier
+
+## A Go selector expression: a primary expression together with a field or method selector
+type SelectorExpr = record{
+  expr: PrimaryExpr,
+  selector: Identifier}
+
+## A Go send statement: a channel expression together with the value sent on it
+type SendStmt = record{
+  channel: Expression,
+  value: Expression}
+
+## A Go short variable declaration: an identifier list assigned via :=
+type ShortVarDecl = record{
+  names: (list Identifier)@{minLength = 1:int32},
+  values: (list Expression)@{minLength = 1:int32}}
+
+## A Go function signature: a parameter list and an optional result
+type Signature = record{
+  parameters: Parameters,
+  result: optional Result}
+
+## A Go two-index slice expression, with optional low and high bounds
+type SimpleSlice = record{
+  low: optional Expression,
+  high: optional Expression}
+
+## A Go simple statement: an empty, expression, send, increment/decrement, assignment, or short variable declaration statement
+type SimpleStmt = union{
+  empty: EmptyStmt,
+  expression: ExpressionStmt,
+  send: SendStmt,
+  incDec: IncDecStmt,
+  assignment: Assignment,
+  shortVarDecl: ShortVarDecl}
+
+## A Go slice expression's bracketed bounds, either two-index or three-index
+type Slice = union{
+  simple: SimpleSlice,
+  full: FullSlice}
+
+## A Go slice expression: a primary expression together with a simple or full slice
+type SliceExpr = record{
+  expr: PrimaryExpr,
+  slice: Slice}
+
+## A Go slice type: an element type
+type SliceType = wrap Type
+
+## A Go source file: a package clause, imports, and top-level declarations
+type SourceFile = record{
+  package: PackageClause,
+  imports: list ImportDecl,
+  declarations: list TopLevelDecl}
+
+## A Go statement, covering every statement form in the grammar
+type Statement = union{
+  declaration: Declaration,
+  labeled: LabeledStmt,
+  simple: SimpleStmt,
+  go: GoStmt,
+  return: ReturnStmt,
+  break: BreakStmt,
+  continue: ContinueStmt,
+  goto: GotoStmt,
+  fallthrough: FallthroughStmt,
+  block: Block,
+  if: IfStmt,
+  switch: SwitchStmt,
+  select: SelectStmt,
+  for: ForStmt,
+  defer: DeferStmt}
+
+## A Go string literal: a raw or interpreted string literal
+type StringLit = union{
+  raw: RawStringLit,
+  interpreted: InterpretedStringLit}
+
+## A Go struct type: a brace-delimited list of field declarations
+type StructType = wrap (list FieldDecl)
+
+## A Go switch statement: an expression switch or a type switch
+type SwitchStmt = union{
+  expression: ExprSwitchStmt,
+  type: TypeSwitchStmt}
+
+## A Go struct field tag: a string literal
+type Tag = wrap StringLit
+
+## A Go top-level declaration: a plain declaration, a function declaration, or a method declaration
+type TopLevelDecl = union{
+  declaration: Declaration,
+  function: FunctionDecl,
+  method: MethodDecl}
+
+## A Go type: a type name with optional type arguments, a type literal, or a parenthesized type
+type Type = union{
+  named: TypeName,
+  literal: TypeLit,
+  paren: Type}
+
+## A Go type assertion's parenthesized target type
+type TypeAssertion = wrap Type
+
+## A Go type assertion expression: a primary expression together with its asserted type
+type TypeAssertionExpr = record{
+  expr: PrimaryExpr,
+  type: Type}
+
+## A case clause of a Go type switch: an optional type list (absent for default) and a statement list
+type TypeCaseClause = record{
+  case: optional ((list Type)@{minLength = 1:int32}),
+  statements: list Statement}
+
+## A Go type parameter constraint: a type element
+type TypeConstraint = wrap TypeElem
+
+## A Go type declaration: one or more type specs
+type TypeDecl = wrap ((list TypeSpec)@{minLength = 1:int32})
+
+## A Go type definition: an identifier, optional type parameters, and an underlying type
+type TypeDef = record{
+  name: Identifier,
+  typeParams: optional TypeParameters,
+  type: Type}
+
+## A Go type element: one or more type terms joined by union operators
+type TypeElem = wrap ((list TypeTerm)@{minLength = 1:int32})
+
+## A Go type literal: an array, struct, pointer, function, interface, slice, map, or channel type
+type TypeLit = union{
+  array: ArrayType,
+  struct: StructType,
+  pointer: PointerType,
+  function: FunctionType,
+  interface: InterfaceType,
+  slice: SliceType,
+  map: MapType,
+  channel: ChannelType}
+
+## A Go type name: a plain identifier or a package-qualified identifier
+type TypeName = record{
+  name: QualifiedIdent,
+  typeArgs: list Type}
+
+## A Go type parameter declaration: an identifier list together with a type constraint
+type TypeParamDecl = record{
+  names: (list Identifier)@{minLength = 1:int32},
+  constraint: TypeConstraint}
+
+## A Go type parameter list, bracketed and comma-separated
+type TypeParameters = wrap ((list TypeParamDecl)@{minLength = 1:int32})
+
+## A Go type spec: an alias declaration or a type definition
+type TypeSpec = union{
+  alias: AliasDecl,
+  definition: TypeDef}
+
+## The guard of a Go type switch: an optional bound identifier together with the asserted primary expression
+type TypeSwitchGuard = record{
+  name: optional Identifier,
+  expression: PrimaryExpr}
+
+## A Go type switch statement: an optional init statement, a type switch guard, and its case clauses
+type TypeSwitchStmt = record{
+  init: optional SimpleStmt,
+  guard: TypeSwitchGuard,
+  cases: list TypeCaseClause}
+
+## A Go type element term: a type, or its underlying-type form
+type TypeTerm = record{
+  underlying: boolean,
+  type: Type}
+
+## A Go unary expression: a primary expression or a unary operator applied to a unary expression
+type UnaryExpr = union{
+  primary: PrimaryExpr,
+  op: UnaryOperation}
+
+## A Go unary operator: +, -, !, ^, *, &, or <-
+type UnaryOp = union{
+  plus: unit,
+  minus: unit,
+  not: unit,
+  xor: unit,
+  deref: unit,
+  addressOf: unit,
+  receive: unit}
+
+## A Go unary expression's operator together with its operand
+type UnaryOperation = record{
+  op: UnaryOp,
+  operand: UnaryExpr}
+
+## A Go variable declaration: one or more var specs
+type VarDecl = wrap ((list VarSpec)@{minLength = 1:int32})
+
+## A Go var spec: an identifier list with a type, an initializer expression list, or both
+type VarSpec = record{
+  names: (list Identifier)@{minLength = 1:int32},
+  type: optional Type,
+  values: list Expression}
