@@ -108,9 +108,10 @@ The class constraints of `σ`, instantiated at `β̄`, become constraints on the
 ```
 
 In Abs the bound variable is monomorphic: `x : τ₁` abbreviates the trivial scheme `∀. τ₁`.
-Any domain annotation on the source lambda is **not consulted** *(as implemented)*; the elaborated lambda
-carries the inferred domain. The intended behavior is that a declared domain is unified with the inferred one,
-and a conflict is an error ([#905](https://github.com/CategoricalData/hydra/issues/905)). **[HYDRA-TS-LAMBDA-DOMAIN-INFERRED]** The elaborated form of every lambda
+A domain annotation on the source lambda is the type of the bound variable: τ₁ is that declared domain, and a body
+that uses the variable at a conflicting type is an error ([#905](https://github.com/CategoricalData/hydra/issues/905)).
+The free type variables of a declared domain, other than schema type names, are replaced by fresh variables for each
+lambda. Without an annotation, τ₁ is inferred. **[HYDRA-TS-LAMBDA-DOMAIN-INFERRED]** The elaborated form of every lambda
 has a domain.
 
 Type abstraction and application terms are not inferred but *produced* by the Var, Prim, Rec, Inj, Let (§4)
