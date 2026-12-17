@@ -824,8 +824,25 @@ term inferTypeOfLambda = λfcx, cx, schema, lambda.
   let body := Lambda/body lambda in
   let vdomResult := freshName fcx in
   let vdom := first vdomResult in
-  let fcx2 := second vdomResult in
-  let dom := Type{variable = vdom} in
+  let fcx1 := second vdomResult in
+  let declared := optionals.match
+      (Lambda/domain lambda)
+      (Type{variable = vdom}, fcx1)
+      (λd.
+        let flex := sets.toList
+            (sets.difference
+              (freeVariablesInType d)
+              (sets.fromList
+                (maps.keys (Graph/schemaTypes cx)))) in
+        let inst := instantiateTypeScheme
+            fcx1
+            TypeScheme{
+              variables = flex,
+              body = d,
+              constraints = maps.empty} in
+        (TypeScheme/body (first inst), second inst)) in
+  let dom := first declared in
+  let fcx2 := second declared in
   let cx2 := extendContext
       [(var, TypeScheme{variables = [], body = dom, constraints = maps.empty})]
       cx in

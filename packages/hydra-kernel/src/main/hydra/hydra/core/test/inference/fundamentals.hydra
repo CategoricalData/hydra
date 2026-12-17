@@ -9,6 +9,7 @@ import hydra.core.lib.strings
 import hydra.core.model
 import hydra.core.print.model
 import hydra.core.test.testGraph
+import hydra.core.test.testTypes
 import hydra.core.testing
 
 ## Fundamental language feature tests
@@ -88,6 +89,255 @@ term testGroupForLambdas =
                                 integer = IntegerType{
                                   `int16`}}}}},
                         constraints = map{}}}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "Lambdas with declared domains",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "#1",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
+                      (inferTypeOf
+                        testContext
+                        testGraph
+                        Term{
+                          lambda = Lambda{
+                            parameter = Name{"x"},
+                            domain = given Type{
+                                literal = LiteralType{
+                                  `string`}},
+                            body = Term{
+                              variable = Name{"x"}}}}),
+                expected = λ_. typeScheme
+                      TypeScheme{
+                        variables = [],
+                        body = Type{
+                          function = FunctionType{
+                            domain = Type{
+                              literal = LiteralType{
+                                `string`}},
+                            codomain = Type{
+                              literal = LiteralType{
+                                `string`}}}},
+                        constraints = map{}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "#2",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
+                      (inferTypeOf
+                        testContext
+                        testGraph
+                        Term{
+                          lambda = Lambda{
+                            parameter = Name{"x"},
+                            domain = given Type{
+                                literal = LiteralType{
+                                  integer = IntegerType{
+                                    `int32`}}},
+                            body = Term{
+                              application = Application{
+                                function = Term{
+                                  application = Application{
+                                    function = Term{
+                                      variable = Name{"hydra.core.lib.math.add"}},
+                                    argument = Term{
+                                      variable = Name{"x"}}}},
+                                argument = Term{
+                                  literal = Literal{
+                                    integer = IntegerValue{
+                                      int32 = 1:int32}}}}}}}),
+                expected = λ_. typeScheme
+                      TypeScheme{
+                        variables = [],
+                        body = Type{
+                          function = FunctionType{
+                            domain = Type{
+                              literal = LiteralType{
+                                integer = IntegerType{
+                                  `int32`}}},
+                            codomain = Type{
+                              literal = LiteralType{
+                                integer = IntegerType{
+                                  `int32`}}}}},
+                        constraints = map{}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "#3",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
+                      (inferTypeOf
+                        testContext
+                        testGraph
+                        Term{
+                          lambda = Lambda{
+                            parameter = Name{"x"},
+                            domain = given Type{
+                                variable = Name{"t0"}},
+                            body = Term{
+                              variable = Name{"x"}}}}),
+                expected = λ_. typeScheme
+                      TypeScheme{
+                        variables = [Name{"t0"}],
+                        body = Type{
+                          function = FunctionType{
+                            domain = Type{
+                              variable = Name{"t0"}},
+                            codomain = Type{
+                              variable = Name{"t0"}}}},
+                        constraints = map{}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "#4",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
+                      (inferTypeOf
+                        testContext
+                        testGraph
+                        Term{
+                          lambda = Lambda{
+                            parameter = Name{"x"},
+                            domain = given Type{
+                                variable = Name{"t0"}},
+                            body = Term{
+                              lambda = Lambda{
+                                parameter = Name{"y"},
+                                domain = given Type{
+                                    variable = Name{"t0"}},
+                                body = Term{
+                                  list = [Term{variable = Name{"x"}}, Term{variable = Name{"y"}}]}}}}}),
+                expected = λ_. typeScheme
+                      TypeScheme{
+                        variables = [Name{"t0"}],
+                        body = Type{
+                          function = FunctionType{
+                            domain = Type{
+                              variable = Name{"t0"}},
+                            codomain = Type{
+                              function = FunctionType{
+                                domain = Type{
+                                  variable = Name{"t0"}},
+                                codomain = Type{
+                                  list = Type{
+                                    variable = Name{"t0"}}}}}}},
+                        constraints = map{}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "#5",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
+                      (inferTypeOf
+                        testContext
+                        testGraph
+                        Term{
+                          lambda = Lambda{
+                            parameter = Name{"x"},
+                            domain = given Type{
+                                variable = testTypeLatLonName},
+                            body = Term{
+                              variable = Name{"x"}}}}),
+                expected = λ_. typeScheme
+                      TypeScheme{
+                        variables = [],
+                        body = Type{
+                          function = FunctionType{
+                            domain = Type{
+                              variable = testTypeLatLonName},
+                            codomain = Type{
+                              variable = testTypeLatLonName}}},
+                        constraints = map{}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "#6",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. concat2 "INFERENCE ERROR: " "failed")
+                      (λresult. typeScheme (second (first result)))
+                      (inferTypeOf
+                        testContext
+                        testGraph
+                        Term{
+                          lambda = Lambda{
+                            parameter = Name{"x"},
+                            domain = given Type{
+                                variable = Name{"a"}},
+                            body = Term{
+                              lambda = Lambda{
+                                parameter = Name{"y"},
+                                domain = given Type{
+                                    variable = Name{"a"}},
+                                body = Term{
+                                  variable = Name{"x"}}}}}}),
+                expected = λ_. typeScheme
+                      TypeScheme{
+                        variables = [Name{"t0"}, Name{"t1"}],
+                        body = Type{
+                          function = FunctionType{
+                            domain = Type{
+                              variable = Name{"t0"}},
+                            codomain = Type{
+                              function = FunctionType{
+                                domain = Type{
+                                  variable = Name{"t1"}},
+                                codomain = Type{
+                                  variable = Name{"t0"}}}}}},
+                        constraints = map{}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "#7",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "FAIL")
+                      (λresult. concat2
+                          "unexpected: "
+                          (typeScheme (second (first result))))
+                      (inferTypeOf
+                        testContext
+                        testGraph
+                        Term{
+                          lambda = Lambda{
+                            parameter = Name{"x"},
+                            domain = given Type{
+                                literal = LiteralType{
+                                  `string`}},
+                            body = Term{
+                              application = Application{
+                                function = Term{
+                                  application = Application{
+                                    function = Term{
+                                      variable = Name{"hydra.core.lib.math.add"}},
+                                    argument = Term{
+                                      variable = Name{"x"}}}},
+                                argument = Term{
+                                  literal = Literal{
+                                    integer = IntegerValue{
+                                      int32 = 1:int32}}}}}}}),
+                expected = λ_. "FAIL"}},
             tags = [],
             provisions = []}]},
       TestGroup{
