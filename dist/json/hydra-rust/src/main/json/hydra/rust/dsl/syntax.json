@@ -5,9 +5,7 @@
     {"module": "hydra.rust.syntax"},
     {"module": "hydra.core.typed"},
     {"module": "hydra.rust.encode.syntax"},
-    {"module": "hydra.rust.decode.syntax"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.rust.decode.syntax"}],
   "definitions": [
     {
       "term": {

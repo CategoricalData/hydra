@@ -5,9 +5,7 @@
     {"module": "hydra.wasm.syntax"},
     {"module": "hydra.core.typed"},
     {"module": "hydra.wasm.encode.syntax"},
-    {"module": "hydra.wasm.decode.syntax"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.wasm.decode.syntax"}],
   "definitions": [
     {
       "term": {
