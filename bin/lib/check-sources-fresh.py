@@ -21,16 +21,18 @@ Freshness:
     gate guarantees the committed dist/json matches the sources on main, so an
     unmodified source set means the tracked dist/json is current.
   - Stale stamp: a rebase or pull moves the sources and the committed dist/json together,
-    so a stamp mismatch alone does not mean dist/json is stale. Fresh iff the cold-tree
-    condition holds AND no tracked dist/json path differs from the merge-base either (a
-    dist/json regenerated locally from other sources is not the committed one).
+    so a stamp mismatch alone does not mean dist/json is stale. Fresh iff no package is
+    stale (below).
+
+--record also writes a per-package stamp of source hashes. A package is stale when its sources changed since
+that stamp, unless its sources and dist/json are as committed at HEAD and its dist/json was last committed no
+earlier than its sources: then the pair arrived together from git (a pull, rebase or checkout). A package is
+also stale only if its sources differ from the merge-base with origin/main, whose committed dist/json CI keeps
+consistent with them; with no stamp, that comparison alone decides. --stale-packages prints the stale
+packages, one per line, and exits 1 when it cannot tell (no stamp and no merge-base). sync.sh uses it to
+regenerate only those packages' dist/json without GHC when it can (#672 Step B).
 
 Exit 0 if fresh, 1 if stale (reason on stderr), 2 on usage error.
-
---record also writes a per-package stamp. --stale-packages prints, one per line, the packages whose sources
-changed: against that stamp, or against the merge-base when the tracked dist/json is the committed one (both
-when both apply, as for freshness). It exits 1 when it cannot tell (no stamp and no merge-base). sync.sh uses
-it to regenerate only those packages' dist/json without GHC when it can (#672 Step B).
 
 Usage: check-sources-fresh.py <hydra-root> [--record | --stale-packages]
 """
@@ -96,6 +98,24 @@ def hash_sources_by_package(hydra_root: Path) -> dict:
     return {pkg: h.hexdigest() for pkg, h in hashes.items()}
 
 
+def committed_with_dist_json(hydra_root: Path, pkg: str) -> bool:
+    """Whether the package's sources and dist/json src/ are exactly as committed at HEAD (no untracked files), and
+    its dist/json was last committed no earlier than its sources: the pair arrived together from git."""
+    status = git(hydra_root, "status", "--porcelain", "--untracked-files=all", "--",
+                 f"packages/{pkg}", f"dist/json/{pkg}/src")
+    if status.returncode != 0 or any(line[3:].startswith("dist/json/") or is_source_path(line[3:])
+                                     for line in status.stdout.splitlines()):
+        return False
+    sources = git(hydra_root, "log", "-1", "--format=%H", "--", f"packages/{pkg}/package.json",
+                  f":(glob)packages/{pkg}/src/*/hydra/**", f":(glob)packages/{pkg}/src/*/haskell/Hydra/Sources/**")
+    dist = git(hydra_root, "log", "-1", "--format=%H", "--", f"dist/json/{pkg}/src")
+    if sources.returncode != 0 or dist.returncode != 0 or not dist.stdout.strip():
+        return False
+    if not sources.stdout.strip():
+        return True
+    return git(hydra_root, "merge-base", "--is-ancestor", sources.stdout.strip(), dist.stdout.strip()).returncode == 0
+
+
 def git(hydra_root: Path, *args) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(hydra_root), *args], capture_output=True, text=True)
 
@@ -151,14 +171,22 @@ def stale_packages(hydra_root: Path):
     if stamp.is_file():
         recorded = json.loads(stamp.read_text())
         current = hash_sources_by_package(hydra_root)
-        by_stamp = {pkg for pkg in set(recorded) | set(current) if recorded.get(pkg) != current.get(pkg)}
-    result = changed_since_merge_base(hydra_root, "listing stale packages", check_dist_json=by_stamp is not None)
-    by_base = None if result is None else {f.split("/")[1] for f in result[1]}
-    if by_stamp is None and by_base is None:
-        return None
+        by_stamp = {pkg for pkg in set(recorded) | set(current)
+                    if recorded.get(pkg) != current.get(pkg) and not committed_with_dist_json(hydra_root, pkg)}
+    result = changed_since_merge_base(hydra_root, "listing stale packages", check_dist_json=False)
+    if result is None:
+        return by_stamp
+    base, changed = result
+    by_base = {f.split("/")[1] for f in changed}
     if by_stamp is None:
         return by_base
-    return by_stamp if by_base is None else by_stamp & by_base
+    # The merge-base pair vouches for a package only while its dist/json is the committed one from there too.
+    dist = git(hydra_root, "diff", "--name-only", base, "--", "dist/json")
+    extra = git(hydra_root, "ls-files", "--others", "--exclude-standard", "--", "dist/json")
+    if dist.returncode != 0 or extra.returncode != 0:
+        return by_stamp
+    dist_changed = {f.split("/")[2] for f in (dist.stdout + extra.stdout).split() if f.count("/") >= 3}
+    return {pkg for pkg in by_stamp if pkg in by_base or pkg in dist_changed}
 
 
 def is_source_path(rel: str) -> bool:
@@ -198,8 +226,14 @@ def main() -> int:
     if stamp.is_file():
         if stamp.read_text().strip() == current:
             return 0
-        return 0 if cold_tree_fresh(hydra_root, "module sources changed since dist/json was last regenerated",
-                                    check_dist_json=True) else 1
+        if not (hydra_root / PACKAGE_STAMP_REL).is_file():
+            return 0 if cold_tree_fresh(hydra_root, "module sources changed since dist/json was last regenerated",
+                                        check_dist_json=True) else 1
+        stale = stale_packages(hydra_root)
+        if stale:
+            print(f"  sources-fresh: module sources changed since dist/json was last regenerated in: "
+                  f"{' '.join(sorted(stale))}", file=sys.stderr)
+        return 0 if stale == set() else 1
     return 0 if cold_tree_fresh(hydra_root) else 1
 
 

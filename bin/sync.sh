@@ -323,7 +323,11 @@ HASKELL_FREE_FAST_PATH=false
 # against the merge-base with origin/main. When it is stale, the Java driver regenerates the changed packages'
 # dist/json on the published host if it can (#672 Step B: bin/lib/java-phase1.sh, which says why when it cannot).
 _sources_fresh() {
-    python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT" && return 0
+    # Fresh, perhaps because a pull brought sources and dist/json together: record that, so the stamp is exact again.
+    if python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT"; then
+        python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT" --record
+        return 0
+    fi
     local stale why
     stale="$(python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT" --stale-packages)" || return 1
     [ -n "$stale" ] || return 1

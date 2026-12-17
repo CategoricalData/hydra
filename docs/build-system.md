@@ -1370,10 +1370,14 @@ with the `#703` cold-seed path's own Haskell dependency.
 
 The fast path skips Phase 1 (module sources to `dist/json`), so it is taken only when `dist/json` is current with
 the sources under `packages/` (`.hydra` files, Haskell DSL sources, `package.json`).
-`bin/lib/check-sources-fresh.py` decides this (#672): on a warm tree it compares against a stamp recorded after
-Phase 1, and on a cold tree it requires the sources to be unchanged since the merge-base with `origin/main`.
-When the stamp no longer matches, as after a pull or rebase, it still accepts a tree whose sources and tracked
+`bin/lib/check-sources-fresh.py` decides this per package (#672): on a warm tree it compares against a stamp
+recorded after Phase 1, and on a cold tree it requires the sources to be unchanged since the merge-base with
+`origin/main`.
+When the stamp no longer matches, as after a pull or rebase, it still accepts a package whose sources and tracked
 `dist/json` are both unchanged since that merge-base, because CI keeps the committed pair consistent.
+It also accepts a package whose sources and `dist/json` are as committed at `HEAD`, with the `dist/json` committed
+no earlier than the sources, because then the pair arrived together from git.
+A sync that finds the tree fresh records the stamp again.
 When sources did change, the Java driver (`bin/update-json.sh`, on the published host) regenerates the changed
 packages' `dist/json` instead of GHC, if it can (`bin/lib/java-phase1.sh`, #672).
 It can for a package authored in `.hydra` (`"textualSources": "all"`), reading its dependencies from their

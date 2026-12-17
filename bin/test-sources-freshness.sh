@@ -100,6 +100,43 @@ rm "$REPO/dist/json/build/sources-stamp-packages.json"
 echo "-- edit" >> "$REPO/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Model.hs"
 stale_is "cold: a Haskell DSL edit names its package" "hydra-pg"
 git -C "$REPO" checkout -q -- packages
+# A rebase onto commits ahead of origin/main (a batch): sources and dist/json arrive together, committed, so the
+# stamp's package is not stale; a source change without its dist/json, or not committed, still is.
+PG_JSON="$REPO/dist/json/hydra-pg/src/main/json/m.json"
+PG_DSL="$REPO/packages/hydra-pg/src/main/haskell/Hydra/Sources/Pg/Model.hs"
+commit() { git -C "$REPO" -c user.email=t@t -c user.name=t add -A; git -C "$REPO" -c user.email=t@t -c user.name=t commit -qm "$1"; }
+mkdir -p "$(dirname "$PG_JSON")"
+echo '{"m": 1}' > "$PG_JSON"
+commit "pg dist/json"
+git -C "$REPO" update-ref refs/remotes/origin/main HEAD
+"${FRESH[@]}" --record
+echo "-- batch" >> "$PG_DSL"; echo '{"m": 2}' > "$PG_JSON"
+commit "batch: pg source + dist/json"
+stale_is "rebase: a committed source + dist/json pair is not stale" ""
+check "rebase: a committed source + dist/json pair is fresh" 0 "${FRESH[@]}"
+echo "-- source only" >> "$PG_DSL"
+commit "pg source without dist/json"
+stale_is "rebase: a committed source edit without its dist/json is stale" "hydra-pg"
+echo '{"m": 4}' > "$PG_JSON"
+commit "regenerate pg dist/json"
+stale_is "rebase: a source commit followed by its regenerated dist/json is not stale" ""
+git -C "$REPO" reset -q --hard HEAD~2
+echo "-- local" >> "$PG_DSL"; echo '{"m": 3}' > "$PG_JSON"
+stale_is "an uncommitted source + dist/json pair is stale" "hydra-pg"
+"${FRESH[@]}" --record
+git -C "$REPO" checkout -q -- packages
+stale_is "reverting the source after a sync is stale (dist/json still from the edit)" "hydra-pg"
+git -C "$REPO" checkout -q -- dist
+# A pull of a source edit with no dist/json effect: the merge-base pair vouches for that package, even though the
+# branch has its own dist/json change in another package.
+"${FRESH[@]}" --record
+echo "-- no JSON effect" >> "$PG_DSL"
+commit "upstream: pg source only"
+git -C "$REPO" update-ref refs/remotes/origin/main HEAD
+mkdir -p "$REPO/dist/json/hydra-kernel/src/main/json"
+echo '{"k": 1}' > "$REPO/dist/json/hydra-kernel/src/main/json/k.json"
+commit "branch: kernel dist/json"
+stale_is "pull: a package matching the merge-base is not stale beside another package's dist/json change" ""
 
 echo "=== K10/K11: build-slot guards ==="
 T="$TMP/slot"
