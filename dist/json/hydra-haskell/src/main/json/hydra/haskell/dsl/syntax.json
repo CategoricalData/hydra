@@ -5,9 +5,7 @@
     {"module": "hydra.haskell.syntax"},
     {"module": "hydra.core.typed"},
     {"module": "hydra.haskell.encode.syntax"},
-    {"module": "hydra.haskell.decode.syntax"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.haskell.decode.syntax"}],
   "definitions": [
     {
       "term": {
