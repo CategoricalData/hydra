@@ -137,7 +137,7 @@ encodeBinding = define "encodeBinding" $
   "cx" ~> "graph" ~> "b" ~>
     Eithers.bind (decoderFor _Type @@ var "graph" @@ (Core.bindingTerm (var "b"))) (
       "typ" ~>
-      "rawBody" <~ (encodeTypeNamed @@ (Core.bindingName (var "b")) @@ (var "typ")) $
+      "rawBody" <~ (encodeTypeNamed @@ (Core.bindingName (var "b")) @@ (Core.typeVariable (Core.bindingName (var "b"))) @@ (var "typ")) $
       "description" <~ (Strings.concat $ list [
         string "Encoder for ",
         Core.unName (Core.bindingName (var "b"))]) $
@@ -450,17 +450,18 @@ encodePairType = define "encodePairType" $
 encodeRecordType :: TypedTermDefinition ([FieldType] -> Term)
 encodeRecordType = define "encodeRecordType" $
   doc "Generate an encoder for a record type (unnamed — should not be called directly)" $
-  "rt" ~> encodeRecordTypeNamed @@ Core.name (string "unknown") @@ var "rt"
+  "rt" ~> encodeRecordTypeNamed @@ Core.name (string "unknown") @@ Core.typeVariable (Core.name (string "unknown")) @@ var "rt"
 
 -- | Generate an encoder term for a given Type, using the element name for record/union/wrap
 -- | Generate an encoder for a record type
 -- For records, project each field, encode it, and build an encoded record
-encodeRecordTypeNamed :: TypedTermDefinition (Name -> [FieldType] -> Term)
+encodeRecordTypeNamed :: TypedTermDefinition (Name -> Type -> [FieldType] -> Term)
 encodeRecordTypeNamed = define "encodeRecordTypeNamed" $
-  doc "Generate an encoder for a record type with the given element name" $
-  "ename" ~> "rt" ~>
-    -- The record encoder takes a value of the nominal record type. (#476)
-    MetaTerms.lambdaTyped "x" (Core.typeVariable (var "ename")) $
+  doc "Generate an encoder for a record type with the given element name and nominal input type" $
+  "ename" ~> "dom" ~> "rt" ~>
+    -- The record encoder takes a value of the nominal record type, applied to its type parameters
+    -- when it has any (#476, #905).
+    MetaTerms.lambdaTyped "x" (var "dom") $
       DeepCore.injection _Term (DeepCore.field _Term_record
         (DeepCore.record _Record [
           DeepCore.field _Record_typeName (encodeName @@ var "ename"),
@@ -541,13 +542,13 @@ encodeType = define "encodeType" $
 
 -- | Generate an encoder for a union type with a given element name
 -- | Generate an encoder term for a given Type, using the element name for record/union/wrap
-encodeTypeNamed :: TypedTermDefinition (Name -> Type -> Term)
+encodeTypeNamed :: TypedTermDefinition (Name -> Type -> Type -> Term)
 encodeTypeNamed = define "encodeTypeNamed" $
-  doc "Generate an encoder term for a Type, with the element name for nominal types" $
-  "ename" ~> "typ" ~>
+  doc "Generate an encoder term for a Type, with the element name and the nominal input type (the element name applied to the type parameters bound so far) for nominal types" $
+  "ename" ~> "dom" ~> "typ" ~>
   match _Type (var "typ") (Just identityEncoder) [
     _Type_annotated>>: "at" ~>
-      encodeTypeNamed @@ var "ename" @@ Core.annotatedTypeBody (var "at"),
+      encodeTypeNamed @@ var "ename" @@ var "dom" @@ Core.annotatedTypeBody (var "at"),
     -- See decodeType's _Type_application case (#740) for why the function side needs an
     -- explicit TypeApplication wrapper carrying encoderFullResultType, not the raw type.
     _Type_application>>: "appType" ~>
@@ -556,7 +557,7 @@ encodeTypeNamed = define "encodeTypeNamed" $
     _Type_effect>>: "elemType" ~>
       -- effect<t> is transparent at the term level (no Term.effect constructor): the encoder for
       -- the wrapped type IS the encoder for the effect type.
-      encodeTypeNamed @@ var "ename" @@ var "elemType",
+      encodeTypeNamed @@ var "ename" @@ var "dom" @@ var "elemType",
     _Type_either>>: "et" ~>
       encodeEitherType @@ var "et",
     _Type_forall>>: "ft" ~>
@@ -571,7 +572,10 @@ encodeTypeNamed = define "encodeTypeNamed" $
           (just $ Core.typeFunction $ Core.functionType
             (Core.typeVariable (Core.forallTypeParameter (var "ft")))
             (Core.typeVariable (Core.nameLift _Term)))
-          (encodeTypeNamed @@ var "ename" @@ Core.forallTypeBody (var "ft")),
+          -- Parameters are applied to the nominal type in binder order, as encoderFullResultType does. (#905)
+          (encodeTypeNamed @@ var "ename"
+            @@ (Core.typeApplication $ Core.applicationType (var "dom") (Core.typeVariable $ Core.forallTypeParameter $ var "ft"))
+            @@ Core.forallTypeBody (var "ft")),
     _Type_function>>: constant identityEncoder,
     _Type_list>>: "elemType" ~>
       encodeListType @@ var "elemType",
@@ -584,13 +588,13 @@ encodeTypeNamed = define "encodeTypeNamed" $
     _Type_pair>>: "pt" ~>
       encodePairType @@ var "pt",
     _Type_record>>: "rt" ~>
-      encodeRecordTypeNamed @@ var "ename" @@ var "rt",
+      encodeRecordTypeNamed @@ var "ename" @@ var "dom" @@ var "rt",
     _Type_set>>: "elemType" ~>
       encodeSetType @@ var "elemType",
     _Type_union>>: "rt" ~>
       encodeUnionTypeNamed @@ var "ename" @@ var "rt",
     _Type_wrap>>: "wt" ~>
-      encodeWrappedTypeNamed @@ var "ename" @@ var "wt",
+      encodeWrappedTypeNamed @@ var "ename" @@ var "dom" @@ var "wt",
     _Type_unit>>: constant $
       MetaTerms.lambdaTyped "_" Core.typeUnit $ DeepCore.injection _Term (DeepCore.field _Term_unit DeepCore.unit),
     _Type_void>>: constant $
@@ -630,17 +634,18 @@ encodeUnionTypeNamed = define "encodeUnionTypeNamed" $
 encodeWrappedType :: TypedTermDefinition (Type -> Term)
 encodeWrappedType = define "encodeWrappedType" $
   doc "Generate an encoder for a wrapped type (placeholder name)" $
-  "wt" ~> encodeWrappedTypeNamed @@ Core.name (string "unknown") @@ var "wt"
+  "wt" ~> encodeWrappedTypeNamed @@ Core.name (string "unknown") @@ Core.typeVariable (Core.name (string "unknown")) @@ var "wt"
 
 -- | Filter bindings to only encodable type definitions
 -- A binding is encodable if it is a native type AND is serializable (no function types in dependencies)
 -- | Generate an encoder for a wrapped type with a given element name
-encodeWrappedTypeNamed :: TypedTermDefinition (Name -> Type -> Term)
+encodeWrappedTypeNamed :: TypedTermDefinition (Name -> Type -> Type -> Term)
 encodeWrappedTypeNamed = define "encodeWrappedTypeNamed" $
-  doc "Generate an encoder for a wrapped type with the given element name" $
-  "ename" ~> "wt" ~>
-    -- The wrapper encoder takes a value of the nominal wrapper type. (#476)
-    MetaTerms.lambdaTyped "x" (Core.typeVariable (var "ename")) $
+  doc "Generate an encoder for a wrapped type with the given element name and nominal input type" $
+  "ename" ~> "dom" ~> "wt" ~>
+    -- The wrapper encoder takes a value of the nominal wrapper type, applied to its type parameters
+    -- when it has any (#476, #905).
+    MetaTerms.lambdaTyped "x" (var "dom") $
       DeepCore.injection _Term (DeepCore.field _Term_wrap
         (DeepCore.record _WrappedTerm [
           DeepCore.field _WrappedTerm_typeName (encodeName @@ var "ename"),
