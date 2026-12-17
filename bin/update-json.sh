@@ -2,6 +2,8 @@
 # Regenerate dist/json for textually-sourced packages from their .hydra sources on the PUBLISHED Java host (#672):
 # no Haskell, no local host build, no build slot. Compiles only the hydra.UpdateJson driver against the published
 # hydra-java/hydra-build artifacts (hydra.json "hostVersion", from Maven Central / ~/.m2), then runs it.
+# --local-host instead runs it on the local rollup built from dist/java (docs/recipes/migration-shims.md, Mode B),
+# for when the published host's parser cannot read .hydra printed by the current printer.
 # The non-Haskell counterpart of heads/haskell/bin/update-json-main.sh + update-json-test.sh for packages whose
 # package.json declares "textualSources": "all" (today: hydra-kernel), and byte-identical to it.
 #
@@ -12,6 +14,8 @@
 #   bin/update-json.sh --heap 8g              # JVM max heap (default 8g)
 #   bin/update-json.sh --host-version 0.18.2  # published host to run on (default: hydra.json hostVersion; required
 #                                             # while hostOverrides pins hydra-java to the local host)
+#   bin/update-json.sh --local-host           # bootstrap shim: run on the local rollup (needs dist/java, from any
+#                                             # sync with java among the targets)
 #
 # After an in-place run, each package's input digest (dist/json/<pkg>/build/{main,test}/digest.json) is refreshed
 # with bin/digest.sh, so the downstream assemble freshness gates see the new JSON.
@@ -24,6 +28,7 @@ source "$HYDRA_ROOT/bin/lib/common.sh"
 COMPARE=0
 HEAP=8g
 HOST_VERSION=""
+LOCAL_HOST=0
 PACKAGES=()
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -31,6 +36,7 @@ while [ $# -gt 0 ]; do
         --package) PACKAGES+=("$2"); shift 2 ;;
         --heap) HEAP="$2"; shift 2 ;;
         --host-version) HOST_VERSION="$2"; shift 2 ;;
+        --local-host) LOCAL_HOST=1; shift ;;
         --help|-h)
             awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"
             exit 0 ;;
@@ -38,14 +44,28 @@ while [ $# -gt 0 ]; do
     esac
 done
 
-if [ -z "$HOST_VERSION" ] && ! HOST_VERSION="$(python3 "$HYDRA_ROOT/bin/lib/hydra-packages.py" host-version hydra-java)"; then
-    echo "update-json.sh: hydra.json pins hydra-java to the local host (hostOverrides); pass --host-version" >&2
-    exit 2
+if [ "$LOCAL_HOST" = "1" ]; then
+    [ -z "$HOST_VERSION" ] || { echo "update-json.sh: --local-host and --host-version are exclusive" >&2; exit 2; }
+    for p in hydra-kernel hydra-build; do
+        if [ -z "$(find "$HYDRA_ROOT/dist/java/$p/src/main/java" -name '*.java' -print -quit 2>/dev/null)" ]; then
+            echo "update-json.sh: --local-host needs dist/java/$p; run a sync with java among the targets first" >&2
+            exit 1
+        fi
+    done
+    cd "$HYDRA_ROOT/heads/java"
+    echo "=== Compiling hydra.UpdateJson on the local host (local rollup from dist/java, bootstrap shim) ==="
+    ./gradlew --quiet :hydra-java:compileHeadsExtrasJava
+    JAVA_CP=$(./gradlew --quiet :hydra-java:printHeadsExtrasRuntimeClasspath | tail -1)
+else
+    if [ -z "$HOST_VERSION" ] && ! HOST_VERSION="$(python3 "$HYDRA_ROOT/bin/lib/hydra-packages.py" host-version hydra-java)"; then
+        echo "update-json.sh: hydra.json pins hydra-java to the local host (hostOverrides); pass --host-version or --local-host" >&2
+        exit 2
+    fi
+    cd "$HYDRA_ROOT/heads/java"
+    echo "=== Compiling hydra.UpdateJson against the published host (hydra-java $HOST_VERSION) ==="
+    ./gradlew --quiet -p update-json-driver -PhostVersion="$HOST_VERSION" classes
+    JAVA_CP=$(./gradlew --quiet -p update-json-driver -PhostVersion="$HOST_VERSION" printRuntimeClasspath | tail -1)
 fi
-cd "$HYDRA_ROOT/heads/java"
-echo "=== Compiling hydra.UpdateJson against the published host (hydra-java $HOST_VERSION) ==="
-./gradlew --quiet -p update-json-driver -PhostVersion="$HOST_VERSION" classes
-JAVA_CP=$(./gradlew --quiet -p update-json-driver -PhostVersion="$HOST_VERSION" printRuntimeClasspath | tail -1)
 
 PKG_ARGS=()
 for p in "${PACKAGES[@]+"${PACKAGES[@]}"}"; do

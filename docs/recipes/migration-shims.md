@@ -100,6 +100,11 @@ bin/generate-hydra-java-from-java.sh --local-host
 This compiles the coder from the local rollup (`:hydra-java:compileHeadsExtrasJava`, i.e. the local
 `dist/java` tree) instead of resolving `hydra-java` from Maven, then runs `hydra.UpdateJavaJson`.
 
+`bin/update-json.sh`, the driver that regenerates a `.hydra`-sourced package's `dist/json`, takes `--local-host`
+in the same way. Use it when the published host's parser cannot read `.hydra` printed by the current printer
+(it fails with "trailing input after module"); the local rollup parses with the kernel in this tree's `dist/json`.
+It needs `dist/java`, which any sync with `java` among the targets produces.
+
 ### Python local-host shim
 
 `bin/generate-hydra-python-from-python.sh` takes `--local-host`:

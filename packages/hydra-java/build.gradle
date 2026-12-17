@@ -73,6 +73,9 @@ sourceSets {
             include 'hydra/TransformJsonToTarget.java'
             include 'hydra/HydraTestBase.java'
             include 'hydra/UpdateJavaJson.java'
+            // hydra.UpdateJson (#672): bin/update-json.sh --local-host runs the .hydra -> dist/json driver here when
+            // the published host's parser cannot read the current .hydra sources.
+            include 'hydra/UpdateJson.java'
             include 'hydra/ProfileJavaCoder.java'
             // hydra.RegenerateSpec (#723): the Java-host driver behind bin/regenerate-spec.sh,
             // same shape as BenchInference.java above (reads dist/json, writes output files).
