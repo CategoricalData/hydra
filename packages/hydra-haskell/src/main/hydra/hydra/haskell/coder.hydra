@@ -1,0 +1,1071 @@
+# hydra-syntax: 2
+## Functions for encoding Hydra modules as Haskell modules
+module hydra.haskell.coder
+
+import hydra.core.adapt
+import hydra.core.analysis
+import hydra.core.annotations
+import hydra.core.coders
+import hydra.core.constants
+import hydra.core.dependencies
+import hydra.core.encode.model as encode.model
+import hydra.core.errors
+import hydra.core.file
+import hydra.core.formatting
+import hydra.core.graph
+import hydra.core.lexical
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.math
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.names as names
+import hydra.core.packaging as packaging
+import hydra.core.predicates
+import hydra.core.print.model as print.model
+import hydra.core.resolution
+import hydra.core.rewriting
+import hydra.core.scoping
+import hydra.core.serialization
+import hydra.core.strip
+import hydra.core.util as util
+import hydra.core.variables
+import hydra.haskell.environment
+import hydra.haskell.language
+import hydra.haskell.serde
+import hydra.haskell.syntax as syntax
+import hydra.haskell.utils
+
+## Adapt a Hydra type to Haskell's type system and encode it
+term adaptTypeToHaskellAndEncode = λnamespaces, typ, cx, g.
+  let enc := λt. encodeType namespaces t cx g
+  in case model.Type (deannotateType typ) {
+    variable _ = enc typ,
+    _ = eithers.bind
+        (adaptTypeForLanguage haskellLanguage typ)
+        (λadaptedType. enc adaptedType)}
+
+## Generate a constant name for a field (e.g., '_TypeName_fieldName')
+term constantForFieldName = λtname, fname. strings.concat ["_", names.localNameOf tname, "_", model.Name/ fname]
+
+## Generate a constant name for a type (e.g., '_TypeName')
+term constantForTypeName = λtname. strings.concat2 "_" (names.localNameOf tname)
+
+## Construct a Haskell module from a Hydra module and its definitions
+term constructModule = λoverlaySubs, namespaces, mod, defs, cx, g.
+  let hRaw := λnamespace. packaging.ModuleName/ namespace, h := λnamespace.
+      let raw := packaging.ModuleName/ namespace in
+      let parts := strings.splitOn "." raw in
+      let sub := strings.join
+          "."
+          (lists.drop 3:int32 parts) in
+      ifElse
+        (and
+          (and
+            (equal (lists.length parts) 4:int32)
+            (equal
+              (lists.take 3:int32 parts)
+              ["hydra", "core", "lib"]))
+          (sets.member sub overlaySubs))
+        (strings.concat2
+          "hydra.core.overlay.haskell.lib."
+          sub)
+        raw, createDeclarations := λdef. case packaging.Definition def {
+        type `type` = let name := packaging.TypeDefinition/name `type`, typ := model.TypeScheme/body
+              (packaging.TypeDefinition/body `type`)
+          in toTypeDeclarationsFrom
+            namespaces
+            name
+            typ
+            cx
+            g,
+        term `term` = eithers.bind
+            (toDataDeclaration namespaces `term` cx g)
+            (λd. right [d])}, importName := λname. syntax.ModuleName{strings.join
+        "."
+        (lists.map
+          capitalize
+          (strings.splitOn "." name))}, imports := lists.concat2
+      domainImports
+      standardImports, domainImports := let toImport := λpair.
+        let namespace := first pair, alias := second pair, name := h namespace
+        in syntax.Import{
+          qualified = true,
+          module = importName name,
+          as = given alias}
+    in lists.map
+      toImport
+      (maps.toList
+        (util.ModuleNames/mapping namespaces)), meta := gatherMetadata defs, condImport := λflag, triple. ifElse flag [triple] [], standardImports := let toImport := λtriple.
+        let name := first (first triple), malias := second (first triple), hidden := second triple, spec := ifElse
+            (lists.isEmpty hidden)
+            none
+            (given syntax.ImportSpec{
+              hiding = lists.map
+                  (λn. syntax.NamedImportExport{
+                      name = simpleName n})
+                  hidden})
+        in syntax.Import{
+          qualified = optionals.isGiven malias,
+          module = wrap(syntax.ModuleName){name},
+          as = optionals.map
+              (λx. wrap(syntax.ModuleName){x})
+              malias,
+          spec = spec}
+    in lists.map
+      toImport
+      (lists.concat
+        [
+          [
+            (
+              ("Prelude", none),
+              ["Enum", "Ordering", "decodeFloat", "encodeFloat", "fail", "lines", "map", "pure", "sum", "unlines"])],
+          [(("Data.Scientific", given "Sci"), []), (("Data.Void", none), [])],
+          condImport (HaskellModuleMetadata/usesByteString meta) (("Data.ByteString", given "B"), []),
+          condImport (HaskellModuleMetadata/usesInt meta) (("Data.Int", given "I"), []),
+          condImport (HaskellModuleMetadata/usesMap meta) (("Data.Map", given "M"), []),
+          condImport (HaskellModuleMetadata/usesSet meta) (("Data.Set", given "S"), []),
+          ifElse
+            (or (moduleContainsBinaryLiterals mod) (moduleContainsDecimalLiterals mod))
+            [(("Hydra.Core.Overlay.Haskell.Lib.Literals", given "Literals"), [])]
+            []])
+  in eithers.bind
+    (eithers.mapList createDeclarations defs)
+    (λdeclLists.
+      let decls := lists.concat declLists, mc := optionals.bind
+          (packaging.Module/metadata mod)
+          (λem. packaging.EntityMetadata/description em)
+      in right syntax.Module{
+        head = given syntax.ModuleHead{
+            comments = mc,
+            name = importName
+                (hRaw (packaging.Module/name mod)),
+            exports = []},
+        imports = imports,
+        declarations = decls})
+
+## Create an initial empty metadata record with all flags set to false
+term emptyMetadata =
+  HaskellModuleMetadata{
+    usesByteString = false,
+    usesInt = false,
+    usesMap = false,
+    usesSet = false,
+    usesVoid = false}
+
+## Encode a Hydra case statement as a Haskell case expression with a given scrutinee
+term encodeCaseExpression = λdepth, namespaces, stmt, scrutinee, cx, g.
+  let dn := model.CaseStatement/typeName stmt, def := model.CaseStatement/default stmt, fields := model.CaseStatement/cases stmt, toAlt := λfieldMap, field.
+      let fn := model.CaseAlternative/name field, `fun'` := model.CaseAlternative/handler field, v0 := strings.concat2 "v" (printInt32 depth), raw := model.Term{
+        application = model.Application{
+          function = `fun'`,
+          argument = model.Term{
+            variable = wrap(model.Name){v0}}}}, rhsTerm := simplifyTerm raw, v1 := ifElse
+          (isFreeVariableInTerm
+            wrap(model.Name){v0}
+            rhsTerm)
+          ignoredVariable
+          v0, hname := unionFieldReference
+          (sets.union
+            (sets.fromList
+              (maps.keys (Graph/boundTerms g)))
+            (sets.fromList
+              (maps.keys (Graph/schemaTypes g))))
+          namespaces
+          dn
+          fn
+      in eithers.bind
+        (optionals.match
+          (maps.lookup fn fieldMap)
+          (left Error{
+            resolution = ResolutionError{
+              noMatchingField = NoMatchingFieldError{
+                fieldName = fn}}})
+          (λfieldType.
+            let ft := model.FieldType/type fieldType, noArgs := [], singleArg := [syntax.Pattern{name = rawName v1}]
+            in case model.Type (deannotateType ft) {
+              unit _ = right noArgs,
+              _ = right singleArg}))
+        (λargs.
+          let lhs := applicationPattern hname args
+          in eithers.bind
+            (eithers.map
+              (λx. wrap(syntax.CaseRhs){x})
+              (encodeTerm
+                (add depth 1:int32)
+                namespaces
+                rhsTerm
+                cx
+                g))
+            (λrhs. right syntax.Alternative{
+                pattern = lhs,
+                rhs = rhs}))
+  in eithers.bind
+    (requireUnionType cx g dn)
+    (λrt.
+      let toFieldMapEntry := λf. (model.FieldType/name f, f), fieldMap := maps.fromList
+          (lists.map toFieldMapEntry rt)
+      in eithers.bind
+        (eithers.mapList (toAlt fieldMap) fields)
+        (λecases. eithers.bind
+            (optionals.match
+              def
+              (right [])
+              (λd. eithers.bind
+                  (eithers.map
+                    (λx. wrap(syntax.CaseRhs){x})
+                    (encodeTerm depth namespaces d cx g))
+                  (λcs.
+                    let lhs := syntax.Pattern{
+                      name = rawName ignoredVariable}, alt := syntax.Alternative{
+                      pattern = lhs,
+                      rhs = cs}
+                    in right [alt])))
+            (λdcases. right syntax.Expression{
+                case = syntax.CaseExpression{
+                  case = scrutinee,
+                  alternatives = lists.concat2 ecases dcases}})))
+
+## Encode a Hydra lambda as a Haskell expression
+term encodeLambdaTerm = λdepth, namespaces, lam, cx, g.
+  let v := model.Lambda/parameter lam, body := model.Lambda/body lam
+  in eithers.bind
+    (encodeTerm depth namespaces body cx g)
+    (λhbody. right (hslambda (elementReference namespaces v) hbody))
+
+## Encode a Hydra literal as a Haskell expression
+term encodeLiteral = λl, cx. case model.Literal l {
+    binary bs = right (hsapp
+        (hsvar "Literals.base64ToBinary")
+        (hslit syntax.Literal{string = binaryToBase64 bs})),
+    boolean b = right (hsvar (ifElse b "True" "False")),
+    decimal d = right (hsapp
+        (hsvar "Literals.stringToDecimal")
+        (hslit syntax.Literal{string = printDecimal d})),
+    float fv = case model.FloatValue fv {
+        float32 f = right (hslit syntax.Literal{float = f}),
+        float64 f = right (hslit syntax.Literal{double = f})},
+    integer iv = case model.IntegerValue iv {
+        bigint i = right (hslit syntax.Literal{integer = i}),
+        int8 i = right (hslit syntax.Literal{integer = int8ToBigint i}),
+        int16 i = right (hslit syntax.Literal{integer = int16ToBigint i}),
+        int32 i = right (hslit syntax.Literal{int = i}),
+        int64 i = right (hslit syntax.Literal{integer = int64ToBigint i}),
+        uint8 i = right (hslit syntax.Literal{integer = uint8ToBigint i}),
+        uint16 i = right (hslit syntax.Literal{integer = uint16ToBigint i}),
+        uint32 i = right (hslit syntax.Literal{integer = uint32ToBigint i}),
+        uint64 i = right (hslit syntax.Literal{integer = uint64ToBigint i})},
+    string s = right (hslit syntax.Literal{string = s}),
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "supported literal",
+            actual = print.model.literal l}}}}
+
+## Encode a record projection as a Haskell expression
+term encodeProjection = λnamespaces, proj.
+  let dn := model.Projection/typeName proj, fname := model.Projection/fieldName proj
+  in right syntax.Expression{
+    variable = recordFieldReference namespaces dn fname}
+
+## Encode a standalone (un-applied) case statement as a Haskell lambda over a case expression
+term encodeStandaloneCases = λdepth, namespaces, stmt, cx, g. eithers.map
+    (hslambda (rawName "x"))
+    (encodeCaseExpression
+      depth
+      namespaces
+      stmt
+      (hsvar "x")
+      cx
+      g)
+
+## Encode a Hydra term as a Haskell expression
+term encodeTerm = λdepth, namespaces, `term`, cx, g.
+  let encode := λt. encodeTerm depth namespaces t cx g in
+  let nonemptyMap := λm.
+      let lhs := hsvar "M.fromList", encodePair := λpair.
+          let k := first pair, v := second pair
+          in eithers.bind
+            (encode k)
+            (λhk. eithers.bind
+                (encode v)
+                (λhv. right syntax.Expression{
+                    tuple = [hk, hv]}))
+      in eithers.bind
+        (eithers.map
+          (λx. syntax.Expression{list = x})
+          (eithers.mapList encodePair (maps.toList m)))
+        (λrhs. right (hsapp lhs rhs)) in
+  let nonemptySet := λs.
+      let lhs := hsvar "S.fromList"
+      in eithers.bind
+        (encodeTerm
+          depth
+          namespaces
+          model.Term{list = sets.toList s}
+          cx
+          g)
+        (λrhs. right (hsapp lhs rhs)) in
+  case model.Term (deannotateTerm `term`) {
+    application app = let fun := model.Application/function app, arg := model.Application/argument app, deannotatedFun := deannotateTerm fun
+      in case model.Term deannotatedFun {
+        cases stmt = eithers.bind
+            (encode arg)
+            (λharg. encodeCaseExpression
+                depth
+                namespaces
+                stmt
+                harg
+                cx
+                g),
+        _ = eithers.bind
+            (encode fun)
+            (λhfun. eithers.bind
+                (encode arg)
+                (λharg. right (hsapp hfun harg)))},
+    cases stmt = encodeStandaloneCases depth namespaces stmt cx g,
+    either e = eithers.either
+        (λl. eithers.bind
+            (encode l)
+            (λhl. right (hsapp (hsvar "Left") hl)))
+        (λr. eithers.bind
+            (encode r)
+            (λhr. right (hsapp (hsvar "Right") hr)))
+        e,
+    lambda lam = encodeLambdaTerm depth namespaces lam cx g,
+    project proj = encodeProjection namespaces proj,
+    unwrap name = encodeUnwrap namespaces name,
+    let letTerm = let collectBindings := λlt.
+          let bs := model.Let/bindings lt in
+          let body := model.Let/body lt in
+          case model.Term (deannotateTerm body) {
+            let innerLt = let innerResult := collectBindings innerLt
+              in (lists.concat2 bs (first innerResult), second innerResult),
+            _ = (bs, body)}, collected := collectBindings letTerm, allBindings := first collected, finalBody := second collected, encodeBinding := λbinding.
+          let name := model.Binding/name binding, `term'` := model.Binding/term binding, hname := simpleName (model.Name/ name)
+          in eithers.bind
+            (encode `term'`)
+            (λhexpr. right syntax.LocalBinding{
+                value = simpleValueBinding hname hexpr none})
+      in eithers.bind
+        (eithers.mapList encodeBinding allBindings)
+        (λhbindings. eithers.bind
+            (encode finalBody)
+            (λhinner. right syntax.Expression{
+                let = syntax.LetExpression{
+                  bindings = hbindings,
+                  inner = hinner}})),
+    list els = eithers.bind
+        (eithers.mapList encode els)
+        (λhelems. right syntax.Expression{list = helems}),
+    literal v = encodeLiteral v cx,
+    map m = ifElse
+        (maps.isEmpty m)
+        (right (hsvar "M.empty"))
+        (nonemptyMap m),
+    optional m = optionals.match
+        m
+        (right (hsvar "Nothing"))
+        (λt. eithers.bind
+            (encode t)
+            (λht. right (hsapp (hsvar "Just") ht))),
+    pair p = eithers.bind
+        (encode (first p))
+        (λf. eithers.bind
+            (encode (second p))
+            (λs. right syntax.Expression{tuple = [f, s]})),
+    record `record` = let sname := model.Record/typeName `record`, fields := model.Record/fields `record`, toFieldUpdate := λfield.
+          let fn := model.Field/name field, ft := model.Field/term field, fieldRef := recordFieldReference namespaces sname fn
+          in eithers.bind
+            (encode ft)
+            (λhft. right syntax.FieldUpdate{
+                name = fieldRef,
+                value = hft}), typeName := elementReference namespaces sname
+      in eithers.bind
+        (eithers.mapList toFieldUpdate fields)
+        (λupdates. right syntax.Expression{
+            constructRecord = syntax.RecordExpression{
+              name = typeName,
+              fields = updates}}),
+    set s = ifElse
+        (sets.isEmpty s)
+        (right (hsvar "S.empty"))
+        (nonemptySet s),
+    typeLambda abs = let term1 := model.TypeLambda/body abs
+      in encode term1,
+    typeApplication typed = let term1 := model.TypeApplicationTerm/body typed
+      in encode term1,
+    inject injection = let sname := model.Injection/typeName injection, field := model.Injection/field injection, fn := model.Field/name field, ft := model.Field/term field, lhs := syntax.Expression{
+        variable = unionFieldReference
+            (sets.union
+              (sets.fromList
+                (maps.keys (Graph/boundTerms g)))
+              (sets.fromList
+                (maps.keys (Graph/schemaTypes g))))
+            namespaces
+            sname
+            fn}, dflt := eithers.map (hsapp lhs) (encode ft)
+      in eithers.bind
+        (requireUnionField cx g sname fn)
+        (λftyp. case model.Type (deannotateType ftyp) {unit _ = right lhs, _ = dflt}),
+    unit _ = right syntax.Expression{tuple = []},
+    variable name = right syntax.Expression{
+        variable = elementReference namespaces name},
+    wrap wrapped = let tname := model.WrappedTerm/typeName wrapped, `term'` := model.WrappedTerm/body wrapped, lhs := syntax.Expression{
+        variable = elementReference namespaces tname}
+      in eithers.bind
+        (encode `term'`)
+        (λrhs. right (hsapp lhs rhs)),
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "supported term",
+            actual = print.model.term `term`}}}}
+
+## Encode a Hydra type as a Haskell type
+term encodeType = λnamespaces, typ, cx, g.
+  let encode := λt. encodeType namespaces t cx g, ref := λname. right syntax.Type{
+        variable = elementReference namespaces name}, unitTuple := syntax.Type{tuple = []}
+  in case model.Type (deannotateType typ) {
+    application app = let lhs := model.ApplicationType/function app, rhs := model.ApplicationType/argument app
+      in eithers.bind
+        (encode lhs)
+        (λhlhs. eithers.bind
+            (encode rhs)
+            (λhrhs. right (toTypeApplication [hlhs, hrhs]))),
+    either eitherType = let `left'` := model.EitherType/left eitherType, `right'` := model.EitherType/right eitherType
+      in eithers.bind
+        (encode `left'`)
+        (λhleft. eithers.bind
+            (encode `right'`)
+            (λhright. right (toTypeApplication
+                [syntax.Type{variable = rawName "Either"}, hleft, hright]))),
+    effect et = eithers.bind
+        (encode et)
+        (λhet. right (toTypeApplication
+            [syntax.Type{variable = rawName "IO"}, het])),
+    function funType = let dom := model.FunctionType/domain funType, cod := model.FunctionType/codomain funType
+      in eithers.bind
+        (encode dom)
+        (λhdom. eithers.bind
+            (encode cod)
+            (λhcod. right syntax.Type{
+                function = syntax.FunctionType{
+                  domain = hdom,
+                  codomain = hcod}})),
+    forall forallType = let v := model.ForallType/parameter forallType, body := model.ForallType/body forallType
+      in encode body,
+    list lt = eithers.bind
+        (encode lt)
+        (λhlt. right syntax.Type{list = hlt}),
+    literal lt = case model.LiteralType lt {
+        binary _ = right syntax.Type{
+            variable = rawName "B.ByteString"},
+        boolean _ = right syntax.Type{
+            variable = rawName "Bool"},
+        decimal _ = right syntax.Type{
+            variable = rawName "Sci.Scientific"},
+        float ft = case model.FloatType ft {
+            float32 _ = right syntax.Type{
+                variable = rawName "Float"},
+            float64 _ = right syntax.Type{
+                variable = rawName "Double"}},
+        integer it = case model.IntegerType it {
+            bigint _ = right syntax.Type{
+                variable = rawName "Integer"},
+            int8 _ = right syntax.Type{
+                variable = rawName "I.Int8"},
+            int16 _ = right syntax.Type{
+                variable = rawName "I.Int16"},
+            int32 _ = right syntax.Type{
+                variable = rawName "Int"},
+            int64 _ = right syntax.Type{
+                variable = rawName "I.Int64"},
+            _ = left Error{
+                extraction = ExtractionError{
+                  unexpectedShape = UnexpectedShapeError{
+                    expected = "supported integer type",
+                    actual = print.model.integerType it}}}},
+        string _ = right syntax.Type{
+            variable = rawName "String"},
+        _ = left Error{
+            extraction = ExtractionError{
+              unexpectedShape = UnexpectedShapeError{
+                expected = "supported literal type",
+                actual = print.model.literalType lt}}}},
+    map mapType = let kt := model.MapType/keys mapType, vt := model.MapType/values mapType
+      in eithers.bind
+        (encode kt)
+        (λhkt. eithers.bind
+            (encode vt)
+            (λhvt. right (toTypeApplication
+                [syntax.Type{variable = rawName "M.Map"}, hkt, hvt]))),
+    optional ot = eithers.bind
+        (encode ot)
+        (λhot. right (toTypeApplication
+            [syntax.Type{variable = rawName "Maybe"}, hot])),
+    pair pt = eithers.bind
+        (encode (model.PairType/first pt))
+        (λf. eithers.bind
+            (encode (model.PairType/second pt))
+            (λs. right syntax.Type{tuple = [f, s]})),
+    record _ = ref model.Name{"placeholder"},
+    set st = eithers.bind
+        (encode st)
+        (λhst. right (toTypeApplication
+            [syntax.Type{variable = rawName "S.Set"}, hst])),
+    union _ = ref model.Name{"placeholder"},
+    unit _ = right unitTuple,
+    variable v1 = ref v1,
+    void _ = right syntax.Type{variable = rawName "Void"},
+    wrap _ = ref model.Name{"placeholder"},
+    _ = left Error{
+        extraction = ExtractionError{
+          unexpectedShape = UnexpectedShapeError{
+            expected = "supported type",
+            actual = print.model.type typ}}}}
+
+## Encode a Hydra type as a Haskell type with typeclass assertions
+term encodeTypeWithClassAssertions = λnamespaces, explicitClasses, typ, cx, g.
+  let classes := maps.union
+      explicitClasses
+      (getImplicitTypeClasses typ), implicitClasses := getImplicitTypeClasses typ, encodeAssertion := λpair.
+      let name := first pair, cls := second pair, classLocal := model.Name/ cls, hname := rawName
+          (ifElse
+            (equal classLocal "equality")
+            "Eq"
+            (ifElse
+              (equal classLocal "ordering")
+              "Ord"
+              (capitalize classLocal))), htype := syntax.Type{
+        variable = rawName (model.Name/ name)}
+      in syntax.Constraint{
+        class = syntax.ClassConstraint{
+          name = hname,
+          types = [htype]}}, assertPairs := lists.concat
+      (lists.map toPairs (maps.toList classes)), toPairs := λmapEntry.
+      let name := first mapEntry, clsSet := second mapEntry, toPair := λc. (name, c)
+      in lists.map toPair (sets.toList clsSet)
+  in eithers.bind
+    (adaptTypeToHaskellAndEncode
+      namespaces
+      typ
+      cx
+      g)
+    (λhtyp. ifElse
+        (lists.isEmpty assertPairs)
+        (right htyp)
+        (let encoded := lists.map encodeAssertion assertPairs, hassert := ifElse
+            (equal (lists.length encoded) 1:int32)
+            (optionals.withDefault
+              syntax.Constraint{
+                tuple = encoded}
+              (lists.head encoded))
+            syntax.Constraint{
+              tuple = encoded}
+        in right syntax.Type{
+          ctx = syntax.ConstrainedType{
+            ctx = hassert,
+            type = htyp}}))
+
+## Encode an unwrap term as a Haskell expression
+term encodeUnwrap = λnamespaces, name. right syntax.Expression{
+    variable = elementReference
+        namespaces
+        (names.qname
+          (optionals.withDefault
+            packaging.ModuleName{""}
+            (names.moduleNameOf name))
+          (newtypeAccessorName name))}
+
+## Extend metadata by analyzing a term for standard import usage (bottom-up step function)
+term extendMetaForTerm = λmeta, `term`. case model.Term `term` {
+    map _ = setMetaUsesMap true meta,
+    set _ = setMetaUsesSet true meta,
+    _ = meta}
+
+## Extend metadata by analyzing a type for standard import usage (bottom-up step function)
+term extendMetaForType = λmeta, typ. case model.Type (deannotateType typ) {
+    literal lt = case model.LiteralType lt {
+        binary _ = setMetaUsesByteString true meta,
+        integer it = case model.IntegerType it {
+            int8 _ = setMetaUsesInt true meta,
+            int16 _ = setMetaUsesInt true meta,
+            int64 _ = setMetaUsesInt true meta,
+            _ = meta},
+        _ = meta},
+    map _ = setMetaUsesMap true meta,
+    set _ = setMetaUsesSet true meta,
+    void _ = setMetaUsesVoid true meta,
+    _ = meta}
+
+## Find type variables that require an Ord constraint (used in maps or sets)
+term findOrdVariables = λtyp.
+  let fold := λnames, `typ'`. case model.Type `typ'` {
+        map mapType = let kt := model.MapType/keys mapType
+          in tryType names kt,
+        set et = tryType names et,
+        _ = names}, isTypeVariable := λv. optionals.isNone (names.moduleNameOf v), tryType := λnames, t. case model.Type (deannotateType t) {
+        variable v = ifElse
+            (isTypeVariable v)
+            (sets.insert v names)
+            names,
+        _ = names}
+  in foldOverType TraversalOrder{pre} fold sets.empty typ
+
+## Gather metadata from definitions by bottom-up traversal of all terms and types
+term gatherMetadata = λdefs.
+  let addDef := λmeta, def. case packaging.Definition def {
+        term termDef = let `term` := packaging.TermDefinition/body termDef in
+          let metaWithTerm := foldOverTerm
+              TraversalOrder{pre}
+              (λm, t. extendMetaForTerm m t)
+              meta
+              `term` in
+          optionals.match
+            (optionals.map
+              termSignatureToTypeScheme
+              (packaging.TermDefinition/signature termDef))
+            metaWithTerm
+            (λts. foldOverType
+                TraversalOrder{pre}
+                (λm, t. extendMetaForType m t)
+                metaWithTerm
+                (model.TypeScheme/body ts)),
+        type typeDef = let typ := model.TypeScheme/body
+              (packaging.TypeDefinition/body typeDef)
+          in foldOverType
+            TraversalOrder{pre}
+            (λm, t. extendMetaForType m t)
+            meta
+            typ}
+  in lists.foldl addDef emptyMetadata defs
+
+## Get implicit typeclass constraints for type variables that need Ord
+term getImplicitTypeClasses = λtyp.
+  let toPair := λname. (name, sets.fromList [model.Name{"ordering"}])
+  in maps.fromList (lists.map toPair (sets.toList (findOrdVariables typ)))
+
+## Whether to include type definitions in generated Haskell modules
+term includeTypeDefinitions = false
+
+## The key used to track Haskell variable depth in annotations
+term keyHaskellVar = model.Name{"haskellVar"}
+
+## Convert a Hydra module to Haskell source code as a filepath-to-content map
+term moduleToHaskell = λoverlaySubs, mod, defs, cx, g. eithers.bind
+    (moduleToHaskellModule overlaySubs mod defs cx g)
+    (λhsmod.
+      let s := printExpr (parenthesize (moduleToExpr hsmod)), filepath := names.moduleNameToFilePath
+          util.CaseConvention{pascal}
+          FileExtension{"hs"}
+          (packaging.Module/name mod)
+      in right (maps.singleton filepath s))
+
+## Convert a Hydra module and definitions to a Haskell module AST
+term moduleToHaskellModule = λoverlaySubs, mod, defs, cx, g. eithers.bind
+    (namespacesForModule mod cx g)
+    (λnamespaces. constructModule
+        overlaySubs
+        namespaces
+        mod
+        defs
+        cx
+        g)
+
+## Generate Haskell declarations for type and field name constants
+term nameDecls = λnamespaces, name, typ.
+  let nm := model.Name/ name, toDecl := λn, pair.
+      let k := first pair, v := second pair
+      in syntax.Declaration{
+        valueBinding = syntax.ValueBinding{
+          simple = syntax.SimpleValueBinding{
+            pattern = applicationPattern (simpleName k) [],
+            rhs = syntax.RightHandSide{syntax.Expression{
+              application = syntax.ApplicationExpression{
+                function = syntax.Expression{
+                  variable = elementReference namespaces n},
+                argument = syntax.Expression{
+                  literal = syntax.Literal{
+                    string = v}}}}}}}}, nameDecl := (constantForTypeName name, nm), fieldDecls := lists.map toConstant (fieldsOf typ), toConstant := λfieldType.
+      let fname := model.FieldType/name fieldType
+      in (constantForFieldName name fname, model.Name/ fname)
+  in ifElse
+    useCoreImport
+    (lists.cons
+      (toDecl model.Name{"hydra.core.model.Name"} nameDecl)
+      (lists.map (toDecl model.Name{"hydra.core.model.Name"}) fieldDecls))
+    []
+
+## Set the usesByteString flag in Haskell module metadata
+term setMetaUsesByteString = λb, m. HaskellModuleMetadata{
+    usesByteString = b,
+    usesInt = HaskellModuleMetadata/usesInt m,
+    usesMap = HaskellModuleMetadata/usesMap m,
+    usesSet = HaskellModuleMetadata/usesSet m,
+    usesVoid = HaskellModuleMetadata/usesVoid m}
+
+## Set the usesInt flag in Haskell module metadata
+term setMetaUsesInt = λb, m. HaskellModuleMetadata{
+    usesByteString = HaskellModuleMetadata/usesByteString m,
+    usesInt = b,
+    usesMap = HaskellModuleMetadata/usesMap m,
+    usesSet = HaskellModuleMetadata/usesSet m,
+    usesVoid = HaskellModuleMetadata/usesVoid m}
+
+## Set the usesMap flag in Haskell module metadata
+term setMetaUsesMap = λb, m. HaskellModuleMetadata{
+    usesByteString = HaskellModuleMetadata/usesByteString m,
+    usesInt = HaskellModuleMetadata/usesInt m,
+    usesMap = b,
+    usesSet = HaskellModuleMetadata/usesSet m,
+    usesVoid = HaskellModuleMetadata/usesVoid m}
+
+## Set the usesSet flag in Haskell module metadata
+term setMetaUsesSet = λb, m. HaskellModuleMetadata{
+    usesByteString = HaskellModuleMetadata/usesByteString m,
+    usesInt = HaskellModuleMetadata/usesInt m,
+    usesMap = HaskellModuleMetadata/usesMap m,
+    usesSet = b,
+    usesVoid = HaskellModuleMetadata/usesVoid m}
+
+## Set the usesVoid flag in Haskell module metadata
+term setMetaUsesVoid = λb, m. HaskellModuleMetadata{
+    usesByteString = HaskellModuleMetadata/usesByteString m,
+    usesInt = HaskellModuleMetadata/usesInt m,
+    usesMap = HaskellModuleMetadata/usesMap m,
+    usesSet = HaskellModuleMetadata/usesSet m,
+    usesVoid = b}
+
+## Convert a Hydra term definition to a Haskell declaration with comments
+term toDataDeclaration = λnamespaces, def, cx, g.
+  let name := packaging.TermDefinition/name def, `term` := packaging.TermDefinition/body def, typ := optionals.map
+      termSignatureToTypeScheme
+      (packaging.TermDefinition/signature def), hname := simpleName (names.localNameOf name), rewriteValueBinding := λvb. case syntax.ValueBinding vb {
+        simple simple = let `pattern'` := syntax.SimpleValueBinding/pattern simple, rhs := syntax.SimpleValueBinding/rhs simple, bindings := syntax.SimpleValueBinding/localBindings
+              simple
+          in case syntax.Pattern `pattern'` {
+            application appPat = let `name'` := syntax.ApplicationPattern/name appPat, args := syntax.ApplicationPattern/args appPat, rhsExpr := syntax.RightHandSide/ rhs
+              in case syntax.Expression rhsExpr {
+                lambda `lambda'` = let vars := syntax.LambdaExpression/bindings
+                      `lambda'`, body := syntax.LambdaExpression/inner `lambda'`, newPattern := applicationPattern
+                      `name'`
+                      (lists.concat2 args vars), newRhs := wrap(syntax.RightHandSide){body}
+                  in rewriteValueBinding
+                    syntax.ValueBinding{
+                      simple = syntax.SimpleValueBinding{
+                        pattern = newPattern,
+                        rhs = newRhs,
+                        localBindings = bindings}},
+                _ = vb},
+            _ = vb}}, toDecl := λcomments, `hname'`, `term'`, bindings. case model.Term (deannotateTerm `term'`) {
+        let letTerm = let lbindings := model.Let/bindings letTerm, env := model.Let/body letTerm, toTermDefinition := λ`hname''`, `hterm'`. syntax.LocalBinding{
+                value = simpleValueBinding
+                    `hname''`
+                    `hterm'`
+                    none}, hnames := lists.map
+              (λbinding. simpleName
+                  (model.Name/ (model.Binding/name binding)))
+              lbindings, terms := lists.map model.Binding/term lbindings
+          in eithers.bind
+            (eithers.mapList
+              (λt. encodeTerm 0:int32 namespaces t cx g)
+              terms)
+            (λhterms.
+              let hbindings := lists.zipWith
+                  toTermDefinition
+                  hnames
+                  hterms, prevBindings := optionals.match
+                  bindings
+                  []
+                  (λlb. syntax.LocalBindings/ lb), allBindings := lists.concat2 prevBindings hbindings
+              in toDecl
+                comments
+                `hname'`
+                env
+                (given wrap(syntax.LocalBindings){allBindings})),
+        _ = eithers.bind
+            (encodeTerm
+              0:int32
+              namespaces
+              `term'`
+              cx
+              g)
+            (λhterm.
+              let vb := simpleValueBinding
+                  `hname'`
+                  hterm
+                  bindings, schemeConstraints := optionals.match
+                  typ
+                  maps.empty
+                  (λts. model.TypeScheme/constraints ts), schemeClasses := typeSchemeConstraintsToClassMap
+                  schemeConstraints
+              in eithers.bind
+                (getTypeClasses
+                  cx
+                  g
+                  (removeTypesFromTerm `term`))
+                (λexplicitClasses.
+                  let combinedClasses := maps.union schemeClasses explicitClasses in
+                  let schemeType := optionals.match
+                      typ
+                      model.Type{
+                        `unit`}
+                      (λts. model.TypeScheme/body ts) in
+                  eithers.bind
+                    (encodeTypeWithClassAssertions
+                      namespaces
+                      combinedClasses
+                      schemeType
+                      cx
+                      g)
+                    (λhtype.
+                      let decl := syntax.Declaration{
+                        typedBinding = syntax.TypedBinding{
+                          typeSignature = syntax.TypeSignature{
+                            name = `hname'`,
+                            type = htype},
+                          valueBinding = rewriteValueBinding vb,
+                          comments = comments}}
+                      in right decl)))}
+  in eithers.bind
+    (getTermDescription cx g `term`)
+    (λcomments. toDecl comments hname `term` none)
+
+## Convert a Hydra type definition to Haskell declarations
+term toTypeDeclarationsFrom = λnamespaces, elementName, typ, cx, g.
+  let lname := names.localNameOf elementName, hname := simpleName lname, declHead := λname, `vars'`. optionals.withDefault
+        syntax.DeclarationHead{
+          simple = name}
+        (optionals.map
+          (λp.
+            let h := first p, rest := second p, hvar := syntax.Variable{simpleName (model.Name/ h)}
+            in syntax.DeclarationHead{
+              application = syntax.ApplicationDeclarationHead{
+                function = declHead name rest,
+                operand = hvar}})
+          (lists.uncons `vars'`)), newtypeCons := λtname, `typ'`.
+      let hname0 := simpleName (newtypeAccessorName tname)
+      in eithers.bind
+        (adaptTypeToHaskellAndEncode
+          namespaces
+          `typ'`
+          cx
+          g)
+        (λhtype.
+          let hfield := syntax.Field{
+            name = hname0,
+            type = htype}, constructorName := simpleName (names.localNameOf tname)
+          in right syntax.Constructor{
+            record = syntax.RecordConstructor{
+              name = constructorName,
+              fields = [hfield]}}), recordCons := λ`lname'`, fields.
+      let toField := λfieldType.
+          let fname := model.FieldType/name fieldType, ftype := model.FieldType/type fieldType, `hname'` := simpleName
+              (strings.concat2
+                (decapitalize `lname'`)
+                (capitalize (model.Name/ fname)))
+          in eithers.bind
+            (adaptTypeToHaskellAndEncode
+              namespaces
+              ftype
+              cx
+              g)
+            (λhtype. eithers.bind
+                (getTypeDescription cx g ftype)
+                (λcomments. right syntax.Field{
+                    name = `hname'`,
+                    type = htype,
+                    comments = comments}))
+      in eithers.bind
+        (eithers.mapList toField fields)
+        (λhFields. right syntax.Constructor{
+            record = syntax.RecordConstructor{
+              name = simpleName `lname'`,
+              fields = hFields}}), unionCons := λ`boundNames'`, `lname'`, fieldType.
+      let fname := model.FieldType/name fieldType, ftype := model.FieldType/type fieldType, deconflict := λname.
+          let tname := names.unqualifyName
+              util.QualifiedName{
+                moduleName = given (first
+                    (util.ModuleNames/focus namespaces)),
+                local = name}
+          in ifElse
+            (sets.member tname `boundNames'`)
+            (deconflict (strings.concat2 name "_"))
+            name
+      in eithers.bind
+        (getTypeDescription cx g ftype)
+        (λcomments.
+          let nm := deconflict
+              (strings.concat2
+                (capitalize `lname'`)
+                (capitalize (model.Name/ fname)))
+          in eithers.bind
+            (ifElse
+              (equal
+                (deannotateType ftype)
+                model.Type{
+                  `unit`})
+              (right [])
+              (eithers.bind
+                (adaptTypeToHaskellAndEncode
+                  namespaces
+                  ftype
+                  cx
+                  g)
+                (λhtype. right [htype])))
+            (λtypeList. right syntax.Constructor{
+                ordinary = syntax.PositionalConstructor{
+                  name = simpleName nm,
+                  fields = typeList,
+                  comments = comments}}))
+  in eithers.bind
+    (isSerializableByName cx g elementName)
+    (λisSer.
+      let deriv := syntax.DerivingClause{ifElse
+        isSer
+        (lists.map
+          rawName
+          ["Eq", "Ord", "Read", "Show"])
+        []}, unpackResult := unpackForallType typ, vars := first unpackResult, `t'` := second unpackResult, hd := declHead hname (lists.reverse vars)
+      in eithers.bind
+        (getTypeDescription cx g typ)
+        (λcomments. eithers.bind
+            (case model.Type (deannotateType `t'`) {
+              record rt = eithers.bind
+                  (recordCons lname rt)
+                  (λcons. right syntax.Declaration{
+                      data = syntax.DataDeclaration{
+                        keyword = syntax.DataKeyword{
+                          data},
+                        context = [],
+                        head = hd,
+                        constructors = [cons],
+                        deriving = [deriv],
+                        comments = comments}}),
+              union rt = eithers.bind
+                  (eithers.mapList
+                    (unionCons
+                      (sets.fromList
+                        (maps.keys (Graph/boundTerms g)))
+                      lname)
+                    rt)
+                  (λcons. right syntax.Declaration{
+                      data = syntax.DataDeclaration{
+                        keyword = syntax.DataKeyword{
+                          data},
+                        context = [],
+                        head = hd,
+                        constructors = cons,
+                        deriving = [deriv],
+                        comments = comments}}),
+              wrap wrapped = eithers.bind
+                  (newtypeCons elementName wrapped)
+                  (λcons. right syntax.Declaration{
+                      data = syntax.DataDeclaration{
+                        keyword = syntax.DataKeyword{
+                          newtype},
+                        context = [],
+                        head = hd,
+                        constructors = [cons],
+                        deriving = [deriv],
+                        comments = comments}}),
+              _ = eithers.bind
+                  (adaptTypeToHaskellAndEncode
+                    namespaces
+                    typ
+                    cx
+                    g)
+                  (λhtype. right syntax.Declaration{
+                      type = syntax.TypeSynonymDeclaration{
+                        name = hd,
+                        type = htype,
+                        comments = comments}})})
+            (λdecl. eithers.bind
+                (ifElse
+                  includeTypeDefinitions
+                  (eithers.bind
+                    (typeDecl namespaces elementName typ cx g)
+                    (λ`decl'`. right [`decl'`]))
+                  (right []))
+                (λtdecls.
+                  let `nameDecls'` := nameDecls namespaces elementName typ
+                  in right (lists.concat
+                    [[decl], `nameDecls'`, tdecls])))))
+
+## Generate a Haskell declaration for a type definition constant
+term typeDecl = λnamespaces, name, typ, cx, g.
+  let typeName := λns, `name'`. names.qname ns (typeNameLocal `name'`), typeNameLocal := λ`name'`. strings.concat
+        ["_", names.localNameOf `name'`, "_type_"], rawTerm := encode.model.type typ, rewrite := λrecurse, `term`.
+      let variantResult := case model.Term (deannotateTerm `term`) {
+          inject inj = ifElse
+              (equal
+                (model.Injection/typeName inj)
+                model.Name{"hydra.core.model.Type"})
+              (given (model.Injection/field inj))
+              none,
+          _ = none}, decodeString := λ`term`. case model.Term (deannotateTerm `term`) {
+            literal lit = case model.Literal lit {
+                string s = given s,
+                _ = none},
+            _ = none}, decodeName := λ`term`. case model.Term (deannotateTerm `term`) {
+            wrap wt = ifElse
+                (equal
+                  (model.WrappedTerm/typeName wt)
+                  model.Name{"hydra.core.model.Name"})
+                (optionals.map
+                  (λx. wrap(model.Name){x})
+                  (decodeString (model.WrappedTerm/body wt)))
+                none,
+            _ = none}, forType := λfield.
+          let fname := model.Field/name field, fterm := model.Field/term field
+          in ifElse
+            (equal fname model.Name{"record"})
+            none
+            (ifElse
+              (equal fname model.Name{"variable"})
+              (optionals.bind
+                (decodeName fterm)
+                forVariableType)
+              none), forVariableType := λvname.
+          let qname := names.qualifyName vname, mns := util.QualifiedName/moduleName qname, local := util.QualifiedName/local qname
+          in optionals.map
+            (λns. model.Term{
+                variable = names.qname
+                    ns
+                    (strings.concat ["_", local, "_type_"])})
+            mns
+      in optionals.withDefault
+        (recurse `term`)
+        (optionals.bind variantResult forType), finalTerm := rewriteTerm rewrite rawTerm
+  in eithers.bind
+    (encodeTerm 0:int32 namespaces finalTerm cx g)
+    (λexpr.
+      let rhs := wrap(syntax.RightHandSide){expr}, hname := simpleName (typeNameLocal name), pat := applicationPattern hname [], decl := syntax.Declaration{
+        valueBinding = syntax.ValueBinding{
+          simple = syntax.SimpleValueBinding{
+            pattern = pat,
+            rhs = rhs}}}
+      in right decl)
+
+## Project type scheme constraints to a map of type variables to typeclass names
+term typeSchemeConstraintsToClassMap = λconstraints.
+  let constraintToName := λtcc. case model.TypeClassConstraint tcc {
+        simple className = given className}
+  in maps.map
+    (λmeta. sets.fromList
+        (optionals.givens
+          (lists.map
+            constraintToName
+            (sets.toList (model.TypeVariableConstraints/classes meta)))))
+    constraints
+
+## Whether to use the Hydra core import in generated modules
+term useCoreImport = true

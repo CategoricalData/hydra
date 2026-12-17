@@ -5,6 +5,7 @@
   "sourceLanguage": "haskell",
   "registries": ["haskell", "java", "scala"],
   "dependencies": ["hydra-kernel"],
+  "textualSources": "all",
   "modules": {
     "list": {
       "main": [

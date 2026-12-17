@@ -94,7 +94,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Constants.ns, Formatting.ns, Names.ns, Serialization.ns, HaskellOperators.ns, PrintDocs.ns] L.++ (HaskellSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.ast", ModuleName "hydra.core.constants", ModuleName "hydra.core.formatting", ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.names", ModuleName "hydra.core.packaging", ModuleName "hydra.core.print.docs", ModuleName "hydra.core.serialization", ModuleName "hydra.haskell.operators", ModuleName "hydra.haskell.syntax"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just ("Haskell operator precendence and associativity are drawn from:\n"
       <> "https://self-learning-java-tutorial.blogspot.com/2016/04/haskell-operator-precedence.html\n"
       <> "Other operators were investigated using GHCi, e.g. \":info (->)\"\n"

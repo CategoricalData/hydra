@@ -1,0 +1,123 @@
+# hydra-syntax: 2
+## Language constraints and reserved words for Haskell
+module hydra.haskell.language
+
+import hydra.core.coders
+import hydra.core.file
+import hydra.core.lib.lists
+import hydra.core.lib.sets
+import hydra.core.model
+import hydra.core.util
+import hydra.core.variants
+
+## Language constraints for Haskell
+term haskellLanguage = let literalVariants := fromList
+    [
+      LiteralVariant{`binary`},
+      LiteralVariant{`boolean`},
+      LiteralVariant{`decimal`},
+      LiteralVariant{float},
+      LiteralVariant{integer},
+      LiteralVariant{`string`}], floatTypes := fromList [FloatType{`float32`}, FloatType{`float64`}], integerTypes := fromList
+    [IntegerType{`bigint`}, IntegerType{`int8`}, IntegerType{`int16`}, IntegerType{`int32`}, IntegerType{`int64`}], termVariants := fromList
+    [
+      TermVariant{annotated},
+      TermVariant{application},
+      TermVariant{`cases`},
+      TermVariant{`either`},
+      TermVariant{lambda},
+      TermVariant{`let`},
+      TermVariant{`list`},
+      TermVariant{literal},
+      TermVariant{`map`},
+      TermVariant{`optional`},
+      TermVariant{pair},
+      TermVariant{`project`},
+      TermVariant{`record`},
+      TermVariant{`set`},
+      TermVariant{typeApplication},
+      TermVariant{typeLambda},
+      TermVariant{`inject`},
+      TermVariant{`unit`},
+      TermVariant{`unwrap`},
+      TermVariant{variable},
+      TermVariant{`wrap`}], typeVariants := fromList
+    [
+      TypeVariant{annotated},
+      TypeVariant{application},
+      TypeVariant{`either`},
+      TypeVariant{`effect`},
+      TypeVariant{function},
+      TypeVariant{`forall`},
+      TypeVariant{`list`},
+      TypeVariant{literal},
+      TypeVariant{`map`},
+      TypeVariant{`optional`},
+      TypeVariant{pair},
+      TypeVariant{`record`},
+      TypeVariant{`set`},
+      TypeVariant{`union`},
+      TypeVariant{`unit`},
+      TypeVariant{variable},
+      TypeVariant{`void`},
+      TypeVariant{`wrap`}], typePredicate := λ_. true
+in Language{
+  name = LanguageName{"hydra.haskell"},
+  constraints = LanguageConstraints{
+    literalVariants = literalVariants,
+    floatTypes = floatTypes,
+    integerTypes = integerTypes,
+    termVariants = termVariants,
+    typeVariants = typeVariants,
+    types = typePredicate},
+  supportedFeatures = fromList
+      [
+        LanguageFeature{partialApplication},
+        LanguageFeature{nestedCaseStatements},
+        LanguageFeature{nestedPolymorphicLetBindings}],
+  caseConventions = CaseConventions{
+    constant = CaseConvention{upperSnake},
+    directory = CaseConvention{pascal},
+    enumValue = CaseConvention{pascal},
+    field = CaseConvention{camel},
+    file = CaseConvention{pascal},
+    module = CaseConvention{pascal},
+    term = CaseConvention{camel},
+    termVariable = CaseConvention{camel},
+    type = CaseConvention{pascal},
+    typeVariable = CaseConvention{camel}},
+  defaultFileExtension = FileExtension{"hs"}}
+
+## Created on 2025-02-28 using GHCi 9.6.6
+##
+## You can reproduce these lists of symbols by issuing the command `:browse Prelude` in GHCi, pasting the results into
+## /tmp/browse_Prelude.txt, and then running the Bash command provided with each list.
+##
+## See also https://www.haskell.org/onlinereport/standard-prelude.html
+term reservedWords = let keywordSymbols := [
+    "case",
+    "class",
+    "data",
+    "default",
+    "deriving",
+    "do",
+    "else",
+    "forall",
+    "foreign",
+    "if",
+    "import",
+    "in",
+    "infix",
+    "infixl",
+    "infixr",
+    "instance",
+    "let",
+    "module",
+    "newtype",
+    "of",
+    "then",
+    "type",
+    "where"]@{
+    description = "Haskell's strictly reserved keywords; they cannot be used as identifiers."}, reservedSymbols := ["Bool", "Double", "False", "Float", "Int", "Integer", "Just", "Maybe", "Nothing", "Ord", "Show", "String", "True"]@{
+    description = "Hydra uses these symbols in generated code, so we reserve them to avoid conflicts."}
+in fromList (concat2 keywordSymbols reservedSymbols)

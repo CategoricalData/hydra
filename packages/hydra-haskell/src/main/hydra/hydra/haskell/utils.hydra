@@ -1,0 +1,264 @@
+# hydra-syntax: 2
+## Utilities for working with Haskell syntax trees
+module hydra.haskell.utils
+
+import hydra.core.analysis
+import hydra.core.formatting
+import hydra.core.graph
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.math
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.names
+import hydra.core.packaging as packaging
+import hydra.core.strip
+import hydra.core.util as util
+import hydra.haskell.language
+import hydra.haskell.syntax as syntax
+
+## Create an application pattern from a name and argument patterns
+term applicationPattern = λname, args. syntax.Pattern{
+    application = syntax.ApplicationPattern{
+      name = name,
+      args = args}}
+
+## Generate a Haskell name reference for a Hydra element
+term elementReference = λnamespaces, name.
+  let namespacePair := util.ModuleNames/focus namespaces, gname := first namespacePair, gmod := syntax.ModuleName/ (second namespacePair), namespacesMap := util.ModuleNames/mapping namespaces, qname := qualifyName name, local := util.QualifiedName/local qname, escLocal := sanitizeHaskellName local, mns := util.QualifiedName/moduleName qname
+  in optionals.match
+    (util.QualifiedName/moduleName qname)
+    (simpleName local)
+    (λns. optionals.match
+        (maps.lookup ns namespacesMap)
+        (simpleName local)
+        (λmn.
+          let aliasStr := syntax.ModuleName/ mn
+          in ifElse
+            (equal ns gname)
+            (simpleName escLocal)
+            (rawName (strings.concat [aliasStr, ".", sanitizeHaskellName local]))))
+
+## Create a Haskell function application expression
+term hsapp = λl, r. syntax.Expression{application = syntax.ApplicationExpression{function = l, argument = r}}
+
+## Create a Haskell lambda expression
+term hslambda = λname, rhs. syntax.Expression{
+    lambda = syntax.LambdaExpression{
+      bindings = [syntax.Pattern{name = name}],
+      inner = rhs}}
+
+## Create a Haskell literal expression
+term hslit = λlit. syntax.Expression{literal = lit}
+
+## Create a Haskell variable expression from a string
+term hsvar = λs. syntax.Expression{variable = rawName s}
+
+## Compute the Haskell module namespaces for a Hydra module. The alias-collision rule below (shortest original module name wins the shortest alias) is the canonical algorithm documented in docs/specification/syntax.md, "Printer alias choice" -- the textual syntax's own printer reuses it unchanged, skipping only the PascalCase-join step this Haskell-specific encoding needs on top.
+term namespacesForModule = λmod, cx, g. eithers.bind
+    (moduleDependencyModuleNames cx g true true true true mod)
+    (λtermNss.
+      let knownNss := sets.fromList
+          (optionals.givens
+            (lists.map
+              moduleNameOf
+              (lists.concat2
+                (maps.keys (Graph/schemaTypes g))
+                (maps.keys (Graph/boundTerms g))))) in
+      let rawDeclaredNss := sets.fromList
+          (lists.map
+            (λdep. packaging.ModuleDependency/module dep)
+            (packaging.Module/dependencies mod)) in
+      let declaredNss := sets.fromList
+          (lists.filter
+            (λns. sets.member ns knownNss)
+            (sets.toList rawDeclaredNss)) in
+      let ownNs := packaging.Module/name mod in
+      let nss := sets.delete ownNs (sets.union termNss declaredNss) in
+      let ns := ownNs in
+      let segmentsOf := λnamespace. strings.splitOn
+            "."
+            (packaging.ModuleName/ namespace) in
+      let aliasFromSuffix := λsegs, n.
+          let dropCount := sub (lists.length segs) n, suffix := lists.drop dropCount segs, capitalizedSuffix := lists.map capitalize suffix
+          in syntax.ModuleName{strings.concat capitalizedSuffix} in
+      let toModuleName := λnamespace. aliasFromSuffix
+            (segmentsOf namespace)
+            1:int32 in
+      let focusPair := (ns, toModuleName ns) in
+      let nssAsList := sets.toList nss in
+      let segsMap := maps.fromList
+          (lists.map (λnm. (nm, segmentsOf nm)) nssAsList) in
+      let maxSegs := lists.foldl
+          (λa, b. ifElse (gt a b) a b)
+          1:int32
+          (lists.map
+            (λnm. lists.length (segmentsOf nm))
+            nssAsList) in
+      let initialState := maps.fromList
+          (lists.map (λnm. (nm, 1:int32)) nssAsList) in
+      let segsFor := λnm. optionals.withDefault [] (maps.lookup nm segsMap) in
+      let takenFor := λstate, nm. optionals.withDefault
+            1:int32
+            (maps.lookup nm state) in
+      let growStep := λstate, `_ign`.
+          let aliasEntries := lists.map
+              (λnm.
+                let segs := segsFor nm, n := takenFor state nm, segCount := lists.length segs, aliasStr := syntax.ModuleName/
+                    (aliasFromSuffix segs n)
+                in (nm, (n, (segCount, aliasStr))))
+              nssAsList, aliasCounts := lists.foldl
+              (λm, e.
+                let k := second (second (second e))
+                in maps.insert
+                  k
+                  (add
+                    1:int32
+                    (optionals.withDefault
+                      0:int32
+                      (maps.lookup k m)))
+                  m)
+              maps.empty
+              aliasEntries, aliasMinSegs := lists.foldl
+              (λm, e.
+                let segCount := first (second (second e)), k := second (second (second e)), existing := maps.lookup k m
+                in maps.insert
+                  k
+                  (optionals.match
+                    existing
+                    segCount
+                    (λprev. ifElse (lt segCount prev) segCount prev))
+                  m)
+              maps.empty
+              aliasEntries in
+          let aliasMinSegsCount := lists.foldl
+              (λm, e.
+                let segCount := first (second (second e)), k := second (second (second e)), minSegs := optionals.withDefault
+                    segCount
+                    (maps.lookup k aliasMinSegs)
+                in ifElse
+                  (equal segCount minSegs)
+                  (maps.insert
+                    k
+                    (add
+                      1:int32
+                      (optionals.withDefault
+                        0:int32
+                        (maps.lookup k m)))
+                    m)
+                  m)
+              maps.empty
+              aliasEntries in
+          maps.fromList
+            (lists.map
+              (λe.
+                let nm := first e, n := first (second e), segCount := first (second (second e)), aliasStr := second (second (second e)), count := optionals.withDefault
+                    0:int32
+                    (maps.lookup aliasStr aliasCounts), minSegs := optionals.withDefault
+                    segCount
+                    (maps.lookup aliasStr aliasMinSegs), minSegsCount := optionals.withDefault
+                    0:int32
+                    (maps.lookup aliasStr aliasMinSegsCount), canGrow := and
+                    (gt count 1:int32)
+                    (and
+                      (gt segCount n)
+                      (or
+                        (gt segCount minSegs)
+                        (gt minSegsCount 1:int32))), newN := ifElse canGrow (add n 1:int32) n
+                in (nm, newN))
+              aliasEntries) in
+      let finalState := lists.foldl
+          growStep
+          initialState
+          (lists.replicate maxSegs unit) in
+      let resultMap := maps.fromList
+          (lists.map
+            (λnm. (nm, aliasFromSuffix (segsFor nm) (takenFor finalState nm)))
+            nssAsList) in
+      right util.ModuleNames{focus = focusPair, mapping = resultMap})
+
+## Generate an accessor name for a newtype wrapper (e.g., 'unFoo' for Foo)
+term newtypeAccessorName = λname. strings.concat2 "un" (localNameOf name)
+
+## Create a raw Haskell name from a string without sanitization
+term rawName = λn. syntax.Name{normal = syntax.QualifiedName{qualifiers = [], unqualified = wrap(syntax.NamePart){n}}}
+
+## Generate a Haskell name for a record field accessor
+term recordFieldReference = λnamespaces, sname, fname.
+  let fnameStr := model.Name/ fname, qname := qualifyName sname, ns := util.QualifiedName/moduleName qname, typeNameStr := typeNameForRecord sname, decapitalized := decapitalize typeNameStr, capitalized := capitalize fnameStr, nm := strings.concat2 decapitalized capitalized, qualName := util.QualifiedName{
+    moduleName = ns,
+    local = nm}, unqualName := unqualifyName qualName
+  in elementReference namespaces unqualName
+
+## Sanitize a string to be a valid Haskell identifier, escaping reserved words
+term sanitizeHaskellName = sanitizeWithUnderscores reservedWords
+
+## Create a sanitized Haskell name from a string
+term simpleName = λ`arg_`. rawName (sanitizeHaskellName `arg_`)
+
+## Create a simple value binding (e.g., 'foo = expr' or 'foo = expr where ...')
+term simpleValueBinding = λhname, rhs, bindings.
+  let pat := syntax.Pattern{
+    application = syntax.ApplicationPattern{
+      name = hname,
+      args = []}}, rightHandSide := wrap(syntax.RightHandSide){rhs}
+  in syntax.ValueBinding{
+    simple = syntax.SimpleValueBinding{
+      pattern = pat,
+      rhs = rightHandSide,
+      localBindings = bindings}}
+
+## Convert a list of types into a nested type application
+term toTypeApplication = λtypes.
+  let dummyType := syntax.Type{
+    variable = syntax.Name{
+      normal = syntax.QualifiedName{
+        qualifiers = [],
+        unqualified = syntax.NamePart{""}}}}, app := λl. optionals.withDefault
+        dummyType
+        (optionals.map
+          (λp. ifElse
+              (lists.isEmpty (second p))
+              (first p)
+              syntax.Type{
+                application = syntax.ApplicationType{
+                  context = app (second p),
+                  argument = first p}})
+          (lists.uncons l))
+  in app (lists.reverse types)
+
+## Extract the local type name from a fully qualified record type name
+term typeNameForRecord = λsname.
+  let snameStr := model.Name/ sname, parts := strings.splitOn "." snameStr
+  in optionals.withDefault snameStr (lists.last parts)
+
+## Generate a Haskell name for a union variant constructor, with disambiguation
+term unionFieldReference = λboundNames, namespaces, sname, fname.
+  let fnameStr := model.Name/ fname, qname := qualifyName sname, ns := util.QualifiedName/moduleName qname, typeNameStr := typeNameForRecord sname, capitalizedTypeName := capitalize typeNameStr, capitalizedFieldName := capitalize fnameStr, deconflict := λname.
+      let tname := unqualifyName
+          util.QualifiedName{
+            moduleName = ns,
+            local = name}
+      in ifElse
+        (sets.member tname boundNames)
+        (deconflict (strings.concat2 name "_"))
+        name, nm := deconflict
+      (strings.concat2
+        capitalizedTypeName
+        capitalizedFieldName), qualName := util.QualifiedName{
+    moduleName = ns,
+    local = nm}, unqualName := unqualifyName qualName
+  in elementReference namespaces unqualName
+
+## Unpack nested forall types into a list of type variables and the inner type
+term unpackForallType = λt. case model.Type (deannotateType t) {
+    forall fat = let v := model.ForallType/parameter fat, tbody := model.ForallType/body fat, recursiveResult := unpackForallType tbody, vars := first recursiveResult, finalType := second recursiveResult
+      in (lists.cons v vars, finalType),
+    _ = ([], t)}

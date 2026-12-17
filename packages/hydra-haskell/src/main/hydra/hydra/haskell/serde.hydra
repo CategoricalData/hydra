@@ -1,0 +1,355 @@
+# hydra-syntax: 2
+## Haskell operator precendence and associativity are drawn from:
+## https://self-learning-java-tutorial.blogspot.com/2016/04/haskell-operator-precedence.html
+## Other operators were investigated using GHCi, e.g. ":info (->)"
+## Operator names are drawn (loosely) from:
+## https://stackoverflow.com/questions/7746894/are-there-pronounceable-names-for-common-haskell-operators
+module hydra.haskell.serde
+
+import hydra.core.ast
+import hydra.core.constants
+import hydra.core.formatting
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.strings as strings
+import hydra.core.names
+import hydra.core.packaging as packaging
+import hydra.core.print.docs
+import hydra.core.serialization
+import hydra.haskell.operators
+import hydra.haskell.syntax as syntax
+
+## Convert a pattern-matching alternative to an AST expression
+term alternativeToExpr = λalt. structuralSpaceSep
+    [patternToExpr (syntax.Alternative/pattern alt), cst "->", caseRhsToExpr (syntax.Alternative/rhs alt)]
+
+## Convert a function application expression to an AST expression
+term applicationExpressionToExpr = λapp. ifx
+    appOp
+    (expressionToExpr (syntax.ApplicationExpression/function app))
+    (expressionToExpr (syntax.ApplicationExpression/argument app))
+
+## Convert an application pattern to an AST expression
+term applicationPatternToExpr = λappPat.
+  let name := syntax.ApplicationPattern/name appPat, pats := syntax.ApplicationPattern/args appPat
+  in spaceSep (lists.cons (nameToExpr name) (lists.map patternToExpr pats))
+
+## Convert a case expression to an AST expression
+term caseExpressionToExpr = λcaseExpr.
+  let cs := syntax.CaseExpression/case caseExpr, alts := syntax.CaseExpression/alternatives caseExpr, ofOp := Op{
+    symbol = Symbol{"of"},
+    padding = Padding{
+      left = Ws{space},
+      right = Ws{breakAndIndent = "  "}},
+    precedence = Precedence{0:int32},
+    associativity = Associativity{`none`}}, lhs := spaceSep [cst "case", expressionToExpr cs], rhs := newlineSep (lists.map alternativeToExpr alts)
+  in ifx ofOp lhs rhs
+
+## Convert a case right-hand side to an AST expression
+term caseRhsToExpr = λrhs. expressionToExpr (syntax.CaseRhs/ rhs)
+
+## Convert a class constraint to an AST expression
+term classConstraintToExpr = λclsAsrt.
+  let name := syntax.ClassConstraint/name clsAsrt, types := syntax.ClassConstraint/types clsAsrt
+  in spaceSep
+    (lists.cons
+      (nameToExpr name)
+      [commaSep halfBlockStyle (lists.map typeToExpr types)])
+
+## Convert a type class constraint to an AST expression
+term constraintToExpr = λsert. case syntax.Constraint sert {
+    class cls = classConstraintToExpr cls,
+    tuple serts = parenList false (lists.map constraintToExpr serts)}
+
+## Convert a data constructor to an AST expression
+term constructorToExpr = λcons.
+  let mc := case syntax.Constructor cons {
+      ordinary ord = syntax.PositionalConstructor/comments ord,
+      record rec = syntax.RecordConstructor/comments rec}, body := case syntax.Constructor cons {
+      ordinary ord = let name := syntax.PositionalConstructor/name ord, types := syntax.PositionalConstructor/fields ord
+        in spaceSep
+          (lists.cons
+            (nameToExpr name)
+            [spaceSep (lists.map typeToExpr types)]),
+      record rec = let name := syntax.RecordConstructor/name rec, fields := syntax.RecordConstructor/fields rec
+        in spaceSep
+          (lists.cons
+            (nameToExpr name)
+            [curlyBracesList none halfBlockStyle (lists.map fieldToExpr fields)])}
+  in optionals.match
+    mc
+    body
+    (λc. newlineSep (lists.cons (cst (toHaskellComments c)) [body]))
+
+## Convert a data/newtype keyword to an AST expression
+term dataKeywordToExpr = λkw. case syntax.DataKeyword kw {data _ = cst "data", newtype _ = cst "newtype"}
+
+## Convert a declaration head to an AST expression
+term declarationHeadToExpr = λhd. case syntax.DeclarationHead hd {
+    application appHead = let fun := syntax.ApplicationDeclarationHead/function
+          appHead, op := syntax.ApplicationDeclarationHead/operand appHead
+      in spaceSep
+        (lists.cons (declarationHeadToExpr fun) [variableToExpr op]),
+    simple name = nameToExpr name}
+
+## Convert a declaration to an AST expression
+term declarationToExpr = λdecl.
+  let mc := case syntax.Declaration decl {
+      data d = syntax.DataDeclaration/comments d,
+      type t = syntax.TypeSynonymDeclaration/comments t,
+      valueBinding vb = case syntax.ValueBinding vb {simple s = syntax.SimpleValueBinding/comments s},
+      typedBinding tb = syntax.TypedBinding/comments tb}, body := case syntax.Declaration decl {
+      data dataDecl = let kw := syntax.DataDeclaration/keyword dataDecl, hd := syntax.DataDeclaration/head dataDecl, cons := syntax.DataDeclaration/constructors dataDecl, deriv := syntax.DataDeclaration/deriving dataDecl, derivCat := lists.concat
+            (lists.map syntax.DerivingClause/ deriv), constructors := orSep
+            halfBlockStyle
+            (lists.map constructorToExpr cons), derivingClause := ifElse
+            (lists.isEmpty derivCat)
+            []
+            [spaceSep (lists.cons (cst "deriving") [parenList false (lists.map nameToExpr derivCat)])], mainParts := [spaceSep (lists.cons (dataKeywordToExpr kw) (lists.cons (declarationHeadToExpr hd) [cst "="])), constructors]
+        in indentBlock (lists.concat2 mainParts derivingClause),
+      type typeDecl = let hd := syntax.TypeSynonymDeclaration/name typeDecl, typ := syntax.TypeSynonymDeclaration/type typeDecl
+        in spaceSep
+          (lists.cons
+            (cst "type")
+            (lists.cons
+              (declarationHeadToExpr hd)
+              (lists.cons (cst "=") [typeToExpr typ]))),
+      valueBinding vb = valueBindingToExpr vb,
+      typedBinding typedBinding = let typeSig := syntax.TypedBinding/typeSignature
+            typedBinding, vb := syntax.TypedBinding/valueBinding
+            typedBinding, name := syntax.TypeSignature/name typeSig, htype := syntax.TypeSignature/type typeSig
+        in newlineSep
+          (lists.cons
+            (structuralSpaceSep
+              [nameToExpr name, cst "::", typeToExpr htype])
+            [valueBindingToExpr vb])}
+  in optionals.match
+    mc
+    body
+    (λc. newlineSep (lists.cons (cst (toHaskellComments c)) [body]))
+
+## Convert a Haskell expression to an AST expression
+term expressionToExpr = λexpr. case syntax.Expression expr {
+    application app = applicationExpressionToExpr app,
+    case match = caseExpressionToExpr match,
+    constructRecord r = recordExpressionToExpr r,
+    do statements = indentBlock
+        (lists.cons (cst "do") (lists.map statementToExpr statements)),
+    if ifte = ifExpressionToExpr ifte,
+    literal lit = literalToExpr lit,
+    lambda lam = parenthesize (lambdaExpressionToExpr lam),
+    let letExpr = let bindings := syntax.LetExpression/bindings letExpr, inner := syntax.LetExpression/inner letExpr, encodeBinding := λbinding. indentSubsequentLines
+            "    "
+            (localBindingToExpr binding)
+      in indentBlock
+        (lists.cons
+          (cst "")
+          (lists.cons
+            (spaceSep
+              (lists.cons
+                (cst "let")
+                [customIndentBlock "    " (lists.map encodeBinding bindings)]))
+            [spaceSep (lists.cons (cst "in") [expressionToExpr inner])])),
+    list exprs = bracketList halfBlockStyle (lists.map expressionToExpr exprs),
+    tuple exprs = parenListAdaptive (lists.map expressionToExpr exprs),
+    variable name = nameToExpr name}
+
+## Convert a field declaration to an AST expression
+term fieldToExpr = λfield.
+  let name := syntax.Field/name field, typ := syntax.Field/type field, mc := syntax.Field/comments field, body := spaceSep (lists.cons (nameToExpr name) (lists.cons (cst "::") [typeToExpr typ]))
+  in optionals.match mc body (λc. newlineSep (lists.cons (cst (toHaskellComments c)) [body]))
+
+## Render a {@type hydra.core.packaging.EntityReference} as Haddock link syntax
+term haddockEntityRef =
+  cases(packaging.EntityReference){
+    definition d = strings.concat2
+        "'"
+        (strings.concat2
+          (case packaging.DefinitionReference d {
+            primitive n = localNameOf n,
+            term n = localNameOf n,
+            type n = localNameOf n})
+          "'"),
+    module m = packaging.ModuleName/ m,
+    package p = packaging.PackageName/ p,
+    termExpr s = strings.concat2 "@" (strings.concat2 s "@"),
+    typeExpr s = strings.concat2 "@" (strings.concat2 s "@")}
+
+## Convert an if-then-else expression to an AST expression
+term ifExpressionToExpr = λifExpr.
+  let eif := syntax.IfExpression/condition ifExpr, ethen := syntax.IfExpression/then ifExpr, eelse := syntax.IfExpression/else ifExpr, ifOp := Op{
+    symbol = Symbol{""},
+    padding = Padding{
+      left = Ws{`none`},
+      right = Ws{breakAndIndent = "  "}},
+    precedence = Precedence{0:int32},
+    associativity = Associativity{`none`}}, body := newlineSep
+      (lists.cons
+        (spaceSep (lists.cons (cst "then") [expressionToExpr ethen]))
+        [spaceSep (lists.cons (cst "else") [expressionToExpr eelse])])
+  in ifx ifOp (spaceSep (lists.cons (cst "if") [expressionToExpr eif])) body
+
+## Convert an import statement to an AST expression
+term importToExpr = λ`import`.
+  let qual := syntax.Import/qualified `import`, modName := syntax.Import/module `import`, mod := syntax.Import/as `import`, mspec := syntax.Import/spec `import`, name := syntax.ModuleName/ modName, hidingSec := λspec. case syntax.ImportSpec spec {
+        hiding names = spaceSep
+            (lists.cons
+              (cst "hiding ")
+              [parens (commaSep inlineStyle (lists.map namedImportExportToExpr names))])}, parts := optionals.givens
+      [
+        given (cst "import"),
+        ifElse qual (given (cst "qualified")) none,
+        given (cst name),
+        optionals.map (λm. cst (strings.concat2 "as " (syntax.ModuleName/ m))) mod,
+        optionals.map hidingSec mspec]
+  in spaceSep parts
+
+## Convert a lambda expression to an AST expression
+term lambdaExpressionToExpr = λlambdaExpr.
+  let bindings := syntax.LambdaExpression/bindings lambdaExpr, inner := syntax.LambdaExpression/inner lambdaExpr, head := spaceSep (lists.map patternToExpr bindings), body := expressionToExpr inner
+  in ifx lambdaOp (prefix "\\" head) body
+
+## Convert a literal value to an AST expression
+term literalToExpr = λlit.
+  let parensIfNeg := λb, e. ifElse b (strings.concat ["(", e, ")"]) e in
+  let showFloat := λshowFn, v.
+      let raw := showFn v
+      in ifElse
+        (equal raw "NaN")
+        "(0/0)"
+        (ifElse
+          (equal raw "Infinity")
+          "(1/0)"
+          (ifElse
+            (equal raw "-Infinity")
+            "(-(1/0))"
+            (parensIfNeg
+              (equal
+                (optionals.withDefault 0:int32 (strings.charAt 0:int32 raw))
+                45:int32)
+              raw))) in
+  cst
+    (case syntax.Literal lit {
+      char c = printString (printUint16 c),
+      double d = showFloat (λv. printFloat64 v) d,
+      float f = showFloat (λv. printFloat32 v) f,
+      int i = parensIfNeg (lt i 0:int32) (printInt32 i),
+      integer i = parensIfNeg (lt i 0:bigint) (printBigint i),
+      string s = printString s})
+
+## Convert a local binding to an AST expression
+term localBindingToExpr = λbinding. case syntax.LocalBinding binding {signature ts = typeSignatureToExpr ts, value vb = valueBindingToExpr vb}
+
+## Convert a module head to an AST expression
+term moduleHeadToExpr = λmoduleHead.
+  let mc := syntax.ModuleHead/comments moduleHead, modName := syntax.ModuleHead/name moduleHead, mname := syntax.ModuleName/ modName, head := spaceSep
+      (lists.cons (cst "module") (lists.cons (cst mname) [cst "where"]))
+  in optionals.match
+    mc
+    head
+    (λc. newlineSep
+        (lists.cons (cst (toHaskellComments c)) (lists.cons (cst "") [head])))
+
+## Convert a Haskell module to an AST expression
+term moduleToExpr = λ`module`.
+  let mh := syntax.Module/head `module`, imports := syntax.Module/imports `module`, decls := syntax.Module/declarations `module`, warning := [cst (toSimpleComments warningAutoGeneratedFile)], headerLine := optionals.match mh [] (λh. [moduleHeadToExpr h]), declLines := lists.map declarationToExpr decls, importLines := ifElse
+      (lists.isEmpty imports)
+      []
+      [newlineSep (lists.map importToExpr imports)]
+  in doubleNewlineSep (lists.concat [warning, headerLine, importLines, declLines])
+
+## Convert a Haskell name to an AST expression
+term nameToExpr = λname. cst
+    (case syntax.Name name {
+      implicit qn = strings.concat2 "?" (writeQualifiedName qn),
+      normal qn = writeQualifiedName qn})
+
+## Convert an import/export specification to an AST expression
+term namedImportExportToExpr = λspec. nameToExpr (syntax.NamedImportExport/name spec)
+
+## Convert a pattern to an AST expression
+term patternToExpr = λpat. case syntax.Pattern pat {
+    application app = applicationPatternToExpr app,
+    list pats = bracketList halfBlockStyle (lists.map patternToExpr pats),
+    literal lit = literalToExpr lit,
+    name name = nameToExpr name,
+    tuple pats = parenListAdaptive (lists.map patternToExpr pats),
+    wildcard _ = cst "_"}
+
+## Convert a record construction expression to an AST expression
+term recordExpressionToExpr = λconstructRecord.
+  let name := syntax.RecordExpression/name constructRecord, updates := syntax.RecordExpression/fields constructRecord, fromUpdate := λupdate.
+      let fn := syntax.FieldUpdate/name update, val := syntax.FieldUpdate/value update
+      in ifx
+        defineOp
+        (nameToExpr fn)
+        (expressionToExpr val), body := commaSep halfBlockStyle (lists.map fromUpdate updates)
+  in spaceSep
+    (lists.cons (nameToExpr name) [brackets curlyBraces halfBlockStyle body])
+
+## Convert a right-hand side to an AST expression
+term rightHandSideToExpr = λrhs. expressionToExpr (syntax.RightHandSide/ rhs)
+
+## Convert a statement to an AST expression
+term statementToExpr = λstmt. expressionToExpr (syntax.Statement/ stmt)
+
+## Convert a string to Haddock documentation comments. Empty source lines emit `-- |` (no trailing space) so blank doc lines don't carry trailing whitespace into the generated file. Doc-escape tags are rendered as Haddock links via haddockEntityRef.
+term toHaskellComments = λc. strings.join
+    "\n"
+    (lists.map
+      (λs. ifElse (equal s "") "-- |" (strings.concat2 "-- | " s))
+      (lines (renderDocStringWith haddockEntityRef c)))
+
+## Convert a string to simple line comments. Empty source lines emit `--` (no trailing space) for the same reason as toHaskellComments.
+term toSimpleComments = λc. strings.join
+    "\n"
+    (lists.map (λs. ifElse (equal s "") "--" (strings.concat2 "-- " s)) (lines c))
+
+## Convert a type signature to an AST expression
+term typeSignatureToExpr = λtypeSig.
+  let name := syntax.TypeSignature/name typeSig, typ := syntax.TypeSignature/type typeSig, nameExpr := nameToExpr name, typeExpr := typeToExpr typ, inlineSig := structuralSpaceSep [nameExpr, cst "::", typeExpr]
+  in chooseLayout
+    maxLineWidth
+    inlineSig
+    (newlineSep [spaceSep [nameExpr, cst "::"], tabIndent typeExpr])
+
+## Convert a Haskell type to an AST expression
+term typeToExpr = λhtype. case syntax.Type htype {
+    application appType = let lhs := syntax.ApplicationType/context appType, rhs := syntax.ApplicationType/argument appType
+      in ifx appOp (typeToExpr lhs) (typeToExpr rhs),
+    ctx ctxType = let ctx := syntax.ConstrainedType/ctx ctxType, typ := syntax.ConstrainedType/type ctxType
+      in ifx assertOp (constraintToExpr ctx) (typeToExpr typ),
+    function funType = let dom := syntax.FunctionType/domain funType, cod := syntax.FunctionType/codomain funType
+      in ifx arrowOp (typeToExpr dom) (typeToExpr cod),
+    list `htype'` = bracketList inlineStyle [typeToExpr `htype'`],
+    tuple types = parenListAdaptive (lists.map typeToExpr types),
+    variable name = nameToExpr name}
+
+## Convert a value binding to an AST expression
+term valueBindingToExpr = λvb. case syntax.ValueBinding vb {
+    simple simpleVB = let pat := syntax.SimpleValueBinding/pattern simpleVB, rhs := syntax.SimpleValueBinding/rhs simpleVB, local := syntax.SimpleValueBinding/localBindings simpleVB, lhsExpr := patternToExpr pat, rhsExpr := rightHandSideToExpr rhs, inlineBody := structuralSpaceSep [lhsExpr, cst "=", rhsExpr], body := chooseLayout
+          maxLineWidth
+          inlineBody
+          (newlineSep
+            [spaceSep [lhsExpr, cst "="], tabIndent rhsExpr])
+      in optionals.match
+        local
+        body
+        (λlocalBindings.
+          let bindings := syntax.LocalBindings/ localBindings
+          in indentBlock
+            (lists.cons
+              body
+              [indentBlock (lists.cons (cst "where") (lists.map localBindingToExpr bindings))]))}
+
+## Convert a type variable to an AST expression
+term variableToExpr = λvariable. nameToExpr (syntax.Variable/ variable)
+
+## Write a qualified name as a string
+term writeQualifiedName = λqname.
+  let qualifiers := syntax.QualifiedName/qualifiers qname, unqual := syntax.QualifiedName/unqualified qname, h := λnamePart. syntax.NamePart/ namePart, allParts := lists.concat2 (lists.map h qualifiers) [h unqual]
+  in strings.join "." allParts

@@ -1,0 +1,114 @@
+# hydra-syntax: 2
+## AST operators for Haskell
+module hydra.haskell.operators
+
+import hydra.core.ast
+import hydra.core.lib.math
+import hydra.core.serialization
+
+## Logical AND operator (&&)
+term andOp = op "&&" 3:int32 Associativity{`right`}
+
+## Applicative apply operator (<*>)
+term apOp = op "<*>" 4:int32 Associativity{`left`}
+
+## Function application operator (whitespace)
+term appOp =
+  Op{
+    symbol = Symbol{""},
+    padding = Padding{left = Ws{`none`}, right = Ws{space}},
+    precedence = Precedence{0:int32},
+    associativity = Associativity{`left`}}
+
+## Low-precedence function application ($)
+term applyOp = op "$" 0:int32 Associativity{`right`}
+
+## Function type arrow (->)
+term arrowOp = op "->" (negate 1:int32) Associativity{`right`}
+
+## Type class constraint arrow (=>)
+term assertOp = op "=>" 0:int32 Associativity{`none`}
+
+## Monadic bind operator (>>=)
+term bindOp = op ">>=" 1:int32 Associativity{`left`}
+
+## Case alternative arrow (->)
+term caseOp = op "->" 0:int32 Associativity{`none`}
+
+## Function composition (.)
+term composeOp = op "." 9:int32 Associativity{`left`}
+
+## List concatenation (++)
+term concatOp = op "++" 5:int32 Associativity{`right`}
+
+## List cons (:)
+term consOp = op ":" 5:int32 Associativity{`right`}
+
+## Definition operator (=)
+term defineOp = op "=" 0:int32 Associativity{`none`}
+
+## Semigroup append (<>)
+term diamondOp = op "<>" 6:int32 Associativity{`right`}
+
+## Integer division (`div`)
+term divOp = op "`div`" 7:int32 Associativity{`left`}
+
+## Fractional division (/)
+term divideOp = op "/" 7:int32 Associativity{`left`}
+
+## List membership (`elem`)
+term elemOp = op "`elem`" 4:int32 Associativity{`none`}
+
+## Equality comparison (==)
+term equalOp = op "==" 4:int32 Associativity{`none`}
+
+## Functor map (<$>)
+term fmapOp = op "<$>" 4:int32 Associativity{`left`}
+
+## Greater than (>)
+term gtOp = op ">" 4:int32 Associativity{`none`}
+
+## Greater than or equal (>=)
+term gteOp = op ">=" 4:int32 Associativity{`none`}
+
+## List indexing (!!)
+term indexOp = op "!!" 9:int32 Associativity{`left`}
+
+## Lambda body arrow (->)
+term lambdaOp = op "->" (negate 1:int32) Associativity{`right`}
+
+## Less than (<)
+term ltOp = op "<" 4:int32 Associativity{`none`}
+
+## Less than or equal (<=)
+term lteOp = op ">=" 4:int32 Associativity{`none`}
+
+## Subtraction (-). Originally: associativityLeft
+term minusOp = op "-" 6:int32 Associativity{both}
+
+## Modulo (`mod`)
+term modOp = op "`mod`" 7:int32 Associativity{`left`}
+
+## Multiplication (*). Originally: associativityLeft
+term multOp = op "*" 7:int32 Associativity{both}
+
+## Not equal (/=)
+term neqOp = op "/=" 4:int32 Associativity{`none`}
+
+## List non-membership (`notElem`)
+term notElemOp = op "`notElem`" 4:int32 Associativity{`none`}
+
+## Logical OR (||)
+term orOp = op "||" 2:int32 Associativity{`right`}
+
+## Addition (+). Originally: associativityLeft
+term plusOp = op "+" 6:int32 Associativity{both}
+
+## Integer quotient (`quot`)
+term quotOp = op "`quot`" 7:int32 Associativity{`left`}
+
+## Integer remainder (`rem`)
+term remOp = op "`rem`" 7:int32 Associativity{`left`}
+
+## Type annotation (::)
+term typeOp = op "::" 0:int32 Associativity{`none`}

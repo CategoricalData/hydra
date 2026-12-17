@@ -57,7 +57,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([HaskellUtilsSource.ns, Formatting.ns, Names.ns, Constants.ns, Dependencies.ns, Predicates.ns, Rewriting.ns, Scoping.ns, PrintError.ns, Lexical.ns, Strip.ns, ModuleName "hydra.core.decode.model"] L.++ (HaskellSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.core.coders", ModuleName "hydra.core.constants", ModuleName "hydra.core.decode.model", ModuleName "hydra.core.dependencies", ModuleName "hydra.core.file", ModuleName "hydra.core.formatting", ModuleName "hydra.core.lexical", ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.math", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.names", ModuleName "hydra.core.packaging", ModuleName "hydra.core.predicates", ModuleName "hydra.core.print.errors", ModuleName "hydra.core.rewriting", ModuleName "hydra.core.scoping", ModuleName "hydra.core.strip", ModuleName "hydra.core.testing", ModuleName "hydra.core.util", ModuleName "hydra.haskell.syntax", ModuleName "hydra.haskell.utils"],
             moduleMetadata = descriptionMetadata (Just "Haskell test code generation for HSpec-based generation tests")}
   where
     definitions = [

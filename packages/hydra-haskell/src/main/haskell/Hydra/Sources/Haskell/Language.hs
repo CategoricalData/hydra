@@ -84,7 +84,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = [toDefinition haskellLanguage, toDefinition reservedWords],
-            moduleDependencies = Bootstrap.unqualifiedDep <$> (KernelTypes.kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.coders", ModuleName "hydra.core.file", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.model", ModuleName "hydra.core.util", ModuleName "hydra.core.variants"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Language constraints and reserved words for Haskell")}
 haskellLanguage :: TypedTermDefinition Language
 haskellLanguage = haskellLanguageDefinition "haskellLanguage" $

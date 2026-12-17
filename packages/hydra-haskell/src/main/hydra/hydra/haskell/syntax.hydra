@@ -1,0 +1,649 @@
+# hydra-syntax: 2
+## A Haskell syntax model for Hydra. Originally inspired by Language.Haskell.Tools.AST, but now diverges freely to suit Hydra's needs.
+module hydra.haskell.syntax
+
+## A pattern-matching alternative
+type Alternative = record{
+
+  ## The pattern to match
+  pattern: Pattern,
+
+  ## The right-hand side of the alternative
+  rhs: CaseRhs,
+
+  ## Optional local bindings
+  binds: optional LocalBindings}
+
+## An application-style declaration head
+type ApplicationDeclarationHead = record{
+
+  ## The function being applied
+  function: DeclarationHead,
+
+  ## The type variable operand
+  operand: Variable}
+
+## An application expression
+type ApplicationExpression = record{
+
+  ## The function being applied
+  function: Expression,
+
+  ## The argument
+  argument: Expression}
+
+## An application pattern
+type ApplicationPattern = record{
+
+  ## The constructor name
+  name: Name,
+
+  ## The pattern arguments
+  args: list Pattern}
+
+## An application type
+type ApplicationType = record{
+
+  ## The type being applied
+  context: Type,
+
+  ## The type argument
+  argument: Type}
+
+## An 'as' pattern
+type AsPattern = record{
+
+  ## The bound name
+  name: Name,
+
+  ## The inner pattern
+  inner: Pattern}
+
+## A case expression
+type CaseExpression = record{
+
+  ## The expression being matched
+  case: Expression,
+
+  ## The pattern-matching alternatives
+  alternatives: list Alternative}
+
+## The right-hand side of a pattern-matching alternative
+type CaseRhs = wrap Expression
+
+## A class constraint
+type ClassConstraint = record{
+
+  ## The name of the class
+  name: Name,
+
+  ## The types to which the class is applied
+  types: list Type}
+
+## A type with a context (type class constraints)
+type ConstrainedType = record{
+
+  ## The type class context
+  ctx: Constraint,
+
+  ## The constrained type
+  type: Type}
+
+## A type constraint
+type Constraint = union{
+
+  ## A class constraint
+  class: ClassConstraint,
+
+  ## A tuple of constraints
+  tuple: list Constraint}
+
+## A data constructor
+type Constructor = union{
+
+  ## An ordinary (positional) constructor
+  ordinary: PositionalConstructor,
+
+  ## A record constructor
+  record: RecordConstructor}
+
+## A data type declaration
+type DataDeclaration = record{
+
+  ## The 'data' or 'newtype' keyword
+  keyword: DataKeyword,
+
+  ## Type class constraints
+  context: list Constraint,
+
+  ## The declaration head
+  head: DeclarationHead,
+
+  ## The data constructors
+  constructors: list Constructor,
+
+  ## Derived type class instances
+  deriving: list DerivingClause,
+
+  ## Optional comments
+  comments: optional string}
+
+## The 'data' versus 'newtype keyword
+type DataKeyword = union{
+  data: unit,
+  newtype: unit}
+
+## A data or value declaration
+type Declaration = union{
+
+  ## A data type declaration
+  data: DataDeclaration,
+
+  ## A type synonym declaration
+  type: TypeSynonymDeclaration,
+
+  ## A value binding
+  valueBinding: ValueBinding,
+
+  ## A typed binding
+  typedBinding: TypedBinding}
+
+## The left-hand side of a declaration
+type DeclarationHead = union{
+
+  ## An application-style declaration head
+  application: ApplicationDeclarationHead,
+
+  ## A simple name
+  simple: Name}
+
+## A 'deriving' clause
+type DerivingClause = wrap (list Name)
+
+## An export statement
+type Export = union{
+
+  ## An exported declaration
+  declaration: NamedImportExport,
+
+  ## An exported module
+  module: ModuleName}
+
+## A data expression
+type Expression = union{
+
+  ## A function application
+  application: ApplicationExpression,
+
+  ## A case expression
+  case: CaseExpression,
+
+  ## A record constructor expression
+  constructRecord: RecordExpression,
+
+  ## A 'do' expression
+  do: list Statement,
+
+  ## An 'if' expression
+  if: IfExpression,
+
+  ## An infix application
+  infixApplication: InfixExpression,
+
+  ## A literal value
+  literal: Literal,
+
+  ## A lambda expression
+  lambda: LambdaExpression,
+
+  ## A left section expression
+  leftSection: SectionExpression,
+
+  ## A 'let' expression
+  let: LetExpression,
+
+  ## A list expression
+  list: list Expression,
+
+  ## A right section expression
+  rightSection: SectionExpression,
+
+  ## A tuple expression
+  tuple: list Expression,
+
+  ## A type signature expression
+  typeSignature: TypedExpression,
+
+  ## A record update expression
+  updateRecord: RecordUpdateExpression,
+
+  ## A variable reference
+  variable: Name}
+
+## A field (name/type pair)
+type Field = record{
+
+  ## The field name
+  name: Name,
+
+  ## The field type
+  type: Type,
+
+  ## Optional comments
+  comments: optional string}
+
+## A field name and value
+type FieldUpdate = record{
+
+  ## The field name
+  name: Name,
+
+  ## The field value
+  value: Expression}
+
+## A function type
+type FunctionType = record{
+
+  ## The domain type
+  domain: Type,
+
+  ## The codomain type
+  codomain: Type}
+
+## An 'if' expression
+type IfExpression = record{
+
+  ## The condition expression
+  condition: Expression,
+
+  ## The 'then' branch
+  then: Expression,
+
+  ## The 'else' branch
+  else: Expression}
+
+## An import statement
+type Import = record{
+
+  ## Whether the import is qualified
+  qualified: boolean,
+
+  ## The module being imported
+  module: ModuleName,
+
+  ## Optional alias for the module
+  as: optional ModuleName,
+
+  ## Optional import specification
+  spec: optional ImportSpec}
+
+## A subspecification within an import/export
+type ImportExportSubspec = union{
+
+  ## Import/export all
+  all: unit,
+
+  ## Import/export specific names
+  list: list Name}
+
+## An import modifier ('pattern' or 'type')
+type ImportModifier = union{
+  pattern: unit,
+  type: unit}
+
+## An import specification
+type ImportSpec = union{
+
+  ## A list of imports to include
+  list: list NamedImportExport,
+
+  ## A list of imports to exclude
+  hiding: list NamedImportExport}
+
+## An infix application expression
+type InfixExpression = record{
+
+  ## The left-hand operand
+  lhs: Expression,
+
+  ## The infix operator
+  operator: Operator,
+
+  ## The right-hand operand
+  rhs: Expression}
+
+## An infix type application
+type InfixType = record{
+
+  ## The left-hand type
+  lhs: Type,
+
+  ## The type operator
+  operator: Operator,
+
+  ## The right-hand type
+  rhs: Type}
+
+## A lambda expression
+type LambdaExpression = record{
+
+  ## The patterns binding parameters
+  bindings: list Pattern,
+
+  ## The body of the lambda
+  inner: Expression}
+
+## A 'let' expression
+type LetExpression = record{
+
+  ## The local bindings
+  bindings: list LocalBinding,
+
+  ## The body of the let expression
+  inner: Expression}
+
+## A literal value
+type Literal = union{
+
+  ## A character literal
+  char: uint16,
+
+  ## A double-precision floating point literal
+  double: float64,
+
+  ## A single-precision floating point literal
+  float: float32,
+
+  ## A 32-bit integer literal
+  int: int32,
+
+  ## An arbitrary-precision integer literal
+  integer: bigint,
+
+  ## A string literal
+  string: string}
+
+## A local binding
+type LocalBinding = union{
+
+  ## A type signature
+  signature: TypeSignature,
+
+  ## A value binding
+  value: ValueBinding}
+
+## A collection of local bindings
+type LocalBindings = wrap (list LocalBinding)
+
+## A Haskell module
+type Module = record{
+
+  ## Optional module head
+  head: optional ModuleHead,
+
+  ## Import statements
+  imports: list Import,
+
+  ## Module declarations
+  declarations: list Declaration}
+
+## A module head
+type ModuleHead = record{
+
+  ## Optional module-level comments
+  comments: optional string,
+
+  ## The module name
+  name: ModuleName,
+
+  ## Export list
+  exports: list Export}
+
+## A module name
+type ModuleName = wrap string
+
+## A name
+type Name = union{
+
+  ## An implicit name
+  implicit: QualifiedName,
+
+  ## A normal name
+  normal: QualifiedName}
+
+## A component of a qualified name
+type NamePart = wrap string
+
+## An import or export specification
+type NamedImportExport = record{
+
+  ## Optional import modifier
+  modifier: optional ImportModifier,
+
+  ## The name being imported or exported
+  name: Name,
+
+  ## Optional subspecification
+  subspec: optional ImportExportSubspec}
+
+## An operator
+type Operator = union{
+
+  ## A function used as an infix operator
+  backtick: QualifiedName,
+
+  ## A normal infix operator
+  normal: QualifiedName}
+
+## A pattern
+type Pattern = union{
+
+  ## An application pattern
+  application: ApplicationPattern,
+
+  ## An 'as' pattern
+  as: AsPattern,
+
+  ## A list pattern
+  list: list Pattern,
+
+  ## A literal pattern
+  literal: Literal,
+
+  ## A name pattern
+  name: Name,
+
+  ## A record pattern
+  record: RecordPattern,
+
+  ## A tuple pattern
+  tuple: list Pattern,
+
+  ## A typed pattern
+  typed: TypedPattern,
+
+  ## A wildcard pattern
+  wildcard: unit}
+
+## A pattern field
+type PatternField = record{
+
+  ## The field name
+  name: Name,
+
+  ## The field pattern
+  pattern: Pattern}
+
+## An ordinary (positional) data constructor
+type PositionalConstructor = record{
+
+  ## The name of the constructor
+  name: Name,
+
+  ## The types of the positional fields
+  fields: list Type,
+
+  ## Optional comments
+  comments: optional string}
+
+## A qualified name
+type QualifiedName = record{
+
+  ## The qualifier parts
+  qualifiers: list NamePart,
+
+  ## The unqualified name part
+  unqualified: NamePart}
+
+## A record-style data constructor
+type RecordConstructor = record{
+
+  ## The name of the constructor
+  name: Name,
+
+  ## The named fields of the record
+  fields: list Field,
+
+  ## Optional comments
+  comments: optional string}
+
+## A record constructor expression
+type RecordExpression = record{
+
+  ## The constructor name
+  name: Name,
+
+  ## The field assignments
+  fields: list FieldUpdate}
+
+## A record pattern
+type RecordPattern = record{
+
+  ## The constructor name
+  name: Name,
+
+  ## The field patterns
+  fields: list PatternField}
+
+## An update record expression
+type RecordUpdateExpression = record{
+
+  ## The record being updated
+  inner: Expression,
+
+  ## The field updates
+  fields: list FieldUpdate}
+
+## A right-hand side of a binding
+type RightHandSide = wrap Expression
+
+## A section expression
+type SectionExpression = record{
+
+  ## The operator
+  operator: Operator,
+
+  ## The operand
+  expression: Expression}
+
+## A simple value binding
+type SimpleValueBinding = record{
+
+  ## The pattern being bound
+  pattern: Pattern,
+
+  ## The right-hand side
+  rhs: RightHandSide,
+
+  ## Optional local bindings (where clause)
+  localBindings: optional LocalBindings,
+
+  ## Optional comments
+  comments: optional string}
+
+## A do-notation statement
+type Statement = wrap Expression
+
+## A type expression
+type Type = union{
+
+  ## An application type
+  application: ApplicationType,
+
+  ## A context type
+  ctx: ConstrainedType,
+
+  ## A function type
+  function: FunctionType,
+
+  ## An infix type
+  infix: InfixType,
+
+  ## A list type
+  list: Type,
+
+  ## A tuple type
+  tuple: list Type,
+
+  ## A type variable or type name
+  variable: Name}
+
+## A type signature
+type TypeSignature = record{
+
+  ## The name being typed
+  name: Name,
+
+  ## The type
+  type: Type}
+
+## A type synonym declaration
+type TypeSynonymDeclaration = record{
+
+  ## The declaration head
+  name: DeclarationHead,
+
+  ## The type being defined
+  type: Type,
+
+  ## Optional comments
+  comments: optional string}
+
+## A binding with its type signature
+type TypedBinding = record{
+
+  ## The type signature
+  typeSignature: TypeSignature,
+
+  ## The value binding
+  valueBinding: ValueBinding,
+
+  ## Optional comments
+  comments: optional string}
+
+## A type signature expression
+type TypedExpression = record{
+
+  ## The expression being typed
+  inner: Expression,
+
+  ## The type signature
+  type: Type}
+
+## A typed pattern
+type TypedPattern = record{
+
+  ## The inner pattern
+  inner: Pattern,
+
+  ## The type annotation
+  type: Type}
+
+## A value binding
+type ValueBinding = union{
+
+  ## A simple value binding
+  simple: SimpleValueBinding}
+
+## A type variable
+type Variable = wrap Name
