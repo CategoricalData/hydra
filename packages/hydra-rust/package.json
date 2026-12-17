@@ -5,6 +5,7 @@
   "sourceLanguage": "haskell",
   "targetLanguages": ["haskell"],
   "dependencies": ["hydra-kernel"],
+  "textualSources": "all",
   "publishable": false,
   "modules": {
     "list": {

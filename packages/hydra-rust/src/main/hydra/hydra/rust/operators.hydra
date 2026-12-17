@@ -1,0 +1,178 @@
+# hydra-syntax: 2
+## AST operators for Rust serialization
+module hydra.rust.operators
+
+import hydra.core.ast
+import hydra.core.serialization
+
+## Add-assign operator (+=)
+term addAssignOp = op "+=" 1:int32 Associativity{`right`}
+
+## Addition operator (+)
+term addOp = op "+" 10:int32 Associativity{`left`}
+
+## Logical AND operator (&&)
+term andOp = op "&&" 4:int32 Associativity{`left`}
+
+## Function application operator (whitespace)
+term appOp =
+  Op{
+    symbol = Symbol{""},
+    padding = Padding{left = Ws{`none`}, right = Ws{space}},
+    precedence = Precedence{0:int32},
+    associativity = Associativity{`left`}}
+
+## Return type arrow (->)
+term arrowOp = op "->" 0:int32 Associativity{`right`}
+
+## Type cast operator (as)
+term asOp = op "as" 12:int32 Associativity{`left`}
+
+## Assignment operator (=)
+term assignOp = op "=" 1:int32 Associativity{`right`}
+
+## Bitwise and-assign operator (&=)
+term bitAndAssignOp = op "&=" 1:int32 Associativity{`right`}
+
+## Bitwise AND operator (&)
+term bitAndOp = op "&" 8:int32 Associativity{`left`}
+
+## Bitwise or-assign operator (|=)
+term bitOrAssignOp = op "|=" 1:int32 Associativity{`right`}
+
+## Bitwise OR operator (|)
+term bitOrOp = op "|" 6:int32 Associativity{`left`}
+
+## Bitwise xor-assign operator (^=)
+term bitXorAssignOp = op "^=" 1:int32 Associativity{`right`}
+
+## Bitwise XOR operator (^)
+term bitXorOp = op "^" 7:int32 Associativity{`left`}
+
+## Type annotation (::) for let statements
+term colonColonOp = op ":" 0:int32 Associativity{`none`}
+
+## Type ascription operator (:)
+term colonOp = op ":" 12:int32 Associativity{`left`}
+
+## Dereference operator (*)
+term derefOp =
+  Op{
+    symbol = Symbol{"*"},
+    padding = Padding{left = Ws{`none`}, right = Ws{`none`}},
+    precedence = Precedence{13:int32},
+    associativity = Associativity{`none`}}
+
+## Div-assign operator (/=)
+term divAssignOp = op "/=" 1:int32 Associativity{`right`}
+
+## Division operator (/)
+term divOp = op "/" 11:int32 Associativity{`left`}
+
+## Path separator (::)
+term doubleColonOp =
+  Op{
+    symbol = Symbol{"::"},
+    padding = Padding{left = Ws{`none`}, right = Ws{`none`}},
+    precedence = Precedence{15:int32},
+    associativity = Associativity{`left`}}
+
+## Equality operator (==)
+term eqOp = op "==" 5:int32 Associativity{`none`}
+
+## Match arm arrow (=>)
+term fatArrowOp = op "=>" 0:int32 Associativity{`none`}
+
+## Field access operator (.)
+term fieldOp =
+  Op{
+    symbol = Symbol{"."},
+    padding = Padding{left = Ws{`none`}, right = Ws{`none`}},
+    precedence = Precedence{14:int32},
+    associativity = Associativity{`left`}}
+
+## Greater-than-or-equal operator (>=)
+term geOp = op ">=" 5:int32 Associativity{`none`}
+
+## Greater-than operator (>)
+term gtOp = op ">" 5:int32 Associativity{`none`}
+
+## Less-than-or-equal operator (<=)
+term leOp = op "<=" 5:int32 Associativity{`none`}
+
+## Less-than operator (<)
+term ltOp = op "<" 5:int32 Associativity{`none`}
+
+## Method call operator (.)
+term methodOp =
+  Op{
+    symbol = Symbol{"."},
+    padding = Padding{left = Ws{`none`}, right = Ws{`none`}},
+    precedence = Precedence{14:int32},
+    associativity = Associativity{`left`}}
+
+## Mul-assign operator (*=)
+term mulAssignOp = op "*=" 1:int32 Associativity{`right`}
+
+## Multiplication operator (*)
+term mulOp = op "*" 11:int32 Associativity{`left`}
+
+## Not-equal operator (!=)
+term neOp = op "!=" 5:int32 Associativity{`none`}
+
+## Unary negation operator (-)
+term negOp =
+  Op{
+    symbol = Symbol{"-"},
+    padding = Padding{left = Ws{`none`}, right = Ws{`none`}},
+    precedence = Precedence{13:int32},
+    associativity = Associativity{`none`}}
+
+## Unary logical not operator (!)
+term notOp =
+  Op{
+    symbol = Symbol{"!"},
+    padding = Padding{left = Ws{`none`}, right = Ws{`none`}},
+    precedence = Precedence{13:int32},
+    associativity = Associativity{`none`}}
+
+## Logical OR operator (||)
+term orOp = op "||" 3:int32 Associativity{`left`}
+
+## Inclusive range operator (..=)
+term rangeInclusiveOp = op "..=" 2:int32 Associativity{`none`}
+
+## Range operator (..)
+term rangeOp = op ".." 2:int32 Associativity{`none`}
+
+## Reference operator (&)
+term refOp =
+  Op{
+    symbol = Symbol{"&"},
+    padding = Padding{left = Ws{`none`}, right = Ws{`none`}},
+    precedence = Precedence{13:int32},
+    associativity = Associativity{`none`}}
+
+## Rem-assign operator (%=)
+term remAssignOp = op "%=" 1:int32 Associativity{`right`}
+
+## Remainder operator (%)
+term remOp = op "%" 11:int32 Associativity{`left`}
+
+## Shift-left assign operator (<<=)
+term shlAssignOp = op "<<=" 1:int32 Associativity{`right`}
+
+## Shift-left operator (<<)
+term shlOp = op "<<" 9:int32 Associativity{`left`}
+
+## Shift-right assign operator (>>=)
+term shrAssignOp = op ">>=" 1:int32 Associativity{`right`}
+
+## Shift-right operator (>>)
+term shrOp = op ">>" 9:int32 Associativity{`left`}
+
+## Sub-assign operator (-=)
+term subAssignOp = op "-=" 1:int32 Associativity{`right`}
+
+## Subtraction operator (-)
+term subOp = op "-" 10:int32 Associativity{`left`}

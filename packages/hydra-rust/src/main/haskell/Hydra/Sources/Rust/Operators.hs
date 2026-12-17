@@ -92,7 +92,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Serialization.ns] L.++ KernelTypes.kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.ast", ModuleName "hydra.core.serialization"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "AST operators for Rust serialization")}
   where
     definitions = [

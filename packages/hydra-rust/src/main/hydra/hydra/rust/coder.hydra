@@ -1,0 +1,608 @@
+# hydra-syntax: 2
+## Rust code generator: converts Hydra type and term modules to Rust source code
+module hydra.rust.coder
+
+import hydra.core.environment
+import hydra.core.errors
+import hydra.core.file
+import hydra.core.formatting
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.names
+import hydra.core.packaging
+import hydra.core.scoping
+import hydra.core.serialization
+import hydra.core.strip
+import hydra.core.util
+import hydra.core.variables
+import hydra.rust.language
+import hydra.rust.serde
+import hydra.rust.syntax as syntax
+
+## Encode a Hydra union field as a Rust enum variant
+term encodeEnumVariant = λcx, g, ft.
+  let fname := model.Name/ (model.FieldType/name ft) in
+  let ftyp := model.FieldType/type ft in
+  let dtyp := deannotateType ftyp in
+  let isUnit := case model.Type dtyp {unit _ = true, record rt = lists.isEmpty rt, _ = false} in
+  ifElse
+    isUnit
+    (right syntax.EnumVariant{
+      name = capitalize fname,
+      body = syntax.EnumVariantBody{`unit`}})
+    (case model.Type dtyp {
+      record rt = eithers.bind
+          (eithers.mapList (encodeStructField cx g) rt)
+          (λsfields. right syntax.EnumVariant{
+              name = capitalize fname,
+              body = syntax.EnumVariantBody{
+                struct = sfields}}),
+      _ = eithers.bind
+          (encodeType cx g ftyp)
+          (λsftyp. right syntax.EnumVariant{
+              name = capitalize fname,
+              body = syntax.EnumVariantBody{
+                tuple = [sftyp]}})})
+
+## Encode a Hydra literal value as a Rust expression
+term encodeLiteral = λlit. case model.Literal lit {
+    binary _ = left Error{other = OtherError{"unsupported literal: binary"}},
+    decimal _ = left Error{other = OtherError{"unsupported literal: decimal"}},
+    boolean b = right syntax.Expression{literal = syntax.Literal{bool = b}},
+    string s = right syntax.Expression{literal = syntax.Literal{string = s}},
+    float fv = case model.FloatValue fv {
+        float32 f = right syntax.Expression{
+            literal = syntax.Literal{
+              float = syntax.FloatLiteral{
+                value = float32ToFloat64 f,
+                suffix = given "f32"}}},
+        float64 f = right syntax.Expression{
+            literal = syntax.Literal{
+              float = syntax.FloatLiteral{
+                value = f}}}},
+    integer iv = case model.IntegerValue iv {
+        int8 i = right syntax.Expression{
+            literal = syntax.Literal{
+              integer = syntax.IntegerLiteral{
+                value = int8ToBigint i,
+                suffix = given "i8"}}},
+        int16 i = right syntax.Expression{
+            literal = syntax.Literal{
+              integer = syntax.IntegerLiteral{
+                value = int16ToBigint i,
+                suffix = given "i16"}}},
+        int32 i = right syntax.Expression{
+            literal = syntax.Literal{
+              integer = syntax.IntegerLiteral{
+                value = int32ToBigint i,
+                suffix = given "i32"}}},
+        int64 i = right syntax.Expression{
+            literal = syntax.Literal{
+              integer = syntax.IntegerLiteral{
+                value = int64ToBigint i,
+                suffix = given "i64"}}},
+        uint8 i = right syntax.Expression{
+            literal = syntax.Literal{
+              integer = syntax.IntegerLiteral{
+                value = uint8ToBigint i,
+                suffix = given "u8"}}},
+        uint16 i = right syntax.Expression{
+            literal = syntax.Literal{
+              integer = syntax.IntegerLiteral{
+                value = uint16ToBigint i,
+                suffix = given "u16"}}},
+        uint32 i = right syntax.Expression{
+            literal = syntax.Literal{
+              integer = syntax.IntegerLiteral{
+                value = uint32ToBigint i,
+                suffix = given "u32"}}},
+        uint64 i = right syntax.Expression{
+            literal = syntax.Literal{
+              integer = syntax.IntegerLiteral{
+                value = uint64ToBigint i,
+                suffix = given "u64"}}},
+        bigint i = right syntax.Expression{
+            literal = syntax.Literal{
+              integer = syntax.IntegerLiteral{
+                value = i}}}}}
+
+## Encode a Hydra literal type as a Rust type
+term encodeLiteralType = λlt. case model.LiteralType lt {
+    binary _ = right (rustApply1 "Vec" (rustPath "u8")),
+    boolean _ = right (rustPath "bool"),
+    decimal _ = left Error{other = OtherError{"unsupported literal type: decimal"}},
+    float ft = case model.FloatType ft {
+        float32 _ = right (rustPath "f32"),
+        float64 _ = right (rustPath "f64")},
+    integer it = case model.IntegerType it {
+        bigint _ = right (rustPathSegmented ["num", "BigInt"]),
+        int8 _ = right (rustPath "i8"),
+        int16 _ = right (rustPath "i16"),
+        int32 _ = right (rustPath "i32"),
+        int64 _ = right (rustPath "i64"),
+        uint8 _ = right (rustPath "u8"),
+        uint16 _ = right (rustPath "u16"),
+        uint32 _ = right (rustPath "u32"),
+        uint64 _ = right (rustPath "u64")},
+    string _ = right (rustPath "String")}
+
+## Encode a Hydra record projection as a Rust expression. Takes an optional argument for applied projections.
+term encodeProjectionElim = λcx, g, proj, marg.
+  let fname := convertCaseCamelToLowerSnake
+      (model.Name/ (model.Projection/fieldName proj))
+  in optionals.match
+    marg
+    (right (rustClosure
+      ["v"]
+      syntax.Expression{
+        fieldAccess = syntax.FieldAccessExpr{
+          object = rustExprPath "v",
+          field = fname}}))
+    (λarg. eithers.bind
+        (encodeTerm cx g arg)
+        (λsarg. right syntax.Expression{
+            fieldAccess = syntax.FieldAccessExpr{
+              object = sarg,
+              field = fname}}))
+
+## Encode a Hydra record field as a Rust struct field
+term encodeStructField = λcx, g, ft.
+  let fname := model.Name/ (model.FieldType/name ft) in
+  let ftyp := model.FieldType/type ft in
+  eithers.bind
+    (encodeType cx g ftyp)
+    (λsftyp. right syntax.StructField{
+        name = convertCaseCamelToLowerSnake
+            (sanitizeWithUnderscores
+              rustReservedWords
+              fname),
+        type = sftyp,
+        public = true})
+
+## Encode a Hydra term as a Rust expression
+term encodeTerm = λcx, g, `term`. case model.Term `term` {
+    annotated at = encodeTerm cx g (model.AnnotatedTerm/body at),
+    application app = eithers.bind
+        (encodeTerm cx g (model.Application/function app))
+        (λfun. eithers.bind
+            (encodeTerm cx g (model.Application/argument app))
+            (λarg. right (rustCall fun [arg]))),
+    either e = eithers.either
+        (λl. eithers.bind
+            (encodeTerm cx g l)
+            (λsl. right (rustCall (rustExprPath "Left") [sl])))
+        (λr. eithers.bind
+            (encodeTerm cx g r)
+            (λsr. right (rustCall (rustExprPath "Right") [sr])))
+        e,
+    lambda lam = let param := convertCaseCamelToLowerSnake
+          (model.Name/ (model.Lambda/parameter lam))
+      in eithers.bind
+        (encodeTerm cx g (model.Lambda/body lam))
+        (λbody. right (rustClosure [param] body)),
+    project proj = encodeProjectionElim cx g proj none,
+    cases cs = encodeUnionElim cx g cs none,
+    unwrap name = encodeUnwrapElim cx g name none,
+    let lt = let bindings := model.Let/bindings lt in
+      let body := model.Let/body lt in
+      eithers.bind
+        (eithers.mapList
+          (λb.
+            let bname := convertCaseCamelToLowerSnake
+                (model.Name/ (model.Binding/name b))
+            in eithers.bind
+              (encodeTerm cx g (model.Binding/term b))
+              (λbval. right (rustLetStmt bname bval)))
+          bindings)
+        (λstmts. eithers.bind
+            (encodeTerm cx g body)
+            (λbodyExpr. right (rustBlock stmts bodyExpr))),
+    list els = eithers.bind
+        (eithers.mapList (encodeTerm cx g) els)
+        (λsels. right (rustCall
+            (rustExprPath "Vec::from")
+            [syntax.Expression{array = syntax.ArrayExpr{elements = sels}}])),
+    literal lit = encodeLiteral lit,
+    map m = eithers.bind
+        (eithers.mapList
+          (λentry. eithers.bind
+              (encodeTerm cx g (first entry))
+              (λk. eithers.bind
+                  (encodeTerm cx g (second entry))
+                  (λv. right syntax.Expression{tuple = [k, v]})))
+          (maps.toList m))
+        (λpairs. right (rustCall
+            (rustExprPath "BTreeMap::from")
+            [syntax.Expression{array = syntax.ArrayExpr{elements = pairs}}])),
+    optional mt = optionals.match
+        mt
+        (right (rustExprPath "None"))
+        (λval. eithers.bind
+            (encodeTerm cx g val)
+            (λsval. right (rustCall (rustExprPath "Some") [sval]))),
+    pair p = eithers.bind
+        (encodeTerm cx g (first p))
+        (λf. eithers.bind
+            (encodeTerm cx g (second p))
+            (λs. right syntax.Expression{tuple = [f, s]})),
+    record rec = let rname := model.Record/typeName rec in
+      let fields := model.Record/fields rec in
+      eithers.bind
+        (eithers.mapList
+          (λf.
+            let fname := convertCaseCamelToLowerSnake
+                (model.Name/ (model.Field/name f))
+            in eithers.bind
+              (encodeTerm cx g (model.Field/term f))
+              (λfval. right syntax.FieldValue{
+                  name = fname,
+                  value = given fval}))
+          fields)
+        (λsfields. right syntax.Expression{
+            struct = syntax.StructExpr{
+              path = syntax.ExprPath{
+                global = false,
+                segments = [syntax.PathSegment{name = capitalize (localNameOf rname), arguments = syntax.GenericArguments{`none`}}]},
+              fields = sfields}}),
+    set s = eithers.bind
+        (eithers.mapList (encodeTerm cx g) (sets.toList s))
+        (λsels. right (rustCall
+            (rustExprPath "BTreeSet::from")
+            [syntax.Expression{array = syntax.ArrayExpr{elements = sels}}])),
+    inject inj = let tname := capitalize (localNameOf (model.Injection/typeName inj)) in
+      let field := model.Injection/field inj in
+      let fname := capitalize (model.Name/ (model.Field/name field)) in
+      let fterm := model.Field/term field in
+      let dterm := deannotateTerm fterm in
+      let isUnit := case model.Term dterm {
+          unit _ = true,
+          record rt = lists.isEmpty (model.Record/fields rt),
+          _ = false} in
+      ifElse
+        isUnit
+        (right (rustExprPath
+          (strings.concat2 (strings.concat2 tname "::") fname)))
+        (eithers.bind
+          (encodeTerm cx g fterm)
+          (λsval. right (rustCall
+              (rustExprPath
+                (strings.concat2 (strings.concat2 tname "::") fname))
+              [sval]))),
+    unit _ = right syntax.Expression{tuple = []},
+    variable name = right (rustExprPath
+        (convertCaseCamelToLowerSnake
+          (sanitizeWithUnderscores rustReservedWords (model.Name/ name)))),
+    wrap wt = let tname := capitalize (localNameOf (model.WrappedTerm/typeName wt))
+      in eithers.bind
+        (encodeTerm cx g (model.WrappedTerm/body wt))
+        (λinner. right (rustCall (rustExprPath tname) [inner])),
+    _ = left Error{other = OtherError{"unexpected term variant"}}}
+
+## Encode a Hydra term definition as a Rust function item
+term encodeTermDefinition = λcx, g, tdef.
+  let name := TermDefinition/name tdef in
+  let `term` := TermDefinition/body tdef in
+  let lname := convertCaseCamelToLowerSnake (localNameOf name) in
+  let typ := optionals.match
+      (optionals.map
+        termSignatureToTypeScheme
+        (TermDefinition/signature tdef))
+      model.Type{variable = model.Name{"hydra.core.model.Unit"}}
+      model.TypeScheme/body in
+  eithers.bind
+    (encodeTerm cx g `term`)
+    (λbody. eithers.bind
+        (encodeType cx g typ)
+        (λretType. right syntax.ItemWithComments{
+            visibility = syntax.Visibility{
+              public},
+            item = syntax.Item{
+              fn = syntax.FnDef{
+                name = lname,
+                generics = [],
+                params = [],
+                returnType = given retType,
+                body = syntax.Block{
+                  statements = [],
+                  expression = given body},
+                public = true,
+                async = false,
+                const = false,
+                unsafe = false}}}))
+
+## Encode a Hydra type as a Rust syntax type
+term encodeType = λcx, g, t.
+  let typ := deannotateType t
+  in case model.Type typ {
+    annotated at = encodeType cx g (model.AnnotatedType/body at),
+    application at = encodeType cx g (model.ApplicationType/function at),
+    effect _ = left Error{other = OtherError{"unsupported type: effect"}},
+    unit _ = right rustUnit,
+    void _ = right rustUnit,
+    literal lt = encodeLiteralType lt,
+    list inner = eithers.map (λenc. rustApply1 "Vec" enc) (encodeType cx g inner),
+    set inner = eithers.map (λenc. rustApply1 "BTreeSet" enc) (encodeType cx g inner),
+    map mt = eithers.bind
+        (encodeType cx g (model.MapType/keys mt))
+        (λkt. eithers.bind
+            (encodeType cx g (model.MapType/values mt))
+            (λvt. right (rustApply2 "BTreeMap" kt vt))),
+    optional inner = eithers.map (λenc. rustApply1 "Option" enc) (encodeType cx g inner),
+    either et = eithers.bind
+        (encodeType cx g (model.EitherType/left et))
+        (λlt. eithers.bind
+            (encodeType cx g (model.EitherType/right et))
+            (λrt. right (rustApply2 "Either" lt rt))),
+    pair pt = eithers.bind
+        (encodeType cx g (model.PairType/first pt))
+        (λft. eithers.bind
+            (encodeType cx g (model.PairType/second pt))
+            (λst. right syntax.Type{tuple = [ft, st]})),
+    function ft = eithers.bind
+        (encodeType cx g (model.FunctionType/domain ft))
+        (λdom. eithers.bind
+            (encodeType cx g (model.FunctionType/codomain ft))
+            (λcod. right (rustApply1
+                "Box"
+                syntax.Type{
+                  dynTrait = [
+                    syntax.TypeParamBound{
+                      trait = syntax.PathType{
+                        global = false,
+                        segments = [
+                          syntax.PathSegment{
+                            name = "Fn",
+                            arguments = syntax.GenericArguments{
+                              parenthesized = syntax.ParenthesizedArgs{
+                                inputs = [dom],
+                                output = given cod}}}]}}]}))),
+    record _ = left Error{other = OtherError{"unexpected anonymous record type"}},
+    union _ = left Error{other = OtherError{"unexpected anonymous union type"}},
+    wrap _ = left Error{other = OtherError{"unexpected anonymous wrap type"}},
+    variable name = right (rustPath (capitalize (model.Name/ name))),
+    forall fa = encodeType cx g (model.ForallType/body fa)}
+
+## Encode a Hydra type definition as a Rust item
+term encodeTypeDefinition = λcx, g, tdef.
+  let name := TypeDefinition/name tdef in
+  let typ := model.TypeScheme/body (TypeDefinition/body tdef) in
+  let lname := capitalize (localNameOf name) in
+  let freeVars := lists.filter
+      (λv. equal
+          (lists.length (strings.splitOn "." (model.Name/ v)))
+          1:int32)
+      (sets.toList (freeVariablesInType typ)) in
+  let generics := lists.map
+      (λv. syntax.GenericParam{
+          name = capitalize (model.Name/ v),
+          bounds = []})
+      freeVars in
+  let dtyp := deannotateType typ in
+  eithers.bind
+    (case model.Type dtyp {
+      record rt = eithers.bind
+          (eithers.mapList (encodeStructField cx g) rt)
+          (λsfields. right syntax.Item{
+              struct = syntax.StructDef{
+                name = lname,
+                generics = generics,
+                body = syntax.StructBody{
+                  named = sfields},
+                derives = standardDerives,
+                public = true}}),
+      union rt = eithers.bind
+          (eithers.mapList (encodeEnumVariant cx g) rt)
+          (λvariants. right syntax.Item{
+              enum = syntax.EnumDef{
+                name = lname,
+                generics = generics,
+                variants = variants,
+                derives = standardDerives,
+                public = true}}),
+      wrap wt = eithers.bind
+          (encodeType cx g wt)
+          (λstyp. right syntax.Item{
+              struct = syntax.StructDef{
+                name = lname,
+                generics = generics,
+                body = syntax.StructBody{
+                  tuple = [syntax.TupleField{type = styp, public = true}]},
+                derives = standardDerives,
+                public = true}}),
+      _ = eithers.bind
+          (encodeType cx g typ)
+          (λstyp. right syntax.Item{
+              typeAlias = syntax.TypeAlias{
+                name = lname,
+                generics = generics,
+                type = styp,
+                public = true}})})
+    (λitem. right syntax.ItemWithComments{
+        visibility = syntax.Visibility{public},
+        item = item})
+
+## Encode a Hydra case statement (union elimination) as a Rust expression. Takes an optional argument for applied case statements.
+term encodeUnionElim = λcx, g, cs, marg.
+  let tname := capitalize (localNameOf (model.CaseStatement/typeName cs)) in
+  let caseFields := model.CaseStatement/cases cs in
+  let defCase := model.CaseStatement/default cs in
+  eithers.bind
+    (eithers.mapList
+      (λcf.
+        let cfname := capitalize (model.Name/ (model.CaseAlternative/name cf)) in
+        let cfterm := model.CaseAlternative/handler cf in
+        eithers.bind
+          (encodeTerm
+            cx
+            g
+            model.Term{
+              application = model.Application{
+                function = cfterm,
+                argument = model.Term{
+                  variable = model.Name{"v"}}}})
+          (λarmBody. right syntax.MatchArm{
+              pattern = syntax.Pattern{
+                tupleStruct = syntax.TupleStructPattern{
+                  path = syntax.ExprPath{
+                    global = false,
+                    segments = [
+                      syntax.PathSegment{
+                        name = strings.concat2 (strings.concat2 tname "::") cfname,
+                        arguments = syntax.GenericArguments{`none`}}]},
+                  elements = [syntax.Pattern{identifier = syntax.IdentifierPattern{name = "v", mutable = false}}]}},
+              body = armBody}))
+      caseFields)
+    (λarms. eithers.bind
+        (optionals.match
+          defCase
+          (right arms)
+          (λdt. eithers.bind
+              (encodeTerm
+                cx
+                g
+                model.Term{
+                  application = model.Application{
+                    function = dt,
+                    argument = model.Term{
+                      variable = model.Name{"v"}}}})
+              (λdefBody. right (lists.concat2
+                  arms
+                  [syntax.MatchArm{pattern = syntax.Pattern{wildcard}, body = defBody}]))))
+        (λallArms. optionals.match
+            marg
+            (right (rustClosure
+              ["v"]
+              syntax.Expression{
+                match = syntax.MatchExpr{
+                  scrutinee = rustExprPath "v",
+                  arms = allArms}}))
+            (λarg. eithers.bind
+                (encodeTerm cx g arg)
+                (λsarg. right syntax.Expression{
+                    match = syntax.MatchExpr{
+                      scrutinee = sarg,
+                      arms = allArms}}))))
+
+## Encode a Hydra wrap elimination (unwrap) as a Rust expression. Takes an optional argument for applied unwraps.
+term encodeUnwrapElim = λcx, g, name, marg. optionals.match
+    marg
+    (right (rustClosure
+      ["v"]
+      syntax.Expression{
+        tupleIndex = syntax.TupleIndexExpr{
+          tuple = rustExprPath "v",
+          index = 0:int32}}))
+    (λarg. eithers.bind
+        (encodeTerm cx g arg)
+        (λsarg. right syntax.Expression{
+            tupleIndex = syntax.TupleIndexExpr{
+              tuple = sarg,
+              index = 0:int32}}))
+
+## Convert a Hydra module to a map of file paths to Rust source code strings
+term moduleToRust = λmod, defs, cx, g.
+  let partitioned := partitionDefinitions defs in
+  let typeDefs := first partitioned in
+  let termDefs := second partitioned in
+  eithers.bind
+    (eithers.mapList (encodeTypeDefinition cx g) typeDefs)
+    (λtypeItems. eithers.bind
+        (eithers.mapList (encodeTermDefinition cx g) termDefs)
+        (λtermItems.
+          let allItems := lists.concat2 typeItems termItems in
+          let crate := syntax.Crate{items = allItems} in
+          let code := printExpr (parenthesize (crateToExpr crate)) in
+          let filePath := moduleNameToFilePath
+              CaseConvention{lowerSnake}
+              FileExtension{"rs"}
+              (Module/name mod) in
+          right (maps.singleton filePath code)))
+
+## Apply a type constructor to one type argument (e.g., Vec<T>)
+term rustApply1 = λname, arg. syntax.Type{
+    path = syntax.PathType{
+      global = false,
+      segments = [
+        syntax.PathSegment{
+          name = name,
+          arguments = syntax.GenericArguments{
+            angleBracketed = syntax.AngleBracketedArgs{
+              args = [syntax.GenericArg{type = arg}]}}}]}}
+
+## Apply a type constructor to two type arguments (e.g., BTreeMap<K, V>)
+term rustApply2 = λname, arg1, arg2. syntax.Type{
+    path = syntax.PathType{
+      global = false,
+      segments = [
+        syntax.PathSegment{
+          name = name,
+          arguments = syntax.GenericArguments{
+            angleBracketed = syntax.AngleBracketedArgs{
+              args = [syntax.GenericArg{type = arg1}, syntax.GenericArg{type = arg2}]}}}]}}
+
+## Block expression with statements and trailing expression
+term rustBlock = λstmts, expr. syntax.Expression{block = syntax.Block{statements = stmts, expression = given expr}}
+
+## Function call expression
+term rustCall = λfun, args. syntax.Expression{call = syntax.CallExpr{function = fun, args = args}}
+
+## Closure expression: |params| body
+term rustClosure = λparams, body. syntax.Expression{
+    closure = syntax.ClosureExpr{
+      move = false,
+      params = lists.map
+          (λp. syntax.ClosureParam{
+              pattern = syntax.Pattern{
+                identifier = syntax.IdentifierPattern{
+                  name = p,
+                  mutable = false}}})
+          params,
+      body = body}}
+
+## Variable reference as a path expression
+term rustExprPath = λname. syntax.Expression{
+    path = syntax.ExprPath{
+      global = false,
+      segments = [syntax.PathSegment{name = name, arguments = syntax.GenericArguments{`none`}}]}}
+
+## Let statement: let name = expr;
+term rustLetStmt = λname, expr. syntax.Statement{
+    let = syntax.LetStatement{
+      pattern = syntax.Pattern{
+        identifier = syntax.IdentifierPattern{
+          name = name,
+          mutable = false}},
+      mutable = false,
+      init = given expr}}
+
+## Construct a simple Rust path type (e.g., "String" -> String)
+term rustPath = λname. syntax.Type{
+    path = syntax.PathType{
+      global = false,
+      segments = [syntax.PathSegment{name = name, arguments = syntax.GenericArguments{`none`}}]}}
+
+## Construct a Rust path type with multiple segments (e.g., ["num", "BigInt"] -> num::BigInt)
+term rustPathSegmented = λsegs. syntax.Type{
+    path = syntax.PathType{
+      global = false,
+      segments = lists.map
+          (λs. syntax.PathSegment{
+              name = s,
+              arguments = syntax.GenericArguments{
+                `none`}})
+          segs}}
+
+## The Rust unit type ()
+term rustUnit = syntax.Type{`unit`}
+
+## The standard set of derive macros applied to generated structs and enums
+term standardDerives = ["Clone", "Debug", "PartialEq", "Eq", "PartialOrd", "Ord"]

@@ -57,8 +57,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([moduleName RustSerdeSource.module_, moduleName RustLanguageSource.module_,
-      Formatting.ns, Names.ns, Strip.ns, Variables.ns, Environment.ns, Lexical.ns, Scoping.ns, SerializationSource.ns] L.++ (RustSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = unqualifiedDep <$> [ModuleName "hydra.core.environment", ModuleName "hydra.core.errors", ModuleName "hydra.core.file", ModuleName "hydra.core.formatting", ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.names", ModuleName "hydra.core.packaging", ModuleName "hydra.core.scoping", ModuleName "hydra.core.serialization", ModuleName "hydra.core.strip", ModuleName "hydra.core.util", ModuleName "hydra.core.variables", ModuleName "hydra.rust.language", ModuleName "hydra.rust.serde", ModuleName "hydra.rust.syntax"],
             moduleMetadata = descriptionMetadata (Just "Rust code generator: converts Hydra type and term modules to Rust source code")}
   where
     definitions = [

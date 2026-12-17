@@ -1,0 +1,1356 @@
+# hydra-syntax: 2
+## A Rust syntax model, based on the Rust Reference grammar (https://doc.rust-lang.org/reference/), retrieved 2025-01-29
+module hydra.rust.syntax
+
+## Angle-bracketed generic arguments
+type AngleBracketedArgs = record{
+
+  ## The generic arguments
+  args: list GenericArg}
+
+## An array expression
+type ArrayExpr = union{
+
+  ## An array literal
+  elements: list Expression,
+
+  ## An array repeat expression
+  repeat: ArrayRepeat}
+
+## An array repeat expression (e.g., [0; 10])
+type ArrayRepeat = record{
+
+  ## The element expression
+  element: Expression,
+
+  ## The length expression
+  length: Expression}
+
+## An array type with a fixed size (e.g., [T; 3])
+type ArrayType = record{
+
+  ## The element type
+  element: Type,
+
+  ## The array length (as a constant expression)
+  length: Expression}
+
+## An assignment expression
+type AssignExpr = record{
+
+  ## The left-hand side (target)
+  target: Expression,
+
+  ## The right-hand side (value)
+  value: Expression}
+
+## An attribute (e.g., #[derive(Clone)], #[cfg(test)])
+type Attribute = record{
+
+  ## Whether the attribute is an inner attribute (#![...] vs #[...])
+  inner: boolean,
+
+  ## The attribute path
+  path: list string,
+
+  ## The attribute arguments as a raw token string
+  tokens: optional string}
+
+## A binary operation
+type BinaryExpr = record{
+
+  ## The left-hand operand
+  left: Expression,
+
+  ## The binary operator
+  op: BinaryOp,
+
+  ## The right-hand operand
+  right: Expression}
+
+## A binary operator
+type BinaryOp = union{
+  add: unit,
+  sub: unit,
+  mul: unit,
+  div: unit,
+  rem: unit,
+  and: unit,
+  or: unit,
+  bitAnd: unit,
+  bitOr: unit,
+  bitXor: unit,
+  shl: unit,
+  shr: unit,
+  eq: unit,
+  ne: unit,
+  lt: unit,
+  le: unit,
+  gt: unit,
+  ge: unit}
+
+## A block expression
+type Block = record{
+
+  ## The statements in the block
+  statements: list Statement,
+
+  ## An optional trailing expression
+  expression: optional Expression}
+
+## A function call expression
+type CallExpr = record{
+
+  ## The function being called
+  function: Expression,
+
+  ## The arguments
+  args: list Expression}
+
+## A type cast expression
+type CastExpr = record{
+
+  ## The expression being cast
+  expr: Expression,
+
+  ## The target type
+  type: Type}
+
+## A closure expression
+type ClosureExpr = record{
+
+  ## Whether the closure captures by move
+  move: boolean,
+
+  ## The closure parameters
+  params: list ClosureParam,
+
+  ## Optional return type annotation
+  returnType: optional Type,
+
+  ## The closure body
+  body: Expression}
+
+## A closure parameter
+type ClosureParam = record{
+
+  ## The parameter pattern
+  pattern: Pattern,
+
+  ## Optional type annotation
+  type: optional Type}
+
+## A compound assignment expression
+type CompoundAssignExpr = record{
+
+  ## The left-hand side (target)
+  target: Expression,
+
+  ## The compound assignment operator
+  op: CompoundAssignOp,
+
+  ## The right-hand side (value)
+  value: Expression}
+
+## A compound assignment operator
+type CompoundAssignOp = union{
+  addAssign: unit,
+  subAssign: unit,
+  mulAssign: unit,
+  divAssign: unit,
+  remAssign: unit,
+  bitAndAssign: unit,
+  bitOrAssign: unit,
+  bitXorAssign: unit,
+  shlAssign: unit,
+  shrAssign: unit}
+
+## A constant item (e.g., const FOO: u32 = 42;)
+type ConstDef = record{
+
+  ## The constant name
+  name: string,
+
+  ## The constant type
+  type: Type,
+
+  ## The constant value expression
+  value: Expression,
+
+  ## Whether the constant is public
+  public: boolean,
+
+  ## Optional doc comment
+  doc: optional string}
+
+## A Rust crate, represented as a collection of top-level items
+type Crate = record{
+
+  ## The top-level items in the crate
+  items: list ItemWithComments}
+
+## An enum definition (e.g., enum Foo<T> { Bar(T), Baz { x: i32 } })
+type EnumDef = record{
+
+  ## The enum name
+  name: string,
+
+  ## Generic type parameters
+  generics: list GenericParam,
+
+  ## Optional where clause
+  whereClause: optional WhereClause,
+
+  ## The enum variants
+  variants: list EnumVariant,
+
+  ## Derive macros to apply
+  derives: list string,
+
+  ## Whether the enum is public
+  public: boolean,
+
+  ## Optional doc comment
+  doc: optional string}
+
+## A variant of an enum definition
+type EnumVariant = record{
+
+  ## The variant name
+  name: string,
+
+  ## The variant body
+  body: EnumVariantBody,
+
+  ## Optional doc comment for the variant
+  doc: optional string}
+
+## The body of an enum variant
+type EnumVariantBody = union{
+
+  ## A unit variant (e.g., Foo)
+  unit: unit,
+
+  ## A tuple variant (e.g., Foo(i32, String))
+  tuple: list Type,
+
+  ## A struct variant (e.g., Foo { x: i32 })
+  struct: list StructField}
+
+## A path used as an expression
+type ExprPath = record{
+
+  ## Whether the path is global
+  global: boolean,
+
+  ## The path segments
+  segments: list PathSegment}
+
+## A Rust expression
+type Expression = union{
+
+  ## A literal value
+  literal: Literal,
+
+  ## A path expression
+  path: ExprPath,
+
+  ## A block expression
+  block: Block,
+
+  ## A function call expression
+  call: CallExpr,
+
+  ## A method call expression
+  methodCall: MethodCallExpr,
+
+  ## A field access expression
+  fieldAccess: FieldAccessExpr,
+
+  ## A tuple index expression
+  tupleIndex: TupleIndexExpr,
+
+  ## A closure expression
+  closure: ClosureExpr,
+
+  ## An if expression, including if let
+  if: IfExpr,
+
+  ## A match expression
+  match: MatchExpr,
+
+  ## A loop expression
+  loop: LoopExpr,
+
+  ## A while expression, including while let
+  while: WhileExpr,
+
+  ## A for expression
+  for: ForExpr,
+
+  ## A binary operation
+  binary: BinaryExpr,
+
+  ## A unary operation
+  unary: UnaryExpr,
+
+  ## A reference expression
+  reference: RefExpr,
+
+  ## A dereference expression
+  dereference: Expression,
+
+  ## A struct literal expression
+  struct: StructExpr,
+
+  ## A tuple expression
+  tuple: list Expression,
+
+  ## An array expression
+  array: ArrayExpr,
+
+  ## An index expression
+  index: IndexExpr,
+
+  ## A range expression
+  range: RangeExpr,
+
+  ## A return expression
+  return: optional Expression,
+
+  ## A break expression
+  break: optional Expression,
+
+  ## A continue expression
+  continue: unit,
+
+  ## A try expression (expr?)
+  try: Expression,
+
+  ## A type cast expression
+  cast: CastExpr,
+
+  ## A type ascription expression
+  typeAscription: TypeAscriptionExpr,
+
+  ## An await expression
+  await: Expression,
+
+  ## An assignment expression
+  assign: AssignExpr,
+
+  ## A compound assignment expression
+  compoundAssign: CompoundAssignExpr,
+
+  ## A macro invocation expression
+  macro: MacroInvocation,
+
+  ## A parenthesized expression
+  paren: Expression}
+
+## A field access expression
+type FieldAccessExpr = record{
+
+  ## The expression being accessed
+  object: Expression,
+
+  ## The field name
+  field: string}
+
+## A field pattern within a struct pattern
+type FieldPattern = record{
+
+  ## The field name
+  name: string,
+
+  ## The field pattern (None for shorthand)
+  pattern: optional Pattern}
+
+## A field-value pair in a struct literal
+type FieldValue = record{
+
+  ## The field name
+  name: string,
+
+  ## The field value (None for shorthand syntax)
+  value: optional Expression}
+
+## A floating-point literal with optional suffix
+type FloatLiteral = record{
+
+  ## The float value
+  value: float64,
+
+  ## Optional type suffix
+  suffix: optional string}
+
+## A function definition (e.g., fn foo<T>(x: T) -> String { ... })
+type FnDef = record{
+
+  ## The function name
+  name: string,
+
+  ## Generic type parameters
+  generics: list GenericParam,
+
+  ## Optional where clause
+  whereClause: optional WhereClause,
+
+  ## The function parameters
+  params: list FnParam,
+
+  ## The return type (None means ())
+  returnType: optional Type,
+
+  ## The function body
+  body: Block,
+
+  ## Whether the function is public
+  public: boolean,
+
+  ## Whether the function is async
+  async: boolean,
+
+  ## Whether the function is const
+  const: boolean,
+
+  ## Whether the function is unsafe
+  unsafe: boolean,
+
+  ## Optional doc comment
+  doc: optional string}
+
+## A function parameter
+type FnParam = record{
+
+  ## The parameter pattern
+  pattern: Pattern,
+
+  ## The parameter type
+  type: Type}
+
+## A function pointer type (e.g., fn(i32, i32) -> i32)
+type FnPointerType = record{
+
+  ## The parameter types
+  params: list Type,
+
+  ## The return type
+  returnType: Type}
+
+## A for expression
+type ForExpr = record{
+
+  ## Optional loop label
+  label: optional string,
+
+  ## The loop variable pattern
+  pattern: Pattern,
+
+  ## The iterator expression
+  iter: Expression,
+
+  ## The loop body
+  body: Block}
+
+## A single generic argument
+type GenericArg = union{
+
+  ## A type argument
+  type: Type,
+
+  ## A lifetime argument
+  lifetime: Lifetime,
+
+  ## A const expression argument
+  const: Expression,
+
+  ## An associated type binding
+  binding: TypeBinding}
+
+## Generic arguments to a path segment
+type GenericArguments = union{
+
+  ## No generic arguments
+  none: unit,
+
+  ## Angle-bracketed arguments
+  angleBracketed: AngleBracketedArgs,
+
+  ## Parenthesized arguments for Fn traits
+  parenthesized: ParenthesizedArgs}
+
+## A generic type parameter (e.g., T: Clone + Debug)
+type GenericParam = record{
+
+  ## The parameter name
+  name: string,
+
+  ## Trait bounds on the parameter
+  bounds: list TypeParamBound}
+
+## An identifier pattern
+type IdentifierPattern = record{
+
+  ## The identifier name
+  name: string,
+
+  ## Whether the binding is mutable
+  mutable: boolean,
+
+  ## Optional sub-pattern (e.g., x @ Some(_))
+  atPattern: optional Pattern}
+
+## The condition of an if expression
+type IfCondition = union{
+
+  ## A boolean condition
+  bool: Expression,
+
+  ## A let condition
+  let: LetCondition}
+
+## An if expression, optionally with if let
+type IfExpr = record{
+
+  ## The condition
+  condition: IfCondition,
+
+  ## The then block
+  thenBlock: Block,
+
+  ## An optional else branch
+  elseBranch: optional Expression}
+
+## An impl block (e.g., impl<T> Trait for Foo<T> { ... })
+type ImplBlock = record{
+
+  ## Generic type parameters
+  generics: list GenericParam,
+
+  ## Optional where clause
+  whereClause: optional WhereClause,
+
+  ## The trait being implemented, if any
+  trait: optional PathType,
+
+  ## Whether this is a negative impl
+  negative: boolean,
+
+  ## The type being implemented for
+  selfType: Type,
+
+  ## The items within the impl block
+  items: list ImplItem}
+
+## An item within an impl block
+type ImplItem = union{
+
+  ## A method definition
+  method: ImplMethod,
+
+  ## An associated type definition
+  type: TypeAlias,
+
+  ## An associated constant
+  const: ConstDef}
+
+## A method within an impl block
+type ImplMethod = record{
+
+  ## The method name
+  name: string,
+
+  ## Generic type parameters
+  generics: list GenericParam,
+
+  ## Optional where clause
+  whereClause: optional WhereClause,
+
+  ## The method parameters (including self)
+  params: list MethodParam,
+
+  ## The return type (None means ())
+  returnType: optional Type,
+
+  ## The method body
+  body: Block,
+
+  ## Whether the method is public
+  public: boolean,
+
+  ## Whether the method has a default implementation
+  default: boolean,
+
+  ## Optional doc comment
+  doc: optional string}
+
+## An index expression
+type IndexExpr = record{
+
+  ## The expression being indexed
+  object: Expression,
+
+  ## The index expression
+  index: Expression}
+
+## An integer literal with optional suffix
+type IntegerLiteral = record{
+
+  ## The integer value
+  value: bigint,
+
+  ## Optional type suffix
+  suffix: optional string}
+
+## A top-level item in a Rust module or crate
+type Item = union{
+
+  ## A use declaration
+  use: UseDeclaration,
+
+  ## A struct definition
+  struct: StructDef,
+
+  ## An enum definition
+  enum: EnumDef,
+
+  ## A function definition
+  fn: FnDef,
+
+  ## A type alias
+  typeAlias: TypeAlias,
+
+  ## An impl block
+  impl: ImplBlock,
+
+  ## A trait definition
+  trait: TraitDef,
+
+  ## A module definition
+  mod: ModDef,
+
+  ## A constant item
+  const: ConstDef,
+
+  ## A static item
+  static: StaticDef,
+
+  ## A macro invocation as an item
+  macro: MacroInvocation}
+
+## An item together with optional doc comments and visibility
+type ItemWithComments = record{
+
+  ## Optional documentation comment
+  doc: optional string,
+
+  ## The item's visibility
+  visibility: Visibility,
+
+  ## The item itself
+  item: Item}
+
+## A let condition (e.g., let Some(x) = opt)
+type LetCondition = record{
+
+  ## The pattern
+  pattern: Pattern,
+
+  ## The expression being matched
+  expr: Expression}
+
+## A let statement
+type LetStatement = record{
+
+  ## The binding pattern
+  pattern: Pattern,
+
+  ## Whether the binding is mutable
+  mutable: boolean,
+
+  ## Optional type annotation
+  type: optional Type,
+
+  ## Optional initializer expression
+  init: optional Expression}
+
+## A lifetime (e.g., 'a, 'static)
+type Lifetime = record{
+
+  ## The lifetime name (without the leading quote)
+  name: string}
+
+## A literal value
+type Literal = union{
+
+  ## An integer literal
+  integer: IntegerLiteral,
+
+  ## A floating-point literal
+  float: FloatLiteral,
+
+  ## A string literal
+  string: string,
+
+  ## A raw string literal
+  rawString: string,
+
+  ## A byte string literal
+  byteString: binary,
+
+  ## A character literal
+  char: uint32,
+
+  ## A byte literal
+  byte: uint8,
+
+  ## A boolean literal
+  bool: boolean}
+
+## A loop expression
+type LoopExpr = record{
+
+  ## Optional loop label
+  label: optional string,
+
+  ## The loop body
+  body: Block}
+
+## The delimiter style for a macro invocation
+type MacroDelimiter = union{
+  paren: unit,
+  bracket: unit,
+  brace: unit}
+
+## A macro invocation
+type MacroInvocation = record{
+
+  ## The macro path
+  path: list string,
+
+  ## The delimiter style used
+  delimiter: MacroDelimiter,
+
+  ## The token stream as a raw string
+  tokens: string}
+
+## A single arm in a match expression
+type MatchArm = record{
+
+  ## The pattern to match
+  pattern: Pattern,
+
+  ## Optional guard expression
+  guard: optional Expression,
+
+  ## The body expression
+  body: Expression}
+
+## A match expression
+type MatchExpr = record{
+
+  ## The expression being matched
+  scrutinee: Expression,
+
+  ## The match arms
+  arms: list MatchArm}
+
+## A method call expression
+type MethodCallExpr = record{
+
+  ## The receiver expression
+  receiver: Expression,
+
+  ## The method name
+  method: string,
+
+  ## Optional turbofish generic arguments
+  turbofish: list Type,
+
+  ## The arguments (excluding the receiver)
+  args: list Expression}
+
+## A method parameter, which may be self or a regular parameter
+type MethodParam = union{
+
+  ## A self parameter
+  self: SelfParam,
+
+  ## A regular function parameter
+  regular: FnParam}
+
+## A module definition (either inline or external)
+type ModDef = record{
+
+  ## The module name
+  name: string,
+
+  ## The module body (None for external file)
+  body: optional (list Item),
+
+  ## Whether the module is public
+  public: boolean,
+
+  ## Optional doc comment
+  doc: optional string}
+
+## Parenthesized generic arguments for Fn traits
+type ParenthesizedArgs = record{
+
+  ## The input types
+  inputs: list Type,
+
+  ## The output type
+  output: optional Type}
+
+## A segment within a type path
+type PathSegment = record{
+
+  ## The segment name
+  name: string,
+
+  ## Generic arguments, if any
+  arguments: GenericArguments}
+
+## A path-based type, possibly with generic arguments
+type PathType = record{
+
+  ## Whether the path is absolute (starts with ::)
+  global: boolean,
+
+  ## The segments of the path
+  segments: list PathSegment}
+
+## A Rust pattern (used in let, match, function parameters, etc.)
+type Pattern = union{
+
+  ## A wildcard pattern (_)
+  wildcard: unit,
+
+  ## An identifier pattern
+  identifier: IdentifierPattern,
+
+  ## A literal pattern
+  literal: Literal,
+
+  ## A reference pattern
+  reference: RefPattern,
+
+  ## A struct pattern
+  struct: StructPattern,
+
+  ## A tuple struct pattern
+  tupleStruct: TupleStructPattern,
+
+  ## A tuple pattern
+  tuple: list Pattern,
+
+  ## A slice pattern
+  slice: list Pattern,
+
+  ## An or-pattern
+  or: list Pattern,
+
+  ## A path pattern
+  path: ExprPath,
+
+  ## A range pattern
+  range: RangePattern,
+
+  ## A rest pattern (..)
+  rest: unit,
+
+  ## A parenthesized pattern
+  paren: Pattern}
+
+## A range expression
+type RangeExpr = record{
+
+  ## The lower bound (optional)
+  from: optional Expression,
+
+  ## The upper bound (optional)
+  to: optional Expression,
+
+  ## Whether the range is inclusive
+  inclusive: boolean}
+
+## A range pattern
+type RangePattern = record{
+
+  ## The lower bound
+  from: optional Pattern,
+
+  ## The upper bound
+  to: optional Pattern,
+
+  ## Whether the range is inclusive
+  inclusive: boolean}
+
+## A raw pointer type (e.g., *const T, *mut T)
+type RawPointerType = record{
+
+  ## Whether the pointer is mutable (*mut vs *const)
+  mutable: boolean,
+
+  ## The pointed-to type
+  type: Type}
+
+## A reference expression
+type RefExpr = record{
+
+  ## Whether the reference is mutable
+  mutable: boolean,
+
+  ## The expression being referenced
+  expr: Expression}
+
+## A reference pattern
+type RefPattern = record{
+
+  ## Whether the reference is mutable
+  mutable: boolean,
+
+  ## The inner pattern
+  pattern: Pattern}
+
+## A reference type (e.g., &T, &mut T, &'a T)
+type ReferenceType = record{
+
+  ## Optional lifetime annotation
+  lifetime: optional Lifetime,
+
+  ## Whether the reference is mutable
+  mutable: boolean,
+
+  ## The referenced type
+  type: Type}
+
+## A self parameter in a method
+type SelfParam = union{
+  owned: unit,
+  ref: unit,
+  refMut: unit}
+
+## A statement within a block
+type Statement = union{
+
+  ## A let binding
+  let: LetStatement,
+
+  ## An expression statement
+  expression: Expression,
+
+  ## An item declaration within a block
+  item: Item,
+
+  ## An empty statement
+  empty: unit}
+
+## A static item (e.g., static FOO: u32 = 42;)
+type StaticDef = record{
+
+  ## The static name
+  name: string,
+
+  ## The static type
+  type: Type,
+
+  ## The static value expression
+  value: Expression,
+
+  ## Whether the static is mutable
+  mutable: boolean,
+
+  ## Whether the static is public
+  public: boolean,
+
+  ## Optional doc comment
+  doc: optional string}
+
+## The body of a struct definition
+type StructBody = union{
+
+  ## A struct with named fields
+  named: list StructField,
+
+  ## A tuple struct
+  tuple: list TupleField,
+
+  ## A unit struct
+  unit: unit}
+
+## A struct definition (e.g., struct Foo<T> { bar: T })
+type StructDef = record{
+
+  ## The struct name
+  name: string,
+
+  ## Generic type parameters
+  generics: list GenericParam,
+
+  ## Optional where clause
+  whereClause: optional WhereClause,
+
+  ## The struct body (named fields, tuple fields, or unit)
+  body: StructBody,
+
+  ## Derive macros to apply
+  derives: list string,
+
+  ## Whether the struct is public
+  public: boolean,
+
+  ## Optional doc comment
+  doc: optional string}
+
+## A struct literal expression
+type StructExpr = record{
+
+  ## The struct path
+  path: ExprPath,
+
+  ## The field assignments
+  fields: list FieldValue,
+
+  ## Optional base expression for struct update syntax
+  rest: optional Expression}
+
+## A named field within a struct definition
+type StructField = record{
+
+  ## The field name
+  name: string,
+
+  ## The field type
+  type: Type,
+
+  ## Whether the field is public
+  public: boolean,
+
+  ## Optional doc comment for the field
+  doc: optional string}
+
+## A struct pattern
+type StructPattern = record{
+
+  ## The struct path
+  path: ExprPath,
+
+  ## The field patterns
+  fields: list FieldPattern,
+
+  ## Whether the pattern has a rest (..) at the end
+  rest: boolean}
+
+## An associated constant within a trait
+type TraitConst = record{
+
+  ## The constant name
+  name: string,
+
+  ## The constant type
+  type: Type,
+
+  ## Optional default value
+  default: optional Expression,
+
+  ## Optional doc comment
+  doc: optional string}
+
+## A trait definition (e.g., trait Foo<T>: Bar + Baz { ... })
+type TraitDef = record{
+
+  ## The trait name
+  name: string,
+
+  ## Generic type parameters
+  generics: list GenericParam,
+
+  ## Optional where clause
+  whereClause: optional WhereClause,
+
+  ## Supertraits
+  superTraits: list TypeParamBound,
+
+  ## The items within the trait
+  items: list TraitItem,
+
+  ## Whether the trait is public
+  public: boolean,
+
+  ## Whether the trait is unsafe
+  unsafe: boolean,
+
+  ## Optional doc comment
+  doc: optional string}
+
+## An item within a trait definition
+type TraitItem = union{
+
+  ## A method signature or default method
+  method: TraitMethod,
+
+  ## An associated type
+  type: TraitType,
+
+  ## An associated constant
+  const: TraitConst}
+
+## A method signature or default method within a trait
+type TraitMethod = record{
+
+  ## The method name
+  name: string,
+
+  ## Generic type parameters
+  generics: list GenericParam,
+
+  ## Optional where clause
+  whereClause: optional WhereClause,
+
+  ## The method parameters (including self)
+  params: list MethodParam,
+
+  ## The return type
+  returnType: optional Type,
+
+  ## Optional default body
+  defaultBody: optional Block,
+
+  ## Optional doc comment
+  doc: optional string}
+
+## An associated type within a trait
+type TraitType = record{
+
+  ## The associated type name
+  name: string,
+
+  ## Type parameter bounds
+  bounds: list TypeParamBound,
+
+  ## Optional default type
+  default: optional Type,
+
+  ## Optional doc comment
+  doc: optional string}
+
+## A positional field within a tuple struct
+type TupleField = record{
+
+  ## The field type
+  type: Type,
+
+  ## Whether the field is public
+  public: boolean}
+
+## A tuple index expression
+type TupleIndexExpr = record{
+
+  ## The tuple expression
+  tuple: Expression,
+
+  ## The index (0-based)
+  index: int32}
+
+## A tuple struct pattern
+type TupleStructPattern = record{
+
+  ## The path to the tuple struct or variant
+  path: ExprPath,
+
+  ## The element patterns
+  elements: list Pattern}
+
+## A Rust type expression
+type Type = union{
+
+  ## A path type, possibly with generic arguments
+  path: PathType,
+
+  ## A reference type
+  reference: ReferenceType,
+
+  ## A slice type
+  slice: Type,
+
+  ## An array type with a fixed size
+  array: ArrayType,
+
+  ## A tuple type
+  tuple: list Type,
+
+  ## A function pointer type
+  fnPointer: FnPointerType,
+
+  ## An impl Trait type
+  implTrait: list TypeParamBound,
+
+  ## A dyn Trait type
+  dynTrait: list TypeParamBound,
+
+  ## The inferred type placeholder (_)
+  inferred: unit,
+
+  ## The unit type (())
+  unit: unit,
+
+  ## The never type (!)
+  never: unit,
+
+  ## A raw pointer type
+  rawPointer: RawPointerType,
+
+  ## A macro invocation in type position
+  macro: MacroInvocation}
+
+## A type alias definition (e.g., type Foo<T> = Bar<T>;)
+type TypeAlias = record{
+
+  ## The alias name
+  name: string,
+
+  ## Generic type parameters
+  generics: list GenericParam,
+
+  ## The aliased type
+  type: Type,
+
+  ## Whether the alias is public
+  public: boolean,
+
+  ## Optional doc comment
+  doc: optional string}
+
+## A type ascription expression
+type TypeAscriptionExpr = record{
+
+  ## The expression
+  expr: Expression,
+
+  ## The ascribed type
+  type: Type}
+
+## An associated type binding within generic arguments
+type TypeBinding = record{
+
+  ## The associated type name
+  name: string,
+
+  ## The bound type
+  type: Type}
+
+## A bound on a type parameter
+type TypeParamBound = union{
+
+  ## A trait bound
+  trait: PathType,
+
+  ## A lifetime bound
+  lifetime: Lifetime}
+
+## A unary operation
+type UnaryExpr = record{
+
+  ## The unary operator
+  op: UnaryOp,
+
+  ## The operand
+  operand: Expression}
+
+## A unary operator
+type UnaryOp = union{
+  neg: unit,
+  not: unit}
+
+## A use declaration (e.g., use std::collections::BTreeMap;)
+type UseDeclaration = record{
+
+  ## Whether the use is public (pub use)
+  public: boolean,
+
+  ## The use tree describing what is imported
+  tree: UseTree}
+
+## A grouped import (e.g., std::collections::{BTreeMap, BTreeSet})
+type UseGroup = record{
+
+  ## The common prefix path segments
+  prefix: list string,
+
+  ## The individual subtrees within the group
+  trees: list UseTree}
+
+## A simple path import within a use tree
+type UsePath = record{
+
+  ## The path segments
+  segments: list string}
+
+## A renamed import (e.g., BTreeMap as Map)
+type UseRename = record{
+
+  ## The original path segments
+  path: list string,
+
+  ## The alias name
+  alias: string}
+
+## A use tree, representing the structure of a use path
+type UseTree = union{
+
+  ## A simple path import
+  path: UsePath,
+
+  ## A renamed import (e.g., BTreeMap as Map)
+  rename: UseRename,
+
+  ## A glob import (e.g., std::collections::*)
+  glob: list string,
+
+  ## A grouped import (e.g., {BTreeMap, BTreeSet})
+  group: UseGroup}
+
+## A visibility qualifier
+type Visibility = union{
+
+  ## Public (pub)
+  public: unit,
+
+  ## Crate-visible (pub(crate))
+  crate: unit,
+
+  ## Visible to a specific path (pub(in path))
+  restricted: list string,
+
+  ## Private (default)
+  private: unit}
+
+## A where clause (e.g., where T: Clone, U: Debug)
+type WhereClause = record{
+
+  ## The predicates in the where clause
+  predicates: list WherePredicate}
+
+## A single predicate in a where clause
+type WherePredicate = record{
+
+  ## The type being constrained
+  type: Type,
+
+  ## The bounds on the type
+  bounds: list TypeParamBound}
+
+## A while expression, optionally with while let
+type WhileExpr = record{
+
+  ## Optional loop label
+  label: optional string,
+
+  ## The condition
+  condition: IfCondition,
+
+  ## The loop body
+  body: Block}
