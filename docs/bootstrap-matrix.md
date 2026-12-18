@@ -35,22 +35,22 @@ omitted.
 
 | Cell | Status | Detail | Last verified |
 |---|---|---|---|
-| Haskell → Haskell | 🟢 | gen 205f/12m21s<br>test-gen 78f/12m21s<br>run 0.6s<br>3985 pass | 2026-12-13 @ `3d430a0060` |
-| Haskell → Java | 🟢 | gen 560f/12m11s<br>test-gen 78f/12m11s<br>run 11.8s<br>3985 pass | 2026-12-13 @ `3d430a0060` |
-| Haskell → Python | 🟢 | gen 185f/35.9s<br>test-gen 78f/35.9s<br>run 19.7s<br>4050 pass | 2026-12-13 @ `3d430a0060` |
+| Haskell → Haskell | 🟢 | gen 205f/12m32s<br>test-gen 78f/12m32s<br>run 0.6s<br>4025 pass | 2026-12-18 @ `76eb66d8cb` |
+| Haskell → Java | 🟢 | gen 560f/10m3s<br>test-gen 78f/10m3s<br>run 9.6s<br>4025 pass | 2026-12-18 @ `76eb66d8cb` |
+| Haskell → Python | 🟢 | gen 185f/44.9s<br>test-gen 78f/44.9s<br>run 18.4s<br>4090 pass | 2026-12-18 @ `76eb66d8cb` |
 | Haskell → Scheme | 🟢 | gen 173f/9.8s<br>test-gen 73f/9.8s<br>run 5.7s<br>3427 pass | 2026-09-30 @ `d0cbc9f634` |
-| Java → Haskell | 🟢 | gen 621f/4m30s<br>test-gen 80f/4m30s<br>run 0.6s<br>3985 pass | 2026-12-13 @ `3d430a0060` |
-| Java → Java | 🟢 | gen 3078f/1m28s<br>test-gen 80f/1m28s<br>run 17.1s<br>3985 pass | 2026-12-13 @ `3d430a0060` |
-| Java → Python | 🟢 | gen 544f/1m28s<br>test-gen 83f/1m28s<br>run 25.0s<br>4050 pass | 2026-12-13 @ `3d430a0060` |
+| Java → Haskell | 🟢 | gen 622f/4m0s<br>test-gen 80f/4m0s<br>run 0.6s<br>4025 pass | 2026-12-18 @ `76eb66d8cb` |
+| Java → Java | 🟢 | gen 3078f/1m50s<br>test-gen 80f/1m50s<br>run 11.8s<br>4025 pass | 2026-12-18 @ `76eb66d8cb` |
+| Java → Python | 🟢 | gen 463f/1m12s<br>test-gen 83f/1m12s<br>run 18.9s<br>4090 pass | 2026-12-18 @ `76eb66d8cb` |
 | Java → Scala | 🟢 | gen 254f/8.7s<br>test-gen 78f/6.6s<br>run 1m33s<br>5908 pass | 2026-10-30 @ `673631ab0d` |
 | Java → TypeScript | 🟢 | gen 246f/46.9s<br>test-gen 77f/48.4s<br>run 24.5s<br>3539 pass | 2026-10-30 @ `673631ab0d` |
 | Java → Clojure | 🟢 | gen 242f/5.4s<br>test-gen 75f/5.4s<br>run 7.7s<br>3427 pass | 2026-10-02 @ `d90d372a45` |
 | Java → Common Lisp | 🟢 | gen 247f/5.2s<br>test-gen 77f/5.2s<br>run 1.1s<br>3427 pass | 2026-10-02 @ `d90d372a45` |
 | Java → Scheme | 🟢 | gen 250f/5.1s<br>test-gen 80f/5.1s<br>run 5.8s<br>3427 pass | 2026-10-02 @ `d90d372a45` |
 | Java → Emacs Lisp | 🟢 | gen 247f/12.4s<br>test-gen 76f/5.5s<br>run 3m1s<br>3539 pass | 2026-10-30 @ `2a7475a326` |
-| Python → Haskell | 🟢 | gen 621f/8m32s<br>test-gen 80f/8m32s<br>run 0.7s<br>3985 pass | 2026-12-13 @ `3d430a0060` |
-| Python → Java | 🟢 | gen 3078f/6m2s<br>test-gen 80f/6m2s<br>run 11.7s<br>3985 pass | 2026-12-13 @ `3d430a0060` |
-| Python → Python | 🟢 | gen 544f/4m58s<br>test-gen 83f/4m58s<br>run 19.9s<br>4050 pass | 2026-12-13 @ `3d430a0060` |
+| Python → Haskell | 🟢 | gen 622f/10m14s<br>test-gen 80f/10m14s<br>run 0.6s<br>4025 pass | 2026-12-18 @ `76eb66d8cb` |
+| Python → Java | 🟢 | gen 3078f/6m0s<br>test-gen 80f/6m0s<br>run 10.6s<br>4025 pass | 2026-12-18 @ `76eb66d8cb` |
+| Python → Python | 🟢 | gen 463f/4m48s<br>test-gen 83f/4m48s<br>run 19.2s<br>4090 pass | 2026-12-18 @ `76eb66d8cb` |
 | Python → Scala | 🟢 | gen 254f/2m37s<br>test-gen 78f/2m59s<br>run 1m30s<br>5913 pass | 2026-10-31 @ `923e9c83f1` |
 | Python → TypeScript | 🟢 | gen 246f/7m41s<br>test-gen 77f/8m51s<br>run 25.2s<br>3544 pass | 2026-10-31 @ `923e9c83f1` |
 | Python → Clojure | 🟢 | gen 278f/2m34s<br>test-gen 76f/2m54s<br>run 9.1s<br>3539 pass | 2026-10-30 @ `673631ab0d` |
@@ -143,42 +143,42 @@ block below._
     },
     "haskell-to-haskell": {
       "mainFiles": 205,
-      "mainGenSeconds": 740.7,
-      "passed": 3985,
-      "rawStatus": "pass",
+      "mainGenSeconds": 752.4,
+      "passed": 4025,
+      "rawStatus": "diff",
       "skipped": 0,
       "status": "green",
       "testFiles": 78,
-      "testGenSeconds": 740.7,
-      "testRunMs": 615.7083511352539,
-      "verifiedCommit": "3d430a0060",
-      "verifiedDate": "2026-12-13"
+      "testGenSeconds": 752.4,
+      "testRunMs": 563.8535022735596,
+      "verifiedCommit": "76eb66d8cb",
+      "verifiedDate": "2026-12-18"
     },
     "haskell-to-java": {
       "mainFiles": 560,
-      "mainGenSeconds": 730.6,
-      "passed": 3985,
+      "mainGenSeconds": 602.7,
+      "passed": 4025,
       "rawStatus": "diff",
       "skipped": 0,
       "status": "green",
       "testFiles": 78,
-      "testGenSeconds": 730.6,
-      "testRunMs": 11798.6,
-      "verifiedCommit": "3d430a0060",
-      "verifiedDate": "2026-12-13"
+      "testGenSeconds": 602.7,
+      "testRunMs": 9561.5,
+      "verifiedCommit": "76eb66d8cb",
+      "verifiedDate": "2026-12-18"
     },
     "haskell-to-python": {
       "mainFiles": 185,
-      "mainGenSeconds": 35.9,
-      "passed": 4050,
+      "mainGenSeconds": 44.9,
+      "passed": 4090,
       "rawStatus": "diff",
       "skipped": 0,
       "status": "green",
       "testFiles": 78,
-      "testGenSeconds": 35.9,
-      "testRunMs": 19698.8,
-      "verifiedCommit": "3d430a0060",
-      "verifiedDate": "2026-12-13"
+      "testGenSeconds": 44.9,
+      "testRunMs": 18388.4,
+      "verifiedCommit": "76eb66d8cb",
+      "verifiedDate": "2026-12-18"
     },
     "haskell-to-scheme": {
       "mainFiles": 173,
@@ -233,43 +233,43 @@ block below._
       "verifiedDate": "2026-10-30"
     },
     "java-to-haskell": {
-      "mainFiles": 621,
-      "mainGenSeconds": 269.9,
-      "passed": 3985,
-      "rawStatus": "diff",
-      "skipped": 0,
-      "status": "green",
-      "testFiles": 80,
-      "testGenSeconds": 269.9,
-      "testRunMs": 586.1508846282959,
-      "verifiedCommit": "3d430a0060",
-      "verifiedDate": "2026-12-13"
-    },
-    "java-to-java": {
-      "mainFiles": 3078,
-      "mainGenSeconds": 88.2,
-      "passed": 3985,
+      "mainFiles": 622,
+      "mainGenSeconds": 240.3,
+      "passed": 4025,
       "rawStatus": "pass",
       "skipped": 0,
       "status": "green",
       "testFiles": 80,
-      "testGenSeconds": 88.2,
-      "testRunMs": 17131.2,
-      "verifiedCommit": "3d430a0060",
-      "verifiedDate": "2026-12-13"
+      "testGenSeconds": 240.3,
+      "testRunMs": 583.9884281158447,
+      "verifiedCommit": "76eb66d8cb",
+      "verifiedDate": "2026-12-18"
+    },
+    "java-to-java": {
+      "mainFiles": 3078,
+      "mainGenSeconds": 110.5,
+      "passed": 4025,
+      "rawStatus": "pass",
+      "skipped": 0,
+      "status": "green",
+      "testFiles": 80,
+      "testGenSeconds": 110.5,
+      "testRunMs": 11774.2,
+      "verifiedCommit": "76eb66d8cb",
+      "verifiedDate": "2026-12-18"
     },
     "java-to-python": {
-      "mainFiles": 544,
-      "mainGenSeconds": 88.1,
-      "passed": 4050,
+      "mainFiles": 463,
+      "mainGenSeconds": 72.3,
+      "passed": 4090,
       "rawStatus": "pass",
       "skipped": 0,
       "status": "green",
       "testFiles": 83,
-      "testGenSeconds": 88.1,
-      "testRunMs": 24961.4,
-      "verifiedCommit": "3d430a0060",
-      "verifiedDate": "2026-12-13"
+      "testGenSeconds": 72.3,
+      "testRunMs": 18868.4,
+      "verifiedCommit": "76eb66d8cb",
+      "verifiedDate": "2026-12-18"
     },
     "java-to-scala": {
       "mainFiles": 254,
@@ -350,43 +350,43 @@ block below._
       "verifiedDate": "2026-10-30"
     },
     "python-to-haskell": {
-      "mainFiles": 621,
-      "mainGenSeconds": 512.4,
-      "passed": 3985,
+      "mainFiles": 622,
+      "mainGenSeconds": 614.2,
+      "passed": 4025,
       "rawStatus": "pass",
       "skipped": 0,
       "status": "green",
       "testFiles": 80,
-      "testGenSeconds": 512.4,
-      "testRunMs": 688.4922981262207,
-      "verifiedCommit": "3d430a0060",
-      "verifiedDate": "2026-12-13"
+      "testGenSeconds": 614.2,
+      "testRunMs": 570.1830387115479,
+      "verifiedCommit": "76eb66d8cb",
+      "verifiedDate": "2026-12-18"
     },
     "python-to-java": {
       "mainFiles": 3078,
-      "mainGenSeconds": 362.5,
-      "passed": 3985,
+      "mainGenSeconds": 360.0,
+      "passed": 4025,
       "rawStatus": "pass",
       "skipped": 0,
       "status": "green",
       "testFiles": 80,
-      "testGenSeconds": 362.5,
-      "testRunMs": 11712.5,
-      "verifiedCommit": "3d430a0060",
-      "verifiedDate": "2026-12-13"
+      "testGenSeconds": 360.0,
+      "testRunMs": 10592.7,
+      "verifiedCommit": "76eb66d8cb",
+      "verifiedDate": "2026-12-18"
     },
     "python-to-python": {
-      "mainFiles": 544,
-      "mainGenSeconds": 297.7,
-      "passed": 4050,
+      "mainFiles": 463,
+      "mainGenSeconds": 288.1,
+      "passed": 4090,
       "rawStatus": "diff",
       "skipped": 0,
       "status": "green",
       "testFiles": 83,
-      "testGenSeconds": 297.7,
-      "testRunMs": 19943.3,
-      "verifiedCommit": "3d430a0060",
-      "verifiedDate": "2026-12-13"
+      "testGenSeconds": 288.1,
+      "testRunMs": 19184.3,
+      "verifiedCommit": "76eb66d8cb",
+      "verifiedDate": "2026-12-18"
     },
     "python-to-scala": {
       "mainFiles": 254,
