@@ -31,6 +31,8 @@ for extending Hydra, implementing new features, and working with Hydra's archite
 
 - **[Refactoring the Hydra kernel](refactoring.md)** — how to create, rename, or delete kernel elements or modules, and propagate the change across all implementations. Includes
   [moving or renaming modules (namespace refactoring)](refactoring.md#moving-or-renaming-modules-namespace-refactoring).
+- **[Upgrading .hydra sources to a new Hydra version](upgrading-hydra-sources.md)** — move `.hydra` sources and module
+  JSON across a release with breaking syntax or kernel changes, using `hydra-migrate`.
 - **[Promoting raw code to Hydra modules](promoting-code.md)** — convert raw Haskell code into Hydra source modules that can be generated to multiple target languages.
 
 ### Code Generation
