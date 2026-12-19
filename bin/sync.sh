@@ -81,6 +81,9 @@ HYDRA_HASKELL_DIR="$HYDRA_ROOT/heads/haskell"
 SYNC_ORIG_ARGS=("$@")
 
 source "$HYDRA_ROOT/bin/lib/common.sh"
+# The hydra.json config readers (generator_config, language_config) used by assemble_generator_coder_copies below.
+# Function definitions only; they read $HYDRA_ROOT_DIR at call time.
+source "$HYDRA_ROOT/bin/lib/assemble-common.sh"
 
 # #824: per-phase wall-clock timing, so a CI run's log gives the breakdown of where
 # bin/sync.sh spends its time. Wraps (for this process only) common.sh's banner1: each
@@ -432,6 +435,61 @@ native_coder_step_failed() {  # native_coder_step_failed <step description>
     die "$1 failed"
 }
 
+# Seed the INPUT digests (dist/json/<pkg>/build/{main,test}/digest.json) of the given packages via the pure-bash,
+# Haskell-free `digest.sh refresh-input`. Every assembler's assemble_refresh_digest hard-fails when the input digest
+# of a set it generated is absent (bin/lib/assemble-common.sh). The main set is seeded when the package has a
+# src/main/json tree; the test set when it has a src/test/json tree (tracked for hydra-kernel/hydra-build/hydra-pg),
+# via the test-source-set mode (universe source hash). With --missing-only, a digest already on disk is left as it
+# is: on the Haskell path Phase 1's update-json-main/update-json-test write the authoritative ones (with the #701
+# Merkle closure hashes), and only the gaps need filling.
+seed_package_input_digests() {  # seed_package_input_digests [--missing-only] <pkg>...
+    local missing_only=false pkg json
+    if [ "${1:-}" = "--missing-only" ]; then missing_only=true; shift; fi
+    json="$HYDRA_ROOT/dist/json"
+    for pkg in $(printf '%s\n' "$@" | awk 'NF && !seen[$0]++'); do
+        if [ -d "$json/$pkg/src/main/json" ] \
+           && { [ "$missing_only" != true ] || [ ! -f "$json/$pkg/build/main/digest.json" ]; }; then
+            "$HYDRA_ROOT/bin/digest.sh" refresh-input \
+                --package "$pkg" \
+                --dist-json-root "$json" || exit 1
+        fi
+        if [ -d "$json/$pkg/src/test/json" ] \
+           && { [ "$missing_only" != true ] || [ ! -f "$json/$pkg/build/test/digest.json" ]; }; then
+            "$HYDRA_ROOT/bin/digest.sh" refresh-input \
+                --package "$pkg" --source-set test \
+                --dist-json-root "$json" || exit 1
+        fi
+    done
+}
+
+# Assemble the default generator host's compiled copy of each in-scope language's coder package,
+# dist/<generator-host>/<coder-pkg> (#831). Every target's generator stamp includes that copy ("coder-copy" in
+# bin/lib/assemble-common.sh's generator_stamp_inputs), and an absent copy hashes as "absent". On a cold sync these
+# copies were produced only by Phase 4 (the Java host's STATIC_DEPS and target loop), after Phases 2 and 3 had
+# stamped their trees against "absent", so those trees were stale right after the sync that wrote them. Assembling
+# the copies first means Phases 2/3 stamp against the real copies, and Phase 4's own calls digest-hit. hydra-jvm
+# precedes hydra-java (dependency order), and hydra-java precedes the rest, since the generator host's own coder
+# copy is part of the stamp of every other package it assembles. No-op when the generator host is haskell (Phase 2
+# builds the dist/haskell copies itself) or has no head of its own (e.g. java-published: its copy is always absent).
+assemble_generator_coder_copies() {
+    local HYDRA_ROOT_DIR="$HYDRA_ROOT" gen L pkg pkgs=""
+    gen="${GENERATOR_HOST:-$(generator_config '.default')}"
+    [ -n "$gen" ] || die "assemble_generator_coder_copies: no GENERATOR_HOST and no generators.default in hydra.json"
+    if [ "$gen" = "haskell" ] || [ ! -x "$HYDRA_ROOT/heads/$gen/bin/assemble-distribution.sh" ]; then
+        return 0
+    fi
+    for L in $LANG_UNION; do
+        pkgs="$pkgs $(language_config "$L" coderPackage)" || die "no coder package for $L"
+    done
+    printf '%s\n' $pkgs | grep -qx hydra-java && pkgs="hydra-java $pkgs"
+    pkgs="hydra-jvm $pkgs"
+    for pkg in $(printf '%s\n' $pkgs | awk 'NF && !seen[$0]++'); do
+        echo ""
+        timed_echo "--- $pkg -> $gen (generator coder copy, #831) ---"
+        "$HYDRA_ROOT/heads/$gen/bin/assemble-distribution.sh" "$pkg"
+    done
+}
+
 if [ "$HASKELL_FREE_FAST_PATH" = "true" ]; then
     banner1 "Phases 0–2 skipped (#773 Haskell-free fast path: haskell ∉ hosts ∪ targets)"
     echo "  No Haskell kernel/coder build this run — Phases 3/4/5 drive the"
@@ -596,6 +654,17 @@ else
 fi
 # #672 (F1): dist/json is now current with packages/** — stamp it for the fast-path gate above.
 python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT" --record
+
+# Fill any gap in the package input digests before anything below assembles. Phase 1 writes them (update-json-main
+# for every package with DSL sources, update-json-test for the test sets), but Phase 1 is skipped when its
+# freshness record (heads/haskell/.stack-work/phase1-*-cache.txt) survives while the gitignored dist/json/*/build/
+# trees do not, e.g. a cold sync after removing the untracked dists. Phase 1.5's heal then assembles hydra-build,
+# Phase 2 every coder and Phase 3/4 the rest, and each assemble_refresh_digest hard-fails on the missing input
+# digest ("input digest not found: dist/json/hydra-build/build/main/digest.json"). Every package with a dist/json
+# tree, not just the in-scope ones: the assemblers below reach out-of-scope packages too (hydra-build in the heal,
+# the #846 coder re-assemble, Phase 4's static host deps). --missing-only keeps Phase 1's digests where it wrote them.
+seed_package_input_digests --missing-only \
+    $(for d in "$HYDRA_ROOT"/dist/json/*/src/main/json; do d="${d%/src/main/json}"; echo "${d##*/}"; done)
 
 # ────────────────────────────────────────────────────────────────────
 # Phase 1.5: Auto-heal stale hydra-java / hydra-python / hydra-scala coder
@@ -785,6 +854,9 @@ fi
 # through the Haskell head, so each needed coder must exist under
 # dist/haskell/hydra-<L>/. hydra-haskell was done in Phase 1.
 
+# #831: the generator host's coder copies first, so the Phase 2/3 trees stamp against them (see the function).
+assemble_generator_coder_copies
+
 banner1 "Phase 2: Coder Haskell dists for (hosts ∪ targets)"
 echo ""
 for L in $LANG_UNION; do
@@ -843,25 +915,13 @@ if [ "$HASKELL_FREE_FAST_PATH" = "true" ]; then
                 _fastpath_pkgs="$_fastpath_pkgs hydra-haskell hydra-jvm hydra-java hydra-python hydra-scala hydra-lisp hydra-typescript" ;;
         esac
     done
-    for pkg in $(printf '%s\n' $_fastpath_pkgs | awk '!seen[$0]++'); do
-        if [ -d "$HYDRA_ROOT/dist/json/$pkg/src/main/json" ]; then
-            "$HYDRA_ROOT/bin/digest.sh" refresh-input \
-                --package "$pkg" \
-                --dist-json-root "$HYDRA_ROOT/dist/json" || exit 1
-        fi
-        # The assembler also processes the test source set when the package has a
-        # src/test/json tree (tracked for hydra-kernel/hydra-build), and its
-        # assemble_refresh_digest hard-fails without the test INPUT digest too —
-        # which Phase 1's update-json-test (skipped here) normally writes. Seed it
-        # Haskell-free via the test-source-set mode (universe source hash).
-        if [ -d "$HYDRA_ROOT/dist/json/$pkg/src/test/json" ]; then
-            "$HYDRA_ROOT/bin/digest.sh" refresh-input \
-                --package "$pkg" --source-set test \
-                --dist-json-root "$HYDRA_ROOT/dist/json" || exit 1
-        fi
-    done
+    # Both source sets: the assembler also processes the test set when the package has a src/test/json tree, and
+    # Phase 1's update-json-test (skipped here) normally writes that input digest.
+    seed_package_input_digests $_fastpath_pkgs
     unset _fastpath_pkgs
     echo ""
+    # #831: the generator host's coder copies first, so the Phase 3 trees stamp against them (see the function).
+    assemble_generator_coder_copies
 fi
 
 # ────────────────────────────────────────────────────────────────────
