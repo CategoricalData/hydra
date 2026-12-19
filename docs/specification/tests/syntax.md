@@ -1186,6 +1186,75 @@ expected: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (parse.packaging.parseModule "module test.forall\n\ntype Pair = forall a, b. record{first: a, second: b}")
 ```
 
+### keyword-prefixed variables
+
+#### variable starting with 'true'
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λt2:model.Term. print.model.term t2)
+  (core.parseTerm "trueExpr")
+expected: print.model.term model.Term{variable = model.Name{"trueExpr"}}
+```
+
+#### variable starting with 'false'
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λt2:model.Term. print.model.term t2)
+  (core.parseTerm "falseExpr")
+expected: print.model.term model.Term{variable = model.Name{"falseExpr"}}
+```
+
+#### both as application arguments
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λt2:model.Term. print.model.term t2)
+  (core.parseTerm "f trueExpr falseExpr")
+expected: print.model.term
+  model.Term{
+    application = model.Application{
+      function = model.Term{
+        application = model.Application{
+          function = model.Term{
+            variable = model.Name{"f"}},
+          argument = model.Term{
+            variable = model.Name{"trueExpr"}}}},
+      argument = model.Term{variable = model.Name{"falseExpr"}}}}
+```
+
+#### the 'true' literal is still a literal
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λt2:model.Term. print.model.term t2)
+  (core.parseTerm "f true")
+expected: print.model.term
+  model.Term{
+    application = model.Application{
+      function = model.Term{variable = model.Name{"f"}},
+      argument = model.Term{literal = model.Literal{boolean = true}}}}
+```
+
+#### the 'false' literal is still a literal
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λt2:model.Term. print.model.term t2)
+  (core.parseTerm "f false")
+expected: print.model.term
+  model.Term{
+    application = model.Application{
+      function = model.Term{variable = model.Name{"f"}},
+      argument = model.Term{literal = model.Literal{boolean = false}}}}
+```
+
 ### lambda/type-lambda multi-binder syntax
 
 #### three directly-nested λ's collapse into one 'λa, b, c.'

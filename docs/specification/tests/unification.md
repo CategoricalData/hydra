@@ -7,6 +7,7 @@ Generated from the kernel test module `hydra.core.test.unification` (`packages/h
 Names in the cases below are printed using these imports:
 
 ```
+import hydra.core.inference as inference
 import hydra.core.lexical as lexical
 import hydra.core.lib.eithers as eithers
 import hydra.core.lib.lists as lists
@@ -1776,6 +1777,221 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
         right = model.Type{variable = model.Name{"t"}},
         comment = "test"}])
 expected: "failure"
+```
+
+### expandTransparentAliasesInType
+
+#### expand a bare alias
+
+```
+actual: print.model.type
+  (inference.expandTransparentAliasesInType
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        (
+          model.Name{"Seq"},
+          model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              list = model.Type{
+                literal = model.LiteralType{
+                  integer = model.IntegerType{
+                    `int32`}}}},
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+    model.Type{variable = model.Name{"Seq"}})
+expected: print.model.type model.Type{list = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
+```
+
+#### expand an alias nested in a list
+
+```
+actual: print.model.type
+  (inference.expandTransparentAliasesInType
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        (
+          model.Name{"Seq"},
+          model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              list = model.Type{
+                literal = model.LiteralType{
+                  integer = model.IntegerType{
+                    `int32`}}}},
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+    model.Type{list = model.Type{variable = model.Name{"Seq"}}})
+expected: print.model.type
+  model.Type{list = model.Type{list = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}}
+```
+
+#### expand an alias of an alias
+
+```
+actual: print.model.type
+  (inference.expandTransparentAliasesInType
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        (
+          model.Name{"Seq"},
+          model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              list = model.Type{
+                literal = model.LiteralType{
+                  integer = model.IntegerType{
+                    `int32`}}}},
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+        (
+          model.Name{"Seqs"},
+          model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{list = model.Type{variable = model.Name{"Seq"}}},
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+    model.Type{variable = model.Name{"Seqs"}})
+expected: print.model.type
+  model.Type{list = model.Type{list = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}}
+```
+
+#### expand an alias of a primitive type
+
+```
+actual: print.model.type
+  (inference.expandTransparentAliasesInType
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        (
+          model.Name{"Degrees"},
+          model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+    model.Type{
+      function = model.FunctionType{
+        domain = model.Type{variable = model.Name{"Degrees"}},
+        codomain = model.Type{variable = model.Name{"Degrees"}}}})
+expected: print.model.type
+  model.Type{
+    function = model.FunctionType{
+      domain = model.Type{
+        literal = model.LiteralType{
+          integer = model.IntegerType{
+            `int32`}}},
+      codomain = model.Type{
+        literal = model.LiteralType{
+          integer = model.IntegerType{
+            `int32`}}}}}
+```
+
+#### keep a record type name
+
+```
+actual: print.model.type
+  (inference.expandTransparentAliasesInType
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        (
+          model.Name{"Person"},
+          model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              record = [model.FieldType{name = model.Name{"firstName"}, type = model.Type{literal = model.LiteralType{`string`}}}]},
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+    model.Type{variable = model.Name{"Person"}})
+expected: print.model.type model.Type{variable = model.Name{"Person"}}
+```
+
+#### keep a union type name
+
+```
+actual: print.model.type
+  (inference.expandTransparentAliasesInType
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        (
+          model.Name{"Shape"},
+          model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              union = [
+                model.FieldType{
+                  name = model.Name{"circle"},
+                  type = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}]},
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+    model.Type{list = model.Type{variable = model.Name{"Shape"}}})
+expected: print.model.type model.Type{list = model.Type{variable = model.Name{"Shape"}}}
+```
+
+#### keep a wrapper type name
+
+```
+actual: print.model.type
+  (inference.expandTransparentAliasesInType
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        (
+          model.Name{"Degrees"},
+          model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              wrap = model.Type{
+                literal = model.LiteralType{
+                  integer = model.IntegerType{
+                    `int32`}}}},
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+    model.Type{
+      function = model.FunctionType{
+        domain = model.Type{variable = model.Name{"Degrees"}},
+        codomain = model.Type{variable = model.Name{"Degrees"}}}})
+expected: print.model.type
+  model.Type{
+    function = model.FunctionType{
+      domain = model.Type{variable = model.Name{"Degrees"}},
+      codomain = model.Type{variable = model.Name{"Degrees"}}}}
+```
+
+#### expand an alias of a list of records, keeping the record name
+
+```
+actual: print.model.type
+  (inference.expandTransparentAliasesInType
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        (
+          model.Name{"People"},
+          model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{list = model.Type{variable = model.Name{"Person"}}},
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+        (
+          model.Name{"Person"},
+          model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              record = [model.FieldType{name = model.Name{"firstName"}, type = model.Type{literal = model.LiteralType{`string`}}}]},
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+    model.Type{variable = model.Name{"People"}})
+expected: print.model.type model.Type{list = model.Type{variable = model.Name{"Person"}}}
+```
+
+#### keep a type variable
+
+```
+actual: print.model.type
+  (inference.expandTransparentAliasesInType
+    (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
+      [
+        (
+          model.Name{"Seq"},
+          model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              list = model.Type{
+                literal = model.LiteralType{
+                  integer = model.IntegerType{
+                    `int32`}}}},
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+    model.Type{list = model.Type{variable = model.Name{"a"}}})
+expected: print.model.type model.Type{list = model.Type{variable = model.Name{"a"}}}
 ```
 
 ### joinTypes
