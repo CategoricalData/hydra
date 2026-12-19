@@ -1,0 +1,297 @@
+# hydra-syntax: 2
+## A partial KQL (Kusto Query Language) model, based on examples from the documentation. Not normative.
+module hydra.ext.kusto.kql
+
+## A 'between' range test on an expression, optionally negated
+type BetweenExpression = record{
+  not: boolean,
+  expression: Expression,
+  lowerBound: Expression,
+  upperBound: Expression}
+
+## A binary operator expression, combining a left and right operand
+type BinaryExpression = record{
+  left: Expression,
+  operator: BinaryOperator,
+  right: Expression}
+
+## A binary comparison or arithmetic operator used in KQL expressions
+type BinaryOperator = union{
+  caseInsensitiveEqual: unit,
+  contains: unit,
+  divide: unit,
+  endsWith: unit,
+  equal: unit,
+  greater: unit,
+  greaterOrEqual: unit,
+  has: unit,
+  hasPrefix: unit,
+  hasSuffix: unit,
+  less: unit,
+  lessOrEqual: unit,
+  matchesRegex: unit,
+  minus: unit,
+  notEqual: unit,
+  plus: unit,
+  startsWith: unit,
+  times: unit}
+
+## One of the built-in scalar or aggregation functions supported by KQL
+type BuiltInFunction = union{
+  ago: unit,
+  bin: unit,
+  count: unit,
+  dcount: unit,
+  endofday: unit,
+  extract: unit,
+  `format_datetime`: unit,
+  materialize: unit,
+  now: unit,
+  range: unit,
+  startofday: unit,
+  strcat: unit,
+  todynamic: unit}
+
+## An association between a column and an alternate (renamed) column name
+type ColumnAlias = record{
+  column: ColumnName,
+  alias: ColumnName}
+
+## An assignment of a computed expression to a column
+type ColumnAssignment = record{
+  column: ColumnName,
+  expression: Expression}
+
+## The name of a table column
+type ColumnName = wrap string
+
+## A selection of either all columns, or a single named column
+type Columns = union{
+  all: unit,
+  single: ColumnName}
+
+## A tabular operator, applied in sequence within a pipeline expression
+type Command = union{
+
+  count: unit,
+
+  distinct: (list ColumnName)@{
+    description = "See https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/distinct-operator",
+    minLength = 1:int32},
+
+  extend: (list ColumnAssignment)@{minLength = 1:int32},
+
+  join: JoinCommand,
+
+  limit: int32,
+
+  mvexpand: ColumnName,
+
+  orderBy: (list SortBy)@{minLength = 1:int32},
+
+  parse: ParseCommand,
+
+  print: PrintCommand,
+
+  project: (list Projection)@{minLength = 1:int32},
+
+  projectAway: (list ColumnName)@{minLength = 1:int32},
+
+  projectRename: (list ColumnAlias)@{minLength = 1:int32},
+
+  render: string,
+
+  search: SearchCommand,
+
+  sortBy: (list SortBy)@{minLength = 1:int32},
+
+  summarize: SummarizeCommand,
+
+  ## Limit a search to a specified number of results
+  take: int32,
+
+  top: TopCommand,
+
+  union: UnionCommand,
+
+  where: Expression}
+
+## A KQL datetime literal
+type Datetime = wrap string
+
+## A duration (timespan) literal, expressed as a value and a unit
+type Duration = record{
+  value: int32,
+  unit: DurationUnit}
+
+## The unit of measure of a Duration value
+type DurationUnit = union{
+  second: unit,
+  minute: unit,
+  hour: unit}
+
+## A KQL scalar expression
+type Expression = union{
+  and: (list Expression)@{minLength = 1:int32},
+  any: unit,
+  between: BetweenExpression,
+  binary: BinaryExpression,
+  braces: Expression,
+  column: ColumnName,
+  dataset: TableName,
+  index: IndexExpression,
+  list: list Expression,
+  literal: Literal,
+  or: (list Expression)@{minLength = 1:int32},
+  parentheses: Expression,
+  property: PropertyExpression,
+  unary: UnaryExpression}
+
+## A reference to either a built-in or a user-defined function
+type Function = union{
+  builtIn: BuiltInFunction,
+  custom: FunctionName}
+
+## An invocation of a function with a list of argument expressions
+type FunctionExpression = record{
+  function: Function,
+  arguments: list Expression}
+
+## The name of a user-defined function
+type FunctionName = wrap string
+
+## An indexing operation applied to an expression, e.g. array or property access
+type IndexExpression = record{
+  expression: Expression,
+  index: string}
+
+## A 'join' operator combining rows from the current and a second tabular expression
+type JoinCommand = record{
+  kind: JoinKind,
+  expression: TableName,
+  on: Expression}
+
+## The kind of join to perform, e.g. inner, left outer, or left semi/anti
+type JoinKind = union{
+  leftouter: unit,
+  leftsemi: unit,
+  leftanti: unit,
+  fullouter: unit,
+  inner: unit,
+  innerunique: unit,
+  rightouter: unit,
+  rightsemi: unit,
+  rightanti: unit}
+
+## A key-value pair extracted by a 'parse' command
+type KeyValuePair = record{
+  key: string,
+  value: Expression}
+
+## A single 'let' binding of a name to an expression
+type LetBinding = record{
+  name: ColumnName,
+  expression: Expression}
+
+## A sequence of 'let' bindings followed by a tabular expression that may reference them
+type LetExpression = record{
+  bindings: (list LetBinding)@{minLength = 1:int32},
+  expression: TabularExpression}
+
+## A literal value in a KQL expression
+type Literal = union{
+  duration: Duration,
+  datetime: Datetime,
+  string: string,
+  int: int32,
+  long: int64,
+  double: float64,
+  boolean: boolean}
+
+## The sort direction for an 'order by' or 'sort by' clause
+type Order = union{
+  ascending: unit,
+  descending: unit}
+
+## A named parameter with a literal value, e.g. for a union operator
+type Parameter = record{
+  key: string,
+  value: Literal}
+
+## A 'parse' command that extracts key-value pairs from a column into new columns
+type ParseCommand = record{
+  column: ColumnName,
+  pairs: (list KeyValuePair)@{minLength = 1:int32}}
+
+## A pipe ('|')-separated sequence of tabular expressions
+type PipelineExpression = wrap ((list TabularExpression)@{minLength = 1:int32})
+
+## A 'print' command that outputs the value of an expression, optionally naming a column
+type PrintCommand = record{
+  column: optional ColumnName,
+  expression: Expression}
+
+## An expression to project as a column, with an optional alias, used by a 'project' command
+type Projection = record{
+  expression: Expression,
+  alias: optional ColumnName}
+
+## A dotted property access on an expression, e.g. 'x.property'
+type PropertyExpression = record{
+  expression: Expression,
+  property: string}
+
+## A complete KQL query, consisting of a single tabular expression
+type Query = wrap TabularExpression
+
+## Search across all datasets and columns or, if provided, specific datasets and/or columns
+type SearchCommand = record{
+  datasets: list TableName,
+  pattern: Expression}
+
+## A single sort key with an optional sort order, used by 'order by'/'sort by'
+type SortBy = record{
+  column: ColumnName,
+  order: optional Order}
+
+## A 'summarize' command that computes aggregate columns, optionally grouped by other columns
+type SummarizeCommand = record{
+  columns: (list ColumnAssignment)@{minLength = 1:int32},
+  by: list ColumnName}
+
+## The name of a table or dataset
+type TableName = wrap string
+
+## An expression which produces a table: a command, pipeline, let expression, or table reference
+type TabularExpression = union{
+  command: Command,
+  pipeline: PipelineExpression,
+  let: LetExpression,
+  table: TableName}
+
+## A 'top' command that returns the first N rows sorted by the given columns
+type TopCommand = record{
+  count: int32,
+  sort: list SortBy}
+
+## A unary operator expression applied to a single operand
+type UnaryExpression = record{
+  operator: UnaryOperator,
+  expression: Expression}
+
+## A unary operator used in KQL expressions
+type UnaryOperator = union{
+  not: unit}
+
+## A 'union' command that combines rows from multiple tables
+type UnionCommand = record{
+  parameters: list Parameter,
+  kind: optional UnionKind,
+  withSource: optional ColumnName,
+  isFuzzy: optional boolean,
+  tables: (list TableName)@{minLength = 1:int32}}
+
+## Whether a union preserves only common columns (inner) or all columns (outer)
+type UnionKind = union{
+  inner: unit,
+  outer: unit}

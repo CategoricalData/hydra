@@ -1,0 +1,872 @@
+# hydra-syntax: 2
+## Avro-to-Hydra adapter for converting Avro schemas and data to Hydra types and terms
+module hydra.ext.avro.coder
+
+import hydra.core.coders
+import hydra.core.errors
+import hydra.core.extract.model as extract.model
+import hydra.core.graph
+import hydra.core.json.model
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.names
+import hydra.core.packaging
+import hydra.core.strip
+import hydra.core.util
+import hydra.ext.avro.environment
+import hydra.ext.avro.schema as schema
+
+## Annotate an adapter's target type with optional annotations
+term annotateAdapter = λann, ad. optionals.match
+    ann
+    ad
+    (λn. Adapter{
+        isLossy = Adapter/isLossy ad,
+        source = Adapter/source ad,
+        target = model.Type{
+          annotated = model.AnnotatedType{
+            body = Adapter/target ad,
+            annotation = model.Term{
+              map = maps.mapKeys
+                  (λn. model.Term{
+                      variable = n})
+                  n}}},
+        coder = Adapter/coder ad})
+
+## The annotation key for foreign key metadata on an Avro field
+term avroForeignKey = "@foreignKey"
+
+## Create an adapter between Avro schemas and Hydra types/terms
+term avroHydraAdapter = λcx, schema, env0.
+  let simpleAdapter := λenv, typ, encode, decode. right (
+        Adapter{isLossy = false, source = schema, target = typ, coder = Coder{encode = encode, decode = decode}},
+        env), doubleToInt := λd. bigintToInt32 (decimalToBigint d), doubleToLong := λd. bigintToInt64 (decimalToBigint d)
+  in case schema.Schema schema {
+    array arr = eithers.bind
+        (avroHydraAdapter cx (schema.Array/items arr) env0)
+        (λadEnv.
+          let ad := first adEnv, env1 := second adEnv
+          in right (
+            Adapter{
+              isLossy = Adapter/isLossy ad,
+              source = schema,
+              target = model.Type{list = Adapter/target ad},
+              coder = Coder{
+                encode = λv. case Value v {
+                      array vals = eithers.map
+                          (λts. model.Term{list = ts})
+                          (eithers.mapList (λjv. Coder/encode (Adapter/coder ad) jv) vals)},
+                decode = λt. case model.Term t {
+                      list vals = eithers.map
+                          (λjvs. Value{array = jvs})
+                          (eithers.mapList (λtv. Coder/decode (Adapter/coder ad) tv) vals)}}},
+            env1)),
+    map mp = eithers.bind
+        (avroHydraAdapter cx (schema.Map/values mp) env0)
+        (λadEnv.
+          let ad := first adEnv, env1 := second adEnv, pairToHydra := λentry.
+              let k := first entry, v := second entry
+              in eithers.map
+                (λ`v'`. (model.Term{literal = model.Literal{string = k}}, `v'`))
+                (Coder/encode (Adapter/coder ad) v)
+          in right (
+            Adapter{
+              isLossy = Adapter/isLossy ad,
+              source = schema,
+              target = model.Type{
+                map = model.MapType{
+                  keys = model.Type{literal = model.LiteralType{`string`}},
+                  values = Adapter/target ad}},
+              coder = Coder{
+                encode = λv. case Value v {
+                      object m = eithers.map
+                          (λpairs. model.Term{map = maps.fromList pairs})
+                          (eithers.mapList (λe. pairToHydra e) m)},
+                decode = λm. eithers.map
+                      (λ`mp'`. Value{object = maps.toList `mp'`})
+                      (extract.model.map
+                        (λt. extract.model.string
+                            Graph{
+                              boundTerms = maps.empty,
+                              boundTypes = maps.empty,
+                              classConstraints = maps.empty,
+                              lambdaVariables = sets.empty,
+                              metadata = maps.empty,
+                              primitives = maps.empty,
+                              schemaTypes = maps.empty,
+                              typeVariables = sets.empty}
+                            t)
+                        (λt. Coder/decode (Adapter/coder ad) t)
+                        Graph{
+                          boundTerms = maps.empty,
+                          boundTypes = maps.empty,
+                          classConstraints = maps.empty,
+                          lambdaVariables = sets.empty,
+                          metadata = maps.empty,
+                          primitives = maps.empty,
+                          schemaTypes = maps.empty,
+                          typeVariables = sets.empty}
+                        m)}},
+            env1)),
+    named n = let ns := schema.Named/namespace n, manns := namedAnnotationsToCore n, ann := ifElse (maps.isEmpty manns) none (given manns), lastNs := AvroEnvironment/namespace env0, nextNs := optionals.match ns lastNs (λs. given s), env1 := AvroEnvironment{
+        namedAdapters = AvroEnvironment/namedAdapters env0,
+        namespace = nextNs,
+        elements = AvroEnvironment/elements env0}, qname := AvroQualifiedName{
+        namespace = nextNs,
+        name = schema.Named/name n}, hydraName := avroNameToHydraName qname
+      in optionals.match
+        (getAvroHydraAdapter qname env1)
+        (eithers.bind
+          (case schema.NamedType (schema.Named/type n) {
+            enum e = let syms := schema.Enum/symbols e, typ := model.Type{
+                union = lists.map
+                    (λs. model.FieldType{
+                        name = wrap(model.Name){s},
+                        type = model.Type{
+                          `unit`}})
+                    syms}
+              in simpleAdapter
+                env1
+                typ
+                (λjv. case Value jv {
+                    string s = right model.Term{
+                        inject = model.Injection{
+                          typeName = hydraName,
+                          field = model.Field{
+                            name = wrap(model.Name){s},
+                            term = model.Term{
+                              `unit`}}}}})
+                (λt. case model.Term t {
+                    inject inj = let fld := model.Injection/field inj, fn := model.Field/name fld
+                      in right Value{
+                        string = model.Name/ fn}}),
+            fixed `_f` = simpleAdapter
+                env1
+                model.Type{
+                  literal = model.LiteralType{
+                    `binary`}}
+                (λjv. case Value jv {
+                    string s = right model.Term{
+                        literal = model.Literal{
+                          binary = base64ToBinary s}}})
+                (λt. eithers.map
+                    (λb. Value{string = binaryToBase64 b})
+                    (extract.model.binary
+                      Graph{
+                        boundTerms = maps.empty,
+                        boundTypes = maps.empty,
+                        classConstraints = maps.empty,
+                        lambdaVariables = sets.empty,
+                        metadata = maps.empty,
+                        primitives = maps.empty,
+                        schemaTypes = maps.empty,
+                        typeVariables = sets.empty}
+                      t)),
+            record r = let avroFields := schema.Record/fields r
+              in eithers.bind
+                (prepareFields cx env1 avroFields)
+                (λprepResult.
+                  let adaptersByFieldName := first prepResult, env2 := second prepResult
+                  in eithers.bind
+                    (findAvroPrimaryKeyField
+                      cx
+                      qname
+                      avroFields)
+                    (λpk.
+                      let encodePair := λentry.
+                          let k := first entry, v := second entry
+                          in optionals.match
+                            (maps.lookup k adaptersByFieldName)
+                            (left Error{
+                              other = OtherError{strings.concat
+                                ["unrecognized field for ", showQname qname, ": ", k]}})
+                            (λfad. eithers.map
+                                (λ`v'`. model.Field{
+                                    name = wrap(model.Name){k},
+                                    term = `v'`})
+                                (Coder/encode
+                                  (Adapter/coder (second fad))
+                                  v)), decodeField := λfld.
+                          let k := model.Name/ (model.Field/name fld), v := model.Field/term fld
+                          in optionals.match
+                            (maps.lookup k adaptersByFieldName)
+                            (left Error{
+                              other = OtherError{strings.concat
+                                ["unrecognized field for ", showQname qname, ": ", k]}})
+                            (λfad. eithers.map
+                                (λ`v'`. (k, `v'`))
+                                (Coder/decode
+                                  (Adapter/coder (second fad))
+                                  v)), lossy := lists.foldl
+                          (λb, fad. or b (Adapter/isLossy (second fad)))
+                          false
+                          (maps.elems adaptersByFieldName), hfields := lists.map
+                          (λfad. model.FieldType{
+                              name = model.Name{schema.Field/name (first fad)},
+                              type = Adapter/target (second fad)})
+                          (maps.elems adaptersByFieldName), target := model.Type{
+                        record = hfields}
+                      in right (
+                        Adapter{
+                          isLossy = lossy,
+                          source = schema,
+                          target = target,
+                          coder = Coder{
+                            encode = λjv. case Value jv {
+                                  object m = eithers.map
+                                      (λfields. model.Term{
+                                          record = model.Record{
+                                            typeName = hydraName,
+                                            fields = fields}})
+                                      (eithers.mapList (λe. encodePair e) m)},
+                            decode = λt. case model.Term t {
+                                  record rec = eithers.map
+                                      (λkvs. Value{object = kvs})
+                                      (eithers.mapList
+                                        (λfld. decodeField fld)
+                                        (model.Record/fields rec))}}},
+                        env2)))})
+          (λadEnv2.
+            let ad := first adEnv2, env2 := second adEnv2, env3 := putAvroHydraAdapter qname ad env2, env4 := AvroEnvironment{
+              namedAdapters = AvroEnvironment/namedAdapters env3,
+              namespace = lastNs,
+              elements = AvroEnvironment/elements env3}
+            in right (annotateAdapter ann ad, env4)))
+        (λ`_ad`. err
+            cx
+            (strings.concat2
+              "Avro named type defined more than once: "
+              (showQname qname))),
+    primitive p = case schema.Primitive p {
+        null _ = simpleAdapter
+            env0
+            model.Type{`unit`}
+            (λjv. case Value jv {
+                string s = right model.Term{
+                    literal = model.Literal{
+                      string = s}}})
+            (λt. eithers.map
+                (λs. Value{string = s})
+                (extract.model.string
+                  Graph{
+                    boundTerms = maps.empty,
+                    boundTypes = maps.empty,
+                    classConstraints = maps.empty,
+                    lambdaVariables = sets.empty,
+                    metadata = maps.empty,
+                    primitives = maps.empty,
+                    schemaTypes = maps.empty,
+                    typeVariables = sets.empty}
+                  t)),
+        boolean _ = simpleAdapter
+            env0
+            model.Type{
+              literal = model.LiteralType{
+                `boolean`}}
+            (λjv. case Value jv {
+                boolean b = right model.Term{
+                    literal = model.Literal{
+                      boolean = b}}})
+            (λt. eithers.map
+                (λb. Value{boolean = b})
+                (extract.model.boolean
+                  Graph{
+                    boundTerms = maps.empty,
+                    boundTypes = maps.empty,
+                    classConstraints = maps.empty,
+                    lambdaVariables = sets.empty,
+                    metadata = maps.empty,
+                    primitives = maps.empty,
+                    schemaTypes = maps.empty,
+                    typeVariables = sets.empty}
+                  t)),
+        int _ = simpleAdapter
+            env0
+            model.Type{
+              literal = model.LiteralType{
+                integer = model.IntegerType{
+                  `int32`}}}
+            (λjv. case Value jv {
+                number d = right model.Term{
+                    literal = model.Literal{
+                      integer = model.IntegerValue{
+                        int32 = doubleToInt d}}}})
+            (λt. eithers.map
+                (λi. Value{
+                    number = bigintToDecimal (int32ToBigint i)})
+                (extract.model.int32
+                  Graph{
+                    boundTerms = maps.empty,
+                    boundTypes = maps.empty,
+                    classConstraints = maps.empty,
+                    lambdaVariables = sets.empty,
+                    metadata = maps.empty,
+                    primitives = maps.empty,
+                    schemaTypes = maps.empty,
+                    typeVariables = sets.empty}
+                  t)),
+        long _ = simpleAdapter
+            env0
+            model.Type{
+              literal = model.LiteralType{
+                integer = model.IntegerType{
+                  `int64`}}}
+            (λjv. case Value jv {
+                number d = right model.Term{
+                    literal = model.Literal{
+                      integer = model.IntegerValue{
+                        int64 = doubleToLong d}}}})
+            (λt. eithers.map
+                (λi. Value{
+                    number = bigintToDecimal (int64ToBigint i)})
+                (extract.model.int64
+                  Graph{
+                    boundTerms = maps.empty,
+                    boundTypes = maps.empty,
+                    classConstraints = maps.empty,
+                    lambdaVariables = sets.empty,
+                    metadata = maps.empty,
+                    primitives = maps.empty,
+                    schemaTypes = maps.empty,
+                    typeVariables = sets.empty}
+                  t)),
+        float _ = simpleAdapter
+            env0
+            model.Type{
+              literal = model.LiteralType{
+                float = model.FloatType{
+                  `float32`}}}
+            (λjv. case Value jv {
+                number d = right model.Term{
+                    literal = model.Literal{
+                      float = model.FloatValue{
+                        float32 = decimalToFloat32 d}}}})
+            (λt. eithers.map
+                (λf. Value{number = float32ToDecimal f})
+                (extract.model.float32
+                  Graph{
+                    boundTerms = maps.empty,
+                    boundTypes = maps.empty,
+                    classConstraints = maps.empty,
+                    lambdaVariables = sets.empty,
+                    metadata = maps.empty,
+                    primitives = maps.empty,
+                    schemaTypes = maps.empty,
+                    typeVariables = sets.empty}
+                  t)),
+        double _ = simpleAdapter
+            env0
+            model.Type{
+              literal = model.LiteralType{
+                float = model.FloatType{
+                  `float64`}}}
+            (λjv. case Value jv {
+                number d = right model.Term{
+                    literal = model.Literal{
+                      float = model.FloatValue{
+                        float64 = decimalToFloat64 d}}}})
+            (λt. eithers.map
+                (λd. Value{number = float64ToDecimal d})
+                (extract.model.float64
+                  Graph{
+                    boundTerms = maps.empty,
+                    boundTypes = maps.empty,
+                    classConstraints = maps.empty,
+                    lambdaVariables = sets.empty,
+                    metadata = maps.empty,
+                    primitives = maps.empty,
+                    schemaTypes = maps.empty,
+                    typeVariables = sets.empty}
+                  t)),
+        bytes _ = simpleAdapter
+            env0
+            model.Type{
+              literal = model.LiteralType{
+                `binary`}}
+            (λjv. case Value jv {
+                string s = right model.Term{
+                    literal = model.Literal{
+                      binary = base64ToBinary s}}})
+            (λt. eithers.map
+                (λb. Value{string = binaryToBase64 b})
+                (extract.model.binary
+                  Graph{
+                    boundTerms = maps.empty,
+                    boundTypes = maps.empty,
+                    classConstraints = maps.empty,
+                    lambdaVariables = sets.empty,
+                    metadata = maps.empty,
+                    primitives = maps.empty,
+                    schemaTypes = maps.empty,
+                    typeVariables = sets.empty}
+                  t)),
+        string _ = simpleAdapter
+            env0
+            model.Type{
+              literal = model.LiteralType{
+                `string`}}
+            (λjv. case Value jv {
+                string s = right model.Term{
+                    literal = model.Literal{
+                      string = s}}})
+            (λt. eithers.map
+                (λs. Value{string = s})
+                (extract.model.string
+                  Graph{
+                    boundTerms = maps.empty,
+                    boundTypes = maps.empty,
+                    classConstraints = maps.empty,
+                    lambdaVariables = sets.empty,
+                    metadata = maps.empty,
+                    primitives = maps.empty,
+                    schemaTypes = maps.empty,
+                    typeVariables = sets.empty}
+                  t))},
+    reference `name_` = let qname := parseAvroName
+          (AvroEnvironment/namespace env0)
+          `name_`
+      in optionals.match
+        (getAvroHydraAdapter qname env0)
+        (err
+          cx
+          (strings.concat2
+            "Referenced Avro type has not been defined: "
+            (showQname qname)))
+        (λad. right (ad, env0)),
+    union u = let schemas := schema.Union/ u, isNull := λs. case schema.Schema s {
+            primitive prim = case schema.Primitive prim {
+                null _ = true,
+                _ = false},
+            _ = false}, hasNull := not
+          (lists.isEmpty (lists.filter isNull schemas)), nonNulls := lists.filter (λs. not (isNull s)) schemas, forOptional := λs. eithers.bind
+            (avroHydraAdapter cx s env0)
+            (λadEnv.
+              let ad := first adEnv, env1 := second adEnv
+              in right (
+                Adapter{
+                  isLossy = Adapter/isLossy ad,
+                  source = schema,
+                  target = model.Type{optional = Adapter/target ad},
+                  coder = Coder{
+                    encode = λv. case Value v {
+                          null _ = right model.Term{optional = none},
+                          _ = eithers.map
+                              (λt. model.Term{optional = given t})
+                              (Coder/encode (Adapter/coder ad) v)},
+                    decode = λt. case model.Term t {
+                          optional ot = optionals.match
+                              ot
+                              (right Value{null})
+                              (λ`term'`. Coder/decode (Adapter/coder ad) `term'`)}}},
+                env1))
+      in ifElse
+        (gt (lists.length nonNulls) 1:int32)
+        (err cx "general-purpose unions are not yet supported")
+        (optionals.match
+          (lists.head nonNulls)
+          (err cx "cannot generate the empty type")
+          (λnonNullHead. ifElse
+              hasNull
+              (forOptional nonNullHead)
+              (eithers.bind
+                (avroHydraAdapter cx nonNullHead env0)
+                (λadEnv.
+                  let ad := first adEnv, env1 := second adEnv
+                  in right (
+                    Adapter{isLossy = Adapter/isLossy ad, source = schema, target = Adapter/target ad, coder = Adapter/coder ad},
+                    env1)))))}
+
+## Convert an Avro qualified name to a Hydra name
+term avroNameToHydraName = λqname.
+  let mns := AvroQualifiedName/namespace qname, local := AvroQualifiedName/name qname
+  in unqualifyName
+    QualifiedName{
+      moduleName = optionals.map (λs. wrap(ModuleName){s}) mns,
+      local = local}
+
+## The annotation key for primary key metadata on an Avro field
+term avroPrimaryKey = "@primaryKey"
+
+## An empty Avro environment with no named adapters, no namespace, and no elements
+term emptyAvroEnvironment = AvroEnvironment{namedAdapters = maps.empty, elements = maps.empty}
+
+## Encode a JSON value as a Hydra term for annotation purposes
+term encodeAnnotationValue = λv. case Value v {
+    array vals = model.Term{list = lists.map encodeAnnotationValue vals},
+    boolean b = model.Term{literal = model.Literal{boolean = b}},
+    null _ = model.Term{`unit`},
+    number d = model.Term{literal = model.Literal{decimal = d}},
+    object m = model.Term{
+      map = maps.fromList
+          (lists.map
+            (λentry.
+              let k := first entry, `v'` := second entry
+              in (model.Term{literal = model.Literal{string = k}}, encodeAnnotationValue `v'`))
+            m)},
+    string s = model.Term{literal = model.Literal{string = s}}}
+
+## Construct an error result with a message in context
+term err = λcx, msg. left Error{other = wrap(OtherError){msg}}
+
+## Extract a JSON array or return an error
+term expectArrayE = λcx, value. case Value value {array v = right v}
+
+## Extract a JSON object or return an error
+term expectObjectE = λcx, value. case Value value {object v = right (maps.fromList v)}
+
+## Extract a JSON string or return an error
+term expectStringE = λcx, value. case Value value {string v = right v}
+
+## Extract field annotations and convert them to core Name/Term pairs
+term fieldAnnotationsToCore = λf. maps.fromList
+    (lists.map
+      (λentry.
+        let k := first entry, v := second entry
+        in (wrap(model.Name){k}, encodeAnnotationValue v))
+      (maps.toList (schema.Field/annotations f)))
+
+## Find the primary key field among a list of Avro fields
+term findAvroPrimaryKeyField = λcx, qname, avroFields.
+  let keys := optionals.givens
+      (lists.map (λf. primaryKeyE cx f) avroFields)
+  in ifElse
+    (lists.isEmpty keys)
+    (right none)
+    (ifElse
+      (equal (lists.length keys) 1:int32)
+      (right (lists.head keys))
+      (err
+        cx
+        (strings.concat2
+          "multiple primary key fields for "
+          (showQname qname))))
+
+## Extract a foreign key annotation from a field, if present
+term foreignKeyE = λcx, f. optionals.match
+    (maps.lookup avroForeignKey (schema.Field/annotations f))
+    (right none)
+    (λv. eithers.bind
+        (expectObjectE cx v)
+        (λm. eithers.bind
+            (eithers.map (λs. wrap(model.Name){s}) (requireStringE cx "type" m))
+            (λtname. eithers.bind
+                (optStringE cx "pattern" m)
+                (λ`pattern_`.
+                  let constr := optionals.match
+                      `pattern_`
+                      (λs. wrap(model.Name){s})
+                      (λpat. patternToNameConstructor pat)
+                  in right (given AvroForeignKey{
+                    typeName = tname,
+                    constructor = constr})))))
+
+## Look up an adapter by qualified name in the environment
+term getAvroHydraAdapter = λqname, env. maps.lookup qname (AvroEnvironment/namedAdapters env)
+
+## Convert a JSON value to a string, supporting booleans, strings, and numbers
+term jsonToStringE = λcx, v. case Value v {
+    boolean b = right (ifElse b "true" "false"),
+    string s = right s,
+    number d = right (printDecimal d),
+    _ = unexpectedE cx "string, number, or boolean" "other"}
+
+## Extract named type annotations and convert them to core Name/Term pairs
+term namedAnnotationsToCore = λn. maps.fromList
+    (lists.map
+      (λentry.
+        let k := first entry, v := second entry
+        in (wrap(model.Name){k}, encodeAnnotationValue v))
+      (maps.toList (schema.Named/annotations n)))
+
+## Look up an optional string attribute in a JSON object map
+term optStringE = λcx, fname, m. optionals.match
+    (maps.lookup fname m)
+    (right none)
+    (λv. eithers.map (λs. optionals.given s) (expectStringE cx v))
+
+## Parse a dotted Avro name into a qualified name
+term parseAvroName = λmns, `name_`.
+  let parts := strings.splitOn "." `name_`, local := optionals.withDefault `name_` (lists.last parts)
+  in ifElse
+    (equal (lists.length parts) 1:int32)
+    AvroQualifiedName{namespace = mns, name = local}
+    AvroQualifiedName{
+      namespace = optionals.map
+          (λps. strings.join "." ps)
+          (lists.init parts),
+      name = local}
+
+## Create a name constructor from a pattern string
+term patternToNameConstructor = λpat, s. model.Name{strings.join s (strings.splitOn "${}" pat)}
+
+## Prepare a single field, producing an adapter and updated environment
+term prepareField = λcx, env, f.
+  let manns := fieldAnnotationsToCore f, ann := ifElse (maps.isEmpty manns) none (given manns)
+  in eithers.bind
+    (foreignKeyE cx f)
+    (λfk. eithers.bind
+        (optionals.match
+          fk
+          (avroHydraAdapter cx (schema.Field/type f) env)
+          (λfkVal.
+            let fkName := AvroForeignKey/typeName fkVal, fkConstr := AvroForeignKey/constructor fkVal
+            in eithers.bind
+              (avroHydraAdapter cx (schema.Field/type f) env)
+              (λadEnvPair.
+                let ad0 := first adEnvPair, env1 := second adEnvPair, elTyp := model.Type{variable = fkName}, encodeValue := λv. eithers.bind
+                      (Coder/encode (Adapter/coder ad0) v)
+                      (λencoded. eithers.bind
+                          (termToStringE cx encoded)
+                          (λs. right model.Term{
+                              variable = fkConstr s})), decodeTerm := λt. case model.Term t {
+                      variable `name_` = eithers.bind
+                          (stringToTermE
+                            cx
+                            (Adapter/target ad0)
+                            (model.Name/ `name_`))
+                          (λ`term_`. Coder/decode (Adapter/coder ad0) `term_`),
+                      _ = left Error{
+                          other = OtherError{"expected variable"}}}, forTypeAndCoder := λenv2, ad1, typ, cdr. right (Adapter{isLossy = Adapter/isLossy ad1, source = schema.Field/type f, target = typ, coder = cdr}, env2)
+                in case model.Type (deannotateType (Adapter/target ad0)) {
+                  optional innerTyp = case model.Type innerTyp {
+                      literal _ = forTypeAndCoder
+                          env1
+                          ad0
+                          model.Type{
+                            optional = elTyp}
+                          Coder{
+                            encode = λjson. eithers.map
+                                  (λ`v'`. model.Term{
+                                      optional = given `v'`})
+                                  (encodeValue json),
+                            decode = decodeTerm},
+                      _ = err
+                          cx
+                          "expected literal type inside optional foreign key"},
+                  list innerTyp2 = case model.Type innerTyp2 {
+                      literal _ = forTypeAndCoder
+                          env1
+                          ad0
+                          model.Type{
+                            list = elTyp}
+                          Coder{
+                            encode = λjson. case Value json {
+                                  array vals = eithers.map
+                                      (λterms. model.Term{
+                                          list = terms})
+                                      (eithers.mapList
+                                        (λjv. encodeValue jv)
+                                        vals),
+                                  _ = left Error{
+                                      other = OtherError{"Expected JSON array"}}},
+                            decode = decodeTerm},
+                      _ = err
+                          cx
+                          "expected literal type inside list foreign key"},
+                  literal _ = forTypeAndCoder
+                      env1
+                      ad0
+                      elTyp
+                      Coder{
+                        encode = encodeValue,
+                        decode = decodeTerm},
+                  _ = err
+                      cx
+                      (strings.concat2
+                        "unsupported type annotated as foreign key: "
+                        "unknown")})))
+        (λadEnv.
+          let ad := first adEnv, env1 := second adEnv
+          in right ((schema.Field/name f, (f, annotateAdapter ann ad)), env1)))
+
+## Thread AvroEnvironment through preparing multiple fields
+term prepareFields = λcx, env, fields. lists.foldl
+    (λacc, f. eithers.bind
+        acc
+        (λaccPair.
+          let m := first accPair, env1 := second accPair
+          in eithers.bind
+            (prepareField cx env1 f)
+            (λresult.
+              let kv := first result, env2 := second result, k := first kv, v := second kv
+              in right (maps.insert k v m, env2))))
+    (right (maps.empty, env))
+    fields
+
+## Extract a primary key annotation from a field, if present
+term primaryKeyE = λcx, f. optionals.match
+    (maps.lookup avroPrimaryKey (schema.Field/annotations f))
+    none
+    (λv. eithers.either
+        (λ_. none)
+        (λs. given AvroPrimaryKey{
+            fieldName = model.Name{schema.Field/name f},
+            constructor = patternToNameConstructor s})
+        (expectStringE cx v))
+
+## Store an adapter in the environment by qualified name
+term putAvroHydraAdapter = λqname, ad, env. AvroEnvironment{
+    namedAdapters = maps.insert
+        qname
+        ad
+        (AvroEnvironment/namedAdapters env),
+    namespace = AvroEnvironment/namespace env,
+    elements = AvroEnvironment/elements env}
+
+## Look up a required string attribute in a JSON object map
+term requireStringE = λcx, fname, m. optionals.match
+    (maps.lookup fname m)
+    (err cx (strings.concat ["required attribute ", printString fname, " not found"]))
+    (λv. expectStringE cx v)
+
+## Recursively rewrite an Avro schema using a monadic transformation function
+term rewriteAvroSchemaM = λf, schema.
+  let recurse := rewriteAvroSchemaM f, fsub := λs. case schema.Schema s {
+        array arr = eithers.map
+            (λ`els'`. schema.Schema{
+                array = schema.Array{
+                  items = `els'`}})
+            (recurse (schema.Array/items arr)),
+        map mp = eithers.map
+            (λ`vs'`. schema.Schema{
+                map = schema.Map{
+                  values = `vs'`}})
+            (recurse (schema.Map/values mp)),
+        named n = eithers.map
+            (λ`nt'`. schema.Schema{
+                named = schema.Named{
+                  name = schema.Named/name n,
+                  namespace = schema.Named/namespace n,
+                  aliases = schema.Named/aliases n,
+                  doc = schema.Named/doc n,
+                  type = `nt'`,
+                  annotations = schema.Named/annotations n}})
+            (case schema.NamedType (schema.Named/type n) {
+              record r = eithers.map
+                  (λ`fields'`. schema.NamedType{
+                      record = schema.Record{
+                        fields = `fields'`}})
+                  (eithers.mapList
+                    (λfld. eithers.map
+                        (λ`t'`. schema.Field{
+                            name = schema.Field/name fld,
+                            doc = schema.Field/doc fld,
+                            type = `t'`,
+                            default = schema.Field/default fld,
+                            order = schema.Field/order fld,
+                            aliases = schema.Field/aliases fld,
+                            annotations = schema.Field/annotations fld})
+                        (recurse (schema.Field/type fld)))
+                    (schema.Record/fields r)),
+              _ = right (schema.Named/type n)}),
+        union u = eithers.map
+            (λ`schemas'`. schema.Schema{
+                union = wrap(schema.Union){`schemas'`}})
+            (eithers.mapList
+              (λus. recurse us)
+              (schema.Union/ u)),
+        _ = right s}
+  in f fsub schema
+
+## Convert an Avro qualified name to a display string
+term showQname = λqname.
+  let mns := AvroQualifiedName/namespace qname, local := AvroQualifiedName/name qname
+  in strings.concat2 (optionals.match mns "" (λns. strings.concat2 ns ".")) local
+
+## Parse a string into a term of the expected type
+term stringToTermE = λcx, typ, s.
+  let readErr := err cx "failed to read value", readAndWrap := λreader, wrapper. optionals.match
+        (reader s)
+        readErr
+        (λv. right model.Term{literal = wrapper v})
+  in case model.Type (deannotateType typ) {
+    literal lt = case model.LiteralType lt {
+        boolean _ = readAndWrap
+            (λx. parseBoolean x)
+            (λb. model.Literal{boolean = b}),
+        integer it = case model.IntegerType it {
+            bigint _ = readAndWrap
+                (λx. parseBigint x)
+                (λi. model.Literal{
+                    integer = model.IntegerValue{
+                      bigint = i}}),
+            int8 _ = readAndWrap
+                (λx. parseInt8 x)
+                (λi. model.Literal{
+                    integer = model.IntegerValue{
+                      int8 = i}}),
+            int16 _ = readAndWrap
+                (λx. parseInt16 x)
+                (λi. model.Literal{
+                    integer = model.IntegerValue{
+                      int16 = i}}),
+            int32 _ = readAndWrap
+                (λx. parseInt32 x)
+                (λi. model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = i}}),
+            int64 _ = readAndWrap
+                (λx. parseInt64 x)
+                (λi. model.Literal{
+                    integer = model.IntegerValue{
+                      int64 = i}}),
+            uint8 _ = readAndWrap
+                (λx. parseUint8 x)
+                (λi. model.Literal{
+                    integer = model.IntegerValue{
+                      uint8 = i}}),
+            uint16 _ = readAndWrap
+                (λx. parseUint16 x)
+                (λi. model.Literal{
+                    integer = model.IntegerValue{
+                      uint16 = i}}),
+            uint32 _ = readAndWrap
+                (λx. parseUint32 x)
+                (λi. model.Literal{
+                    integer = model.IntegerValue{
+                      uint32 = i}}),
+            uint64 _ = readAndWrap
+                (λx. parseUint64 x)
+                (λi. model.Literal{
+                    integer = model.IntegerValue{
+                      uint64 = i}})},
+        string _ = right model.Term{
+            literal = model.Literal{
+              string = s}},
+        _ = unexpectedE cx "literal type" "other literal type"},
+    _ = unexpectedE cx "literal type" "other"}
+
+## Convert a literal term to its string representation
+term termToStringE = λcx, `term`. case model.Term (deannotateTerm `term`) {
+    literal l = case model.Literal l {
+        boolean b = right (printBoolean b),
+        integer iv = right (case model.IntegerValue iv {
+            bigint i = printBigint i,
+            int8 i = printInt8 i,
+            int16 i = printInt16 i,
+            int32 i = printInt32 i,
+            int64 i = printInt64 i,
+            uint8 i = printUint8 i,
+            uint16 i = printUint16 i,
+            uint32 i = printUint32 i,
+            uint64 i = printUint64 i}),
+        string s = right s,
+        _ = unexpectedE cx "boolean, integer, or string" "other literal"},
+    optional ot = optionals.match
+        ot
+        (unexpectedE cx "literal value" "Nothing")
+        (λ`term'`. termToStringE cx `term'`),
+    _ = unexpectedE cx "literal value" "other"}
+
+## Construct an error for unexpected values
+term unexpectedE = λcx, expected, found. err cx (strings.concat ["Expected ", expected, ", found: ", found])

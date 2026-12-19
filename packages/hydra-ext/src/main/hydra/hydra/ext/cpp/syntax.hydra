@@ -1,0 +1,780 @@
+# hydra-syntax: 2
+## A C++ syntax model, focusing on features for representing algebraic data types and declarative computations
+module hydra.ext.cpp.syntax
+
+## A C++ member or base-class access specifier: public, protected, or private
+type AccessSpecifier = union{
+  public: unit,
+  protected: unit,
+  private: unit,
+  none: unit}
+
+## A C++ binary addition expression (left + right)
+type AddOperation = record{
+  left: AdditiveExpression,
+  right: MultiplicativeExpression}
+
+## A C++ additive-expression: a multiplicative expression, an addition, or a subtraction
+type AdditiveExpression = union{
+  multiplicative: MultiplicativeExpression,
+  add: AddOperation,
+  subtract: SubtractOperation}
+
+## A C++ and-expression: an equality expression or a bitwise AND operation
+type AndExpression = union{
+  equality: EqualityExpression,
+  bitwiseAnd: BitwiseAndOperation}
+
+## A C++ assignment-expression: a conditional expression or an explicit assignment
+type AssignmentExpression = union{
+  conditional: ConditionalExpression,
+  assignment: ExplicitAssignment}
+
+## A C++ assignment operator, such as =, +=, or <<=
+type AssignmentOperator = union{
+  assign: unit,
+  plusAssign: unit,
+  minusAssign: unit,
+  multiplyAssign: unit,
+  divideAssign: unit,
+  moduloAssign: unit,
+  leftShiftAssign: unit,
+  rightShiftAssign: unit,
+  bitwiseAndAssign: unit,
+  bitwiseXorAssign: unit,
+  bitwiseOrAssign: unit}
+
+## A C++ base class specifier within a class's inheritance list
+type BaseSpecifier = record{
+  access: AccessSpecifier,
+  name: string}
+
+## A C++ built-in or named basic type
+type BasicType = union{
+  void: unit,
+  bool: unit,
+  char: unit,
+  int: unit,
+  float: unit,
+  double: unit,
+  string: unit,
+  auto: unit,
+  named: string}
+
+## A C++ binary operator
+type BinaryOperator = union{
+  plus: unit,
+  minus: unit,
+  multiply: unit,
+  divide: unit,
+  modulo: unit,
+  bitwiseAnd: unit,
+  bitwiseOr: unit,
+  bitwiseXor: unit,
+  logicalAnd: unit,
+  logicalOr: unit,
+  equal: unit,
+  notEqual: unit,
+  less: unit,
+  greater: unit,
+  lessEqual: unit,
+  greaterEqual: unit,
+  leftShift: unit,
+  rightShift: unit}
+
+## A C++ bitwise AND expression (left & right)
+type BitwiseAndOperation = record{
+  left: AndExpression,
+  right: EqualityExpression}
+
+## A C++ bitwise OR expression (left | right)
+type BitwiseOrOperation = record{
+  left: InclusiveOrExpression,
+  right: ExclusiveOrExpression}
+
+## A C++ bitwise XOR expression (left ^ right)
+type BitwiseXorOperation = record{
+  left: ExclusiveOrExpression,
+  right: AndExpression}
+
+## A C++ boolean literal (true or false)
+type BooleanLiteral = wrap boolean
+
+## A single variable captured by a C++ lambda expression
+type Capture = record{
+  name: string,
+  byReference: boolean}
+
+## A C++ lambda capture list: capture-by-value ([=]) or an explicit list of captures
+type CaptureList = union{
+  captureByValue: unit,
+  captures: list Capture}
+
+## A single case or default branch of a C++ switch statement
+type CaseStatement = union{
+  case: CaseValue,
+  default: Statement}
+
+## A C++ switch case label together with its associated statement
+type CaseValue = record{
+  value: Expression,
+  statement: Statement}
+
+## A C++ character literal
+type CharacterLiteral = wrap string
+
+## The body of a C++ class, struct, or enum declaration: a list of member specifications
+type ClassBody = wrap (list MemberSpecification)
+
+## A C++ class, struct, or enum declaration, with an optional body
+type ClassDeclaration = record{
+  specifier: ClassSpecifier,
+  body: optional ClassBody}
+
+## The keyword introducing a C++ class-like declaration: class, enum, enum class, or struct
+type ClassKey = union{
+  class: unit,
+  enum: unit,
+  enumClass: unit,
+  struct: unit}
+
+## The head of a C++ class declaration: its key, name, and base class list
+type ClassSpecifier = record{
+  key: ClassKey,
+  name: string,
+  inheritance: list BaseSpecifier}
+
+## A C++ comma expression (left, right)
+type CommaExpression = record{
+  left: Expression,
+  right: AssignmentExpression}
+
+## A C++ line or block comment
+type Comment = record{
+  text: string,
+  isMultiline: boolean}
+
+## A C++ compound statement: a brace-enclosed block of statements
+type CompoundStatement = wrap (list Statement)
+
+## A C++ conditional-expression: a logical-or expression or a ternary expression
+type ConditionalExpression = union{
+  logicalOr: LogicalOrExpression,
+  ternary: TernaryExpression}
+
+## A C++ constructor declaration, with parameters, member initializers, and a body
+type ConstructorDeclaration = record{
+  name: string,
+  parameters: list Parameter,
+  initializers: list MemInitializer,
+  body: FunctionBody}
+
+## A declaration of a standard-library container type alias: list, map, set, or optional
+type ContainerDeclaration = union{
+  list: ListDeclaration,
+  map: MapDeclaration,
+  set: SetDeclaration,
+  optional: OptionalDeclaration}
+
+## A top-level C++ declaration
+type Declaration = union{
+  preprocessor: PreprocessorDirective,
+  class: ClassDeclaration,
+  function: FunctionDeclaration,
+  variable: VariableDeclaration,
+  typedef: TypedefDeclaration,
+  namespace: NamespaceDeclaration,
+  template: TemplateDeclaration}
+
+## A C preprocessor #define directive, optionally function-like
+type DefineDirective = record{
+  name: string,
+  parameters: optional (list string),
+  replacement: optional string}
+
+## A C++ destructor declaration
+type DestructorDeclaration = record{
+  prefixSpecifiers: list FunctionSpecifierPrefix,
+  name: string,
+  suffixSpecifiers: list FunctionSpecifierSuffix,
+  body: FunctionBody}
+
+## A C++ division expression (left / right)
+type DivideOperation = record{
+  left: MultiplicativeExpression,
+  right: UnaryExpression}
+
+## A C++ do-while statement
+type DoStatement = record{
+  body: Statement,
+  condition: Expression}
+
+## A C preprocessor #elif directive
+type ElifDirective = record{
+  condition: string}
+
+## A C preprocessor #else directive
+type ElseDirective = unit
+
+## A C preprocessor #endif directive
+type EndifDirective = unit
+
+## A C++ equality comparison expression (left == right)
+type EqualOperation = record{
+  left: EqualityExpression,
+  right: RelationalExpression}
+
+## A C++ equality-expression: a relational expression, an equality, or an inequality
+type EqualityExpression = union{
+  relational: RelationalExpression,
+  equal: EqualOperation,
+  notEqual: NotEqualOperation}
+
+## A C preprocessor #error directive
+type ErrorDirective = record{
+  message: string}
+
+## A C++ exclusive-or-expression: an and expression or a bitwise XOR operation
+type ExclusiveOrExpression = union{
+  and: AndExpression,
+  bitwiseXor: BitwiseXorOperation}
+
+## A C++ assignment expression with an explicit operator (e.g. left += right)
+type ExplicitAssignment = record{
+  left: LogicalOrExpression,
+  op: AssignmentOperator,
+  right: AssignmentExpression}
+
+## A C++ expression: an assignment expression or a comma expression
+type Expression = union{
+  assignment: AssignmentExpression,
+  comma: CommaExpression}
+
+## A C++ expression statement: an expression followed by a semicolon
+type ExpressionStatement = wrap Expression
+
+## A C++ floating-point literal
+type FloatingLiteral = wrap float64
+
+## The initializer clause of a C++ for statement: an expression, a declaration, or empty
+type ForInit = union{
+  expression: Expression,
+  declaration: VariableDeclaration,
+  empty: unit}
+
+## A C++ for statement
+type ForStatement = record{
+  init: ForInit,
+  condition: Expression,
+  increment: Expression,
+  body: Statement}
+
+## A simplified function call: a function identifier applied to a list of arguments
+type FunctionApplication = record{
+  function: FunctionIdentifier,
+  arguments: list Expression}
+
+## The body of a C++ function: a compound statement, or a declaration-only/pure/default marker
+type FunctionBody = union{
+  compound: CompoundStatement,
+  declaration: unit,
+  pure: unit,
+  default: unit}
+
+## A C++ function call expression: a postfix expression applied to arguments
+type FunctionCallOperation = record{
+  function: PostfixExpression,
+  arguments: list Expression}
+
+## A C++ function declaration or definition
+type FunctionDeclaration = record{
+  prefixSpecifiers: list FunctionSpecifierPrefix,
+  returnType: TypeExpression,
+  name: string,
+  parameters: list Parameter,
+  suffixSpecifiers: list FunctionSpecifierSuffix,
+  body: FunctionBody}
+
+## The identifier of a called function: a simple name or a qualified name
+type FunctionIdentifier = union{
+  simple: string,
+  qualified: QualifiedIdentifier}
+
+## A C++ function specifier that appears before the declaration: inline, virtual, static, or explicit
+type FunctionSpecifierPrefix = union{
+  inline: unit,
+  virtual: unit,
+  static: unit,
+  explicit: unit}
+
+## A C++ function specifier that appears after the parameter list: const, noexcept, override, or final
+type FunctionSpecifierSuffix = union{
+  const: unit,
+  noexcept: unit,
+  override: unit,
+  final: unit}
+
+## A C++ function type: a return type together with parameter types
+type FunctionType = record{
+  returnType: TypeExpression,
+  parameters: list Parameter}
+
+## A C++ greater-than-or-equal comparison expression (left >= right)
+type GreaterEqualOperation = record{
+  left: RelationalExpression,
+  right: ShiftExpression}
+
+## A C++ greater-than comparison expression (left > right)
+type GreaterOperation = record{
+  left: RelationalExpression,
+  right: ShiftExpression}
+
+## A C++ identifier
+type Identifier = string
+
+## A C preprocessor #if directive
+type IfDirective = record{
+  condition: string}
+
+## A C preprocessor #ifdef directive
+type IfdefDirective = record{
+  identifier: string}
+
+## A C preprocessor #ifndef directive
+type IfndefDirective = record{
+  identifier: string}
+
+## A C preprocessor #include directive, for a system or local header
+type IncludeDirective = record{
+  name: string,
+  isSystem: boolean}
+
+## A C++ inclusive-or-expression: an exclusive-or expression or a bitwise OR operation
+type InclusiveOrExpression = union{
+  exclusiveOr: ExclusiveOrExpression,
+  bitwiseOr: BitwiseOrOperation}
+
+## A C++ integer literal, in decimal, hexadecimal, octal, or binary form
+type IntegerLiteral = union{
+  decimal: bigint,
+  hexadecimal: string,
+  octal: string,
+  binary: string}
+
+## A C++ iteration statement: while, do-while, for, or range-based for
+type IterationStatement = union{
+  while: WhileStatement,
+  do: DoStatement,
+  for: ForStatement,
+  rangeFor: RangeForStatement}
+
+## A C++ jump statement: break, continue, return (with or without a value), or throw
+type JumpStatement = union{
+  break: unit,
+  continue: unit,
+  returnValue: Expression,
+  returnVoid: unit,
+  throw: Expression}
+
+## A C++ labeled statement
+type LabeledStatement = record{
+  label: string,
+  statement: Statement}
+
+## A C++ lambda expression
+type LambdaExpression = record{
+  captures: CaptureList,
+  parameters: list Parameter,
+  returnType: optional TypeExpression,
+  body: CompoundStatement}
+
+## A C++ left shift expression (left << right)
+type LeftShiftOperation = record{
+  left: ShiftExpression,
+  right: AdditiveExpression}
+
+## A C++ less-than-or-equal comparison expression (left <= right)
+type LessEqualOperation = record{
+  left: RelationalExpression,
+  right: ShiftExpression}
+
+## A C++ less-than comparison expression (left < right)
+type LessOperation = record{
+  left: RelationalExpression,
+  right: ShiftExpression}
+
+## A C preprocessor #line directive
+type LineDirective = record{
+  lineNumber: int32,
+  filename: optional string}
+
+## A declaration of a named std::vector type alias
+type ListDeclaration = record{
+  elementType: TypeExpression,
+  name: string}
+
+## A C++ literal value
+type Literal = union{
+  integer: IntegerLiteral,
+  floating: FloatingLiteral,
+  character: CharacterLiteral,
+  string: StringLiteral,
+  boolean: BooleanLiteral,
+  null: unit}
+
+## A C++ logical-and-expression: an inclusive-or expression or a logical AND operation
+type LogicalAndExpression = union{
+  inclusiveOr: InclusiveOrExpression,
+  logicalAnd: LogicalAndOperation}
+
+## A C++ logical AND expression (left && right)
+type LogicalAndOperation = record{
+  left: LogicalAndExpression,
+  right: InclusiveOrExpression}
+
+## A C++ logical-or-expression: a logical-and expression or a logical OR operation
+type LogicalOrExpression = union{
+  logicalAnd: LogicalAndExpression,
+  logicalOr: LogicalOrOperation}
+
+## A C++ logical OR expression (left || right)
+type LogicalOrOperation = record{
+  left: LogicalOrExpression,
+  right: LogicalAndExpression}
+
+## A C++ std::map literal, with a key type, a value type, and entries
+type Map = record{
+  keyType: TypeExpression,
+  valueType: TypeExpression,
+  entries: list MapEntry}
+
+## A declaration of a named std::map type alias
+type MapDeclaration = record{
+  keyType: TypeExpression,
+  valueType: TypeExpression,
+  name: string}
+
+## A single key/value entry in a C++ map literal
+type MapEntry = record{
+  key: Expression,
+  value: Expression}
+
+## A C++ member initializer in a constructor's initializer list
+type MemInitializer = record{
+  name: string,
+  arguments: list Expression}
+
+## A C++ member access expression (object.member)
+type MemberAccessOperation = record{
+  object: PostfixExpression,
+  member: string}
+
+## A single member declaration within a C++ class body
+type MemberDeclaration = union{
+  function: FunctionDeclaration,
+  variable: VariableDeclaration,
+  constructor: ConstructorDeclaration,
+  destructor: DestructorDeclaration,
+  nestedClass: ClassDeclaration,
+  template: TemplateDeclaration}
+
+## An entry in a C++ class body: an access-level label or a member declaration
+type MemberSpecification = union{
+  accessLabel: AccessSpecifier,
+  member: MemberDeclaration}
+
+## A C++ modulo expression (left % right)
+type ModuloOperation = record{
+  left: MultiplicativeExpression,
+  right: UnaryExpression}
+
+## A C++ multiplicative-expression: a unary expression, a multiplication, a division, or a modulo
+type MultiplicativeExpression = union{
+  unary: UnaryExpression,
+  multiply: MultiplyOperation,
+  divide: DivideOperation,
+  modulo: ModuloOperation}
+
+## A C++ multiplication expression (left * right)
+type MultiplyOperation = record{
+  left: MultiplicativeExpression,
+  right: UnaryExpression}
+
+## A C++ namespace declaration enclosing a list of declarations
+type NamespaceDeclaration = record{
+  name: string,
+  declarations: list Declaration}
+
+## A C++ inequality comparison expression (left != right)
+type NotEqualOperation = record{
+  left: EqualityExpression,
+  right: RelationalExpression}
+
+## A C++ std::optional literal, with a value type and an optional contained value
+type Optional = record{
+  valueType: TypeExpression,
+  value: optional Expression}
+
+## A declaration of a named std::optional type alias
+type OptionalDeclaration = record{
+  valueType: TypeExpression,
+  name: string}
+
+## A set of lambda expressions combined via an overload pattern (e.g. a visitor helper)
+type OverloadedLambdas = wrap (list LambdaExpression)
+
+## A C++ function or lambda parameter
+type Parameter = record{
+  type: TypeExpression,
+  name: string,
+  unnamed: boolean,
+  defaultValue: optional Expression}
+
+## A std::visit-style pattern match: a visitor applied to a variant expression
+type PatternMatch = record{
+  visitor: Visitor,
+  variant: Expression}
+
+## A C++ pointer member access expression (pointer->member)
+type PointerMemberAccessOperation = record{
+  pointer: PostfixExpression,
+  member: string}
+
+## A C++ postfix-expression: a primary expression optionally followed by a postfix operation
+type PostfixExpression = union{
+  primary: PrimaryExpression,
+  subscript: SubscriptOperation,
+  functionCall: FunctionCallOperation,
+  templateFunctionCall: TemplateFunctionCallOperation,
+  memberAccess: MemberAccessOperation,
+  pointerMemberAccess: PointerMemberAccessOperation,
+  postIncrement: PostfixExpression,
+  postDecrement: PostfixExpression}
+
+## A C preprocessor #pragma directive
+type PragmaDirective = record{
+  content: string}
+
+## A C preprocessor directive
+type PreprocessorDirective = union{
+  include: IncludeDirective,
+  pragma: PragmaDirective,
+  define: DefineDirective,
+  undef: UndefDirective,
+  ifdef: IfdefDirective,
+  ifndef: IfndefDirective,
+  if: IfDirective,
+  elif: ElifDirective,
+  else: ElseDirective,
+  endif: EndifDirective,
+  line: LineDirective,
+  error: ErrorDirective,
+  warning: WarningDirective}
+
+## A C++ primary-expression: an identifier, a literal, a parenthesized expression, or a lambda
+type PrimaryExpression = union{
+  identifier: string,
+  literal: Literal,
+  parenthesized: Expression,
+  lambda: LambdaExpression}
+
+## A declaration of a product type as a C++ struct with named fields
+type ProductDeclaration = record{
+  name: string,
+  fields: list VariableDeclaration}
+
+## A complete C++ source or header file: preprocessor directives, includes, and declarations
+type Program = record{
+  preprocessorDirectives: list PreprocessorDirective,
+  includes: list IncludeDirective,
+  declarations: list Declaration}
+
+## A C++ namespace-qualified identifier (namespace::name)
+type QualifiedIdentifier = record{
+  namespace: string,
+  name: string}
+
+## A C++ type expression qualified by const, a reference, or a pointer
+type QualifiedType = record{
+  baseType: TypeExpression,
+  qualifier: TypeQualifier}
+
+## A C++ range-based for statement
+type RangeForStatement = record{
+  type: TypeExpression,
+  variable: string,
+  range: Expression,
+  body: Statement}
+
+## A C++ relational-expression: a shift expression or a relational comparison
+type RelationalExpression = union{
+  shift: ShiftExpression,
+  less: LessOperation,
+  greater: GreaterOperation,
+  lessEqual: LessEqualOperation,
+  greaterEqual: GreaterEqualOperation}
+
+## A C++ right shift expression (left >> right)
+type RightShiftOperation = record{
+  left: ShiftExpression,
+  right: AdditiveExpression}
+
+## A C++ if statement, with an optional else branch
+type SelectionStatement = record{
+  condition: Expression,
+  thenBranch: Statement,
+  elseBranch: optional Statement}
+
+## A C++ std::set literal, with an element type and elements
+type Set = record{
+  elementType: TypeExpression,
+  elements: list Expression}
+
+## A declaration of a named std::set type alias
+type SetDeclaration = record{
+  elementType: TypeExpression,
+  name: string}
+
+## A C++ shift-expression: an additive expression, a left shift, or a right shift
+type ShiftExpression = union{
+  additive: AdditiveExpression,
+  leftShift: LeftShiftOperation,
+  rightShift: RightShiftOperation}
+
+## A C++ sizeof expression applied to a type
+type SizeofExpression = wrap TypeExpression
+
+## A C++ statement
+type Statement = union{
+  labeled: LabeledStatement,
+  compound: CompoundStatement,
+  selection: SelectionStatement,
+  switch: SwitchStatement,
+  iteration: IterationStatement,
+  jump: JumpStatement,
+  declaration: VariableDeclaration,
+  expression: Expression}
+
+## A C++ string literal
+type StringLiteral = wrap string
+
+## A C++ array subscript expression (array[index])
+type SubscriptOperation = record{
+  array: PostfixExpression,
+  index: Expression}
+
+## A C++ subtraction expression (left - right)
+type SubtractOperation = record{
+  left: AdditiveExpression,
+  right: MultiplicativeExpression}
+
+## A C++ switch statement
+type SwitchStatement = record{
+  value: Expression,
+  cases: list CaseStatement}
+
+## A single argument to a C++ template instantiation: a type or a value
+type TemplateArgument = union{
+  type: TypeExpression,
+  value: Expression}
+
+## A C++ template declaration wrapping a class or function declaration
+type TemplateDeclaration = record{
+  inline: boolean,
+  parameters: list string,
+  declaration: Declaration}
+
+## A C++ explicit template function call (func<Args...>(arguments))
+type TemplateFunctionCallOperation = record{
+  function: PostfixExpression,
+  templateArguments: list TemplateArgument,
+  arguments: list Expression}
+
+## A C++ template instantiation type (e.g. std::vector<int>)
+type TemplateType = record{
+  name: string,
+  arguments: list TemplateArgument}
+
+## A C++ ternary conditional expression (condition ? trueExpr : falseExpr)
+type TernaryExpression = record{
+  condition: LogicalOrExpression,
+  trueExpr: Expression,
+  falseExpr: ConditionalExpression}
+
+## A C++ type expression
+type TypeExpression = union{
+  basic: BasicType,
+  qualified: QualifiedType,
+  template: TemplateType,
+  function: FunctionType,
+  auto: unit}
+
+## A C++ type qualifier: const, lvalue reference, rvalue reference, or pointer
+type TypeQualifier = union{
+  const: unit,
+  lvalueRef: unit,
+  rvalueRef: unit,
+  pointer: unit}
+
+## A C++ typedef or using type alias declaration
+type TypedefDeclaration = record{
+  name: string,
+  type: TypeExpression,
+  isUsing: boolean}
+
+## A C++ unary-expression: a postfix expression, a unary operation, or a sizeof expression
+type UnaryExpression = union{
+  postfix: PostfixExpression,
+  unaryOp: UnaryOperation,
+  sizeof: SizeofExpression}
+
+## A C++ unary operation applied to an operand (e.g. -x, !x, *x)
+type UnaryOperation = record{
+  operator: UnaryOperator,
+  operand: UnaryExpression}
+
+## A C++ unary operator
+type UnaryOperator = union{
+  plus: unit,
+  minus: unit,
+  logicalNot: unit,
+  bitwiseNot: unit,
+  dereference: unit,
+  addressOf: unit,
+  preIncrement: unit,
+  preDecrement: unit}
+
+## A C preprocessor #undef directive
+type UndefDirective = record{
+  name: string}
+
+## A C++ variable declaration, with an optional type (for auto) and initializer
+type VariableDeclaration = record{
+  type: optional TypeExpression,
+  name: string,
+  initializer: optional Expression,
+  isAuto: boolean}
+
+## A declaration of a named std::variant type alias over a list of member types
+type VariantDeclaration = record{
+  types: list TypeExpression,
+  name: string}
+
+## A C++ std::vector literal, with an element type and elements
+type Vector = record{
+  elementType: TypeExpression,
+  elements: list Expression}
+
+## A C++ visitor used in a pattern match: a single lambda or a set of overloaded lambdas
+type Visitor = union{
+  lambda: LambdaExpression,
+  overloaded: OverloadedLambdas}
+
+## A C preprocessor #warning directive
+type WarningDirective = record{
+  message: string}
+
+## A C++ while statement
+type WhileStatement = record{
+  condition: Expression,
+  body: Statement}

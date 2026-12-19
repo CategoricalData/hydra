@@ -1,0 +1,666 @@
+# hydra-syntax: 2
+## Hydra-to-Avro encoder: converts Hydra types and terms to Avro schemas and JSON values
+module hydra.ext.avro.encoder
+
+import hydra.core.annotations
+import hydra.core.coders
+import hydra.core.errors
+import hydra.core.extract.model
+import hydra.core.graph
+import hydra.core.json.model
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.strip
+import hydra.ext.avro.environment
+import hydra.ext.avro.schema as schema
+
+## Build an Avro field from a name-adapter pair
+term buildAvroField = λnameAd.
+  let `name_` := first nameAd, ad := second nameAd
+  in schema.Field{
+    name = localName `name_`,
+    type = Adapter/target ad,
+    annotations = maps.empty}
+
+## Create an empty encode environment with the given type map
+term emptyEncodeEnvironment = λtypeMap. EncodeEnvironment{typeMap = typeMap, emitted = maps.empty}
+
+## Encode a Hydra type to an Avro schema adapter, given the type map and a root name
+term encodeType = λcx, typeMap, `name_`. eithers.map
+    (λadEnv. first adEnv)
+    (encodeTypeWithEnv cx `name_` (emptyEncodeEnvironment typeMap))
+
+## Core encoding logic: recursively encode a Hydra type to an Avro schema
+term encodeTypeInner = λcx, mName, typ, env.
+  let annResult := extractAnnotations typ, annotations := first annResult, bareType := second annResult, simpleAdapter := λtarget, lossy, encode, decode. right (
+        Adapter{isLossy = lossy, source = typ, target = target, coder = Coder{encode = encode, decode = decode}},
+        env)
+  in case model.Type bareType {
+    unit _ = simpleAdapter
+        schema.Schema{primitive = schema.Primitive{null}}
+        false
+        (λ`_t`. right Value{null})
+        (λ`_j`. right model.Term{`unit`}),
+    literal lt = eithers.map (λad. (ad, env)) (literalAdapter cx typ lt),
+    list innerType = eithers.bind
+        (encodeTypeInner cx none innerType env)
+        (λadEnv.
+          let innerAd := first adEnv, env1 := second adEnv
+          in right (
+            Adapter{
+              isLossy = Adapter/isLossy innerAd,
+              source = typ,
+              target = schema.Schema{array = schema.Array{items = Adapter/target innerAd}},
+              coder = Coder{
+                encode = λt. case model.Term t {
+                      list elements = eithers.map
+                          (λjvs. Value{array = jvs})
+                          (eithers.mapList
+                            (λel. Coder/encode (Adapter/coder innerAd) el)
+                            elements)},
+                decode = λj. case Value j {
+                      array elements = eithers.map
+                          (λts. model.Term{list = ts})
+                          (eithers.mapList
+                            (λel. Coder/decode (Adapter/coder innerAd) el)
+                            elements)}}},
+            env1)),
+    map mt = let keyType := model.MapType/keys mt, valType := model.MapType/values mt
+      in case model.Type (deannotateType keyType) {
+        literal lt = case model.LiteralType lt {
+            string _ = eithers.bind
+                (encodeTypeInner cx none valType env)
+                (λadEnv.
+                  let valAd := first adEnv, env1 := second adEnv
+                  in right (
+                    Adapter{
+                      isLossy = Adapter/isLossy valAd,
+                      source = typ,
+                      target = schema.Schema{map = schema.Map{values = Adapter/target valAd}},
+                      coder = Coder{
+                        encode = λt. case model.Term t {
+                              map entries = let encodeEntry := λentry.
+                                    let k := first entry, v := second entry
+                                    in eithers.bind
+                                      (`string`
+                                        Graph{
+                                          boundTerms = maps.empty,
+                                          boundTypes = maps.empty,
+                                          classConstraints = maps.empty,
+                                          lambdaVariables = sets.empty,
+                                          metadata = maps.empty,
+                                          primitives = maps.empty,
+                                          schemaTypes = maps.empty,
+                                          typeVariables = sets.empty}
+                                        k)
+                                      (λkStr. eithers.map
+                                          (λvJson. (kStr, vJson))
+                                          (Coder/encode (Adapter/coder valAd) v))
+                                in eithers.map
+                                  (λpairs. Value{object = pairs})
+                                  (eithers.mapList encodeEntry (maps.toList entries))},
+                        decode = λj. case Value j {
+                              object m = let decodeEntry := λentry.
+                                    let k := first entry, v := second entry
+                                    in eithers.map
+                                      (λvTerm. (model.Term{literal = model.Literal{string = k}}, vTerm))
+                                      (Coder/decode (Adapter/coder valAd) v)
+                                in eithers.map
+                                  (λpairs. model.Term{map = maps.fromList pairs})
+                                  (eithers.mapList decodeEntry m)}}},
+                    env1)),
+            _ = err cx "Avro maps require string keys"},
+        _ = err cx "Avro maps require string keys"},
+    record fieldTypes = namedTypeAdapter
+        cx
+        typ
+        mName
+        annotations
+        fieldTypes
+        env
+        (λavroFields. schema.NamedType{
+            record = schema.Record{
+              fields = avroFields}})
+        recordTermCoder,
+    union fieldTypes = let allUnit := lists.foldl
+          (λb, ft. and
+              b
+              (case model.Type (model.FieldType/type ft) {
+                unit _ = true,
+                _ = false}))
+          true
+          fieldTypes
+      in ifElse
+        allUnit
+        (enumAdapter cx typ mName annotations fieldTypes env)
+        (unionAsRecordAdapter
+          cx
+          typ
+          mName
+          annotations
+          fieldTypes
+          env),
+    optional innerType = eithers.bind
+        (encodeTypeInner cx none innerType env)
+        (λadEnv.
+          let innerAd := first adEnv, env1 := second adEnv
+          in right (
+            Adapter{
+              isLossy = Adapter/isLossy innerAd,
+              source = typ,
+              target = schema.Schema{
+                union = schema.Union{[schema.Schema{primitive = schema.Primitive{null}}, Adapter/target innerAd]}},
+              coder = Coder{
+                encode = λt. case model.Term t {
+                      optional ot = optionals.match
+                          ot
+                          (right Value{null})
+                          (λinner. Coder/encode (Adapter/coder innerAd) inner)},
+                decode = λj. case Value j {
+                      null _ = right model.Term{optional = none},
+                      _ = eithers.map
+                          (λt. model.Term{optional = given t})
+                          (Coder/decode (Adapter/coder innerAd) j)}}},
+            env1)),
+    wrap inner = encodeTypeInner cx mName inner env,
+    variable `name_` = optionals.match
+        (maps.lookup `name_` (EncodeEnvironment/emitted env))
+        (optionals.match
+          (maps.lookup `name_` (EncodeEnvironment/typeMap env))
+          (err
+            cx
+            (strings.concat2
+              "referenced type not found: "
+              (model.Name/ `name_`)))
+          (λrefType. encodeTypeInner
+              cx
+              (given `name_`)
+              refType
+              env))
+        (λexistingAd. right (
+            Adapter{
+              isLossy = Adapter/isLossy existingAd,
+              source = Adapter/source existingAd,
+              target = schema.Schema{reference = localName `name_`},
+              coder = Adapter/coder existingAd},
+            env)),
+    _ = err cx "unsupported Hydra type for Avro encoding"}
+
+## Encode with full environment threading. Returns the adapter and updated environment
+term encodeTypeWithEnv = λcx, `name_`, env. optionals.match
+    (maps.lookup `name_` (EncodeEnvironment/typeMap env))
+    (err
+      cx
+      (strings.concat2
+        "type not found in type map: "
+        (printString (model.Name/ `name_`))))
+    (λtyp. encodeTypeInner cx (given `name_`) typ env)
+
+## Adapter for all-unit union types (enums)
+term enumAdapter = λcx, typ, mName, annotations, fieldTypes, env0.
+  let symbols := lists.map
+      (λft. localName (model.FieldType/name ft))
+      fieldTypes, typeName := optionals.withDefault
+      (typeToName typ)
+      mName, avroAnnotations := hydraAnnotationsToAvro annotations, avroSchema := schema.Schema{
+    named = schema.Named{
+      name = localName typeName,
+      namespace = nameNamespace typeName,
+      type = schema.NamedType{
+        enum = schema.Enum{
+          symbols = symbols}},
+      annotations = avroAnnotations}}, `adapter_` := Adapter{
+    isLossy = false,
+    source = typ,
+    target = avroSchema,
+    coder = Coder{
+      encode = λt. case model.Term t {
+            inject inj = let fname := model.Injection/field inj
+              in right Value{
+                string = localName (model.Field/name fname)},
+            _ = left Error{
+                other = OtherError{"expected union term for enum"}}},
+      decode = λj. case Value j {
+            string s = right model.Term{
+                inject = model.Injection{
+                  typeName = typeName,
+                  field = model.Field{
+                    name = wrap(model.Name){s},
+                    term = model.Term{
+                      `unit`}}}}}}}, env1 := EncodeEnvironment{
+    typeMap = EncodeEnvironment/typeMap env0,
+    emitted = maps.insert
+        typeName
+        `adapter_`
+        (EncodeEnvironment/emitted env0)}
+  in right (`adapter_`, env1)
+
+## Construct an error result with a message in context
+term err = λcx, msg. left Error{other = wrap(OtherError){msg}}
+
+## Extract annotations from a potentially annotated type
+term extractAnnotations = λtyp. case model.Type typ {
+    annotated at = let inner := model.AnnotatedType/body at, anns := getAnnotationMap (model.AnnotatedType/annotation at), innerResult := extractAnnotations inner, innerAnns := first innerResult, bareType := second innerResult
+      in (maps.union anns innerAnns, bareType),
+    _ = (maps.empty, typ)}
+
+## Create an adapter for float types
+term floatAdapter = λcx, typ, ft.
+  let simple := λtarget, lossy, encode, decode. right Adapter{
+        isLossy = lossy,
+        source = typ,
+        target = target,
+        coder = Coder{
+          encode = encode,
+          decode = decode}}
+  in case model.FloatType ft {
+    float32 _ = simple
+        schema.Schema{primitive = schema.Primitive{float}}
+        false
+        (λt. eithers.map
+            (λf. Value{number = float32ToDecimal f})
+            (`float32`
+              Graph{
+                boundTerms = maps.empty,
+                boundTypes = maps.empty,
+                classConstraints = maps.empty,
+                lambdaVariables = sets.empty,
+                metadata = maps.empty,
+                primitives = maps.empty,
+                schemaTypes = maps.empty,
+                typeVariables = sets.empty}
+              t))
+        (λj. case Value j {
+            number d = right model.Term{
+                literal = model.Literal{
+                  float = model.FloatValue{
+                    float32 = decimalToFloat32 d}}}}),
+    float64 _ = simple
+        schema.Schema{primitive = schema.Primitive{double}}
+        false
+        (λt. eithers.map
+            (λd. Value{number = float64ToDecimal d})
+            (`float64`
+              Graph{
+                boundTerms = maps.empty,
+                boundTypes = maps.empty,
+                classConstraints = maps.empty,
+                lambdaVariables = sets.empty,
+                metadata = maps.empty,
+                primitives = maps.empty,
+                schemaTypes = maps.empty,
+                typeVariables = sets.empty}
+              t))
+        (λj. case Value j {
+            number d = right model.Term{
+                literal = model.Literal{
+                  float = model.FloatValue{
+                    float64 = decimalToFloat64 d}}}}),
+    _ = simple
+        schema.Schema{primitive = schema.Primitive{double}}
+        true
+        (λt. case model.Term t {
+            literal lit = case model.Literal lit {
+                float fv = right Value{
+                    number = floatValueToDouble fv}}})
+        (λj. case Value j {
+            number d = right model.Term{
+                literal = model.Literal{
+                  float = model.FloatValue{
+                    float64 = decimalToFloat64 d}}}})}
+
+## Convert any float value to a JSON decimal number
+term floatValueToDouble = λfv. case model.FloatValue fv {float32 f = float32ToDecimal f, float64 d = float64ToDecimal d}
+
+## Fold over field types, building adapters and threading the environment
+term foldFieldAdapters = λcx, fieldTypes, env0. lists.foldl
+    (λacc, ft. eithers.bind
+        acc
+        (λaccPair.
+          let soFar := first accPair, env1 := second accPair, fname := model.FieldType/name ft, ftype := model.FieldType/type ft
+          in eithers.bind
+            (encodeTypeInner cx none ftype env1)
+            (λadEnv.
+              let ad := first adEnv, env2 := second adEnv
+              in right (lists.concat2 soFar [(fname, ad)], env2))))
+    (right ([], env0))
+    fieldTypes
+
+## Convert Hydra annotations to Avro annotation map
+term hydraAnnotationsToAvro = λanns. maps.fromList
+    (lists.map
+      (λentry.
+        let k := first entry, v := second entry
+        in (model.Name/ k, termToJsonValue v))
+      (maps.toList anns))
+
+## Encode a single type without a type map (for simple/anonymous types)
+term hydraAvroAdapter = λcx, typeMap, typ. eithers.map
+    (λadEnv. first adEnv)
+    (encodeTypeInner cx none typ (emptyEncodeEnvironment typeMap))
+
+## Convert a Hydra Name to an Avro qualified name (local name, optional namespace)
+term hydraNameToAvroName = λ`name_`. (localName `name_`, nameNamespace `name_`)
+
+## Create an adapter for integer types
+term integerAdapter = λcx, typ, it.
+  let simple := λtarget, lossy, encode, decode. right Adapter{
+        isLossy = lossy,
+        source = typ,
+        target = target,
+        coder = Coder{
+          encode = encode,
+          decode = decode}}
+  in case model.IntegerType it {
+    int32 _ = simple
+        schema.Schema{primitive = schema.Primitive{int}}
+        false
+        (λt. eithers.map
+            (λi. Value{number = bigintToDecimal (int32ToBigint i)})
+            (`int32`
+              Graph{
+                boundTerms = maps.empty,
+                boundTypes = maps.empty,
+                classConstraints = maps.empty,
+                lambdaVariables = sets.empty,
+                metadata = maps.empty,
+                primitives = maps.empty,
+                schemaTypes = maps.empty,
+                typeVariables = sets.empty}
+              t))
+        (λj. case Value j {
+            number d = right model.Term{
+                literal = model.Literal{
+                  integer = model.IntegerValue{
+                    int32 = bigintToInt32 (decimalToBigint d)}}}}),
+    int64 _ = simple
+        schema.Schema{primitive = schema.Primitive{long}}
+        false
+        (λt. eithers.map
+            (λi. Value{number = bigintToDecimal (int64ToBigint i)})
+            (`int64`
+              Graph{
+                boundTerms = maps.empty,
+                boundTypes = maps.empty,
+                classConstraints = maps.empty,
+                lambdaVariables = sets.empty,
+                metadata = maps.empty,
+                primitives = maps.empty,
+                schemaTypes = maps.empty,
+                typeVariables = sets.empty}
+              t))
+        (λj. case Value j {
+            number d = right model.Term{
+                literal = model.Literal{
+                  integer = model.IntegerValue{
+                    int64 = bigintToInt64 (decimalToBigint d)}}}}),
+    _ = simple
+        schema.Schema{primitive = schema.Primitive{long}}
+        true
+        (λt. case model.Term t {
+            literal lit = case model.Literal lit {
+                integer iv = right Value{
+                    number = integerValueToDouble iv}}})
+        (λj. case Value j {
+            number d = right model.Term{
+                literal = model.Literal{
+                  integer = model.IntegerValue{
+                    int64 = bigintToInt64 (decimalToBigint d)}}}})}
+
+## Convert any integer value to a JSON decimal number
+term integerValueToDouble = λiv. case model.IntegerValue iv {
+    bigint i = bigintToDecimal i,
+    int8 i = bigintToDecimal (int8ToBigint i),
+    int16 i = bigintToDecimal (int16ToBigint i),
+    int32 i = bigintToDecimal (int32ToBigint i),
+    int64 i = bigintToDecimal (int64ToBigint i),
+    uint8 i = bigintToDecimal (uint8ToBigint i),
+    uint16 i = bigintToDecimal (uint16ToBigint i),
+    uint32 i = bigintToDecimal (uint32ToBigint i),
+    uint64 i = bigintToDecimal (uint64ToBigint i)}
+
+## Create an adapter for literal types
+term literalAdapter = λcx, typ, lt.
+  let simple := λtarget, lossy, encode, decode. right Adapter{
+        isLossy = lossy,
+        source = typ,
+        target = target,
+        coder = Coder{
+          encode = encode,
+          decode = decode}}
+  in case model.LiteralType lt {
+    boolean _ = simple
+        schema.Schema{primitive = schema.Primitive{`boolean`}}
+        false
+        (λt. case model.Term t {
+            literal lit = case model.Literal lit {boolean b = right Value{boolean = b}}})
+        (λj. case Value j {
+            boolean b = right model.Term{
+                literal = model.Literal{
+                  boolean = b}}}),
+    string _ = simple
+        schema.Schema{primitive = schema.Primitive{`string`}}
+        false
+        (λt. case model.Term t {
+            literal lit = case model.Literal lit {string s = right Value{string = s}}})
+        (λj. case Value j {
+            string s = right model.Term{
+                literal = model.Literal{
+                  string = s}}}),
+    binary _ = simple
+        schema.Schema{primitive = schema.Primitive{bytes}}
+        false
+        (λt. case model.Term t {
+            literal lit = case model.Literal lit {
+                binary b = right Value{
+                    string = binaryToBase64 b}}})
+        (λj. case Value j {
+            string s = right model.Term{
+                literal = model.Literal{
+                  binary = base64ToBinary s}}}),
+    integer it = integerAdapter cx typ it,
+    float ft = floatAdapter cx typ ft}
+
+## Extract the local part of a qualified name
+term localName = λ`name_`.
+  let s := model.Name/ `name_`, parts := strings.splitOn "." s
+  in optionals.withDefault s (lists.last parts)
+
+## Extract the namespace from a qualified name, if any
+term nameNamespace = λ`name_`.
+  let s := model.Name/ `name_`, parts := strings.splitOn "." s
+  in ifElse
+    (equal (lists.length parts) 1:int32)
+    none
+    (optionals.map (λps. strings.join "." ps) (lists.init parts))
+
+## Build a named type adapter (shared between record and union-as-record)
+term namedTypeAdapter = λcx, typ, mName, annotations, fieldTypes, env0, mkNamedType, mkCoder.
+  let typeName := optionals.withDefault
+      (typeToName typ)
+      mName
+  in optionals.match
+    (maps.lookup
+      typeName
+      (EncodeEnvironment/emitted env0))
+    (eithers.bind
+      (foldFieldAdapters cx fieldTypes env0)
+      (λfaResult.
+        let fieldAdapters := first faResult, env1 := second faResult, avroFields := lists.map buildAvroField fieldAdapters, avroAnnotations := hydraAnnotationsToAvro annotations, avroSchema := schema.Schema{
+          named = schema.Named{
+            name = localName typeName,
+            namespace = nameNamespace typeName,
+            type = mkNamedType avroFields,
+            annotations = avroAnnotations}}, lossy := lists.foldl
+            (λb, fa. or b (Adapter/isLossy (second fa)))
+            false
+            fieldAdapters, coderPair := mkCoder cx typeName fieldAdapters, encodeFn := first coderPair, decodeFn := second coderPair, `adapter_` := Adapter{
+          isLossy = lossy,
+          source = typ,
+          target = avroSchema,
+          coder = Coder{
+            encode = encodeFn,
+            decode = decodeFn}}, env2 := EncodeEnvironment{
+          typeMap = EncodeEnvironment/typeMap env1,
+          emitted = maps.insert
+              typeName
+              `adapter_`
+              (EncodeEnvironment/emitted env1)}
+        in right (`adapter_`, env2)))
+    (λexistingAd. right (existingAd, env0))
+
+## Build a record term coder from field adapters
+term recordTermCoder = λcx, typeName, fieldAdapters.
+  let encode := λ`term`. case model.Term `term` {
+        record rec = let fields := model.Record/fields rec, fieldMap := maps.fromList
+              (lists.map
+                (λf. (model.Field/name f, model.Field/term f))
+                fields), encodeField := λnameAd.
+              let fname := first nameAd, ad := second nameAd, fTerm := optionals.withDefault
+                  model.Term{
+                    `unit`}
+                  (maps.lookup fname fieldMap)
+              in eithers.map
+                (λjv. (localName fname, jv))
+                (Coder/encode (Adapter/coder ad) fTerm)
+          in eithers.map
+            (λpairs. Value{
+                object = pairs})
+            (eithers.mapList
+              encodeField
+              fieldAdapters),
+        _ = err cx "expected record term"}, decode := λjson. case Value json {
+        object m = let mm := maps.fromList m, decodeField := λnameAd.
+              let fname := first nameAd, ad := second nameAd, jv := optionals.withDefault
+                  Value{
+                    null}
+                  (maps.lookup (localName fname) mm)
+              in eithers.map
+                (λt. model.Field{
+                    name = fname,
+                    term = t})
+                (Coder/decode (Adapter/coder ad) jv)
+          in eithers.map
+            (λfields. model.Term{
+                record = model.Record{
+                  typeName = typeName,
+                  fields = fields}})
+            (eithers.mapList
+              decodeField
+              fieldAdapters),
+        _ = err cx "expected JSON object"}
+  in (encode, decode)
+
+## Convert a Hydra term to a JSON value (for annotation values)
+term termToJsonValue = λ`term`. case model.Term `term` {
+    literal lit = case model.Literal lit {
+        string s = Value{string = s},
+        boolean b = Value{boolean = b},
+        integer iv = Value{number = integerValueToDouble iv},
+        float fv = Value{number = floatValueToDouble fv},
+        binary b = Value{string = binaryToBase64 b}},
+    list ts = Value{array = lists.map termToJsonValue ts},
+    map m = Value{
+      object = lists.map
+          (λentry.
+            let k := first entry, v := second entry
+            in (
+              case model.Term k {literal kl = case model.Literal kl {string s = s, _ = "<key>"}, _ = "<key>"},
+              termToJsonValue v))
+          (maps.toList m)},
+    record rec = ifElse
+        (lists.isEmpty (model.Record/fields rec))
+        Value{null}
+        Value{string = "<record>"},
+    _ = Value{string = "<term>"}}
+
+## Generate a default name for an anonymous type
+term typeToName = λt. case model.Type (deannotateType t) {record _ = model.Name{"Record"}, union _ = model.Name{"Union"}, _ = model.Name{"Unknown"}}
+
+## Adapter for general unions (encoded as records with optional fields)
+term unionAsRecordAdapter = λcx, typ, mName, annotations, fieldTypes, env0. eithers.bind
+    (foldFieldAdapters cx fieldTypes env0)
+    (λfaResult.
+      let fieldAdapters := first faResult, env1 := second faResult, avroFields := lists.map
+          (λnameAd.
+            let fname := first nameAd, ad := second nameAd
+            in schema.Field{
+              name = localName fname,
+              type = schema.Schema{
+                union = schema.Union{[schema.Schema{primitive = schema.Primitive{null}}, Adapter/target ad]}},
+              default = given Value{
+                  null},
+              annotations = maps.empty})
+          fieldAdapters, typeName := optionals.withDefault
+          (typeToName typ)
+          mName, avroAnnotations := hydraAnnotationsToAvro annotations, avroSchema := schema.Schema{
+        named = schema.Named{
+          name = localName typeName,
+          namespace = nameNamespace typeName,
+          type = schema.NamedType{
+            record = schema.Record{
+              fields = avroFields}},
+          annotations = avroAnnotations}}, `adapter_` := Adapter{
+        isLossy = true,
+        source = typ,
+        target = avroSchema,
+        coder = Coder{
+          encode = λt. case model.Term t {
+                inject inj = let activeName := model.Field/name
+                      (model.Injection/field inj), activeValue := model.Field/term
+                      (model.Injection/field inj), encodePair := λnameAd.
+                      let fname := first nameAd, ad := second nameAd
+                      in ifElse
+                        (equal
+                          (model.Name/ fname)
+                          (model.Name/ activeName))
+                        (eithers.map
+                          (λjv. (localName fname, jv))
+                          (Coder/encode
+                            (Adapter/coder ad)
+                            activeValue))
+                        (right (localName fname, Value{null}))
+                  in eithers.map
+                    (λpairs. Value{
+                        object = pairs})
+                    (eithers.mapList encodePair fieldAdapters),
+                _ = left Error{
+                    other = OtherError{"expected union term"}}},
+          decode = λj. case Value j {
+                object m = let mm := maps.fromList m, findActive := λremaining. optionals.match
+                        (lists.uncons remaining)
+                        (left Error{
+                          other = OtherError{"no non-null field in union record"}})
+                        (λp.
+                          let `head_` := first p, `rest_` := second p, fname := first `head_`, ad := second `head_`, mjv := maps.lookup (localName fname) mm
+                          in optionals.match
+                            mjv
+                            (findActive `rest_`)
+                            (λjv. case Value jv {
+                                null _ = findActive `rest_`,
+                                _ = eithers.map
+                                    (λt. model.Term{
+                                        inject = model.Injection{
+                                          typeName = typeName,
+                                          field = model.Field{
+                                            name = fname,
+                                            term = t}}})
+                                    (Coder/decode (Adapter/coder ad) jv)}))
+                  in findActive fieldAdapters,
+                _ = left Error{
+                    other = OtherError{"expected JSON object for union-as-record"}}}}}, env2 := EncodeEnvironment{
+        typeMap = EncodeEnvironment/typeMap env1,
+        emitted = maps.insert
+            typeName
+            `adapter_`
+            (EncodeEnvironment/emitted env1)}
+      in right (`adapter_`, env2))

@@ -1,0 +1,83 @@
+# hydra-syntax: 2
+## A partial Delta Parquet model, based on DataType and its subclasses as specified in the 3.0.0 Java API: https://docs.delta.io/3.0.0/api/java/kernel/io/delta/kernel/types/DataType.html
+module hydra.ext.delta.parquet
+
+## Represent array data type.
+type ArrayType = record{
+  elementType: DataType,
+  containsNull: boolean}
+
+## Base class for all primitive types DataType.
+type BasePrimitiveType = union{
+
+  ## The data type representing byte[] values.
+  binary: unit,
+
+  ## Data type representing boolean type values.
+  boolean: unit,
+
+  ## The data type representing byte type values.
+  byte: unit,
+
+  ## A date type, supporting "0001-01-01" through "9999-12-31". Internally, this is represented as the number of days from 1970-01-01.
+  date: unit,
+
+  ## The data type representing double type values.
+  double: unit,
+
+  ## The data type representing float type values.
+  float: unit,
+
+  ## The data type representing integer type values.
+  integer: unit,
+
+  ## The data type representing long type values.
+  long: unit,
+
+  ## The data type representing short type values.
+  short: unit,
+
+  ## The data type representing string type values.
+  string: unit,
+
+  ## A timestamp type, supporting [0001-01-01T00:00:00.000000Z, 9999-12-31T23:59:59.999999Z] where the left/right-bound is a date and time of the proleptic Gregorian calendar in UTC+00:00. Internally, this is represented as the number of microseconds since the Unix epoch, 1970-01-01 00:00:00 UTC.
+  timestamp: unit}
+
+## A Delta Parquet data type, either array, primitive, decimal, map, or struct.
+type DataType = union{
+
+  ## Represent array data type.
+  array: ArrayType,
+
+  ## Base class for all primitive types DataType.
+  base: BasePrimitiveType,
+
+  ## A decimal data type.
+  decimal: DecimalType,
+
+  ## Data type representing a map type.
+  map: MapType,
+
+  ## Struct type which contains one or more columns.
+  struct: StructType}
+
+## A decimal data type with fixed precision (the maximum number of digits) and scale (the number of digits on right side of dot). The precision can be up to 38, scale can also be up to 38 (less or equal to precision).
+type DecimalType = record{
+  precision: int32,
+  scale: int32}
+
+## Data type representing a map type.
+type MapType = record{
+  keyType: DataType,
+  valueType: DataType,
+  valueContainsNull: boolean}
+
+## Represents a subfield of StructType with additional properties and metadata.
+type StructField = record{
+  name: string,
+  dataType: DataType,
+  nullable: boolean}
+
+## Struct type which contains one or more columns.
+type StructType = record{
+  fields: list StructField}

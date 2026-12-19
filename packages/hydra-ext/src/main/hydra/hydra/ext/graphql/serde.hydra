@@ -1,0 +1,102 @@
+# hydra-syntax: 2
+## Serialization functions for converting GraphQL AST to abstract expressions
+module hydra.ext.graphql.serde
+
+import hydra.core.lib.lists as lists
+import hydra.core.lib.optionals as optionals
+import hydra.core.serialization
+import hydra.ext.graphql.syntax
+
+## Convert a GraphQL definition to an expression
+term definitionToExpr = λdef. case Definition def {
+    executable _ = cst "Unsupported: executable definition",
+    typeSystem de = typeSystemDefinitionOrExtensionToExpr de}
+
+## Convert a GraphQL description to a triple-quoted comment
+term descriptionToExpr = λdesc.
+  let delim := cst "\"\"\"", text := StringValue/ (Description/ desc)
+  in newlineSep [delim, cst text, delim]
+
+## Convert a GraphQL document to an expression
+term documentToExpr = λd. doubleNewlineSep (lists.map definitionToExpr (Document/ d))
+
+## Convert a GraphQL enum type definition to an expression
+term enumTypeDefinitionToExpr = λdef.
+  let desc := EnumTypeDefinition/Description def, name := EnumTypeDefinition/Name def, values := EnumTypeDefinition/EnumValuesDefinition def, valuesExpr := optionals.match
+      values
+      []
+      (λvs. lists.map
+          enumValueDefinitionToExpr
+          (EnumValuesDefinition/ vs))
+  in withDescription
+    desc
+    (spaceSep
+      [cst "enum", nameToExpr name, curlyBracesList none fullBlockStyle valuesExpr])
+
+## Convert a GraphQL enum value definition to an expression
+term enumValueDefinitionToExpr = λdef.
+  let desc := EnumValueDefinition/Description def, ev := EnumValueDefinition/EnumValue def
+  in withDescription desc (enumValueToExpr ev)
+
+## Convert a GraphQL enum value to an expression
+term enumValueToExpr = λev. nameToExpr (EnumValue/ ev)
+
+## Convert a GraphQL field definition to an expression
+term fieldDefinitionToExpr = λdef.
+  let desc := FieldDefinition/Description def, name := FieldDefinition/Name def, typ := FieldDefinition/Type def, namePart := noSep [nameToExpr name, cst ":"], typePart := typeToExpr typ
+  in withDescription desc (spaceSep [namePart, typePart])
+
+## Convert a GraphQL list type to an expression
+term listTypeToExpr = λlt. noSep [cst "[", typeToExpr (ListType/ lt), cst "]"]
+
+## Convert a GraphQL name to an expression
+term nameToExpr = λn. cst (Name/ n)
+
+## Convert a GraphQL named type to an expression
+term namedTypeToExpr = λnt. nameToExpr (NamedType/ nt)
+
+## Convert a GraphQL non-null type to an expression
+term nonNullTypeToExpr = λnnt.
+  let typeExpr := case NonNullType nnt {named nt = namedTypeToExpr nt, list lt = listTypeToExpr lt}
+  in noSep [typeExpr, cst "!"]
+
+## Convert a GraphQL object type definition to an expression
+term objectTypeDefinitionToExpr = λdef.
+  let desc := ObjectTypeDefinition/Description def, name := ObjectTypeDefinition/Name def, fields := ObjectTypeDefinition/FieldsDefinition def, fieldsExpr := optionals.match
+      fields
+      []
+      (λfs. lists.map fieldDefinitionToExpr (FieldsDefinition/ fs))
+  in withDescription
+    desc
+    (spaceSep
+      [cst "type", nameToExpr name, curlyBracesList none fullBlockStyle fieldsExpr])
+
+## Convert a GraphQL type definition to an expression
+term typeDefinitionToExpr = λdef. case TypeDefinition def {
+    scalar _ = cst "Unsupported: scalar type definition",
+    object od = objectTypeDefinitionToExpr od,
+    interface _ = cst "Unsupported: interface type definition",
+    union _ = cst "Unsupported: union type definition",
+    enum ed = enumTypeDefinitionToExpr ed,
+    inputObject _ = cst "Unsupported: input object type definition"}
+
+## Convert a GraphQL type system definition or extension to an expression
+term typeSystemDefinitionOrExtensionToExpr = λde. case TypeSystemDefinitionOrExtension de {
+    definition d = typeSystemDefinitionToExpr d,
+    extension _ = cst "Unsupported: type system extension"}
+
+## Convert a GraphQL type system definition to an expression
+term typeSystemDefinitionToExpr = λdef. case TypeSystemDefinition def {
+    schema _ = cst "Unsupported: schema definition",
+    type dt = typeDefinitionToExpr dt,
+    directive _ = cst "Unsupported: directive definition"}
+
+## Convert a GraphQL type to an expression
+term typeToExpr = λtyp. case Type typ {
+    named nt = namedTypeToExpr nt,
+    list lt = listTypeToExpr lt,
+    nonNull nnt = nonNullTypeToExpr nnt}
+
+## Prepend an optional description to an expression
+term withDescription = λmdesc, expr. newlineSep
+    (optionals.givens [optionals.map descriptionToExpr mdesc, optionals.given expr])

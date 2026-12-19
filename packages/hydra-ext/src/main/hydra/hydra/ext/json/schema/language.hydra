@@ -1,0 +1,56 @@
+# hydra-syntax: 2
+## Language constraints for JSON Schema
+module hydra.ext.json.schema.language
+
+import hydra.core.coders
+import hydra.core.file
+import hydra.core.lib.sets
+import hydra.core.model
+import hydra.core.reflect as reflect
+import hydra.core.util
+import hydra.core.variants
+
+## Language constraints for JSON Schema
+term jsonSchemaLanguage = let literalVariants := fromList
+    [LiteralVariant{`boolean`}, LiteralVariant{float}, LiteralVariant{integer}, LiteralVariant{`string`}], floatTypes := fromList [FloatType{`float64`}], integerTypes := fromList [IntegerType{`bigint`}], termVariants := fromList reflect.termVariants, typeVariants := fromList
+    [
+      TypeVariant{annotated},
+      TypeVariant{application},
+      TypeVariant{`either`},
+      TypeVariant{`forall`},
+      TypeVariant{`list`},
+      TypeVariant{literal},
+      TypeVariant{`map`},
+      TypeVariant{`optional`},
+      TypeVariant{pair},
+      TypeVariant{`record`},
+      TypeVariant{`set`},
+      TypeVariant{`union`},
+      TypeVariant{variable},
+      TypeVariant{`wrap`}], typePredicate := λ_. true
+in Language{
+  name = LanguageName{"hydra.json.schema"},
+  constraints = LanguageConstraints{
+    literalVariants = literalVariants,
+    floatTypes = floatTypes,
+    integerTypes = integerTypes,
+    termVariants = termVariants,
+    typeVariants = typeVariants,
+    types = typePredicate},
+  supportedFeatures = fromList
+      [
+        LanguageFeature{partialApplication},
+        LanguageFeature{nestedCaseStatements},
+        LanguageFeature{nestedPolymorphicLetBindings}],
+  caseConventions = CaseConventions{
+    constant = CaseConvention{upperSnake},
+    directory = CaseConvention{lowerSnake},
+    enumValue = CaseConvention{pascal},
+    field = CaseConvention{camel},
+    file = CaseConvention{lowerSnake},
+    module = CaseConvention{lowerSnake},
+    term = CaseConvention{camel},
+    termVariable = CaseConvention{camel},
+    type = CaseConvention{pascal},
+    typeVariable = CaseConvention{pascal}},
+  defaultFileExtension = FileExtension{"json"}}

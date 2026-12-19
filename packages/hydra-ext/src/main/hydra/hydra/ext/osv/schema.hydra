@@ -1,0 +1,112 @@
+# hydra-syntax: 2
+## See https://ossf.github.io/osv-schema
+module hydra.ext.osv.schema
+
+## A person or entity credited with discovering, fixing, or reporting a vulnerability
+type Credited = record{
+  name: string,
+  contact: optional (list Url)}
+
+## One of a limited set of defined ecosystems, currently Go, npm, OSS-Fuzz, PyPI, RubyGems, crates.io, Packagist, Maven, NuGet, Linux, Debian, Hex, Android, GitHub Actions, or Pub
+type Ecosystem = wrap string
+
+## A single OSV vulnerability entry
+type Entry = record{
+
+  ## The default value is '1.0.0', matching version 1.0 of the OSV Schema
+  schemaVersion: optional OsvVersion,
+
+  id: Id,
+
+  modified: Timestamp,
+
+  published: optional Timestamp,
+
+  withdrawn: optional Timestamp,
+
+  aliases: optional (list Id),
+
+  related: optional (list Id),
+
+  summary: optional string,
+
+  details: optional Markdown,
+
+  severity: optional (list Severity),
+
+  affected: optional (list PackageVersions),
+
+  references: optional (list Reference),
+
+  credits: optional (list Credited)}
+
+## A version event marking a point in a range where a vulnerability's status changes
+type Event = union{
+  introduced: VersionOrZero,
+  fixed: Version,
+  lastAffected: Version,
+  limit: VersionOrStar}
+
+## A string of the format <DB>-<ENTRYID>, where DB names the database and ENTRYID is in the format used by the database. For example: OSV-2020-111, CVE-2021-3114, or GHSA-vp9c-fpxx-744v
+type Id = wrap string
+
+## CommonMark markdown text
+type Markdown = wrap string
+
+## A string which follows the SemVer 2.0.0 format, with no leading 'v' prefix
+type OsvVersion = wrap string
+
+## The identity of a software package within a given ecosystem
+type Package = record{
+  ecosystem: Ecosystem,
+  name: string,
+  purl: optional Url}
+
+## The package affected by a vulnerability, along with its affected version ranges and versions
+type PackageVersions = record{
+  package: Package,
+  ranges: optional (list VersionRange),
+  versions: optional (list Version)}
+
+## A link to additional information about a vulnerability, together with its type
+type Reference = record{
+  type: ReferenceType,
+  url: Url}
+
+## One of ADVISORY, ARTICLE, REPORT, FIX, GIT, PACKAGE, EVIDENCE, or WEB
+type ReferenceType = wrap string
+
+## A severity score for a vulnerability, together with the scoring type used
+type Severity = record{
+  type: SeverityType,
+  score: SeverityScore}
+
+## The severity score value, formatted according to its severity type
+type SeverityScore = wrap string
+
+## The value CVSS_V3, or future supported types
+type SeverityType = wrap string
+
+## An RFC3339-formatted timestamp in UTC (ending in 'Z')
+type Timestamp = wrap string
+
+## A URL string
+type Url = wrap string
+
+## A version number in an ecosystem-specific format
+type Version = wrap string
+
+## An ecosystem-specific version number, or the string '*' representing infinity
+type VersionOrStar = wrap string
+
+## An ecosystem-specific version number, or the string '0' representing a version that sorts before any other version
+type VersionOrZero = wrap string
+
+## A range of affected versions, expressed as a type and an ordered list of events
+type VersionRange = record{
+  type: VersionType,
+  repo: optional Url,
+  events: list Event}
+
+## One of the values 'SEMVER', 'ECOSYSTEM', or 'GIT
+type VersionType = wrap string

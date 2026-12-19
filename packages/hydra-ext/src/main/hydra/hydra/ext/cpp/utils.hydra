@@ -1,0 +1,289 @@
+# hydra-syntax: 2
+## C++ utilities for constructing C++ syntax trees
+module hydra.ext.cpp.utils
+
+import hydra.core.lib.lists
+import hydra.core.lib.logic
+import hydra.ext.cpp.syntax
+
+## Create a const reference parameter
+term constParameter = λname, typ. Parameter{
+    type = TypeExpression{
+      qualified = QualifiedType{
+        baseType = TypeExpression{
+          qualified = QualifiedType{
+            baseType = typ,
+            qualifier = TypeQualifier{
+              const}}},
+        qualifier = TypeQualifier{
+          lvalueRef}}},
+    name = name,
+    unnamed = false}
+
+## Create a C++ class declaration
+term cppClassDeclaration = λname, baseSpecs, mbody. Declaration{
+    class = ClassDeclaration{
+      specifier = ClassSpecifier{
+        key = ClassKey{
+          `class`},
+        name = name,
+        inheritance = baseSpecs},
+      body = mbody}}
+
+## Create a C++ enum class declaration
+term cppEnumDeclaration = λname, mbody. Declaration{
+    class = ClassDeclaration{
+      specifier = ClassSpecifier{
+        key = ClassKey{
+          enumClass},
+        name = name,
+        inheritance = []},
+      body = mbody}}
+
+## Create a C++ enum class forward declaration
+term cppEnumForwardDeclaration = λname. Declaration{
+    class = ClassDeclaration{
+      specifier = ClassSpecifier{
+        key = ClassKey{
+          enumClass},
+        name = name,
+        inheritance = []}}}
+
+## Convert a PostfixExpression to an Expression
+term cppPostfixExpressionToCppExpression = λpf. cppUnaryExpressionToCppExpression UnaryExpression{postfix = pf}
+
+## Convert a PrimaryExpression to an Expression
+term cppPrimaryExpressionToCppExpression = λprim. cppPostfixExpressionToCppExpression
+    PostfixExpression{primary = prim}
+
+## Convert a UnaryExpression to an Expression
+term cppUnaryExpressionToCppExpression = λue. Expression{
+    assignment = AssignmentExpression{
+      conditional = ConditionalExpression{
+        logicalOr = cppUnaryExpressionToCppLogicalOrExpression
+            ue}}}
+
+## Convert a UnaryExpression to a LogicalOrExpression
+term cppUnaryExpressionToCppLogicalOrExpression = λue. LogicalOrExpression{
+    logicalAnd = LogicalAndExpression{
+      inclusiveOr = InclusiveOrExpression{
+        exclusiveOr = ExclusiveOrExpression{
+          and = AndExpression{
+            equality = EqualityExpression{
+              relational = RelationalExpression{
+                shift = ShiftExpression{
+                  additive = AdditiveExpression{
+                    multiplicative = MultiplicativeExpression{
+                      unary = ue}}}}}}}}}}
+
+## Create a cast expression
+term createCastExpr = λtargetType, expr. cppPrimaryExpressionToCppExpression
+    PrimaryExpression{
+      parenthesized = cppPrimaryExpressionToCppExpression
+          PrimaryExpression{parenthesized = expr}}
+
+## Create a compound statement
+term createCompoundStmt = λstmts. wrap(CompoundStatement){stmts}
+
+## Create a const reference type
+term createConstRefType = λbaseType. createReferenceType (createConstType baseType)
+
+## Create a const-qualified type
+term createConstType = λbaseType. createQualifiedType baseType TypeQualifier{const}
+
+## Create a constructor body (default if no params, empty otherwise)
+term createConstructorBody = λparams. ifElse (isEmpty params) FunctionBody{default} emptyFunctionBody
+
+## Create an enum access expression
+term createEnumAccessExpr = λenumName, valueName. cppPostfixExpressionToCppExpression
+    PostfixExpression{
+      memberAccess = MemberAccessOperation{
+        object = PostfixExpression{
+          primary = PrimaryExpression{
+            identifier = enumName}},
+        member = valueName}}
+
+## Create a function call expression
+term createFunctionCallExpr = λfuncName, args. cppPostfixExpressionToCppExpression
+    PostfixExpression{
+      functionCall = FunctionCallOperation{
+        function = PostfixExpression{
+          primary = PrimaryExpression{
+            identifier = funcName}},
+        arguments = args}}
+
+## Create a header file with pragma once
+term createHeaderFile = λincludes, decls. Program{
+    preprocessorDirectives = [PreprocessorDirective{pragma = PragmaDirective{content = "once"}}],
+    includes = includes,
+    declarations = decls}
+
+## Create an identifier expression
+term createIdentifierExpr = λname. cppPrimaryExpressionToCppExpression PrimaryExpression{identifier = name}
+
+## Create a lambda expression
+term createLambdaExpr = λparams, body. cppPostfixExpressionToCppExpression
+    PostfixExpression{
+      primary = PrimaryExpression{
+        lambda = LambdaExpression{
+          captures = CaptureList{
+            captures = []},
+          parameters = params,
+          body = CompoundStatement{[Statement{expression = body}]}}}}
+
+## Create a boolean literal expression
+term createLiteralBoolExpr = λval. cppPrimaryExpressionToCppExpression
+    PrimaryExpression{literal = Literal{boolean = wrap(BooleanLiteral){val}}}
+
+## Create an integer literal expression
+term createLiteralIntExpr = λval. cppPrimaryExpressionToCppExpression
+    PrimaryExpression{literal = Literal{integer = IntegerLiteral{decimal = val}}}
+
+## Create a string literal expression
+term createLiteralStringExpr = λval. cppPrimaryExpressionToCppExpression
+    PrimaryExpression{literal = Literal{string = wrap(StringLiteral){val}}}
+
+## Create a member access expression
+term createMemberAccessExpr = λobjExpr, member. cppPostfixExpressionToCppExpression
+    PostfixExpression{
+      memberAccess = MemberAccessOperation{
+        object = extractPostfixExpression objExpr,
+        member = member}}
+
+## Create a qualified type with a qualifier
+term createQualifiedType = λbaseType, qualifier. TypeExpression{
+    qualified = QualifiedType{
+      baseType = baseType,
+      qualifier = qualifier}}
+
+## Create a reference type
+term createReferenceType = λbaseType. createQualifiedType baseType TypeQualifier{lvalueRef}
+
+## Create a return statement with a value
+term createReturnStmt = λexpr. Statement{jump = JumpStatement{returnValue = expr}}
+
+## Create a void return statement
+term createReturnVoidStmt = Statement{jump = JumpStatement{returnVoid}}
+
+## Create a template type
+term createTemplateType = λname, args. TypeExpression{
+    template = TemplateType{
+      name = name,
+      arguments = `map`
+          (λa. TemplateArgument{
+              type = a})
+          args}}
+
+## Create a *this expression
+term createThisExpr =
+  cppPostfixExpressionToCppExpression PostfixExpression{primary = PrimaryExpression{identifier = "*this"}}
+
+## Create a throw statement
+term createThrowStmt = λexceptionType, arg. Statement{
+    jump = JumpStatement{
+      throw = createFunctionCallExpr
+          exceptionType
+          [arg]}}
+
+## Create a typeid(...).name() call expression
+term createTypeIdNameCall =
+  cppPostfixExpressionToCppExpression
+    PostfixExpression{
+      functionCall = FunctionCallOperation{
+        function = PostfixExpression{
+          memberAccess = MemberAccessOperation{
+            object = PostfixExpression{
+              functionCall = FunctionCallOperation{
+                function = PostfixExpression{
+                  primary = PrimaryExpression{
+                    identifier = "typeid"}},
+                arguments = [cppPrimaryExpressionToCppExpression PrimaryExpression{parenthesized = createThisExpr}]}},
+            member = "name"}},
+        arguments = []}}
+
+## Create a type name expression
+term createTypeNameExpr = λtypeName. cppPostfixExpressionToCppExpression
+    PostfixExpression{primary = PrimaryExpression{identifier = typeName}}
+
+## Create a variant expression
+term createVariantExpr =
+  cppPostfixExpressionToCppExpression PostfixExpression{primary = PrimaryExpression{identifier = "variant"}}
+
+## An empty function body
+term emptyFunctionBody = FunctionBody{compound = CompoundStatement{[]}}
+
+## Extract the PostfixExpression from a fully-wrapped Expression
+term extractPostfixExpression = λexpr. case Expression expr {
+    assignment a = case AssignmentExpression a {
+        conditional c = case ConditionalExpression c {
+            logicalOr lo = case LogicalOrExpression lo {
+                logicalAnd la = case LogicalAndExpression la {
+                    inclusiveOr io = case InclusiveOrExpression io {
+                        exclusiveOr xo = case ExclusiveOrExpression xo {
+                            and ae = case AndExpression ae {
+                                equality eq = case EqualityExpression eq {
+                                    relational re = case RelationalExpression re {
+                                        shift sh = case ShiftExpression sh {
+                                            additive ad = case AdditiveExpression ad {
+                                                multiplicative mu = case MultiplicativeExpression mu {
+                                                    unary ue = case UnaryExpression ue {
+                                                        postfix pf = pf,
+                                                        _ = PostfixExpression{
+                                                          primary = PrimaryExpression{
+                                                            identifier = "error"}}},
+                                                    _ = PostfixExpression{
+                                                      primary = PrimaryExpression{
+                                                        identifier = "error"}}},
+                                                _ = PostfixExpression{
+                                                  primary = PrimaryExpression{
+                                                    identifier = "error"}}},
+                                            _ = PostfixExpression{
+                                              primary = PrimaryExpression{
+                                                identifier = "error"}}},
+                                        _ = PostfixExpression{
+                                          primary = PrimaryExpression{
+                                            identifier = "error"}}},
+                                    _ = PostfixExpression{
+                                      primary = PrimaryExpression{
+                                        identifier = "error"}}},
+                                _ = PostfixExpression{
+                                  primary = PrimaryExpression{
+                                    identifier = "error"}}},
+                            _ = PostfixExpression{
+                              primary = PrimaryExpression{
+                                identifier = "error"}}},
+                        _ = PostfixExpression{
+                          primary = PrimaryExpression{
+                            identifier = "error"}}},
+                    _ = PostfixExpression{
+                      primary = PrimaryExpression{
+                        identifier = "error"}}},
+                _ = PostfixExpression{
+                  primary = PrimaryExpression{
+                    identifier = "error"}}},
+            _ = PostfixExpression{
+              primary = PrimaryExpression{
+                identifier = "error"}}},
+        _ = PostfixExpression{
+          primary = PrimaryExpression{
+            identifier = "error"}}},
+    _ = PostfixExpression{primary = PrimaryExpression{identifier = "error"}}}
+
+## Protected access specifier member specification
+term memberSpecificationProtected = MemberSpecification{accessLabel = AccessSpecifier{protected}}
+
+## Public access specifier member specification
+term memberSpecificationPublic = MemberSpecification{accessLabel = AccessSpecifier{public}}
+
+## Create a string expression
+term stringExpression = λs. cppPrimaryExpressionToCppExpression
+    PrimaryExpression{literal = Literal{string = wrap(StringLiteral){s}}}
+
+## Add const qualifier to a type
+term toConstType = λbaseType. TypeExpression{
+    qualified = QualifiedType{
+      baseType = baseType,
+      qualifier = TypeQualifier{const}}}
+
+## Create an unnamed parameter
+term unnamedParameter = λname, typ. Parameter{type = typ, name = name, unnamed = true}

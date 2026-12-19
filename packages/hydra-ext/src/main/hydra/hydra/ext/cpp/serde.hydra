@@ -1,0 +1,803 @@
+# hydra-syntax: 2
+## Serialization functions for converting C++ AST to abstract expressions
+module hydra.ext.cpp.serde
+
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.strings as strings
+import hydra.core.serialization
+import hydra.ext.cpp.syntax
+
+## Convert an access specifier to an expression
+term accessSpecifierToExpr = λa. case AccessSpecifier a {
+    public _ = cst "public",
+    protected _ = cst "protected",
+    private _ = cst "private",
+    none _ = cst ""}
+
+## Convert an add operation to an expression
+term addOperationToExpr = λop.
+  let `left` := AddOperation/left op, `right` := AddOperation/right op
+  in spaceSep
+    [additiveExpressionToExpr `left`, cst "+", multiplicativeExpressionToExpr `right`]
+
+## Convert an additive expression to an expression
+term additiveExpressionToExpr = λe. case AdditiveExpression e {
+    multiplicative m = multiplicativeExpressionToExpr m,
+    add a = addOperationToExpr a,
+    subtract s = subtractOperationToExpr s}
+
+## Convert an and expression to an expression
+term andExpressionToExpr = λe. case AndExpression e {
+    equality eq = equalityExpressionToExpr eq,
+    bitwiseAnd a = bitwiseAndOperationToExpr a}
+
+## Convert an assignment expression to an expression
+term assignmentExpressionToExpr = λa. case AssignmentExpression a {
+    conditional c = conditionalExpressionToExpr c,
+    assignment e = explicitAssignmentToExpr e}
+
+## Convert an assignment operator to an expression
+term assignmentOperatorToExpr = λop. case AssignmentOperator op {
+    assign _ = cst "=",
+    plusAssign _ = cst "+=",
+    minusAssign _ = cst "-=",
+    multiplyAssign _ = cst "*=",
+    divideAssign _ = cst "/=",
+    moduloAssign _ = cst "%=",
+    leftShiftAssign _ = cst "<<=",
+    rightShiftAssign _ = cst ">>=",
+    bitwiseAndAssign _ = cst "&=",
+    bitwiseXorAssign _ = cst "^=",
+    bitwiseOrAssign _ = cst "|="}
+
+## Convert a base specifier to an expression
+term baseSpecifierToExpr = λbs.
+  let access := BaseSpecifier/access bs, name := BaseSpecifier/name bs
+  in spaceSep [accessSpecifierToExpr access, cst name]
+
+## Convert a basic type to an expression
+term basicTypeToExpr = λt. case BasicType t {
+    void _ = cst "void",
+    bool _ = cst "bool",
+    char _ = cst "char",
+    int _ = cst "int",
+    float _ = cst "float",
+    double _ = cst "double",
+    string _ = cst "std::string",
+    auto _ = cst "auto",
+    named name = cst name}
+
+## Convert a bitwise and operation to an expression
+term bitwiseAndOperationToExpr = λop.
+  let `left` := BitwiseAndOperation/left op, `right` := BitwiseAndOperation/right op
+  in spaceSep [andExpressionToExpr `left`, cst "&", equalityExpressionToExpr `right`]
+
+## Convert a bitwise or operation to an expression
+term bitwiseOrOperationToExpr = λop.
+  let `left` := BitwiseOrOperation/left op, `right` := BitwiseOrOperation/right op
+  in spaceSep
+    [inclusiveOrExpressionToExpr `left`, cst "|", exclusiveOrExpressionToExpr `right`]
+
+## Convert a bitwise xor operation to an expression
+term bitwiseXorOperationToExpr = λop.
+  let `left` := BitwiseXorOperation/left op, `right` := BitwiseXorOperation/right op
+  in spaceSep
+    [exclusiveOrExpressionToExpr `left`, cst "^", andExpressionToExpr `right`]
+
+## Convert a boolean literal to an expression
+term booleanLiteralToExpr = λbl. ifElse (BooleanLiteral/ bl) (cst "true") (cst "false")
+
+## Convert a capture list to an expression
+term captureListToExpr = λcl. case CaptureList cl {
+    captureByValue _ = cst "[=]",
+    captures cs = bracketList inlineStyle (lists.map captureToExpr cs)}
+
+## Convert a capture to an expression
+term captureToExpr = λcap.
+  let name := Capture/name cap, byRef := Capture/byReference cap
+  in ifElse byRef (cst (strings.concat2 "&" name)) (cst name)
+
+## Convert a case statement to an expression
+term caseStatementToExpr = λstmt. case CaseStatement stmt {
+    case cv = caseValueToExpr cv,
+    default s = spaceSep [cst "default:", statementToExpr s]}
+
+## Convert a case value to an expression
+term caseValueToExpr = λcv.
+  let value := CaseValue/value cv, statement := CaseValue/statement cv
+  in spaceSep [cst "case", noSep [expressionToExpr value, cst ":"], statementToExpr statement]
+
+## Convert a class body to an expression
+term classBodyToExpr = λcommas, cb. curlyBlock
+    fullBlockStyle
+    (doubleNewlineSep (lists.map (memberSpecificationToExpr commas) (ClassBody/ cb)))
+
+## Convert a class declaration to an expression
+term classDeclarationToExpr = λcd.
+  let spec := ClassDeclaration/specifier cd, mbody := ClassDeclaration/body cd, key := ClassSpecifier/key spec, isEnum := or (equal key ClassKey{enum}) (equal key ClassKey{enumClass})
+  in withSemi
+    (spaceSep
+      (optionals.givens
+        [given (classSpecifierToExpr spec), optionals.map (λbody. classBodyToExpr isEnum body) mbody]))
+
+## Convert a class key to an expression
+term classKeyToExpr = λk. case ClassKey k {
+    class _ = cst "class",
+    enum _ = cst "enum",
+    enumClass _ = cst "enum class",
+    struct _ = cst "struct"}
+
+## Convert a class specifier to an expression
+term classSpecifierToExpr = λcs.
+  let key := ClassSpecifier/key cs, name := ClassSpecifier/name cs, inheritance := ClassSpecifier/inheritance cs
+  in spaceSep
+    (lists.concat
+      [
+        [classKeyToExpr key, cst name],
+        ifElse (lists.isEmpty inheritance) [] [cst ":", commaSep inlineStyle (lists.map baseSpecifierToExpr inheritance)]])
+
+## Convert a comma expression to an expression
+term commaExpressionToExpr = λce.
+  let `left` := CommaExpression/left ce, `right` := CommaExpression/right ce
+  in spaceSep [expressionToExpr `left`, cst ",", assignmentExpressionToExpr `right`]
+
+## Convert a comment to an expression
+term commentToExpr = λc.
+  let text := Comment/text c, isMultiline := Comment/isMultiline c
+  in cst (toCppComments text isMultiline)
+
+## Convert a compound statement to an expression
+term compoundStatementToExpr = λcs. curlyBracesList
+    (given "")
+    fullBlockStyle
+    (lists.map statementToExpr (CompoundStatement/ cs))
+
+## Convert a conditional expression to an expression
+term conditionalExpressionToExpr = λc. case ConditionalExpression c {
+    logicalOr l = logicalOrExpressionToExpr l,
+    ternary t = ternaryExpressionToExpr t}
+
+## Convert a constructor declaration to an expression
+term constructorDeclarationToExpr = λcd.
+  let name := ConstructorDeclaration/name cd, params := ConstructorDeclaration/parameters cd, inits := ConstructorDeclaration/initializers cd, body := ConstructorDeclaration/body cd
+  in spaceSep
+    (optionals.givens
+      [
+        given (noSep [cst name, parenListAdaptive (lists.map parameterToExpr params)]),
+        ifElse
+          (lists.isEmpty inits)
+          none
+          (given (spaceSep [cst ":", commaSep inlineStyle (lists.map memInitializerToExpr inits)])),
+        given (functionBodyToExpr body)])
+
+## Convert a declaration to an expression
+term declarationToExpr = λd. case Declaration d {
+    preprocessor p = preprocessorDirectiveToExpr p,
+    class c = classDeclarationToExpr c,
+    function f = functionDeclarationToExpr f,
+    variable v = variableDeclarationToExpr false v,
+    typedef t = typedefDeclarationToExpr t,
+    namespace n = namespaceDeclarationToExpr n,
+    template t = templateDeclarationToExpr t}
+
+## Convert a define directive to an expression
+term defineDirectiveToExpr = λdd.
+  let name := DefineDirective/name dd, params := DefineDirective/parameters dd, replacement := DefineDirective/replacement dd
+  in spaceSep
+    (lists.concat
+      [
+        [cst "#define", cst name],
+        optionals.match params [] (λps. [parenListAdaptive (lists.map (λp. cst p) ps)]),
+        optionals.match replacement [] (λr. [cst r])])
+
+## Convert a destructor declaration to an expression
+term destructorDeclarationToExpr = λdd.
+  let prefixSpecs := DestructorDeclaration/prefixSpecifiers dd, name := DestructorDeclaration/name dd, suffixSpecs := DestructorDeclaration/suffixSpecifiers dd, body := DestructorDeclaration/body dd
+  in spaceSep
+    (lists.concat
+      [
+        lists.map functionSpecifierPrefixToExpr prefixSpecs,
+        [noSep [cst (strings.concat2 "~" name), parens (cst "")]],
+        lists.map functionSpecifierSuffixToExpr suffixSpecs,
+        [functionBodyToExpr body]])
+
+## Convert a divide operation to an expression
+term divideOperationToExpr = λop.
+  let `left` := DivideOperation/left op, `right` := DivideOperation/right op
+  in spaceSep
+    [multiplicativeExpressionToExpr `left`, cst "/", unaryExpressionToExpr `right`]
+
+## Convert a do statement to an expression
+term doStatementToExpr = λds.
+  let body := DoStatement/body ds, cond := DoStatement/condition ds
+  in newlineSep
+    [cst "do", statementToExpr body, withSemi (spaceSep [cst "while", parens (expressionToExpr cond)])]
+
+## Convert an elif directive to an expression
+term elifDirectiveToExpr = λed. spaceSep [cst "#elif", cst (ElifDirective/condition ed)]
+
+## Convert an else directive to an expression
+term elseDirectiveToExpr = λed. cst "#else"
+
+## Convert an endif directive to an expression
+term endifDirectiveToExpr = λed. cst "#endif"
+
+## Convert an equal operation to an expression
+term equalOperationToExpr = λop.
+  let `left` := EqualOperation/left op, `right` := EqualOperation/right op
+  in spaceSep
+    [equalityExpressionToExpr `left`, cst "==", relationalExpressionToExpr `right`]
+
+## Convert an equality expression to an expression
+term equalityExpressionToExpr = λe. case EqualityExpression e {
+    relational r = relationalExpressionToExpr r,
+    equal eq = equalOperationToExpr eq,
+    notEqual ne = notEqualOperationToExpr ne}
+
+## Convert an error directive to an expression
+term errorDirectiveToExpr = λed. spaceSep [cst "#error", cst (ErrorDirective/message ed)]
+
+## Convert an exclusive or expression to an expression
+term exclusiveOrExpressionToExpr = λe. case ExclusiveOrExpression e {and a = andExpressionToExpr a, bitwiseXor x = bitwiseXorOperationToExpr x}
+
+## Convert an explicit assignment to an expression
+term explicitAssignmentToExpr = λea.
+  let `left` := ExplicitAssignment/left ea, op := ExplicitAssignment/op ea, `right` := ExplicitAssignment/right ea
+  in spaceSep
+    [logicalOrExpressionToExpr `left`, assignmentOperatorToExpr op, assignmentExpressionToExpr `right`]
+
+## Convert an expression to an expression
+term expressionToExpr = λe. case Expression e {assignment a = assignmentExpressionToExpr a, comma c = commaExpressionToExpr c}
+
+## Convert a for-init to an expression
+term forInitToExpr = λi. case ForInit i {
+    expression e = expressionToExpr e,
+    declaration d = variableDeclarationToExpr false d,
+    empty _ = cst ""}
+
+## Convert a for statement to an expression
+term forStatementToExpr = λfs.
+  let init := ForStatement/init fs, cond := ForStatement/condition fs, inc := ForStatement/increment fs, body := ForStatement/body fs
+  in newlineSep
+    [
+      spaceSep [cst "for", parens (noSep [forInitToExpr init, cst ";", expressionToExpr cond, cst ";", expressionToExpr inc])],
+      statementToExpr body]
+
+## Convert a function application to an expression
+term functionApplicationToExpr = λfa.
+  let func := FunctionApplication/function fa, args := FunctionApplication/arguments fa
+  in spaceSep
+    [functionIdentifierToExpr func, parenListAdaptive (lists.map expressionToExpr args)]
+
+## Convert a function body to an expression
+term functionBodyToExpr = λb. case FunctionBody b {
+    compound c = compoundStatementToExpr c,
+    declaration _ = cst ";",
+    pure _ = withSemi (cst "= 0"),
+    default _ = withSemi (cst "= default")}
+
+## Convert a function call operation to an expression
+term functionCallOperationToExpr = λfco.
+  let func := FunctionCallOperation/function fco, args := FunctionCallOperation/arguments fco
+  in noSep
+    [postfixExpressionToExpr func, parenListAdaptive (lists.map expressionToExpr args)]
+
+## Convert a function declaration to an expression
+term functionDeclarationToExpr = λfd.
+  let prefixSpecs := FunctionDeclaration/prefixSpecifiers fd, retType := FunctionDeclaration/returnType fd, name := FunctionDeclaration/name fd, params := FunctionDeclaration/parameters fd, suffixSpecs := FunctionDeclaration/suffixSpecifiers fd, body := FunctionDeclaration/body fd
+  in spaceSep
+    (lists.concat
+      [
+        lists.map functionSpecifierPrefixToExpr prefixSpecs,
+        [typeExpressionToExpr retType, noSep [cst name, parenListAdaptive (lists.map parameterToExpr params)]],
+        lists.map functionSpecifierSuffixToExpr suffixSpecs,
+        [functionBodyToExpr body]])
+
+## Convert a function identifier to an expression
+term functionIdentifierToExpr = λf. case FunctionIdentifier f {simple name = cst name, qualified q = qualifiedIdentifierToExpr q}
+
+## Convert a function specifier prefix to an expression
+term functionSpecifierPrefixToExpr = λs. case FunctionSpecifierPrefix s {
+    inline _ = cst "inline",
+    virtual _ = cst "virtual",
+    static _ = cst "static",
+    explicit _ = cst "explicit"}
+
+## Convert a function specifier suffix to an expression
+term functionSpecifierSuffixToExpr = λs. case FunctionSpecifierSuffix s {
+    const _ = cst "const",
+    noexcept _ = cst "noexcept",
+    override _ = cst "override",
+    final _ = cst "final"}
+
+## Convert a function type to an expression
+term functionTypeToExpr = λft.
+  let retType := FunctionType/returnType ft, params := FunctionType/parameters ft
+  in spaceSep
+    [typeExpressionToExpr retType, parenListAdaptive (lists.map parameterToExpr params)]
+
+## Convert a greater-than-or-equal operation to an expression
+term greaterEqualOperationToExpr = λop.
+  let `left` := GreaterEqualOperation/left op, `right` := GreaterEqualOperation/right op
+  in spaceSep
+    [relationalExpressionToExpr `left`, cst ">=", shiftExpressionToExpr `right`]
+
+## Convert a greater-than operation to an expression
+term greaterOperationToExpr = λop.
+  let `left` := GreaterOperation/left op, `right` := GreaterOperation/right op
+  in spaceSep [relationalExpressionToExpr `left`, cst ">", shiftExpressionToExpr `right`]
+
+## Convert an if directive to an expression
+term ifDirectiveToExpr = λifd. spaceSep [cst "#if", cst (IfDirective/condition ifd)]
+
+## Convert an ifdef directive to an expression
+term ifdefDirectiveToExpr = λid. spaceSep [cst "#ifdef", cst (IfdefDirective/identifier id)]
+
+## Convert an ifndef directive to an expression
+term ifndefDirectiveToExpr = λind. spaceSep [cst "#ifndef", cst (IfndefDirective/identifier ind)]
+
+## Convert an include directive to an expression
+term includeDirectiveToExpr = λincl.
+  let name := IncludeDirective/name incl, isSystem := IncludeDirective/isSystem incl
+  in ifElse
+    isSystem
+    (cst (strings.concat ["#include <", name, ">"]))
+    (cst (strings.concat ["#include \"", name, "\""]))
+
+## Convert an inclusive or expression to an expression
+term inclusiveOrExpressionToExpr = λe. case InclusiveOrExpression e {
+    exclusiveOr x = exclusiveOrExpressionToExpr x,
+    bitwiseOr o = bitwiseOrOperationToExpr o}
+
+## Convert an integer literal to an expression
+term integerLiteralToExpr = λi. case IntegerLiteral i {
+    decimal n = cst (printBigint n),
+    hexadecimal h = cst (strings.concat2 "0x" h),
+    octal o = cst (strings.concat2 "0" o),
+    binary b = cst (strings.concat2 "0b" b)}
+
+## Convert an iteration statement to an expression
+term iterationStatementToExpr = λi. case IterationStatement i {
+    while w = whileStatementToExpr w,
+    do d = doStatementToExpr d,
+    for f = forStatementToExpr f,
+    rangeFor r = rangeForStatementToExpr r}
+
+## Convert a jump statement to an expression
+term jumpStatementToExpr = λj. case JumpStatement j {
+    break _ = withSemi (cst "break"),
+    continue _ = withSemi (cst "continue"),
+    returnValue e = withSemi (spaceSep [cst "return", expressionToExpr e]),
+    returnVoid _ = withSemi (cst "return"),
+    throw e = withSemi (spaceSep [cst "throw", expressionToExpr e])}
+
+## Convert a labeled statement to an expression
+term labeledStatementToExpr = λls.
+  let label := LabeledStatement/label ls, stmt := LabeledStatement/statement ls
+  in newlineSep [cst (strings.concat2 label ":"), statementToExpr stmt]
+
+## Convert a lambda expression to an expression
+term lambdaExpressionToExpr = λle.
+  let captures := LambdaExpression/captures le, params := LambdaExpression/parameters le, retType := LambdaExpression/returnType le, body := LambdaExpression/body le
+  in spaceSep
+    [
+      captureListToExpr captures,
+      ifElse (lists.isEmpty params) (parens (cst "")) (parenListAdaptive (lists.map parameterToExpr params)),
+      optionals.match retType (cst "") (λt. spaceSep [cst "->", typeExpressionToExpr t]),
+      compoundStatementToExpr body]
+
+## Convert a left shift operation to an expression
+term leftShiftOperationToExpr = λop.
+  let `left` := LeftShiftOperation/left op, `right` := LeftShiftOperation/right op
+  in spaceSep [shiftExpressionToExpr `left`, cst "<<", additiveExpressionToExpr `right`]
+
+## Convert a less-than-or-equal operation to an expression
+term lessEqualOperationToExpr = λop.
+  let `left` := LessEqualOperation/left op, `right` := LessEqualOperation/right op
+  in spaceSep
+    [relationalExpressionToExpr `left`, cst "<=", shiftExpressionToExpr `right`]
+
+## Convert a less-than operation to an expression
+term lessOperationToExpr = λop.
+  let `left` := LessOperation/left op, `right` := LessOperation/right op
+  in spaceSep [relationalExpressionToExpr `left`, cst "<", shiftExpressionToExpr `right`]
+
+## Convert a line directive to an expression
+term lineDirectiveToExpr = λld.
+  let lineNumber := LineDirective/lineNumber ld, filename := LineDirective/filename ld
+  in spaceSep
+    (lists.concat
+      [[cst "#line", cst (printInt32 lineNumber)], optionals.match filename [] (λf. [cst (strings.concat ["\"", f, "\""])])])
+
+## Convert a literal to an expression
+term literalToExpr = λl. case Literal l {
+    integer i = integerLiteralToExpr i,
+    floating f = cst (printFloat64 (FloatingLiteral/ f)),
+    character c = cst (strings.concat ["'", CharacterLiteral/ c, "'"]),
+    string s = cst (strings.concat ["\"", StringLiteral/ s, "\""]),
+    boolean b = booleanLiteralToExpr b,
+    null _ = cst "nullptr"}
+
+## Convert a logical and expression to an expression
+term logicalAndExpressionToExpr = λe. case LogicalAndExpression e {
+    inclusiveOr i = inclusiveOrExpressionToExpr i,
+    logicalAnd a = logicalAndOperationToExpr a}
+
+## Convert a logical and operation to an expression
+term logicalAndOperationToExpr = λop.
+  let `left` := LogicalAndOperation/left op, `right` := LogicalAndOperation/right op
+  in spaceSep
+    [logicalAndExpressionToExpr `left`, cst "&&", inclusiveOrExpressionToExpr `right`]
+
+## Convert a logical or expression to an expression
+term logicalOrExpressionToExpr = λe. case LogicalOrExpression e {
+    logicalAnd l = logicalAndExpressionToExpr l,
+    logicalOr o = logicalOrOperationToExpr o}
+
+## Convert a logical or operation to an expression
+term logicalOrOperationToExpr = λop.
+  let `left` := LogicalOrOperation/left op, `right` := LogicalOrOperation/right op
+  in spaceSep
+    [logicalOrExpressionToExpr `left`, cst "||", logicalAndExpressionToExpr `right`]
+
+## Convert a map entry to an expression
+term mapEntryToExpr = λme.
+  let key := MapEntry/key me, val := MapEntry/value me
+  in spaceSep
+    [curlyBracesList none inlineStyle [expressionToExpr key], cst "->", expressionToExpr val]
+
+## Convert a map to an expression
+term mapToExpr = λm.
+  let keyType := Map/keyType m, valType := Map/valueType m, entries := Map/entries m
+  in spaceSep
+    [
+      cst "std::map<",
+      commaSep inlineStyle [typeExpressionToExpr keyType, typeExpressionToExpr valType],
+      cst ">",
+      curlyBracesList none inlineStyle (lists.map mapEntryToExpr entries)]
+
+## Convert a member initializer to an expression
+term memInitializerToExpr = λmi.
+  let name := MemInitializer/name mi, args := MemInitializer/arguments mi
+  in noSep [cst name, parenListAdaptive (lists.map expressionToExpr args)]
+
+## Convert a member access operation to an expression
+term memberAccessOperationToExpr = λmao.
+  let obj := MemberAccessOperation/object mao, member := MemberAccessOperation/member mao
+  in noSep [postfixExpressionToExpr obj, cst ".", cst member]
+
+## Convert a member declaration to an expression
+term memberDeclarationToExpr = λcommas, m. case MemberDeclaration m {
+    function f = functionDeclarationToExpr f,
+    variable v = variableDeclarationToExpr commas v,
+    constructor c = constructorDeclarationToExpr c,
+    destructor d = destructorDeclarationToExpr d,
+    nestedClass c = classDeclarationToExpr c,
+    template t = templateDeclarationToExpr t}
+
+## Convert a member specification to an expression
+term memberSpecificationToExpr = λcommas, m. case MemberSpecification m {
+    accessLabel a = noSep [accessSpecifierToExpr a, cst ":"],
+    member d = memberDeclarationToExpr commas d}
+
+## Convert a modulo operation to an expression
+term moduloOperationToExpr = λop.
+  let `left` := ModuloOperation/left op, `right` := ModuloOperation/right op
+  in spaceSep
+    [multiplicativeExpressionToExpr `left`, cst "%", unaryExpressionToExpr `right`]
+
+## Convert a multiplicative expression to an expression
+term multiplicativeExpressionToExpr = λe. case MultiplicativeExpression e {
+    unary u = unaryExpressionToExpr u,
+    multiply m = multiplyOperationToExpr m,
+    divide d = divideOperationToExpr d,
+    modulo m = moduloOperationToExpr m}
+
+## Convert a multiply operation to an expression
+term multiplyOperationToExpr = λop.
+  let `left` := MultiplyOperation/left op, `right` := MultiplyOperation/right op
+  in spaceSep
+    [multiplicativeExpressionToExpr `left`, cst "*", unaryExpressionToExpr `right`]
+
+## Convert a namespace declaration to an expression
+term namespaceDeclarationToExpr = λnd.
+  let name := NamespaceDeclaration/name nd, decls := NamespaceDeclaration/declarations nd
+  in spaceSep
+    [
+      cst (strings.concat2 "namespace " name),
+      curlyBlock fullBlockStyle (doubleNewlineSep (lists.map declarationToExpr decls))]
+
+## Convert a not-equal operation to an expression
+term notEqualOperationToExpr = λop.
+  let `left` := NotEqualOperation/left op, `right` := NotEqualOperation/right op
+  in spaceSep
+    [equalityExpressionToExpr `left`, cst "!=", relationalExpressionToExpr `right`]
+
+## Convert an optional to an expression
+term optionalToExpr = λopt.
+  let valType := Optional/valueType opt, val := Optional/value opt
+  in spaceSep
+    [
+      cst "std::optional<",
+      typeExpressionToExpr valType,
+      cst ">",
+      optionals.match val (cst "{}") (λv. curlyBracesList none inlineStyle [expressionToExpr v])]
+
+## Convert overloaded lambdas to an expression
+term overloadedLambdasToExpr = λol. spaceSep
+    [cst "overloaded", curlyBlock fullBlockStyle (newlineSep (lists.map lambdaExpressionToExpr (OverloadedLambdas/ ol)))]
+
+## Convert a parameter to an expression
+term parameterToExpr = λp.
+  let typ := Parameter/type p, name := Parameter/name p, unnamed := Parameter/unnamed p, defaultVal := Parameter/defaultValue p, nameExpr := cst (ifElse unnamed (strings.concat ["/*", name, "*/"]) name)
+  in spaceSep
+    (lists.concat
+      [[typeExpressionToExpr typ, nameExpr], optionals.match defaultVal [] (λexpr. [cst "=", expressionToExpr expr])])
+
+## Convert a pattern match to an expression
+term patternMatchToExpr = λpm.
+  let visitor := PatternMatch/visitor pm, variant := PatternMatch/variant pm
+  in spaceSep
+    [cst "std::visit", parenListAdaptive [visitorToExpr visitor, expressionToExpr variant]]
+
+## Convert a pointer member access operation to an expression
+term pointerMemberAccessOperationToExpr = λpmao.
+  let ptr := PointerMemberAccessOperation/pointer pmao, member := PointerMemberAccessOperation/member pmao
+  in noSep [postfixExpressionToExpr ptr, cst "->", cst member]
+
+## Convert a postfix expression to an expression
+term postfixExpressionToExpr = λe. case PostfixExpression e {
+    primary p = primaryExpressionToExpr p,
+    subscript s = subscriptOperationToExpr s,
+    functionCall f = functionCallOperationToExpr f,
+    templateFunctionCall t = templateFunctionCallOperationToExpr t,
+    memberAccess m = memberAccessOperationToExpr m,
+    pointerMemberAccess p = pointerMemberAccessOperationToExpr p,
+    postIncrement p = noSep [postfixExpressionToExpr p, cst "++"],
+    postDecrement p = noSep [postfixExpressionToExpr p, cst "--"]}
+
+## Convert a pragma directive to an expression
+term pragmaDirectiveToExpr = λpd. cst (strings.concat2 "#pragma " (PragmaDirective/content pd))
+
+## Convert a preprocessor directive to an expression
+term preprocessorDirectiveToExpr = λd. case PreprocessorDirective d {
+    include i = includeDirectiveToExpr i,
+    pragma p = pragmaDirectiveToExpr p,
+    define d = defineDirectiveToExpr d,
+    undef u = undefDirectiveToExpr u,
+    ifdef i = ifdefDirectiveToExpr i,
+    ifndef i = ifndefDirectiveToExpr i,
+    if i = ifDirectiveToExpr i,
+    elif e = elifDirectiveToExpr e,
+    else e = elseDirectiveToExpr e,
+    endif e = endifDirectiveToExpr e,
+    line l = lineDirectiveToExpr l,
+    error e = errorDirectiveToExpr e,
+    warning w = warningDirectiveToExpr w}
+
+## Convert a primary expression to an expression
+term primaryExpressionToExpr = λe. case PrimaryExpression e {
+    identifier id = cst id,
+    literal l = literalToExpr l,
+    parenthesized p = parens (expressionToExpr p),
+    lambda l = lambdaExpressionToExpr l}
+
+## Convert a program to an expression
+term programToExpr = λprog.
+  let preps := Program/preprocessorDirectives prog, includes := Program/includes prog, decls := Program/declarations prog, separate := λsep, defs. ifElse (lists.isEmpty defs) none (given (sep defs))
+  in doubleNewlineSep
+    (optionals.givens
+      [
+        separate newlineSep (lists.map preprocessorDirectiveToExpr preps),
+        separate newlineSep (lists.map includeDirectiveToExpr includes),
+        separate doubleNewlineSep (lists.map declarationToExpr decls)])
+
+## Convert a qualified identifier to an expression
+term qualifiedIdentifierToExpr = λqi.
+  let ns := QualifiedIdentifier/namespace qi, name := QualifiedIdentifier/name qi
+  in cst (strings.concat [ns, "::", name])
+
+## Convert a qualified type to an expression
+term qualifiedTypeToExpr = λqt.
+  let baseType := QualifiedType/baseType qt, qualifier := QualifiedType/qualifier qt
+  in case TypeQualifier qualifier {
+    const _ = spaceSep [cst "const", typeExpressionToExpr baseType],
+    lvalueRef _ = noSep [typeExpressionToExpr baseType, cst "&"],
+    rvalueRef _ = noSep [typeExpressionToExpr baseType, cst "&&"],
+    pointer _ = noSep [typeExpressionToExpr baseType, cst "*"]}
+
+## Convert a range-for statement to an expression
+term rangeForStatementToExpr = λrfs.
+  let typ := RangeForStatement/type rfs, var := RangeForStatement/variable rfs, range := RangeForStatement/range rfs, body := RangeForStatement/body rfs
+  in newlineSep
+    [
+      spaceSep [cst "for", parens (spaceSep [typeExpressionToExpr typ, cst var, cst ":", expressionToExpr range])],
+      statementToExpr body]
+
+## Convert a relational expression to an expression
+term relationalExpressionToExpr = λe. case RelationalExpression e {
+    shift s = shiftExpressionToExpr s,
+    less l = lessOperationToExpr l,
+    greater g = greaterOperationToExpr g,
+    lessEqual le = lessEqualOperationToExpr le,
+    greaterEqual ge = greaterEqualOperationToExpr ge}
+
+## Convert a right shift operation to an expression
+term rightShiftOperationToExpr = λop.
+  let `left` := RightShiftOperation/left op, `right` := RightShiftOperation/right op
+  in spaceSep
+    [shiftExpressionToExpr `left`, cst ">>", additiveExpressionToExpr `right`]
+
+## Convert a selection statement to an expression
+term selectionStatementToExpr = λss.
+  let cond := SelectionStatement/condition ss, thenBranch := SelectionStatement/thenBranch ss, elseBranch := SelectionStatement/elseBranch ss
+  in newlineSep
+    [
+      spaceSep [cst "if", parens (expressionToExpr cond)],
+      statementToExpr thenBranch,
+      optionals.match elseBranch (cst "") (λstmt. newlineSep [cst "else", statementToExpr stmt])]
+
+## Convert a set to an expression
+term setToExpr = λs.
+  let elemType := Set/elementType s, elems := Set/elements s
+  in spaceSep
+    [
+      cst "std::set<",
+      typeExpressionToExpr elemType,
+      cst ">",
+      curlyBracesList none inlineStyle (lists.map expressionToExpr elems)]
+
+## Convert a shift expression to an expression
+term shiftExpressionToExpr = λe. case ShiftExpression e {
+    additive a = additiveExpressionToExpr a,
+    leftShift ls = leftShiftOperationToExpr ls,
+    rightShift rs = rightShiftOperationToExpr rs}
+
+## Convert a sizeof expression to an expression
+term sizeofExpressionToExpr = λse. spaceSep [cst "sizeof", parens (typeExpressionToExpr (SizeofExpression/ se))]
+
+## Convert a statement to an expression
+term statementToExpr = λs. case Statement s {
+    labeled l = labeledStatementToExpr l,
+    compound c = compoundStatementToExpr c,
+    selection s = selectionStatementToExpr s,
+    switch s = switchStatementToExpr s,
+    iteration i = iterationStatementToExpr i,
+    jump j = jumpStatementToExpr j,
+    declaration v = withSemi (variableDeclarationToExpr false v),
+    expression e = withSemi (expressionToExpr e)}
+
+## Convert a subscript operation to an expression
+term subscriptOperationToExpr = λso.
+  let array := SubscriptOperation/array so, index := SubscriptOperation/index so
+  in noSep [postfixExpressionToExpr array, cst "[", expressionToExpr index, cst "]"]
+
+## Convert a subtract operation to an expression
+term subtractOperationToExpr = λop.
+  let `left` := SubtractOperation/left op, `right` := SubtractOperation/right op
+  in spaceSep
+    [additiveExpressionToExpr `left`, cst "-", multiplicativeExpressionToExpr `right`]
+
+## Convert a switch statement to an expression
+term switchStatementToExpr = λss.
+  let value := SwitchStatement/value ss, match := SwitchStatement/cases ss
+  in spaceSep
+    [
+      cst "switch",
+      parens (expressionToExpr value),
+      curlyBlock fullBlockStyle (newlineSep (lists.map caseStatementToExpr match))]
+
+## Convert a template argument to an expression
+term templateArgumentToExpr = λa. case TemplateArgument a {type t = typeExpressionToExpr t, value e = expressionToExpr e}
+
+## Convert a template declaration to an expression
+term templateDeclarationToExpr = λtd.
+  let inline := TemplateDeclaration/inline td, params := TemplateDeclaration/parameters td, declaration := TemplateDeclaration/declaration td, sep := ifElse inline spaceSep newlineSep
+  in sep
+    [noSep [cst "template", angleBracesList inlineStyle (lists.map (λp. cst p) params)], declarationToExpr declaration]
+
+## Convert a template function call operation to an expression
+term templateFunctionCallOperationToExpr = λtfco.
+  let func := TemplateFunctionCallOperation/function tfco, templateArgs := TemplateFunctionCallOperation/templateArguments
+      tfco, args := TemplateFunctionCallOperation/arguments tfco
+  in noSep
+    [
+      postfixExpressionToExpr func,
+      angleBracesList inlineStyle (lists.map templateArgumentToExpr templateArgs),
+      parenListAdaptive (lists.map expressionToExpr args)]
+
+## Convert a template type to an expression
+term templateTypeToExpr = λtt.
+  let name := TemplateType/name tt, args := TemplateType/arguments tt
+  in noSep [cst name, angleBracesList inlineStyle (lists.map templateArgumentToExpr args)]
+
+## Convert a ternary expression to an expression
+term ternaryExpressionToExpr = λte.
+  let cond := TernaryExpression/condition te, trueExpr := TernaryExpression/trueExpr te, falseExpr := TernaryExpression/falseExpr te
+  in spaceSep
+    [logicalOrExpressionToExpr cond, cst "?", expressionToExpr trueExpr, cst ":", conditionalExpressionToExpr falseExpr]
+
+## Convert a string to a C++ comment. Empty single-line comments emit `//` (no trailing space).
+term toCppComments = λs, isMultiline. ifElse
+    isMultiline
+    (strings.concat ["/* ", s, " */"])
+    (ifElse (equal s "") "//" (strings.concat2 "// " s))
+
+## Convert a type expression to an expression
+term typeExpressionToExpr = λt. case TypeExpression t {
+    basic b = basicTypeToExpr b,
+    qualified q = qualifiedTypeToExpr q,
+    template t = templateTypeToExpr t,
+    function f = functionTypeToExpr f,
+    auto _ = cst "auto"}
+
+## Convert a typedef declaration to an expression
+term typedefDeclarationToExpr = λtd.
+  let name := TypedefDeclaration/name td, typ := TypedefDeclaration/type td, isUsing := TypedefDeclaration/isUsing td
+  in ifElse
+    isUsing
+    (withSemi
+      (spaceSep [cst (strings.concat2 "using " name), cst "=", typeExpressionToExpr typ]))
+    (withSemi (spaceSep [cst "typedef", typeExpressionToExpr typ, cst name]))
+
+## Convert a unary expression to an expression
+term unaryExpressionToExpr = λe. case UnaryExpression e {
+    postfix p = postfixExpressionToExpr p,
+    unaryOp o = unaryOperationToExpr o,
+    sizeof s = sizeofExpressionToExpr s}
+
+## Convert a unary operation to an expression
+term unaryOperationToExpr = λuo.
+  let op := UnaryOperation/operator uo, operand := UnaryOperation/operand uo
+  in spaceSep [unaryOperatorToExpr op, unaryExpressionToExpr operand]
+
+## Convert a unary operator to an expression
+term unaryOperatorToExpr = λop. case UnaryOperator op {
+    plus _ = cst "+",
+    minus _ = cst "-",
+    logicalNot _ = cst "!",
+    bitwiseNot _ = cst "~",
+    dereference _ = cst "*",
+    addressOf _ = cst "&",
+    preIncrement _ = cst "++",
+    preDecrement _ = cst "--"}
+
+## Convert an undef directive to an expression
+term undefDirectiveToExpr = λud. spaceSep [cst "#undef", cst (UndefDirective/name ud)]
+
+## Convert a variable declaration to an expression
+term variableDeclarationToExpr = λcommas, vd.
+  let typ := VariableDeclaration/type vd, name := VariableDeclaration/name vd, init := VariableDeclaration/initializer vd, isAuto := VariableDeclaration/isAuto vd, terminator := ifElse commas withComma withSemi
+  in terminator
+    (spaceSep
+      (lists.concat
+        [
+          ifElse isAuto [cst "auto"] (optionals.match typ [] (λt. [typeExpressionToExpr t])),
+          [cst name],
+          optionals.match init [] (λexpr. [cst "=", expressionToExpr expr])]))
+
+## Convert a vector to an expression
+term vectorToExpr = λv.
+  let elemType := Vector/elementType v, elems := Vector/elements v
+  in spaceSep
+    [
+      cst "std::vector<",
+      typeExpressionToExpr elemType,
+      cst ">",
+      curlyBracesList none inlineStyle (lists.map expressionToExpr elems)]
+
+## Convert a visitor to an expression
+term visitorToExpr = λv. case Visitor v {lambda l = lambdaExpressionToExpr l, overloaded o = overloadedLambdasToExpr o}
+
+## Convert a warning directive to an expression
+term warningDirectiveToExpr = λwd. spaceSep [cst "#warning", cst (WarningDirective/message wd)]
+
+## Convert a while statement to an expression
+term whileStatementToExpr = λws.
+  let cond := WhileStatement/condition ws, body := WhileStatement/body ws
+  in newlineSep
+    [spaceSep [cst "while", parens (expressionToExpr cond)], statementToExpr body]

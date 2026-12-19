@@ -1,0 +1,2022 @@
+# hydra-syntax: 2
+## A C# syntax module based on the ANTLR grammar dated 02/07/2024 and available at:
+##   https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/grammar
+module hydra.ext.csharp.syntax
+
+## The body of a property or indexer accessor: a block, an expression, or empty (abstract).
+type AccessorBody = union{
+  block: Block,
+  expression: Expression,
+  empty: unit}
+
+## A single get or set accessor, with optional attributes and an access modifier.
+type AccessorDeclaration = record{
+  attributes: optional Attributes,
+  modifier: optional AccessorModifier,
+  body: AccessorBody}
+
+## The get and/or set accessors of a standard (non-ref-returning) property.
+type AccessorDeclarations = union{
+  get: optional AccessorDeclaration,
+  set: optional AccessorDeclaration}
+
+## An access modifier restricting a get or set accessor beyond the property's own accessibility.
+type AccessorModifier = union{
+  protected: unit,
+  internal: unit,
+  private: unit,
+  protectedInternal: unit,
+  internalProtected: unit,
+  protectedPrivate: unit,
+  privateProtected: unit}
+
+## An event declaration using explicit add/remove accessor syntax.
+type AccessorsEventDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list EventModifier,
+  type: Type,
+  name: MemberName,
+  accessors: EventAccessorDeclarations}
+
+## The add or remove accessor body of an event declaration.
+type AddRemoveAccessorDeclaration = record{
+  attributes: optional Attributes,
+  body: Block}
+
+## A simple multiplicative expression or a binary addition/subtraction expression.
+type AdditiveExpression = union{
+  simple: MultiplicativeExpression,
+  binary: BinaryAdditiveExpression}
+
+## The plus or minus operator used in an additive expression.
+type AdditiveOperator = union{
+  plus: unit,
+  minus: unit}
+
+## A simple equality expression or a binary bitwise-AND expression.
+type AndExpression = union{
+  simple: EqualityExpression,
+  binary: BinaryAndExpression}
+
+## The body of an anonymous function: a null-conditional invocation, expression, ref, or block.
+type AnonymousFunctionBody = union{
+  nullConditionalInvocation: NullConditionalInvocationExpression,
+  expression: Expression,
+  ref: VariableReference,
+  block: Block}
+
+## A ref, out, or in modifier on an explicit anonymous function parameter.
+type AnonymousFunctionParameterModifier = union{
+  ref: unit,
+  out: unit,
+  in: unit}
+
+## The parameter list of a lambda expression, either explicitly or implicitly typed.
+type AnonymousFunctionSignature = union{
+  explicit: list ExplicitAnonymousFunctionParameter,
+  implicit: list Identifier}
+
+## A delegate expression created with the anonymous method syntax (delegate(...) { ... }).
+type AnonymousMethodExpression = record{
+  async: boolean,
+  signature: list ExplicitAnonymousFunctionParameter,
+  body: Block}
+
+## A single argument in an argument list, with an optional name for named arguments.
+type Argument = record{
+  name: optional Identifier,
+  value: ArgumentValue}
+
+## A non-empty, comma-separated list of arguments passed to a member or delegate invocation.
+type ArgumentList = wrap ((list Argument)@{minLength = 1:int32})
+
+## The value portion of an argument: an expression, or a ref/in/out variable reference.
+type ArgumentValue = union{
+  expression: Expression,
+  in: VariableReference,
+  ref: VariableReference,
+  out: VariableReference}
+
+## An expression that creates a new array, in any of its three creation-syntax forms.
+type ArrayCreationExpression = union{
+  nonArrayType: NonArrayTypeArrayCreationExpression,
+  arrayType: ArrayTypeArrayCreationExpression,
+  rankSpecifier: RankSpecifierArrayCreationExpression}
+
+## A brace-delimited list of variable initializers used to populate an array.
+type ArrayInitializer = wrap (list VariableInitializer)
+
+## An array type formed from a non-array element type and one or more rank specifiers.
+type ArrayType = record{
+  type: NonArrayType,
+  rank: list RankSpecifier}
+
+## Array creation using an explicit array type together with an array initializer.
+type ArrayTypeArrayCreationExpression = record{
+  type: ArrayType,
+  initializer: ArrayInitializer}
+
+## An 'as' expression that attempts a type conversion, yielding null on failure.
+type AsTypeExpression = record{
+  expression: RelationalExpression,
+  type: Type}
+
+## An assignment expression: a target, an assignment operator, and a right-hand expression.
+type Assignment = record{
+  left: UnaryExpression,
+  operator: AssignmentOperator,
+  right: Expression}
+
+## A member declarator of the form 'name = expression' in an anonymous object creation.
+type AssignmentMemberDeclarator = record{
+  identifier: Identifier,
+  expression: Expression}
+
+## The simple assignment operator or one of the compound assignment operators.
+type AssignmentOperator = union{
+  simple: boolean,
+  plusEquals: unit,
+  minusEquals: unit,
+  timesEquals: unit,
+  divideEquals: unit,
+  modEquals: unit,
+  andEquals: unit,
+  orEquals: unit,
+  xorEquals: unit,
+  leftShiftEquals: unit,
+  rightShiftEquals: unit}
+
+## A single attribute, consisting of an attribute name and optional constructor/named arguments.
+type Attribute = record{
+  name: AttributeName,
+  arguments: optional AttributeArguments}
+
+## An expression usable as an attribute argument (a compile-time constant expression).
+type AttributeArgumentExpression = wrap NonAssignmentExpression
+
+## The positional and named argument lists supplied to an attribute.
+type AttributeArguments = record{
+  positonal: optional PositionalArgumentList,
+  named: optional NamedArgumentList}
+
+## A non-empty, comma-separated list of attributes within a single attribute section.
+type AttributeList = wrap ((list Attribute)@{minLength = 1:int32})
+
+## The type name referenced by an attribute, resolved against types ending in the suffix Attribute.
+type AttributeName = wrap TypeName
+
+## A bracketed attribute section, with an optional target specifier, attached to a declaration.
+type AttributeSection = record{
+  target: optional AttributeTarget,
+  attributes: AttributeList}
+
+## The target specifier of an attribute section (e.g. assembly, module, return, field).
+type AttributeTarget = union{
+  identifier: Identifier,
+  keyword: Keyword}
+
+## A non-empty sequence of attribute sections attached to a single declaration.
+type Attributes = wrap ((list AttributeSection)@{minLength = 1:int32})
+
+## A 'base' access expression, either invoking a base member or indexing via base[args].
+type BaseAccess = union{
+  identifier: BaseAccessWithIdentifier,
+  arguments: ArgumentList}
+
+## A 'base.member' access, with an optional list of type arguments.
+type BaseAccessWithIdentifier = record{
+  identifier: Identifier,
+  typeArguments: optional TypeArgumentList}
+
+## A binary addition or subtraction expression with a left operand, operator, and right operand.
+type BinaryAdditiveExpression = record{
+  left: AdditiveExpression,
+  operator: AdditiveOperator,
+  right: MultiplicativeExpression}
+
+## A binary bitwise-AND expression (&) over two operand expressions.
+type BinaryAndExpression = record{
+  left: AndExpression,
+  right: EqualityExpression}
+
+## A binary conditional-AND expression (&&) over two operand expressions.
+type BinaryConditionalAndExpression = record{
+  left: ConditionalAndExpression,
+  right: InclusiveOrExpression}
+
+## A binary conditional-OR expression (||) over two operand expressions.
+type BinaryConditionalOrExpression = record{
+  left: ConditionalOrExpression,
+  right: ConditionalAndExpression}
+
+## A binary equality or inequality comparison expression.
+type BinaryEqualityExpression = record{
+  left: EqualityExpression,
+  operator: EqualityOperator,
+  right: RelationalExpression}
+
+## A binary bitwise exclusive-OR expression (^) over two operand expressions.
+type BinaryExclusiveOrExpression = record{
+  left: ExclusiveOrExpression,
+  right: AndExpression}
+
+## A binary bitwise inclusive-OR expression (|) over two operand expressions.
+type BinaryInclusiveOrExpression = record{
+  left: InclusiveOrExpression,
+  right: ExclusiveOrExpression}
+
+## A binary multiplication, division, or remainder expression.
+type BinaryMultiplicativeExpression = record{
+  left: MultiplicativeExpression,
+  operator: MultiplicativeOperator,
+  right: UnaryExpression}
+
+## A binary null-coalescing expression (??) over two operand expressions.
+type BinaryNullCoalescingExpression = record{
+  left: ConditionalOrExpression,
+  right: NullCoalescingExpression}
+
+## The declarator for a user-defined binary operator overload, naming its two parameters.
+type BinaryOperatorDeclarator = record{
+  type: Type,
+  operator: OverloadableBinaryOperator,
+  left: FixedParameter,
+  right: FixedParameter}
+
+## A binary relational comparison expression (<, >, <=, or >=).
+type BinaryRelationalExpression = record{
+  left: RelationalExpression,
+  operator: RelationalOperator,
+  right: ShiftExpression}
+
+## A binary left-shift or right-shift expression.
+type BinaryShiftExpression = record{
+  left: ShiftExpression,
+  operator: ShiftOperator,
+  right: AdditiveExpression}
+
+## A brace-delimited sequence of statements forming a single compound statement.
+type Block = wrap (list Statement)
+
+## A property body given as get/set accessor declarations, with an optional initializer.
+type BlockPropertyBody = record{
+  accessors: AccessorDeclarations,
+  initializer: optional VariableInitializer}
+
+## An expression required to have (or be convertible to) type bool, such as an if condition.
+type BooleanExpression = wrap Expression
+
+## An explicit type-cast expression applied to a unary expression.
+type CastExpression = record{
+  type: Type,
+  expression: UnaryExpression}
+
+## The catch clauses of a try statement: one or more specific clauses, or a single general clause.
+type CatchClauses = union{
+  specific: list SpecificCatchClause,
+  general: Block}
+
+## The base class and/or implemented interfaces listed in a class declaration's base-list.
+type ClassBase = union{
+  class: optional ClassType,
+  interfaces: list InterfaceType}
+
+## The brace-delimited sequence of member declarations that make up a class.
+type ClassBody = wrap (list ClassMemberDeclaration)
+
+## A C# class declaration, including its modifiers, type parameters, base list, and body.
+type ClassDeclaration = record{
+  attributes: list AttributeSection,
+  modifiers: list ClassModifier,
+  partial: boolean,
+  name: Identifier,
+  parameters: optional TypeParameterList,
+  base: optional ClassBase,
+  constraints: list TypeParameterConstraintsClause,
+  body: ClassBody}
+
+## Any member that can appear in a class body: field, method, property, event, and so on.
+type ClassMemberDeclaration = union{
+  constant: ConstantDeclaration,
+  field: FieldDeclaration,
+  method: MethodDeclaration,
+  property: PropertyDeclaration,
+  event: EventDeclaration,
+  indexer: IndexerDeclaration,
+  operator: OperatorDeclaration,
+  constructor: ConstructorDeclaration,
+  finalizer: FinalizerDeclaration,
+  staticConstructor: StaticConstructorDeclaration,
+  type: TypeDeclaration}
+
+## A modifier keyword on a class declaration, such as public, abstract, sealed, or static.
+type ClassModifier = union{
+  new: unit,
+  public: unit,
+  protected: unit,
+  internal: unit,
+  private: unit,
+  abstract: unit,
+  sealed: unit,
+  static: unit,
+  unsafe: unit}
+
+## A reference to a class type: a named type, or the predefined 'object' or 'string' types.
+type ClassType = union{
+  typeName: TypeName,
+  object: unit,
+  string: unit}
+
+## The root of a C# source file: extern aliases, using directives, attributes, and type members.
+type CompilationUnit = record{
+  externs: list ExternAliasDirective,
+  usings: list UsingDirective,
+  attributes: list GlobalAttributeSection,
+  members: list NamespaceMemberDeclaration}
+
+## A simple inclusive-OR expression or a binary conditional-AND (&&) expression.
+type ConditionalAndExpression = union{
+  simple: InclusiveOrExpression,
+  binary: BinaryConditionalAndExpression}
+
+## The ternary conditional expression, in its simple, ref-conditional, or fallthrough forms.
+type ConditionalExpression = union{
+  simple: NullCoalescingExpression,
+  simpleConditional: SimpleConditionalExpression,
+  refConditional: RefConditionalExpression}
+
+## A simple conditional-AND expression or a binary conditional-OR (||) expression.
+type ConditionalOrExpression = union{
+  simple: ConditionalAndExpression,
+  binary: BinaryConditionalOrExpression}
+
+## A 'const' field declaration with its modifiers, type, and one or more declarators.
+type ConstantDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list ConstantModifier,
+  type: Type,
+  declarators: (list ConstantDeclarator)@{minLength = 1:int32}}
+
+## A single 'identifier = expression' pair within a constant declaration.
+type ConstantDeclarator = record{
+  identifier: Identifier,
+  expression: ConstantExpression}
+
+## An expression that is required to be evaluable at compile time.
+type ConstantExpression = wrap Expression
+
+## An access modifier (new, public, protected, internal, or private) on a constant declaration.
+type ConstantModifier = union{
+  new: unit,
+  public: unit,
+  protected: unit,
+  internal: unit,
+  private: unit}
+
+## The body of an instance constructor: a block, expression body, or empty (extern) body.
+type ConstructorBody = union{
+  block: Block,
+  expression: Expression,
+  empty: unit}
+
+## An instance constructor declaration, including its declarator and body.
+type ConstructorDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list ConstructorModifier,
+  declarator: ConstructorDeclarator,
+  body: ConstructorBody}
+
+## A constructor's name, parameter list, and optional base/this initializer.
+type ConstructorDeclarator = record{
+  name: Identifier,
+  parameters: optional FormalParameterList,
+  initializer: optional ConstructorInitializer}
+
+## A ': base(...)' or ': this(...)' initializer invoked before a constructor body runs.
+type ConstructorInitializer = union{
+  base: optional ArgumentList,
+  this: optional ArgumentList}
+
+## An access or extern/unsafe modifier on an instance constructor declaration.
+type ConstructorModifier = union{
+  public: unit,
+  protected: unit,
+  internal: unit,
+  private: unit,
+  extern: unit,
+  unsafe: unit}
+
+## Whether a user-defined conversion operator is implicit or explicit.
+type ConversionKind = union{
+  implicit: unit,
+  explicit: unit}
+
+## The declarator for a user-defined implicit or explicit conversion operator.
+type ConversionOperatorDeclarator = record{
+  kind: ConversionKind,
+  type: Type,
+  parameter: FixedParameter}
+
+## An inline variable declaration used as an expression, such as an out-variable declaration.
+type DeclarationExpression = record{
+  type: LocalVariableType,
+  identifier: Identifier}
+
+## A pattern that tests an expression's type and, on success, binds it to a designation.
+type DeclarationPattern = record{
+  type: Type,
+  designation: Designation}
+
+## A local variable, local constant, or local function declaration statement.
+type DeclarationStatement = union{
+  variable: LocalVariableDeclaration,
+  constant: LocalConstantDeclaration,
+  function: LocalFunctionDeclaration}
+
+## One element of a deconstruction pattern: a nested tuple or a bound identifier.
+type DeconstructionElement = union{
+  tuple: DeconstructionTuple,
+  identifier: Identifier}
+
+## A tuple deconstruction pattern used on the left-hand side of a deconstructing assignment.
+type DeconstructionTuple = wrap ((list DeconstructionElement)@{minLength = 1:int32})
+
+## A 'default(T)' expression, or the type-inferred 'default' literal.
+type DefaultValueExpression = union{
+  explicitlyTyped: Type,
+  defaultLiteral: unit}
+
+## An expression that creates a delegate instance from a method group or lambda.
+type DelegateCreationExpression = record{
+  type: DelegateType,
+  expression: Expression}
+
+## A delegate type declaration, naming its return type, ref kind, and parameter list.
+type DelegateDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list DelegateModifier,
+  returnType: ReturnType,
+  refKind: optional RefKind,
+  refReturnType: optional Type,
+  header: DelegateHeader}
+
+## The name, type parameters, formal parameters, and constraints of a delegate declaration.
+type DelegateHeader = record{
+  name: Identifier,
+  typeParameters: optional VariantTypeParameters,
+  parameters: optional FormalParameterList,
+  constraints: list TypeParameterConstraintsClause}
+
+## An access or unsafe modifier on a delegate type declaration.
+type DelegateModifier = union{
+  new: unit,
+  public: unit,
+  protected: unit,
+  internal: unit,
+  private: unit,
+  unsafe: unit}
+
+## A reference to a delegate type by its type name.
+type DelegateType = wrap TypeName
+
+## A member access, element access, or invocation chained after a null-conditional operator.
+type DependentAccess = union{
+  memberAccess: DependentAccessForMember,
+  elementAccess: ArgumentList,
+  invocation: optional ArgumentList}
+
+## A member identifier and optional type arguments chained after a null-conditional access.
+type DependentAccessForMember = record{
+  identifier: Identifier,
+  typeArguments: optional TypeArgumentList}
+
+## A simple identifier binding introduced by a pattern, such as in a declaration pattern.
+type Designation = wrap Identifier
+
+## A do-while iteration statement that executes its body at least once.
+type DoStatement = record{
+  body: EmbeddedStatement,
+  while: BooleanExpression}
+
+## An indexer access expression applying an argument list to a primary expression.
+type ElementAccess = record{
+  expression: PrimaryNoArrayCreationExpression,
+  arguments: ArgumentList}
+
+## A single element of a collection initializer: one expression, or a nested element list.
+type ElementInitializer = union{
+  single: NonAssignmentExpression,
+  list: ExpressionList}
+
+## A statement nested inside another statement, excluding labeled and declaration statements.
+type EmbeddedStatement = union{
+  block: Block,
+  empty: unit,
+  expression: StatementExpression,
+  selection: SelectionStatement,
+  iteration: IterationStatement,
+  jump: JumpStatement,
+  try: TryStatement,
+  checked: Block,
+  unchecked: Block,
+  lock: LockStatement,
+  using: UsingStatement,
+  yield: YieldStatement,
+  unsafe: Block,
+  fixed: FixedStatement}
+
+## The optional explicit underlying integral type declared for an enum.
+type EnumBase = union{
+  type: IntegralType,
+  name: TypeName}
+
+## The brace-delimited list of member declarations that make up an enum.
+type EnumBody = wrap (list EnumMemberDeclaration)
+
+## An enum type declaration, with its modifiers, name, underlying type, and members.
+type EnumDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list EnumModifier,
+  name: Identifier,
+  base: optional EnumBase,
+  body: optional EnumBody}
+
+## A single named enum member, with optional attributes and an explicit constant value.
+type EnumMemberDeclaration = record{
+  attributes: optional Attributes,
+  name: Identifier,
+  value: optional ConstantExpression}
+
+## An access modifier (new, public, protected, internal, or private) on an enum declaration.
+type EnumModifier = union{
+  new: unit,
+  public: unit,
+  protected: unit,
+  internal: unit,
+  private: unit}
+
+## A reference to an enum type by its type name.
+type EnumType = wrap TypeName
+
+## A simple relational expression or a binary equality/inequality expression.
+type EqualityExpression = union{
+  simple: RelationalExpression,
+  binary: BinaryEqualityExpression}
+
+## The equality (==) or inequality (!=) operator.
+type EqualityOperator = union{
+  equal: unit,
+  notEqual: unit}
+
+## The add and remove accessor declarations of an event with an explicit accessor body.
+type EventAccessorDeclarations = union{
+  add: AddRemoveAccessorDeclaration,
+  remove: AddRemoveAccessorDeclaration}
+
+## An event member declaration, in either its field-like or explicit-accessor form.
+type EventDeclaration = union{
+  standard: StandardEventDeclaration,
+  accessors: AccessorsEventDeclaration}
+
+## A modifier keyword on an event declaration, such as static, virtual, or override.
+type EventModifier = union{
+  new: unit,
+  public: unit,
+  protected: unit,
+  internal: unit,
+  private: unit,
+  static: unit,
+  virtual: unit,
+  sealed: unit,
+  override: unit,
+  abstract: unit,
+  extern: unit,
+  unsafe: unit}
+
+## The exception type and optional identifier caught by a specific catch clause.
+type ExceptionSpecifier = record{
+  type: Type,
+  identifier: optional Identifier}
+
+## A simple AND expression or a binary bitwise exclusive-OR (^) expression.
+type ExclusiveOrExpression = union{
+  simple: AndExpression,
+  binary: BinaryExclusiveOrExpression}
+
+## An explicitly typed parameter of an anonymous function, with an optional modifier.
+type ExplicitAnonymousFunctionParameter = record{
+  modifier: optional AnonymousFunctionParameterModifier,
+  type: Type,
+  identifier: Identifier}
+
+## A local variable declaration whose type is written out explicitly.
+type ExplicitlyTypedLocalVariableDeclaration = record{
+  type: Type,
+  declarators: list ExplicitlyTypedLocalVariableDeclarator}
+
+## An identifier and optional initializer within an explicitly typed local declaration.
+type ExplicitlyTypedLocalVariableDeclarator = record{
+  identifier: Identifier,
+  initializer: optional LocalVariableInitializer}
+
+## A non-assignment expression or an assignment expression.
+type Expression = union{
+  nonAssignment: NonAssignmentExpression,
+  assignment: Assignment}
+
+## A non-empty, comma-separated list of expressions, as used in an array creation expression.
+type ExpressionList = wrap ((list Expression)@{minLength = 1:int32})
+
+## An 'extern alias' directive introducing an alias for an external assembly reference.
+type ExternAliasDirective = wrap Identifier
+
+## A field member declaration, with its modifiers, type, and one or more variable declarators.
+type FieldDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list FieldModifier,
+  type: Type,
+  declarators: (list VariableDeclarator)@{minLength = 1:int32}}
+
+## A modifier keyword on a field declaration, such as static, readonly, or volatile.
+type FieldModifier = union{
+  new: unit,
+  public: unit,
+  protected: unit,
+  internal: unit,
+  private: unit,
+  static: unit,
+  readonly: unit,
+  volatile: unit,
+  unsafe: unit}
+
+## The body of a finalizer: a block, expression body, or empty (extern) body.
+type FinalizerBody = union{
+  block: Block,
+  expression: Expression,
+  empty: unit}
+
+## A finalizer (destructor) declaration, with its extern/unsafe flags, name, and body.
+type FinalizerDeclaration = record{
+  attributes: optional Attributes,
+  extern: boolean,
+  unsafe: boolean,
+  name: Identifier,
+  body: FinalizerBody}
+
+## A single by-value or by-reference formal parameter, with optional attributes and a default value.
+type FixedParameter = record{
+  attributes: optional Attributes,
+  modifier: optional ParameterModifier,
+  type: Type,
+  identifier: Identifier,
+  defaultArgument: optional Expression}
+
+## A single declarator in a fixed statement, binding a pointer to a variable or expression.
+type FixedPointerDeclarator = union{
+  reference: VariableReference,
+  expression: Expression}
+
+## An unsafe fixed-size buffer field declaration inside a struct.
+type FixedSizeBufferDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: (list FixedSizeBufferModifier)@{minLength = 1:int32},
+  elementType: Type,
+  declarators: (list FixedSizeBufferDeclarator)@{minLength = 1:int32}}
+
+## The name and constant size of a single fixed-size buffer member.
+type FixedSizeBufferDeclarator = record{
+  name: Identifier,
+  size: ConstantExpression}
+
+## An access or unsafe modifier on a fixed-size buffer declaration.
+type FixedSizeBufferModifier = union{
+  new: unit,
+  public: unit,
+  internal: unit,
+  private: unit,
+  unsafe: unit}
+
+## An unsafe 'fixed' statement that pins one or more variables for pointer access.
+type FixedStatement = record{
+  pointerType: PointerType,
+  declarators: (list FixedPointerDeclarator)@{minLength = 1:int32},
+  statement: EmbeddedStatement}
+
+## The float or double floating-point numeric type.
+type FloatingPointType = union{
+  float: unit,
+  double: unit}
+
+## The initializer clause of a for statement: a local variable declaration or expression list.
+type ForInitializer = union{
+  variable: LocalVariableDeclaration,
+  statements: StatementExpressionList}
+
+## A C-style for loop, with optional initializer, condition, iterator, and a body statement.
+type ForStatement = record{
+  initializer: optional ForInitializer,
+  condition: optional BooleanExpression,
+  iterator: optional StatementExpressionList,
+  body: EmbeddedStatement}
+
+## A foreach iteration statement over an enumerable expression, binding each element to a variable.
+type ForeachStatement = record{
+  kind: optional RefKind,
+  type: LocalVariableType,
+  identifier: Identifier,
+  expression: Expression,
+  body: EmbeddedStatement}
+
+## The fixed parameters of a member, plus an optional trailing params array parameter.
+type FormalParameterList = record{
+  fixed: list FixedParameter,
+  array: optional ParameterArray}
+
+## The initial or additional 'from' clause of a query expression, introducing a range variable.
+type FromClause = record{
+  type: optional Type,
+  identifier: Identifier,
+  in: Expression}
+
+## An assembly- or module-level attribute section appearing at the top of a compilation unit.
+type GlobalAttributeSection = record{
+  target: Identifier,
+  attributes: AttributeList}
+
+## A goto statement targeting a label, a switch case, or the switch default section.
+type GotoStatement = union{
+  identifier: Identifier,
+  case: ConstantExpression,
+  default: unit}
+
+## The 'group ... by ...' clause that ends a query expression, producing grouped results.
+type GroupClause = record{
+  grouped: Expression,
+  by: Expression}
+
+## A C# identifier: a name for a variable, type, member, or other program element.
+type Identifier = wrap string
+
+## A simple namespace-or-type name consisting of an identifier and optional type arguments.
+type IdentifierNamespaceOrTypeName = record{
+  identifier: Identifier,
+  arguments: optional TypeArgumentList}
+
+## An if statement with a boolean condition, a then-branch, and an else-branch.
+type IfStatement = record{
+  condition: BooleanExpression,
+  ifBranch: EmbeddedStatement,
+  elseBranch: EmbeddedStatement}
+
+## A local variable declaration using 'var' with inferred type, plain or ref.
+type ImplicitlyTypedLocalVariableDeclaration = union{
+  var: ImplicitlyTypedLocalVariableDeclarator,
+  refVar: RefVarImplicitlyTypedLocalVariableDeclaration}
+
+## The identifier and initializer expression of a 'var'-typed local variable.
+type ImplicitlyTypedLocalVariableDeclarator = record{
+  identifier: Identifier,
+  expression: Expression}
+
+## A simple exclusive-OR expression or a binary bitwise inclusive-OR (|) expression.
+type InclusiveOrExpression = union{
+  simple: ExclusiveOrExpression,
+  binary: BinaryInclusiveOrExpression}
+
+## The body of a standard indexer: block accessors or a single expression body.
+type IndexerBody = union{
+  block: AccessorDeclarations,
+  expression: Expression}
+
+## An indexer member declaration, in its standard or ref-returning form.
+type IndexerDeclaration = union{
+  standard: StandardIndexerDeclaration,
+  ref: RefIndexerDeclaration}
+
+## An indexer's declared type, optional explicit interface, and formal parameter list.
+type IndexerDeclarator = record{
+  type: Type,
+  interface: optional InterfaceType,
+  parameters: FormalParameterList}
+
+## A modifier keyword on an indexer declaration, such as virtual, override, or abstract.
+type IndexerModifier = union{
+  new: unit,
+  public: unit,
+  protected: unit,
+  internal: unit,
+  private: unit,
+  virtual: unit,
+  sealed: unit,
+  override: unit,
+  abstract: unit,
+  extern: unit,
+  unsafe: unit}
+
+## The left-hand side of a member initializer: an identifier or an indexer argument list.
+type InitializerTarget = union{
+  identifier: Identifier,
+  arguments: ArgumentList}
+
+## The right-hand side of a member initializer: an expression or a nested collection initializer.
+type InitializerValue = union{
+  expression: Expression,
+  objectOrCollection: ObjectOrCollectionInitializer}
+
+## An integer literal, expressed in decimal, hexadecimal, or binary notation.
+type IntegerLiteral = union{
+  decimal: string,
+  hexadecimal: string,
+  binary: bigint}
+
+## One of the built-in integral numeric types (sbyte through char).
+type IntegralType = union{
+  sbyte: unit,
+  byte: unit,
+  short: unit,
+  ushort: unit,
+  int: unit,
+  uint: unit,
+  long: unit,
+  ulong: unit,
+  char: unit}
+
+## The get and/or set accessor attribute lists declared by an interface property or indexer.
+type InterfaceAccessors = record{
+  attributes: optional Attributes,
+  get: optional Attributes,
+  set: optional Attributes}
+
+## An interface type declaration, with its modifiers, type parameters, base interfaces, and members.
+type InterfaceDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list InterfaceModifier,
+  partial: boolean,
+  name: Identifier,
+  parameters: optional VariantTypeParameters,
+  base: list InterfaceType,
+  constraints: list TypeParameterConstraintsClause,
+  body: list InterfaceMemberDeclaration}
+
+## An event member declared within an interface body.
+type InterfaceEventDeclaration = record{
+  attributes: optional Attributes,
+  new: boolean,
+  type: Type,
+  name: Identifier}
+
+## An indexer member declared within an interface body.
+type InterfaceIndexerDeclaration = record{
+  attributes: optional Attributes,
+  new: boolean,
+  refKind: optional RefKind,
+  type: Type,
+  parameters: FormalParameterList,
+  accessors: InterfaceAccessors}
+
+## Any member that can appear in an interface body: method, property, event, or indexer.
+type InterfaceMemberDeclaration = union{
+  method: InterfaceMethodDeclaration,
+  property: InterfacePropertyDeclaration,
+  event: InterfaceEventDeclaration,
+  indexer: InterfaceIndexerDeclaration}
+
+## A method member declared within an interface body.
+type InterfaceMethodDeclaration = record{
+  attributes: optional Attributes,
+  new: boolean,
+  returnType: ReturnType,
+  refKind: optional RefKind,
+  header: InterfaceMethodHeader}
+
+## The name, parameters, type parameters, and constraints of an interface method declaration.
+type InterfaceMethodHeader = record{
+  name: Identifier,
+  parameters: optional FormalParameterList,
+  typeParameters: optional TypeParameterList,
+  constraints: list TypeParameterConstraintsClause}
+
+## An access or unsafe modifier on an interface declaration.
+type InterfaceModifier = union{
+  new: unit,
+  public: unit,
+  protected: unit,
+  internal: unit,
+  private: unit,
+  unsafe: unit}
+
+## A property member declared within an interface body.
+type InterfacePropertyDeclaration = record{
+  attributes: optional Attributes,
+  new: boolean,
+  refKind: optional RefKind,
+  type: Type,
+  name: Identifier,
+  accessors: InterfaceAccessors}
+
+## A reference to an interface type by its type name.
+type InterfaceType = wrap TypeName
+
+## An interpolated string literal delimited by ordinary double quotes.
+type InterpolatedRegularStringExpression = wrap string
+
+## An interpolated string expression, in its regular or verbatim quoting form.
+type InterpolatedStringExpression = union{
+  regular: InterpolatedRegularStringExpression,
+  verbatim: InterpolatedVerbatimStringExpression}
+
+## An interpolated string literal using verbatim, at-sign-prefixed quoting.
+type InterpolatedVerbatimStringExpression = wrap string
+
+## A method or delegate invocation: a primary expression applied to an argument list.
+type InvocationExpression = record{
+  expression: PrimaryExpression,
+  arguments: optional ArgumentList}
+
+## An 'is' pattern-matching expression testing a relational expression against a pattern.
+type IsPatternExpression = record{
+  expression: RelationalExpression,
+  pattern: Pattern}
+
+## An 'is' type-testing expression checking whether an expression is of a given type.
+type IsTypeExpression = record{
+  expression: RelationalExpression,
+  type: Type}
+
+## A while, do, for, or foreach loop statement.
+type IterationStatement = union{
+  while: WhileStatement,
+  do: DoStatement,
+  for: ForStatement,
+  foreach: ForeachStatement}
+
+## A 'join' clause in a query expression, correlating two sequences on matching keys.
+type JoinClause = record{
+  type: optional Type,
+  identifier: Identifier,
+  in: Expression,
+  on: Expression,
+  equals: Expression,
+  into: optional Identifier}
+
+## A break, continue, goto, return, or throw statement that transfers control.
+type JumpStatement = union{
+  break: unit,
+  continue: unit,
+  goto: GotoStatement,
+  return: ReturnStatement,
+  throw: optional Expression}
+
+## A reserved C# keyword.
+type Keyword = wrap string
+
+## A statement prefixed with a label, usable as the target of a goto statement.
+type LabeledStatement = record{
+  label: Identifier,
+  statement: Statement}
+
+## A lambda expression, with its async flag, parameter signature, and body.
+type LambdaExpression = record{
+  async: boolean,
+  signature: AnonymousFunctionSignature,
+  body: AnonymousFunctionBody}
+
+## A 'let' clause in a query expression that introduces a computed range variable.
+type LetClause = record{
+  left: Identifier,
+  right: Expression}
+
+## A literal value: boolean, integer, real, character, string, or null.
+type Literal = union{
+  boolean: boolean,
+  integer: IntegerLiteral,
+  real: float64,
+  character: string,
+  string: string,
+  null: unit}
+
+## A 'const' local declaration with its type and one or more constant declarators.
+type LocalConstantDeclaration = record{
+  type: Type,
+  declarators: (list ConstantDeclarator)@{minLength = 1:int32}}
+
+## The body of a local function: a block, null-conditional invocation, or expression.
+type LocalFunctionBody = union{
+  block: Block,
+  nullConditionalInvocation: NullConditionalInvocationExpression,
+  expression: Expression}
+
+## A local function declaration, in its standard or ref-returning form.
+type LocalFunctionDeclaration = union{
+  standard: StandardLocalFunctionDeclaration,
+  ref: RefLocalFunctionDeclaration}
+
+## The name, type parameters, formal parameters, and constraints of a local function.
+type LocalFunctionHeader = record{
+  identifier: Identifier,
+  typeParameters: optional TypeParameterList,
+  parameters: FormalParameterList,
+  constraints: list TypeParameterConstraintsClause}
+
+## A modifier on a local function declaration: a ref modifier, or 'async'.
+type LocalFunctionModifier = union{
+  ref: RefLocalFunctionModifier,
+  async: unit}
+
+## A local variable declaration, in its implicitly typed, explicitly typed, or ref form.
+type LocalVariableDeclaration = union{
+  implicitlyTyped: ImplicitlyTypedLocalVariableDeclaration,
+  explicitlyTyped: ExplicitlyTypedLocalVariableDeclaration,
+  ref: RefLocalVariableDeclaration}
+
+## The initializer of a local variable: an expression or an array initializer.
+type LocalVariableInitializer = union{
+  expression: Expression,
+  initializer: ArrayInitializer}
+
+## The declared type of a local variable, or 'var' for implicit typing.
+type LocalVariableType = union{
+  type: Type,
+  var: unit}
+
+## A 'lock' statement that acquires a mutual-exclusion lock for the duration of its body.
+type LockStatement = record{
+  expression: Expression,
+  body: EmbeddedStatement}
+
+## A 'primary.identifier' member access, with optional explicit type arguments.
+type MemberAccess = record{
+  head: MemberAccessHead,
+  identifier: Identifier,
+  typeArguments: optional TypeArgumentList}
+
+## The left-hand target of a member access: a primary expression, predefined type, or alias.
+type MemberAccessHead = union{
+  primary: PrimaryExpression,
+  predefined: PredefinedType,
+  qualifiedAlias: QualifiedAliasMember}
+
+## A single member of an anonymous object initializer, naming or computing a member value.
+type MemberDeclarator = union{
+  name: SimpleName,
+  memberAccess: MemberAccess,
+  nullConditionalProjectionInitializer: NullConditionalProjectionInitializer,
+  baseAccess: BaseAccess,
+  assignment: AssignmentMemberDeclarator}
+
+## A non-empty, comma-separated list of member declarators in an anonymous object creation.
+type MemberDeclaratorList = wrap ((list MemberDeclarator)@{minLength = 1:int32})
+
+## A 'target = value' pair within an object initializer.
+type MemberInitializer = record{
+  target: InitializerTarget,
+  value: InitializerValue}
+
+## A member's declared name, with an optional explicit interface type qualifier.
+type MemberName = record{
+  interfaceType: optional TypeName,
+  identifier: Identifier}
+
+## The body of a standard method: a block, null-conditional invocation, expression, or empty.
+type MethodBody = union{
+  block: Block,
+  nullConditionalInvocation: NullConditionalInvocationExpression,
+  expression: Expression,
+  empty: unit}
+
+## A method member declaration, in its standard or ref-returning form.
+type MethodDeclaration = union{
+  standard: StandardMethodDeclaration,
+  refReturn: RefReturnMethodDeclaration}
+
+## The name, type parameters, formal parameters, and constraints of a method declaration.
+type MethodHeader = record{
+  name: MemberName,
+  typeParameters: optional TypeParameterList,
+  parameters: optional FormalParameterList,
+  constraints: list TypeParameterConstraintsClause}
+
+## A modifier on a method declaration: a ref modifier, or 'async'.
+type MethodModifier = union{
+  ref: RefMethodModifier,
+  async: unit}
+
+## The full modifier list of a method declaration, including whether it is 'partial'.
+type MethodModifiers = record{
+  modifiers: list MethodModifier,
+  partial: boolean}
+
+## A simple unary expression or a binary multiplication/division/remainder expression.
+type MultiplicativeExpression = union{
+  simple: UnaryExpression,
+  binary: BinaryMultiplicativeExpression}
+
+## The multiplication, division, or modulo operator.
+type MultiplicativeOperator = union{
+  times: unit,
+  divide: unit,
+  modulo: unit}
+
+## An argument of the form 'name: value' passed to an attribute constructor.
+type NamedArgument = record{
+  name: Identifier,
+  value: AttributeArgumentExpression}
+
+## A non-empty, comma-separated list of named arguments passed to an attribute.
+type NamedArgumentList = wrap ((list NamedArgument)@{minLength = 1:int32})
+
+## The target expression of a 'nameof' operator, with its chain of accessed parts.
+type NamedEntity = record{
+  target: NamedEntityTarget,
+  parts: list NamedEntityPart}
+
+## A single '.identifier<TypeArgs>' segment chained within a named entity.
+type NamedEntityPart = record{
+  identifier: Identifier,
+  typeArguments: optional TypeArgumentList}
+
+## The initial target of a named entity: a simple name, this, base, or a predefined/aliased type.
+type NamedEntityTarget = union{
+  name: SimpleName,
+  this: unit,
+  base: unit,
+  predefinedType: PredefinedType,
+  qualifiedAliasMember: QualifiedAliasMember}
+
+## The extern aliases, using directives, and member declarations within a namespace.
+type NamespaceBody = record{
+  externs: list ExternAliasDirective,
+  usings: list UsingDirective,
+  members: list NamespaceMemberDeclaration}
+
+## A namespace declaration, naming the namespace and giving its body.
+type NamespaceDeclaration = record{
+  name: QualifiedIdentifier,
+  body: NamespaceBody}
+
+## A member of a namespace: a nested namespace declaration or a type declaration.
+type NamespaceMemberDeclaration = union{
+  namespace: NamespaceDeclaration,
+  type: TypeDeclaration}
+
+## A reference to a namespace, expressed as a namespace-or-type name.
+type NamespaceName = wrap NamespaceOrTypeName
+
+## A name that may refer to either a namespace or a type: identifier, qualified, or alias-qualified.
+type NamespaceOrTypeName = union{
+  identifier: IdentifierNamespaceOrTypeName,
+  qualified: QualifiedNamespaceOrTypeName,
+  alias: QualifiedAliasMember}
+
+## A type that is not itself an array type: value, class, interface, delegate, dynamic, or pointer.
+type NonArrayType = union{
+  value: ValueType,
+  class: ClassType,
+  interface: InterfaceType,
+  delegate: DelegateType,
+  dynamic: unit,
+  parameter: TypeParameter,
+  pointer: PointerType}
+
+## Array creation giving the element type, dimension expressions, and rank specifiers directly.
+type NonArrayTypeArrayCreationExpression = record{
+  type: NonArrayType,
+  expressions: ExpressionList,
+  rankSpecifiers: list RankSpecifier,
+  initializer: optional ArrayInitializer}
+
+## An expression other than an assignment: declaration, conditional, lambda, or query expression.
+type NonAssignmentExpression = union{
+  declaration: DeclarationExpression,
+  conditional: ConditionalExpression,
+  lambda: LambdaExpression,
+  query: QueryExpression}
+
+## A simple, binary (??), or throw-expression form of the null-coalescing operator.
+type NullCoalescingExpression = union{
+  simple: ConditionalOrExpression,
+  binary: BinaryNullCoalescingExpression,
+  throw: NullCoalescingExpression}
+
+## A null-conditional element access (?[...]) with its chain of dependent accesses.
+type NullConditionalElementAccess = record{
+  expression: PrimaryNoArrayCreationExpression,
+  arguments: ArgumentList,
+  dependentAccess: list DependentAccess}
+
+## A null-conditional invocation (?.method(...) or ?[...]) with optional arguments.
+type NullConditionalInvocationExpression = record{
+  head: NullConditionalInvocationExpressionHead,
+  arguments: optional ArgumentList}
+
+## The member- or element-access head of a null-conditional invocation expression.
+type NullConditionalInvocationExpressionHead = union{
+  member: NullConditionalMemberAccess,
+  element: NullConditionalElementAccess}
+
+## A null-conditional member access (?.member) with its chain of dependent accesses.
+type NullConditionalMemberAccess = record{
+  expression: PrimaryExpression,
+  identifier: Identifier,
+  typeArguments: optional TypeArgumentList,
+  dependentAccess: list DependentAccess}
+
+## A null-conditional member projection used inside an anonymous object initializer.
+type NullConditionalProjectionInitializer = record{
+  expression: PrimaryExpression,
+  identifier: Identifier,
+  typeArguments: optional TypeArgumentList}
+
+## A numeric type: integral, floating-point, or decimal.
+type NumericType = union{
+  integral: IntegralType,
+  floatingPoint: FloatingPointType,
+  decimal: unit}
+
+## A 'new' expression that constructs an object, with optional arguments and initializer.
+type ObjectCreationExpression = record{
+  type: Type,
+  arguments: optional ArgumentList,
+  initializer: optional ObjectOrCollectionInitializer}
+
+## An object initializer's member list, or a collection initializer's element list.
+type ObjectOrCollectionInitializer = union{
+  object: list MemberInitializer,
+  collection: list ElementInitializer}
+
+## The body of an operator overload declaration: a block, expression body, or empty (extern) body.
+type OperatorBody = union{
+  block: Block,
+  expression: Expression,
+  empty: unit}
+
+## A user-defined operator overload declaration, with its modifiers, declarator, and body.
+type OperatorDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list OperatorModifier,
+  declarator: OperatorDeclarator,
+  body: OperatorBody}
+
+## The declarator of an operator overload: unary, binary, or conversion form.
+type OperatorDeclarator = union{
+  unary: UnaryOperatorDeclarator,
+  binary: BinaryOperatorDeclarator,
+  conversion: ConversionOperatorDeclarator}
+
+## A modifier keyword on an operator declaration: public, static, extern, or unsafe.
+type OperatorModifier = union{
+  public: unit,
+  static: unit,
+  extern: unit,
+  unsafe: unit}
+
+## A single ordering key expression, with an optional ascending/descending direction, in an orderby clause.
+type Ordering = record{
+  expression: Expression,
+  direction: optional OrderingDirection}
+
+## The ascending or descending direction of an ordering key in an orderby clause.
+type OrderingDirection = union{
+  ascending: unit,
+  descending: unit}
+
+## A binary operator symbol that may be overloaded via a user-defined operator declaration.
+type OverloadableBinaryOperator = union{
+  add: unit,
+  subtract: unit,
+  multiply: unit,
+  divide: unit,
+  modulus: unit,
+  and: unit,
+  or: unit,
+  xor: unit,
+  leftShift: unit,
+  rightShift: unit,
+  equal: unit,
+  notEqual: unit,
+  greaterThan: unit,
+  lessThan: unit,
+  greaterThanOrEqual: unit,
+  lessThanOrEqual: unit}
+
+## A unary operator symbol that may be overloaded via a user-defined operator declaration.
+type OverloadableUnaryOperator = union{
+  plus: unit,
+  minus: unit,
+  not: unit,
+  complement: unit,
+  increment: unit,
+  decrement: unit,
+  true: unit,
+  false: unit}
+
+## A trailing 'params' array parameter of a formal parameter list.
+type ParameterArray = record{
+  attributes: optional Attributes,
+  type: ArrayType,
+  identifier: Identifier}
+
+## The ref, out, or in passing-mode modifier on a fixed parameter.
+type ParameterModeModifier = union{
+  ref: unit,
+  out: unit,
+  in: unit}
+
+## A modifier on a fixed parameter: a passing-mode modifier, or 'this' for extension methods.
+type ParameterModifier = union{
+  mode: ParameterModeModifier,
+  this: unit}
+
+## A pattern used in pattern matching: a declaration, constant, or var pattern.
+type Pattern = union{
+  declaration: DeclarationPattern,
+  constant: Expression,
+  var: Designation}
+
+## An unsafe pointer indexing expression (pointer[index]).
+type PointerElementAccess = record{
+  pointer: PrimaryNoArrayCreationExpression,
+  index: Expression}
+
+## An unsafe pointer member access expression (pointer->member).
+type PointerMemberAccess = record{
+  pointer: PrimaryExpression,
+  member: Identifier,
+  typeArguments: optional TypeArgumentList}
+
+## An unsafe pointer type, formed from a pointee value type and a pointer depth.
+type PointerType = union{
+  valueType: optional ValueType,
+  pointerDepth: int32}
+
+## A single positional (or optionally named) argument in an attribute's argument list.
+type PositionalArgument = record{
+  name: optional Identifier,
+  value: AttributeArgumentExpression}
+
+## A non-empty, comma-separated list of positional arguments passed to an attribute.
+type PositionalArgumentList = wrap ((list PositionalArgument)@{minLength = 1:int32})
+
+## One of the built-in predefined type keywords, such as int, string, or bool.
+type PredefinedType = union{
+  bool: unit,
+  byte: unit,
+  char: unit,
+  decimal: unit,
+  double: unit,
+  float: unit,
+  int: unit,
+  long: unit,
+  object: unit,
+  sbyte: unit,
+  short: unit,
+  string: unit,
+  uint: unit,
+  ulong: unit,
+  ushort: unit}
+
+## The primary type-parameter constraint: a class type, or the class/struct/unmanaged constraint.
+type PrimaryConstraint = union{
+  classType: ClassType,
+  class: unit,
+  struct: unit,
+  unmanaged: unit}
+
+## An expression without an array creation, or an array creation expression.
+type PrimaryExpression = union{
+  noArray: PrimaryNoArrayCreationExpression,
+  array: ArrayCreationExpression}
+
+## A primary expression other than array creation: literal, invocation, access, and so on.
+type PrimaryNoArrayCreationExpression = union{
+  literal: Literal,
+  interpolatedString: InterpolatedStringExpression,
+  simpleName: SimpleName,
+  parenthesized: Expression,
+  tuple: TupleExpression,
+  memberAccess: MemberAccess,
+  nullConditionalMemberAccess: NullConditionalMemberAccess,
+  invocation: InvocationExpression,
+  elementAccess: ElementAccess,
+  nullConditionalElementAccess: NullConditionalElementAccess,
+  thisAccess: unit,
+  baseAccess: BaseAccess,
+  postIncrement: PrimaryExpression,
+  postDecrement: PrimaryExpression,
+  objectCreation: ObjectCreationExpression,
+  delegateCreation: DelegateCreationExpression,
+  anonymousObjectCreation: optional MemberDeclaratorList,
+  typeof: TypeofExpression,
+  sizeof: UnmanagedType,
+  checked: Expression,
+  unchecked: Expression,
+  defaultValue: DefaultValueExpression,
+  nameof: NamedEntity,
+  anonymousMethod: AnonymousMethodExpression,
+  pointerMemberAccess: PointerMemberAccess,
+  pointerElementAccess: PointerElementAccess,
+  stackalloc: StackallocExpression}
+
+## The body of a standard property: block accessors or a single expression body.
+type PropertyBody = union{
+  block: BlockPropertyBody,
+  expression: Expression}
+
+## A property member declaration, in its standard or ref-returning form.
+type PropertyDeclaration = union{
+  standard: StandardPropertyDeclaration,
+  refReturn: RefReturnPropertyDeclaration}
+
+## A modifier keyword on a property declaration, such as virtual, override, or abstract.
+type PropertyModifier = union{
+  new: unit,
+  public: unit,
+  protected: unit,
+  internal: unit,
+  private: unit,
+  static: unit,
+  virtual: unit,
+  sealed: unit,
+  override: unit,
+  abstract: unit,
+  extern: unit,
+  unsafe: unit}
+
+## An 'alias::member' reference, with optional type arguments, using an extern or global alias.
+type QualifiedAliasMember = record{
+  alias: Identifier,
+  member: Identifier,
+  arguments: optional TypeArgumentList}
+
+## A non-empty, dot-separated sequence of identifiers, as used in a namespace declaration.
+type QualifiedIdentifier = wrap ((list Identifier)@{minLength = 1:int32})
+
+## A namespace-or-type name qualified with a preceding namespace-or-type and identifier.
+type QualifiedNamespaceOrTypeName = record{
+  namespaceOrType: NamespaceOrTypeName,
+  identifier: Identifier,
+  arguments: optional TypeArgumentList}
+
+## The clauses, select/group clause, and optional continuation of a query expression.
+type QueryBody = record{
+  clauses: list QueryBodyClause,
+  selectOrGroup: SelectOrGroupClause,
+  continuation: optional QueryContinuation}
+
+## A clause in a query expression body: from, let, where, join, or orderby.
+type QueryBodyClause = union{
+  from: FromClause,
+  let: LetClause,
+  where: BooleanExpression,
+  join: JoinClause,
+  orderby: (list Ordering)@{minLength = 1:int32}}
+
+## An 'into' continuation that feeds a query's results into a further query body.
+type QueryContinuation = record{
+  into: Identifier,
+  body: QueryBody}
+
+## A LINQ query expression, starting with a from clause and continuing with a query body.
+type QueryExpression = record{
+  from: FromClause,
+  body: QueryBody}
+
+## The rank (number of dimensions) of an array type or array creation expression.
+type RankSpecifier = wrap int32
+
+## Array creation using a rank specifier together with an array initializer, with inferred element type.
+type RankSpecifierArrayCreationExpression = record{
+  rankSpecifier: RankSpecifier,
+  initializer: ArrayInitializer}
+
+## The body of a ref-returning get accessor: a block, ref expression, or empty (abstract) body.
+type RefAccessorBody = union{
+  block: Block,
+  ref: VariableReference,
+  empty: unit}
+
+## A ref-returning conditional expression, selecting between two variable references.
+type RefConditionalExpression = record{
+  condition: NullCoalescingExpression,
+  true: VariableReference,
+  false: VariableReference}
+
+## A ref-returning property or indexer get accessor declaration.
+type RefGetAccessorDeclaration = record{
+  attributes: optional Attributes,
+  modifier: optional AccessorModifier,
+  body: RefAccessorBody}
+
+## The body of a ref-returning indexer: a ref get accessor, or a single ref expression.
+type RefIndexerBody = union{
+  block: RefGetAccessorDeclaration,
+  ref: VariableReference}
+
+## A ref-returning indexer member declaration.
+type RefIndexerDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list IndexerModifier,
+  refKind: RefKind,
+  declarator: IndexerDeclarator,
+  body: RefIndexerBody}
+
+## Whether a ref-returning member returns by plain ref or by ref readonly.
+type RefKind = union{
+  ref: unit,
+  refReadonly: unit}
+
+## The body of a ref-returning local function: a block, or a single ref expression.
+type RefLocalFunctionBody = union{
+  block: Block,
+  ref: VariableReference}
+
+## A ref-returning local function declaration.
+type RefLocalFunctionDeclaration = record{
+  modifiers: list RefLocalFunctionModifier,
+  refKind: RefKind,
+  returnType: Type,
+  header: LocalFunctionHeader,
+  body: RefLocalFunctionBody}
+
+## A modifier on a ref-returning local function declaration: static or unsafe.
+type RefLocalFunctionModifier = union{
+  static: unit,
+  unsafe: unit}
+
+## A local variable declaration that binds a variable by reference.
+type RefLocalVariableDeclaration = record{
+  refKind: RefKind,
+  type: Type,
+  declarators: (list RefLocalVariableDeclarator)@{minLength = 1:int32}}
+
+## The identifier and referenced variable in a single ref local variable declarator.
+type RefLocalVariableDeclarator = record{
+  left: Identifier,
+  right: VariableReference}
+
+## The body of a ref-returning method: a block, ref expression, or empty (extern) body.
+type RefMethodBody = union{
+  block: Block,
+  ref: VariableReference,
+  empty: unit}
+
+## A modifier keyword on a ref-returning method declaration.
+type RefMethodModifier = union{
+  new: unit,
+  public: unit,
+  protected: unit,
+  internal: unit,
+  private: unit,
+  static: unit,
+  virtual: unit,
+  sealed: unit,
+  override: unit,
+  abstract: unit,
+  extern: unit,
+  unsafe: unit}
+
+## The body of a ref-returning property: a ref get accessor, or a single ref expression.
+type RefPropertyBody = union{
+  block: RefGetAccessorDeclaration,
+  ref: VariableReference}
+
+## A ref-returning method declaration, including its ref kind, header, and body.
+type RefReturnMethodDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list RefMethodModifier,
+  kind: RefKind,
+  returnType: ReturnType,
+  header: MethodHeader,
+  body: RefMethodBody}
+
+## A ref-returning property declaration, including its ref kind and body.
+type RefReturnPropertyDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list PropertyModifier,
+  refKind: RefKind,
+  type: Type,
+  name: MemberName,
+  body: RefPropertyBody}
+
+## An implicitly typed local variable declared by reference using 'ref var'.
+type RefVarImplicitlyTypedLocalVariableDeclaration = record{
+  refKind: RefKind,
+  declarator: RefLocalVariableDeclarator}
+
+## A reference type: class, interface, array, delegate, or the dynamic type.
+type ReferenceType = union{
+  class: ClassType,
+  interface: InterfaceType,
+  array: ArrayType,
+  delegate: DelegateType,
+  dynamic: unit}
+
+## A single '{expression[,width][:format]}' hole within a regular interpolated string.
+type RegularInterpolation = record{
+  expression: Expression,
+  width: optional Expression,
+  format: optional string}
+
+## A simple, binary, is-type, is-pattern, or as-type relational expression.
+type RelationalExpression = union{
+  simple: ShiftExpression,
+  binary: BinaryRelationalExpression,
+  isType: IsTypeExpression,
+  isPattern: IsPatternExpression,
+  asType: AsTypeExpression}
+
+## A relational comparison operator: less than, greater than, or their or-equal variants.
+type RelationalOperator = union{
+  lessThan: unit,
+  greaterThan: unit,
+  lessThanOrEqual: unit,
+  greaterThanOrEqual: unit}
+
+## The resource acquired by a using statement: a local variable declaration or an expression.
+type ResourceAcquisition = union{
+  local: LocalVariableDeclaration,
+  expression: Expression}
+
+## A return statement, in its value-less, value-returning, or ref-returning form.
+type ReturnStatement = union{
+  simple: unit,
+  value: Expression,
+  ref: VariableReference}
+
+## The declared return type of a member: a ref-qualified type, or void.
+type ReturnType = union{
+  ref: Type,
+  void: unit}
+
+## A secondary type-parameter constraint: an interface type or another type parameter.
+type SecondaryConstraint = union{
+  interface: InterfaceType,
+  parameter: TypeParameter}
+
+## A non-empty list of secondary constraints on a type parameter.
+type SecondaryConstraints = wrap ((list SecondaryConstraint)@{minLength = 1:int32})
+
+## The final clause of a query body: a 'select' projection or a 'group by' clause.
+type SelectOrGroupClause = union{
+  select: Expression,
+  group: GroupClause}
+
+## An if or switch statement.
+type SelectionStatement = union{
+  if: IfStatement,
+  switch: SwitchStatement}
+
+## A simple additive expression or a binary left/right-shift expression.
+type ShiftExpression = union{
+  simple: AdditiveExpression,
+  binary: BinaryShiftExpression}
+
+## The left-shift (<<) or right-shift (>>) operator.
+type ShiftOperator = union{
+  left: unit,
+  right: unit}
+
+## The ordinary ternary conditional expression: 'condition ? true : false'.
+type SimpleConditionalExpression = record{
+  condition: NullCoalescingExpression,
+  true: Expression,
+  false: Expression}
+
+## A simple identifier reference, with an optional list of explicit type arguments.
+type SimpleName = record{
+  identifier: Identifier,
+  typeArguments: optional TypeArgumentList}
+
+## A numeric type or the bool type.
+type SimpleType = union{
+  numeric: NumericType,
+  bool: unit}
+
+## A catch clause naming an exception type and/or filter, with a handler block.
+type SpecificCatchClause = record{
+  specifier: optional ExceptionSpecifier,
+  filter: optional BooleanExpression,
+  body: Block}
+
+## A 'stackalloc' expression that allocates a block of memory on the stack.
+type StackallocExpression = record{
+  type: optional UnmanagedType,
+  expression: optional ConstantExpression,
+  initializer: list Expression}
+
+## A field-like event declaration, with its type and one or more declarators.
+type StandardEventDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list EventModifier,
+  type: Type,
+  declarators: VariableDeclarators}
+
+## A standard (non-ref-returning) indexer declaration.
+type StandardIndexerDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list IndexerModifier,
+  declarator: IndexerDeclarator,
+  body: IndexerBody}
+
+## A standard (non-ref-returning) local function declaration.
+type StandardLocalFunctionDeclaration = record{
+  modifiers: list LocalFunctionModifier,
+  returnType: ReturnType,
+  header: LocalFunctionHeader,
+  body: LocalFunctionBody}
+
+## A standard (non-ref-returning) method declaration.
+type StandardMethodDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list MethodModifier,
+  returnType: ReturnType,
+  header: MethodHeader,
+  body: MethodBody}
+
+## A standard (non-ref-returning) property declaration.
+type StandardPropertyDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list PropertyModifier,
+  type: Type,
+  name: MemberName,
+  body: PropertyBody}
+
+## A labeled statement, a declaration statement, or an embedded statement.
+type Statement = union{
+  labeled: LabeledStatement,
+  declaration: DeclarationStatement,
+  embedded: EmbeddedStatement}
+
+## An expression usable as a statement on its own, such as an invocation or assignment.
+type StatementExpression = union{
+  nullConditionalInvocation: NullConditionalInvocationExpression,
+  invocation: InvocationExpression,
+  objectCreation: ObjectCreationExpression,
+  assignment: Assignment,
+  postIncrement: PrimaryExpression,
+  postDecrement: PrimaryExpression,
+  preIncrement: UnaryExpression,
+  preDecrement: UnaryExpression,
+  await: UnaryExpression}
+
+## A non-empty, comma-separated list of statement expressions, as used in a for statement.
+type StatementExpressionList = wrap ((list StatementExpression)@{minLength = 1:int32})
+
+## The body of a static constructor: a block, expression body, or empty (extern) body.
+type StaticConstructorBody = union{
+  block: Block,
+  expression: Expression,
+  empty: unit}
+
+## A static constructor declaration for a type.
+type StaticConstructorDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: StaticConstructorModifiers,
+  name: Identifier,
+  body: StaticConstructorBody}
+
+## The extern and unsafe flags of a static constructor declaration.
+type StaticConstructorModifiers = record{
+  extern: boolean,
+  unsafe: boolean}
+
+## A struct type declaration, with its modifiers, type parameters, interfaces, and body.
+type StructDeclaration = record{
+  attributes: optional Attributes,
+  modifiers: list StructModifier,
+  ref: boolean,
+  partial: boolean,
+  name: Identifier,
+  parameters: optional TypeParameterList,
+  interfaces: list InterfaceType,
+  constraints: list TypeParameterConstraintsClause,
+  body: list StructMemberDeclaration}
+
+## Any member that can appear in a struct body, including fixed-size buffer declarations.
+type StructMemberDeclaration = union{
+  constant: ConstantDeclaration,
+  field: FieldDeclaration,
+  method: MethodDeclaration,
+  property: PropertyDeclaration,
+  event: EventDeclaration,
+  indexer: IndexerDeclaration,
+  operator: OperatorDeclaration,
+  constructor: ConstructorDeclaration,
+  staticConstructor: StaticConstructorDeclaration,
+  type: TypeDeclaration,
+  fixedSizeBuffer: FixedSizeBufferDeclaration}
+
+## A modifier keyword on a struct declaration, such as readonly or unsafe.
+type StructModifier = union{
+  new: unit,
+  public: unit,
+  protected: unit,
+  internal: unit,
+  private: unit,
+  readonly: unit,
+  unsafe: unit}
+
+## A struct type or an enum type, as used in the definition of value types.
+type StructOrEnumType = union{
+  struct: StructType,
+  enum: EnumType}
+
+## A reference to a struct type: a named type, a simple type, or a tuple type.
+type StructType = union{
+  typeName: TypeName,
+  simple: SimpleType,
+  tuple: TupleType}
+
+## A pattern and optional guard expression used in a pattern-matching switch section.
+type SwitchBranch = record{
+  pattern: Pattern,
+  guard: optional Expression}
+
+## A single label of a switch section: a pattern branch, or the default label.
+type SwitchLabel = union{
+  branch: SwitchBranch,
+  default: unit}
+
+## A group of switch labels sharing a common statement list within a switch statement.
+type SwitchSection = record{
+  labels: (list SwitchLabel)@{minLength = 1:int32},
+  statements: list Statement}
+
+## A switch statement, dispatching on an expression across its switch sections.
+type SwitchStatement = record{
+  expression: Expression,
+  branches: list SwitchSection}
+
+## A try statement with its protected block, catch clauses, and optional finally block.
+type TryStatement = record{
+  body: Block,
+  catches: CatchClauses,
+  finally: optional Block}
+
+## A single element of a tuple expression, with an optional name.
+type TupleElement = record{
+  name: optional Identifier,
+  expression: Expression}
+
+## A tuple literal expression, either a list of named elements or a deconstruction tuple.
+type TupleExpression = union{
+  elements: (list TupleElement)@{minLength = 1:int32},
+  deconstruction: DeconstructionTuple}
+
+## A tuple type formed from a non-empty list of named or unnamed element types.
+type TupleType = wrap ((list TupleTypeElement)@{minLength = 1:int32})
+
+## A single element type of a tuple type, with an optional element name.
+type TupleTypeElement = record{
+  type: Type,
+  identifier: optional Identifier}
+
+## A C# type: a reference type, value type, type parameter, or pointer type.
+type Type = union{
+  reference: ReferenceType,
+  value: ValueType,
+  param: TypeParameter,
+  pointer: PointerType}
+
+## A list of type arguments supplied to a generic type or method.
+type TypeArgumentList = wrap (list Type)
+
+## A top-level or nested type declaration: class, struct, interface, enum, or delegate.
+type TypeDeclaration = union{
+  class: ClassDeclaration,
+  struct: StructDeclaration,
+  interface: InterfaceDeclaration,
+  enum: EnumDeclaration,
+  delegate: DelegateDeclaration}
+
+## A name that is known to refer to a type, expressed as a namespace-or-type name.
+type TypeName = wrap NamespaceOrTypeName
+
+## A single generic type parameter, identified by its name.
+type TypeParameter = wrap Identifier
+
+## The primary, secondary, and constructor constraints on a single type parameter.
+type TypeParameterConstraints = record{
+  primary: optional PrimaryConstraint,
+  secondary: optional SecondaryConstraints,
+  constructor: boolean}
+
+## A 'where T : ...' clause constraining one type parameter of a generic declaration.
+type TypeParameterConstraintsClause = record{
+  parameter: TypeParameter,
+  constraints: list TypeParameterConstraints}
+
+## A non-empty, comma-separated list of type parameters in a generic declaration.
+type TypeParameterList = wrap ((list TypeParameterPart)@{minLength = 1:int32})
+
+## A single type parameter within a type parameter list, with its optional attributes.
+type TypeParameterPart = record{
+  attributes: optional Attributes,
+  name: TypeParameter}
+
+## A 'typeof' expression yielding the System.Type of a type, unbound generic type, or void.
+type TypeofExpression = union{
+  type: Type,
+  unboundTypeName: UnboundTypeName,
+  void: unit}
+
+## A unary expression: a primary expression, or a prefixed unary/cast/await operation.
+type UnaryExpression = union{
+  primary: PrimaryExpression,
+  plus: UnaryExpression,
+  minus: UnaryExpression,
+  not: UnaryExpression,
+  bitwiseComplement: UnaryExpression,
+  preIncrement: UnaryExpression,
+  preDecrement: UnaryExpression,
+  cast: CastExpression,
+  await: UnaryExpression,
+  pointerIndirection: UnaryExpression,
+  addressOf: UnaryExpression}
+
+## The declarator for a user-defined unary operator overload, naming its single parameter.
+type UnaryOperatorDeclarator = record{
+  type: Type,
+  operator: OverloadableUnaryOperator,
+  parameter: FixedParameter}
+
+## An unbound generic type name, as used in a typeof expression (e.g. Dictionary<,>).
+type UnboundTypeName = wrap ((list UnboundTypeNamePart)@{minLength = 1:int32})
+
+## A single segment of an unbound type name, with its aliasing flag and generic dimension.
+type UnboundTypeNamePart = record{
+  identifier: Identifier,
+  aliased: boolean,
+  dimension: optional int32}
+
+## A type usable with the unsafe 'sizeof' operator: a value type or pointer type.
+type UnmanagedType = union{
+  value: ValueType,
+  pointer: PointerType}
+
+## A 'using alias = namespace-or-type;' directive introducing a using alias.
+type UsingAliasDirective = record{
+  alias: Identifier,
+  name: NamespaceOrTypeName}
+
+## A using directive: an alias directive, a namespace import, or a using-static directive.
+type UsingDirective = union{
+  alias: UsingAliasDirective,
+  namespace: NamespaceName,
+  static: TypeName}
+
+## A 'using' statement that deterministically disposes an acquired resource after its body.
+type UsingStatement = record{
+  acquisition: ResourceAcquisition,
+  body: EmbeddedStatement}
+
+## A struct or enum type, in its non-nullable or nullable ('?') form.
+type ValueType = union{
+  nonNullable: StructOrEnumType,
+  nullable: StructOrEnumType}
+
+## An identifier and optional initializer within a field or local variable declaration.
+type VariableDeclarator = record{
+  identifier: Identifier,
+  initializer: optional VariableInitializer}
+
+## A non-empty, comma-separated list of variable declarators, as used in an event declaration.
+type VariableDeclarators = wrap ((list VariableDeclarator)@{minLength = 1:int32})
+
+## The initializer of a variable: an expression or a nested array initializer.
+type VariableInitializer = union{
+  expression: Expression,
+  array: ArrayInitializer}
+
+## A reference to a variable, expressed as an expression.
+type VariableReference = wrap Expression
+
+## The in (contravariant) or out (covariant) variance annotation on a generic type parameter.
+type VarianceAnnotation = union{
+  in: unit,
+  out: unit}
+
+## A single type parameter of an interface or delegate, with optional variance annotation.
+type VariantTypeParameter = record{
+  attributes: optional Attributes,
+  variance: optional VarianceAnnotation,
+  parameter: TypeParameter}
+
+## The list of variant type parameters declared by a generic interface or delegate.
+type VariantTypeParameters = wrap (list VariantTypeParameter)
+
+## A single '{expression[,width][:format]}' hole within a verbatim interpolated string.
+type VerbatimInterpolation = record{
+  expression: Expression,
+  width: optional ConstantExpression,
+  format: optional string}
+
+## A while iteration statement that tests its condition before each execution of the body.
+type WhileStatement = record{
+  condition: BooleanExpression,
+  body: EmbeddedStatement}
+
+## A 'yield return' or 'yield break' statement used within an iterator.
+type YieldStatement = union{
+  return: Expression,
+  break: unit}

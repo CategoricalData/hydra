@@ -1,0 +1,393 @@
+# hydra-syntax: 2
+## Pegasus PDL code generator: converts Hydra modules to PDL schema files
+module hydra.ext.pegasus.coder
+
+import hydra.core.analysis
+import hydra.core.annotations
+import hydra.core.dependencies
+import hydra.core.environment
+import hydra.core.errors
+import hydra.core.file
+import hydra.core.formatting
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.names
+import hydra.core.packaging
+import hydra.core.print.model
+import hydra.core.serialization
+import hydra.core.strip
+import hydra.core.util as util
+import hydra.ext.pegasus.pdl as pdl
+import hydra.ext.pegasus.serde
+
+## Construct PDL schema files from type definitions, with topological sorting and cycle detection
+term constructModule = λcx, g, aliases, mod, typeDefs.
+  let groups := topologicalSortTypeDefinitions typeDefs
+  in optionals.match
+    (lists.find (λgrp. gt (lists.length grp) 1:int32) groups)
+    (let sortedDefs := lists.concat groups
+    in eithers.bind
+      (eithers.mapList
+        (λtypeDef. typeToSchema cx g aliases mod typeDef)
+        sortedDefs)
+      (λschemas. right (maps.fromList
+          (lists.map (toPair mod aliases) schemas))))
+    (λcycle. left Error{
+        other = OtherError{strings.concat2
+          "types form a cycle (unsupported in PDL): ["
+          (strings.concat2
+            (strings.join
+              ", "
+              (lists.map
+                (λtd. model.Name/ (TypeDefinition/name td))
+                cycle))
+            "]")}})
+
+## Create PDL annotations from an optional doc string
+term doc = λs. pdl.Annotations{doc = s, deprecated = false}
+
+## Encode a Hydra type as a PDL schema, failing if it resolves to a nested named schema
+term encode = λcx, g, aliases, t. case model.Type (deannotateType t) {
+    record rt = ifElse
+        (lists.isEmpty rt)
+        (encode
+          cx
+          g
+          aliases
+          model.Type{
+            literal = model.LiteralType{
+              integer = model.IntegerType{
+                `int32`}}})
+        (eithers.bind
+          (encodeType cx g aliases t)
+          (λres. eithers.either
+              (λschema. right schema)
+              (λ_. left Error{
+                  other = OtherError{strings.concat2
+                    "type resolved to an unsupported nested named schema: "
+                    (`type` t)}})
+              res)),
+    _ = eithers.bind
+        (encodeType cx g aliases t)
+        (λres. eithers.either
+            (λschema. right schema)
+            (λ_. left Error{
+                other = OtherError{strings.concat2
+                  "type resolved to an unsupported nested named schema: "
+                  (`type` t)}})
+            res)}
+
+## Encode a Hydra field type as a PDL enum field, converting the name to upper snake case
+term encodeEnumField = λcx, g, ft.
+  let name := model.FieldType/name ft in
+  let typ := model.FieldType/type ft in
+  eithers.bind
+    (getAnns cx g typ)
+    (λanns. right pdl.EnumField{
+        name = pdl.EnumFieldName{convertCase
+          util.CaseConvention{camel}
+          util.CaseConvention{upperSnake}
+          (model.Name/ name)},
+        annotations = anns})
+
+## Encode a type as a PDL schema together with a flag indicating whether it was optional
+term encodePossiblyOptionalType = λcx, g, aliases, typ. case model.Type (deannotateType typ) {
+    optional ot = eithers.bind
+        (encode cx g aliases ot)
+        (λt. right (t, true)),
+    record rt = eithers.bind
+        (encode cx g aliases typ)
+        (λt. right (t, false)),
+    union ut = eithers.bind
+        (encode cx g aliases typ)
+        (λt. right (t, false)),
+    literal lt = eithers.bind
+        (encode cx g aliases typ)
+        (λt. right (t, false)),
+    list lt = eithers.bind
+        (encode cx g aliases typ)
+        (λt. right (t, false)),
+    map mt = eithers.bind
+        (encode cx g aliases typ)
+        (λt. right (t, false)),
+    set st = eithers.bind
+        (encode cx g aliases typ)
+        (λt. right (t, false)),
+    variable name = eithers.bind
+        (encode cx g aliases typ)
+        (λt. right (t, false)),
+    wrap wt = eithers.bind
+        (encode cx g aliases typ)
+        (λt. right (t, false)),
+    either et = eithers.bind
+        (encode cx g aliases typ)
+        (λt. right (t, false)),
+    pair pt = eithers.bind
+        (encode cx g aliases typ)
+        (λt. right (t, false)),
+    void _ = eithers.bind
+        (encode cx g aliases typ)
+        (λt. right (t, false)),
+    annotated at = encodePossiblyOptionalType
+        cx
+        g
+        aliases
+        (model.AnnotatedType/body at)}
+
+## Encode a Hydra field type as a PDL record field
+term encodeRecordField = λcx, g, aliases, ft.
+  let name := model.FieldType/name ft in
+  let typ := model.FieldType/type ft in
+  eithers.bind
+    (getAnns cx g typ)
+    (λanns. eithers.bind
+        (encodePossiblyOptionalType cx g aliases typ)
+        (λoptResult.
+          let schema := first optResult in
+          let `optional` := second optResult in
+          right pdl.RecordField{
+            name = pdl.FieldName{model.Name/ name},
+            value = schema,
+            optional = `optional`,
+            annotations = anns}))
+
+## Encode a Hydra type as either a PDL Schema (Left) or a PDL NamedSchemaType (Right)
+term encodeType = λcx, g, aliases, typ. case model.Type typ {
+    annotated at = encodeType cx g aliases (model.AnnotatedType/body at),
+    either et = eithers.bind
+        (encode cx g aliases (model.EitherType/left et))
+        (λleftSchema. eithers.bind
+            (encode cx g aliases (model.EitherType/right et))
+            (λrightSchema.
+              let leftMember := pdl.UnionMember{
+                alias = given pdl.FieldName{"left"},
+                value = leftSchema,
+                annotations = noAnnotations} in
+              let rightMember := pdl.UnionMember{
+                alias = given pdl.FieldName{"right"},
+                value = rightSchema,
+                annotations = noAnnotations} in
+              right (left pdl.Schema{
+                union = pdl.UnionSchema{[leftMember, rightMember]}}))),
+    list lt = eithers.bind
+        (encode cx g aliases lt)
+        (λinner. right (left pdl.Schema{array = inner})),
+    literal lt = case model.LiteralType lt {
+        binary _ = right (left pdl.Schema{
+            primitive = pdl.PrimitiveType{
+              bytes}}),
+        boolean _ = right (left pdl.Schema{
+            primitive = pdl.PrimitiveType{
+              `boolean`}}),
+        float ft = case model.FloatType ft {
+            float32 _ = right (left pdl.Schema{
+                primitive = pdl.PrimitiveType{
+                  float}}),
+            float64 _ = right (left pdl.Schema{
+                primitive = pdl.PrimitiveType{
+                  double}}),
+            _ = left Error{
+                other = OtherError{strings.concat2
+                  "Expected "
+                  (strings.concat2
+                    "float32 or float64"
+                    (strings.concat2 ", found: " (`type` typ)))}}},
+        integer it = case model.IntegerType it {
+            int32 _ = right (left pdl.Schema{
+                primitive = pdl.PrimitiveType{
+                  int}}),
+            int64 _ = right (left pdl.Schema{
+                primitive = pdl.PrimitiveType{
+                  long}}),
+            _ = left Error{
+                other = OtherError{strings.concat2
+                  "Expected "
+                  (strings.concat2
+                    "int32 or int64"
+                    (strings.concat2 ", found: " (`type` typ)))}}},
+        string _ = right (left pdl.Schema{
+            primitive = pdl.PrimitiveType{
+              `string`}}),
+        _ = left Error{
+            other = OtherError{strings.concat2
+              "Expected "
+              (strings.concat2
+                "PDL-supported literal type"
+                (strings.concat2 ", found: " (`type` typ)))}}},
+    map mt = eithers.bind
+        (encode cx g aliases (model.MapType/values mt))
+        (λinner. right (left pdl.Schema{map = inner})),
+    pair pt = eithers.bind
+        (encode cx g aliases (model.PairType/first pt))
+        (λfirstSchema. eithers.bind
+            (encode cx g aliases (model.PairType/second pt))
+            (λsecondSchema.
+              let firstField := pdl.RecordField{
+                name = pdl.FieldName{"first"},
+                value = firstSchema,
+                optional = false,
+                annotations = noAnnotations} in
+              let secondField := pdl.RecordField{
+                name = pdl.FieldName{"second"},
+                value = secondSchema,
+                optional = false,
+                annotations = noAnnotations} in
+              right (right pdl.NamedSchemaType{
+                record = pdl.RecordSchema{
+                  fields = [firstField, secondField],
+                  includes = []}}))),
+    set st = eithers.bind
+        (encode cx g aliases st)
+        (λinner. right (left pdl.Schema{array = inner})),
+    variable name = right (left pdl.Schema{
+        named = pdlNameForElement aliases true name}),
+    wrap wt = encodeType cx g aliases wt,
+    optional ot = left Error{
+        other = OtherError{"optionals unexpected at top level"}},
+    record rt = eithers.bind
+        (eithers.mapList (encodeRecordField cx g aliases) rt)
+        (λrfields. right (right pdl.NamedSchemaType{
+            record = pdl.RecordSchema{
+              fields = rfields,
+              includes = []}})),
+    union rt = ifElse
+        (lists.foldl
+          (λb, t. and b (equal (deannotateType t) model.Type{`unit`}))
+          true
+          (lists.map (λf. model.FieldType/type f) rt))
+        (eithers.bind
+          (eithers.mapList (encodeEnumField cx g) rt)
+          (λfs. right (right pdl.NamedSchemaType{
+              enum = pdl.EnumSchema{
+                fields = fs}})))
+        (eithers.bind
+          (eithers.mapList (encodeUnionField cx g aliases) rt)
+          (λmembers. right (left pdl.Schema{
+              union = wrap(pdl.UnionSchema){members}}))),
+    _ = left Error{
+        other = OtherError{strings.concat2
+          "Expected "
+          (strings.concat2
+            "PDL-supported type"
+            (strings.concat2 ", found: " (`type` typ)))}}}
+
+## Encode a Hydra field type as a PDL union member, wrapping optional types in a null union
+term encodeUnionField = λcx, g, aliases, ft.
+  let name := model.FieldType/name ft in
+  let typ := model.FieldType/type ft in
+  eithers.bind
+    (getAnns cx g typ)
+    (λanns. eithers.bind
+        (encodePossiblyOptionalType cx g aliases typ)
+        (λoptResult.
+          let s := first optResult in
+          let `optional` := second optResult in
+          let schema := ifElse
+              `optional`
+              pdl.Schema{
+                union = pdl.UnionSchema{lists.map
+                  (λms. simpleUnionMember ms)
+                  [pdl.Schema{null}, s]}}
+              s in
+          right pdl.UnionMember{
+            alias = given pdl.FieldName{model.Name/ name},
+            value = schema,
+            annotations = anns}))
+
+## Get PDL annotations for a type by looking up its description in the graph
+term getAnns = λcx, g, typ. eithers.bind (getTypeDescription cx g typ) (λr. right (doc r))
+
+## Compute import aliases for a module's dependencies
+term importAliasesForModule = λcx, g, mod. eithers.bind
+    (moduleDependencyModuleNames cx g false true true false mod)
+    (λnss. right (maps.fromList
+        (lists.map
+          (λ`ns_`. (`ns_`, slashesToDots (ModuleName/ `ns_`)))
+          (sets.toList nss))))
+
+## Convert a Hydra module to a map of file paths to PDL schema strings
+term moduleToPdl = λmod, defs, cx, g. eithers.bind
+    (moduleToPegasusSchemas cx g mod defs)
+    (λfiles. right (maps.fromList
+        (lists.map
+          (λpair. (first pair, printExpr (parenthesize (schemaFileToExpr (second pair)))))
+          (maps.toList files))))
+
+## Convert a Hydra module and its definitions to PDL schema files
+term moduleToPegasusSchemas = λcx, g, mod, defs.
+  let partitioned := partitionDefinitions defs in
+  let typeDefs := first partitioned in
+  eithers.bind
+    (importAliasesForModule cx g mod)
+    (λaliases. constructModule cx g aliases mod typeDefs)
+
+## Empty PDL annotations
+term noAnnotations = pdl.Annotations{deprecated = false}
+
+## Convert a Hydra element name to a PDL qualified name
+term pdlNameForElement = λaliases, withNs, name.
+  let qn := qualifyName name in
+  let `ns_` := util.QualifiedName/moduleName qn in
+  let local := util.QualifiedName/local qn in
+  let alias := optionals.bind `ns_` (λn. maps.lookup n aliases) in
+  pdl.QualifiedName{
+    name = wrap(pdl.Name){local},
+    namespace = ifElse
+        withNs
+        (optionals.map
+          (λa. wrap(pdl.Namespace){a})
+          alias)
+        none}
+
+## Convert a module's namespace to a PDL namespace
+term pdlNameForModule = λmod. pdl.Namespace{slashesToDots (ModuleName/ (Module/name mod))}
+
+## Create a simple union member without an alias
+term simpleUnionMember = λschema. pdl.UnionMember{value = schema, annotations = noAnnotations}
+
+## Replace all forward slashes with dots in a string
+term slashesToDots = λs. strings.join "." (strings.splitOn "/" s)
+
+## Pair a file path derived from a module and schema name with the resulting PDL schema file
+term toPair = λmod, aliases, schemaPair.
+  let schema := first schemaPair in
+  let imports := second schemaPair in
+  let `ns_` := pdlNameForModule mod in
+  let local := pdl.Name/
+      (pdl.QualifiedName/name (pdl.NamedSchema/qualifiedName schema)) in
+  let path := moduleNameToFilePath
+      util.CaseConvention{camel}
+      FileExtension{"pdl"}
+      ModuleName{strings.concat2
+        (ModuleName/ (Module/name mod))
+        (strings.concat2 "/" local)} in
+  (path, pdl.SchemaFile{namespace = `ns_`, imports = imports, schemas = [schema]})
+
+## Convert a Hydra type definition into a named PDL schema together with its imports
+term typeToSchema = λcx, g, aliases, mod, typeDef.
+  let typ := model.TypeScheme/body (TypeDefinition/body typeDef)
+  in eithers.bind
+    (encodeType cx g aliases typ)
+    (λres.
+      let ptype := eithers.either
+          (λschema. pdl.NamedSchemaType{typeref = schema})
+          (λt. t)
+          res
+      in eithers.bind
+        (getTypeDescription cx g typ)
+        (λdescr.
+          let anns := doc descr in
+          let qname := pdlNameForElement
+              aliases
+              false
+              (TypeDefinition/name typeDef) in
+          right (pdl.NamedSchema{qualifiedName = qname, type = ptype, annotations = anns}, [])))

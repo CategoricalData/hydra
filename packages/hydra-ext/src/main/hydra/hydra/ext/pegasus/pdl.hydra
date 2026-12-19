@@ -1,0 +1,110 @@
+# hydra-syntax: 2
+## A model for PDL (Pegasus Data Language) schemas. Based on the specification at:
+##   https://linkedin.github.io/rest.li/pdl_schema
+module hydra.ext.pegasus.pdl
+
+import hydra.core.json.model
+
+## Annotations which can be applied to record fields, aliased union members, enum symbols, or named schemas
+type Annotations = record{
+  doc: optional string,
+  deprecated: boolean}
+
+## A single symbol of a PDL enum schema, with its optional annotations
+type EnumField = record{
+  name: EnumFieldName,
+  annotations: Annotations}
+
+## The name of a PDL enum symbol, conventionally in upper snake case
+type EnumFieldName = wrap string
+
+## A PDL enum schema, defined as a fixed set of enumerated symbols
+type EnumSchema = record{
+  fields: list EnumField}
+
+## The name of a record field or an aliased union member
+type FieldName = wrap string
+
+## The unqualified (non-namespaced) name of a PDL named schema
+type Name = wrap string
+
+## A PDL schema that has a qualified name: a record, enum, or typeref
+type NamedSchema = record{
+  qualifiedName: QualifiedName,
+  type: NamedSchemaType,
+  annotations: Annotations}
+
+## The variety of a PDL named schema: record, enum, or typeref
+type NamedSchemaType = union{
+  record: RecordSchema,
+  enum: EnumSchema,
+  typeref: Schema}
+
+## A dot-separated PDL namespace, analogous to a Java package name
+type Namespace = wrap string
+
+## The Java package under which generated bindings for a schema file are placed
+type Package = wrap string
+
+## One of the built-in PDL primitive types
+type PrimitiveType = union{
+  boolean: unit,
+  bytes: unit,
+  double: unit,
+  float: unit,
+  int: unit,
+  long: unit,
+  string: unit}
+
+## A custom key/value property attached to a PDL schema, field, or member
+type Property = record{
+  key: PropertyKey,
+  value: optional Value}
+
+## The key of a custom PDL schema property, e.g. a dot-separated path
+type PropertyKey = wrap string
+
+## A PDL name together with the optional namespace that qualifies it
+type QualifiedName = record{
+  name: Name,
+  namespace: optional Namespace}
+
+## Note: the default value for an enum-valued must be one of the enumerated string symbols
+type RecordField = record{
+  name: FieldName,
+  value: Schema,
+  optional: boolean,
+  default: optional Value,
+  annotations: Annotations}
+
+## Note: all included schemas must be record schemas
+type RecordSchema = record{
+  fields: list RecordField,
+  includes: list NamedSchema}
+
+## A PDL data schema: either a primitive, a reference by name, or a complex type
+type Schema = union{
+  array: Schema,
+  fixed: int32,
+  inline: NamedSchema,
+  map: Schema,
+  named: QualifiedName,
+  null: unit,
+  primitive: PrimitiveType,
+  union: UnionSchema}
+
+## A .pdl source file: a namespace declaration, imports, and one or more named schemas
+type SchemaFile = record{
+  namespace: Namespace,
+  package: optional Package,
+  imports: list QualifiedName,
+  schemas: list NamedSchema}
+
+## Note: annotations are only available for aliased members
+type UnionMember = record{
+  alias: optional FieldName,
+  value: Schema,
+  annotations: Annotations}
+
+## Note: unions are not allowed as member types of other unions
+type UnionSchema = wrap (list UnionMember)

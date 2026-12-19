@@ -1,0 +1,214 @@
+# hydra-syntax: 2
+## Test case types for the bidirectional Avro coder
+module hydra.ext.avro.testing
+
+import hydra.core.json.model
+import hydra.core.model
+import hydra.ext.avro.schema
+
+## A test case for the bidirectional Avro coder
+type AvroTestCase = union{
+
+  ## Type-level forward mapping (Avro Schema -> Hydra Type)
+  typeLevelForward: TypeLevelForwardTestCase,
+
+  ## Type-level reverse mapping (Hydra Type -> Avro Schema)
+  typeLevelReverse: TypeLevelReverseTestCase,
+
+  ## Type-level round-trip starting from Avro (Avro -> Hydra -> Avro)
+  typeLevelRoundTripAvro: TypeLevelRoundTripAvroTestCase,
+
+  ## Type-level round-trip starting from Hydra (Hydra -> Avro -> Hydra)
+  typeLevelRoundTripHydra: TypeLevelRoundTripHydraTestCase,
+
+  ## Term-level forward mapping (JSON -> Hydra Term)
+  termLevelForward: TermLevelForwardTestCase,
+
+  ## Term-level reverse mapping (Hydra Term -> JSON)
+  termLevelReverse: TermLevelReverseTestCase,
+
+  ## Term-level round-trip starting from JSON (JSON -> Term -> JSON)
+  termLevelRoundTripJson: TermLevelRoundTripJsonTestCase,
+
+  ## Term-level round-trip starting from a term (Term -> JSON -> Term)
+  termLevelRoundTripTerm: TermLevelRoundTripTermTestCase,
+
+  ## Union-specific encoding and decoding
+  union: UnionTestCase,
+
+  ## Name mapping between Hydra and Avro
+  nameMapping: NameMappingTestCase,
+
+  ## Lossy conversion with annotation stashing
+  lossiness: LossinessTestCase,
+
+  ## Schema serialization to and from JSON
+  schemaSerialization: SchemaSerializationTestCase}
+
+## A test case which verifies that lossy conversions stash original information in annotations
+type LossinessTestCase = record{
+
+  ## A human-readable description of what this test case covers
+  description: string,
+
+  ## The original Avro schema containing information that may be lost
+  originalSchema: Schema,
+
+  ## The resulting Hydra type, which should carry annotations for any lost information
+  hydraType: Type,
+
+  ## The Avro schema recovered from the annotated Hydra type
+  recoveredSchema: Schema,
+
+  ## Whether the adapter reports this conversion as lossy
+  isLossy: boolean}
+
+## A test case for bidirectional name mapping between Hydra and Avro
+type NameMappingTestCase = record{
+
+  ## A human-readable description of what this test case covers
+  description: string,
+
+  ## The Hydra name
+  hydraName: Name,
+
+  ## The expected Avro qualified name (dotted string)
+  avroName: string,
+
+  ## The expected Avro namespace, if any
+  avroNamespace: optional string}
+
+## A test case for Avro schema serialization to and from JSON
+type SchemaSerializationTestCase = record{
+
+  ## A human-readable description of what this test case covers
+  description: string,
+
+  ## The Avro schema
+  schema: Schema,
+
+  ## The expected JSON representation of the schema
+  json: Value}
+
+## A test case which encodes a JSON value as a Hydra term using an Avro schema
+type TermLevelForwardTestCase = record{
+
+  ## A human-readable description of what this test case covers
+  description: string,
+
+  ## The Avro schema describing the JSON value
+  schema: Schema,
+
+  ## The input JSON value
+  json: Value,
+
+  ## The expected Hydra term
+  term: Term}
+
+## A test case which decodes a Hydra term to a JSON value using an Avro schema
+type TermLevelReverseTestCase = record{
+
+  ## A human-readable description of what this test case covers
+  description: string,
+
+  ## The Avro schema describing the expected JSON value
+  schema: Schema,
+
+  ## The input Hydra term
+  term: Term,
+
+  ## The expected JSON value
+  json: Value}
+
+## A test case which encodes a JSON value as a Hydra term and decodes it back, verifying the result
+type TermLevelRoundTripJsonTestCase = record{
+
+  ## A human-readable description of what this test case covers
+  description: string,
+
+  ## The Avro schema describing the JSON value
+  schema: Schema,
+
+  ## The original JSON value
+  json: Value,
+
+  ## The expected JSON value after the round-trip, which may differ from the original due to normalization
+  expectedJson: Value}
+
+## A test case which decodes a Hydra term to JSON and encodes it back, verifying the result
+type TermLevelRoundTripTermTestCase = record{
+
+  ## A human-readable description of what this test case covers
+  description: string,
+
+  ## The Hydra type of the term
+  type: Type,
+
+  ## The original Hydra term
+  term: Term,
+
+  ## The expected Hydra term after the round-trip, which may differ from the original due to normalization
+  expectedTerm: Term}
+
+## A test case which maps an Avro schema to a Hydra type and compares the result
+type TypeLevelForwardTestCase = record{
+
+  ## A human-readable description of what this test case covers
+  description: string,
+
+  ## The input Avro schema
+  schema: Schema,
+
+  ## The expected Hydra type
+  type: Type}
+
+## A test case which maps a Hydra type to an Avro schema and compares the result
+type TypeLevelReverseTestCase = record{
+
+  ## A human-readable description of what this test case covers
+  description: string,
+
+  ## The input Hydra type
+  type: Type,
+
+  ## The expected Avro schema
+  schema: Schema}
+
+## A test case which maps an Avro schema to a Hydra type and back, verifying the result
+type TypeLevelRoundTripAvroTestCase = record{
+
+  ## A human-readable description of what this test case covers
+  description: string,
+
+  ## The original Avro schema
+  schema: Schema,
+
+  ## The expected Avro schema after the round-trip, which may differ from the original due to normalization or information loss
+  expectedSchema: Schema}
+
+## A test case which maps a Hydra type to an Avro schema and back, verifying the result
+type TypeLevelRoundTripHydraTestCase = record{
+
+  ## A human-readable description of what this test case covers
+  description: string,
+
+  ## The original Hydra type
+  type: Type,
+
+  ## The expected Hydra type after the round-trip, which may differ from the original due to normalization or information loss
+  expectedType: Type}
+
+## A test case for union type encoding and decoding, covering the various strategies for representing unions in Avro
+type UnionTestCase = record{
+
+  ## A human-readable description of what this test case covers
+  description: string,
+
+  ## The Hydra union type
+  hydraType: Type,
+
+  ## The expected Avro schema (enum for all-unit unions, record with optional fields for general unions)
+  avroSchema: Schema,
+
+  ## Pairs of corresponding Hydra terms and JSON values for this union
+  termPairs: list (Term, Value)}

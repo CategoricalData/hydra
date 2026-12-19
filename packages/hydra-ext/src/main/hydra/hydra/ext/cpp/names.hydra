@@ -1,0 +1,120 @@
+# hydra-syntax: 2
+## C++ naming utilities: encoding Hydra names as C++ names
+module hydra.ext.cpp.names
+
+import hydra.core.formatting
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps
+import hydra.core.lib.optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.names
+import hydra.core.packaging
+import hydra.core.util
+import hydra.ext.cpp.environment
+import hydra.ext.cpp.language
+import hydra.ext.cpp.syntax
+import hydra.ext.cpp.utils
+
+## Get the C++ class name from a Hydra Name
+term className = λname. sanitizeCppName (localNameOf name)
+
+## Create a type reference, optionally wrapped in shared_ptr
+term createTypeReference = λisPointer, env, name.
+  let baseType := TypeExpression{
+    basic = BasicType{
+      named = encodeName
+          true
+          CaseConvention{
+            pascal}
+          env
+          name}}
+  in ifElse isPointer (toConstType baseType) baseType
+
+## Encode an enum value with appropriate naming convention
+term encodeEnumValue = encodeName false CaseConvention{upperSnake}
+
+## Encode a field name with appropriate naming convention
+term encodeFieldName = λenv, fname. encodeName false CaseConvention{lowerSnake} env fname
+
+## Encode a name with specified convention
+term encodeName = λisQualified, conv, env, name.
+  let focusNs := first
+      (ModuleNames/focus (CppEnvironment/namespaces env)), boundVars := second (CppEnvironment/boundTypeVariables env), qualName := qualifyName name, mns := QualifiedName/moduleName qualName, local := QualifiedName/local qualName, cppLocal := sanitizeCppName
+      (convertCase CaseConvention{camel} conv local), cppNs := λnsVal. strings.join
+        "::"
+        (lists.map
+          (convertCase
+            CaseConvention{camel}
+            CaseConvention{lowerSnake})
+          (strings.splitOn "." (ModuleName/ nsVal)))
+  in ifElse
+    isQualified
+    (match
+      (lookup name boundVars)
+      (match
+        mns
+        cppLocal
+        (λnsVal. strings.concat2 (cppNs nsVal) (strings.concat2 "::" cppLocal)))
+      (λn. n))
+    cppLocal
+
+## Encode a qualified name with namespace
+term encodeNameQualified = λenv, name.
+  let boundVars := second (CppEnvironment/boundTypeVariables env), focusNs := first (ModuleNames/focus (CppEnvironment/namespaces env)), qualName := qualifyName name, mns := QualifiedName/moduleName qualName, local := QualifiedName/local qualName
+  in match
+    (lookup name boundVars)
+    (ifElse
+      (equal mns (given focusNs))
+      (sanitizeCppName local)
+      (strings.join "::" (lists.map sanitizeCppName (strings.splitOn "." (Name/ name)))))
+    (λn. n)
+
+## Encode a namespace as a C++ namespace string
+term encodeNamespace = λnsVal. strings.join
+    "::"
+    (lists.map
+      (convertCase CaseConvention{camel} CaseConvention{lowerSnake})
+      (strings.splitOn "." (ModuleName/ nsVal)))
+
+## Encode a type variable name
+term encodeTypeVariable = λname. capitalize (Name/ name)
+
+## Get the forward header name for a namespace
+term fwdHeaderName = λnsVal. unqualifyName QualifiedName{moduleName = given nsVal, local = "Fwd"}
+
+## Create a namespace declaration wrapping inner declarations
+term namespaceDecl = λnsVal, decls. Declaration{
+    namespace = NamespaceDeclaration{
+      name = encodeNamespace nsVal,
+      declarations = decls}}
+
+## Get the partial visitor name for a type
+term partialVisitorName = λname. sanitizeCppName (strings.concat2 (localNameOf name) "PartialVisitor")
+
+## Sanitize a name to be valid in C++
+term sanitizeCppName = sanitizeWithUnderscores cppReservedWords
+
+## Create a reference to a term variable
+term termVariableReference = variableReference CaseConvention{lowerSnake}
+
+## Create a reference to a type variable
+term typeVariableReference = λenv, name. TypeExpression{
+    basic = BasicType{
+      named = encodeName
+          true
+          CaseConvention{pascal}
+          env
+          name}}
+
+## Create a variable reference expression
+term variableReference = λconv, env, name. createIdentifierExpr (encodeName true conv env name)
+
+## Get the variant name by combining type name and field name
+term variantName = λtname, fname. sanitizeCppName (strings.concat2 (localNameOf tname) (capitalize (Name/ fname)))
+
+## Get the visitor name for a type
+term visitorName = λname. sanitizeCppName (strings.concat2 (localNameOf name) "Visitor")

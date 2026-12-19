@@ -1,0 +1,42 @@
+# hydra-syntax: 2
+## A model for Hydra transformation workflows
+module hydra.ext.workflow
+
+import hydra.core.model
+import hydra.core.packaging
+
+## The specification of a Hydra schema, provided as a set of modules and a distinguished type
+type HydraSchemaSpec = record{
+
+  ## The modules to include in the schema graph
+  modules: list Module,
+
+  ## The name of the top-level type; all data which passes through the workflow will be instances of this type
+  typeName: Name}
+
+## The specification of a schema at the source end of a workflow
+type SchemaSpec = union{
+
+  ## A native Hydra schema
+  hydra: HydraSchemaSpec,
+
+  ## A schema provided as a file, available at the given file path
+  file: string,
+
+  ## A schema which will be provided within the workflow
+  provided: unit}
+
+## The specification of a workflow which takes a schema specification, reads data from a directory, and writes data to another directory
+type TransformWorkflow = record{
+
+  ## A descriptive name for the workflow
+  name: string,
+
+  ## The schema specification
+  schemaSpec: SchemaSpec,
+
+  ## The source directory
+  srcDir: string,
+
+  ## The destination directory
+  destDir: string}

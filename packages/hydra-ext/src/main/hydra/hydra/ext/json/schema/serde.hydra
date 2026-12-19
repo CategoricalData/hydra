@@ -1,0 +1,245 @@
+# hydra-syntax: 2
+## Serialization functions for converting JSON Schema documents to JSON values
+module hydra.ext.json.schema.serde
+
+import hydra.core.json.model
+import hydra.core.json.writer
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs
+import hydra.ext.json.schema.model
+
+## Encode additional items as a JSON value
+term additionalItemsToExpr = λai. case AdditionalItems ai {any b = Value{boolean = b}, schema schema = schemaToExpr schema}
+
+## Encode an array restriction as a key-value pair
+term arrayRestrictionToExpr = λr. case ArrayRestriction r {
+    items items = itemsToExpr items,
+    additionalItems ai = (keyAdditionalItems, additionalItemsToExpr ai),
+    minItems n = (keyMinItems, integerToExpr n),
+    maxItems n = (keyMaxItems, integerToExpr n),
+    uniqueItems b = (keyUniqueItems, Value{boolean = b})}
+
+## Extract a name-keyed map from a JSON object value (field order is dropped)
+term fromObject = λv. case Value v {object mp = maps.fromList mp}
+
+## Encode an integer as a JSON number value
+term integerToExpr = λn. Value{number = bigintToDecimal (int32ToBigint n)}
+
+## Encode items as a key-value pair
+term itemsToExpr = λitems. (
+    keyItems,
+    case Items items {sameItems schema = schemaToExpr schema, varItems schemas = Value{array = lists.map schemaToExpr schemas}})
+
+## Convert a JSON Schema document to a JSON value
+term jsonSchemaDocumentToJsonValue = λdoc.
+  let mid := Document/id doc, mdefs := Document/definitions doc, root := Document/root doc, schemaMap := fromObject (schemaToExpr root), restMap := fromObject
+      (toObject
+        [
+          (keyId, optionals.map (λi. Value{string = i}) mid),
+          (keySchema, optionals.given Value{string = "http://json-schema.org/2020-12/schema"}),
+          (
+            keyDefinitions,
+            optionals.map
+              (λmp. Value{
+                  object = lists.map
+                      (λp. let k := first p, schema := second p in (Keyword/ k, schemaToExpr schema))
+                      (maps.toList mp)})
+              mdefs)])
+  in Value{object = maps.toList (maps.union schemaMap restMap)}
+
+## Convert a JSON Schema document to a JSON string
+term jsonSchemaDocumentToString = λdoc. printJson (jsonSchemaDocumentToJsonValue doc)
+
+## The JSON Schema "additionalItems" keyword
+term keyAdditionalItems = "additionalItems"
+
+## The JSON Schema "additionalProperties" keyword
+term keyAdditionalProperties = "additionalProperties"
+
+## The JSON Schema "allOf" keyword
+term keyAllOf = "allOf"
+
+## The JSON Schema "anyOf" keyword
+term keyAnyOf = "anyOf"
+
+## The JSON Schema "$defs" keyword, used for reusable schema definitions
+term keyDefinitions = "$defs"
+
+## The JSON Schema "dependencies" keyword
+term keyDependencies = "dependencies"
+
+## The JSON Schema "description" keyword
+term keyDescription = "description"
+
+## The JSON Schema "enum" keyword
+term keyEnum = "enum"
+
+## The JSON Schema "exclusiveMaximum" keyword
+term keyExclusiveMaximum = "exclusiveMaximum"
+
+## The JSON Schema "exclusiveMinimum" keyword
+term keyExclusiveMinimum = "exclusiveMinimum"
+
+## The JSON Schema "$id" keyword, identifying the schema
+term keyId = "$id"
+
+## The JSON Schema "items" keyword
+term keyItems = "items"
+
+## The JSON Schema "label" keyword
+term keyLabel = "label"
+
+## The JSON Schema "maxItems" keyword
+term keyMaxItems = "maxItems"
+
+## The JSON Schema "maxLength" keyword
+term keyMaxLength = "maxLength"
+
+## The JSON Schema "maxProperties" keyword
+term keyMaxProperties = "maxProperties"
+
+## The JSON Schema "maximum" keyword
+term keyMaximum = "maximum"
+
+## The JSON Schema "minItems" keyword
+term keyMinItems = "minItems"
+
+## The JSON Schema "minLength" keyword
+term keyMinLength = "minLength"
+
+## The JSON Schema "minProperties" keyword
+term keyMinProperties = "minProperties"
+
+## The JSON Schema "minimum" keyword
+term keyMinimum = "minimum"
+
+## The JSON Schema "multipleOf" keyword
+term keyMultipleOf = "multipleOf"
+
+## The JSON Schema "not" keyword
+term keyNot = "not"
+
+## The JSON Schema "oneOf" keyword
+term keyOneOf = "oneOf"
+
+## The JSON Schema "pattern" keyword
+term keyPattern = "pattern"
+
+## The JSON Schema "patternProperties" keyword
+term keyPatternProperties = "patternProperties"
+
+## The JSON Schema "properties" keyword
+term keyProperties = "properties"
+
+## The JSON Schema "$ref" keyword, used for schema references
+term keyRef = "$ref"
+
+## The JSON Schema "required" keyword
+term keyRequired = "required"
+
+## The JSON Schema "$schema" keyword, identifying the schema dialect
+term keySchema = "$schema"
+
+## The JSON Schema "title" keyword
+term keyTitle = "title"
+
+## The JSON Schema "type" keyword
+term keyType = "type"
+
+## The JSON Schema "uniqueItems" keyword
+term keyUniqueItems = "uniqueItems"
+
+## Encode a keyword-schema-or-array pair as a key-value pair
+term keywordSchemaOrArrayToExpr = λp. let k := first p, s := second p in (Keyword/ k, schemaOrArrayToExpr s)
+
+## Encode a keyword as a JSON string value
+term keywordToExpr = λk. Value{string = Keyword/ k}
+
+## Encode a multiple restriction as a key-value pair
+term multipleRestrictionToExpr = λr. case MultipleRestriction r {
+    allOf schemas = (keyAllOf, Value{array = lists.map schemaToExpr schemas}),
+    anyOf schemas = (keyAnyOf, Value{array = lists.map schemaToExpr schemas}),
+    oneOf schemas = (keyOneOf, Value{array = lists.map schemaToExpr schemas}),
+    not schema = (keyNot, schemaToExpr schema),
+    enum values = (keyEnum, Value{array = values})}
+
+## Encode a numeric restriction as a list of key-value pairs
+term numericRestrictionToExpr = λr. case NumericRestriction r {
+    minimum lim = let value := Limit/value lim, excl := Limit/exclusive lim
+      in lists.concat
+        [[(keyMinimum, integerToExpr value)], ifElse excl [(keyExclusiveMinimum, Value{boolean = true})] []],
+    maximum lim = let value := Limit/value lim, excl := Limit/exclusive lim
+      in lists.concat
+        [[(keyMaximum, integerToExpr value)], ifElse excl [(keyExclusiveMaximum, Value{boolean = true})] []],
+    multipleOf n = [(keyMultipleOf, integerToExpr n)]}
+
+## Encode an object restriction as a key-value pair
+term objectRestrictionToExpr = λr. case ObjectRestriction r {
+    properties props = (keyProperties, Value{object = lists.map propertyToExpr (maps.toList props)}),
+    additionalProperties ai = (keyAdditionalProperties, additionalItemsToExpr ai),
+    required keys = (keyRequired, Value{array = lists.map keywordToExpr keys}),
+    minProperties n = (keyMinProperties, integerToExpr n),
+    maxProperties n = (keyMaxProperties, integerToExpr n),
+    dependencies deps = (keyDependencies, Value{object = lists.map keywordSchemaOrArrayToExpr (maps.toList deps)}),
+    patternProperties props = (keyPatternProperties, Value{object = lists.map patternPropertyToExpr (maps.toList props)})}
+
+## Encode a pattern property pair as a key-value pair
+term patternPropertyToExpr = λp. let pat := first p, s := second p in (RegularExpression/ pat, schemaToExpr s)
+
+## Encode a property pair as a key-value pair
+term propertyToExpr = λp. let k := first p, s := second p in (Keyword/ k, schemaToExpr s)
+
+## Encode a restriction as a list of key-value pairs
+term restrictionToExpr = λr. case Restriction r {
+    type t = [(keyType, typeToExpr t)],
+    string sr = [stringRestrictionToExpr sr],
+    number nr = numericRestrictionToExpr nr,
+    array ar = [arrayRestrictionToExpr ar],
+    object or = [objectRestrictionToExpr or],
+    multiple mr = [multipleRestrictionToExpr mr],
+    reference sr = [(keyRef, schemaReferenceToExpr sr)],
+    title s = [(keyTitle, Value{string = s})],
+    description s = [(keyDescription, Value{string = s})]}
+
+## Encode a schema or array as a JSON value
+term schemaOrArrayToExpr = λsoa. case SchemaOrArray soa {
+    schema s = schemaToExpr s,
+    array keys = Value{array = lists.map keywordToExpr keys}}
+
+## Encode a schema reference as a JSON string value
+term schemaReferenceToExpr = λsr. Value{string = SchemaReference/ sr}
+
+## Encode a schema as a JSON object value
+term schemaToExpr = λs. Value{object = lists.concat (lists.map restrictionToExpr (Schema/ s))}
+
+## Encode a string restriction as a key-value pair
+term stringRestrictionToExpr = λr. case StringRestriction r {
+    maxLength n = (keyMaxLength, Value{number = bigintToDecimal (int32ToBigint n)}),
+    minLength n = (keyMinLength, Value{number = bigintToDecimal (int32ToBigint n)}),
+    pattern re = (keyPattern, Value{string = RegularExpression/ re})}
+
+## Construct a JSON object from a list of optional key-value pairs, filtering out Nothing values
+term toObject = λpairs. Value{
+    object = optionals.givens
+        (lists.map
+          (λp. let k := first p, mv := second p in optionals.map (λv. (k, v)) mv)
+          pairs)}
+
+## Encode a type name as a JSON string value
+term typeNameToExpr = λt. case TypeName t {
+    string _ = Value{string = "string"},
+    integer _ = Value{string = "integer"},
+    number _ = Value{string = "number"},
+    boolean _ = Value{string = "boolean"},
+    null _ = Value{string = "null"},
+    array _ = Value{string = "array"},
+    object _ = Value{string = "object"}}
+
+## Encode a type as a JSON value
+term typeToExpr = λt. case Type t {
+    single name = typeNameToExpr name,
+    multiple names = Value{array = lists.map typeNameToExpr names}}

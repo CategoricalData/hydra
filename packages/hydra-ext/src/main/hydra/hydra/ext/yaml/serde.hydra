@@ -1,0 +1,204 @@
+# hydra-syntax: 2
+## Native YAML serialization: YAML Node to String
+module hydra.ext.yaml.serde
+
+import hydra.core.formatting
+import hydra.core.lib.chars
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+import hydra.core.yaml.model
+
+## Escape single quotes by doubling them
+term escapeSingleQuotes = λs.
+  let squote := 39:int32
+  in strings.fromList
+    (lists.bind (strings.toList s) (λc. ifElse (equal c squote) [squote, squote] [c]))
+
+## Check if a string has leading or trailing whitespace
+term hasLeadingTrailingSpace = λs.
+  let chars := strings.toList s
+  in or
+    (optionals.withDefault false (optionals.map (λc. isSpace c) (lists.head chars)))
+    (optionals.withDefault false (optionals.map (λc. isSpace c) (lists.last chars)))
+
+## Serialize a YAML node to a string
+term hydraYamlToString = λnode. writeNode node
+
+## Indent all lines of a string by 2 spaces
+term indentString = λs. strings.concat
+    (lists.map
+      (λline. ifElse (strings.isEmpty line) "" (strings.concat ["  ", line, "\n"]))
+      (lines s))
+
+## Check if character codes represent a decimal number
+term isDecimalString = λchars.
+  let dotCode := 46:int32 in
+  let parts := lists.span (λc. not (equal c dotCode)) chars in
+  let before := first parts in
+  let afterWithDot := second parts in
+  ifElse
+    (lists.isEmpty before)
+    false
+    (ifElse
+      (lists.isEmpty afterWithDot)
+      false
+      (let after := lists.drop 1:int32 afterWithDot
+      in ifElse
+        (lists.isEmpty after)
+        false
+        (let isDigitFn := λc. and (gte c 48:int32) (lte c 57:int32)
+        in and
+          (lists.isEmpty (lists.filter (λc. not (isDigitFn c)) before))
+          (lists.isEmpty (lists.filter (λc. not (isDigitFn c)) after)))))
+
+## Check if a string looks like a number
+term looksLikeNumber = λs.
+  let chars := strings.toList s
+  in optionals.withDefault
+    false
+    (optionals.map
+      (λp.
+        let firstCh := first p, tailCh := second p, rest := ifElse (equal firstCh 45:int32) tailCh chars, isDigitFn := λc. and (gte c 48:int32) (lte c 57:int32), allDigits := and
+            (not (lists.isEmpty rest))
+            (lists.isEmpty (lists.filter (λc. not (isDigitFn c)) rest))
+        in ifElse allDigits true (isDecimalString rest))
+      (lists.uncons chars))
+
+## Check if a string needs quoting in YAML
+term needsQuoting = λs. ifElse
+    (strings.isEmpty s)
+    true
+    (ifElse
+      (lists.member s yamlReservedWords)
+      true
+      (ifElse
+        (looksLikeNumber s)
+        true
+        (let chars := strings.toList s in
+        let specials := strings.toList yamlSpecialChars in
+        let hasSpecial := not (lists.isEmpty (lists.filter (λc. lists.member c specials) chars)) in
+        ifElse hasSpecial true (hasLeadingTrailingSpace s))))
+
+## Write a mapping entry in block style
+term writeMappingEntry = λentry.
+  let key := first entry in
+  let value := second entry in
+  case Node value {
+    scalar s = strings.concat [writeNodeInline key, ": ", writeScalar s, "\n"],
+    sequence items = ifElse
+        (lists.isEmpty items)
+        (strings.concat [writeNodeInline key, ": []\n"])
+        (strings.concat
+          [writeNodeInline key, ":\n", indentString (writeNode value)]),
+    mapping m = ifElse
+        (equal (maps.size m) 0:int32)
+        (strings.concat [writeNodeInline key, ": {}\n"])
+        (strings.concat
+          [writeNodeInline key, ":\n", indentString (writeNode value)])}
+
+## Write a mapping entry for the first item of a sequence element
+term writeMappingEntryInline = λentry.
+  let key := first entry in
+  let value := second entry in
+  case Node value {
+    scalar s = strings.concat [writeNodeInline key, ": ", writeScalar s, "\n"],
+    sequence items = ifElse
+        (lists.isEmpty items)
+        (strings.concat [writeNodeInline key, ": []\n"])
+        (strings.concat
+          [writeNodeInline key, ":\n", indentString (writeNode value)]),
+    mapping m = ifElse
+        (equal (maps.size m) 0:int32)
+        (strings.concat [writeNodeInline key, ": {}\n"])
+        (strings.concat
+          [writeNodeInline key, ":\n", indentString (writeNode value)])}
+
+## Write a YAML node as a top-level value in block style
+term writeNode = λnode. case Node node {
+    scalar s = strings.concat2 (writeScalar s) "\n",
+    sequence items = ifElse
+        (lists.isEmpty items)
+        "[]\n"
+        (strings.concat (lists.map (λitem. writeSequenceItem item) items)),
+    mapping m = ifElse
+        (equal (maps.size m) 0:int32)
+        "{}\n"
+        (strings.concat (lists.map (λe. writeMappingEntry e) (maps.toList m)))}
+
+## Write a node inline (for use as a mapping key)
+term writeNodeInline = λnode. case Node node {
+    scalar s = writeScalar s,
+    sequence items = strings.concat
+        ["[", strings.join ", " (lists.map (λitem. writeNodeInline item) items), "]"],
+    mapping m = let writeFlowEntry := λe. strings.concat
+            [writeNodeInline (first e), ": ", writeNodeInline (second e)]
+      in strings.concat
+        ["{", strings.join ", " (lists.map writeFlowEntry (maps.toList m)), "}"]}
+
+## Write a scalar value
+term writeScalar = λs. case Scalar s {
+    bool b = ifElse b "true" "false",
+    decimal d = printDecimal d,
+    float f = printFloat64 f,
+    int i = printBigint i,
+    null _ = "null",
+    str str = writeString str}
+
+## Write a sequence item in block style
+term writeSequenceItem = λnode. case Node node {
+    scalar s = strings.concat ["- ", writeScalar s, "\n"],
+    sequence items = ifElse
+        (lists.isEmpty items)
+        "- []\n"
+        (strings.concat2 "-\n" (indentString (writeNode node))),
+    mapping m = ifElse
+        (equal (maps.size m) 0:int32)
+        "- {}\n"
+        (let entries := maps.toList m
+        in optionals.withDefault
+          ""
+          (optionals.map
+            (λp.
+              let firstEntry := first p, restEntries := second p, firstStr := writeMappingEntryInline firstEntry, restStr := strings.concat
+                  (lists.map (λe. writeMappingEntry e) restEntries)
+              in strings.concat ["- ", firstStr, indentString restStr])
+            (lists.uncons entries)))}
+
+## Write a string value, quoting if necessary
+term writeString = λs. ifElse (needsQuoting s) (strings.concat ["'", escapeSingleQuotes s, "'"]) s
+
+## YAML reserved words that need quoting
+term yamlReservedWords =
+  [
+    "true",
+    "false",
+    "null",
+    "~",
+    "yes",
+    "no",
+    "on",
+    "off",
+    "True",
+    "False",
+    "Null",
+    "Yes",
+    "No",
+    "On",
+    "Off",
+    "TRUE",
+    "FALSE",
+    "NULL",
+    "YES",
+    "NO",
+    "ON",
+    "OFF"]
+
+## YAML special characters that trigger quoting
+term yamlSpecialChars = ": {}[]#,&*!|>'\"%@`"

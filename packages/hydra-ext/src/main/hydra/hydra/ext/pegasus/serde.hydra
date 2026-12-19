@@ -1,0 +1,97 @@
+# hydra-syntax: 2
+## Serialization functions for converting Pegasus PDL AST to abstract expressions
+module hydra.ext.pegasus.serde
+
+import hydra.core.formatting
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.strings as strings
+import hydra.core.serialization
+import hydra.ext.pegasus.pdl
+
+## Convert PDL annotations to an optional expression (doc comment)
+term annotationsToExpr = λanns. let d := Annotations/doc anns in optionals.map (λs. cst (javaStyleComment s)) d
+
+## Convert a PDL enum field to an expression
+term enumFieldToExpr = λef.
+  let name := EnumFieldName/ (EnumField/name ef), anns := EnumField/annotations ef
+  in withAnnotations anns (cst name)
+
+## Convert a qualified name to an import expression
+term importToExpr = λqn. spaceSep [cst "import", qualifiedNameToExpr qn]
+
+## Convert a named schema to an expression
+term namedSchemaToExpr = λns.
+  let qn := NamedSchema/qualifiedName ns, t := NamedSchema/type ns, anns := NamedSchema/annotations ns
+  in withAnnotations
+    anns
+    (case NamedSchemaType t {
+      record rs = let fields := RecordSchema/fields rs
+        in spaceSep
+          [cst "record", qualifiedNameToExpr qn, curlyBracesList none fullBlockStyle (lists.map recordFieldToExpr fields)],
+      enum es = let fields := EnumSchema/fields es
+        in spaceSep
+          [cst "enum", qualifiedNameToExpr qn, curlyBracesList none fullBlockStyle (lists.map enumFieldToExpr fields)],
+      typeref schema = spaceSep
+          [cst "typeref", qualifiedNameToExpr qn, cst "=", schemaToExpr schema]})
+
+## Convert a primitive type to an expression
+term primitiveTypeToExpr = λpt. cst
+    (case PrimitiveType pt {
+      boolean _ = "boolean",
+      bytes _ = "bytes",
+      double _ = "double",
+      float _ = "float",
+      int _ = "int",
+      long _ = "long",
+      string _ = "string"})
+
+## Convert a qualified name to an expression
+term qualifiedNameToExpr = λqn.
+  let name := Name/ (QualifiedName/name qn), ns := QualifiedName/namespace qn, parts := optionals.givens
+      [optionals.map (λn. Namespace/ n) ns, optionals.given name]
+  in cst (strings.join "." parts)
+
+## Convert a record field to an expression
+term recordFieldToExpr = λrf.
+  let name := FieldName/ (RecordField/name rf), schema := RecordField/value rf, `optional` := RecordField/optional rf, anns := RecordField/annotations rf
+  in withAnnotations
+    anns
+    (spaceSep
+      (optionals.givens
+        [
+          optionals.given (cst (strings.concat2 name ":")),
+          ifElse `optional` (optionals.given (cst "optional")) none,
+          optionals.given (schemaToExpr schema)]))
+
+## Convert a schema file to an expression
+term schemaFileToExpr = λsf.
+  let ns := Namespace/ (SchemaFile/namespace sf), pkg := SchemaFile/package sf, imports := SchemaFile/imports sf, schemas := SchemaFile/schemas sf, namespaceSec := optionals.given (spaceSep [cst "namespace", cst ns]), packageSec := optionals.map (λp. spaceSep [cst "package", cst (Package/ p)]) pkg, importsSec := ifElse
+      (lists.isEmpty imports)
+      none
+      (optionals.given (newlineSep (lists.map importToExpr imports))), schemaSecs := lists.map (λs. optionals.given (namedSchemaToExpr s)) schemas
+  in doubleNewlineSep
+    (optionals.givens (lists.concat [[namespaceSec, packageSec, importsSec], schemaSecs]))
+
+## Convert a schema to an expression
+term schemaToExpr = λschema. case Schema schema {
+    array s = noSep [cst "array", bracketList inlineStyle [schemaToExpr s]],
+    map s = noSep [cst "map", bracketList inlineStyle [cst "string", schemaToExpr s]],
+    named qn = qualifiedNameToExpr qn,
+    null _ = cst "null",
+    primitive pt = primitiveTypeToExpr pt,
+    union us = noSep
+        [cst "union", bracketList fullBlockStyle (lists.map unionMemberToExpr (UnionSchema/ us))]}
+
+## Convert a union member to an expression
+term unionMemberToExpr = λum.
+  let alias := UnionMember/alias um, schema := UnionMember/value um, anns := UnionMember/annotations um
+  in withAnnotations
+    anns
+    (spaceSep
+      (optionals.givens
+        [optionals.map (λfn. cst (strings.concat2 (FieldName/ fn) ":")) alias, optionals.given (schemaToExpr schema)]))
+
+## Prepend annotations (doc comment) to an expression
+term withAnnotations = λanns, expr. newlineSep (optionals.givens [annotationsToExpr anns, optionals.given expr])

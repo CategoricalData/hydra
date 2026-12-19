@@ -1,0 +1,97 @@
+# hydra-syntax: 2
+## The Apache Atlas meta-model
+## Based on the the org.apache.atlas.model package in the master branch as of 2022-06-01
+##   https://github.com/apache/atlas/tree/master/intg/src/main/java/org/apache/atlas/model
+module hydra.ext.atlas
+
+import hydra.rdf.xml.schema
+
+## class that captures details of a struct-attribute.
+type AtlasAttributeDef = record{
+  name: optional string,
+  typeName: optional string,
+  isOptional: boolean,
+  cardinality: optional AtlasAttributeDefCardinality,
+  valuesMinCount: int32,
+  valuesMaxCount: int32,
+  isUnique: boolean,
+  isIndexable: boolean,
+  includeInNotification: boolean,
+  defaultValue: optional string,
+  description: optional string,
+  searchWeight: int32,
+  indexType: optional AtlasAttributeDefIndexType,
+  constraints: list AtlasConstraintDef,
+  options: map string string,
+  displayName: optional string}
+
+## The cardinality of an Atlas attribute: single-valued, a list, or a set
+type AtlasAttributeDefCardinality = union{
+  single: unit,
+  list: unit,
+  set: unit}
+
+## The index type of an Atlas attribute
+type AtlasAttributeDefIndexType = union{
+  default: unit,
+  string: unit}
+
+## Base class that captures common-attributes for all Atlas types.
+type AtlasBaseTypeDef = record{
+  category: optional TypeCategory,
+  guid: optional string,
+  createdBy: optional string,
+  updatedBy: optional string,
+  createTime: optional DateTime,
+  updateTime: optional DateTime,
+  version: optional int64,
+  name: optional string,
+  description: optional string,
+  typeVersion: optional string,
+  serviceType: optional string,
+  options: map string string}
+
+## class that captures details of a constraint.
+type AtlasConstraintDef = record{
+  type: optional string,
+  params: map string string}
+
+## class that captures details of a entity-type.
+type AtlasEntityDef = record{
+
+  asAtlasStruct: AtlasStructDef,
+
+  superTypes: set string,
+
+  ## the value of this field is derived from 'superTypes' specified in all AtlasEntityDef
+  subTypes: set string,
+
+  ## the value of this field is derived from all the relationshipDefs this entityType is referenced in
+  relationshipAttributeDefs: list AtlasRelationshipAttributeDef,
+
+  ## the value of this field is derived from all the businessMetadataDefs this entityType is referenced in
+  businessAttributeDefs: map string (list AtlasAttributeDef)}
+
+## class that captures details of a struct-attribute.
+type AtlasRelationshipAttributeDef = record{
+  asAtlasAttribute: AtlasAttributeDef,
+  relationshipTypeName: optional string,
+  isLegacyAttribute: boolean}
+
+## class that captures details of a struct-type.
+type AtlasStructDef = record{
+  asAtlasBaseType: AtlasBaseTypeDef,
+  attributeDefs: list AtlasAttributeDef}
+
+## The category of an Atlas type definition
+type TypeCategory = union{
+  primitive: unit,
+  objectIdType: unit,
+  enum: unit,
+  struct: unit,
+  classification: unit,
+  entity: unit,
+  array: unit,
+  map: unit,
+  relationship: unit,
+  businessMetadata: unit}

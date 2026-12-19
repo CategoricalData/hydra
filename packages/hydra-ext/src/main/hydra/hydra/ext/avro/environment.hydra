@@ -1,0 +1,57 @@
+# hydra-syntax: 2
+## Type definitions for the Avro code generation environment
+module hydra.ext.avro.environment
+
+import hydra.core.coders
+import hydra.core.errors
+import hydra.core.json.model
+import hydra.core.model
+import hydra.ext.avro.schema
+
+## Environment for Avro-to-Hydra code generation
+type AvroEnvironment = record{
+
+  ## Named adapters for previously processed schemas
+  namedAdapters: map AvroQualifiedName (Adapter Schema Type Value Term Error),
+
+  ## The current Avro namespace
+  namespace: optional string,
+
+  ## Generated Hydra elements
+  elements: map Name Binding}
+
+## An Avro foreign key annotation linking a field to another type
+type AvroForeignKey = record{
+
+  ## The Hydra type name referenced by this foreign key
+  typeName: Name,
+
+  ## A function which constructs element names from string values
+  constructor: string → Name}
+
+## An Avro primary key annotation identifying the element name field
+type AvroPrimaryKey = record{
+
+  ## The name of the primary key field
+  fieldName: Name,
+
+  ## A function which constructs element names from string values
+  constructor: string → Name}
+
+## An Avro qualified name with optional namespace
+type AvroQualifiedName = record{
+
+  ## The optional namespace
+  namespace: optional string,
+
+  ## The local name
+  name: string}
+
+## Environment for Hydra-to-Avro encoding, tracking which named types have been emitted
+type EncodeEnvironment = record{
+
+  ## All named types available for reference
+  typeMap: map Name Type,
+
+  ## Adapters for types that have already been fully emitted (emit references for these)
+  emitted: map Name (Adapter Type Schema Term Value Error)}

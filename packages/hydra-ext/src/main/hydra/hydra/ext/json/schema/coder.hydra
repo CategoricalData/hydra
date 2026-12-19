@@ -1,0 +1,315 @@
+# hydra-syntax: 2
+## JSON Schema code generator: converts Hydra modules to JSON Schema documents
+module hydra.ext.json.schema.coder
+
+import hydra.core.annotations
+import hydra.core.dependencies
+import hydra.core.environment
+import hydra.core.errors
+import hydra.core.file
+import hydra.core.formatting
+import hydra.core.json.model
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.names
+import hydra.core.packaging
+import hydra.core.predicates
+import hydra.core.print.variants as variants
+import hydra.core.reflect as reflect
+import hydra.core.strip
+import hydra.core.util
+import hydra.core.variables
+import hydra.ext.json.schema.model as schema.model
+import hydra.ext.json.schema.serde
+
+## Construct JSON Schema documents from type definitions
+term constructModule = λcx, g, mod, typeDefs.
+  let typeBody := λtd. model.TypeScheme/body (TypeDefinition/body td), typeMap := maps.fromList
+      (lists.map
+        (λtd. (TypeDefinition/name td, typeBody td))
+        typeDefs)
+  in eithers.map
+    (λps. maps.fromList ps)
+    (eithers.mapList
+      (λtd. typeDefToDocument cx g typeMap (TypeDefinition/name td) (typeBody td))
+      typeDefs)
+
+## Build a single-property record Schema for one branch of an Either oneOf
+term eitherBranch = λlabel, res. schema.model.Schema{[
+    schema.model.Restriction{type = schema.model.Type{single = schema.model.TypeName{object}}},
+    schema.model.Restriction{
+      object = schema.model.ObjectRestriction{
+        properties = maps.singleton
+            wrap(schema.model.Keyword){label}
+            wrap(schema.model.Schema){res}}},
+    schema.model.Restriction{object = schema.model.ObjectRestriction{required = [wrap(schema.model.Keyword){label}]}},
+    schema.model.Restriction{
+      object = schema.model.ObjectRestriction{
+        additionalProperties = schema.model.AdditionalItems{
+          any = false}}}]}
+
+## Encode a field type as a JSON Schema keyword-schema pair
+term encodeField = λcx, g, ft.
+  let name := model.FieldType/name ft, typ := model.FieldType/type ft
+  in eithers.map
+    (λres. (schema.model.Keyword{model.Name/ name}, wrap(schema.model.Schema){res}))
+    (typeToExpr cx g false typ)
+
+## Encode a Hydra name as a safe identifier string, replacing non-alphanumeric characters with underscores
+term encodeName = λname. nonAlnumToUnderscores (model.Name/ name)
+
+## Encode a named type as a list of JSON Schema restrictions with a title
+term encodeNamedType = λcx, g, name, typ. eithers.map
+    (λres. lists.concat
+        [[schema.model.Restriction{title = model.Name/ name}], res])
+    (typeToExpr cx g false (deannotateType typ))
+
+## Encode a record or union as a list of JSON Schema object restrictions; isUnion adds min/maxProperties=1
+term encodeRecordOrUnion = λcx, g, `optional`, isUnion, fields. eithers.bind
+    (eithers.mapList (λft. encodeField cx g ft) fields)
+    (λprops.
+      let objRes := [schema.model.Restriction{object = schema.model.ObjectRestriction{properties = maps.fromList props}}], reqs := lists.foldl
+          (λacc, f. ifElse
+              (isRequiredField f)
+              (lists.concat2
+                acc
+                [schema.model.Keyword{model.Name/ (model.FieldType/name f)}])
+              acc)
+          []
+          fields, reqRes := ifElse
+          (lists.isEmpty reqs)
+          []
+          [schema.model.Restriction{object = schema.model.ObjectRestriction{required = reqs}}], addPropsRes := [
+        schema.model.Restriction{
+          object = schema.model.ObjectRestriction{
+            additionalProperties = schema.model.AdditionalItems{
+              any = false}}}], cardRes := ifElse
+          isUnion
+          [
+            schema.model.Restriction{object = schema.model.ObjectRestriction{minProperties = 1:int32}},
+            schema.model.Restriction{object = schema.model.ObjectRestriction{maxProperties = 1:int32}}]
+          []
+      in right (lists.concat
+        [jsType `optional` schema.model.TypeName{object}, objRes, reqRes, addPropsRes, cardRes]))
+
+## Encode a union type, splitting unit-typed (simple) variants into a string-enum branch
+term encodeUnion = λcx, g, `optional`, fields.
+  let isSimple := λf. isUnitType (deannotateType (model.FieldType/type f)), simple := lists.filter isSimple fields, nonsimple := lists.filter (λf. not (isSimple f)) fields
+  in ifElse
+    (lists.isEmpty simple)
+    (encodeRecordOrUnion cx g `optional` true fields)
+    (eithers.bind
+      (encodeRecordOrUnion cx g false true nonsimple)
+      (λrecRes.
+        let names := lists.map
+            (λf. model.Name/ (model.FieldType/name f))
+            simple, simpleSchema := schema.model.Schema{[
+          schema.model.Restriction{type = schema.model.Type{single = schema.model.TypeName{`string`}}},
+          schema.model.Restriction{
+            multiple = schema.model.MultipleRestriction{
+              enum = lists.map
+                  (λn. Value{string = n})
+                  names}}]}
+        in right [
+          schema.model.Restriction{
+            multiple = schema.model.MultipleRestriction{
+              oneOf = [wrap(schema.model.Schema){recRes}, simpleSchema]}}]))
+
+## Determine whether a field is required (i.e., not optional/Maybe)
+term isRequiredField = λft.
+  let typ := model.FieldType/type ft
+  in case model.Type (deannotateType typ) {optional _ = false, _ = true}
+
+## Build the JSON Schema type-restriction list for a type name, optionally widening to allow null
+term jsType = λ`optional`, tname. [
+    schema.model.Restriction{
+      type = ifElse
+          `optional`
+          schema.model.Type{multiple = [tname, schema.model.TypeName{null}]}
+          schema.model.Type{single = tname}}]
+
+## Map a Hydra literal type to a JSON Schema type name. Integer widths beyond the JSON number safe-integer range (int64, uint64, bigint) map to "string", matching the value coder (Hydra.Sources.Json.Encode.encodeInteger), which writes those widths as JSON strings to preserve precision beyond 2^53-1.
+term literalTypeName = λlt. case model.LiteralType lt {
+    binary _ = schema.model.TypeName{`string`},
+    boolean _ = schema.model.TypeName{`boolean`},
+    float _ = schema.model.TypeName{number},
+    integer it = case model.IntegerType it {
+        bigint _ = schema.model.TypeName{`string`},
+        int64 _ = schema.model.TypeName{`string`},
+        uint64 _ = schema.model.TypeName{`string`},
+        _ = schema.model.TypeName{integer}},
+    string _ = schema.model.TypeName{`string`},
+    _ = schema.model.TypeName{`string`}}
+
+## Convert a Hydra module to a map from file path to JSON Schema document string
+term moduleToJsonSchema = λmod, defs, cx, g.
+  let partitioned := partitionDefinitions defs, typeDefs := first partitioned
+  in eithers.map
+    (λdocs. maps.map (λdoc. jsonSchemaDocumentToString doc) docs)
+    (constructModule cx g mod typeDefs)
+
+## Compute the JSON Schema output file path for a named type
+term nameToPath = λname.
+  let qn := qualifyName name, mns := QualifiedName/moduleName qn, local := QualifiedName/local qn, nsPart := match mns "" (λns. strings.concat2 (ModuleName/ ns) ".")
+  in moduleNameToFilePath
+    CaseConvention{camel}
+    FileExtension{"json"}
+    ModuleName{strings.concat2 nsPart local}
+
+## Build the JSON Schema restriction list for a pair type
+term pairRestrictions = λ`optional`, firstRes, secondRes. lists.concat
+    [
+      jsType `optional` schema.model.TypeName{object},
+      [
+        schema.model.Restriction{
+          object = schema.model.ObjectRestriction{
+            properties = maps.fromList
+                [
+                  (schema.model.Keyword{"first"}, wrap(schema.model.Schema){firstRes}),
+                  (schema.model.Keyword{"second"}, wrap(schema.model.Schema){secondRes})]}}],
+      [
+        schema.model.Restriction{
+          object = schema.model.ObjectRestriction{
+            required = [schema.model.Keyword{"first"}, schema.model.Keyword{"second"}]}}],
+      [
+        schema.model.Restriction{
+          object = schema.model.ObjectRestriction{
+            additionalProperties = schema.model.AdditionalItems{
+              any = false}}}]]
+
+## Create a JSON Schema reference restriction for a named type
+term referenceRestriction = λname. schema.model.Restriction{
+    reference = schema.model.SchemaReference{strings.concat
+      ["#/$defs/", encodeName name]}}
+
+## Walk the transitive named-type dependency closure of a root type through typeMap; the visited set guards against cycles in self-/mutually-recursive types
+term transitiveTypeDeps = λtypeMap, visited, rootType.
+  let directDeps := typeDependencyNames true rootType, step := λacc, n. ifElse
+        (sets.member n acc)
+        acc
+        (let acc1 := sets.insert n acc
+        in match
+          (maps.lookup n typeMap)
+          acc1
+          (λt. transitiveTypeDeps typeMap acc1 t))
+  in lists.foldl step visited (sets.toList directDeps)
+
+## Build a JSON Schema document for a single named type, with $defs covering its transitive dependencies and short-name substitution applied
+term typeDefToDocument = λcx, g, typeMap, rootName, rootType.
+  let depNames := sets.toList
+      (transitiveTypeDeps
+        typeMap
+        sets.empty
+        rootType), allNames := lists.concat2
+      [rootName]
+      (lists.filter
+        (λn. not (equal n rootName))
+        depNames), allTypes := lists.map
+      (λn. withDefault
+          model.Type{variable = n}
+          (maps.lookup n typeMap))
+      allNames, nameSubst := toShortNames allNames, types := lists.map
+      (λt. substituteTypeVariables nameSubst t)
+      allTypes, names := lists.map
+      (λn. withDefault n (maps.lookup n nameSubst))
+      allNames, subRoot := withDefault
+      rootName
+      (maps.lookup rootName nameSubst), pairs := lists.zip names types
+  in eithers.bind
+    (eithers.mapList
+      (λp. typeToKeywordSchemaPair cx g (first p) (second p))
+      pairs)
+    (λschemas. right (
+        nameToPath rootName,
+        schema.model.Document{
+          definitions = given (maps.fromList schemas),
+          root = schema.model.Schema{[referenceRestriction subRoot]}}))
+
+## Encode a Hydra type as a list of JSON Schema restrictions
+term typeToExpr = λcx, g, `optional`, typ. case model.Type typ {
+    annotated at = eithers.bind
+        (typeToExpr cx g `optional` (deannotateType typ))
+        (λres. eithers.bind
+            (getTypeDescription cx g typ)
+            (λmdesc. right (lists.concat2
+                (match
+                  mdesc
+                  []
+                  (λd. [schema.model.Restriction{description = d}]))
+                res))),
+    application at = typeToExpr
+        cx
+        g
+        `optional`
+        (model.ApplicationType/function at),
+    either et = let lt := model.EitherType/left et, rt := model.EitherType/right et
+      in eithers.bind
+        (typeToExpr cx g false lt)
+        (λleftRes. eithers.bind
+            (typeToExpr cx g false rt)
+            (λrightRes. right [
+                schema.model.Restriction{
+                  multiple = schema.model.MultipleRestriction{
+                    oneOf = [eitherBranch "left" leftRes, eitherBranch "right" rightRes]}}])),
+    forall ft = typeToExpr cx g `optional` (model.ForallType/body ft),
+    list lt = eithers.bind
+        (typeToExpr cx g false lt)
+        (λels. right (lists.concat2
+            (jsType `optional` schema.model.TypeName{array})
+            [
+              schema.model.Restriction{
+                array = schema.model.ArrayRestriction{
+                  items = schema.model.Items{
+                    sameItems = wrap(schema.model.Schema){els}}}}])),
+    literal lt = right (jsType `optional` (literalTypeName lt)),
+    map mt = let vt := model.MapType/values mt
+      in eithers.bind
+        (typeToExpr cx g false vt)
+        (λvRes. right (lists.concat2
+            (jsType `optional` schema.model.TypeName{object})
+            [
+              schema.model.Restriction{
+                object = schema.model.ObjectRestriction{
+                  additionalProperties = schema.model.AdditionalItems{
+                    schema = wrap(schema.model.Schema){vRes}}}}])),
+    optional mt = typeToExpr cx g true mt,
+    pair pt = let ft := model.PairType/first pt, st := model.PairType/second pt
+      in eithers.bind
+        (typeToExpr cx g false ft)
+        (λfirstRes. eithers.bind
+            (typeToExpr cx g false st)
+            (λsecondRes. right (pairRestrictions
+                `optional`
+                firstRes
+                secondRes))),
+    record fields = encodeRecordOrUnion cx g `optional` false fields,
+    set st = eithers.bind
+        (typeToExpr cx g false st)
+        (λels. right (lists.concat2
+            (jsType `optional` schema.model.TypeName{array})
+            [
+              schema.model.Restriction{
+                array = schema.model.ArrayRestriction{
+                  items = schema.model.Items{
+                    sameItems = wrap(schema.model.Schema){els}}}}])),
+    union fields = encodeUnion cx g `optional` fields,
+    variable name = right [referenceRestriction name],
+    wrap inner = typeToExpr cx g `optional` inner,
+    _ = left Error{
+        other = OtherError{strings.concat2
+          "JSON Schema: unsupported type variant: "
+          (variants.typeVariant
+            (reflect.typeVariant typ))}}}
+
+## Build a (Keyword, Schema) pair for a named type, used as a $defs entry
+term typeToKeywordSchemaPair = λcx, g, name, typ. eithers.map
+    (λres. (schema.model.Keyword{encodeName name}, wrap(schema.model.Schema){res}))
+    (encodeNamedType cx g name typ)

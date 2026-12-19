@@ -1,0 +1,813 @@
+# hydra-syntax: 2
+## C++ code generator: converts Hydra modules to C++ header files
+module hydra.ext.cpp.coder
+
+import hydra.core.dependencies
+import hydra.core.environment
+import hydra.core.errors
+import hydra.core.file
+import hydra.core.formatting
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.names
+import hydra.core.packaging
+import hydra.core.predicates
+import hydra.core.print.model
+import hydra.core.resolution
+import hydra.core.serialization
+import hydra.core.strip
+import hydra.core.util
+import hydra.ext.cpp.language
+import hydra.ext.cpp.serde
+import hydra.ext.cpp.syntax as syntax
+
+## Convert a binding name to a file path
+term bindingNameToFilePath = λname. nameToFilePath
+    CaseConvention{lowerSnake}
+    CaseConvention{lowerSnake}
+    FileExtension{"h"}
+    name
+
+## Get the class name from a fully qualified Name
+term className = λname. sanitizeCppName (localNameOf name)
+
+## Create a const reference parameter
+term constParameter = λname, typ. syntax.Parameter{
+    type = syntax.TypeExpression{
+      qualified = syntax.QualifiedType{
+        baseType = syntax.TypeExpression{
+          qualified = syntax.QualifiedType{
+            baseType = typ,
+            qualifier = syntax.TypeQualifier{
+              const}}},
+        qualifier = syntax.TypeQualifier{
+          lvalueRef}}},
+    name = name,
+    unnamed = false}
+
+## Create a class declaration
+term cppClassDeclaration = λname, baseSpecs, mbody. syntax.Declaration{
+    class = syntax.ClassDeclaration{
+      specifier = syntax.ClassSpecifier{
+        key = syntax.ClassKey{
+          `class`},
+        name = name,
+        inheritance = baseSpecs},
+      body = mbody}}
+
+## Create an enum class declaration
+term cppEnumDeclaration = λname, mbody. syntax.Declaration{
+    class = syntax.ClassDeclaration{
+      specifier = syntax.ClassSpecifier{
+        key = syntax.ClassKey{
+          enumClass},
+        name = name,
+        inheritance = []},
+      body = mbody}}
+
+## Create an enum forward declaration (no body)
+term cppEnumForwardDeclaration = λname. cppEnumDeclaration name none
+
+## Convert a PostfixExpression to a full Expression
+term cppPostfixExpressionToCppExpression = λpe. cppUnaryExpressionToCppExpression syntax.UnaryExpression{postfix = pe}
+
+## Convert a PrimaryExpression to a full Expression
+term cppPrimaryExpressionToCppExpression = λprim. cppPostfixExpressionToCppExpression
+    syntax.PostfixExpression{primary = prim}
+
+## Convert a UnaryExpression to a full Expression
+term cppUnaryExpressionToCppExpression = λue. syntax.Expression{
+    assignment = syntax.AssignmentExpression{
+      conditional = syntax.ConditionalExpression{
+        logicalOr = cppUnaryExpressionToCppLogicalOrExpression
+            ue}}}
+
+## Convert a UnaryExpression to a LogicalOrExpression
+term cppUnaryExpressionToCppLogicalOrExpression = λue. syntax.LogicalOrExpression{
+    logicalAnd = syntax.LogicalAndExpression{
+      inclusiveOr = syntax.InclusiveOrExpression{
+        exclusiveOr = syntax.ExclusiveOrExpression{
+          and = syntax.AndExpression{
+            equality = syntax.EqualityExpression{
+              relational = syntax.RelationalExpression{
+                shift = syntax.ShiftExpression{
+                  additive = syntax.AdditiveExpression{
+                    multiplicative = syntax.MultiplicativeExpression{
+                      unary = ue}}}}}}}}}}
+
+## Create the accept() method implementation using a dynamic_cast chain
+term createAcceptImplementation = λtname, variants. syntax.Declaration{
+    template = syntax.TemplateDeclaration{
+      inline = false,
+      parameters = ["typename R"],
+      declaration = syntax.Declaration{
+        function = syntax.FunctionDeclaration{
+          prefixSpecifiers = [],
+          returnType = syntax.TypeExpression{
+            basic = syntax.BasicType{
+              named = "R"}},
+          name = strings.concat2
+              (className tname)
+              "::accept",
+          parameters = [
+            syntax.Parameter{
+              type = syntax.TypeExpression{
+                qualified = syntax.QualifiedType{
+                  baseType = syntax.TypeExpression{
+                    basic = syntax.BasicType{
+                      named = strings.concat2
+                          (visitorName tname)
+                          "<R>"}},
+                  qualifier = syntax.TypeQualifier{
+                    lvalueRef}}},
+              name = "visitor",
+              unnamed = false}],
+          suffixSpecifiers = [syntax.FunctionSpecifierSuffix{const}],
+          body = syntax.FunctionBody{
+            compound = syntax.CompoundStatement{lists.map
+              (λft.
+                let fname := model.FieldType/name ft
+                in syntax.Statement{
+                  selection = syntax.SelectionStatement{
+                    condition = syntax.Expression{
+                      assignment = syntax.AssignmentExpression{
+                        assignment = syntax.ExplicitAssignment{
+                          left = cppUnaryExpressionToCppLogicalOrExpression
+                              syntax.UnaryExpression{
+                                postfix = syntax.PostfixExpression{
+                                  primary = syntax.PrimaryExpression{
+                                    identifier = "auto ptr"}}},
+                          op = syntax.AssignmentOperator{
+                            assign},
+                          right = syntax.AssignmentExpression{
+                            conditional = syntax.ConditionalExpression{
+                              logicalOr = cppUnaryExpressionToCppLogicalOrExpression
+                                  syntax.UnaryExpression{
+                                    postfix = syntax.PostfixExpression{
+                                      functionCall = syntax.FunctionCallOperation{
+                                        function = syntax.PostfixExpression{
+                                          primary = syntax.PrimaryExpression{
+                                            identifier = strings.concat2
+                                                (strings.concat2
+                                                  "dynamic_cast<const "
+                                                  (variantName tname fname))
+                                                "*>"}},
+                                        arguments = [cppPrimaryExpressionToCppExpression syntax.PrimaryExpression{identifier = "this"}]}}}}}}}},
+                    thenBranch = syntax.Statement{
+                      compound = syntax.CompoundStatement{[
+                        syntax.Statement{
+                          jump = syntax.JumpStatement{
+                            returnValue = cppPostfixExpressionToCppExpression
+                                syntax.PostfixExpression{
+                                  functionCall = syntax.FunctionCallOperation{
+                                    function = syntax.PostfixExpression{
+                                      memberAccess = syntax.MemberAccessOperation{
+                                        object = syntax.PostfixExpression{
+                                          primary = syntax.PrimaryExpression{
+                                            identifier = "visitor"}},
+                                        member = "visit"}},
+                                    arguments = [
+                                      cppUnaryExpressionToCppExpression
+                                        syntax.UnaryExpression{
+                                          unaryOp = syntax.UnaryOperation{
+                                            operator = syntax.UnaryOperator{dereference},
+                                            operand = syntax.UnaryExpression{
+                                              postfix = syntax.PostfixExpression{
+                                                primary = syntax.PrimaryExpression{
+                                                  identifier = "ptr"}}}}}]}}}}]}},
+                    elseBranch = given (createThrowStmt
+                        "std::runtime_error"
+                        createTypeIdNameCall)}})
+              variants}}}}}}
+
+## Create a constructor function body: default if no params, empty compound otherwise
+term createConstructorBody = λparams. ifElse
+    (lists.isEmpty params)
+    syntax.FunctionBody{default}
+    syntax.FunctionBody{compound = syntax.CompoundStatement{[]}}
+
+## Create a function call expression
+term createFunctionCallExpr = λfuncName, args. cppPostfixExpressionToCppExpression
+    syntax.PostfixExpression{
+      functionCall = syntax.FunctionCallOperation{
+        function = syntax.PostfixExpression{
+          primary = syntax.PrimaryExpression{
+            identifier = funcName}},
+        arguments = args}}
+
+## Create a header file with pragma once, includes, and declarations
+term createHeaderFile = λincludes, decls. syntax.Program{
+    preprocessorDirectives = [syntax.PreprocessorDirective{pragma = syntax.PragmaDirective{content = "once"}}],
+    includes = includes,
+    declarations = decls}
+
+## Create an identifier expression
+term createIdentifierExpr = λname. cppPrimaryExpressionToCppExpression syntax.PrimaryExpression{identifier = name}
+
+## Create a less-than operator for a record type (trivial/placeholder implementation)
+term createLessThanOperator = λtypeName, fields. syntax.Declaration{
+    function = syntax.FunctionDeclaration{
+      prefixSpecifiers = [syntax.FunctionSpecifierPrefix{inline}],
+      returnType = syntax.TypeExpression{
+        basic = syntax.BasicType{
+          bool}},
+      name = "operator<",
+      parameters = [
+        unnamedParameter "lhs" syntax.TypeExpression{basic = syntax.BasicType{named = className typeName}},
+        unnamedParameter "rhs" syntax.TypeExpression{basic = syntax.BasicType{named = className typeName}}],
+      suffixSpecifiers = [],
+      body = syntax.FunctionBody{
+        compound = syntax.CompoundStatement{[syntax.Statement{jump = syntax.JumpStatement{returnValue = createLiteralBoolExpr false}}]}}}}
+
+## Create a boolean literal expression
+term createLiteralBoolExpr = λval. cppPrimaryExpressionToCppExpression
+    syntax.PrimaryExpression{
+      literal = syntax.Literal{
+        boolean = wrap(syntax.BooleanLiteral){val}}}
+
+## Create an integer literal expression
+term createLiteralIntExpr = λval. cppPrimaryExpressionToCppExpression
+    syntax.PrimaryExpression{
+      literal = syntax.Literal{
+        integer = syntax.IntegerLiteral{
+          decimal = val}}}
+
+## Create a partial visitor interface with default visit methods that delegate to otherwise()
+term createPartialVisitorInterface = λtname, variants. syntax.Declaration{
+    template = syntax.TemplateDeclaration{
+      inline = false,
+      parameters = ["typename R"],
+      declaration = cppClassDeclaration
+          (partialVisitorName tname)
+          [syntax.BaseSpecifier{access = syntax.AccessSpecifier{public}, name = strings.concat2 (visitorName tname) "<R>"}]
+          (given syntax.ClassBody{lists.concat
+            [
+              [memberSpecificationPublic],
+              [
+                syntax.MemberSpecification{
+                  member = syntax.MemberDeclaration{
+                    function = syntax.FunctionDeclaration{
+                      prefixSpecifiers = [syntax.FunctionSpecifierPrefix{virtual}],
+                      returnType = syntax.TypeExpression{
+                        basic = syntax.BasicType{
+                          named = "R"}},
+                      name = "otherwise",
+                      parameters = [constParameter "value" syntax.TypeExpression{basic = syntax.BasicType{named = className tname}}],
+                      suffixSpecifiers = [syntax.FunctionSpecifierSuffix{const}],
+                      body = syntax.FunctionBody{
+                        pure}}}}],
+              lists.map
+                (λft.
+                  let fname := model.FieldType/name ft
+                  in syntax.MemberSpecification{
+                    member = syntax.MemberDeclaration{
+                      function = syntax.FunctionDeclaration{
+                        prefixSpecifiers = [],
+                        returnType = syntax.TypeExpression{
+                          basic = syntax.BasicType{
+                            named = "R"}},
+                        name = "visit",
+                        parameters = [constParameter "value" syntax.TypeExpression{basic = syntax.BasicType{named = variantName tname fname}}],
+                        suffixSpecifiers = [syntax.FunctionSpecifierSuffix{override}],
+                        body = syntax.FunctionBody{
+                          compound = syntax.CompoundStatement{[
+                            syntax.Statement{
+                              jump = syntax.JumpStatement{
+                                returnValue = createFunctionCallExpr
+                                    "otherwise"
+                                    [createIdentifierExpr "value"]}}]}}}}})
+                variants]})}}
+
+## Create a template type (e.g. std::vector<T>)
+term createTemplateType = λname, args. syntax.TypeExpression{
+    template = syntax.TemplateType{
+      name = name,
+      arguments = lists.map
+          (λa. syntax.TemplateArgument{
+              type = a})
+          args}}
+
+## Create a throw statement
+term createThrowStmt = λexceptionType, arg. syntax.Statement{
+    jump = syntax.JumpStatement{
+      throw = createFunctionCallExpr
+          exceptionType
+          [arg]}}
+
+## Create a typeid(*this).name() call expression
+term createTypeIdNameCall =
+  cppPostfixExpressionToCppExpression
+    syntax.PostfixExpression{
+      functionCall = syntax.FunctionCallOperation{
+        function = syntax.PostfixExpression{
+          memberAccess = syntax.MemberAccessOperation{
+            object = syntax.PostfixExpression{
+              functionCall = syntax.FunctionCallOperation{
+                function = syntax.PostfixExpression{
+                  primary = syntax.PrimaryExpression{
+                    identifier = "typeid"}},
+                arguments = [
+                  cppPrimaryExpressionToCppExpression
+                    syntax.PrimaryExpression{
+                      parenthesized = cppPostfixExpressionToCppExpression
+                          syntax.PostfixExpression{
+                            primary = syntax.PrimaryExpression{
+                              identifier = "*this"}}}]}},
+            member = "name"}},
+        arguments = []}}
+
+## Create a type reference, optionally as a shared_ptr for struct types
+term createTypeReference = λisPointer, name. ifElse
+    isPointer
+    (createTemplateType
+      "std::shared_ptr"
+      [toConstType syntax.TypeExpression{basic = syntax.BasicType{named = sanitizeCppName (localNameOf name)}}])
+    syntax.TypeExpression{
+      basic = syntax.BasicType{
+        named = sanitizeCppName (localNameOf name)}}
+
+## Create the union base class with protected constructor, virtual destructor, and accept method
+term createUnionBaseClass = λname, variants. cppClassDeclaration
+    (className name)
+    []
+    (given syntax.ClassBody{[
+      memberSpecificationProtected,
+      syntax.MemberSpecification{
+        member = syntax.MemberDeclaration{
+          constructor = syntax.ConstructorDeclaration{
+            name = className name,
+            parameters = [],
+            initializers = [],
+            body = syntax.FunctionBody{
+              default}}}},
+      memberSpecificationPublic,
+      syntax.MemberSpecification{
+        member = syntax.MemberDeclaration{
+          destructor = syntax.DestructorDeclaration{
+            prefixSpecifiers = [syntax.FunctionSpecifierPrefix{virtual}],
+            name = className name,
+            suffixSpecifiers = [],
+            body = syntax.FunctionBody{
+              default}}}},
+      syntax.MemberSpecification{
+        member = syntax.MemberDeclaration{
+          template = syntax.TemplateDeclaration{
+            inline = false,
+            parameters = ["typename R"],
+            declaration = syntax.Declaration{
+              function = syntax.FunctionDeclaration{
+                prefixSpecifiers = [],
+                returnType = syntax.TypeExpression{
+                  basic = syntax.BasicType{
+                    named = "R"}},
+                name = "accept",
+                parameters = [
+                  syntax.Parameter{
+                    type = syntax.TypeExpression{
+                      qualified = syntax.QualifiedType{
+                        baseType = syntax.TypeExpression{
+                          basic = syntax.BasicType{
+                            named = strings.concat2 (visitorName name) "<R>"}},
+                        qualifier = syntax.TypeQualifier{
+                          lvalueRef}}},
+                    name = "visitor",
+                    unnamed = false}],
+                suffixSpecifiers = [syntax.FunctionSpecifierSuffix{const}],
+                body = syntax.FunctionBody{
+                  declaration}}}}}}]})
+
+## Create a variant subclass (one branch of a union type)
+term createVariantClass = λcx, g, tname, parentClass, ft.
+  let fname := model.FieldType/name ft in
+  let variantType := model.FieldType/type ft in
+  let hasValue := not (isUnitType variantType) in
+  let valueField := ifElse
+      hasValue
+      (eithers.map
+        (λcppType. [
+            syntax.MemberSpecification{
+              member = syntax.MemberDeclaration{
+                variable = syntax.VariableDeclaration{
+                  type = given cppType,
+                  name = "value",
+                  isAuto = false}}}])
+        (encodeType cx g (deannotateType variantType)))
+      (right []) in
+  let constructorParams := ifElse
+      hasValue
+      (eithers.map
+        (λparamType. [syntax.Parameter{type = paramType, name = "value", unnamed = false}])
+        (encodeType
+          cx
+          g
+          (deannotateType variantType)))
+      (right []) in
+  eithers.bind
+    valueField
+    (λvFields. eithers.bind
+        constructorParams
+        (λvParams.
+          let initList := ifElse
+              hasValue
+              [syntax.MemInitializer{name = "value", arguments = [createIdentifierExpr "value"]}]
+              []
+          in right (cppClassDeclaration
+            (variantName tname fname)
+            [syntax.BaseSpecifier{access = syntax.AccessSpecifier{public}, name = className parentClass}]
+            (given syntax.ClassBody{lists.concat
+              [
+                [memberSpecificationPublic],
+                vFields,
+                [
+                  syntax.MemberSpecification{
+                    member = syntax.MemberDeclaration{
+                      constructor = syntax.ConstructorDeclaration{
+                        name = variantName tname fname,
+                        parameters = vParams,
+                        initializers = initList,
+                        body = createConstructorBody vParams}}}]]}))))
+
+## Create a visitor interface with pure virtual visit methods
+term createVisitorInterface = λtname, variants. syntax.Declaration{
+    template = syntax.TemplateDeclaration{
+      inline = false,
+      parameters = ["typename R"],
+      declaration = cppClassDeclaration
+          (visitorName tname)
+          []
+          (given syntax.ClassBody{lists.concat
+            [
+              [memberSpecificationPublic],
+              lists.map
+                (λft.
+                  let fname := model.FieldType/name ft
+                  in syntax.MemberSpecification{
+                    member = syntax.MemberDeclaration{
+                      function = syntax.FunctionDeclaration{
+                        prefixSpecifiers = [syntax.FunctionSpecifierPrefix{virtual}],
+                        returnType = syntax.TypeExpression{
+                          basic = syntax.BasicType{
+                            named = "R"}},
+                        name = "visit",
+                        parameters = [
+                          syntax.Parameter{
+                            type = syntax.TypeExpression{
+                              qualified = syntax.QualifiedType{
+                                baseType = syntax.TypeExpression{
+                                  qualified = syntax.QualifiedType{
+                                    baseType = syntax.TypeExpression{
+                                      basic = syntax.BasicType{
+                                        named = variantName tname fname}},
+                                    qualifier = syntax.TypeQualifier{
+                                      const}}},
+                                qualifier = syntax.TypeQualifier{
+                                  lvalueRef}}},
+                            name = "value",
+                            unnamed = false}],
+                        suffixSpecifiers = [],
+                        body = syntax.FunctionBody{
+                          pure}}}})
+                variants,
+              [
+                syntax.MemberSpecification{
+                  member = syntax.MemberDeclaration{
+                    destructor = syntax.DestructorDeclaration{
+                      prefixSpecifiers = [syntax.FunctionSpecifierPrefix{virtual}],
+                      name = visitorName tname,
+                      suffixSpecifiers = [],
+                      body = syntax.FunctionBody{
+                        default}}}}]]})}}
+
+## Encode a type application (template instantiation)
+term encodeApplicationType = λcx, g, at. eithers.bind
+    (encodeType cx g (model.ApplicationType/function at))
+    (λbody. eithers.bind
+        (encodeType cx g (model.ApplicationType/argument at))
+        (λarg. right (createTemplateType "TODO_template" [body, arg])))
+
+## Encode an enum type as a C++ enum class
+term encodeEnumType = λcx, g, name, tfields, comment. right [
+    cppEnumDeclaration
+      (className name)
+      (given syntax.ClassBody{lists.map
+        (λft. syntax.MemberSpecification{
+            member = syntax.MemberDeclaration{
+              variable = syntax.VariableDeclaration{
+                name = encodeEnumValue
+                    (model.FieldType/name ft),
+                isAuto = false}}})
+        tfields})]
+
+## Encode an enum value in UPPER_SNAKE_CASE
+term encodeEnumValue = λfname. sanitizeCppName (convertCaseCamelToUpperSnake (model.Name/ fname))
+
+## Encode a field name in lower_snake_case
+term encodeFieldName = λfname. sanitizeCppName (convertCaseCamelToLowerSnake (model.Name/ fname))
+
+## Encode a field type as a VariableDeclaration
+term encodeFieldType = λisParameter, ft, cx, g.
+  let fname := model.FieldType/name ft in
+  let ftype := model.FieldType/type ft in
+  eithers.bind
+    (encodeType cx g ftype)
+    (λcppType. right syntax.VariableDeclaration{
+        type = given cppType,
+        name = encodeFieldName fname,
+        isAuto = false})
+
+## Encode a forall type (strip the quantifier)
+term encodeForallType = λcx, g, lt. encodeType cx g (model.ForallType/body lt)
+
+## Encode a function type as std::function<R(Args...)>
+term encodeFunctionType = λcx, g, ft. eithers.bind
+    (encodeType cx g (model.FunctionType/domain ft))
+    (λdom. eithers.bind
+        (encodeType cx g (model.FunctionType/codomain ft))
+        (λcod. right syntax.TypeExpression{
+            function = syntax.FunctionType{
+              returnType = cod,
+              parameters = [syntax.Parameter{type = dom, name = "", unnamed = false}]}}))
+
+## Encode a literal type as a C++ type expression
+term encodeLiteralType = λlt. syntax.TypeExpression{
+    basic = case model.LiteralType lt {
+        binary _ = syntax.BasicType{char},
+        boolean _ = syntax.BasicType{bool},
+        float ft = case model.FloatType ft {
+            float32 _ = syntax.BasicType{float},
+            float64 _ = syntax.BasicType{double},
+            _ = syntax.BasicType{double}},
+        integer it = case model.IntegerType it {
+            bigint _ = syntax.BasicType{int},
+            int8 _ = syntax.BasicType{char},
+            int16 _ = syntax.BasicType{
+              named = "int16_t"},
+            int32 _ = syntax.BasicType{int},
+            int64 _ = syntax.BasicType{
+              named = "int64_t"},
+            _ = syntax.BasicType{int}},
+        string _ = syntax.BasicType{`string`}}}
+
+## Encode a name with a specified case convention, optionally qualified
+term encodeName = λisQualified, conv, env, name. sanitizeCppName (localNameOf name)
+
+## Encode a namespace as a C++ namespace string (e.g. "hydra.cpp" -> "hydra::cpp")
+term encodeNamespace = λns. strings.join
+    "::"
+    (lists.map (λseg. convertCaseCamelToLowerSnake seg) (strings.splitOn "." (ModuleName/ ns)))
+
+## Encode a record type as a C++ class with fields and constructor
+term encodeRecordType = λcx, g, name, rt, comment. eithers.bind
+    (eithers.mapList (λf. encodeFieldType false f cx g) rt)
+    (λcppFields. eithers.bind
+        (eithers.mapList (λf. encodeFieldType true f cx g) rt)
+        (λconstructorParams. right [
+            cppClassDeclaration
+              (className name)
+              []
+              (given syntax.ClassBody{lists.concat
+                [
+                  [memberSpecificationPublic],
+                  lists.map (λfield. syntax.MemberSpecification{member = syntax.MemberDeclaration{variable = field}}) cppFields,
+                  [
+                    syntax.MemberSpecification{
+                      member = syntax.MemberDeclaration{
+                        constructor = syntax.ConstructorDeclaration{
+                          name = className name,
+                          parameters = lists.map
+                              (λp. syntax.Parameter{
+                                  type = optionals.withDefault
+                                      syntax.TypeExpression{
+                                        basic = syntax.BasicType{
+                                          int}}
+                                      (syntax.VariableDeclaration/type p),
+                                  name = syntax.VariableDeclaration/name p,
+                                  unnamed = false})
+                              constructorParams,
+                          initializers = lists.map
+                              (λfield. syntax.MemInitializer{
+                                  name = syntax.VariableDeclaration/name field,
+                                  arguments = [createIdentifierExpr (syntax.VariableDeclaration/name field)]})
+                              cppFields,
+                          body = createConstructorBody constructorParams}}}]]}),
+            createLessThanOperator name rt]))
+
+## Encode a Hydra type as a C++ type expression
+term encodeType = λcx, g, typ.
+  let t := deannotateType typ
+  in case model.Type t {
+    application at = encodeApplicationType cx g at,
+    either et = eithers.bind
+        (encodeType cx g (model.EitherType/left et))
+        (λlt. eithers.bind
+            (encodeType cx g (model.EitherType/right et))
+            (λrt. right (toConstType (createTemplateType "std::variant" [lt, rt])))),
+    function ft = encodeFunctionType cx g ft,
+    forall lt = encodeForallType cx g lt,
+    list et = eithers.map
+        (λenc. toConstType (createTemplateType "std::vector" [enc]))
+        (encodeType cx g et),
+    map mt = eithers.bind
+        (encodeType cx g (model.MapType/keys mt))
+        (λkt. eithers.bind
+            (encodeType cx g (model.MapType/values mt))
+            (λvt. right (toConstType (createTemplateType "std::map" [kt, vt])))),
+    literal lt = right (encodeLiteralType lt),
+    optional et = eithers.map
+        (λenc. toConstType (createTemplateType "std::optional" [enc]))
+        (encodeType cx g et),
+    pair pt = eithers.bind
+        (encodeType cx g (model.PairType/first pt))
+        (λft. eithers.bind
+            (encodeType cx g (model.PairType/second pt))
+            (λst. right (toConstType (createTemplateType "std::pair" [ft, st])))),
+    record rt = left Error{other = OtherError{"unexpected anonymous record type"}},
+    set et = eithers.map
+        (λenc. toConstType (createTemplateType "std::set" [enc]))
+        (encodeType cx g et),
+    union rt = left Error{other = OtherError{"unexpected anonymous union type"}},
+    variable name = right syntax.TypeExpression{
+        basic = syntax.BasicType{
+          named = sanitizeCppName (model.Name/ name)}},
+    wrap wt = left Error{other = OtherError{"unexpected anonymous wrapped type"}},
+    unit _ = right (createTemplateType "std::tuple" []),
+    _ = left Error{other = OtherError{"Unsupported type"}}}
+
+## Encode a type as a typedef / using declaration
+term encodeTypeAlias = λcx, g, name, typ, comment. eithers.bind
+    (encodeType cx g typ)
+    (λcppType. right syntax.Declaration{
+        typedef = syntax.TypedefDeclaration{
+          name = className name,
+          type = cppType,
+          isUsing = true}})
+
+## Encode a top-level type definition (dispatches to record/union/wrap)
+term encodeTypeDefinition = λcx, g, name, typ.
+  let t := deannotateType typ
+  in case model.Type t {
+    forall fa = encodeTypeDefinition cx g name (model.ForallType/body fa),
+    record rt = encodeRecordType cx g name rt none,
+    union rt = encodeUnionType cx g name rt none,
+    wrap wt = encodeWrappedType cx g name wt none,
+    _ = left Error{
+        other = OtherError{strings.concat2
+          "unexpected type in definition: "
+          (`type` typ)}}}
+
+## Encode a union type (dispatches to enum or variant based on content)
+term encodeUnionType = λcx, g, name, rt, comment. ifElse
+    (isEnumRowType rt)
+    (encodeEnumType cx g name rt comment)
+    (encodeVariantType cx g name rt comment)
+
+## Encode a variant (tagged union) type as a class hierarchy with visitor pattern
+term encodeVariantType = λcx, g, name, variants, comment. eithers.bind
+    (eithers.mapList
+      (λv. createVariantClass cx g name name v)
+      variants)
+    (λvariantClasses. right (lists.concat
+        [
+          generateForwardDeclarations name variants,
+          [createVisitorInterface name variants],
+          [createUnionBaseClass name variants],
+          variantClasses,
+          [createPartialVisitorInterface name variants],
+          [createAcceptImplementation name variants]]))
+
+## Encode a wrapped type as a single-field record
+term encodeWrappedType = λcx, g, name, typ, comment. encodeRecordType
+    cx
+    g
+    name
+    [model.FieldType{name = model.Name{"value"}, type = typ}]
+    comment
+
+## Find includes for a set of type definitions
+term findIncludes = λwithFwd, ns, defs. lists.concat
+    [
+      [
+        syntax.IncludeDirective{name = "memory", isSystem = true},
+        syntax.IncludeDirective{name = "stdexcept", isSystem = true}],
+      lists.map
+        (λdepName. syntax.IncludeDirective{name = bindingNameToFilePath depName, isSystem = false})
+        (findTypeDependencies ns defs),
+      ifElse withFwd [syntax.IncludeDirective{name = bindingNameToFilePath (fwdHeaderName ns), isSystem = false}] []]
+
+## Find type dependencies that are in other namespaces
+term findTypeDependencies = λns, defs. lists.filter
+    (λn. not
+        (equal (optionals.map ModuleName/ (moduleNameOf n)) (given (ModuleName/ ns))))
+    (sets.toList
+      (lists.foldl
+        (λacc, d. sets.union
+            acc
+            (typeDependencyNames true (model.TypeScheme/body (TypeDefinition/body d))))
+        sets.empty
+        defs))
+
+## Construct the forward-declaration header name for a namespace
+term fwdHeaderName = λns. unqualifyName QualifiedName{moduleName = given ns, local = "Fwd"}
+
+## Gather metadata from definitions (simplified: always include common headers)
+term gatherMetadata = λdefs. true
+
+## Generate forward declarations for all variant subclasses
+term generateForwardDeclarations = λtname, fields. lists.map
+    (λft. cppClassDeclaration
+        (variantName tname (model.FieldType/name ft))
+        []
+        none)
+    fields
+
+## Generate a single type header file
+term generateTypeFile = λns, `def_`, cx, g.
+  let name := TypeDefinition/name `def_` in
+  let typ := model.TypeScheme/body (TypeDefinition/body `def_`) in
+  eithers.bind
+    (encodeTypeDefinition cx g name typ)
+    (λdecls.
+      let includes := findIncludes true ns [`def_`]
+      in right (serializeHeaderFile name includes [namespaceDecl ns decls]))
+
+## Generate all type header files for a module (fwd file + individual class files)
+term generateTypeFiles = λns, defs, cx, g. eithers.bind
+    (eithers.mapList (λd. generateTypeFile ns d cx g) defs)
+    (λclassFiles. right classFiles)
+
+## Check whether a type maps to an STL container type
+term isStdContainerType = λtyp.
+  let t := deannotateType typ
+  in case model.Type t {
+    application at = isStdContainerType (model.ApplicationType/function at),
+    list _ = true,
+    map _ = true,
+    optional _ = true,
+    set _ = true,
+    _ = false}
+
+## Check whether a type is a struct type (not a literal and not an enum)
+term isStructType = λrawType.
+  let t := fullyStripType rawType in
+  let isLiteral := case model.Type t {literal _ = true, _ = false} in
+  and (not isLiteral) (not (isEnumType rawType))
+
+## Check whether a type maps to a C++ template type (string or STL container)
+term isTemplateType = λtyp.
+  let t := deannotateType typ
+  in or
+    (case model.Type t {literal lt = case model.LiteralType lt {string _ = true, _ = false}, _ = false})
+    (isStdContainerType typ)
+
+## A protected access label
+term memberSpecificationProtected = syntax.MemberSpecification{accessLabel = syntax.AccessSpecifier{protected}}
+
+## A public access label
+term memberSpecificationPublic = syntax.MemberSpecification{accessLabel = syntax.AccessSpecifier{public}}
+
+## Convert a module to C++ code files (entry point)
+term moduleToCpp = λmod, defs, cx, g.
+  let ns := Module/name mod in
+  let typeDefs := first (partitionDefinitions defs) in
+  eithers.bind
+    (generateTypeFiles ns typeDefs cx g)
+    (λtypeFiles. right (maps.fromList typeFiles))
+
+## Create a namespace declaration wrapping declarations
+term namespaceDecl = λns, decls. syntax.Declaration{
+    namespace = syntax.NamespaceDeclaration{
+      name = encodeNamespace ns,
+      declarations = decls}}
+
+## Construct a partial visitor interface name
+term partialVisitorName = λname. sanitizeCppName (strings.concat2 (localNameOf name) "PartialVisitor")
+
+## Sanitize a name to be valid in C++
+term sanitizeCppName = λname. sanitizeWithUnderscores cppReservedWords name
+
+## Serialize a header file from name, includes, and declarations
+term serializeHeaderFile = λname, includes, decls. (bindingNameToFilePath name, printExpr (parenthesize (programToExpr (createHeaderFile includes decls))))
+
+## Wrap a type expression with a const qualifier
+term toConstType = λbaseType. syntax.TypeExpression{
+    qualified = syntax.QualifiedType{
+      baseType = baseType,
+      qualifier = syntax.TypeQualifier{
+        const}}}
+
+## Create an unnamed parameter (for operator overloads, etc.)
+term unnamedParameter = λname, typ. syntax.Parameter{type = typ, name = name, unnamed = true}
+
+## Construct a variant class name (e.g. "MyType" + "field" -> "MyTypeField")
+term variantName = λtname, fname. sanitizeCppName (strings.concat2 (localNameOf tname) (capitalize (model.Name/ fname)))
+
+## Construct a visitor interface name
+term visitorName = λname. sanitizeCppName (strings.concat2 (localNameOf name) "Visitor")

@@ -1,0 +1,12 @@
+# hydra-syntax: 2
+## Based on https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/any.proto
+module hydra.ext.protobuf.any
+
+## `Any` contains an arbitrary serialized protocol buffer message along with a URL that describes the type of the serialized message.
+type Any = record{
+
+  ## A URL/resource name that uniquely identifies the type of the serialized protocol buffer message.
+  typeUrl: string,
+
+  ## Must be a valid serialized protocol buffer of the above specified type.
+  value: binary}

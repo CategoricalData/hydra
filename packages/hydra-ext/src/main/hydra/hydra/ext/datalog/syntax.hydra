@@ -1,0 +1,70 @@
+# hydra-syntax: 2
+## A basic Datalog model
+module hydra.ext.datalog.syntax
+
+## A relation applied to a list of terms
+type Atom = record{
+  Relation: Relation,
+  TermList: TermList}
+
+## A nonempty, comma-separated list of atoms
+type AtomList = union{
+  single: Atom,
+  many: AtomListMultiple}
+
+## An atom followed by the remainder of a comma-separated atom list
+type AtomListMultiple = record{
+  Atom: Atom,
+  AtomList: AtomList}
+
+## A constant term, e.g. an atomic value such as a symbol or number
+type Constant = wrap string
+
+## A nonempty, comma-separated list of constants
+type ConstantList = union{
+  single: Constant,
+  many: ConstantListMultiple}
+
+## A constant followed by the remainder of a comma-separated constant list
+type ConstantListMultiple = record{
+  Constant: Constant,
+  ConstantList: ConstantList}
+
+## An unconditional assertion of a relation applied to a list of constants
+type Fact = record{
+  Relation: Relation,
+  ConstantList: ConstantList}
+
+## A Datalog program: a list of facts and rules
+type Program = wrap (list ProgramElmt)
+
+## A single element of a Datalog program: either a fact or a rule
+type ProgramElmt = union{
+  Fact: Fact,
+  Rule: Rule}
+
+## The name of a predicate (relation) used in facts, rules, and queries
+type Relation = wrap string
+
+## A conditional assertion: a head atom implied by a conjunction of body atoms
+type Rule = record{
+  Atom: Atom,
+  AtomList: AtomList}
+
+## An argument to an atom: either a constant or a variable
+type Term = union{
+  Constant: Constant,
+  Variable: Variable}
+
+## A nonempty, comma-separated list of terms
+type TermList = union{
+  single: Term,
+  many: TermListMultiple}
+
+## A term followed by the remainder of a comma-separated term list
+type TermListMultiple = record{
+  Term: Term,
+  TermList: TermList}
+
+## A logic variable, which may be bound to different constants across a query
+type Variable = wrap string

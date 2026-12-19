@@ -1,0 +1,494 @@
+# hydra-syntax: 2
+## An Azure Digital Twin Definition Language (DTLD) model. Based on:
+##   https://github.com/Azure/opendigitaltwins-dtdl/blob/master/DTDL/v2/dtdlv2.md#digital-twins-definition-language
+## DTLD features which are not currently included in this model:
+##   * geospatial schemas (https://github.com/Azure/opendigitaltwins-dtdl/blob/master/DTDL/v2/dtdlv2.md#geospatial-schemas)
+##   * semantic types and units (https://github.com/Azure/opendigitaltwins-dtdl/blob/master/DTDL/v2/dtdlv2.md#semantic-types)
+##   * model versioning (https://github.com/Azure/opendigitaltwins-dtdl/blob/master/DTDL/v2/dtdlv2.md#model-versioning)
+module hydra.ext.azure.dtld
+
+## A Command describes a function or operation that can be performed on any digital twin.
+type Command = record{
+
+  ## This must be 'Command'
+  type: Iri,
+
+  name: string@{
+    description = "The 'programming' name of the command. The name may only contain the characters a-z, A-Z, 0-9, and underscore, and must match this regular expression ^[a-zA-Z](?:[a-zA-Z0-9_]*[a-zA-Z0-9])?$.",
+    maxLength = 64:int32,
+    minLength = 1:int32},
+
+  ## The ID of the command. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32}),
+
+  ## This property is deprecated. Either value, synchronous or asynchronous, has the same meaning: a command that starts execution within a configurable time and that completes execution within a configurable time.
+  commandType: optional CommandType,
+
+  ## A description of the input to the Command
+  request: optional CommandPayload,
+
+  ## A description of the output of the Command
+  response: optional CommandPayload}
+
+## A CommandPayload describes the inputs to or the outputs from a Command.
+type CommandPayload = record{
+
+  name: string@{
+    description = "The 'programming' name of the payload. The name may only contain the characters a-z, A-Z, 0-9, and underscore, and must match this regular expression ^[a-zA-Z](?:[a-zA-Z0-9_]*[a-zA-Z0-9])?$.",
+    maxLength = 64:int32,
+    minLength = 1:int32},
+
+  ## The data type of the payload
+  schema: Schema,
+
+  ## The ID of the payload. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32})}
+
+## CommandType is deprecated. Either value, synchronous or asynchronous, has the same meaning: a command that starts execution within a configurable time and that completes execution within a configurable time.
+type CommandType = union{
+  synchronous: unit,
+  asynchronous: unit}
+
+## Complex schemas are designed for supporting complex data types made up of primitive data types. Currently the following complex schemas are provided: Array, Enum, Map, and Object. A complex schema can be specified directly as the value in a schema statement or described in the interface schemas set and referenced in the schema statement.
+type ComplexSchema = union{
+  array: SchemaArray,
+  enum: SchemaEnum,
+  map: SchemaMap,
+  object: SchemaObject}
+
+## Components enable interfaces to be composed of other interfaces. Components are different from relationships because they describe contents that are directly part of the interface. (A relationship describes a link between two interfaces.)
+type Component = record{
+
+  ## This must be 'Component'
+  type: Iri,
+
+  name: string@{
+    description = "The 'programming' name of the component. The name may only contain the characters a-z, A-Z, 0-9, and underscore, and must match this regular expression ^[a-zA-Z](?:[a-zA-Z0-9_]*[a-zA-Z0-9])?$.",
+    maxLength = 64:int32,
+    minLength = 1:int32},
+
+  ## The data type of the component
+  schema: Interface,
+
+  ## The ID of the component. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32})}
+
+## A digital twin model identifier
+type Dtmi = wrap string
+
+## An EnumValue describes an element of an Enum.
+type EnumValue = record{
+
+  name: string@{
+    description = "The 'programming' name of the enum value. The name may only contain the characters a-z, A-Z, 0-9, and underscore, and must match this regular expression ^[a-zA-Z](?:[a-zA-Z0-9_]*[a-zA-Z0-9])?$.",
+    maxLength = 64:int32,
+    minLength = 1:int32},
+
+  ## The on-the-wire value that maps to the EnumValue. EnumValue may be either an integer or a string and must be unique for all enum values in this enum.
+  enumValue: IntegerOrString,
+
+  ## The ID of the enum value. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32})}
+
+## A Field describes a field in an Object.
+type Field = record{
+
+  name: string@{
+    description = "The 'programming' name of the field. The name may only contain the characters a-z, A-Z, 0-9, and underscore, and must match this regular expression ^[a-zA-Z](?:[a-zA-Z0-9_]*[a-zA-Z0-9])?$.",
+    maxLength = 64:int32,
+    minLength = 1:int32},
+
+  ## The data type of the field
+  schema: Schema,
+
+  ## The ID of the field. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32})}
+
+## A value which may be either an integer or a string
+type IntegerOrString = union{
+  integer: int32,
+  string: string}
+
+## An Interface describes the contents (Telemetry, Properties, Commands, Relationships, and Components) of any digital twin.
+type Interface = record{
+
+  id: Dtmi@{description = "A digital twin model identifier for the interface", maxLength = 128:int32},
+
+  ## This must be 'Interface'
+  type: Iri,
+
+  ## The context to use when processing this interface. For this version, it must be set to 'dtmi:dtdl:context;2'
+  context: Iri,
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A set of objects that define the contents (Telemetry, Properties, Commands, Relationships, and/or Components) of this interface
+  contents: optional ((set InterfaceContents)@{maxLength = 300:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32}),
+
+  ## A set of DTMIs that refer to interfaces this interface inherits from. Interfaces can inherit from multiple interfaces.
+  extends: optional ((set Interface)@{maxLength = 2:int32}),
+
+  ## A set of IRIs or objects that refer to the reusable schemas within this interface.
+  schemas: optional (set SchemaInterface)}
+
+## One of the kinds of content an Interface may contain: a Command, Component, Property, Relationship, or Telemetry
+type InterfaceContents = union{
+  command: Command,
+  component: Component,
+  property: Property,
+  relationship: Relationship,
+  telemetry: Telemetry}
+
+## An Internationalized Resource Identifier
+type Iri = wrap string
+
+## A MapKey describes the key in a Map. The schema of a MapKey must be string.
+type MapKey = record{
+
+  name: string@{
+    description = "The 'programming' name of the map's key. The name may only contain the characters a-z, A-Z, 0-9, and underscore, and must match this regular expression ^[a-zA-Z](?:[a-zA-Z0-9_]*[a-zA-Z0-9])?$.",
+    maxLength = 64:int32,
+    minLength = 1:int32},
+
+  ## The data type of the map's key
+  schema: Schema,
+
+  ## The ID of the map key. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32})}
+
+## A MapValue describes the values in a Map.
+type MapValue = record{
+
+  name: string@{
+    description = "The 'programming' name of the map's value. The name may only contain the characters a-z, A-Z, 0-9, and underscore, and must match this regular expression ^[a-zA-Z](?:[a-zA-Z0-9_]*[a-zA-Z0-9])?$.",
+    maxLength = 64:int32,
+    minLength = 1:int32},
+
+  ## The data type of the map's values
+  schema: Schema,
+
+  ## The ID of the map value. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32})}
+
+## A full set of primitive data types are provided and can be specified directly as the value in a schema statement in a digital twin interface.
+type PrimitiveSchema = union{
+
+  ## A boolean value
+  boolean: unit,
+
+  ## A full-date as defined in section 5.6 of RFC 3339
+  date: unit,
+
+  ## A date-time as defined in RFC 3339
+  dateTime: unit,
+
+  ## An IEEE 8-byte floating point
+  double: unit,
+
+  ## A duration in ISO 8601 format
+  duration: unit,
+
+  ## An IEEE 4-byte floating point
+  float: unit,
+
+  ## A signed 4-byte integer
+  integer: unit,
+
+  ## A signed 8-byte integer
+  long: unit,
+
+  ## A UTF8 string
+  string: unit,
+
+  ## A full-time as defined in section 5.6 of RFC 3339
+  time: unit}
+
+## A Property describes the read-only and read/write state of any digital twin. For example, a device serial number may be a read-only property, the desired temperature on a thermostat may be a read-write property; and the name of a room may be a read-write property.
+type Property = record{
+
+  ## This must at least be 'Property'. It can also include a semantic type.
+  type: Iri,
+
+  name: string@{
+    description = "The 'programming' name of the property. The name may only contain the characters a-z, A-Z, 0-9, and underscore, and must match this regular expression ^[a-zA-Z](?:[a-zA-Z0-9_]*[a-zA-Z0-9])?$..",
+    maxLength = 64:int32,
+    minLength = 1:int32},
+
+  ## The data type of the Property
+  schema: Schema,
+
+  ## The ID of the property. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32}),
+
+  ## The unit type of the property. A semantic type is required for the unit property to be available.
+  unit: optional Unit,
+
+  ## A boolean value that indicates whether the property is writable by an external source, such as an application, or not. The default value is false (read-only).
+  writable: optional boolean}
+
+## A Relationship describes a link to another digital twin and enables graphs of digital twins to be created. Relationships are different from Components because they describe a link to a separate digital twin.
+type Relationship = record{
+
+  ## This must be 'Relationship'
+  type: Iri,
+
+  name: string@{
+    description = "The 'programming' name of the relationship. The name may only contain the characters a-z, A-Z, 0-9, and underscore, and must match this regular expression ^[a-zA-Z](?:[a-zA-Z0-9_]*[a-zA-Z0-9])?$.",
+    maxLength = 64:int32,
+    minLength = 1:int32},
+
+  ## The ID of the relationship description. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32}),
+
+  ## The maximum multiplicity for the target of the relationship. The default value is infinite (there may be an unlimited number of relationship instances for this relationship).
+  maxMultiplicity: optional (int32@{minLength = 1:int32}),
+
+  ## The minimum multiplicity for the target of the relationship. The default value is 0 (this relationship is permitted to have no instances). In DTDL v2, minMultiplicity must always be 0.
+  minMultiplicity: optional (int32@{minLength = 0:int32}),
+
+  ## A set of Properties that define relationship-specific state
+  properties: optional ((set Property)@{maxLength = 300:int32}),
+
+  ## An interface ID. The default value (when target is not specified) is that the target may be any interface.
+  target: optional Interface,
+
+  ## A boolean value that indicates whether the relationship is writable by an external source, such as an application, or not. The default value is false (read-only).
+  writable: optional boolean}
+
+## Schemas are used to describe the on-the-wire or serialized format of the data in a digital twin interface. A full set of primitive data types are provided, along with support for a variety of complex schemas in the forms of Arrays, Enums, Maps, and Objects. Schemas described through digital twin's schema definition language are compatible with popular serialization formats, including JSON, Avro, and Protobuf.
+type Schema = union{
+  primitive: PrimitiveSchema,
+  complex: ComplexSchema}
+
+## An Array describes an indexable data type where each element is of the same schema. An Array elements' schema can itself be a primitive or complex schema.
+type SchemaArray = record{
+
+  ## This must be 'Array'
+  type: Iri,
+
+  ## The data type of the array elements
+  elementSchema: Schema,
+
+  ## The ID of the array. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32})}
+
+## An Enum describes a data type with a set of named labels that map to values. The values in an Enum can be either integers or strings, but the labels are always strings.
+type SchemaEnum = record{
+
+  ## Enum
+  type: Iri,
+
+  ## A set of enum value and label mappings
+  enumValues: list EnumValue,
+
+  ## The data type for the enum values. All enum values must be of the same type.
+  valueSchema: IntegerOrString,
+
+  ## The ID of the enum. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32})}
+
+## Within an interface definition, complex schemas may be defined for reusability across Telemetry, Properties, and Commands. This is designed to promote readability and improved maintenance because schemas that are reused can be defined once (per interface). Interface schemas are defined in the schemas property of an interface.
+type SchemaInterface = record{
+
+  id: Dtmi@{description = "The globally unique identifier for the schema", maxLength = 2048:int32},
+
+  ## The type of complex schema. This must refer to one of the complex schema classes (Array, Enum, Map, or Object).
+  type: SchemaInterfaceType,
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32})}
+
+## The type of a reusable interface schema: Array, Enum, Map, or Object
+type SchemaInterfaceType = union{
+  array: SchemaArray,
+  enum: SchemaEnum,
+  map: SchemaMap,
+  object: SchemaObject}
+
+## A Map describes a data type of key-value pairs where the values share the same schema. The key in a Map must be a string. The values in a Map can be any schema.
+type SchemaMap = record{
+
+  ## Map
+  type: Iri,
+
+  ## A description of the keys in the map
+  mapKey: MapKey,
+
+  ## A description of the values in the map
+  mapValue: MapValue,
+
+  ## The ID of the map. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32})}
+
+## An Object describes a data type made up of named fields (like a struct in C). The fields in an Object map can be primitive or complex schemas.
+type SchemaObject = record{
+
+  ## Object
+  type: Iri,
+
+  fields: (set Field)@{description = "A set of field descriptions, one for each field in the Object", maxLength = 30:int32},
+
+  ## The ID of the object. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32})}
+
+## Telemetry describes the data emitted by any digital twin, whether the data is a regular stream of sensor readings or a computed stream of data, such as occupancy, or an occasional error or information message.
+type Telemetry = record{
+
+  ## This must be at least 'Telemetry'. It can also include a semantic type
+  type: Iri,
+
+  name: string@{
+    description = "The 'programming' name of the telemetry. The name may only contain the characters a-z, A-Z, 0-9, and underscore, and must match this regular expression ^[a-zA-Z](?:[a-zA-Z0-9_]*[a-zA-Z0-9])?$..",
+    maxLength = 64:int32,
+    minLength = 1:int32},
+
+  ## The data type of the Telemetry
+  schema: Schema,
+
+  ## The ID of the telemetry. If no @id is provided, the digital twin interface processor will assign one.
+  id: optional (Dtmi@{maxLength = 2048:int32}),
+
+  ## A comment for model authors
+  comment: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable description for display
+  description: optional (string@{maxLength = 512:int32, minLength = 1:int32}),
+
+  ## A localizable name for display
+  displayName: optional (string@{maxLength = 64:int32, minLength = 1:int32}),
+
+  ## The unit type of the Telemetry. A semantic type is required for the unit property to be available.
+  unit: optional Unit}
+
+## The unit type of a Property or Telemetry value, available when a semantic type is present
+type Unit = wrap unit

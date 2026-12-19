@@ -5,6 +5,7 @@
   "sourceLanguage": "haskell",
   "targetLanguages": ["haskell", "java", "python"],
   "dependencies": ["hydra-kernel", "hydra-rdf"],
+  "textualSources": "all",
   "modules": {
     "list": {
       "main": [

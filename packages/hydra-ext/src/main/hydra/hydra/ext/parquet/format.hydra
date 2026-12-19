@@ -1,0 +1,634 @@
+# hydra-syntax: 2
+## A model for the Parquet format. Based on the Thrift-based specification at:
+##   https://github.com/apache/parquet-format/blob/master/src/main/thrift/parquet.thrift
+module hydra.ext.parquet.format
+
+## AES GCM CTR mode encryption parameters
+type AesGcmCtrV1 = record{
+
+  ## AAD prefix
+  aadPrefix: optional binary,
+
+  ## Unique file identifier part of AAD suffix
+  aadFileUnique: optional binary,
+
+  ## In files encrypted with AAD prefix without storing it, readers must supply the prefix
+  supplyAadPrefix: optional boolean}
+
+## AES GCM mode encryption parameters
+type AesGcmV1 = record{
+
+  ## AAD prefix
+  aadPrefix: optional binary,
+
+  ## Unique file identifier part of AAD suffix
+  aadFileUnique: optional binary,
+
+  ## In files encrypted with AAD prefix without storing it, readers must supply the prefix
+  supplyAadPrefix: optional boolean}
+
+## The algorithm used in Bloom filter.
+type BloomFilterAlgorithm = union{
+
+  ## Block-based Bloom filter.
+  block: unit}
+
+## The compression used in the Bloom filter.
+type BloomFilterCompression = union{
+  uncompressed: unit}
+
+## The hash function used in Bloom filter. This function takes the hash of a column value using plain encoding.
+type BloomFilterHash = union{
+
+  ## xxHash Strategy.
+  xxhash: unit}
+
+## Bloom filter header is stored at beginning of Bloom filter data of each column and followed by its bitset.
+type BloomFilterHeader = record{
+
+  ## The size of bitset in bytes
+  numBytes: int32,
+
+  ## The algorithm for setting bits.
+  algorithm: BloomFilterAlgorithm,
+
+  ## The hash function used for Bloom filter.
+  hash: BloomFilterHash,
+
+  ## The compression used in the Bloom filter
+  compression: BloomFilterCompression}
+
+## Enum to annotate whether lists of min/max elements inside ColumnIndex are ordered and if so, in which direction.
+type BoundaryOrder = union{
+  unordered: unit,
+  ascending: unit,
+  descending: unit}
+
+## Metadata and location of a single column's data within a row group
+type ColumnChunk = record{
+
+  ## File where column data is stored.  If not set, assumed to be same file as metadata.  This path is relative to the current file.
+  filePath: optional string,
+
+  ## Byte offset in file_path to the ColumnMetaData
+  fileOffset: int64,
+
+  ## Column metadata for this chunk. This is the same content as what is at file_path/file_offset.  Having it here has it replicated in the file metadata.
+  metaData: optional ColumnMetaData,
+
+  ## File offset of ColumnChunk's OffsetIndex
+  offsetIndexOffset: optional int64,
+
+  ## Size of ColumnChunk's OffsetIndex, in bytes
+  offsetIndexLength: optional int32,
+
+  ## File offset of ColumnChunk's ColumnIndex
+  columnIndexOffset: optional int64,
+
+  ## Size of ColumnChunk's ColumnIndex, in bytes
+  columnIndexLength: optional int32,
+
+  ## Crypto metadata of encrypted columns
+  cryptoMetadata: optional ColumnCryptoMetaData,
+
+  ## Encrypted column metadata for this chunk
+  encryptedColumnMetadata: optional binary}
+
+## Crypto metadata for a column, specifying which key was used to encrypt it
+type ColumnCryptoMetaData = union{
+  encryptionWithFooterKey: EncryptionWithFooterKey,
+  encryptionWithColumnKey: EncryptionWithColumnKey}
+
+## Description for ColumnIndex. Each <array-field>[i] refers to the page at OffsetIndex.page_locations[i]
+type ColumnIndex = record{
+
+  ## A list of Boolean values to determine the validity of the corresponding min and max values. If true, a page contains only null values, and writers have to set the corresponding entries in min_values and max_values to byte[0], so that all lists have the same length. If false, the corresponding entries in min_values and max_values must be valid.
+  nullPages: list boolean,
+
+  ## minValues and maxValues are lists containing lower and upper bounds for the values of each page determined by the ColumnOrder of the column. These may be the actual minimum and maximum values found on a page, but can also be (more compact) values that do not exist on a page. For example, instead of storing "Blart Versenwald III", a writer may set min_values[i]="B", max_values[i]="C". Such more compact values must still be valid values within the column's logical type. Readers must make sure that list entries are populated before using them by inspecting null_pages.
+  minValues: list binary,
+
+  maxValues: list binary,
+
+  ## Stores whether both min_values and max_values are orderd and if so, in which direction. This allows readers to perform binary searches in both lists. Readers cannot assume that max_values[i] <= min_values[i+1], even if the lists are ordered.
+  boundaryOrder: BoundaryOrder,
+
+  ## A list containing the number of null values for each page
+  nullCounts: optional (list int64)}
+
+## Description for column metadata
+type ColumnMetaData = record{
+
+  ## Type of this column
+  type: Type,
+
+  ## Set of all encodings used for this column. The purpose is to validate whether we can decode those pages.
+  encodings: list Encoding,
+
+  ## Path in schema
+  pathInSchema: list string,
+
+  ## Compression codec
+  codec: CompressionCodec,
+
+  ## Number of values in this column
+  numValues: int64,
+
+  ## total byte size of all uncompressed pages in this column chunk (including the headers)
+  totalUncompressedSize: int64,
+
+  ## total byte size of all compressed, and potentially encrypted, pages in this column chunk (including the headers)
+  totalCompressedSize: int64,
+
+  ## Optional key/value metadata
+  keyValueMetadata: optional (list KeyValue),
+
+  ## Byte offset from beginning of file to first data page
+  dataPageOffset: int64,
+
+  ## Byte offset from beginning of file to root index page
+  indexPageOffset: optional int64,
+
+  ## Byte offset from the beginning of file to first (only) dictionary page
+  dictionaryPageOffset: optional int64,
+
+  ## optional statistics for this column chunk
+  statistics: optional Statistics,
+
+  ## Set of all encodings used for pages in this column chunk. This information can be used to determine if all data pages are dictionary encoded for example
+  encodingStats: optional (list PageEncodingStats),
+
+  ## Byte offset from beginning of file to Bloom filter data.
+  bloomFilterOffset: optional int64}
+
+## Union to specify the order used for the min_value and max_value fields for a column. This union takes the role of an enhanced enum that allows rich elements (which will be needed for a collation-based ordering in the future). Possible values are:
+## * TypeDefinedOrder - the column uses the order defined by its logical or physical type (if there is no logical type).
+## If the reader does not support the value of this union, min and max stats for this column should be ignored. 
+type ColumnOrder = union{
+
+  ## The sort orders for logical types are:
+  ##   UTF8 - unsigned byte-wise comparison
+  ##   INT8 - signed comparison
+  ##   INT16 - signed comparison
+  ##   INT32 - signed comparison
+  ##   INT64 - signed comparison
+  ##   UINT8 - unsigned comparison
+  ##   UINT16 - unsigned comparison
+  ##   UINT32 - unsigned comparison
+  ##   UINT64 - unsigned comparison
+  ##   DECIMAL - signed comparison of the represented value
+  ##   DATE - signed comparison
+  ##   TIME_MILLIS - signed comparison
+  ##   TIME_MICROS - signed comparison
+  ##   TIMESTAMP_MILLIS - signed comparison
+  ##   TIMESTAMP_MICROS - signed comparison
+  ##   INTERVAL - unsigned comparison
+  ##   JSON - unsigned byte-wise comparison
+  ##   BSON - unsigned byte-wise comparison
+  ##   ENUM - unsigned byte-wise comparison
+  ##   LIST - undefined
+  ##   MAP - undefined
+  ## In the absence of logical types, the sort order is determined by the physical type:
+  ##   BOOLEAN - false, true
+  ##   INT32 - signed comparison
+  ##   INT64 - signed comparison
+  ##   INT96 (only used for legacy timestamps) - undefined
+  ##   FLOAT - signed comparison of the represented value (*)
+  ##   DOUBLE - signed comparison of the represented value (*)
+  ##   BYTE_ARRAY - unsigned byte-wise comparison
+  ##   FIXED_LEN_BYTE_ARRAY - unsigned byte-wise comparison
+  ## (*) Because the sorting order is not specified properly for floating
+  ##     point values (relations vs. total ordering) the following
+  ##     compatibility rules should be applied when reading statistics:
+  ##     - If the min is a NaN, it should be ignored.
+  ##     - If the max is a NaN, it should be ignored.
+  ##     - If the min is +0, the row group may contain -0 values as well.
+  ##     - If the max is -0, the row group may contain +0 values as well.
+  ##     - When looking for NaN values, min and max should be ignored.
+  typeOrder: unit}
+
+## Supported compression algorithms. Codecs added in format version X.Y can be read by readers based on X.Y and later. Codec support may vary between readers based on the format version and libraries available at runtime. See Compression.md for a detailed specification of these algorithms.
+type CompressionCodec = union{
+
+  uncompressed: unit,
+
+  snappy: unit,
+
+  gzip: unit,
+
+  lzo: unit,
+
+  ## Added in 2.4
+  brotli: unit,
+
+  ## Added in 2.4
+  zstd: unit,
+
+  ## Added in 2.9
+  lz4Raw: unit}
+
+## Data page header
+type DataPageHeader = record{
+
+  ## Number of values, including NULLs, in this data page.
+  numValues: int32,
+
+  ## Encoding used for this data page
+  encoding: Encoding,
+
+  ## Encoding used for definition levels
+  definitionLevelEncoding: Encoding,
+
+  ## Encoding used for repetition levels
+  repetitionLevelEncoding: Encoding,
+
+  ## Optional statistics for the data in this page
+  statistics: optional Statistics}
+
+## New page format allowing reading levels without decompressing the data Repetition and definition levels are uncompressed The remaining section containing the data is compressed if is_compressed is true
+type DataPageHeaderV2 = record{
+
+  ## Number of values, including NULLs, in this data page.
+  numValues: int32,
+
+  ## Number of NULL values, in this data page. Number of non-null = num_values - num_nulls which is also the number of values in the data section
+  numNulls: int32,
+
+  ## Number of rows in this data page. which means pages change on record boundaries (r = 0)
+  numRows: int32,
+
+  ## Encoding used for data in this page
+  encoding: Encoding,
+
+  ## length of the definition levels
+  definitionLevelsByteLength: int32,
+
+  ## length of the repetition levels
+  repetitionLevelsByteLength: int32,
+
+  ## whether the values are compressed. Which means the section of the page between definition_levels_byte_length + repetition_levels_byte_length + 1 and compressed_page_size (included) is compressed with the compression_codec. If missing it is considered compressed
+  isCompressed: optional boolean,
+
+  ## optional statistics for the data in this page
+  statistics: optional Statistics}
+
+## Decimal logical type annotation. To maintain forward-compatibility in v1, implementations using this logical type must also set scale and precision on the annotated SchemaElement. Allowed for physical types: INT32, INT64, FIXED, and BINARY
+type DecimalType = record{
+  scale: int32,
+  precision: int32}
+
+## The dictionary page must be placed at the first position of the column chunk if it is partly or completely dictionary encoded. At most one dictionary page can be placed in a column chunk.
+type DictionaryPageHeader = record{
+
+  ## Number of values in the dictionary
+  numValues: int32,
+
+  ## Encoding using this dictionary page
+  encoding: Encoding,
+
+  ## If true, the entries in the dictionary are sorted in ascending order
+  isSorted: optional boolean}
+
+## Encodings supported by Parquet.  Not all encodings are valid for all types.  These enums are also used to specify the encoding of definition and repetition levels. See the accompanying doc for the details of the more complicated encodings.
+type Encoding = union{
+
+  ## Default encoding.
+  ## BOOLEAN - 1 bit per value. 0 is false; 1 is true.
+  ## INT32 - 4 bytes per value.  Stored as little-endian.
+  ## INT64 - 8 bytes per value.  Stored as little-endian.
+  ## FLOAT - 4 bytes per value.  IEEE. Stored as little-endian.
+  ## DOUBLE - 8 bytes per value.  IEEE. Stored as little-endian.
+  ## BYTE_ARRAY - 4 byte length stored as little endian, followed by bytes.
+  ## FIXED_LEN_BYTE_ARRAY - Just the bytes.
+  plain: unit,
+
+  ## Group packed run length encoding. Usable for definition/repetition levels encoding and Booleans (on one bit: 0 is false; 1 is true.)
+  rle: unit,
+
+  ## Bit packed encoding.  This can only be used if the data has a known max width.  Usable for definition/repetition levels encoding.
+  bitPacked: unit,
+
+  ## Delta encoding for integers. This can be used for int columns and works best on sorted data
+  deltaBinaryPacked: unit,
+
+  ## Encoding for byte arrays to separate the length values and the data. The lengths are encoded using DELTA_BINARY_PACKED
+  deltaLengthByteArray: unit,
+
+  ## Incremental-encoded byte array. Prefix lengths are encoded using DELTA_BINARY_PACKED. Suffixes are stored as delta length byte arrays.
+  deltaByteArray: unit,
+
+  ## Dictionary encoding: the ids are encoded using the RLE encoding
+  rleDictionary: unit,
+
+  ## Encoding for floating-point data. K byte-streams are created where K is the size in bytes of the data type. The individual bytes of an FP value are scattered to the corresponding stream and the streams are concatenated. This itself does not reduce the size of the data but can lead to better compression afterwards.
+  byteStreamSplit: unit}
+
+## The encryption algorithm used to protect a Parquet file, with its parameters
+type EncryptionAlgorithm = union{
+  aesGcmV1: AesGcmV1,
+  aesGcmCtrV1: AesGcmCtrV1}
+
+## Identifies a column as encrypted with its own per-column encryption key
+type EncryptionWithColumnKey = record{
+
+  ## Column path in schema
+  pathInSchema: list string,
+
+  ## Retrieval metadata of column encryption key
+  keyMetadata: optional binary}
+
+## Identifies a column as encrypted with the same key used to encrypt the footer
+type EncryptionWithFooterKey = unit
+
+## Representation of Schemas
+type FieldRepetitionType = union{
+
+  ## This field is required (can not be null) and each record has exactly 1 value.
+  required: unit,
+
+  ## The field is optional (can be null) and each record has 0 or 1 values.
+  optional: unit,
+
+  ## The field is repeated and can contain 0 or more values
+  repeated: unit}
+
+## Crypto metadata for files with encrypted footer
+type FileCryptoMetaData = record{
+
+  ## Encryption algorithm. This field is only used for files with encrypted footer. Files with plaintext footer store algorithm id inside footer (FileMetaData structure).
+  encryptionAlgorithm: EncryptionAlgorithm,
+
+  ## Retrieval metadata of key used for encryption of footer, and (possibly) columns
+  keyMetadata: optional binary}
+
+## Description for file metadata
+type FileMetaData = record{
+
+  ## Version of this file
+  version: int32,
+
+  ## Parquet schema for this file.  This schema contains metadata for all the columns. The schema is represented as a tree with a single root.  The nodes of the tree are flattened to a list by doing a depth-first traversal. The column metadata contains the path in the schema for that column which can be used to map columns to nodes in the schema. The first element is the root
+  schema: list SchemaElement,
+
+  ## Number of rows in this file
+  numRows: int64,
+
+  ## Row groups in this file
+  rowGroups: list RowGroup,
+
+  ## Optional key/value metadata
+  keyValueMetadata: optional (list KeyValue),
+
+  ## String for application that wrote this file.  This should be in the format <Application> version <App Version> (build <App Build Hash>). e.g. impala version 1.0 (build 6cf94d29b2b7115df4de2c06e2ab4326d721eb55)
+  createdBy: optional string,
+
+  ## Sort order used for the min_value and max_value fields in the Statistics objects and the min_values and max_values fields in the ColumnIndex objects of each column in this file. Sort orders are listed in the order matching the columns in the schema. The indexes are not necessary the same though, because only leaf nodes of the schema are represented in the list of sort orders.
+  ## Without column_orders, the meaning of the min_value and max_value fields in the Statistics object and the ColumnIndex object is undefined. To ensure well-defined behaviour, if these fields are written to a Parquet file, column_orders must be written as well.
+  ## The obsolete min and max fields in the Statistics object are always sorted by signed comparison regardless of column_orders.
+  columnOrders: optional (list ColumnOrder),
+
+  ## Encryption algorithm. This field is set only in encrypted files with plaintext footer. Files with encrypted footer store algorithm id in FileCryptoMetaData structure.
+  encryptionAlgorithm: optional EncryptionAlgorithm,
+
+  ## Retrieval metadata of key used for signing the footer. Used only in encrypted files with plaintext footer.
+  footerSigningKeyMetadata: optional binary}
+
+## Header for an index page (currently unused in the Parquet format)
+type IndexPageHeader = unit
+
+## Integer logical type annotation. bitWidth must be 8, 16, 32, or 64. Allowed for physical types: INT32, INT64
+type IntType = record{
+  bitWidth: uint8,
+  isSigned: boolean}
+
+## Wrapper struct to store key values
+type KeyValue = record{
+  key: string,
+  value: optional string}
+
+## LogicalType annotations to replace ConvertedType. To maintain compatibility, implementations using LogicalType for a SchemaElement aust also set the corresponding ConvertedType (if any) from the following table.
+type LogicalType = union{
+
+  ## use ConvertedType UTF8
+  string: unit,
+
+  ## use ConvertedType MAP
+  map: unit,
+
+  ## use ConvertedType LIST
+  list: unit,
+
+  ## use ConvertedType ENUM
+  enum: unit,
+
+  ## use ConvertedType DECIMAL + SchemaElement.{scale, precision}
+  decimal: DecimalType,
+
+  ## use ConvertedType DATE
+  date: unit,
+
+  ## use ConvertedType TIME_MICROS for TIME(isAdjustedToUTC = *, unit = MICROS). use ConvertedType TIME_MILLIS for TIME(isAdjustedToUTC = *, unit = MILLIS)
+  time: TimeType,
+
+  ## use ConvertedType TIMESTAMP_MICROS for TIMESTAMP(isAdjustedToUTC = *, unit = MICROS). use ConvertedType TIMESTAMP_MILLIS for TIMESTAMP(isAdjustedToUTC = *, unit = MILLIS)
+  timestamp: TimestampType,
+
+  ## use ConvertedType INT_* or UINT_*
+  integer: IntType,
+
+  ## no compatible ConvertedType
+  unknown: unit,
+
+  ## use ConvertedType JSON
+  json: unit,
+
+  ## use ConvertedType BSON
+  bson: unit,
+
+  ## no compatible ConvertedType
+  uuid: unit}
+
+## The offset index for a column chunk, giving byte offsets and row indices of its pages
+type OffsetIndex = record{
+
+  ## PageLocations, ordered by increasing PageLocation.offset. It is required that page_locations[i].first_row_index < page_locations[i+1].first_row_index.
+  pageLocations: list PageLocation}
+
+## statistics of a given page type and encoding
+type PageEncodingStats = record{
+
+  ## the page type (data/dic/...)
+  pageType: PageType,
+
+  ## encoding of the page
+  encoding: Encoding,
+
+  ## number of pages of this type with this encoding
+  count: int32}
+
+## Common header shared by all page types, wrapping a type-specific header
+type PageHeader = record{
+
+  ## the type of the page: indicates which of the *_header fields is set
+  type: PageType,
+
+  ## Uncompressed page size in bytes (not including this header)
+  uncompressedPageSize: int32,
+
+  ## Compressed (and potentially encrypted) page size in bytes, not including this header
+  compressedPageSize: int32,
+
+  ## The 32bit CRC for the page, to be be calculated as follows:
+  ## - Using the standard CRC32 algorithm
+  ## - On the data only, i.e. this header should not be included. 'Data'
+  ##   hereby refers to the concatenation of the repetition levels, the
+  ##   definition levels and the column value, in this exact order.
+  ## - On the encoded versions of the repetition levels, definition levels and
+  ##   column values
+  ## - On the compressed versions of the repetition levels, definition levels
+  ##   and column values where possible;
+  ##   - For v1 data pages, the repetition levels, definition levels and column
+  ##     values are always compressed together. If a compression scheme is
+  ##     specified, the CRC shall be calculated on the compressed version of
+  ##     this concatenation. If no compression scheme is specified, the CRC
+  ##     shall be calculated on the uncompressed version of this concatenation.
+  ##   - For v2 data pages, the repetition levels and definition levels are
+  ##     handled separately from the data and are never compressed (only
+  ##     encoded). If a compression scheme is specified, the CRC shall be
+  ##     calculated on the concatenation of the uncompressed repetition levels,
+  ##     uncompressed definition levels and the compressed column values.
+  ##     If no compression scheme is specified, the CRC shall be calculated on
+  ##     the uncompressed concatenation.
+  ## - In encrypted columns, CRC is calculated after page encryption; the
+  ##   encryption itself is performed after page compression (if compressed)
+  ## If enabled, this allows for disabling checksumming in HDFS if only a few pages need to be read. 
+  crc: optional int32,
+
+  dataPageHeader: optional DataPageHeader,
+
+  indexPageHeader: optional IndexPageHeader,
+
+  dictionaryPageHeader: optional DictionaryPageHeader,
+
+  dataPageHeaderV2: optional DataPageHeaderV2}
+
+## Location and size of a single page, used as an entry in an OffsetIndex
+type PageLocation = record{
+
+  ## Offset of the page in the file
+  offset: int64,
+
+  ## Size of the page, including header. Sum of compressed_page_size and header length
+  compressedPageSize: int32,
+
+  ## Index within the RowGroup of the first row of the page; this means pages change on record boundaries (r = 0).
+  firstRowIndex: int64}
+
+## The type of a page within a column chunk
+type PageType = union{
+  dataPage: unit,
+  indexPage: unit,
+  dictionaryPage: unit,
+  dataPageV2: unit}
+
+## Metadata for a horizontal partition of the data into a row group
+type RowGroup = record{
+
+  ## Metadata for each column chunk in this row group. This list must have the same order as the SchemaElement list in FileMetaData.
+  columns: list ColumnChunk,
+
+  ## Total byte size of all the uncompressed column data in this row group
+  totalByteSize: int64,
+
+  ## Number of rows in this row group
+  numRows: int64,
+
+  ## If set, specifies a sort ordering of the rows in this RowGroup. The sorting columns can be a subset of all the columns.
+  sortingColumns: optional (list SortingColumn),
+
+  ## Byte offset from beginning of file to first page (data or dictionary) in this row group
+  fileOffset: optional int64,
+
+  ## Total byte size of all compressed (and potentially encrypted) column data in this row group
+  totalCompressedSize: optional int64,
+
+  ## Row group ordinal in the file
+  ordinal: optional int16}
+
+## Represents a element inside a schema definition.
+## - if it is a group (inner node) then type is undefined and num_children is defined
+## - if it is a primitive type (leaf) then type is defined and num_children is undefined
+## the nodes are listed in depth first traversal order.
+type SchemaElement = record{
+
+  ## Data type for this field. Not set if the current element is a non-leaf node
+  type: optional Type,
+
+  ## If type is FIXED_LEN_BYTE_ARRAY, this is the byte length of the values. Otherwise, if specified, this is the maximum bit length to store any of the values. (e.g. a low cardinality INT col could have this set to 3).  Note that this is in the schema, and therefore fixed for the entire file.
+  typeLength: optional int32,
+
+  ## repetition of the field. The root of the schema does not have a repetition_type. All other nodes must have one
+  repetitionType: optional FieldRepetitionType,
+
+  ## Name of the field in the schema
+  name: string,
+
+  ## Nested fields.  Since thrift does not support nested fields, the nesting is flattened to a single list by a depth-first traversal. The children count is used to construct the nested relationship. This field is not set when the element is a primitive type
+  numChildren: optional int32,
+
+  ## When the original schema supports field ids, this will save the original field id in the parquet schema
+  fieldId: optional int32,
+
+  ## The logical type of this SchemaElement. LogicalType replaces ConvertedType, but ConvertedType is still required for some logical types to ensure forward-compatibility in format v1.
+  logicalType: optional LogicalType}
+
+## Wrapper struct to specify sort order
+type SortingColumn = record{
+
+  ## The column index (in this row group)
+  columnIdx: int32,
+
+  ## If true, indicates this column is sorted in descending order.
+  descending: boolean,
+
+  ## If true, nulls will come before non-null values, otherwise, nulls go at the end.
+  nullsFirst: boolean}
+
+## Statistics per row group and per page. All fields are optional.
+type Statistics = record{
+
+  nullCount: optional uint64,
+
+  distinctCount: optional uint64,
+
+  ## Max value for the column, determined by its ColumnOrder. Values are encoded using PLAIN encoding, except that variable-length byte arrays do not include a length prefix.
+  maxValue: optional binary,
+
+  ## Max value for the column, determined by its ColumnOrder. Values are encoded using PLAIN encoding, except that variable-length byte arrays do not include a length prefix.
+  minValue: optional binary}
+
+## Time logical type annotation. Allowed for physical types: INT32 (millis), INT64 (micros, nanos)
+type TimeType = record{
+  isAdjustedToUtc: boolean,
+  unit: TimeUnit}
+
+## The unit of measurement for a TIME or TIMESTAMP logical type
+type TimeUnit = union{
+  millis: unit,
+  micros: unit,
+  nanos: unit}
+
+## Timestamp logical type annotation. Allowed for physical types: INT64
+type TimestampType = record{
+  isAdjustedToUtc: boolean,
+  unit: TimeUnit}
+
+## Types supported by Parquet.  These types are intended to be used in combination with the encodings to control the on disk storage format. For example INT16 is not included as a type since a good encoding of INT32 would handle this.
+type Type = union{
+  boolean: unit,
+  int32: unit,
+  int64: unit,
+  float: unit,
+  double: unit,
+  byteArray: unit,
+  fixedLenByteArray: unit}

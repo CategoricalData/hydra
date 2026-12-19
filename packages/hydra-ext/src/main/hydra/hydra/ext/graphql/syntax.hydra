@@ -1,0 +1,537 @@
+# hydra-syntax: 2
+## A GraphQL model. Based on the (extended) BNF at:
+##   https://spec.graphql.org/draft/#sec-Appendix-Grammar-Summary
+module hydra.ext.graphql.syntax
+
+## A GraphQL field alias, immediately followed by a colon.
+type Alias = union{
+  Name: Name,
+  Colon: unit}
+
+## A single GraphQL argument, consisting of a name and a value.
+type Argument = record{
+  Name: Name,
+  Value: Value}
+
+## A parenthesized list of GraphQL arguments.
+type Arguments = wrap (list Argument)
+
+## A parenthesized list of GraphQL input value definitions for a field's arguments.
+type ArgumentsDefinition = wrap (list InputValueDefinition)
+
+## A GraphQL boolean literal, either true or false.
+type BooleanValue = union{
+  True: unit,
+  False: unit}
+
+## A default value for a GraphQL variable or input field, introduced by an equals sign.
+type DefaultValue = wrap Value
+
+## A top-level GraphQL definition, either executable or part of the type system.
+type Definition = union{
+  executable: ExecutableDefinition,
+  typeSystem: TypeSystemDefinitionOrExtension}
+
+## An optional string description preceding a GraphQL type system definition.
+type Description = wrap StringValue
+
+## A single GraphQL directive, consisting of a name and optional arguments.
+type Directive = record{
+  Name: Name,
+  Arguments: optional Arguments}
+
+## A GraphQL directive definition, giving its name, arguments, repeatability, and locations.
+type DirectiveDefinition = record{
+  Description: optional Description,
+  Name: Name,
+  ArgumentsDefinition: optional ArgumentsDefinition,
+  Repeatable: optional unit,
+  DirectiveLocations: DirectiveLocations}
+
+## A location at which a GraphQL directive may be applied, either executable or type-system.
+type DirectiveLocation = union{
+  executable: ExecutableDirectiveLocation,
+  typeSystem: TypeSystemDirectiveLocation}
+
+## A pipe-separated list of GraphQL directive locations.
+type DirectiveLocations = union{
+  seq: DirectiveLocationsSequence,
+  seq2: DirectiveLocationsSequence2}
+
+## A non-empty DirectiveLocations sequence with a leading list of locations.
+type DirectiveLocationsSequence = record{
+  DirectiveLocations: DirectiveLocations,
+  DirectiveLocation: DirectiveLocation}
+
+## The base case of a DirectiveLocations sequence: a single, optionally pipe-prefixed location.
+type DirectiveLocationsSequence2 = record{
+  Or: optional unit,
+  DirectiveLocation: DirectiveLocation}
+
+## A list of GraphQL directives applied to a definition or selection.
+type Directives = wrap (list Directive)
+
+## A GraphQL document, consisting of a list of definitions.
+type Document = wrap (list Definition)
+
+## A GraphQL enum type definition, giving its name, directives, and enum values.
+type EnumTypeDefinition = record{
+  Description: optional Description,
+  Name: Name,
+  Directives: optional Directives,
+  EnumValuesDefinition: optional EnumValuesDefinition}
+
+## An extension of a GraphQL enum type, either adding enum values or only directives.
+type EnumTypeExtension = union{
+  seq: EnumTypeExtensionSequence,
+  seq2: EnumTypeExtensionSequence2}
+
+## An enum type extension that adds new enum values, with optional directives.
+type EnumTypeExtensionSequence = record{
+  Name: Name,
+  Directives: optional Directives,
+  EnumValuesDefinition: EnumValuesDefinition}
+
+## An enum type extension consisting of directives only, with no new enum values.
+type EnumTypeExtensionSequence2 = record{
+  Name: Name,
+  Directives: Directives}
+
+## A GraphQL enum value, represented as a name (excluding true, false, and null).
+type EnumValue = wrap Name
+
+## A single value definition within a GraphQL enum type, with optional description and directives.
+type EnumValueDefinition = record{
+  Description: optional Description,
+  EnumValue: EnumValue,
+  Directives: optional Directives}
+
+## The braced list of enum value definitions in a GraphQL enum type.
+type EnumValuesDefinition = wrap (list EnumValueDefinition)
+
+## A GraphQL executable definition, either an operation or a fragment definition.
+type ExecutableDefinition = union{
+  operation: OperationDefinition,
+  fragment: FragmentDefinition}
+
+## A directive location valid on GraphQL executable definitions (queries, fields, fragments, etc.).
+type ExecutableDirectiveLocation = union{
+  QUERY: unit,
+  MUTATION: unit,
+  SUBSCRIPTION: unit,
+  FIELD: unit,
+  `FRAGMENT_DEFINITION`: unit,
+  `FRAGMENT_SPREAD`: unit,
+  `INLINE_FRAGMENT`: unit,
+  `VARIABLE_DEFINITION`: unit}
+
+## A GraphQL document consisting only of executable definitions.
+type ExecutableDocument = wrap (list ExecutableDefinition)
+
+## A GraphQL field selection, with optional alias, arguments, directives, and sub-selection set.
+type Field = record{
+  Alias: optional Alias,
+  Name: Name,
+  Arguments: optional Arguments,
+  Directives: optional Directives,
+  SelectionSet: optional SelectionSet}
+
+## A field definition within a GraphQL object or interface type.
+type FieldDefinition = record{
+  Description: optional Description,
+  Name: Name,
+  ArgumentsDefinition: optional ArgumentsDefinition,
+  Type: Type,
+  Directives: optional Directives}
+
+## The braced list of field definitions in a GraphQL object or interface type.
+type FieldsDefinition = wrap (list FieldDefinition)
+
+## A GraphQL floating-point literal.
+type FloatValue = wrap string
+
+## A GraphQL fragment definition, naming a type condition and a selection set.
+type FragmentDefinition = record{
+  FragmentName: FragmentName,
+  TypeCondition: TypeCondition,
+  Directives: optional Directives,
+  SelectionSet: SelectionSet}
+
+## The name of a GraphQL fragment (any name other than "on").
+type FragmentName = wrap Name
+
+## A GraphQL fragment spread, referencing a named fragment with optional directives.
+type FragmentSpread = record{
+  FragmentName: FragmentName,
+  Directives: optional Directives}
+
+## A clause declaring the interfaces implemented by a GraphQL object or interface type.
+type ImplementsInterfaces = union{
+  seq: ImplementsInterfacesSequence,
+  seq2: ImplementsInterfacesSequence2}
+
+## A non-empty ImplementsInterfaces list with a leading list of interfaces.
+type ImplementsInterfacesSequence = record{
+  ImplementsInterfaces: ImplementsInterfaces,
+  NamedType: NamedType}
+
+## The base case of an ImplementsInterfaces list: a single, optionally ampersand-prefixed interface.
+type ImplementsInterfacesSequence2 = record{
+  Amp: optional unit,
+  NamedType: NamedType}
+
+## A GraphQL inline fragment, with optional type condition, directives, and a selection set.
+type InlineFragment = record{
+  TypeCondition: optional TypeCondition,
+  Directives: optional Directives,
+  SelectionSet: SelectionSet}
+
+## The braced list of input field definitions in a GraphQL input object type.
+type InputFieldsDefinition = wrap (list InputValueDefinition)
+
+## A GraphQL input object type definition, either with or without input fields.
+type InputObjectTypeDefinition = union{
+  seq: InputObjectTypeDefinitionSequence,
+  seq2: InputObjectTypeDefinitionSequence2}
+
+## An input object type definition that includes an input fields definition.
+type InputObjectTypeDefinitionSequence = record{
+  Description: optional Description,
+  Name: Name,
+  Directives: optional Directives,
+  InputFieldsDefinition: InputFieldsDefinition}
+
+## An input object type definition with no input fields definition.
+type InputObjectTypeDefinitionSequence2 = record{
+  Description: optional Description,
+  Name: Name,
+  Directives: optional Directives}
+
+## An extension of a GraphQL input object type, either with or without input fields.
+type InputObjectTypeExtension = union{
+  seq: InputObjectTypeExtensionSequence,
+  seq2: InputObjectTypeExtensionSequence2}
+
+## An input object type extension that adds an input fields definition.
+type InputObjectTypeExtensionSequence = record{
+  Name: Name,
+  Directives: optional Directives,
+  InputFieldsDefinition: InputFieldsDefinition}
+
+## An input object type extension consisting of directives only.
+type InputObjectTypeExtensionSequence2 = record{
+  Name: Name,
+  Directives: Directives}
+
+## A single input value definition, used for field arguments and input object fields.
+type InputValueDefinition = record{
+  Description: optional Description,
+  Name: Name,
+  Type: Type,
+  DefaultValue: optional DefaultValue,
+  Directives: optional Directives}
+
+## A GraphQL integer literal.
+type IntValue = wrap string
+
+## A GraphQL interface type definition, either with or without a fields definition.
+type InterfaceTypeDefinition = union{
+  seq: InterfaceTypeDefinitionSequence,
+  seq2: InterfaceTypeDefinitionSequence2}
+
+## An interface type definition that includes a fields definition.
+type InterfaceTypeDefinitionSequence = record{
+  Description: optional Description,
+  Name: Name,
+  ImplementsInterfaces: optional ImplementsInterfaces,
+  Directives: optional Directives,
+  FieldsDefinition: FieldsDefinition}
+
+## An interface type definition with no fields definition.
+type InterfaceTypeDefinitionSequence2 = record{
+  Description: optional Description,
+  Name: Name,
+  ImplementsInterfaces: ImplementsInterfaces,
+  Directives: optional Directives}
+
+## An extension of a GraphQL interface type, in one of three forms.
+type InterfaceTypeExtension = union{
+  seq: InterfaceTypeExtensionSequence,
+  seq2: InterfaceTypeExtensionSequence2,
+  seq3: InterfaceTypeExtensionSequence3}
+
+## An interface type extension that adds a fields definition.
+type InterfaceTypeExtensionSequence = record{
+  Name: Name,
+  ImplementsInterfaces: optional ImplementsInterfaces,
+  Directives: optional Directives,
+  FieldsDefinition: FieldsDefinition}
+
+## An interface type extension that adds directives but no fields definition.
+type InterfaceTypeExtensionSequence2 = record{
+  Name: Name,
+  ImplementsInterfaces: optional ImplementsInterfaces,
+  Directives: Directives}
+
+## An interface type extension that adds only implemented interfaces.
+type InterfaceTypeExtensionSequence3 = record{
+  Name: Name,
+  ImplementsInterfaces: ImplementsInterfaces}
+
+## A GraphQL list type, wrapping an inner type in square brackets.
+type ListType = wrap Type
+
+## A GraphQL list literal, either empty or containing a sequence of values.
+type ListValue = union{
+  seq: ListValueSequence,
+  sequence2: list Value}
+
+## The empty-list form of a GraphQL ListValue.
+type ListValueSequence = unit
+
+## A GraphQL name: an identifier matching [_A-Za-z][_0-9A-Za-z]*.
+type Name = wrap string
+
+## A GraphQL named type, referencing a type by its name.
+type NamedType = wrap Name
+
+## A GraphQL non-null type, wrapping a named or list type with a trailing exclamation mark.
+type NonNullType = union{
+  named: NamedType,
+  list: ListType}
+
+## The GraphQL null literal.
+type NullValue = wrap unit
+
+## A single field of a GraphQL object literal, consisting of a name and a value.
+type ObjectField = record{
+  Name: Name,
+  Value: Value}
+
+## A GraphQL object type definition, giving its name, interfaces, directives, and fields.
+type ObjectTypeDefinition = record{
+  Description: optional Description,
+  Name: Name,
+  ImplementsInterfaces: optional ImplementsInterfaces,
+  Directives: optional Directives,
+  FieldsDefinition: optional FieldsDefinition}
+
+## An extension of a GraphQL object type, in one of three forms.
+type ObjectTypeExtension = union{
+  seq: ObjectTypeExtensionSequence,
+  seq2: ObjectTypeExtensionSequence2,
+  seq3: ObjectTypeExtensionSequence3}
+
+## An object type extension that adds a fields definition.
+type ObjectTypeExtensionSequence = record{
+  Name: Name,
+  ImplementsInterfaces: optional ImplementsInterfaces,
+  Directives: optional Directives,
+  FieldsDefinition: FieldsDefinition}
+
+## An object type extension that adds directives but no fields definition.
+type ObjectTypeExtensionSequence2 = record{
+  Name: Name,
+  ImplementsInterfaces: optional ImplementsInterfaces,
+  Directives: optional Directives}
+
+## An object type extension that adds only implemented interfaces.
+type ObjectTypeExtensionSequence3 = record{
+  Name: Name,
+  ImplementsInterfaces: ImplementsInterfaces}
+
+## A GraphQL object literal, either empty or containing a sequence of object fields.
+type ObjectValue = union{
+  seq: ObjectValueSequence,
+  sequence2: list ObjectField}
+
+## The empty-object form of a GraphQL ObjectValue.
+type ObjectValueSequence = unit
+
+## A GraphQL operation definition, either a shorthand query or an explicit operation.
+type OperationDefinition = union{
+  seq: OperationDefinitionSequence,
+  SelectionSet: SelectionSet}
+
+## An explicit GraphQL operation definition with a type, optional name, variables, and directives.
+type OperationDefinitionSequence = record{
+  OperationType: OperationType,
+  Name: optional Name,
+  VariablesDefinition: optional VariablesDefinition,
+  Directives: optional Directives,
+  SelectionSet: SelectionSet}
+
+## The type of a GraphQL operation: query, mutation, or subscription.
+type OperationType = union{
+  Query: unit,
+  Mutation: unit,
+  Subscription: unit}
+
+## A mapping from a GraphQL operation type to its root object type.
+type RootOperationTypeDefinition = record{
+  OperationType: OperationType,
+  NamedType: NamedType}
+
+## A GraphQL scalar type definition, with optional description and directives.
+type ScalarTypeDefinition = record{
+  Description: optional Description,
+  Name: Name,
+  Directives: optional Directives}
+
+## An extension of a GraphQL scalar type, adding directives.
+type ScalarTypeExtension = record{
+  Name: Name,
+  Directives: Directives}
+
+## A GraphQL schema definition, declaring its root operation types.
+type SchemaDefinition = record{
+  Description: optional Description,
+  Directives: optional Directives,
+  RootOperationTypeDefinition: RootOperationTypeDefinition}
+
+## An extension of a GraphQL schema, adding root operation types or directives.
+type SchemaExtension = union{
+  seq: SchemaExtensionSequence,
+  sequence2: Directives}
+
+## A schema extension that adds a root operation type definition.
+type SchemaExtensionSequence = record{
+  Directives: optional Directives,
+  RootOperationTypeDefinition: RootOperationTypeDefinition}
+
+## A single selection within a GraphQL selection set: a field, fragment spread, or inline fragment.
+type Selection = union{
+  Field: Field,
+  FragmentSpread: FragmentSpread,
+  InlineFragment: InlineFragment}
+
+## A braced list of GraphQL selections.
+type SelectionSet = wrap (list Selection)
+
+## A GraphQL string literal.
+type StringValue = wrap string
+
+## A GraphQL type reference: named, list, or non-null.
+type Type = union{
+  named: NamedType,
+  list: ListType,
+  nonNull: NonNullType}
+
+## A GraphQL type condition, naming the type a fragment applies to.
+type TypeCondition = union{
+  On: unit,
+  NamedType: NamedType}
+
+## A GraphQL type system definition for a single named type.
+type TypeDefinition = union{
+  scalar: ScalarTypeDefinition,
+  object: ObjectTypeDefinition,
+  interface: InterfaceTypeDefinition,
+  union: UnionTypeDefinition,
+  enum: EnumTypeDefinition,
+  inputObject: InputObjectTypeDefinition}
+
+## An extension of a GraphQL named type.
+type TypeExtension = union{
+  scalar: ScalarTypeExtension,
+  object: ObjectTypeExtension,
+  interface: InterfaceTypeExtension,
+  union: UnionTypeExtension,
+  enum: EnumTypeExtension,
+  inputObject: InputObjectTypeExtension}
+
+## A GraphQL type system definition: schema, type, or directive.
+type TypeSystemDefinition = union{
+  schema: SchemaDefinition,
+  type: TypeDefinition,
+  directive: DirectiveDefinition}
+
+## Either a GraphQL type system definition or an extension of one.
+type TypeSystemDefinitionOrExtension = union{
+  definition: TypeSystemDefinition,
+  extension: TypeSystemExtension}
+
+## A directive location valid on GraphQL type system definitions.
+type TypeSystemDirectiveLocation = union{
+  SCHEMA: unit,
+  SCALAR: unit,
+  OBJECT: unit,
+  `FIELD_DEFINITION`: unit,
+  `ARGUMENT_DEFINITION`: unit,
+  INTERFACE: unit,
+  UNION: unit,
+  ENUM: unit,
+  `ENUM_VALUE`: unit,
+  `INPUT_OBJECT`: unit,
+  `INPUT_FIELD_DEFINITION`: unit}
+
+## A GraphQL document consisting only of type system definitions.
+type TypeSystemDocment = wrap (list TypeSystemDefinition)
+
+## An extension of a GraphQL schema or type.
+type TypeSystemExtension = union{
+  schema: SchemaExtension,
+  type: TypeExtension}
+
+## A GraphQL document consisting of type system definitions and extensions.
+type TypeSystemExtensionDocument = wrap (list TypeSystemDefinitionOrExtension)
+
+## The list of member types of a GraphQL union type, introduced by an equals sign.
+type UnionMemberTypes = union{
+  seq: UnionMemberTypesSequence,
+  seq2: UnionMemberTypesSequence2}
+
+## A non-empty UnionMemberTypes list with a leading list of member types.
+type UnionMemberTypesSequence = record{
+  UnionMemberTypes: UnionMemberTypes,
+  NamedType: NamedType}
+
+## The base case of a UnionMemberTypes list: a single, optionally pipe-prefixed member type.
+type UnionMemberTypesSequence2 = record{
+  Or: optional unit,
+  NamedType: NamedType}
+
+## A GraphQL union type definition, giving its name, directives, and member types.
+type UnionTypeDefinition = record{
+  Description: optional Description,
+  Name: Name,
+  Directives: optional Directives,
+  UnionMemberTypes: optional UnionMemberTypes}
+
+## An extension of a GraphQL union type, either adding member types or only directives.
+type UnionTypeExtension = union{
+  seq: UnionTypeExtensionSequence,
+  seq2: UnionTypeExtensionSequence2}
+
+## A union type extension that adds new member types.
+type UnionTypeExtensionSequence = record{
+  Name: Name,
+  Directives: optional Directives,
+  UnionMemberTypes: UnionMemberTypes}
+
+## A union type extension consisting of directives only.
+type UnionTypeExtensionSequence2 = record{
+  Name: Name,
+  Directives: Directives}
+
+## A GraphQL value: a variable, literal, list, or object.
+type Value = union{
+  Variable: Variable,
+  int: IntValue,
+  float: FloatValue,
+  string: StringValue,
+  boolean: BooleanValue,
+  null: NullValue,
+  enum: EnumValue,
+  list: ListValue,
+  object: ObjectValue}
+
+## A GraphQL variable reference, introduced by a dollar sign.
+type Variable = wrap Name
+
+## A single variable definition in a GraphQL operation's variable list.
+type VariablesDefinition = record{
+  Variable: Variable,
+  Type: Type,
+  DefaultValue: optional DefaultValue,
+  Directives: optional Directives}

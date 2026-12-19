@@ -1,0 +1,137 @@
+# hydra-syntax: 2
+## A model for Avro schemas. Based on the Avro 1.11.1 specification:
+##   https://avro.apache.org/docs/1.11.1/specification
+module hydra.ext.avro.schema
+
+import hydra.core.json.model
+
+## An Avro array schema
+type Array = record{
+  items: Schema}
+
+## An Avro enum schema
+type Enum = record{
+
+  ## a JSON array, listing symbols, as JSON strings. All symbols in an enum must be unique; duplicates are prohibited. Every symbol must match the regular expression [A-Za-z_][A-Za-z0-9_]* (the same requirement as for names)
+  symbols: list string,
+
+  ## A default value for this enumeration, used during resolution when the reader encounters a symbol from the writer that isn't defined in the reader's schema. The value provided here must be a JSON string that's a member of the symbols array
+  default: optional string}
+
+## An Avro record field
+type Field = record{
+
+  ## a JSON string providing the name of the field
+  name: string,
+
+  ## a JSON string describing this field for users
+  doc: optional string,
+
+  ## a schema
+  type: Schema,
+
+  ## default value for this field, only used when reading instances that lack the field for schema evolution purposes
+  default: optional Value,
+
+  ## specifies how this field impacts sort ordering of this record
+  order: optional Order,
+
+  ## a JSON array of strings, providing alternate names for this field
+  aliases: optional (list string),
+
+  ## Any additional key/value pairs attached to the field
+  annotations: map string Value}
+
+## An Avro fixed-size binary schema
+type Fixed = record{
+
+  ## an integer, specifying the number of bytes per value
+  size: int32}
+
+## An Avro map schema
+type Map = record{
+  values: Schema}
+
+## An Avro named schema: enum, fixed, or record
+type Named = record{
+
+  ## a string naming this schema
+  name: string,
+
+  ## a string that qualifies the name
+  namespace: optional string,
+
+  ## a JSON array of strings, providing alternate names for this schema
+  aliases: optional (list string),
+
+  ## a JSON string providing documentation to the user of this schema
+  doc: optional string,
+
+  type: NamedType,
+
+  ## Any additional key/value pairs attached to the type
+  annotations: map string Value}
+
+## The type-specific content of an Avro named schema
+type NamedType = union{
+  enum: Enum,
+  fixed: Fixed,
+  record: Record}
+
+## Specifies how a field impacts sort ordering of its enclosing record
+type Order = union{
+  ascending: unit,
+  descending: unit,
+  ignore: unit}
+
+## An Avro primitive type
+type Primitive = union{
+
+  ## no value
+  null: unit,
+
+  ## A binary value
+  boolean: unit,
+
+  ## 32-bit signed integer
+  int: unit,
+
+  ## 64-bit signed integer
+  long: unit,
+
+  ## single precision (32-bit) IEEE 754 floating-point number
+  float: unit,
+
+  ## double precision (64-bit) IEEE 754 floating-point number
+  double: unit,
+
+  ## sequence of 8-bit unsigned bytes
+  bytes: unit,
+
+  ## unicode character sequence
+  string: unit}
+
+## An Avro record schema
+type Record = record{
+
+  ## a JSON array, listing fields
+  fields: list Field}
+
+## An Avro schema, in any of its forms
+type Schema = union{
+
+  array: Array,
+
+  map: Map,
+
+  named: Named,
+
+  primitive: Primitive,
+
+  ## A reference by name to a previously defined type
+  reference: string,
+
+  union: Union}
+
+## An Avro union schema: a list of alternative schemas
+type Union = wrap (list Schema)

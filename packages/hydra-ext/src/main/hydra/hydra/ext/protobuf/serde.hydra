@@ -1,0 +1,201 @@
+# hydra-syntax: 2
+## Serialization functions for converting Protocol Buffers v3 AST to abstract expressions
+module hydra.ext.protobuf.serde
+
+import hydra.core.formatting
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.optionals
+import hydra.core.lib.strings as strings
+import hydra.core.serialization
+import hydra.ext.protobuf.proto3
+
+## Convert a definition to an expression
+term definitionToExpr = λdef. case Definition def {enum e = enumDefinitionToExpr e, message m = messageDefinitionToExpr m}
+
+## The name of the deprecated option
+term deprecatedOptionName = "deprecated"
+
+## A special Protobuf option name for descriptions (documentation)
+term descriptionOptionName = "_description"
+
+## Convert an enum definition to an expression
+term enumDefinitionToExpr = λed.
+  let name := EnumDefinition/name ed, values := EnumDefinition/values ed, options := EnumDefinition/options ed
+  in optDesc
+    false
+    options
+    (spaceSep
+      [cst "enum", cst (TypeName/ name), protoBlock (lists.map enumValueToExpr values)])
+
+## Convert an enum value to an expression
+term enumValueToExpr = λev.
+  let name := EnumValue/name ev, number := EnumValue/number ev, options := EnumValue/options ev
+  in optDesc
+    false
+    options
+    (semi (spaceSep [cst (EnumValueName/ name), cst "=", cst (printInt32 number)]))
+
+## Filter out internal options (those whose names start with underscore)
+term excludeInternalOptions = λopts. lists.filter
+    (λopt. not
+        (equal
+          (withDefault 0:int32 (strings.charAt 0:int32 (Option/name opt)))
+          95:int32))
+    opts
+
+## Convert a field option to an expression
+term fieldOptionToExpr = λopt.
+  let name := Option/name opt, value := Option/value opt
+  in spaceSep [cst name, cst "=", valueToExpr value]
+
+## Convert field options to an optional bracket-enclosed expression
+term fieldOptionsToExpr = λopts0.
+  let opts := excludeInternalOptions opts0
+  in ifElse
+    (lists.isEmpty opts)
+    none
+    (`given` (bracketList inlineStyle (lists.map fieldOptionToExpr opts)))
+
+## Convert a field to an expression
+term fieldToExpr = λf.
+  let name := Field/name f, typ := Field/type f, num := Field/number f, options := Field/options f
+  in optDesc
+    false
+    options
+    (case FieldType typ {
+      oneof fields = spaceSep
+          [cst "oneof", cst (FieldName/ name), protoBlock (lists.map fieldToExpr fields)],
+      map mt = let kt := MapType/keys mt, vt := MapType/values mt
+        in semi
+          (spaceSep
+            (givens
+              [
+                `given` (fieldTypeToExpr typ),
+                `given` (cst (FieldName/ name)),
+                `given` (cst "="),
+                `given` (cst (printInt32 num)),
+                fieldOptionsToExpr options])),
+      repeated st = semi
+          (spaceSep
+            (givens
+              [
+                `given` (fieldTypeToExpr typ),
+                `given` (cst (FieldName/ name)),
+                `given` (cst "="),
+                `given` (cst (printInt32 num)),
+                fieldOptionsToExpr options])),
+      simple st = semi
+          (spaceSep
+            (givens
+              [
+                `given` (fieldTypeToExpr typ),
+                `given` (cst (FieldName/ name)),
+                `given` (cst "="),
+                `given` (cst (printInt32 num)),
+                fieldOptionsToExpr options]))})
+
+## Convert a field type to an expression
+term fieldTypeToExpr = λftyp. case FieldType ftyp {
+    map mt = let kt := MapType/keys mt, vt := MapType/values mt
+      in noSep
+        [cst "map", angleBracesList inlineStyle [simpleTypeToExpr kt, simpleTypeToExpr vt]],
+    repeated st = spaceSep [cst "repeated", simpleTypeToExpr st],
+    simple st = simpleTypeToExpr st,
+    oneof fields = cst "oneof"}
+
+## Convert a file-level option to an expression
+term fileOptionToExpr = λopt.
+  let name := Option/name opt, value := Option/value opt
+  in semi (spaceSep [cst "option", cst name, cst "=", valueToExpr value])
+
+## Convert file-level options to an optional newline-separated expression
+term fileOptionsToExpr = λopts0.
+  let opts := excludeInternalOptions opts0
+  in ifElse
+    (lists.isEmpty opts)
+    none
+    (`given` (newlineSep (lists.map fileOptionToExpr opts)))
+
+## Convert a file reference to an import expression
+term importToExpr = λref. semi (spaceSep [cst "import", cst (printString (FileReference/ ref))])
+
+## Convert a message definition to an expression
+term messageDefinitionToExpr = λmd.
+  let name := MessageDefinition/name md, fields := MessageDefinition/fields md, options := MessageDefinition/options md
+  in optDesc
+    false
+    options
+    (spaceSep
+      [cst "message", cst (TypeName/ name), protoBlock (lists.map fieldToExpr fields)])
+
+## Prepend an optional description comment to an expression
+term optDesc = λdoubleNewline, opts, expr.
+  let descs := lists.filter
+      (λopt. equal (Option/name opt) "_description")
+      opts
+  in match
+    (lists.head descs)
+    expr
+    (λfirstDesc.
+      let descValue := Option/value firstDesc, descStr := case Value descValue {
+          boolean b = ifElse b "true" "false",
+          string s = s}, commentLines := lists.map
+          (λline. ifElse
+              (equal line "")
+              "//"
+              (strings.concat2 "// " line))
+          (lines descStr), comment := cst (strings.join "\n" commentLines), sep := ifElse
+          doubleNewline
+          (doubleNewlineSep [comment, expr])
+          (newlineSep [comment, expr])
+      in sep)
+
+## Wrap expressions in a curly-braced block with double-newline separation
+term protoBlock = λexprs. brackets curlyBraces fullBlockStyle (doubleNewlineSep exprs)
+
+## Convert a proto file to an expression
+term protoFileToExpr = λpf.
+  let pkg := ProtoFile/package pf, imports := ProtoFile/imports pf, defs := ProtoFile/types pf, options := ProtoFile/options pf, headerSec := `given`
+      (newlineSep
+        [semi (cst "syntax = \"proto3\""), semi (spaceSep [cst "package", cst (PackageName/ pkg)])]), importsSec := ifElse
+      (lists.isEmpty imports)
+      none
+      (`given` (newlineSep (lists.map importToExpr imports))), options1 := lists.filter (λopt. not (equal (Option/name opt) "_description")) options, optionsSec := fileOptionsToExpr options1, defsSec := ifElse
+      (lists.isEmpty defs)
+      none
+      (`given` (doubleNewlineSep (lists.map definitionToExpr defs)))
+  in optDesc
+    true
+    options
+    (doubleNewlineSep (givens [headerSec, importsSec, optionsSec, defsSec]))
+
+## Convert a scalar type to an expression
+term scalarTypeToExpr = λsct. cst
+    (case ScalarType sct {
+      bool _ = "bool",
+      bytes _ = "bytes",
+      double _ = "double",
+      fixed32 _ = "fixed32",
+      fixed64 _ = "fixed64",
+      float _ = "float",
+      int32 _ = "int32",
+      int64 _ = "int64",
+      sfixed32 _ = "sfixed32",
+      sfixed64 _ = "sfixed64",
+      sint32 _ = "sint32",
+      sint64 _ = "sint64",
+      string _ = "string",
+      uint32 _ = "uint32",
+      uint64 _ = "uint64"})
+
+## Append a semicolon to an expression
+term semi = λe. noSep [e, cst ";"]
+
+## Convert a simple type to an expression
+term simpleTypeToExpr = λst. case SimpleType st {reference name = cst (TypeName/ name), scalar sct = scalarTypeToExpr sct}
+
+## Convert a value to an expression
+term valueToExpr = λv. cst (case Value v {boolean b = ifElse b "true" "false", string s = printString s})

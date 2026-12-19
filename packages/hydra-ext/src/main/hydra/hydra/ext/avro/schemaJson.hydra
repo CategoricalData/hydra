@@ -1,0 +1,427 @@
+# hydra-syntax: 2
+## JSON serialization and deserialization for Avro schemas
+module hydra.ext.avro.schemaJson
+
+import hydra.core.coders
+import hydra.core.errors
+import hydra.core.json.model
+import hydra.core.json.parser
+import hydra.core.json.writer
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+import hydra.core.parsing
+import hydra.ext.avro.schema
+
+## The JSON attribute name for the list of alternate names of a named type or field
+term avroAliases = "aliases"
+
+## The JSON type-name value identifying an Avro array schema
+term avroArray = "array"
+
+## The JSON value identifying ascending field order
+term avroAscending = "ascending"
+
+## The JSON type-name value identifying the Avro boolean primitive
+term avroBoolean = "boolean"
+
+## The JSON type-name value identifying the Avro bytes primitive
+term avroBytes = "bytes"
+
+## The JSON attribute name for a field's or enum's default value
+term avroDefault = "default"
+
+## The JSON value identifying descending field order
+term avroDescending = "descending"
+
+## The JSON attribute name for a named type's or field's documentation string
+term avroDoc = "doc"
+
+## The JSON type-name value identifying the Avro double primitive
+term avroDouble = "double"
+
+## The JSON type-name value identifying an Avro enum schema
+term avroEnum = "enum"
+
+## The JSON attribute name for a record's list of fields
+term avroFields = "fields"
+
+## The JSON type-name value identifying an Avro fixed schema
+term avroFixed = "fixed"
+
+## The JSON type-name value identifying the Avro float primitive
+term avroFloat = "float"
+
+## The JSON value identifying ignored field order
+term avroIgnore = "ignore"
+
+## The JSON type-name value identifying the Avro int primitive
+term avroInt = "int"
+
+## The JSON attribute name for an array schema's item type
+term avroItems = "items"
+
+## The JSON type-name value identifying the Avro long primitive
+term avroLong = "long"
+
+## The JSON type-name value identifying an Avro map schema
+term avroMap = "map"
+
+## The JSON attribute name for a named type's or field's name
+term avroName = "name"
+
+## The JSON attribute name for a named type's namespace
+term avroNamespace = "namespace"
+
+## The JSON type-name value identifying the Avro null primitive
+term avroNull = "null"
+
+## The JSON attribute name for a field's sort order
+term avroOrder = "order"
+
+## The JSON type-name value identifying an Avro record schema
+term avroRecord = "record"
+
+## Create a coder between Avro schemas and JSON values
+term avroSchemaJsonCoder = λcx. Coder{
+    encode = λschema. right (encodeSchema schema),
+    decode = λjson. decodeSchema cx json}
+
+## Create a coder between Avro schemas and JSON strings
+term avroSchemaStringCoder = λcx. Coder{
+    encode = λschema. right (showJsonValue (encodeSchema schema)),
+    decode = λs. eithers.bind
+          (eithers.either
+            (λe. err cx e)
+            (λv. right v)
+            (stringToJsonValue s))
+          (λjson. decodeSchema cx json)}
+
+## The JSON attribute name for a fixed schema's byte size
+term avroSize = "size"
+
+## The JSON type-name value identifying the Avro string primitive
+term avroString = "string"
+
+## The JSON attribute name for an enum schema's list of symbols
+term avroSymbols = "symbols"
+
+## The JSON attribute name for a schema's type name
+term avroType = "type"
+
+## The JSON attribute name for a map schema's value type
+term avroValues = "values"
+
+## Decode aliases from a JSON object map
+term decodeAliases = λcx, m. eithers.bind
+    (optArrayE cx avroAliases m)
+    (λmArr. match
+        mArr
+        (right none)
+        (λarr. eithers.map (λstrs. `given` strs) (eithers.mapList (expectStringE cx) arr)))
+
+## Decode an Avro array schema from a JSON object map
+term decodeArraySchema = λcx, m. eithers.bind
+    (requireE cx avroItems m)
+    (λitems. eithers.map (λs. Schema{array = Array{items = s}}) (decodeSchema cx items))
+
+## Decode an Avro enum type from a JSON object map
+term decodeEnum = λcx, m. eithers.bind
+    (requireArrayE cx avroSymbols m)
+    (λsyms. eithers.bind
+        (eithers.mapList (expectStringE cx) syms)
+        (λsymbols. eithers.bind
+            (optStringE cx avroDefault m)
+            (λdefVal. right NamedType{
+                enum = Enum{
+                  symbols = symbols,
+                  default = defVal}})))
+
+## Decode an Avro field from a JSON object map
+term decodeField = λcx, m. eithers.bind
+    (requireStringE cx avroName m)
+    (λname. eithers.bind
+        (optStringE cx avroDoc m)
+        (λfdoc. eithers.bind
+            (requireE cx avroType m)
+            (λtypeJson. eithers.bind
+                (decodeSchema cx typeJson)
+                (λfieldType. eithers.bind
+                    (eithers.bind
+                      (optStringE cx avroOrder m)
+                      (λmOrd. eithers.mapOptional (decodeOrder cx) mOrd))
+                    (λorder. eithers.bind
+                        (decodeAliases cx m)
+                        (λaliases. right Field{
+                            name = name,
+                            doc = fdoc,
+                            type = fieldType,
+                            default = optE avroDefault m,
+                            order = order,
+                            aliases = aliases,
+                            annotations = getAnnotations m}))))))
+
+## Decode an Avro fixed type from a JSON object map
+term decodeFixed = λcx, m. eithers.bind
+    (requireNumberE cx avroSize m)
+    (λn.
+      let size := bigintToInt32 (decimalToBigint n)
+      in right NamedType{fixed = Fixed{size = size}})
+
+## Decode an Avro map schema from a JSON object map
+term decodeMapSchema = λcx, m. eithers.bind
+    (requireE cx avroValues m)
+    (λvalues. eithers.map (λs. Schema{map = Map{values = s}}) (decodeSchema cx values))
+
+## Decode a named Avro schema from a JSON object map and a decoded named type result
+term decodeNamedSchema = λcx, m, namedTypeResult. eithers.bind
+    (requireStringE cx avroName m)
+    (λname. eithers.bind
+        (optStringE cx avroNamespace m)
+        (λns. eithers.bind
+            (optStringE cx avroDoc m)
+            (λsdoc. eithers.bind
+                (decodeAliases cx m)
+                (λaliases. eithers.bind
+                    namedTypeResult
+                    (λnamedType. right Schema{
+                        named = Named{
+                          name = name,
+                          namespace = ns,
+                          aliases = aliases,
+                          doc = sdoc,
+                          type = namedType,
+                          annotations = getAnnotations m}})))))
+
+## Decode an Avro schema from a JSON object given the type name
+term decodeObjectSchema = λcx, m, typeName. ifElse
+    (equal typeName "array")
+    (decodeArraySchema cx m)
+    (ifElse
+      (equal typeName "map")
+      (decodeMapSchema cx m)
+      (ifElse
+        (equal typeName "record")
+        (decodeNamedSchema cx m (decodeRecord cx m))
+        (ifElse
+          (equal typeName "enum")
+          (decodeNamedSchema cx m (decodeEnum cx m))
+          (ifElse
+            (equal typeName "fixed")
+            (decodeNamedSchema cx m (decodeFixed cx m))
+            (match
+              (decodePrimitiveName typeName)
+              (err cx (strings.concat ["unknown type: ", typeName]))
+              (λp. right Schema{primitive = p}))))))
+
+## Decode an Avro field ordering from a string
+term decodeOrder = λcx, o. ifElse
+    (equal o "ascending")
+    (right Order{ascending})
+    (ifElse
+      (equal o "descending")
+      (right Order{descending})
+      (ifElse
+        (equal o "ignore")
+        (right Order{ignore})
+        (err cx (strings.concat ["unknown order: ", o]))))
+
+## Decode a primitive type name string to a Primitive, or Nothing if not a primitive
+term decodePrimitiveName = λs. ifElse
+    (equal s "null")
+    (given Primitive{null})
+    (ifElse
+      (equal s "boolean")
+      (given Primitive{`boolean`})
+      (ifElse
+        (equal s "int")
+        (given Primitive{int})
+        (ifElse
+          (equal s "long")
+          (given Primitive{long})
+          (ifElse
+            (equal s "float")
+            (given Primitive{float})
+            (ifElse
+              (equal s "double")
+              (given Primitive{double})
+              (ifElse
+                (equal s "bytes")
+                (given Primitive{bytes})
+                (ifElse (equal s "string") (given Primitive{`string`}) none)))))))
+
+## Decode an Avro record type from a JSON object map
+term decodeRecord = λcx, m. eithers.bind
+    (requireArrayE cx avroFields m)
+    (λfieldJsons. eithers.bind
+        (eithers.mapList
+          (λfj. eithers.bind (expectObjectE cx fj) (λfm. decodeField cx fm))
+          fieldJsons)
+        (λfields. right NamedType{record = Record{fields = fields}}))
+
+## Decode an Avro schema from a JSON value
+term decodeSchema = λcx, v. case Value v {
+    string s = match
+        (decodePrimitiveName s)
+        (right Schema{reference = s})
+        (λp. right Schema{primitive = p}),
+    array schemas = eithers.map
+        (λdecoded. Schema{union = wrap(Union){decoded}})
+        (eithers.mapList (decodeSchema cx) schemas),
+    object mList = let m := maps.fromList mList
+      in eithers.bind
+        (requireStringE cx avroType m)
+        (λtypeName. decodeObjectSchema cx m typeName),
+    _ = err cx (strings.concat ["unexpected JSON value for schema: ", showJsonValue v])}
+
+## Encode annotations as key-value pairs with @ prefix on keys
+term encodeAnnotations = λm. lists.map (λentry. (strings.concat2 "@" (first entry), second entry)) (maps.toList m)
+
+## Encode an Avro array schema to a JSON object
+term encodeArray = λarr. Value{
+    object = [("type", Value{string = "array"}), ("items", encodeSchema (Array/items arr))]}
+
+## Encode an Avro enum type as key-value pairs
+term encodeEnum = λe. lists.concat
+    [
+      [("type", Value{string = "enum"})],
+      [("symbols", Value{array = lists.map (λs. Value{string = s}) (Enum/symbols e)})],
+      match (Enum/default e) [] (λd. [("default", Value{string = d})])]
+
+## Encode an Avro field to a JSON object
+term encodeField = λf. Value{
+    object = lists.concat
+        [
+          [("name", Value{string = Field/name f})],
+          [("type", encodeSchema (Field/type f))],
+          match (Field/doc f) [] (λd. [("doc", Value{string = d})]),
+          match (Field/default f) [] (λd. [("default", d)]),
+          match (Field/order f) [] (λo. [encodeOrder o]),
+          match (Field/aliases f) [] (λals. [("aliases", Value{array = lists.map (λa. Value{string = a}) als})]),
+          encodeAnnotations (Field/annotations f)]}
+
+## Encode an Avro fixed type as key-value pairs
+term encodeFixed = λf. [("type", Value{string = "fixed"}), ("size", Value{number = bigintToDecimal (int32ToBigint (Fixed/size f))})]
+
+## Encode an Avro map schema to a JSON object
+term encodeMap = λmp. Value{object = [("type", Value{string = "map"}), ("values", encodeSchema (Map/values mp))]}
+
+## Encode an Avro named type to a JSON object
+term encodeNamed = λn. Value{
+    object = lists.concat
+        [
+          [("name", Value{string = Named/name n})],
+          match (Named/namespace n) [] (λns. [("namespace", Value{string = ns})]),
+          match (Named/doc n) [] (λd. [("doc", Value{string = d})]),
+          match (Named/aliases n) [] (λals. [("aliases", Value{array = lists.map (λa. Value{string = a}) als})]),
+          encodeNamedType (Named/type n),
+          encodeAnnotations (Named/annotations n)]}
+
+## Encode the specific variant of a named Avro type
+term encodeNamedType = λnt. case NamedType nt {enum e = encodeEnum e, fixed f = encodeFixed f, record r = encodeRecord r}
+
+## Encode an Avro field ordering as a key-value pair
+term encodeOrder = λo. (
+    "order",
+    Value{string = case Order o {ascending _ = "ascending", descending _ = "descending", ignore _ = "ignore"}})
+
+## Encode an Avro primitive type as a JSON string
+term encodePrimitive = λp. Value{
+    string = case Primitive p {
+        null _ = "null",
+        boolean _ = "boolean",
+        int _ = "int",
+        long _ = "long",
+        float _ = "float",
+        double _ = "double",
+        bytes _ = "bytes",
+        string _ = "string"}}
+
+## Encode an Avro record type as key-value pairs
+term encodeRecord = λr. [("type", Value{string = "record"}), ("fields", Value{array = lists.map encodeField (Record/fields r)})]
+
+## Encode an Avro schema to a JSON value
+term encodeSchema = λschema. case Schema schema {
+    primitive p = encodePrimitive p,
+    array arr = encodeArray arr,
+    map mp = encodeMap mp,
+    named n = encodeNamed n,
+    reference ref = Value{string = ref},
+    union u = encodeUnion u}
+
+## Encode an Avro union as a JSON array of schemas
+term encodeUnion = λu. Value{array = lists.map encodeSchema (Union/ u)}
+
+## Construct an error result with a message in context
+term err = λcx, msg. left Error{other = wrap(OtherError){msg}}
+
+## Extract a JSON array or return an error
+term expectArrayE = λcx, value. case Value value {array v = right v}
+
+## Extract a JSON number or return an error
+term expectNumberE = λcx, value. case Value value {number v = right v}
+
+## Extract a JSON object as a name-keyed map or return an error (field order is dropped)
+term expectObjectE = λcx, value. case Value value {object v = right (maps.fromList v)}
+
+## Extract a JSON string or return an error
+term expectStringE = λcx, value. case Value value {string v = right v}
+
+## Extract annotation entries (keys starting with @) from a JSON object map
+term getAnnotations = λm. maps.fromList
+    (givens
+      (lists.map
+        (λentry.
+          let k := first entry, v := second entry
+          in ifElse
+            (equal (withDefault 0:int32 (strings.charAt 0:int32 k)) 64:int32)
+            (`given` (strings.fromList (lists.drop 1:int32 (strings.toList k)), v))
+            none)
+        (maps.toList m)))
+
+## Look up an optional array attribute in a JSON object map
+term optArrayE = λcx, fname, m. match
+    (maps.lookup fname m)
+    (right none)
+    (λv. eithers.map (λa. `given` a) (expectArrayE cx v))
+
+## Look up an optional attribute in a JSON object map
+term optE = λk, m. maps.lookup k m
+
+## Look up an optional string attribute in a JSON object map
+term optStringE = λcx, fname, m. match
+    (maps.lookup fname m)
+    (right none)
+    (λv. eithers.map (λs. `given` s) (expectStringE cx v))
+
+## Look up a required array attribute in a JSON object map
+term requireArrayE = λcx, fname, m. eithers.bind (requireE cx fname m) (λv. expectArrayE cx v)
+
+## Look up a required attribute in a JSON object map
+term requireE = λcx, fname, m. match
+    (maps.lookup fname m)
+    (err cx (strings.concat ["required attribute ", printString fname, " not found"]))
+    (λv. right v)
+
+## Look up a required number attribute in a JSON object map
+term requireNumberE = λcx, fname, m. eithers.bind (requireE cx fname m) (λv. expectNumberE cx v)
+
+## Look up a required string attribute in a JSON object map
+term requireStringE = λcx, fname, m. eithers.bind (requireE cx fname m) (λv. expectStringE cx v)
+
+## Convert a JSON value to its string representation
+term showJsonValue = λv. printJson v
+
+## Parse a JSON string, returning Either for compatibility
+term stringToJsonValue = λs. case ParseResult (parseJson s) {
+    success success = right (ParseSuccess/value success),
+    failure failure = left (ParseError/message failure)}
+
+## Construct an error for unexpected values
+term unexpectedE = λcx, expected, found. err cx (strings.concat ["Expected ", expected, ", found: ", found])

@@ -1,0 +1,15 @@
+# hydra-syntax: 2
+## Type definitions for C++ code generation environment
+module hydra.ext.cpp.environment
+
+import hydra.core.model
+import hydra.core.util
+
+## Environment for C++ code generation
+type CppEnvironment = record{
+
+  ## ModuleName mapping for code generation
+  namespaces: ModuleNames string,
+
+  ## Type variables in scope, with their C++ names
+  boundTypeVariables: (list Name, map Name string)}

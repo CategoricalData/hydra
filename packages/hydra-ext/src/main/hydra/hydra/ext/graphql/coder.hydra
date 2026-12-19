@@ -1,0 +1,409 @@
+# hydra-syntax: 2
+## GraphQL code generator: converts Hydra modules to GraphQL schema definitions
+module hydra.ext.graphql.coder
+
+import hydra.core.annotations
+import hydra.core.environment
+import hydra.core.errors
+import hydra.core.file
+import hydra.core.formatting
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.names
+import hydra.core.packaging as packaging
+import hydra.core.predicates
+import hydra.core.print.model
+import hydra.core.rewriting
+import hydra.core.serialization
+import hydra.core.strip
+import hydra.core.util
+import hydra.ext.graphql.language
+import hydra.ext.graphql.serde
+import hydra.ext.graphql.syntax as syntax
+
+## Check whether a map key type is representable in GraphQL as of this coder. Only literal scalar key types are supported; any other key type fails explicitly rather than being silently dropped from the generated schema (#744).
+term checkMapKeyRepresentable = λkt. case model.Type (deannotateType kt) {
+    literal _ = right unit,
+    _ = left Error{
+        other = OtherError{strings.concat2
+          "Map key types other than literals are not yet supported for GraphQL encoding (dropping the key type would silently corrupt the schema); found: "
+          (`type` kt)}}}
+
+## Get the description from a type as a GraphQL Description
+term descriptionFromType = λcx, g, typ. eithers.map
+    (λmval. optionals.map
+        (λs. syntax.Description{wrap(syntax.StringValue){s}})
+        mval)
+    (getTypeDescription cx g typ)
+
+## Encode a field name to a GraphQL EnumValue
+term encodeEnumFieldName = λname. syntax.EnumValue{syntax.Name{sanitize (model.Name/ name)}}
+
+## Encode an enum field type to a GraphQL EnumValueDefinition
+term encodeEnumFieldType = λcx, g, ft. eithers.bind
+    (descriptionFromType cx g (model.FieldType/type ft))
+    (λdesc. right syntax.EnumValueDefinition{
+        Description = desc,
+        EnumValue = encodeEnumFieldName
+            (model.FieldType/name ft)})
+
+## Encode a field name to a GraphQL Name
+term encodeFieldName = λname. syntax.Name{sanitize (model.Name/ name)}
+
+## Encode a field type to a GraphQL FieldDefinition
+term encodeFieldType = λcx, g, prefixes, ft. eithers.bind
+    (encodeType cx g prefixes (model.FieldType/type ft))
+    (λgtype. eithers.bind
+        (descriptionFromType cx g (model.FieldType/type ft))
+        (λdesc. right syntax.FieldDefinition{
+            Description = desc,
+            Name = encodeFieldName
+                (model.FieldType/name ft),
+            Type = gtype}))
+
+## Encode a literal type to a GraphQL NamedType
+term encodeLiteralType = λcx, lt. case model.LiteralType lt {
+    boolean _ = right syntax.NamedType{syntax.Name{"Boolean"}},
+    float `ft_` = case model.FloatType `ft_` {
+        float64 _ = right syntax.NamedType{syntax.Name{"Float"}},
+        _ = left Error{
+            other = OtherError{strings.concat2
+              "Expected 64-bit float type, found: "
+              (floatType `ft_`)}}},
+    integer `it_` = case model.IntegerType `it_` {
+        int32 _ = right syntax.NamedType{syntax.Name{"Int"}},
+        _ = left Error{
+            other = OtherError{strings.concat2
+              "Expected 32-bit signed integer type, found: "
+              (integerType `it_`)}}},
+    string _ = right syntax.NamedType{syntax.Name{"String"}},
+    _ = left Error{
+        other = OtherError{strings.concat2
+          "Expected GraphQL-compatible literal type, found: "
+          (literalType lt)}}}
+
+## Encode a named type to a GraphQL type definition.
+term encodeNamedType = λcx, g, prefixes, name, typ. case model.Type (deannotateType typ) {
+    record rt = eithers.bind
+        (eithers.mapList
+          (λf. encodeFieldType cx g prefixes f)
+          rt)
+        (λgfields. eithers.bind
+            (descriptionFromType cx g typ)
+            (λdesc. right syntax.TypeDefinition{
+                object = syntax.ObjectTypeDefinition{
+                  Description = desc,
+                  Name = encodeTypeName prefixes name,
+                  FieldsDefinition = given wrap(syntax.FieldsDefinition){gfields}}})),
+    union rt = ifElse
+        (isEnumRowType rt)
+        (eithers.bind
+          (eithers.mapList (λf. encodeEnumFieldType cx g f) rt)
+          (λvalues. eithers.bind
+              (descriptionFromType cx g typ)
+              (λdesc. right syntax.TypeDefinition{
+                  enum = syntax.EnumTypeDefinition{
+                    Description = desc,
+                    Name = encodeTypeName prefixes name,
+                    EnumValuesDefinition = given wrap(syntax.EnumValuesDefinition){values}}})))
+        (eithers.bind
+          (eithers.mapList
+            (λf. encodeUnionFieldType cx g prefixes f)
+            rt)
+          (λgfields. eithers.bind
+              (descriptionFromType cx g typ)
+              (λdesc. right syntax.TypeDefinition{
+                  object = syntax.ObjectTypeDefinition{
+                    Description = desc,
+                    Name = encodeTypeName prefixes name,
+                    FieldsDefinition = given wrap(syntax.FieldsDefinition){gfields}}}))),
+    either et = encodeNamedType
+        cx
+        g
+        prefixes
+        name
+        model.Type{
+          record = [
+            model.FieldType{name = model.Name{"left"}, type = model.Type{optional = model.EitherType/left et}},
+            model.FieldType{name = model.Name{"right"}, type = model.Type{optional = model.EitherType/right et}}]},
+    pair pt = encodeNamedType
+        cx
+        g
+        prefixes
+        name
+        model.Type{
+          record = [
+            model.FieldType{name = model.Name{"first"}, type = model.PairType/first pt},
+            model.FieldType{name = model.Name{"second"}, type = model.PairType/second pt}]},
+    list `lt_` = encodeNamedType
+        cx
+        g
+        prefixes
+        name
+        (wrapTypeToRecord model.Type{list = `lt_`}),
+    set st = encodeNamedType
+        cx
+        g
+        prefixes
+        name
+        (wrapTypeToRecord model.Type{list = st}),
+    map mt = encodeNamedType
+        cx
+        g
+        prefixes
+        name
+        model.Type{
+          record = [
+            model.FieldType{name = model.Name{"key"}, type = model.MapType/keys mt},
+            model.FieldType{name = model.Name{"value"}, type = model.MapType/values mt}]},
+    literal `lt_` = encodeNamedType
+        cx
+        g
+        prefixes
+        name
+        (wrapTypeToRecord model.Type{literal = `lt_`}),
+    variable vn = encodeNamedType
+        cx
+        g
+        prefixes
+        name
+        (wrapTypeToRecord model.Type{variable = vn}),
+    wrap wt = encodeNamedType
+        cx
+        g
+        prefixes
+        name
+        (wrapTypeToRecord wt),
+    unit _ = encodeNamedType
+        cx
+        g
+        prefixes
+        name
+        (wrapTypeToRecord
+          model.Type{literal = model.LiteralType{`boolean`}}),
+    forall ft = encodeNamedType
+        cx
+        g
+        prefixes
+        name
+        (model.ForallType/body ft),
+    application at = encodeNamedType
+        cx
+        g
+        prefixes
+        name
+        (model.ApplicationType/function at),
+    function ft = encodeNamedType
+        cx
+        g
+        prefixes
+        name
+        model.Type{
+          record = [
+            model.FieldType{name = model.Name{"domain"}, type = model.FunctionType/domain ft},
+            model.FieldType{name = model.Name{"codomain"}, type = model.FunctionType/codomain ft}]},
+    _ = left Error{
+        other = OtherError{strings.concat2
+          "Expected record or union type, found: "
+          (`type` typ)}}}
+
+## Encode a Hydra type as a GraphQL type reference
+term encodeType = λcx, g, prefixes, typ. case model.Type (deannotateType typ) {
+    optional et = case model.Type (deannotateType et) {
+        list et2 = eithers.map
+            (λgt. syntax.Type{
+                list = wrap(syntax.ListType){gt}})
+            (encodeType cx g prefixes et2),
+        set st = eithers.map
+            (λgt. syntax.Type{
+                list = wrap(syntax.ListType){gt}})
+            (encodeType cx g prefixes st),
+        map mt = eithers.bind
+            (checkMapKeyRepresentable (model.MapType/keys mt))
+            (λ_. eithers.map
+                (λgt. syntax.Type{
+                    list = wrap(syntax.ListType){gt}})
+                (encodeType
+                  cx
+                  g
+                  prefixes
+                  (model.MapType/values mt))),
+        literal `lt_` = eithers.map
+            (λnt. syntax.Type{named = nt})
+            (encodeLiteralType cx `lt_`),
+        pair _ = right syntax.Type{
+            named = syntax.NamedType{encodeTypeName
+              prefixes
+              model.Name{"hydra.core.util.Pair"}}},
+        either _ = right syntax.Type{
+            named = syntax.NamedType{encodeTypeName
+              prefixes
+              model.Name{"hydra.core.util.Either"}}},
+        record _ = left Error{
+            other = OtherError{"unexpected anonymous record type"}},
+        union _ = left Error{
+            other = OtherError{"unexpected anonymous union type"}},
+        wrap wt = encodeType
+            cx
+            g
+            prefixes
+            model.Type{optional = wt},
+        variable n = right syntax.Type{
+            named = syntax.NamedType{encodeTypeName prefixes n}},
+        forall ft = encodeType
+            cx
+            g
+            prefixes
+            model.Type{
+              optional = model.ForallType/body ft},
+        application at = encodeType
+            cx
+            g
+            prefixes
+            model.Type{
+              optional = model.ApplicationType/function at},
+        function _ = right syntax.Type{
+            named = syntax.NamedType{syntax.Name{"String"}}},
+        unit _ = right syntax.Type{
+            named = syntax.NamedType{syntax.Name{"Boolean"}}},
+        _ = left Error{
+            other = OtherError{strings.concat2
+              "Expected GraphQL-compatible type, found: "
+              (`type` et)}}},
+    list et = eithers.map
+        (λgt. syntax.Type{
+            nonNull = syntax.NonNullType{
+              list = wrap(syntax.ListType){gt}}})
+        (encodeType cx g prefixes et),
+    set st = eithers.map
+        (λgt. syntax.Type{
+            nonNull = syntax.NonNullType{
+              list = wrap(syntax.ListType){gt}}})
+        (encodeType cx g prefixes st),
+    map mt = eithers.bind
+        (checkMapKeyRepresentable (model.MapType/keys mt))
+        (λ_. eithers.map
+            (λgt. syntax.Type{
+                nonNull = syntax.NonNullType{
+                  list = wrap(syntax.ListType){gt}}})
+            (encodeType cx g prefixes (model.MapType/values mt))),
+    literal `lt_` = eithers.map
+        (λnt. syntax.Type{
+            nonNull = syntax.NonNullType{
+              named = nt}})
+        (encodeLiteralType cx `lt_`),
+    pair _ = right syntax.Type{
+        nonNull = syntax.NonNullType{
+          named = syntax.NamedType{encodeTypeName
+            prefixes
+            model.Name{"hydra.core.util.Pair"}}}},
+    either _ = right syntax.Type{
+        nonNull = syntax.NonNullType{
+          named = syntax.NamedType{encodeTypeName
+            prefixes
+            model.Name{"hydra.core.util.Either"}}}},
+    record _ = left Error{
+        other = OtherError{"unexpected anonymous record type"}},
+    union _ = left Error{other = OtherError{"unexpected anonymous union type"}},
+    variable n = right syntax.Type{
+        nonNull = syntax.NonNullType{
+          named = syntax.NamedType{encodeTypeName prefixes n}}},
+    wrap wt = encodeType cx g prefixes wt,
+    forall ft = encodeType cx g prefixes (model.ForallType/body ft),
+    application at = encodeType
+        cx
+        g
+        prefixes
+        (model.ApplicationType/function at),
+    function ft = right syntax.Type{
+        nonNull = syntax.NonNullType{
+          named = syntax.NamedType{syntax.Name{"String"}}}},
+    unit _ = right syntax.Type{
+        nonNull = syntax.NonNullType{
+          named = syntax.NamedType{syntax.Name{"Boolean"}}}},
+    _ = left Error{
+        other = OtherError{strings.concat2
+          "Expected GraphQL-compatible type, found: "
+          (`type` typ)}}}
+
+## Encode a TypeDefinition to a GraphQL TypeDefinition
+term encodeTypeDefinition = λcx, g, prefixes, tdef. encodeNamedType
+    cx
+    g
+    prefixes
+    (packaging.TypeDefinition/name tdef)
+    (model.TypeScheme/body (packaging.TypeDefinition/body tdef))
+
+## Encode a Hydra Name as a GraphQL Name with namespace prefix
+term encodeTypeName = λprefixes, name.
+  let qualName := qualifyName name, local := QualifiedName/local qualName, mns := QualifiedName/moduleName qualName, prefix := optionals.match
+      mns
+      ""
+      (λ`ns_`. optionals.match (maps.lookup `ns_` prefixes) "" (λp. p))
+  in syntax.Name{strings.concat2 prefix (sanitize local)}
+
+## Encode a union variant field type to a nullable GraphQL FieldDefinition. Unit-typed variants become Boolean fields; data-carrying variants use their actual type, made nullable.
+term encodeUnionFieldType = λcx, g, prefixes, ft.
+  let innerType := model.FieldType/type ft, isUnit := isUnitType (deannotateType innerType), effectiveType := ifElse
+      isUnit
+      model.Type{
+        optional = model.Type{
+          literal = model.LiteralType{
+            `boolean`}}}
+      model.Type{optional = innerType}
+  in eithers.bind
+    (encodeType cx g prefixes effectiveType)
+    (λgtype. eithers.bind
+        (descriptionFromType cx g innerType)
+        (λdesc. right syntax.FieldDefinition{
+            Description = desc,
+            Name = encodeFieldName
+                (model.FieldType/name ft),
+            Type = gtype}))
+
+## Top-level entry point: convert a module to GraphQL schema files.
+term moduleToGraphql = λmod, defs, cx, g.
+  let partitioned := partitionDefinitions defs, typeDefs := first partitioned, prefixes := (λmodNs, tdefs.
+      let namespaces := lists.distinct
+          (optionals.givens
+            (lists.map
+              (λtd. moduleNameOf
+                  (packaging.TypeDefinition/name td))
+              tdefs))
+      in maps.fromList
+        (lists.map
+          (λ`ns_`. (
+              `ns_`,
+              ifElse (equal `ns_` modNs) "" (strings.concat2 (sanitizeWithUnderscores sets.empty (packaging.ModuleName/ `ns_`)) "_")))
+          namespaces))
+      (packaging.Module/name mod)
+      typeDefs, filePath := moduleNameToFilePath
+      CaseConvention{camel}
+      FileExtension{"graphql"}
+      (packaging.Module/name mod)
+  in eithers.bind
+    (eithers.mapList (λtd. encodeTypeDefinition cx g prefixes td) typeDefs)
+    (λgtdefs. right (maps.fromList
+        (lists.singleton
+          (
+            filePath,
+            printExpr
+              (parenthesize
+                (documentToExpr
+                  syntax.Document{lists.map
+                    (λgtdef. syntax.Definition{
+                        typeSystem = syntax.TypeSystemDefinitionOrExtension{
+                          definition = syntax.TypeSystemDefinition{
+                            type = gtdef}}})
+                    gtdefs}))))))
+
+## Sanitize a string for use as a GraphQL identifier
+term sanitize = λs. sanitizeWithUnderscores graphqlReservedWords s

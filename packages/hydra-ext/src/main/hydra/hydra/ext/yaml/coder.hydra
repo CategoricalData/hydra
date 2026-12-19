@@ -1,0 +1,320 @@
+# hydra-syntax: 2
+## YAML encoding and decoding for Hydra terms
+module hydra.ext.yaml.coder
+
+import hydra.core.adapt
+import hydra.core.coders
+import hydra.core.errors
+import hydra.core.extract.model
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.print.model as model
+import hydra.core.strip
+import hydra.core.yaml.model
+import hydra.ext.yaml.language
+
+## Decode a YAML value to a record term
+term decodeRecord = λtname, coders, n.
+  let decodeObjectBody := λm.
+      let decodeField := λcoder.
+          let ft := first coder in
+          let `coder'` := second coder in
+          let fname := FieldType/name ft in
+          let defaultValue := Node{
+            scalar = Scalar{
+              null}} in
+          let yamlValue := withDefault
+              defaultValue
+              (maps.lookup
+                Node{
+                  scalar = Scalar{
+                    str = Name/ fname}}
+                m) in
+          eithers.bind
+            (Coder/decode `coder'` yamlValue)
+            (λv. right Field{
+                name = fname,
+                term = v})
+      in eithers.bind
+        (eithers.mapList decodeField coders)
+        (λfields. right Term{
+            record = Record{
+              typeName = tname,
+              fields = fields}})
+  in case Node n {
+    mapping = decodeObjectBody,
+    _ = left Error{other = OtherError{"expected mapping"}}}
+
+## Encode a record term to YAML
+term encodeRecord = λcoders, graph, `term`.
+  let stripped := deannotateTerm `term` in
+  let isMaybeNothing := λft, fvalue. case Type (FieldType/type ft) {
+        optional _ = case Term fvalue {
+            optional opt = isNone opt,
+            _ = false},
+        _ = false} in
+  let encodeField := λcoderAndField.
+      let ftAndCoder := first coderAndField in
+      let field := second coderAndField in
+      let ft := first ftAndCoder in
+      let `coder'` := second ftAndCoder in
+      let fname := Field/name field in
+      let fvalue := Field/term field in
+      ifElse
+        (isMaybeNothing ft fvalue)
+        (right none)
+        (eithers.bind
+          (Coder/encode `coder'` fvalue)
+          (λencoded. right (given (Node{scalar = Scalar{str = Name/ fname}}, encoded)))) in
+  eithers.bind
+    (termRecord graph stripped)
+    (λ`record`.
+      let fields := Record/fields `record`
+      in eithers.bind
+        (eithers.mapList encodeField (zip coders fields))
+        (λmaybeFields. right Node{
+            mapping = maps.fromList (givens maybeFields)}))
+
+## Create a YAML coder for literal types
+term literalYamlCoder = λlt.
+  let decodeBool := λs. case Scalar s {
+        bool b = right Literal{boolean = b},
+        _ = left Error{
+            other = OtherError{strings.concat
+              ["expected boolean, found scalar"]}}} in
+  let decodeDecimal := λs. case Scalar s {
+        decimal d = right Literal{decimal = d},
+        float f = right Literal{decimal = float64ToDecimal f},
+        int i = right Literal{decimal = bigintToDecimal i},
+        _ = left Error{
+            other = OtherError{strings.concat
+              ["expected decimal, found scalar"]}}} in
+  let decodeFloat := λs. case Scalar s {
+        decimal d = right Literal{
+            float = FloatValue{
+              float64 = decimalToFloat64 d}},
+        float f = right Literal{float = FloatValue{float64 = f}},
+        _ = left Error{
+            other = OtherError{strings.concat
+              ["expected float, found scalar"]}}} in
+  let decodeInteger := λs. case Scalar s {
+        int i = right Literal{integer = IntegerValue{bigint = i}},
+        _ = left Error{
+            other = OtherError{strings.concat
+              ["expected integer, found scalar"]}}} in
+  let decodeString := λs. case Scalar s {
+        str `s'` = right Literal{string = `s'`},
+        _ = left Error{
+            other = OtherError{strings.concat
+              ["expected string, found scalar"]}}} in
+  let encoded := case LiteralType lt {
+      boolean _ = Coder{
+        encode = λlit. eithers.bind
+              (booleanLiteral lit)
+              (λb. right Scalar{bool = b}),
+        decode = decodeBool},
+      decimal _ = Coder{
+        encode = λlit. eithers.bind
+              (decimalLiteral lit)
+              (λd. right Scalar{decimal = d}),
+        decode = decodeDecimal},
+      float _ = Coder{
+        encode = λlit. eithers.bind
+              (floatLiteral lit)
+              (λf.
+                let bf := case FloatValue f {
+                    float32 v = float32ToFloat64 v,
+                    float64 v = v} in
+                let shown := printFloat64 bf in
+                ifElse
+                  (requiresYamlStringSentinel shown)
+                  (left Error{
+                    other = OtherError{strings.concat
+                      ["YAML cannot represent float value: ", shown]}})
+                  (right Scalar{float = bf})),
+        decode = decodeFloat},
+      integer _ = Coder{
+        encode = λlit. eithers.bind
+              (integerLiteral lit)
+              (λi. eithers.bind
+                  (bigintValue i)
+                  (λbi. right Scalar{int = bi})),
+        decode = decodeInteger},
+      string _ = Coder{
+        encode = λlit. eithers.bind
+              (stringLiteral lit)
+              (λs. right Scalar{str = s}),
+        decode = decodeString}} in
+  right encoded
+
+## Create a YAML coder for record types
+term recordCoder = λtname, rt, cx, g.
+  let getCoder := λf. eithers.bind
+        (termCoder (FieldType/type f) cx g)
+        (λcoder. right (f, coder))
+  in eithers.bind
+    (eithers.mapList getCoder rt)
+    (λcoders. right Coder{
+        encode = λ`term`. encodeRecord coders g `term`,
+        decode = λval. decodeRecord tname coders val})
+
+## True for IEEE sentinel strings that Hydra YAML cannot represent as a float scalar.
+term requiresYamlStringSentinel = λs. or
+    (equal s "NaN")
+    (or (equal s "Infinity") (or (equal s "-Infinity") (equal s "-0.0")))
+
+## Create a YAML coder for term types
+term termCoder = λtyp, cx, g.
+  let stripped := deannotateType typ in
+  let encodeLiteral := λac, `term`. case Term `term` {
+        literal av = eithers.bind
+            (Coder/encode ac av)
+            (λscalar. right Node{scalar = scalar}),
+        _ = left Error{
+            other = OtherError{strings.concat
+              ["expected literal term, found: ", model.term `term`]}}} in
+  let encodeList := λlc, `term`. case Term `term` {
+        list els = eithers.bind
+            (eithers.mapList
+              (λel. Coder/encode lc el)
+              els)
+            (λencodedEls. right Node{
+                sequence = encodedEls}),
+        _ = left Error{
+            other = OtherError{strings.concat
+              ["expected list term, found: ", model.term `term`]}}} in
+  let decodeList := λlc, n. case Node n {
+        sequence nodes = eithers.bind
+            (eithers.mapList
+              (λnode. Coder/decode lc node)
+              nodes)
+            (λdecodedNodes. right Term{
+                list = decodedNodes}),
+        _ = left Error{other = OtherError{"expected sequence"}}} in
+  let encodeMaybe := λmaybeElementCoder, maybeTerm.
+      let strippedMaybeTerm := deannotateTerm maybeTerm
+      in case Term strippedMaybeTerm {
+        optional maybeContents = match
+            maybeContents
+            (right Node{
+              scalar = Scalar{
+                null}})
+            (λinnerTerm. eithers.bind
+                (Coder/encode maybeElementCoder innerTerm)
+                (λencodedInner. right encodedInner)),
+        _ = left Error{
+            other = OtherError{strings.concat
+              ["expected optional term, found: ", model.term maybeTerm]}}} in
+  let decodeMaybe := λmaybeElementCoder, yamlVal. case Node yamlVal {
+        scalar s = case Scalar s {
+            null _ = right Term{
+                optional = none},
+            _ = eithers.bind
+                (Coder/decode maybeElementCoder yamlVal)
+                (λdecodedInner. right Term{
+                    optional = given decodedInner})},
+        _ = eithers.bind
+            (Coder/decode maybeElementCoder yamlVal)
+            (λdecodedInner. right Term{
+                optional = given decodedInner})} in
+  let result := case Type stripped {
+      literal at = eithers.bind
+          (literalYamlCoder at)
+          (λac. right Coder{
+              encode = encodeLiteral ac,
+              decode = λn. case Node n {
+                    scalar s = eithers.bind
+                        (Coder/decode ac s)
+                        (λlit. right Term{
+                            literal = lit}),
+                    _ = left Error{
+                        other = OtherError{"expected scalar node"}}}}),
+      list lt = eithers.bind
+          (termCoder lt cx g)
+          (λlc. right Coder{
+              encode = encodeList lc,
+              decode = decodeList lc}),
+      map mt = let kt := MapType/keys mt in
+        let vt := MapType/values mt in
+        eithers.bind
+          (termCoder kt cx g)
+          (λkc. eithers.bind
+              (termCoder vt cx g)
+              (λvc.
+                let encodeEntry := λkv.
+                    let k := first kv in
+                    let v := second kv in
+                    eithers.bind
+                      (Coder/encode kc k)
+                      (λencodedK. eithers.bind
+                          (Coder/encode vc v)
+                          (λencodedV. right (encodedK, encodedV))) in
+                let decodeEntry := λkv.
+                    let k := first kv in
+                    let v := second kv in
+                    eithers.bind
+                      (Coder/decode kc k)
+                      (λdecodedK. eithers.bind
+                          (Coder/decode vc v)
+                          (λdecodedV. right (decodedK, decodedV))) in
+                right Coder{
+                  encode = λ`term`. case Term `term` {
+                        map m = eithers.bind
+                            (eithers.mapList
+                              (λentry. encodeEntry entry)
+                              (maps.toList m))
+                            (λentries. right Node{
+                                mapping = maps.fromList entries}),
+                        _ = left Error{
+                            other = OtherError{strings.concat
+                              ["expected map term, found: ", model.term `term`]}}},
+                  decode = λn. case Node n {
+                        mapping m = eithers.bind
+                            (eithers.mapList
+                              (λentry. decodeEntry entry)
+                              (maps.toList m))
+                            (λentries. right Term{
+                                map = maps.fromList entries}),
+                        _ = left Error{
+                            other = OtherError{"expected mapping"}}}})),
+      optional maybeElementType = eithers.bind
+          (termCoder maybeElementType cx g)
+          (λmaybeElementCoder. right Coder{
+              encode = encodeMaybe maybeElementCoder,
+              decode = decodeMaybe maybeElementCoder}),
+      record rt = recordCoder Name{"yaml"} rt cx g,
+      unit _ = right unitCoder,
+      _ = left Error{
+          other = OtherError{strings.concat
+            ["unsupported type in YAML: ", model.type typ]}}} in
+  result
+
+## YAML coder for unit values
+term unitCoder = let encodeUnit := λ`term`. case Term (deannotateTerm `term`) {
+      unit _ = right Node{scalar = Scalar{null}},
+      _ = left Error{
+          other = OtherError{strings.concat
+            ["expected unit, found: ", model.term `term`]}}} in
+let decodeUnit := λn. case Node n {
+      scalar s = case Scalar s {
+          null _ = right Term{`unit`},
+          _ = left Error{other = OtherError{"expected null scalar"}}},
+      _ = left Error{other = OtherError{"expected null"}}} in
+Coder{encode = encodeUnit, decode = decodeUnit}
+
+## Create a YAML coder for a given type
+term yamlCoder = λtyp, cx, g.
+  let mkTermCoder := λt. termCoder t cx g
+  in eithers.bind
+    (simpleLanguageAdapter yamlLanguage cx g typ)
+    (λadapter. eithers.bind
+        (mkTermCoder (Adapter/target adapter))
+        (λcoder. right (composeCoders (Adapter/coder adapter) coder)))

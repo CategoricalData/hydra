@@ -1,0 +1,58 @@
+# hydra-syntax: 2
+## Language constraints for YAML
+module hydra.ext.yaml.language
+
+import hydra.core.coders
+import hydra.core.file
+import hydra.core.lib.sets
+import hydra.core.model
+import hydra.core.strip
+import hydra.core.util
+import hydra.core.variants
+
+## Language constraints for YAML
+term yamlLanguage = let literalVariants := fromList
+    [LiteralVariant{`boolean`}, LiteralVariant{float}, LiteralVariant{integer}, LiteralVariant{`string`}], floatTypes := fromList [FloatType{`float64`}], integerTypes := fromList [IntegerType{`bigint`}], termVariants := fromList
+    [
+      TermVariant{literal},
+      TermVariant{`list`},
+      TermVariant{`map`},
+      TermVariant{`optional`},
+      TermVariant{`record`},
+      TermVariant{`unit`}], typeVariants := fromList
+    [
+      TypeVariant{literal},
+      TypeVariant{`list`},
+      TypeVariant{`map`},
+      TypeVariant{`optional`},
+      TypeVariant{`record`},
+      TypeVariant{`unit`},
+      TypeVariant{`void`}], typePredicate := λtyp. case Type (deannotateType typ) {
+      optional innerType = case Type innerType {optional _ = false, _ = true},
+      _ = true}
+in Language{
+  name = LanguageName{"hydra.yaml"},
+  constraints = LanguageConstraints{
+    literalVariants = literalVariants,
+    floatTypes = floatTypes,
+    integerTypes = integerTypes,
+    termVariants = termVariants,
+    typeVariants = typeVariants,
+    types = typePredicate},
+  supportedFeatures = fromList
+      [
+        LanguageFeature{partialApplication},
+        LanguageFeature{nestedCaseStatements},
+        LanguageFeature{nestedPolymorphicLetBindings}],
+  caseConventions = CaseConventions{
+    constant = CaseConvention{upperSnake},
+    directory = CaseConvention{lowerSnake},
+    enumValue = CaseConvention{pascal},
+    field = CaseConvention{camel},
+    file = CaseConvention{lowerSnake},
+    module = CaseConvention{lowerSnake},
+    term = CaseConvention{camel},
+    termVariable = CaseConvention{camel},
+    type = CaseConvention{pascal},
+    typeVariable = CaseConvention{pascal}},
+  defaultFileExtension = FileExtension{"yaml"}}

@@ -1,0 +1,24 @@
+# hydra-syntax: 2
+## Type definitions for the Protobuf code generation environment
+module hydra.ext.protobuf.environment
+
+import hydra.core.model
+import hydra.core.typing
+
+## State threaded through Protobuf encoding: inference context plus field-index counter
+type EncoderState = record{
+
+  ## Inference context used by kernel utilities (annotations, dependency analysis)
+  context: InferenceContext,
+
+  ## Counter used to assign the next Protobuf field index within the current message
+  fieldIndex: int32}
+
+## A reference to a structural type (Either or Pair) with its component types
+type StructuralTypeRef = union{
+
+  ## An Either type with left and right component types
+  either: (Type, Type),
+
+  ## A Pair type with first and second component types
+  pair: (Type, Type)}

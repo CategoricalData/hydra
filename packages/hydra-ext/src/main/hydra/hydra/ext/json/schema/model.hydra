@@ -1,0 +1,108 @@
+# hydra-syntax: 2
+## A model for JSON Schema. Based on https://cswr.github.io/JsonSchema/spec/grammar
+module hydra.ext.json.schema.model
+
+import hydra.core.json.model
+
+## Whether additional array items beyond those explicitly typed are permitted, and if so, their schema
+type AdditionalItems = union{
+  any: boolean,
+  schema: Schema}
+
+## A restriction on array-typed values: items, additionalItems, minItems, maxItems, or uniqueItems
+type ArrayRestriction = union{
+  items: Items,
+  additionalItems: AdditionalItems,
+  minItems: int32,
+  maxItems: int32,
+  uniqueItems: boolean}
+
+## A JSON Schema document: an optional id, optional local definitions, and a root schema
+type Document = record{
+  id: optional string,
+  definitions: optional (map Keyword Schema),
+  root: Schema}
+
+## The schema(s) for array items: either a single schema shared by all items, or one schema per item
+type Items = union{
+  sameItems: Schema,
+  varItems: (list Schema)@{minLength = 1:int32}}
+
+## A property name used as a key in a JSON Schema keyword-to-schema map
+type Keyword = wrap string
+
+## A numeric bound with a flag indicating whether the bound itself is excluded
+type Limit = record{
+  value: int32,
+  exclusive: boolean}
+
+## A restriction combining multiple schemas: allOf, anyOf, oneOf, not, or enum
+type MultipleRestriction = union{
+  allOf: (list Schema)@{minLength = 1:int32},
+  anyOf: (list Schema)@{minLength = 1:int32},
+  oneOf: (list Schema)@{minLength = 1:int32},
+  not: Schema,
+  enum: (list Value)@{minLength = 1:int32}}
+
+## A restriction on numeric-typed values: a minimum, a maximum, or a multipleOf constraint
+type NumericRestriction = union{
+  minimum: Limit,
+  maximum: Limit,
+  multipleOf: int32}
+
+## A restriction on object-typed values: properties, additionalProperties, required, and related keywords
+type ObjectRestriction = union{
+  properties: map Keyword Schema,
+  additionalProperties: AdditionalItems,
+  required: (list Keyword)@{minLength = 1:int32},
+  minProperties: int32,
+  maxProperties: int32,
+  dependencies: map Keyword SchemaOrArray,
+  patternProperties: map RegularExpression Schema}
+
+## A regular expression pattern, as used by the pattern and patternProperties keywords
+type RegularExpression = wrap string
+
+## A single JSON Schema restriction: a type, value restriction, reference, title, or description
+type Restriction = union{
+  type: Type,
+  string: StringRestriction,
+  number: NumericRestriction,
+  array: ArrayRestriction,
+  object: ObjectRestriction,
+  multiple: MultipleRestriction,
+  reference: SchemaReference,
+  title: string,
+  description: string}
+
+## A JSON schema: a non-empty list of restrictions that a conforming value must satisfy
+type Schema = wrap ((list Restriction)@{minLength = 1:int32})
+
+## A dependency value: either a schema, or a list of required keyword names
+type SchemaOrArray = union{
+  schema: Schema,
+  array: list Keyword}
+
+## A reference to another schema by URI
+type SchemaReference = wrap string
+
+## A restriction on string-typed values: minLength, maxLength, or pattern
+type StringRestriction = union{
+  minLength: int32,
+  maxLength: int32,
+  pattern: RegularExpression}
+
+## A type restriction: a single type name, or a list of alternative type names
+type Type = union{
+  single: TypeName,
+  multiple: (list TypeName)@{minLength = 1:int32}}
+
+## The name of a JSON Schema primitive type
+type TypeName = union{
+  string: unit,
+  integer: unit,
+  number: unit,
+  boolean: unit,
+  null: unit,
+  array: unit,
+  object: unit}

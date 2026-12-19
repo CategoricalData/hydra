@@ -1,0 +1,601 @@
+# hydra-syntax: 2
+## A subset of ANSI SQL:2003, capturing selected productions of the BNF grammar provided at https://ronsavage.github.io/SQL/sql-2003-2.bnf.html, which is based on the Final Committee Draft (FCD) of ISO/IEC 9075-2:2003
+module hydra.ext.sql.syntax
+
+## An approximate (floating-point) numeric literal, such as 1.5E10
+type ApproximateNumericLiteral = wrap string
+
+## An approximate numeric type: FLOAT, REAL, or DOUBLE PRECISION
+type ApproximateNumericType = union{
+  float: optional Precision,
+  real: unit,
+  double: unit}
+
+## A single element of an array value
+type ArrayElement = wrap ValueExpression
+
+## A non-empty, comma-separated list of array elements
+type ArrayElementList = record{
+  first: ArrayElement,
+  rest: list ArrayElement}
+
+## A reference to an element of an array by index
+type ArrayElementReference = wrap unit
+
+## An ARRAY collection type
+type ArrayType = wrap unit
+
+## A constructor for an array value, either by enumeration or by query
+type ArrayValueConstructor = union{
+  enumeration: ArrayValueConstructorByEnumeration,
+  query: ArrayValueConstructorByQuery}
+
+## An array value constructed by explicitly enumerating its elements
+type ArrayValueConstructorByEnumeration = record{
+  LeftBracketOrTrigraph: LeftBracketOrTrigraph,
+  ArrayElementList: ArrayElementList,
+  RightBracketOrTrigraph: RightBracketOrTrigraph}
+
+## An array value constructed from the result of a query
+type ArrayValueConstructorByQuery = wrap unit
+
+## An expression that evaluates to an array value
+type ArrayValueExpression = wrap unit
+
+## A clause introducing a table's contents as the result of a subquery
+type AsSubqueryClause = wrap unit
+
+## A reference to an attribute or method of a structured value
+type AttributeOrMethodReference = wrap unit
+
+## A binary large object string type: BINARY LARGE OBJECT or BLOB
+type BinaryLargeObjectStringType = union{
+  binary: optional LargeObjectLength,
+  blob: optional LargeObjectLength}
+
+## A binary string literal, e.g. X'FF00'
+type BinaryStringLiteral = wrap unit
+
+## A boolean test, optionally negated with NOT
+type BooleanFactor = record{
+  NOT: optional unit,
+  BooleanTest: BooleanTest}
+
+## A boolean literal: TRUE, FALSE, or UNKNOWN
+type BooleanLiteral = union{
+  TRUE: unit,
+  FALSE: unit,
+  UNKNOWN: unit}
+
+## An operand of a boolean predicate
+type BooleanPredicand = wrap unit
+
+## A boolean primary expression: either a predicate or a boolean predicand
+type BooleanPrimary = union{
+  predicate: Predicate,
+  predicand: BooleanPredicand}
+
+## A boolean term: a factor, or a conjunction of terms with AND
+type BooleanTerm = union{
+  factor: BooleanFactor,
+  conjunction: BooleanTermAnd}
+
+## A conjunction of two boolean terms joined by AND
+type BooleanTermAnd = record{
+  lhs: BooleanTerm,
+  rhs: BooleanFactor}
+
+## A boolean primary, optionally compared against a truth value with IS
+type BooleanTest = record{
+  BooleanPrimary: BooleanPrimary,
+  Sequence: optional BooleanTestSequenceOption}
+
+## The IS [NOT] truth-value suffix of a boolean test
+type BooleanTestSequenceOption = record{
+  NOT: optional unit,
+  TruthValue: TruthValue}
+
+## The BOOLEAN data type
+type BooleanType = wrap unit
+
+## A boolean value expression: a term, or a disjunction of terms with OR
+type BooleanValueExpression = union{
+  term: BooleanTerm,
+  disjunction: BooleanValueExpressionOr}
+
+## A disjunction of two boolean value expressions joined by OR
+type BooleanValueExpressionOr = record{
+  lhs: BooleanValueExpression,
+  rhs: BooleanTerm}
+
+## A CASE expression, selecting a result from among several alternatives
+type CaseExpression = wrap unit
+
+## A CAST expression, converting a value to a specified data type
+type CastSpecification = wrap unit
+
+## The name of a character set
+type CharacterSetSpecification = wrap unit
+
+## A character string literal, e.g. 'hello'
+type CharacterStringLiteral = wrap string
+
+## A character string type: CHARACTER, VARCHAR, or CHARACTER LARGE OBJECT
+type CharacterStringType = union{
+  character: optional Length,
+  char: optional Length,
+  characterVarying: Length,
+  charVarying: Length,
+  varchar: Length,
+  characterLargeObject: optional LargeObjectLength,
+  charLargeObject: optional LargeObjectLength,
+  clob: optional LargeObjectLength}
+
+## A COLLATE clause specifying the collation to apply to a character value
+type CollateClause = wrap unit
+
+## A collection type: ARRAY or MULTISET
+type CollectionType = union{
+  array: ArrayType,
+  multiset: MultisetType}
+
+## A constructor for a collection value: an array or multiset constructor
+type CollectionValueConstructor = union{
+  array: ArrayValueConstructor,
+  multiset: MultisetValueConstructor}
+
+## An expression that evaluates to a collection value
+type CollectionValueExpression = union{
+  array: ArrayValueExpression,
+  multiset: MultisetValueExpression}
+
+## A constraint attached to a single column definition
+type ColumnConstraintDefinition = wrap unit
+
+## The definition of a single column within a table definition
+type ColumnDefinition = record{
+  name: ColumnName,
+  typeOrDomain: optional ColumnDefinitionTypeOrDomainOption,
+  refScope: optional ReferenceScopeCheck,
+  defaultOrIdentityOrGeneration: optional ColumnDefinitionDefaultOrIdentityOrGenerationOption,
+  constraints: list ColumnConstraintDefinition,
+  collate: optional CollateClause}
+
+## A column's default value, identity, or generation specification
+type ColumnDefinitionDefaultOrIdentityOrGenerationOption = union{
+  DefaultClause: DefaultClause,
+  IdentityColumnSpecification: IdentityColumnSpecification,
+  GenerationClause: GenerationClause}
+
+## A column's declared data type or domain
+type ColumnDefinitionTypeOrDomainOption = union{
+  DataType: DataType,
+  DomainName: DomainName}
+
+## The name of a table column
+type ColumnName = wrap string
+
+## A non-empty, comma-separated list of column names
+type ColumnNameList = record{
+  first: ColumnName,
+  rest: list ColumnName}
+
+## The WITH OPTIONS clause of a column definition inherited via LIKE
+type ColumnOptions = wrap unit
+
+## A reference to a column, optionally qualified by a table or correlation name
+type ColumnReference = wrap unit
+
+## A value expression common to numeric, string, datetime, interval, user-defined, reference, and collection types
+type CommonValueExpression = union{
+  numeric: NumericValueExpression,
+  string: StringValueExpression,
+  datetime: DatetimeValueExpression,
+  interval: IntervalValueExpression,
+  userDefined: UserDefinedTypeValueExpression,
+  reference: ReferenceValueExpression,
+  collection: CollectionValueExpression}
+
+## A row value constructor whose element types are inferred from context
+type ContextuallyTypedRowValueConstructor = wrap unit
+
+## A contextually typed row value expression: a special case or a constructor
+type ContextuallyTypedRowValueExpression = union{
+  specialCase: RowValueSpecialCase,
+  constructor: ContextuallyTypedRowValueConstructor}
+
+## A non-empty, comma-separated list of contextually typed row value expressions
+type ContextuallyTypedRowValueExpressionList = record{
+  first: ContextuallyTypedRowValueExpression,
+  rest: list ContextuallyTypedRowValueExpression}
+
+## A table value constructor built from a list of contextually typed row values
+type ContextuallyTypedTableValueConstructor = wrap ContextuallyTypedRowValueExpressionList
+
+## A data type: predefined, row, named, reference, or collection
+type DataType = union{
+  predefined: PredefinedType,
+  row: RowType,
+  named: PathResolvedUserDefinedTypeName,
+  reference: ReferenceType,
+  collection: CollectionType}
+
+## A DATE literal
+type DateLiteral = wrap DateString
+
+## The string representation of a date literal, e.g. '2003-01-01'
+type DateString = wrap unit
+
+## A datetime literal: a date, time, or timestamp literal
+type DatetimeLiteral = union{
+  date: DateLiteral,
+  time: TimeLiteral,
+  timestamp: TimestampLiteral}
+
+## A datetime type: DATE, TIME, or TIMESTAMP
+type DatetimeType = wrap unit
+
+## An expression that evaluates to a datetime value
+type DatetimeValueExpression = wrap unit
+
+## A DEFAULT clause specifying a column's default value
+type DefaultClause = wrap unit
+
+## The name of a user-defined domain
+type DomainName = wrap string
+
+## An exact numeric literal, such as an integer or fixed-point decimal
+type ExactNumericLiteral = wrap string
+
+## An exact numeric type: NUMERIC, DECIMAL, DEC, SMALLINT, INTEGER, INT, or BIGINT
+type ExactNumericType = union{
+  numeric: optional ExactNumericTypeNumericOption,
+  decimal: optional ExactNumericTypeDecimalOption,
+  dec: optional ExactNumericTypeDecOption,
+  smallint: unit,
+  integer: unit,
+  int: unit,
+  bigint: unit}
+
+## The precision and optional scale of a DEC type
+type ExactNumericTypeDecOption = record{
+  Precision: Precision,
+  Sequence: optional Scale}
+
+## The precision and optional scale of a DECIMAL type
+type ExactNumericTypeDecimalOption = record{
+  Precision: Precision,
+  Sequence: optional Scale}
+
+## The precision and optional scale of a NUMERIC type
+type ExactNumericTypeNumericOption = record{
+  Precision: Precision,
+  Sequence: optional Scale}
+
+## A reference to a field of a row or structured value
+type FieldReference = wrap unit
+
+## An INSERT source specified by an explicit value constructor, with optional column list and override clause
+type FromConstructor = record{
+  columns: optional InsertColumnList,
+  override: optional OverrideClause,
+  values: ContextuallyTypedTableValueConstructor}
+
+## An INSERT source specified as DEFAULT VALUES
+type FromDefault = wrap unit
+
+## An INSERT source specified as the result of a subquery
+type FromSubquery = wrap unit
+
+## A general literal: a string, datetime, interval, or boolean literal
+type GeneralLiteral = union{
+  string: CharacterStringLiteral,
+  nationalString: NationalCharacterStringLiteral,
+  unicode: UnicodeCharacterStringLiteral,
+  binary: BinaryStringLiteral,
+  dateTime: DatetimeLiteral,
+  interval: IntervalLiteral,
+  boolean: BooleanLiteral}
+
+## A general value specification, such as a parameter or dynamic value
+type GeneralValueSpecification = wrap unit
+
+## A GENERATED ALWAYS AS clause for a computed column
+type GenerationClause = wrap unit
+
+## The GLOBAL or LOCAL qualifier of a temporary table scope
+type GlobalOrLocal = union{
+  global: unit,
+  local: unit}
+
+## A GENERATED ... AS IDENTITY column specification
+type IdentityColumnSpecification = wrap unit
+
+## The parenthesized list of target column names in an INSERT statement
+type InsertColumnList = wrap ColumnNameList
+
+## The column list and value source of an INSERT statement: a subquery, constructor, or default
+type InsertColumnsAndSource = union{
+  subquery: FromSubquery,
+  constructor: FromConstructor,
+  default: FromDefault}
+
+## An ANSI SQL INSERT statement
+type InsertStatement = record{
+  target: InsertionTarget,
+  columnsAndSource: InsertColumnsAndSource}
+
+## The table into which an INSERT statement inserts rows
+type InsertionTarget = wrap TableName
+
+## An INTERVAL literal
+type IntervalLiteral = wrap unit
+
+## The INTERVAL data type
+type IntervalType = wrap unit
+
+## An expression that evaluates to an interval value
+type IntervalValueExpression = wrap unit
+
+## The length specification of a large object type, e.g. 1K, 1M, or 1G
+type LargeObjectLength = wrap unit
+
+## A left square bracket, or its trigraph equivalent ??(
+type LeftBracketOrTrigraph = wrap string
+
+## The length specification of a character or binary string type
+type Length = wrap UnsignedInteger
+
+## A LIKE clause, copying column definitions from another table
+type LikeClause = wrap unit
+
+## An invocation of a method on a structured value
+type MethodInvocation = wrap unit
+
+## A reference to an element of a multiset by way of the ELEMENT function
+type MultisetElementReference = wrap unit
+
+## A MULTISET collection type over a given element data type
+type MultisetType = wrap DataType
+
+## A constructor for a multiset value
+type MultisetValueConstructor = wrap unit
+
+## An expression that evaluates to a multiset value
+type MultisetValueExpression = wrap unit
+
+## A national character string literal, e.g. N'hello'
+type NationalCharacterStringLiteral = wrap unit
+
+## A national character string type: NATIONAL CHARACTER or NATIONAL CHARACTER VARYING
+type NationalCharacterStringType = wrap unit
+
+## A NEW invocation, constructing an instance of a structured type
+type NewSpecification = wrap unit
+
+## A NEXT VALUE FOR expression, retrieving the next value of a sequence generator
+type NextValueExpression = wrap unit
+
+## A value expression primary that does not begin with a parenthesis
+type NonparenthesizedValueExpressionPrimary = union{
+  unsigned: UnsignedValueSpecification,
+  column: ColumnReference,
+  setFunction: SetFunctionSpecification,
+  windowFunction: WindowFunction,
+  scalarSubquery: ScalarSubquery,
+  cases: CaseExpression,
+  cast: CastSpecification,
+  field: FieldReference,
+  subtype: SubtypeTreatment,
+  method: MethodInvocation,
+  staticMethod: StaticMethodInvocation,
+  new: NewSpecification,
+  attributeOrMethod: AttributeOrMethodReference,
+  reference: ReferenceResolution,
+  collection: CollectionValueConstructor,
+  arrayElement: ArrayElementReference,
+  multisetElement: MultisetElementReference,
+  routine: RoutineInvocation,
+  next: NextValueExpression}
+
+## A numeric type: exact or approximate
+type NumericType = union{
+  exact: ExactNumericType,
+  approximate: ApproximateNumericType}
+
+## An expression that evaluates to a numeric value
+type NumericValueExpression = wrap unit
+
+## An OVERRIDING USER VALUE or OVERRIDING SYSTEM VALUE clause of an INSERT statement
+type OverrideClause = union{
+  OVERRIDINGspUSERspVALUE: unit,
+  OVERRIDINGspSYSTEMspVALUE: unit}
+
+## A value expression enclosed in parentheses
+type ParenthesizedValueExpression = wrap ValueExpression
+
+## A user-defined type name, resolved against the current schema path
+type PathResolvedUserDefinedTypeName = wrap string
+
+## The precision of a numeric type, as an unsigned integer
+type Precision = wrap UnsignedInteger
+
+## A predefined data type: string, numeric, boolean, datetime, or interval
+type PredefinedType = union{
+  stringType: PredefinedTypeString,
+  nationalStringType: PredefinedTypeNationalString,
+  blob: BinaryLargeObjectStringType,
+  numeric: NumericType,
+  boolean: BooleanType,
+  datetime: DatetimeType,
+  interval: IntervalType}
+
+## A national character string type together with an optional COLLATE clause
+type PredefinedTypeNationalString = record{
+  type: NationalCharacterStringType,
+  collate: optional CollateClause}
+
+## A character string type together with an optional character set and COLLATE clause
+type PredefinedTypeString = record{
+  type: CharacterStringType,
+  characters: optional CharacterSetSpecification,
+  collate: optional CollateClause}
+
+## A predicate, evaluating to a boolean truth value
+type Predicate = wrap unit
+
+## A query expression, such as a SELECT statement possibly combined with set operators
+type QueryExpression = wrap unit
+
+## The DEREF operator, resolving a reference to the value it targets
+type ReferenceResolution = wrap unit
+
+## A REFERENCES ARE [NOT] CHECKED clause on a reference-typed column
+type ReferenceScopeCheck = wrap unit
+
+## A REF reference type over a given referenced type
+type ReferenceType = wrap unit
+
+## An expression that evaluates to a reference value
+type ReferenceValueExpression = wrap ValueExpressionPrimary
+
+## A right square bracket, or its trigraph equivalent ??)
+type RightBracketOrTrigraph = wrap string
+
+## An invocation of a user-defined SQL routine
+type RoutineInvocation = wrap unit
+
+## A ROW type, defined by a list of field name and data type pairs
+type RowType = wrap unit
+
+## An expression that evaluates to a row value
+type RowValueExpression = wrap unit
+
+## A row value expressed as a single nonparenthesized value expression
+type RowValueSpecialCase = wrap NonparenthesizedValueExpressionPrimary
+
+## A subquery that returns exactly one row and one column
+type ScalarSubquery = wrap Subquery
+
+## The scale of a numeric type, as an unsigned integer
+type Scale = wrap UnsignedInteger
+
+## A REF IS clause identifying a table's self-referencing column
+type SelfReferencingColumnSpecification = wrap unit
+
+## A set (aggregate) function invocation, such as COUNT or SUM
+type SetFunctionSpecification = wrap unit
+
+## An invocation of a static method on a user-defined type
+type StaticMethodInvocation = wrap unit
+
+## An expression that evaluates to a character, binary, or Unicode string value
+type StringValueExpression = wrap unit
+
+## A parenthesized query expression used as an operand
+type Subquery = wrap QueryExpression
+
+## An UNDER clause declaring a table as a subtable of a supertable
+type SubtableClause = wrap unit
+
+## A TREAT AS expression, treating a value as an instance of a subtype
+type SubtypeTreatment = wrap unit
+
+## The ON COMMIT action of a temporary table: PRESERVE ROWS or DELETE ROWS
+type TableCommitAction = union{
+  preserve: unit,
+  delete: unit}
+
+## A table-level constraint definition
+type TableConstraintDefinition = wrap unit
+
+## The source of a table's contents: an element list, a supertable, or a query
+type TableContentsSource = union{
+  list: TableElementList,
+  subtableOf: TableContentsSourceSubtable,
+  subquery: AsSubqueryClause}
+
+## A table's contents defined as a subtable of a named user-defined type
+type TableContentsSourceSubtable = record{
+  type: PathResolvedUserDefinedTypeName,
+  subtable: optional SubtableClause,
+  elements: optional TableElementList}
+
+## An ANSI SQL CREATE TABLE statement
+type TableDefinition = record{
+  scope: optional TableScope,
+  name: TableName,
+  source: TableContentsSource,
+  commitActions: optional TableCommitAction}
+
+## An element of a table definition: a column, constraint, LIKE clause, or related option
+type TableElement = union{
+  column: ColumnDefinition,
+  tableConstraint: TableConstraintDefinition,
+  like: LikeClause,
+  selfReferencingColumn: SelfReferencingColumnSpecification,
+  columOptions: ColumnOptions}
+
+## A non-empty, comma-separated list of table elements
+type TableElementList = record{
+  first: TableElement,
+  rest: list TableElement}
+
+## The name of a table
+type TableName = wrap string
+
+## The GLOBAL or LOCAL TEMPORARY scope of a table definition
+type TableScope = wrap GlobalOrLocal
+
+## A TIME literal
+type TimeLiteral = wrap TimeString
+
+## The string representation of a time literal, e.g. '12:00:00'
+type TimeString = wrap unit
+
+## A timestamp literal, combining a date and a time
+type TimestampLiteral = wrap unit
+
+## A three-valued logic truth value: TRUE, FALSE, or UNKNOWN
+type TruthValue = union{
+  TRUE: unit,
+  FALSE: unit,
+  UNKNOWN: unit}
+
+## A Unicode character string literal, e.g. U&'hello'
+type UnicodeCharacterStringLiteral = wrap unit
+
+## An unsigned integer literal
+type UnsignedInteger = wrap string
+
+## An unsigned literal: a numeric or general literal
+type UnsignedLiteral = union{
+  numeric: UnsignedNumericLiteral,
+  general: GeneralLiteral}
+
+## An unsigned numeric literal: exact or approximate
+type UnsignedNumericLiteral = union{
+  exact: ExactNumericLiteral,
+  approximate: ApproximateNumericLiteral}
+
+## An unsigned value specification: a literal or a general value specification
+type UnsignedValueSpecification = union{
+  literal: UnsignedLiteral,
+  general: GeneralValueSpecification}
+
+## An expression that evaluates to a value of a user-defined type
+type UserDefinedTypeValueExpression = wrap ValueExpressionPrimary
+
+## A value expression: common, boolean, or row-valued
+type ValueExpression = union{
+  common: CommonValueExpression,
+  boolean: BooleanValueExpression,
+  row: RowValueExpression}
+
+## A value expression primary, optionally parenthesized
+type ValueExpressionPrimary = union{
+  parens: ParenthesizedValueExpression,
+  noparens: NonparenthesizedValueExpressionPrimary}
+
+## A window function invocation, such as ROW_NUMBER() OVER (...)
+type WindowFunction = wrap unit

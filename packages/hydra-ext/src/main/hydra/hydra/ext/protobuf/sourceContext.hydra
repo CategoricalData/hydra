@@ -1,0 +1,9 @@
+# hydra-syntax: 2
+## Based on https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/source_context.proto
+module hydra.ext.protobuf.sourceContext
+
+## `SourceContext` represents information about the source of a protobuf element, like the file in which it is defined.
+type SourceContext = record{
+
+  ## The path-qualified name of the .proto file that contained the associated protobuf element.  For example: `"google/protobuf/source_context.proto"`.
+  fileName: string}

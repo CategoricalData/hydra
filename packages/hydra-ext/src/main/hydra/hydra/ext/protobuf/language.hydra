@@ -1,0 +1,109 @@
+# hydra-syntax: 2
+## Language constraints for Protobuf v3
+module hydra.ext.protobuf.language
+
+import hydra.core.coders
+import hydra.core.file
+import hydra.core.lib.lists
+import hydra.core.lib.sets
+import hydra.core.model
+import hydra.core.strip
+import hydra.core.util
+import hydra.core.variants
+
+## Language constraints for Protocol Buffers v3
+term protobufLanguage = let literalVariants := fromList
+    [
+      LiteralVariant{`binary`},
+      LiteralVariant{`boolean`},
+      LiteralVariant{float},
+      LiteralVariant{integer},
+      LiteralVariant{`string`}], floatTypes := fromList [FloatType{`float32`}, FloatType{`float64`}], integerTypes := fromList
+    [IntegerType{`int32`}, IntegerType{`int64`}, IntegerType{`uint32`}, IntegerType{`uint64`}], termVariants := fromList
+    [
+      TermVariant{`either`},
+      TermVariant{`list`},
+      TermVariant{literal},
+      TermVariant{`map`},
+      TermVariant{`optional`},
+      TermVariant{pair},
+      TermVariant{`record`},
+      TermVariant{`set`},
+      TermVariant{`inject`},
+      TermVariant{`unit`},
+      TermVariant{`wrap`}], typeVariants := fromList
+    [
+      TypeVariant{annotated},
+      TypeVariant{`either`},
+      TypeVariant{`list`},
+      TypeVariant{literal},
+      TypeVariant{`map`},
+      TypeVariant{`optional`},
+      TypeVariant{pair},
+      TypeVariant{`record`},
+      TypeVariant{`set`},
+      TypeVariant{`union`},
+      TypeVariant{`unit`},
+      TypeVariant{variable},
+      TypeVariant{`void`},
+      TypeVariant{`wrap`}], typePredicate := λtyp. case Type typ {
+      map mt = let valuesType := MapType/values mt, stripped := deannotateType valuesType
+        in case Type stripped {optional _ = false, _ = true},
+      _ = true}
+in Language{
+  name = LanguageName{"hydra.protobuf"},
+  constraints = LanguageConstraints{
+    literalVariants = literalVariants,
+    floatTypes = floatTypes,
+    integerTypes = integerTypes,
+    termVariants = termVariants,
+    typeVariants = typeVariants,
+    types = typePredicate},
+  supportedFeatures = fromList
+      [
+        LanguageFeature{partialApplication},
+        LanguageFeature{nestedCaseStatements},
+        LanguageFeature{nestedPolymorphicLetBindings}],
+  caseConventions = CaseConventions{
+    constant = CaseConvention{upperSnake},
+    directory = CaseConvention{lowerSnake},
+    enumValue = CaseConvention{pascal},
+    field = CaseConvention{camel},
+    file = CaseConvention{lowerSnake},
+    module = CaseConvention{lowerSnake},
+    term = CaseConvention{camel},
+    termVariable = CaseConvention{camel},
+    type = CaseConvention{pascal},
+    typeVariable = CaseConvention{pascal}},
+  defaultFileExtension = FileExtension{"proto"}}
+
+## A set of reserved words in Protobuf
+term protobufReservedWords = let fieldNames := [
+    "case",
+    "class",
+    "data",
+    "default",
+    "deriving",
+    "do",
+    "else",
+    "foreign",
+    "if",
+    "import",
+    "in",
+    "infix",
+    "infixl",
+    "infixr",
+    "instance",
+    "let",
+    "mdo",
+    "module",
+    "newtype",
+    "of",
+    "pattern",
+    "proc",
+    "rec",
+    "then",
+    "type",
+    "where"]@{
+    description = "See: http://google.github.io/proto-lens/reserved-names.html"}
+in fromList (concat [fieldNames])
