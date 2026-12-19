@@ -35,8 +35,10 @@ Until the remaining Haskell DSL copies of `.hydra`-sourced modules are deleted, 
 that still has one must change **both** and keep them equal (`bin/verify-hydra-sources.sh` checks byte-identity).
 See [Textual sources](docs/build-system.md#textual-hydra-sources).
 **No new code in the Haskell DSL**, in any package: new modules, definitions, helpers and packages are written in
-`.hydra`. Mirroring a `.hydra` edit in an existing twin (above) is the only routine exception; anything else needs the
-maintainer's approval first, so ask the coordinator rather than writing it.
+`.hydra`. The routine exceptions: mirroring a `.hydra` edit in an existing twin (above), including a new definition
+that a shared definition calls, and the empty registration placeholder a `.hydra`-only module still needs
+([Textual sources](docs/build-system.md#textual-hydra-sources)). Anything else needs the maintainer's approval first,
+so ask the coordinator rather than writing it.
 
 The Java, Python, and Scala coder DSL sources (`packages/hydra-{java,python,scala}/`), and
 `packages/hydra-jvm/`, are authored host-native and are the **sole** source of truth (the Haskell
