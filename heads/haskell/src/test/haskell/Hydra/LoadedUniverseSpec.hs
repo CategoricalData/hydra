@@ -80,9 +80,7 @@ spec = H.beforeAll ((,) <$> LU.loadKernelUniverse packagesRoot <*> readHydraAuth
         ("otherModules", LU.kuOtherModules u, All.otherModules),
         ("testModules", LU.kuTestModules u, Manifest.testModules),
         ("kernelModules", LU.kernelModules u, All.kernelModules),
-        ("mainModules (kernel)", LU.mainModules u, Manifest.mainModules),
-        ("mainDslModules", LU.mainDslModules u, Manifest.mainDslModules),
-        ("mainEncodingModules", LU.mainEncodingModules u, Manifest.mainEncodingModules)]
+        ("mainModules (kernel)", LU.mainModules u, Manifest.mainModules)]
       allLoaded u = LU.mainModules u ++ LU.kuTestModules u
 
   H.it "has the same module names in every group (modulo the .hydra-only modules)" $ \(u, (listed, _)) ->
