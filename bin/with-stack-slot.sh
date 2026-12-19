@@ -44,13 +44,17 @@
 #   the race this wrapper exists to prevent (#730). Each worktree is pinned to one
 #   lane (default A; see --assign) because its heads/haskell/.stack-work is built
 #   against that lane's snapshot database: moving a worktree to the other lane
-#   costs one full rebuild. Lanes B and C are yielding lanes: each needs more free memory
-#   to start (HYDRA_STACK_SLOT_MEM_B / _MEM_C, default 9216 MB, vs 6144 MB for lane A), and
-#   while it runs a guard pauses its build (SIGSTOP) when available memory drops
-#   below HYDRA_STACK_SLOT_PAUSE_MB (2560), resumes it above
-#   HYDRA_STACK_SLOT_RESUME_MB (5120), and kills it if memory falls below
-#   HYDRA_STACK_SLOT_KILL_MB (1024) while paused -- a failed build is better than a
-#   livelocked machine.
+#   costs one full rebuild. Lanes B and C need more free memory to start
+#   (HYDRA_STACK_SLOT_MEM_B / _MEM_C, default 9216 MB, vs 6144 MB for lane A).
+#   While any build runs, on any lane, a memory guard makes builds yield in priority order:
+#   when available memory drops below HYDRA_STACK_SLOT_PAUSE_MB (2560) the lowest-ranked
+#   build pauses (SIGSTOP), it resumes above HYDRA_STACK_SLOT_RESUME_MB (5120), and it is
+#   killed if memory falls below HYDRA_STACK_SLOT_KILL_MB (1024) while paused -- a failed
+#   build is better than a livelocked machine. Rank: worktrees listed in
+#   ~/.hydra-stack-slot.top (HYDRA_STACK_SLOT_TOP; the coordinator's top-priority list)
+#   first, then priority waiters (--priority, --boost, --pin), then the rest; within a rank
+#   the later start yields first. A build holding less than HYDRA_STACK_SLOT_FLOOR_MB (1024)
+#   is never paused or killed. See "runtime memory guard" below.
 #
 # EXAMPLES
 #   bin/with-stack-slot.sh --label "staging /sync" -- bin/sync.sh --hosts all --targets all
@@ -680,55 +684,138 @@ fi
 # Export the reentrancy marker so nested wrappers pass through instead of deadlocking.
 export HYDRA_STACK_SLOT_HELD="$HOLDER_DESC"
 
-# ---- lanes B and C: own STACK_ROOT + runtime memory guard ------------------
-GUARD_PID=""
+# ---- lanes B and C: own STACK_ROOT --------------------------------------------
 if [ "$LANE" != A ]; then
   export STACK_ROOT="$(stack_root_of_lane "$LANE")"
-  if [ -r /proc/meminfo ]; then
-    PAUSE_MB="${HYDRA_STACK_SLOT_PAUSE_MB:-2560}"
-    RESUME_MB="${HYDRA_STACK_SLOT_RESUME_MB:-5120}"
-    KILL_MB="${HYDRA_STACK_SLOT_KILL_MB:-1024}"
-    # descendants <root> <skip>: all PIDs under <root>, excluding the <skip> subtree.
-    descendants() {
-      ps -eo pid=,ppid= | awk -v r="$1" -v s="$2" '
-        { par[$1] = $2; pids[n++] = $1 }
-        END {
-          changed = 1; in_[r] = 1
-          while (changed) {
-            changed = 0
-            for (i = 0; i < n; i++) {
-              p = pids[i]
-              if (!(p in in_) && (par[p] in in_) && p != s) { in_[p] = 1; changed = 1 }
-            }
+fi
+
+# ---- runtime memory guard (every lane): pause and kill by priority ------------
+# Every build this wrapper runs, on any lane, keeps a record in RUNDIR (one file per build: its rank, start time,
+# resident memory and paused flag), and its guard reads all of them, so under memory pressure the builds yield in
+# priority order rather than by lane. Rank 0 = a worktree named in TOPFILE (one worktree per line, kept by the
+# coordinator: the top-priority list); 1 = acquired as a priority waiter (--priority, --boost, --pin); 2 = ordinary.
+# Within a rank the build that started later yields first.
+#   - Below PAUSE_MB available, the lowest-ranked build pauses (SIGSTOP); only one build is paused at a time.
+#   - Below KILL_MB while paused, that build is killed: a failed build is better than a livelocked machine. Its
+#     memory comes back, and if pressure persists the next-lowest build pauses. After a kill, no other build is
+#     killed for KILL_SETTLE seconds, so the freed memory shows up before the guard judges again.
+#   - At RESUME_MB the paused build resumes.
+# A build whose process tree holds less than FLOOR_MB is never paused or killed (an idle lane hold frees nothing).
+# So the highest-ranked build keeps running as long as any other build can give way. Builds run by an older copy of
+# this script keep no record and are invisible here; their own guards behave as before (lanes B and C only).
+# Desk memory-guard-priority (2026-12-18): the lane-only guard killed critical lane-B runs while lane A ran
+# lower-priority work, and killed an idle land-chain hold that used almost no memory.
+GUARD_PID=""
+GUARD_REC=""
+MEMINFO="${HYDRA_STACK_SLOT_MEMINFO:-/proc/meminfo}"
+if [ -r "$MEMINFO" ] && [ "${HYDRA_STACK_SLOT_GUARD:-1}" != 0 ]; then
+  PAUSE_MB="${HYDRA_STACK_SLOT_PAUSE_MB:-2560}"
+  RESUME_MB="${HYDRA_STACK_SLOT_RESUME_MB:-5120}"
+  KILL_MB="${HYDRA_STACK_SLOT_KILL_MB:-1024}"
+  FLOOR_MB="${HYDRA_STACK_SLOT_FLOOR_MB:-1024}"
+  GUARD_TICK="${HYDRA_STACK_SLOT_GUARD_TICK:-10}"
+  KILL_SETTLE="${HYDRA_STACK_SLOT_KILL_SETTLE:-30}"
+  RUNDIR="${HYDRA_STACK_SLOT_RUNDIR:-$HOME/.hydra-stack-slot.running.d}"
+  TOPFILE="${HYDRA_STACK_SLOT_TOP:-$HOME/.hydra-stack-slot.top}"
+  mkdir -p "$RUNDIR"
+  if [ -r "$TOPFILE" ] && grep -qxF "$WORKTREE" "$TOPFILE"; then GUARD_RANK=0
+  elif [ "$TIER" = 0 ]; then GUARD_RANK=1
+  else GUARD_RANK=2; fi
+  GUARD_START="$(q_now_ns)"
+  GUARD_REC="$RUNDIR/$LANE.$$"
+  # descendants <root> <skip>: all PIDs under <root>, excluding the <skip> subtree.
+  descendants() {
+    ps -eo pid=,ppid= | awk -v r="$1" -v s="$2" '
+      { par[$1] = $2; pids[n++] = $1 }
+      END {
+        changed = 1; in_[r] = 1
+        while (changed) {
+          changed = 0
+          for (i = 0; i < n; i++) {
+            p = pids[i]
+            if (!(p in in_) && (par[p] in in_) && p != s) { in_[p] = 1; changed = 1 }
           }
-          for (p in in_) if (p != r) print p
-        }'
-    }
-    (
-      me="$BASHPID"; paused=0
-      log() { echo "with-stack-slot[lane $LANE guard] $(date -u +%H:%M:%S): $*" >&2; }
-      while kill -0 "$$" 2>/dev/null; do
-        avail=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo)
-        if [ "$paused" = 0 ] && [ "$avail" -lt "$PAUSE_MB" ]; then
-          log "only ${avail} MB available (< ${PAUSE_MB}); pausing this lane-$LANE build"
-          for p in $(descendants "$$" "$me"); do kill -STOP "$p" 2>/dev/null; done
-          paused=1
-        elif [ "$paused" = 1 ] && [ "$avail" -lt "$KILL_MB" ]; then
-          log "only ${avail} MB available while paused (< ${KILL_MB}); killing this lane-$LANE build to protect the machine"
-          for p in $(descendants "$$" "$me"); do kill -TERM "$p" 2>/dev/null; kill -CONT "$p" 2>/dev/null; done
-          sleep 10
-          for p in $(descendants "$$" "$me"); do kill -KILL "$p" 2>/dev/null; done
-          exit 0
-        elif [ "$paused" = 1 ] && [ "$avail" -ge "$RESUME_MB" ]; then
-          log "${avail} MB available again; resuming"
-          for p in $(descendants "$$" "$me"); do kill -CONT "$p" 2>/dev/null; done
-          paused=0
-        fi
+        }
+        for (p in in_) if (p != r) print p
+      }'
+  }
+  # tree_rss_mb <root> <skip>: resident MB of <root>'s descendants, excluding the <skip> subtree.
+  tree_rss_mb() {
+    local p total=0 kb
+    for p in $(descendants "$1" "$2"); do
+      kb="$(awk '/^VmRSS:/{print $2}' "/proc/$p/status" 2>/dev/null)"
+      total=$(( total + ${kb:-0} ))
+    done
+    echo $(( total / 1024 ))
+  }
+  # kill_settled: true if no build was killed in the last KILL_SETTLE seconds.
+  kill_settled() {
+    local last=0
+    read -r last 2>/dev/null < "$RUNDIR/.last-kill" || true
+    [ $(( $(date +%s) - ${last:-0} )) -ge "$KILL_SETTLE" ]
+  }
+  # guard_pick <pause|kill|resume>: the wrapper pid whose build should act now (empty if none). pause: the
+  # lowest-ranked unpaused build, but only while no build is paused; kill: the lowest-ranked paused build;
+  # resume: the highest-ranked paused build. pause and kill consider only builds holding at least FLOOR_MB.
+  # Records of dead builds are removed.
+  guard_pick() {
+    local f pid line
+    for f in "$RUNDIR"/[ABC].*; do
+      [ -e "$f" ] || continue
+      pid="${f##*.}"
+      case "$pid" in ''|*[!0-9]*) continue ;; esac
+      if ! kill -0 "$pid" 2>/dev/null; then rm -f "$f"; continue; fi
+      line=""
+      read -r line 2>/dev/null < "$f" || true
+      [ -n "$line" ] && printf '%s pid=%s\n' "$line" "$pid"
+    done | awk -v mode="$1" -v floor="$FLOOR_MB" '
+      {
+        delete v
+        for (i = 1; i <= NF; i++) { k = $i; sub(/=.*/, "", k); x = $i; sub(/^[^=]*=/, "", x); v[k] = x }
+        r = v["rank"] + 0; s = v["start"]; m = v["rss"] + 0; p = v["paused"] + 0; id = v["pid"]
+        if (p == 1) anypaused = 1
+        if (mode == "resume") {
+          if (p != 1) next
+          if (best == "" || r < br || (r == br && s < bs)) { best = id; br = r; bs = s }
+        } else {
+          if (m < floor) next
+          if (mode == "pause" && p == 1) next
+          if (mode == "kill" && p != 1) next
+          if (best == "" || r > br || (r == br && s > bs)) { best = id; br = r; bs = s }
+        }
+      }
+      END { if (mode == "pause" && anypaused) best = ""; print best }'
+  }
+  (
+    me="$BASHPID"; paused=0
+    log() { echo "with-stack-slot[lane $LANE guard] $(date -u +%H:%M:%S): $*" >&2; }
+    trap 'rm -f "$GUARD_REC" "$GUARD_REC.tmp"' EXIT
+    trap 'exit 0' TERM
+    while kill -0 "$$" 2>/dev/null; do
+      rss="$(tree_rss_mb "$$" "$me")"
+      printf 'rank=%s start=%s rss=%s paused=%s worktree=%s\n' "$GUARD_RANK" "$GUARD_START" "$rss" "$paused" \
+        "$WORKTREE" > "$GUARD_REC.tmp" && mv -f "$GUARD_REC.tmp" "$GUARD_REC"
+      avail=$(awk '/^MemAvailable:/{print int($2/1024)}' "$MEMINFO")
+      if [ "$paused" = 1 ] && [ "$avail" -lt "$KILL_MB" ] && kill_settled && [ "$(guard_pick kill)" = "$$" ]; then
+        date +%s > "$RUNDIR/.last-kill"
+        log "only ${avail} MB available while paused (< ${KILL_MB}); killing this build (rank ${GUARD_RANK}, ${rss} MB) to protect the machine"
+        for p in $(descendants "$$" "$me"); do kill -TERM "$p" 2>/dev/null; kill -CONT "$p" 2>/dev/null; done
         sleep 10
-      done
-    ) &
-    GUARD_PID=$!
-  fi
+        for p in $(descendants "$$" "$me"); do kill -KILL "$p" 2>/dev/null; done
+        exit 0
+      elif [ "$paused" = 0 ] && [ "$avail" -lt "$PAUSE_MB" ] && [ "$(guard_pick pause)" = "$$" ]; then
+        log "only ${avail} MB available (< ${PAUSE_MB}); pausing this build (rank ${GUARD_RANK}, ${rss} MB; it ranks lowest)"
+        for p in $(descendants "$$" "$me"); do kill -STOP "$p" 2>/dev/null; done
+        paused=1
+      elif [ "$paused" = 1 ] && [ "$avail" -ge "$RESUME_MB" ] && [ "$(guard_pick resume)" = "$$" ]; then
+        log "${avail} MB available again; resuming"
+        for p in $(descendants "$$" "$me"); do kill -CONT "$p" 2>/dev/null; done
+        paused=0
+      fi
+      sleep "$GUARD_TICK"
+    done
+  ) &
+  GUARD_PID=$!
 fi
 
 set +e
@@ -736,5 +823,6 @@ set +e
 status=$?
 set -e
 [ -n "$GUARD_PID" ] && kill "$GUARD_PID" 2>/dev/null
+[ -n "$GUARD_REC" ] && rm -f "$GUARD_REC" "$GUARD_REC.tmp"
 
 exit "$status"
