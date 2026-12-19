@@ -1,0 +1,754 @@
+# hydra-syntax: 2
+## Serialization functions for converting TypeScript AST to abstract expressions
+module hydra.typescript.serde
+
+import hydra.core.constants
+import hydra.core.errors
+import hydra.core.formatting
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.math
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs as pairs
+import hydra.core.lib.strings as strings
+import hydra.core.serialization as serialization
+import hydra.typescript.operators
+import hydra.typescript.syntax
+
+## True iff every codepoint is an ASCII digit 0-9, and the list is non-empty
+term allDigits = λcps. and
+    (gt (lists.length cps) 0:int32)
+    (lists.foldl (λacc, c. and acc (and (gte c 48:int32) (lte c 57:int32))) true cps)
+
+## Convert an array element to an AST expression
+term arrayElementToExpr = λelem. case ArrayElement elem {
+    expression e = expressionToExpr e,
+    spread s = serialization.prefix "..." (expressionToExpr (SpreadElement/ s)),
+    hole _ = serialization.cst ""}
+
+## Convert an array expression to an AST expression
+term arrayExpressionToExpr = λarr. serialization.bracketList
+    serialization.inlineStyle
+    (lists.map arrayElementToExpr arr)
+
+## Convert an array pattern to an AST expression
+term arrayPatternToExpr = λarr. serialization.bracketList
+    serialization.inlineStyle
+    (lists.map (λmaybeP. optionals.match maybeP (serialization.cst "") patternToExpr) arr)
+
+## Convert an arrow function expression to an AST expression
+term arrowFunctionExpressionToExpr = λarrow.
+  let params := ArrowFunctionExpression/params arrow, body := ArrowFunctionExpression/body arrow, async := ArrowFunctionExpression/async arrow, asyncKw := ifElse async [serialization.cst "async"] [], paramsExpr := serialization.parenListAdaptive
+      (lists.map patternToExpr params), bodyExpr := case ArrowFunctionBody body {
+      expression e = case Expression e {
+          object _ = serialization.parens
+              (expressionToExpr e),
+          sequence _ = serialization.parens
+              (expressionToExpr e),
+          _ = expressionToExpr e},
+      block b = blockStatementToExpr b}
+  in serialization.spaceSep
+    (lists.concat [asyncKw, [serialization.ifx arrowOp paramsExpr bodyExpr]])
+
+## Convert an assignment expression to an AST expression
+term assignmentExpressionToExpr = λassign.
+  let op := AssignmentExpression/operator assign, `left` := AssignmentExpression/left assign, `right` := AssignmentExpression/right assign, opStr := assignmentOperatorToString op
+  in serialization.spaceSep
+    [patternToExpr `left`, serialization.cst opStr, expressionToExpr `right`]
+
+## Convert an assignment operator to a string
+term assignmentOperatorToString = λop. case AssignmentOperator op {
+    assign _ = "=",
+    addAssign _ = "+=",
+    subtractAssign _ = "-=",
+    multiplyAssign _ = "*=",
+    divideAssign _ = "/=",
+    moduloAssign _ = "%=",
+    exponentiateAssign _ = "**=",
+    leftShiftAssign _ = "<<=",
+    rightShiftAssign _ = ">>=",
+    unsignedRightShiftAssign _ = ">>>=",
+    bitwiseAndAssign _ = "&=",
+    bitwiseOrAssign _ = "|=",
+    bitwiseXorAssign _ = "^=",
+    andAssign _ = "&&=",
+    orAssign _ = "||=",
+    nullishAssign _ = "??="}
+
+## Convert an assignment pattern to an AST expression
+term assignmentPatternToExpr = λassign.
+  let `left` := AssignmentPattern/left assign, `right` := AssignmentPattern/right assign
+  in serialization.ifx defineOp (patternToExpr `left`) (expressionToExpr `right`)
+
+## Convert a binary expression to an AST expression
+term binaryExpressionToExpr = λbin.
+  let op := BinaryExpression/operator bin, `left` := BinaryExpression/left bin, `right` := BinaryExpression/right bin
+  in serialization.ifx
+    (binaryOperatorToExpr op)
+    (expressionToExpr `left`)
+    (expressionToExpr `right`)
+
+## Convert a binary operator to an Op
+term binaryOperatorToExpr = λop. case BinaryOperator op {
+    add _ = addOp,
+    subtract _ = subtractOp,
+    multiply _ = multiplyOp,
+    divide _ = divideOp,
+    modulo _ = moduloOp,
+    exponentiate _ = exponentiateOp,
+    equal _ = equalOp,
+    notEqual _ = notEqualOp,
+    strictEqual _ = strictEqualOp,
+    strictNotEqual _ = strictNotEqualOp,
+    lessThan _ = lessThanOp,
+    lessThanOrEqual _ = lessThanOrEqualOp,
+    greaterThan _ = greaterThanOp,
+    greaterThanOrEqual _ = greaterThanOrEqualOp,
+    and _ = logicalAndOp,
+    or _ = logicalOrOp,
+    nullishCoalescing _ = nullishCoalescingOp,
+    bitwiseAnd _ = bitwiseAndOp,
+    bitwiseOr _ = bitwiseOrOp,
+    bitwiseXor _ = bitwiseXorOp,
+    leftShift _ = leftShiftOp,
+    rightShift _ = rightShiftOp,
+    unsignedRightShift _ = unsignedRightShiftOp,
+    in _ = inOp,
+    instanceof _ = instanceOfOp}
+
+## Convert a block statement to an AST expression. Renders as `{ stmt1\n stmt2\n ... }` using curlyBlock + newlineSep: statements are separated by newlines, NOT by commas (which curlyBracesList's default would insert and which TypeScript rejects between block statements).
+term blockStatementToExpr = λblock. serialization.curlyBlock
+    serialization.fullBlockStyle
+    (serialization.newlineSep (lists.map statementToExpr block))
+
+## Convert a break statement to an AST expression
+term breakStatementToExpr = λb. optionals.match
+    b
+    (serialization.cst "break;")
+    (λlabel. serialization.suffix
+        ";"
+        (serialization.spaceSep [serialization.cst "break", identifierToExpr label]))
+
+## Convert a call expression to an AST expression
+term callExpressionToExpr = λcall.
+  let callee := CallExpression/callee call, args := CallExpression/arguments call, `optional` := CallExpression/optional call, calleeExpr := case Expression callee {
+      arrow _ = serialization.parens (expressionToExpr callee),
+      conditional _ = serialization.parens (expressionToExpr callee),
+      binary _ = serialization.parens (expressionToExpr callee),
+      unary _ = serialization.parens (expressionToExpr callee),
+      assignment _ = serialization.parens (expressionToExpr callee),
+      sequence _ = serialization.parens (expressionToExpr callee),
+      object _ = serialization.parens (expressionToExpr callee),
+      function _ = serialization.parens (expressionToExpr callee),
+      _ = expressionToExpr callee}, argsExpr := serialization.parenListAdaptive (lists.map expressionToExpr args), optionalDot := ifElse `optional` "?." ""
+  in serialization.spaceSep [calleeExpr, serialization.cst optionalDot, argsExpr]
+
+## Convert a catch clause to an AST expression
+term catchClauseToExpr = λc.
+  let param := CatchClause/param c, body := CatchClause/body c, catchKw := optionals.match
+      param
+      (serialization.cst "catch")
+      (λp. serialization.spaceSep
+          [serialization.cst "catch", serialization.parens (patternToExpr p)])
+  in serialization.spaceSep [catchKw, blockStatementToExpr body]
+
+## Convert a class declaration to an AST expression
+term classDeclarationToExpr = λcls.
+  let id := ClassDeclaration/id cls, superClass := ClassDeclaration/superClass cls, body := ClassDeclaration/body cls, extendsClause := optionals.match
+      superClass
+      []
+      (λs. [serialization.cst "extends", expressionToExpr s]), bodyExpr := serialization.curlyBlock
+      serialization.fullBlockStyle
+      (serialization.newlineSep (lists.map methodDefinitionToExpr body))
+  in serialization.spaceSep
+    (lists.concat
+      [[serialization.cst "class", identifierToExpr id], extendsClause, [bodyExpr]])
+
+## Convert a class declaration with comments to an AST expression
+term classDeclarationWithCommentsToExpr = λcdwc.
+  let body := ClassDeclarationWithComments/body cdwc, mc := ClassDeclarationWithComments/comments cdwc
+  in optionals.match
+    mc
+    (classDeclarationToExpr body)
+    (λc. serialization.newlineSep
+        [documentationCommentToExpr c, classDeclarationToExpr body])
+
+## Convert a conditional expression to an AST expression
+term conditionalExpressionToExpr = λcond.
+  let test := ConditionalExpression/test cond, consequent := ConditionalExpression/consequent cond, alternate := ConditionalExpression/alternate cond, consExpr := case Expression consequent {
+      object _ = serialization.parens
+          (expressionToExpr consequent),
+      sequence _ = serialization.parens
+          (expressionToExpr consequent),
+      _ = expressionToExpr consequent}, altExpr := case Expression alternate {
+      object _ = serialization.parens
+          (expressionToExpr alternate),
+      sequence _ = serialization.parens
+          (expressionToExpr alternate),
+      _ = expressionToExpr alternate}
+  in serialization.spaceSep
+    [expressionToExpr test, serialization.cst "?", consExpr, serialization.cst ":", altExpr]
+
+## Convert a continue statement to an AST expression
+term continueStatementToExpr = λc. optionals.match
+    c
+    (serialization.cst "continue;")
+    (λlabel. serialization.suffix
+        ";"
+        (serialization.spaceSep [serialization.cst "continue", identifierToExpr label]))
+
+## Convert a do-while statement to an AST expression
+term doWhileStatementToExpr = λd.
+  let body := DoWhileStatement/body d, test := DoWhileStatement/test d
+  in serialization.suffix
+    ";"
+    (serialization.spaceSep
+      [serialization.cst "do", statementToExpr body, serialization.cst "while", serialization.parens (expressionToExpr test)])
+
+## Convert a documentation comment to an AST expression
+term documentationCommentToExpr = λdoc.
+  let description := DocumentationComment/description doc, tags := DocumentationComment/tags doc
+  in serialization.cst (toTypeScriptComments description tags)
+
+## Convert a documentation tag to a JSDoc line. Built by joining non-empty parts with spaces so that absent type/param/description components don't introduce trailing whitespace.
+term documentationTagToLine = λtag.
+  let name := DocumentationTag/name tag, mtype := DocumentationTag/type tag, mparamName := DocumentationTag/paramName tag, description := DocumentationTag/description tag, typePart := optionals.match
+      mtype
+      ""
+      (λt. strings.concat ["{", typeExpressionToString t, "}"]), paramPart := optionals.match mparamName "" (λp. Identifier/ p), parts := [strings.concat2 "@" name, typePart, paramPart, description], nonEmpty := lists.filter (λp. not (equal p "")) parts
+  in strings.concat2 " * " (strings.join " " nonEmpty)
+
+## Escape special characters in a string for TypeScript
+term escapeString = λs, singleQuote.
+  let replace := λold, `new_`, str. strings.join `new_` (strings.splitOn old str), s1 := replace "\\" "\\\\" s, s2 := replace "\n" "\\n" s1, s3 := replace "\r" "\\r" s2, s4 := replace "\t" "\\t" s3
+  in ifElse singleQuote (replace "'" "\\'" s4) (replace "\"" "\\\"" s4)
+
+## Convert an export all declaration to an AST expression
+term exportAllToExpr = λa.
+  let exported := ExportAllDeclaration/exported a, source := ExportAllDeclaration/source a, exportedClause := optionals.match
+      exported
+      (serialization.cst "*")
+      (λe. serialization.spaceSep
+          [serialization.cst "*", serialization.cst "as", identifierToExpr e])
+  in serialization.suffix
+    ";"
+    (serialization.spaceSep
+      [serialization.cst "export", exportedClause, serialization.cst "from", stringLiteralToExpr source])
+
+## Convert an export declaration to an AST expression
+term exportDeclarationToExpr = λexp. case ExportDeclaration exp {
+    named n = namedExportToExpr n,
+    default e = serialization.suffix
+        ";"
+        (serialization.spaceSep
+          [serialization.cst "export", serialization.cst "default", expressionToExpr e]),
+    declaration d = serialization.spaceSep
+        [serialization.cst "export", statementToExpr d],
+    all a = exportAllToExpr a}
+
+## Convert an export specifier to an AST expression
+term exportSpecifierToExpr = λspec.
+  let local := ExportSpecifier/local spec, exported := ExportSpecifier/exported spec
+  in ifElse
+    (equal (Identifier/ local) (Identifier/ exported))
+    (identifierToExpr local)
+    (serialization.spaceSep
+      [identifierToExpr local, serialization.cst "as", identifierToExpr exported])
+
+## Convert a TypeScript expression to an AST expression
+term expressionToExpr = λexpr. case Expression expr {
+    identifier id = identifierToExpr id,
+    literal lit = literalToExpr lit,
+    array arr = arrayExpressionToExpr arr,
+    object obj = objectExpressionToExpr obj,
+    function fn = functionExpressionToExpr fn,
+    arrow arrow = arrowFunctionExpressionToExpr arrow,
+    call call = callExpressionToExpr call,
+    member mem = memberExpressionToExpr mem,
+    conditional cond = conditionalExpressionToExpr cond,
+    binary bin = binaryExpressionToExpr bin,
+    unary un = unaryExpressionToExpr un,
+    assignment assign = assignmentExpressionToExpr assign,
+    sequence exprs = serialization.parenListAdaptive (lists.map expressionToExpr exprs),
+    this _ = serialization.cst "this",
+    new call = serialization.spaceSep
+        [serialization.cst "new", callExpressionToExpr call],
+    yield maybeExpr = optionals.match
+        maybeExpr
+        (serialization.cst "yield")
+        (λe. serialization.spaceSep
+            [serialization.cst "yield", expressionToExpr e]),
+    await e = serialization.spaceSep [serialization.cst "await", expressionToExpr e],
+    spread spread = serialization.prefix "..." (expressionToExpr (SpreadElement/ spread)),
+    parenthesized e = serialization.parens (expressionToExpr e),
+    asExpression ae = let innerE := AsExpression/expression ae, typ := AsExpression/type ae
+      in serialization.parens
+        (serialization.spaceSep
+          [expressionToExpr innerE, serialization.cst "as", serialization.cst (tsTypeExpressionToString typ)])}
+
+## Convert a for-in statement to an AST expression
+term forInStatementToExpr = λf.
+  let `left` := ForInStatement/left f, `right` := ForInStatement/right f, body := ForInStatement/body f, leftExpr := case ForInLeft `left` {
+      variable v = variableDeclarationToExpr v,
+      pattern p = patternToExpr p}
+  in serialization.spaceSep
+    [
+      serialization.cst "for",
+      serialization.parens (serialization.spaceSep [leftExpr, serialization.cst "in", expressionToExpr `right`]),
+      statementToExpr body]
+
+## Convert a for-of statement to an AST expression
+term forOfStatementToExpr = λf.
+  let await := ForOfStatement/await f, `left` := ForOfStatement/left f, `right` := ForOfStatement/right f, body := ForOfStatement/body f, forKw := ifElse await (serialization.cst "for await") (serialization.cst "for"), leftExpr := case ForInLeft `left` {
+      variable v = variableDeclarationToExpr v,
+      pattern p = patternToExpr p}
+  in serialization.spaceSep
+    [
+      forKw,
+      serialization.parens (serialization.spaceSep [leftExpr, serialization.cst "of", expressionToExpr `right`]),
+      statementToExpr body]
+
+## Convert a for statement to an AST expression
+term forStatementToExpr = λf.
+  let init := ForStatement/init f, test := ForStatement/test f, update := ForStatement/update f, body := ForStatement/body f, initExpr := optionals.match
+      init
+      (serialization.cst "")
+      (λi. case ForInit i {
+          variable v = variableDeclarationToExpr v,
+          expression e = expressionToExpr e}), testExpr := optionals.match test (serialization.cst "") expressionToExpr, updateExpr := optionals.match update (serialization.cst "") expressionToExpr
+  in serialization.spaceSep
+    [serialization.cst "for", serialization.parenListAdaptive [initExpr, testExpr, updateExpr], statementToExpr body]
+
+## Format import specifiers, handling default vs named imports
+term formatImportSpecifiers = λspecs. serialization.curlyBracesList none serialization.inlineStyle specs
+
+## Convert a function declaration to an AST expression
+term functionDeclarationToExpr = λfn.
+  let id := FunctionDeclaration/id fn, params := FunctionDeclaration/params fn, body := FunctionDeclaration/body fn, async := FunctionDeclaration/async fn, generator := FunctionDeclaration/generator fn, asyncKw := ifElse async [serialization.cst "async"] [], funcKw := ifElse
+      generator
+      (serialization.cst "function*")
+      (serialization.cst "function"), paramsExpr := serialization.parenListAdaptive (lists.map patternToExpr params), returnType := FunctionDeclaration/returnType fn, retAnnot := serialization.cst
+      (optionals.match
+        returnType
+        ": any"
+        (λrt. strings.concat2 ": " (tsTypeExpressionToString rt)))
+  in serialization.spaceSep
+    (lists.concat
+      [asyncKw, [funcKw, identifierToExpr id, paramsExpr, retAnnot, blockStatementToExpr body]])
+
+## Convert a function declaration with comments to an AST expression
+term functionDeclarationWithCommentsToExpr = λfdwc.
+  let body := FunctionDeclarationWithComments/body fdwc, mc := FunctionDeclarationWithComments/comments fdwc
+  in optionals.match
+    mc
+    (functionDeclarationToExpr body)
+    (λc. serialization.newlineSep
+        [documentationCommentToExpr c, functionDeclarationToExpr body])
+
+## Convert a function expression to an AST expression
+term functionExpressionToExpr = λfn.
+  let mid := FunctionExpression/id fn, params := FunctionExpression/params fn, body := FunctionExpression/body fn, async := FunctionExpression/async fn, generator := FunctionExpression/generator fn, asyncKw := ifElse async [serialization.cst "async"] [], funcKw := ifElse
+      generator
+      (serialization.cst "function*")
+      (serialization.cst "function"), nameExpr := optionals.match mid [] (λid. [identifierToExpr id]), paramsExpr := serialization.parenListAdaptive (lists.map patternToExpr params)
+  in serialization.spaceSep
+    (lists.concat [asyncKw, [funcKw], nameExpr, [paramsExpr, blockStatementToExpr body]])
+
+## Convert an identifier to an AST expression
+term identifierToExpr = λid. serialization.cst (Identifier/ id)
+
+## Convert an if statement to an AST expression
+term ifStatementToExpr = λifStmt.
+  let test := IfStatement/test ifStmt, consequent := IfStatement/consequent ifStmt, alternate := IfStatement/alternate ifStmt, ifPart := serialization.spaceSep
+      [serialization.cst "if", serialization.parens (expressionToExpr test), statementToExpr consequent]
+  in optionals.match
+    alternate
+    ifPart
+    (λalt. serialization.spaceSep [ifPart, serialization.cst "else", statementToExpr alt])
+
+## Convert an import declaration to an AST expression
+term importDeclarationToExpr = λimp.
+  let specifiers := ImportDeclaration/specifiers imp, source := ImportDeclaration/source imp, sourceExpr := stringLiteralToExpr source, specExprs := lists.map importSpecifierToExpr specifiers
+  in ifElse
+    (lists.isEmpty specifiers)
+    (serialization.suffix
+      ";"
+      (serialization.spaceSep [serialization.cst "import", sourceExpr]))
+    (serialization.suffix
+      ";"
+      (serialization.spaceSep
+        [serialization.cst "import", formatImportSpecifiers specExprs, serialization.cst "from", sourceExpr]))
+
+## Convert an import specifier to an AST expression
+term importSpecifierToExpr = λspec. case ImportClause spec {
+    named n = let imported := ImportSpecifier/imported n, local := ImportSpecifier/local n
+      in ifElse
+        (equal (Identifier/ imported) (Identifier/ local))
+        (identifierToExpr local)
+        (serialization.spaceSep
+          [identifierToExpr imported, serialization.cst "as", identifierToExpr local]),
+    default d = identifierToExpr (ImportDefaultSpecifier/ d),
+    namespace n = serialization.spaceSep
+        [serialization.cst "*", serialization.cst "as", identifierToExpr (ImportNamespaceSpecifier/ n)]}
+
+## Detect a kernel-synthesized type-variable name like T0 or T12, which is unbound in inline type annotations
+term isKernelTypeVarName = λs.
+  let cps := strings.toList s, len := lists.length cps, first := optionals.withDefault 0:int32 (lists.head cps), rest := ifElse (gt len 0:int32) (lists.drop 1:int32 cps) []
+  in and (gt len 1:int32) (and (equal first 84:int32) (allDigits rest))
+
+## Convert a labeled statement to an AST expression
+term labeledStatementToExpr = λl.
+  let label := LabeledStatement/label l, body := LabeledStatement/body l
+  in serialization.spaceSep
+    [serialization.suffix ":" (identifierToExpr label), statementToExpr body]
+
+## Convert a literal to an AST expression
+term literalToExpr = λlit. case Literal lit {
+    string s = stringLiteralToExpr s,
+    number n = numericLiteralToExpr n,
+    boolean b = serialization.cst (ifElse b "true" "false"),
+    null _ = serialization.cst "null",
+    undefined _ = serialization.cst "undefined",
+    bigInt n = serialization.cst (strings.concat2 (printBigint n) "n"),
+    template t = templateLiteralToExpr t}
+
+## Convert a member expression to an AST expression
+term memberExpressionToExpr = λmem.
+  let obj := MemberExpression/object mem, prop := MemberExpression/property mem, computed := MemberExpression/computed mem, `optional` := MemberExpression/optional mem, objExpr := case Expression obj {
+      arrow _ = serialization.parens (expressionToExpr obj),
+      conditional _ = serialization.parens (expressionToExpr obj),
+      binary _ = serialization.parens (expressionToExpr obj),
+      unary _ = serialization.parens (expressionToExpr obj),
+      assignment _ = serialization.parens (expressionToExpr obj),
+      sequence _ = serialization.parens (expressionToExpr obj),
+      object _ = serialization.parens (expressionToExpr obj),
+      function _ = serialization.parens (expressionToExpr obj),
+      _ = expressionToExpr obj}, propExpr := expressionToExpr prop
+  in ifElse
+    computed
+    (serialization.spaceSep
+      [
+        objExpr,
+        ifElse `optional` (serialization.cst "?.") (serialization.cst ""),
+        serialization.brackets serialization.squareBrackets serialization.inlineStyle propExpr])
+    (serialization.ifx (ifElse `optional` optionalChainOp memberOp) objExpr propExpr)
+
+## Convert a method definition to an AST expression
+term methodDefinitionToExpr = λmethod.
+  let key := MethodDefinition/key method, value := MethodDefinition/value method, `kind` := MethodDefinition/kind method, computed := MethodDefinition/computed method, static := MethodDefinition/static method, staticKw := ifElse static [serialization.cst "static"] [], kindKw := case MethodKind `kind` {
+      constructor _ = [],
+      method _ = [],
+      get _ = [serialization.cst "get"],
+      set _ = [serialization.cst "set"]}, keyExpr := ifElse
+      computed
+      (serialization.brackets
+        serialization.squareBrackets
+        serialization.inlineStyle
+        (expressionToExpr key))
+      (expressionToExpr key), params := FunctionExpression/params value, body := FunctionExpression/body value, paramsExpr := serialization.parenListAdaptive
+      (lists.map patternToExpr params)
+  in serialization.spaceSep
+    (lists.concat [staticKw, kindKw, [keyExpr, paramsExpr, blockStatementToExpr body]])
+
+## Convert a module item to an AST expression
+term moduleItemToExpr = λitem. case ModuleItem item {
+    statement s = right (statementToExpr s),
+    import i = right (importDeclarationToExpr i),
+    export e = right (exportDeclarationToExpr e),
+    interface _ = left Error{
+        other = OtherError{"unsupported module item for serde: interface"}},
+    typeAlias _ = left Error{
+        other = OtherError{"unsupported module item for serde: typeAlias"}}}
+
+## Convert a module item with comments to an AST expression
+term moduleItemWithCommentsToExpr = λmiwc.
+  let body := ModuleItemWithComments/body miwc, mc := ModuleItemWithComments/comments miwc
+  in eithers.bind
+    (moduleItemToExpr body)
+    (λbodyExpr. right (optionals.match
+        mc
+        bodyExpr
+        (λc. serialization.newlineSep
+            [documentationCommentToExpr c, bodyExpr])))
+
+## Convert a named export to an AST expression
+term namedExportToExpr = λn.
+  let specifiers := NamedExport/specifiers n, source := NamedExport/source n, specExprs := lists.map exportSpecifierToExpr specifiers, fromClause := optionals.match
+      source
+      []
+      (λs. [serialization.cst "from", stringLiteralToExpr s])
+  in serialization.suffix
+    ";"
+    (serialization.spaceSep
+      (lists.concat
+        [[serialization.cst "export"], [serialization.curlyBracesList none serialization.inlineStyle specExprs], fromClause]))
+
+## Convert a numeric literal to an AST expression
+term numericLiteralToExpr = λn. case NumericLiteral n {
+    integer i = serialization.cst (printInt64 i),
+    float f = serialization.cst (printFloat64 f)}
+
+## Convert an object expression to an AST expression
+term objectExpressionToExpr = λobj. serialization.curlyBracesList
+    none
+    serialization.halfBlockStyle
+    (lists.map propertyToExpr obj)
+
+## Convert an object pattern property to an AST expression
+term objectPatternPropertyToExpr = λprop. case ObjectPatternProperty prop {
+    property p = propertyToExpr p,
+    rest r = serialization.prefix "..." (patternToExpr (RestElement/ r))}
+
+## Convert an object pattern to an AST expression
+term objectPatternToExpr = λobj.
+  let props := ObjectPattern/properties obj
+  in serialization.curlyBracesList
+    none
+    serialization.inlineStyle
+    (lists.map objectPatternPropertyToExpr props)
+
+## Convert a pattern to an AST expression
+term patternToExpr = λpat. case Pattern pat {
+    identifier id = identifierToExpr id,
+    object obj = objectPatternToExpr obj,
+    array arr = arrayPatternToExpr arr,
+    assignment assign = assignmentPatternToExpr assign,
+    rest rest = serialization.prefix "..." (patternToExpr (RestElement/ rest)),
+    typed tp = typedPatternToExpr tp}
+
+## Render a TS.Pattern as a plain string
+term patternToString = λpat. case Pattern pat {
+    identifier id = Identifier/ id,
+    rest rest = strings.concat2 "..." (patternToString (RestElement/ rest)),
+    typed tp2 = strings.concat
+        [patternToString (TypedPattern/pattern tp2), ": ", tsTypeExpressionToString (TypedPattern/type tp2)],
+    _ = "_"}
+
+## Convert a TypeScript program to an AST expression
+term programToExpr = λprog.
+  let body := Program/body prog in
+  let warning := [serialization.cst (toLineComment warningAutoGeneratedFile)] in
+  eithers.bind
+    (eithers.mapList moduleItemToExpr body)
+    (λitems. right (serialization.doubleNewlineSep (lists.concat [warning, items])))
+
+## Convert an object property to an AST expression
+term propertyToExpr = λprop.
+  let key := Property/key prop, value := Property/value prop, shorthand := Property/shorthand prop, computed := Property/computed prop, keyExpr := ifElse
+      computed
+      (serialization.brackets
+        serialization.squareBrackets
+        serialization.inlineStyle
+        (expressionToExpr key))
+      (expressionToExpr key)
+  in ifElse shorthand keyExpr (serialization.ifx colonOp keyExpr (expressionToExpr value))
+
+## Convert a return statement to an AST expression
+term returnStatementToExpr = λr. optionals.match
+    r
+    (serialization.cst "return;")
+    (λe. serialization.suffix
+        ";"
+        (serialization.spaceSep [serialization.cst "return", expressionToExpr e]))
+
+## Convert a statement to an AST expression
+term statementToExpr = λstmt. case Statement stmt {
+    expression e = serialization.suffix ";" (expressionToExpr e),
+    block b = blockStatementToExpr b,
+    empty _ = serialization.cst ";",
+    debugger _ = serialization.cst "debugger;",
+    return r = returnStatementToExpr r,
+    break b = breakStatementToExpr b,
+    continue c = continueStatementToExpr c,
+    if i = ifStatementToExpr i,
+    switch s = switchStatementToExpr s,
+    throw t = throwStatementToExpr t,
+    try t = tryStatementToExpr t,
+    while w = whileStatementToExpr w,
+    doWhile d = doWhileStatementToExpr d,
+    for f = forStatementToExpr f,
+    forIn f = forInStatementToExpr f,
+    forOf f = forOfStatementToExpr f,
+    variableDeclaration v = variableDeclarationToExpr v,
+    functionDeclaration f = functionDeclarationToExpr f,
+    classDeclaration c = classDeclarationToExpr c,
+    labeled l = labeledStatementToExpr l}
+
+## Convert a string literal to an AST expression
+term stringLiteralToExpr = λs.
+  let value := StringLiteral/value s, singleQuote := StringLiteral/singleQuote s, quote := ifElse singleQuote "'" "\"", escaped := escapeString value singleQuote
+  in serialization.cst (strings.concat [quote, escaped, quote])
+
+## Convert a switch case to an AST expression
+term switchCaseToExpr = λc.
+  let test := SwitchCase/test c, consequent := SwitchCase/consequent c, caseLabel := optionals.match
+      test
+      (serialization.cst "default:")
+      (λt. serialization.spaceSep
+          [serialization.cst "case", expressionToExpr t, serialization.cst ":"])
+  in serialization.newlineSep (lists.cons caseLabel (lists.map statementToExpr consequent))
+
+## Convert a switch statement to an AST expression
+term switchStatementToExpr = λswitchStmt.
+  let discriminant := SwitchStatement/discriminant switchStmt, match := SwitchStatement/cases switchStmt
+  in serialization.spaceSep
+    [
+      serialization.cst "switch",
+      serialization.parens (expressionToExpr discriminant),
+      serialization.curlyBlock serialization.fullBlockStyle (serialization.newlineSep (lists.map switchCaseToExpr match))]
+
+## Convert a template literal to an AST expression
+term templateLiteralToExpr = λt.
+  let quasis := TemplateLiteral/quasis t, exprs := TemplateLiteral/expressions t
+  in serialization.cst
+    (strings.concat
+      ["`", strings.join "" (lists.map (λq. TemplateElement/value q) quasis), "`"])
+
+## Convert a throw statement to an AST expression
+term throwStatementToExpr = λt. serialization.suffix
+    ";"
+    (serialization.spaceSep [serialization.cst "throw", expressionToExpr (ThrowStatement/ t)])
+
+## Convert a string to a TypeScript line comment. Empty source lines emit `//` (no trailing space).
+term toLineComment = λs. strings.join
+    "\n"
+    (lists.map (λline. ifElse (equal line "") "//" (strings.concat2 "// " line)) (lines s))
+
+## Format a description and tags as a JSDoc comment. Empty doc lines emit ` *` (no trailing space) so blank lines don't carry trailing whitespace.
+term toTypeScriptComments = λdesc, tags.
+  let descLines := ifElse
+      (equal desc "")
+      []
+      (lists.map
+        (λline. ifElse
+            (equal line "")
+            " *"
+            (strings.concat2 " * " line))
+        (lines desc)), tagLines := lists.map documentationTagToLine tags, allLines := lists.concat [descLines, tagLines]
+  in ifElse
+    (lists.isEmpty allLines)
+    ""
+    (strings.join "\n" (lists.concat [["/**"], allLines, [" */"]]))
+
+## Convert a try statement to an AST expression
+term tryStatementToExpr = λt.
+  let block := TryStatement/block t, handler := TryStatement/handler t, finalizer := TryStatement/finalizer t, tryPart := serialization.spaceSep
+      [serialization.cst "try", blockStatementToExpr block], catchPart := optionals.match handler [] (λc. [catchClauseToExpr c]), finallyPart := optionals.match
+      finalizer
+      []
+      (λf. [serialization.spaceSep [serialization.cst "finally", blockStatementToExpr f]])
+  in serialization.spaceSep (lists.concat [[tryPart], catchPart, finallyPart])
+
+## Render a TypeScript type expression as a string in TS syntax
+term tsTypeExpressionToString = λt. case TypeExpression t {
+    identifier i = let raw := Identifier/ i
+      in ifElse (isKernelTypeVarName raw) "any" raw,
+    any _ = "any",
+    void _ = "void",
+    never _ = "never",
+    array inner = strings.concat
+        ["ReadonlyArray<", tsTypeExpressionToString (ArrayTypeExpression/ inner), ">"],
+    tuple ts = strings.concat
+        ["readonly [", strings.join ", " (lists.map tsTypeExpressionToString ts), "]"],
+    union ts = strings.join " | " (lists.map tsTypeExpressionToString ts),
+    intersection ts = strings.join " & " (lists.map tsTypeExpressionToString ts),
+    parameterized p = strings.concat
+        [
+          tsTypeExpressionToString (ParameterizedTypeExpression/base p),
+          "<",
+          strings.join ", " (lists.map tsTypeExpressionToString (ParameterizedTypeExpression/arguments p)),
+          ">"],
+    optional inner = strings.concat [tsTypeExpressionToString inner, " | undefined"],
+    readonly inner = strings.concat2 "readonly " (tsTypeExpressionToString inner),
+    unknown _ = "unknown",
+    function _ = "((...args: any[]) => any)",
+    _ = "any"}
+
+## Convert a type expression to a string for JSDoc
+term typeExpressionToString = λtyp. case TypeExpression typ {
+    identifier id = Identifier/ id,
+    any _ = "*",
+    void _ = "void",
+    never _ = "never",
+    literal l = "literal",
+    array a = strings.concat2 (typeExpressionToString (ArrayTypeExpression/ a)) "[]",
+    function f = let params := FunctionTypeExpression/parameters f, rt := FunctionTypeExpression/returnType f, rendered := pairs.second
+          (lists.foldl
+            (λacc, p.
+              let i := pairs.first acc, soFar := pairs.second acc, this := strings.concat
+                  ["_a", printInt32 i, ": ", typeExpressionToString p]
+              in (add i 1:int32, lists.concat2 soFar (lists.singleton this)))
+            (0:int32, [])
+            params)
+      in strings.concat
+        ["(", strings.join ", " rendered, ") => ", typeExpressionToString rt],
+    object _ = "Object",
+    unknown _ = "unknown",
+    tuple ts = strings.concat
+        ["[", strings.join ", " (lists.map typeExpressionToString ts), "]"],
+    intersection ts = strings.join "&" (lists.map typeExpressionToString ts),
+    readonly inner = strings.concat2 "readonly " (typeExpressionToString inner),
+    union u = strings.join "|" (lists.map typeExpressionToString u),
+    parameterized p = let base := ParameterizedTypeExpression/base p, args := ParameterizedTypeExpression/arguments p
+      in strings.concat
+        [typeExpressionToString base, "<", strings.join ", " (lists.map typeExpressionToString args), ">"],
+    optional o = strings.concat2 "?" (typeExpressionToString o)}
+
+## Render `<pattern>: <type>` (TypeScript parameter / variable type annotation)
+term typedPatternToExpr = λtp.
+  let innerPat := TypedPattern/pattern tp, typ := TypedPattern/type tp, innerStr := patternToString innerPat, typeStr := tsTypeExpressionToString typ
+  in serialization.cst (strings.concat [innerStr, ": ", typeStr])
+
+## Convert a unary expression to an AST expression
+term unaryExpressionToExpr = λun.
+  let op := UnaryExpression/operator un, arg := UnaryExpression/argument un, prefix := UnaryExpression/prefix un, opStr := unaryOperatorToString op, argExpr := expressionToExpr arg
+  in ifElse
+    prefix
+    (serialization.prefix opStr argExpr)
+    (serialization.suffix opStr argExpr)
+
+## Convert a unary operator to a string
+term unaryOperatorToString = λop. case UnaryOperator op {
+    negate _ = "-",
+    plus _ = "+",
+    not _ = "!",
+    bitwiseNot _ = "~",
+    typeof _ = "typeof ",
+    void _ = "void ",
+    delete _ = "delete ",
+    increment _ = "++",
+    decrement _ = "--"}
+
+## Convert a variable declaration to an AST expression
+term variableDeclarationToExpr = λdecl.
+  let `kind` := VariableDeclaration/kind decl, declarations := VariableDeclaration/declarations decl
+  in serialization.suffix
+    ";"
+    (serialization.spaceSep
+      [
+        variableKindToExpr `kind`,
+        serialization.commaSep serialization.inlineStyle (lists.map variableDeclaratorToExpr declarations)])
+
+## Convert a variable declarator to an AST expression
+term variableDeclaratorToExpr = λdecl.
+  let id := VariableDeclarator/id decl, init := VariableDeclarator/init decl
+  in optionals.match
+    init
+    (patternToExpr id)
+    (λe. serialization.ifx defineOp (patternToExpr id) (expressionToExpr e))
+
+## Convert a variable kind to an AST expression
+term variableKindToExpr = λ`kind`. case VariableKind `kind` {
+    var _ = serialization.cst "var",
+    let _ = serialization.cst "let",
+    const _ = serialization.cst "const"}
+
+## Convert a while statement to an AST expression
+term whileStatementToExpr = λw.
+  let test := WhileStatement/test w, body := WhileStatement/body w
+  in serialization.spaceSep
+    [serialization.cst "while", serialization.parens (expressionToExpr test), statementToExpr body]

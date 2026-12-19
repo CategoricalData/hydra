@@ -1,0 +1,1701 @@
+# hydra-syntax: 2
+## TypeScript code generator: emits TypeScript type declarations from Hydra modules
+module hydra.typescript.coder
+
+import hydra.core.analysis
+import hydra.core.annotations
+import hydra.core.arity
+import hydra.core.coders
+import hydra.core.environment
+import hydra.core.errors
+import hydra.core.file
+import hydra.core.formatting as formatting
+import hydra.core.graph
+import hydra.core.lexical
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.math
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering as ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.names
+import hydra.core.packaging
+import hydra.core.print.docs
+import hydra.core.rewriting
+import hydra.core.scoping
+import hydra.core.serialization
+import hydra.core.sorting
+import hydra.core.strip
+import hydra.core.typing
+import hydra.core.util
+import hydra.core.variables
+import hydra.typescript.language
+import hydra.typescript.serde
+import hydra.typescript.syntax as syntax
+
+## Analyze a term as a TypeScript function, using the Graph as the analysis environment
+term analyzeTypeScriptFunction = λcx, g, `term`. analyzeFunctionTerm cx tsEnvGetGraph tsEnvSetGraph g `term`
+
+## Collect the bound parameter names from a chain of nested foralls, in outer-to-inner order; stops at the first non-forall type
+term collectForallParams = λt.
+  let dt := deannotateType t
+  in case model.Type dt {
+    forall fa = lists.cons
+        (model.ForallType/parameter fa)
+        (collectForallParams (model.ForallType/body fa)),
+    _ = []}
+
+## Collect the names of every type referenced in a type tree that belongs to a different namespace than the current module, for computing the imports needed at the top of the emitted .ts file
+term collectImports = λcurrentNs, t. let vars := freeVariablesInType t in filterNonLocalNames currentNs vars
+
+## Collect type imports referenced inside a term tree (lambda bodies, type applications, let-binding schemes), supplementing the top-level typeScheme walk
+term collectInnerTypeImports = λcurrentNs, `term`.
+  let subs := subterms `term` in
+  let ownVars := case model.Term (deannotateTerm `term`) {
+      lambda lam = optionals.match
+          (model.Lambda/domain lam)
+          sets.empty
+          (λd. freeVariablesInType d),
+      typeApplication ta = freeVariablesInType
+          (model.TypeApplicationTerm/type ta),
+      typeLambda _ = sets.empty,
+      let lt = lists.foldl
+          (λacc, b. optionals.match
+              (model.Binding/typeScheme b)
+              acc
+              (λts. sets.union
+                  acc
+                  (freeVariablesInType
+                    (model.TypeScheme/body ts))))
+          sets.empty
+          (model.Let/bindings lt),
+      _ = sets.empty} in
+  let childVars := lists.foldl
+      (λacc, s. sets.union
+          acc
+          (collectInnerTypeImports currentNs s))
+      sets.empty
+      subs in
+  filterNonLocalNames currentNs (sets.union ownVars childVars)
+
+## Like collectImports but walks a Term, gathering free term-level variables that resolve to a different module
+term collectTermImports = λcurrentNs, t. let vars := freeVariablesInTerm t in filterNonLocalNames currentNs vars
+
+## Decode a canonical decimal digit string into a ((sign, digits), scale) nested pair
+term decimalDigitsAndScale = λs.
+  let eParts := strings.splitOn "e" s in
+  let mantissa := optionals.withDefault "" (lists.head eParts) in
+  let expText := optionals.withDefault "" (lists.head (lists.drop 1:int32 eParts)) in
+  let expTextUnplussed := ifElse
+      (equal
+        (optionals.withDefault 0:int32 (strings.charAt 0:int32 expText))
+        43:int32)
+      (strings.fromList (lists.drop 1:int32 (strings.toList expText)))
+      expText in
+  let expPart := optionals.withDefault 0:int32 (parseInt32 expTextUnplussed) in
+  let isNeg := equal
+      (optionals.withDefault 0:int32 (strings.charAt 0:int32 mantissa))
+      45:int32 in
+  let unsigned := ifElse
+      isNeg
+      (strings.fromList (lists.drop 1:int32 (strings.toList mantissa)))
+      mantissa in
+  let dotParts := strings.splitOn "." unsigned in
+  let intPart := optionals.withDefault "" (lists.head dotParts) in
+  let fracPart := optionals.withDefault "" (lists.head (lists.drop 1:int32 dotParts)) in
+  let rawDigits := strings.concat2 intPart fracPart in
+  let rawScale := sub (strings.length fracPart) expPart in
+  let sign := ifElse isNeg "-" "" in
+  ifElse
+    (ordering.lt rawScale 0:int32)
+    ((sign, strings.concat2 rawDigits (strings.fromList (lists.replicate (negate rawScale) 48:int32))), 0:int32)
+    ((sign, rawDigits), rawScale)
+
+## Encode a let-binding as a TS statement inside an enclosing function body, hoisting lambda-valued bindings as nested function declarations
+term encodeBindingAsStatement = λcx, g, currentNs, b.
+  let bname := model.Binding/name b in
+  let lname := formatting.sanitizeWithUnderscores
+      typeScriptReservedWords
+      (localNameOf bname) in
+  let bterm := model.Binding/term b in
+  let dterm := deannotateTerm bterm in
+  case model.Term dterm {
+    lambda `_lam` = let innerFunDecl := functionDeclarationFromTerm
+          cx
+          g
+          currentNs
+          bname
+          lname
+          bterm
+          (optionals.bind
+            (model.Binding/typeScheme b)
+            (λts. given (model.TypeScheme/body ts)))
+      in syntax.Statement{
+        functionDeclaration = innerFunDecl},
+    _ = let expr := encodeTerm cx g currentNs bterm in
+      let declarator := syntax.VariableDeclarator{
+        id = syntax.Pattern{
+          identifier = tsIdent lname},
+        init = given expr} in
+      let varDecl := syntax.VariableDeclaration{
+        kind = syntax.VariableKind{
+          const},
+        declarations = [declarator]} in
+      syntax.Statement{variableDeclaration = varDecl}}
+
+## Emit a fully-applied primitive call with selected arguments wrapped in thunks, per a parallel list of laziness flags
+term encodeLazyCall = λcx, g, currentNs, headTerm, args, lazyFlags.
+  let headExpr := encodeTerm cx g currentNs headTerm in
+  let paired := lists.zip args lazyFlags in
+  let renderArg := λp.
+      let argTerm := first p in
+      let isLazy := second p in
+      let expr := encodeTerm cx g currentNs argTerm in
+      ifElse isLazy (tsArrow [] expr) expr in
+  let argExprs := lists.map renderArg paired in
+  tsCall headExpr argExprs
+
+## Render a Hydra literal as a TypeScript expression
+term encodeLiteral = let litExpr := λlit. syntax.Expression{literal = lit} in
+let numLit := λi. litExpr syntax.Literal{number = syntax.NumericLiteral{integer = i}} in
+let floatLit := λf. litExpr syntax.Literal{number = syntax.NumericLiteral{float = f}} in
+let strLit := λs. litExpr
+      syntax.Literal{string = syntax.StringLiteral{value = s, singleQuote = false}} in
+let boolLit := λb. litExpr syntax.Literal{boolean = b} in
+let bigIntCall := λtxt. tsCall (tsExprIdent "BigInt") [strLit txt] in
+λlit. case model.Literal lit {
+    binary b = strLit (binaryToBase64 b),
+    boolean b = boolLit b,
+    decimal d = let parts := decimalDigitsAndScale (printDecimal d) in
+      let signDigits := first parts in
+      let scale := second parts in
+      let coefficientText := strings.concat2 (first signDigits) (second signDigits) in
+      tsObject
+        [("coefficient", bigIntCall coefficientText), ("scale", numLit (bigintToInt64 (int32ToBigint scale)))],
+    string s = strLit s,
+    integer iv = case model.IntegerValue iv {
+        bigint n = bigIntCall (printBigint n),
+        int8 n = numLit (bigintToInt64 (int8ToBigint n)),
+        int16 n = numLit (bigintToInt64 (int16ToBigint n)),
+        int32 n = numLit (bigintToInt64 (int32ToBigint n)),
+        int64 n = bigIntCall (printInt64 n),
+        uint8 n = numLit (bigintToInt64 (uint8ToBigint n)),
+        uint16 n = numLit (bigintToInt64 (uint16ToBigint n)),
+        uint32 n = numLit (bigintToInt64 (uint32ToBigint n)),
+        uint64 n = bigIntCall (printUint64 n),
+        _ = numLit (bigintToInt64 (int32ToBigint 0:int32))},
+    float fv = case model.FloatValue fv {
+        float32 f = floatLit (float32ToFloat64 f),
+        float64 f = floatLit f,
+        _ = floatLit 0.0:float64},
+    _ = litExpr syntax.Literal{null}}
+
+## Map a Hydra literal type to a TypeScript type expression
+term encodeLiteralType = λlt. case model.LiteralType lt {
+    binary _ = tsParamApp1 "ReadonlyArray" (tsNamedType "number"),
+    boolean _ = tsNamedType "boolean",
+    decimal _ = syntax.TypeExpression{
+      object = [tsPropSig "coefficient" false (tsNamedType "bigint"), tsPropSig "scale" false (tsNamedType "number")]},
+    float ft = case model.FloatType ft {float32 _ = tsNamedType "number", float64 _ = tsNamedType "number"},
+    integer it = case model.IntegerType it {
+        bigint _ = tsNamedType "bigint",
+        int8 _ = tsNamedType "number",
+        int16 _ = tsNamedType "number",
+        int32 _ = tsNamedType "number",
+        int64 _ = tsNamedType "bigint",
+        uint8 _ = tsNamedType "number",
+        uint16 _ = tsNamedType "number",
+        uint32 _ = tsNamedType "number",
+        uint64 _ = tsNamedType "bigint"},
+    string _ = tsNamedType "string"}
+
+## Build a TS function parameter as a pattern, typed `any` where the domain mentions an unbound type variable
+term encodeParam = λcx, g, currentNs, pname, dom. tsTypedIdent
+    (sanitizeParamName pname)
+    (encodeSignatureType cx g currentNs dom)
+
+## Encode a function parameter or return type, using any for types that mention unbound type variables
+term encodeSignatureType = λcx, g, currentNs, typ.
+  let hasUnbound := not
+      (lists.isEmpty
+        (optionals.givens
+          (lists.map
+            (λn. optionals.match
+                (moduleNameOf n)
+                (given n)
+                (λ_. none))
+            (sets.toList (freeVariablesInType typ))))) in
+  let plain := encodeTypeOrAny cx g currentNs typ in
+  let arity := case model.Type (deannotateType typ) {
+      variable n = optionals.match
+          (maps.lookup n (Graph/schemaTypes g))
+          0:int32
+          (λts. lists.length
+              (model.TypeScheme/variables ts)),
+      _ = 0:int32} in
+  ifElse
+    hasUnbound
+    syntax.TypeExpression{any}
+    (ifElse
+      (not (equal arity 0:int32))
+      syntax.TypeExpression{
+        parameterized = syntax.ParameterizedTypeExpression{
+          base = plain,
+          arguments = lists.replicate
+              arity
+              syntax.TypeExpression{
+                any}}}
+      plain)
+
+## Lower a TcoStep into TS statements: continue -> assignments + continue, return -> return, cases -> switch, let_ -> const bindings then recurse
+term encodeTcoStep = λcx, g, currentNs, loopVars, step. case TcoStep step {
+    continue newArgs = let newExprs := lists.map
+          (λa. encodeTerm cx g currentNs a)
+          newArgs in
+      let tmpNames := lists.map
+          (λlv. strings.concat2 "_tco_tmp_" lv)
+          loopVars in
+      let tmpDecls := lists.map
+          (λpair.
+            let tmpName := first pair in
+            let expr := second pair in
+            tsConstDeclStatement tmpName expr)
+          (lists.zip tmpNames newExprs) in
+      let assignStmts := lists.map
+          (λpair.
+            let loopVar := first pair in
+            let tmpName := second pair in
+            syntax.Statement{
+              expression = syntax.Expression{
+                assignment = syntax.AssignmentExpression{
+                  operator = syntax.AssignmentOperator{
+                    assign},
+                  left = syntax.Pattern{
+                    identifier = tsIdent loopVar},
+                  right = tsExprIdent tmpName}}})
+          (lists.zip loopVars tmpNames) in
+      lists.concat2
+        tmpDecls
+        (lists.concat2
+          assignStmts
+          [syntax.Statement{continue = optionals.map (λlabel. wrap(syntax.Identifier){label}) none}]),
+    return v = [syntax.Statement{return = given (encodeTerm cx g currentNs v)}],
+    cases cs = let `tname_` := TcoCaseStatement/typeName cs in
+      let ignoreTname := `tname_` in
+      let `scrutinee_` := TcoCaseStatement/scrutinee cs in
+      let armFields := TcoCaseStatement/cases cs in
+      let defaultMaybe := TcoCaseStatement/default cs in
+      let uVar := "u" in
+      let uInitExpr := encodeTerm cx g currentNs `scrutinee_` in
+      let uDecl := tsConstDeclStatement uVar uInitExpr in
+      let uExpr := tsAsAny (tsExprIdent uVar) in
+      let uTag := tsMember uExpr "tag" in
+      let uValue := tsMember uExpr "value" in
+      let armCases := lists.map
+          (λf.
+            let fname := model.Name/ (TcoCaseAlternative/name f) in
+            let payloadVar := sanitizeParamName
+                (TcoCaseAlternative/parameter f) in
+            let payloadDecl := tsConstDeclStatement payloadVar uValue in
+            let armStmts := encodeTcoStep
+                cx
+                g
+                currentNs
+                loopVars
+                (TcoCaseAlternative/handler f) in
+            syntax.SwitchCase{
+              test = given (tsExprStr fname),
+              consequent = [syntax.Statement{block = lists.concat2 [payloadDecl] armStmts}]})
+          armFields in
+      let defaultCase := optionals.match
+          defaultMaybe
+          syntax.SwitchCase{
+            consequent = [syntax.Statement{return = given (tsCall (tsExprIdent "(() => { throw new Error('unmatched case'); })") [])}]}
+          (λdflt.
+            let dStmts := encodeTcoStep
+                cx
+                g
+                currentNs
+                loopVars
+                dflt
+            in syntax.SwitchCase{
+              consequent = [syntax.Statement{block = dStmts}]}) in
+      let allCases := lists.concat2 armCases [defaultCase] in
+      let switchStmt := syntax.Statement{
+        switch = syntax.SwitchStatement{
+          discriminant = uTag,
+          cases = allCases}} in
+      [uDecl, switchStmt],
+    `let_` lt = let bindings := TcoLet/bindings lt in
+      let bindingStmts := lists.map
+          (λb.
+            let bname := sanitizeParamName (TcoBinding/name b) in
+            let bexpr := encodeTerm
+                cx
+                g
+                currentNs
+                (TcoBinding/term b) in
+            tsConstDeclStatement bname bexpr)
+          bindings in
+      let bodyStmts := encodeTcoStep
+          cx
+          g
+          currentNs
+          loopVars
+          (TcoLet/body lt) in
+      lists.concat2 bindingStmts bodyStmts}
+
+## Render a Hydra term as a TypeScript expression
+term encodeTerm = λcx, g, currentNs, `term`. case model.Term `term` {
+    annotated at = encodeTerm cx g currentNs (model.AnnotatedTerm/body at),
+    literal lit = encodeLiteral lit,
+    variable n = let local := formatting.sanitizeWithUnderscores
+          typeScriptReservedWords
+          (localNameOf n) in
+      let varExpr := optionals.match
+          (moduleNameOf n)
+          (tsExprIdent local)
+          (λns. ifElse
+              (equal
+                (ModuleName/ currentNs)
+                (ModuleName/ ns))
+              (tsExprIdent local)
+              (let nsSegs := lists.drop
+                  1:int32
+                  (strings.splitOn "." (ModuleName/ ns)) in
+              let alias := strings.concat2
+                  "$mod_"
+                  (strings.join "_" nsSegs) in
+              tsMember (tsExprIdent alias) local)) in
+      optionals.match
+        (lookupPrimitive g n)
+        varExpr
+        (λprim.
+          let isZeroArityEffect := and
+              (equal (primitiveArity prim) 0:int32)
+              (not
+                (PrimitiveDefinition/isPure
+                  (Primitive/definition prim)))
+          in ifElse
+            isZeroArityEffect
+            (tsCall varExpr [])
+            varExpr),
+    lambda `_lam` = let lamTerm := model.Term{lambda = `_lam`} in
+      let fsLE := analyzeTypeScriptFunction cx g lamTerm in
+      let fsL := eithers.either
+          (λ`_err`. FunctionStructure{
+              typeParams = [],
+              params = [],
+              bindings = [],
+              body = lamTerm,
+              domains = [],
+              environment = g})
+          (λok. ok)
+          fsLE in
+      let fsLParams := FunctionStructure/params fsL in
+      let fsLDoms := FunctionStructure/domains fsL in
+      let fsLBindings := FunctionStructure/bindings fsL in
+      let fsLBody := FunctionStructure/body fsL in
+      let fsLEnv := FunctionStructure/environment fsL in
+      let innerBody := ifElse
+          (lists.isEmpty fsLBindings)
+          fsLBody
+          model.Term{
+            let = model.Let{
+              bindings = fsLBindings,
+              body = fsLBody}} in
+      let paramAcc := lists.foldl
+          (λacc, pn.
+            let idx := first acc in
+            let pats := second acc in
+            let raw := localNameOf pn in
+            let uniq := ifElse
+                (equal raw "_")
+                (strings.concat2 "_" (printInt32 idx))
+                raw in
+            let pat := tsTypedIdent
+                (formatting.sanitizeWithUnderscores
+                  typeScriptReservedWords
+                  uniq)
+                syntax.TypeExpression{
+                  any} in
+            (add idx 1:int32, lists.concat2 pats [pat]))
+          (0:int32, [])
+          fsLParams in
+      let paramPatterns := second paramAcc in
+      let bExpr := encodeTerm cx fsLEnv currentNs innerBody in
+      tsArrowTyped paramPatterns bExpr,
+    application app = let asTerm := model.Term{application = app} in
+      let flat := flattenApplication asTerm in
+      let headTerm := first flat in
+      let args := second flat in
+      let mName := termHeadVariable headTerm in
+      let argc := lists.length args in
+      let lazyMaybe := optionals.match
+          mName
+          none
+          (λn.
+            let lazyFlags := lazyFlagsForPrimitive g n in
+            let anyLazy := lists.foldl
+                (λb, f. or b f)
+                false
+                lazyFlags in
+            ifElse
+              (and
+                anyLazy
+                (equal argc (lists.length lazyFlags)))
+              (given (encodeLazyCall
+                cx
+                g
+                currentNs
+                headTerm
+                args
+                lazyFlags))
+              none) in
+      optionals.match
+        lazyMaybe
+        (let dHead := deannotateAndDetypeTerm headTerm in
+        let encArgs := lists.map
+            (encodeTerm cx g currentNs)
+            args in
+        case model.Term dHead {
+          project proj = ifElse
+              (lists.isEmpty encArgs)
+              (let headExpr := encodeTerm cx g currentNs headTerm
+              in headExpr)
+              (let fname := formatting.sanitizeWithUnderscores
+                  typeScriptReservedWords
+                  (model.Name/
+                    (model.Projection/fieldName proj)) in
+              let firstA := optionals.withDefault
+                  (tsExprIdent "undefined")
+                  (lists.head encArgs) in
+              let restA := lists.drop 1:int32 encArgs in
+              let fieldExpr := tsMember firstA fname in
+              ifElse
+                (lists.isEmpty restA)
+                fieldExpr
+                (tsCall fieldExpr restA)),
+          unwrap _ = ifElse
+              (lists.isEmpty encArgs)
+              (let headExpr := encodeTerm cx g currentNs headTerm
+              in headExpr)
+              (let firstA := optionals.withDefault
+                  (tsExprIdent "undefined")
+                  (lists.head encArgs) in
+              let restA := lists.drop 1:int32 encArgs in
+              let valueExpr := tsMember firstA "value" in
+              ifElse
+                (lists.isEmpty restA)
+                valueExpr
+                (tsCall valueExpr restA)),
+          _ = let headExpr := encodeTerm cx g currentNs headTerm
+            in tsCall headExpr encArgs})
+        (λe. e),
+    unit _ = tsUndefined,
+    list els = ifElse
+        (lists.isEmpty els)
+        (tsAsAny (tsArray []))
+        (tsArray (lists.map (encodeTerm cx g currentNs) els)),
+    set s = tsNew
+        (tsExprIdent "Set")
+        [tsArray (lists.map (encodeTerm cx g currentNs) (sets.toList s))],
+    map m = tsNew
+        (tsExprIdent "Map")
+        [
+          tsArray
+            (lists.map
+              (λentry. tsArray [encodeTerm cx g currentNs (first entry), encodeTerm cx g currentNs (second entry)])
+              (maps.toList m))],
+    pair p = tsAsAny
+        (tsArray
+          [encodeTerm cx g currentNs (first p), encodeTerm cx g currentNs (second p)]),
+    optional mt = optionals.match
+        mt
+        (tsAsAny (tsObject [("tag", tsExprStr "none")]))
+        (λv. tsAsAny
+            (tsObject
+              [("tag", tsExprStr "given"), ("value", encodeTerm cx g currentNs v)])),
+    record rec = let fields := model.Record/fields rec
+      in tsObject
+        (lists.map
+          (λf. (
+              formatting.sanitizeWithUnderscores typeScriptReservedWords (model.Name/ (model.Field/name f)),
+              encodeTerm cx g currentNs (model.Field/term f)))
+          fields),
+    inject inj = let fname := model.Name/
+          (model.Field/name (model.Injection/field inj)) in
+      let fterm := model.Field/term (model.Injection/field inj) in
+      let isUnit := case model.Term (deannotateTerm fterm) {unit _ = true, _ = false} in
+      ifElse
+        isUnit
+        (tsAsAny (tsObject [("tag", tsExprStr fname)]))
+        (tsAsAny
+          (tsObject
+            [("tag", tsExprStr fname), ("value", encodeTerm cx g currentNs fterm)])),
+    wrap wt = tsObject
+        [("value", encodeTerm cx g currentNs (model.WrappedTerm/body wt))],
+    let lt = let lt2 := thunkLazyLet lt in
+      let bindings := sortBindingsTopologically
+          (model.Let/bindings lt2) in
+      let body := model.Let/body lt2 in
+      let encodedBody := encodeTerm cx g currentNs body in
+      let bindingStmts := lists.map
+          (λb. encodeBindingAsStatement
+              cx
+              g
+              currentNs
+              b)
+          bindings in
+      let returnStmt := syntax.Statement{
+        return = given encodedBody} in
+      let stmts := lists.concat2 bindingStmts [returnStmt] in
+      let iifeArrow := syntax.Expression{
+        arrow = syntax.ArrowFunctionExpression{
+          params = [],
+          body = syntax.ArrowFunctionBody{
+            block = stmts},
+          async = false}} in
+      tsCall iifeArrow [],
+    typeApplication ta = encodeTerm
+        cx
+        g
+        currentNs
+        (model.TypeApplicationTerm/body ta),
+    typeLambda tl = encodeTerm cx g currentNs (model.TypeLambda/body tl),
+    project proj = let fname := formatting.sanitizeWithUnderscores
+          typeScriptReservedWords
+          (model.Name/
+            (model.Projection/fieldName proj))
+      in tsArrowTyped
+        [tsTypedIdent "x" syntax.TypeExpression{any}]
+        (tsMember (tsExprIdent "x") fname),
+    unwrap `_n` = tsArrowTyped
+        [tsTypedIdent "x" syntax.TypeExpression{any}]
+        (tsMember (tsExprIdent "x") "value"),
+    cases cs = let armFields := model.CaseStatement/cases cs in
+      let defaultMaybe := model.CaseStatement/default cs in
+      let uVar := "u" in
+      let uExpr := tsAsAny (tsExprIdent uVar) in
+      let uTag := tsMember uExpr "tag" in
+      let uValue := tsMember uExpr "value" in
+      let armCases := lists.map
+          (λf.
+            let fname := model.Name/
+                (model.CaseAlternative/name f) in
+            let armExpr := encodeTerm
+                cx
+                g
+                currentNs
+                (model.CaseAlternative/handler f) in
+            let callExpr := tsCall armExpr [uValue] in
+            syntax.SwitchCase{
+              test = given (tsExprStr fname),
+              consequent = [syntax.Statement{return = given callExpr}]})
+          armFields in
+      let defaultCase := optionals.match
+          defaultMaybe
+          syntax.SwitchCase{
+            consequent = [syntax.Statement{return = given (tsCall (tsExprIdent "(() => { throw new Error('unmatched case'); })") [])}]}
+          (λdt.
+            let dExpr := encodeTerm cx g currentNs dt
+            in syntax.SwitchCase{
+              consequent = [syntax.Statement{return = given dExpr}]}) in
+      let allCases := lists.concat2 armCases [defaultCase] in
+      let switchStmt := syntax.Statement{
+        switch = syntax.SwitchStatement{
+          discriminant = uTag,
+          cases = allCases}} in
+      syntax.Expression{
+        arrow = syntax.ArrowFunctionExpression{
+          params = [syntax.Pattern{identifier = tsIdent uVar}],
+          body = syntax.ArrowFunctionBody{
+            block = [switchStmt]},
+          async = false}},
+    either e = eithers.either
+        (λl. tsAsAny
+            (tsObject
+              [("tag", tsExprStr "left"), ("value", encodeTerm cx g currentNs l)]))
+        (λr. tsAsAny
+            (tsObject
+              [("tag", tsExprStr "right"), ("value", encodeTerm cx g currentNs r)]))
+        e,
+    _ = tsExprIdent "null"}
+
+## Render a Hydra term definition as a TypeScript module item
+term encodeTermDefinition = λcx, g, currentNs, td.
+  let name := TermDefinition/name td in
+  let lname := formatting.sanitizeWithUnderscores
+      typeScriptReservedWords
+      (localNameOf name) in
+  let rawTerm := TermDefinition/body td in
+  let mdoc := eithers.either
+      (λ_. none)
+      (λ`x_`. `x_`)
+      (getTermDescription cx g rawTerm) in
+  let asExport := λstmt. syntax.ModuleItem{
+        export = syntax.ExportDeclaration{
+          declaration = stmt}} in
+  let mScheme := optionals.bind
+      (TermDefinition/signature td)
+      (λsig. given (model.TypeScheme/body
+          (termSignatureToTypeScheme sig))) in
+  let dterm := deannotateTerm rawTerm in
+  let funDecl := functionDeclarationFromTerm
+      cx
+      g
+      currentNs
+      name
+      lname
+      rawTerm
+      mScheme in
+  let asFunDecl := asExport
+      syntax.Statement{functionDeclaration = funDecl} in
+  let item := case model.Term dterm {
+      lambda `_lam` = asFunDecl,
+      typeLambda `_tl` = asFunDecl,
+      _ = let expr := encodeTerm cx g currentNs rawTerm in
+        let declarator := syntax.VariableDeclarator{
+          id = syntax.Pattern{
+            identifier = tsIdent lname},
+          init = given expr} in
+        let varDecl := syntax.VariableDeclaration{
+          kind = syntax.VariableKind{
+            const},
+          declarations = [declarator]} in
+        asExport
+          syntax.Statement{variableDeclaration = varDecl}} in
+  (mdoc, item)
+
+## Map a Hydra type to a TypeScript type expression
+term encodeType = λcx, g, currentNs, t.
+  let typ := deannotateType t
+  in case model.Type typ {
+    annotated at = encodeType cx g currentNs (model.AnnotatedType/body at),
+    application at = let fnTyp := model.ApplicationType/function at in
+      let argTyp := model.ApplicationType/argument at in
+      eithers.bind
+        (encodeType cx g currentNs fnTyp)
+        (λencFn. eithers.bind
+            (encodeType cx g currentNs argTyp)
+            (λencArg. case syntax.TypeExpression encFn {
+                identifier `_id` = right syntax.TypeExpression{
+                    parameterized = syntax.ParameterizedTypeExpression{
+                      base = encFn,
+                      arguments = [encArg]}},
+                parameterized p = right syntax.TypeExpression{
+                    parameterized = syntax.ParameterizedTypeExpression{
+                      base = syntax.ParameterizedTypeExpression/base
+                          p,
+                      arguments = lists.concat2
+                          (syntax.ParameterizedTypeExpression/arguments
+                            p)
+                          [encArg]}},
+                _ = right encFn})),
+    forall fa = encodeType cx g currentNs (model.ForallType/body fa),
+    effect _ = left Error{other = OtherError{"unsupported type: effect"}},
+    unit _ = right syntax.TypeExpression{`void`},
+    void _ = right syntax.TypeExpression{never},
+    literal lt = right (encodeLiteralType lt),
+    list inner = eithers.map
+        (λenc. tsParamApp1 "ReadonlyArray" enc)
+        (encodeType cx g currentNs inner),
+    set inner = eithers.map tsReadonlySet (encodeType cx g currentNs inner),
+    map mt = eithers.bind
+        (encodeType cx g currentNs (model.MapType/keys mt))
+        (λkt. eithers.bind
+            (encodeType cx g currentNs (model.MapType/values mt))
+            (λvt. right (tsReadonlyMap kt vt))),
+    optional inner = eithers.map
+        (λenc. syntax.TypeExpression{
+            union = [
+              syntax.TypeExpression{
+                object = [
+                  tsPropSig
+                    "tag"
+                    false
+                    syntax.TypeExpression{literal = syntax.Literal{string = syntax.StringLiteral{value = "given", singleQuote = false}}},
+                  tsPropSig "value" false enc]},
+              syntax.TypeExpression{
+                object = [
+                  tsPropSig
+                    "tag"
+                    false
+                    syntax.TypeExpression{literal = syntax.Literal{string = syntax.StringLiteral{value = "none", singleQuote = false}}}]}]})
+        (encodeType cx g currentNs inner),
+    either et = eithers.bind
+        (encodeType cx g currentNs (model.EitherType/left et))
+        (λlt. eithers.bind
+            (encodeType cx g currentNs (model.EitherType/right et))
+            (λrt.
+              let leftArm := syntax.TypeExpression{
+                object = [
+                  tsPropSig
+                    "tag"
+                    false
+                    syntax.TypeExpression{literal = syntax.Literal{string = syntax.StringLiteral{value = "left", singleQuote = false}}},
+                  tsPropSig "value" false lt]} in
+              let rightArm := syntax.TypeExpression{
+                object = [
+                  tsPropSig
+                    "tag"
+                    false
+                    syntax.TypeExpression{literal = syntax.Literal{string = syntax.StringLiteral{value = "right", singleQuote = false}}},
+                  tsPropSig "value" false rt]} in
+              right syntax.TypeExpression{
+                union = [leftArm, rightArm]})),
+    pair pt = eithers.bind
+        (encodeType cx g currentNs (model.PairType/first pt))
+        (λft. eithers.bind
+            (encodeType cx g currentNs (model.PairType/second pt))
+            (λst. right (tsTuple [ft, st]))),
+    function ft = eithers.bind
+        (encodeType cx g currentNs (model.FunctionType/domain ft))
+        (λdom. eithers.bind
+            (encodeType
+              cx
+              g
+              currentNs
+              (model.FunctionType/codomain ft))
+            (λcod. right syntax.TypeExpression{
+                function = syntax.FunctionTypeExpression{
+                  typeParameters = [],
+                  parameters = [dom],
+                  returnType = cod}})),
+    variable name = let lname := formatting.capitalize (localNameOf name)
+      in optionals.match
+        (moduleNameOf name)
+        (right (tsNamedType lname))
+        (λns. ifElse
+            (equal (ModuleName/ currentNs) (ModuleName/ ns))
+            (right (tsNamedType lname))
+            (let nsSegs := lists.drop
+                1:int32
+                (strings.splitOn "." (ModuleName/ ns)) in
+            let typeAlias := strings.concat2
+                "$type_"
+                (strings.join "_" nsSegs) in
+            right (tsNamedType
+              (strings.concat [typeAlias, ".", lname])))),
+    wrap wt = encodeType cx g currentNs wt,
+    record fts = eithers.bind
+        (eithers.mapList
+          (λft.
+            let fname := model.Name/ (model.FieldType/name ft) in
+            let ftyp := model.FieldType/type ft in
+            eithers.bind
+              (encodeType cx g currentNs ftyp)
+              (λsftyp. right (tsPropSig fname false sftyp)))
+          fts)
+        (λmembers. right syntax.TypeExpression{object = members}),
+    union fts = eithers.bind
+        (eithers.mapList
+          (λft.
+            let fname := model.Name/ (model.FieldType/name ft) in
+            let ftyp := model.FieldType/type ft in
+            eithers.bind
+              (encodeType cx g currentNs ftyp)
+              (λsftyp. right syntax.TypeExpression{
+                  object = [
+                    tsPropSig
+                      "tag"
+                      false
+                      syntax.TypeExpression{literal = syntax.Literal{string = syntax.StringLiteral{value = fname, singleQuote = false}}},
+                    tsPropSig "value" false sftyp]}))
+          fts)
+        (λarms. right syntax.TypeExpression{union = arms})}
+
+## Encode a Hydra type definition as an interface declaration, a discriminated-union type alias, or a plain type alias
+term encodeTypeDefinition = λcx, g, currentNs, tdef.
+  let name := TypeDefinition/name tdef in
+  let typScheme := TypeDefinition/body tdef in
+  let rawTyp := model.TypeScheme/body typScheme in
+  let lname := formatting.capitalize (localNameOf name) in
+  eithers.bind
+    (getTypeDescription cx g rawTyp)
+    (λmdoc.
+      let forallParams := collectForallParams rawTyp in
+      let typ := stripForalls rawTyp in
+      let typeParams := lists.map
+          (λv. tsParam
+              (formatting.capitalize (model.Name/ v)))
+          forallParams in
+      let dtyp := deannotateType typ in
+      case model.Type dtyp {
+        record fts = eithers.bind
+            (eithers.mapList
+              (λft.
+                let fname := model.Name/ (model.FieldType/name ft) in
+                let ftyp := model.FieldType/type ft in
+                eithers.bind
+                  (encodeType cx g currentNs ftyp)
+                  (λsftyp. eithers.bind
+                      (commentsFromFieldType cx g ft)
+                      (λmfdoc. right (tsPropSigWithDoc
+                          fname
+                          false
+                          sftyp
+                          (mkDocComment mfdoc)))))
+              fts)
+            (λmembers. right (
+                mdoc,
+                syntax.ModuleItem{
+                  interface = syntax.InterfaceDeclaration{
+                    name = tsIdent lname,
+                    typeParameters = typeParams,
+                    extends = [],
+                    members = members}})),
+        union fts = eithers.bind
+            (eithers.mapList
+              (λft.
+                let fname := model.Name/ (model.FieldType/name ft) in
+                let ftyp := model.FieldType/type ft in
+                let dtyp2 := deannotateType ftyp in
+                case model.Type dtyp2 {
+                  unit _ = right syntax.TypeExpression{
+                      object = [
+                        tsPropSig
+                          "tag"
+                          false
+                          syntax.TypeExpression{literal = syntax.Literal{string = syntax.StringLiteral{value = fname, singleQuote = false}}}]},
+                  _ = eithers.bind
+                      (encodeType cx g currentNs ftyp)
+                      (λsftyp. right syntax.TypeExpression{
+                          object = [
+                            tsPropSig
+                              "tag"
+                              false
+                              syntax.TypeExpression{literal = syntax.Literal{string = syntax.StringLiteral{value = fname, singleQuote = false}}},
+                            tsPropSig "value" false sftyp]})})
+              fts)
+            (λarms. right (
+                mdoc,
+                syntax.ModuleItem{
+                  typeAlias = syntax.TypeAliasDeclaration{
+                    name = tsIdent lname,
+                    typeParameters = typeParams,
+                    type = syntax.TypeExpression{union = arms}}})),
+        wrap wt = eithers.bind
+            (encodeType cx g currentNs wt)
+            (λsftyp. right (
+                mdoc,
+                syntax.ModuleItem{
+                  interface = syntax.InterfaceDeclaration{
+                    name = tsIdent lname,
+                    typeParameters = typeParams,
+                    extends = [],
+                    members = [tsPropSig "value" false sftyp]}})),
+        _ = eithers.bind
+            (encodeType cx g currentNs typ)
+            (λstyp. right (
+                mdoc,
+                syntax.ModuleItem{
+                  typeAlias = syntax.TypeAliasDeclaration{
+                    name = tsIdent lname,
+                    typeParameters = typeParams,
+                    type = styp}}))})
+
+## Try to encode a Hydra type as a TS type expression, falling back to any if encodeType fails
+term encodeTypeOrAny = λcx, g, currentNs, typ. eithers.either
+    (λ`_e`. syntax.TypeExpression{any})
+    (λte. te)
+    (encodeType cx g currentNs typ)
+
+## Keep only names whose module differs from the current module's
+term filterNonLocalNames = λcurrentNs, names. sets.fromList
+    (optionals.givens
+      (lists.map
+        (λn. optionals.match
+            (moduleNameOf n)
+            none
+            (λnameNs. ifElse
+                (equal (ModuleName/ currentNs) (ModuleName/ nameNs))
+                none
+                (given n)))
+        (sets.toList names)))
+
+## Walk an application spine, returning the innermost head term and its arguments in application order
+term flattenApplication = λt.
+  let dt := deannotateTerm t
+  in case model.Term dt {
+    application app = let inner := flattenApplication (model.Application/function app) in
+      let `head_` := first inner in
+      let prevArgs := second inner in
+      (`head_`, lists.concat2 prevArgs (lists.singleton (model.Application/argument app))),
+    _ = (t, [])}
+
+## Rewrite free occurrences of the given target names from x to x(undefined), forcing a thunked binding created by thunkLazyLet
+term forceLazyRefs = λtargets0, term0. rewriteTermWithContext
+    (λrecurse0, targets, `term`. case model.Term `term` {
+        variable n = ifElse
+            (sets.member n targets)
+            model.Term{
+              application = model.Application{
+                function = model.Term{
+                  variable = n},
+                argument = model.Term{
+                  `unit`}}}
+            `term`,
+        lambda l = let innerTargets := sets.delete
+              (model.Lambda/parameter l)
+              targets
+          in recurse0 innerTargets `term`,
+        let lt = let boundNames := sets.fromList
+              (lists.map
+                model.Binding/name
+                (model.Let/bindings lt)) in
+          let innerTargets := sets.difference targets boundNames in
+          recurse0 innerTargets `term`,
+        _ = recurse0 targets `term`})
+    targets0
+    term0
+
+## Build a TS function declaration from a Hydra term by peeling lambdas and let bindings into explicit parameters, statements, and a body
+term functionDeclarationFromTerm = λcx, g, currentNs, fname, lname, `term`, `_mScheme`.
+  let fsE := analyzeTypeScriptFunction cx g `term` in
+  let fs := eithers.either
+      (λ`_err`. FunctionStructure{
+          typeParams = [],
+          params = [],
+          bindings = [],
+          body = `term`,
+          domains = [],
+          environment = g})
+      (λok. ok)
+      fsE in
+  let fsParams := FunctionStructure/params fs in
+  let fsDoms := FunctionStructure/domains fs in
+  let fsBindings0 := FunctionStructure/bindings fs in
+  let fsBody0 := FunctionStructure/body fs in
+  let thunked := thunkLazyBindings fsBindings0 fsBody0 in
+  let fsBindings := first thunked in
+  let fsBody := second thunked in
+  let fsEnv := FunctionStructure/environment fs in
+  let domPad := model.Type{
+    variable = model.Name{"_"}} in
+  let fsDomsPadded := lists.concat2
+      fsDoms
+      (lists.replicate
+        (sub
+          (lists.length fsParams)
+          (lists.length fsDoms))
+        domPad) in
+  let paramPatterns := lists.map
+      (λpair. encodeParam
+          cx
+          fsEnv
+          currentNs
+          (first pair)
+          (second pair))
+      (lists.zip fsParams fsDomsPadded) in
+  let fsCodomain := FunctionStructure/codomain fs in
+  let returnType := optionals.match
+      fsCodomain
+      syntax.TypeExpression{
+        any}
+      (λcod. encodeSignatureType
+          cx
+          fsEnv
+          currentNs
+          cod) in
+  let sortedBindings := sortBindingsTopologically fsBindings in
+  let bindingStmts := lists.map
+      (λb. encodeBindingAsStatement
+          cx
+          fsEnv
+          currentNs
+          b)
+      sortedBindings in
+  let loopVarNames := lists.map
+      (λp. sanitizeParamName p)
+      fsParams in
+  let tcoBody := ifElse
+      (lists.isEmpty fsBindings)
+      fsBody
+      model.Term{
+        let = model.Let{
+          bindings = sortedBindings,
+          body = fsBody}} in
+  let mPlan := lowerSelfTailRecursion
+      fname
+      fsParams
+      tcoBody in
+  let block := optionals.match
+      mPlan
+      (let bodyExpr := encodeTerm cx fsEnv currentNs fsBody in
+      let returnStmt := syntax.Statement{
+        return = given bodyExpr} in
+      lists.concat2 bindingStmts [returnStmt])
+      (λplan.
+        let loopStmts := encodeTcoStep
+            cx
+            fsEnv
+            currentNs
+            loopVarNames
+            (TcoLoopPlan/body plan) in
+        let loopBody := syntax.Statement{
+          block = loopStmts} in
+        let trueExpr := syntax.Expression{
+          literal = syntax.Literal{
+            boolean = true}} in
+        let whileStmt := syntax.Statement{
+          while = syntax.WhileStatement{
+            test = trueExpr,
+            body = loopBody}} in
+        [whileStmt]) in
+  syntax.FunctionDeclaration{
+    id = tsIdent lname,
+    params = paramPatterns,
+    returnType = given returnType,
+    body = block,
+    async = false,
+    generator = false}
+
+## Render a set of qualified names as TypeScript import statements grouped by source module
+term importsToText = λoverlaySubs, `kind`, currentNs, names.
+  let pairs := optionals.givens
+      (lists.map
+        (λn. optionals.match
+            (moduleNameOf n)
+            none
+            (λns. ifElse
+                (equal
+                  (ModuleName/ currentNs)
+                  (ModuleName/ ns))
+                none
+                (given (ns, n))))
+        (sets.toList names)) in
+  let transformLocal := λs. ifElse
+        (equal `kind` "type")
+        (formatting.capitalize s)
+        (formatting.sanitizeWithUnderscores
+          typeScriptReservedWords
+          s) in
+  let importKeyword := ifElse
+      (equal `kind` "type")
+      "import type"
+      "import" in
+  let grouped := lists.foldl
+      (λacc, p.
+        let ns := first p in
+        let n := second p in
+        let local := transformLocal (localNameOf n) in
+        let existing := optionals.withDefault
+            []
+            (maps.lookup ns acc) in
+        maps.insert
+          ns
+          (lists.cons local existing)
+          acc)
+      maps.empty
+      pairs in
+  let currentSegs := lists.drop
+      1:int32
+      (strings.splitOn
+        "."
+        (ModuleName/ currentNs)) in
+  let currentDepth := lists.length currentSegs in
+  let currentIsTest := and
+      (ordering.gt
+        (lists.length currentSegs)
+        1:int32)
+      (equal
+        (optionals.withDefault
+          ""
+          (lists.at 1:int32 currentSegs))
+        "test") in
+  let baseUpPrefix := ifElse
+      (equal currentDepth 1:int32)
+      "./"
+      (strings.concat
+        (lists.replicate
+          (sub currentDepth 1:int32)
+          "../")) in
+  let lines := lists.map
+      (λentry.
+        let ns := first entry in
+        let locals := second entry in
+        let targetSegs := lists.drop
+            1:int32
+            (strings.splitOn "." (ModuleName/ ns)) in
+        let targetIsTest := and
+            (ordering.gt
+              (lists.length targetSegs)
+              1:int32)
+            (equal
+              (optionals.withDefault
+                ""
+                (lists.at 1:int32 targetSegs))
+              "test") in
+        let targetSub := optionals.withDefault
+            ""
+            (lists.at 2:int32 targetSegs) in
+        let targetPathSegs := ifElse
+            (and
+              (and
+                (equal
+                  (optionals.withDefault
+                    ""
+                    (lists.head targetSegs))
+                  "core")
+                (equal
+                  (optionals.withDefault
+                    ""
+                    (lists.at 1:int32 targetSegs))
+                  "lib"))
+              (sets.member targetSub overlaySubs))
+            ["core", "overlay", "typescript", "lib", targetSub]
+            targetSegs in
+        let targetPath := strings.join "/" targetPathSegs in
+        let upPrefix := ifElse
+            (and currentIsTest (not targetIsTest))
+            (strings.concat2
+              baseUpPrefix
+              "../../../main/typescript/hydra/")
+            baseUpPrefix in
+        let nsSlug := strings.join "_" targetSegs in
+        let moduleAlias := ifElse
+            (equal `kind` "type")
+            (strings.concat2 "$type_" nsSlug)
+            (strings.concat2 "$mod_" nsSlug) in
+        strings.concat
+          [importKeyword, " * as ", moduleAlias, " from \"", upPrefix, targetPath, ".js\";\n"])
+      (maps.toList grouped) in
+  strings.concat lines
+
+## Look up a primitive by name and return its per-parameter laziness flags in parameter order
+term lazyFlagsForPrimitive = λg, name. optionals.match
+    (maps.lookup name (Graph/primitives g))
+    []
+    (λprim. lists.map
+        (λp. Parameter/isLazy p)
+        (TermSignature/parameters
+          (PrimitiveDefinition/signature (Primitive/definition prim))))
+
+## True when a let-binding's value should be thunked to preserve Haskell's lazy evaluation semantics
+term letBindingIsThunkCandidate = λb.
+  let dterm := deannotateAndDetypeTerm (model.Binding/term b) in
+  let isLambda := case model.Term dterm {lambda _ = true, _ = false} in
+  let freeVars := freeVariablesInTerm (model.Binding/term b) in
+  let callsShow := lists.foldl
+      (λacc, n. or
+          acc
+          (optionals.match
+            (moduleNameOf n)
+            false
+            (λmn. equal
+                (lists.take
+                  2:int32
+                  (strings.splitOn "." (ModuleName/ mn)))
+                ["hydra", "show"])))
+      false
+      (sets.toList freeVars) in
+  and (not isLambda) callsShow
+
+## Build a documentation comment from an optional description string, or nothing if the description is missing or empty
+term mkDocComment = λmdesc. optionals.match
+    mdesc
+    none
+    (λd. ifElse
+        (equal d "")
+        none
+        (given syntax.DocumentationComment{
+          description = renderDocStringWith tsDocEntityRef d,
+          tags = []}))
+
+## Convert a Hydra module to a map from .ts file path to TypeScript source
+term moduleToTypeScript = λoverlaySubs, mod, defs, cx, g.
+  let currentNs := Module/name mod in
+  let partitioned := partitionDefinitions defs in
+  let typeDefs := first partitioned in
+  let rawTermDefs := second partitioned in
+  let termDefs := sortTermDefsTopologically
+      currentNs
+      rawTermDefs in
+  let typeImportsFromTypes := lists.foldl
+      (λacc, td. sets.union
+          acc
+          (collectImports
+            currentNs
+            (model.TypeScheme/body
+              (TypeDefinition/body td))))
+      sets.empty
+      typeDefs in
+  let typeImportsFromTerms := lists.foldl
+      (λacc, td. optionals.match
+          (TermDefinition/signature td)
+          acc
+          (λsig. sets.union
+              acc
+              (collectImports
+                currentNs
+                (model.TypeScheme/body
+                  (termSignatureToTypeScheme sig)))))
+      sets.empty
+      termDefs in
+  let typeImportsFromInner := lists.foldl
+      (λacc, td. sets.union
+          acc
+          (collectInnerTypeImports
+            currentNs
+            (TermDefinition/body td)))
+      sets.empty
+      termDefs in
+  let typeImports := sets.union
+      (sets.union
+        typeImportsFromTypes
+        typeImportsFromTerms)
+      typeImportsFromInner in
+  let termImports := lists.foldl
+      (λacc, td. sets.union
+          acc
+          (collectTermImports
+            currentNs
+            (TermDefinition/body td)))
+      sets.empty
+      termDefs in
+  let typeImportsBlock := importsToText
+      overlaySubs
+      "type"
+      currentNs
+      typeImports in
+  let termImportsBlock := importsToText
+      overlaySubs
+      "value"
+      currentNs
+      termImports in
+  let importsBlock := strings.concat2
+      typeImportsBlock
+      termImportsBlock in
+  eithers.bind
+    (eithers.mapList (encodeTypeDefinition cx g currentNs) typeDefs)
+    (λtypeItems.
+      let termItems := lists.map
+          (encodeTermDefinition cx g currentNs)
+          termDefs in
+      let allItems := lists.concat2 typeItems termItems in
+      let mModuleDoc := optionals.bind
+          (Module/metadata mod)
+          (λem. EntityMetadata/description em) in
+      let moduleDocText := optionals.match
+          mModuleDoc
+          ""
+          (λd. strings.concat2
+              (toTypeScriptComments d [])
+              "\n\n") in
+      let header := strings.concat2
+          "// Note: this is an automatically generated file. Do not edit.\n\n"
+          moduleDocText in
+      let renderItem := λdocAndItem.
+          let mdoc := first docAndItem in
+          let item := second docAndItem in
+          eithers.bind
+            (printModuleItem item)
+            (λitemText. right (optionals.match
+                mdoc
+                itemText
+                (λd. strings.concat
+                    [toTypeScriptComments d [], "\n", itemText]))) in
+      eithers.bind
+        (eithers.mapList renderItem allItems)
+        (λrenderedItems.
+          let body := strings.join "\n\n" renderedItems in
+          let filePath := moduleNameToFilePath
+              CaseConvention{
+                camel}
+              FileExtension{"ts"}
+              (Module/name mod) in
+          right (maps.singleton
+            filePath
+            (strings.concat
+              [header, importsBlock, ifElse (equal importsBlock "") "" "\n", body, ifElse (equal body "") "" "\n"]))))
+
+## Render an interface declaration
+term printInterfaceDeclaration = λdecl.
+  let name := syntax.Identifier/ (syntax.InterfaceDeclaration/name decl) in
+  let params := printTypeParameterList
+      (syntax.InterfaceDeclaration/typeParameters decl) in
+  let exts := syntax.InterfaceDeclaration/extends decl in
+  let extClause := ifElse
+      (lists.isEmpty exts)
+      ""
+      (strings.concat2
+        " extends "
+        (strings.join ", " (lists.map printTypeExpression exts))) in
+  let members := syntax.InterfaceDeclaration/members decl in
+  let renderMember := λps. strings.join
+        "\n  "
+        (formatting.lines (printPropertySignature ps)) in
+  let body := ifElse
+      (lists.isEmpty members)
+      ""
+      (strings.concat
+        ["\n  ", strings.join ";\n  " (lists.map renderMember members), ";\n"]) in
+  strings.concat ["export interface ", name, params, extClause, " {", body, "}\n"]
+
+## Render a TypeScript literal as source text
+term printLiteral = λlit. case syntax.Literal lit {
+    string sl = tsEscapeString (syntax.StringLiteral/value sl),
+    boolean b = ifElse b "true" "false",
+    null _ = "null",
+    undefined _ = "undefined",
+    _ = "null"}
+
+## Render a top-level module item
+term printModuleItem = λmi. case syntax.ModuleItem mi {
+    interface d = right (printInterfaceDeclaration d),
+    typeAlias d = right (printTypeAliasDeclaration d),
+    statement `_s` = eithers.map printExpr (moduleItemToExpr mi),
+    import `_i` = eithers.map printExpr (moduleItemToExpr mi),
+    export `_e` = eithers.map printExpr (moduleItemToExpr mi)}
+
+## Render a property signature, with an optional JSDoc comment prepended
+term printPropertySignature = λps.
+  let mcomments := syntax.PropertySignature/comments ps in
+  let line := strings.concat
+      [
+        ifElse (syntax.PropertySignature/readonly ps) "readonly " "",
+        syntax.Identifier/ (syntax.PropertySignature/name ps),
+        ifElse (syntax.PropertySignature/optional ps) "?" "",
+        ": ",
+        printTypeExpression (syntax.PropertySignature/type ps)] in
+  optionals.match
+    mcomments
+    line
+    (λdc. strings.concat
+        [toTypeScriptComments (syntax.DocumentationComment/description dc) (syntax.DocumentationComment/tags dc), "\n", line])
+
+## Render a type alias declaration
+term printTypeAliasDeclaration = λdecl.
+  let name := syntax.Identifier/ (syntax.TypeAliasDeclaration/name decl) in
+  let params := printTypeParameterList
+      (syntax.TypeAliasDeclaration/typeParameters decl) in
+  let rhs := printTypeExpression (syntax.TypeAliasDeclaration/type decl) in
+  strings.concat ["export type ", name, params, " = ", rhs, ";\n"]
+
+## Render a TypeScript type expression as source text
+term printTypeExpression = λt. case syntax.TypeExpression t {
+    identifier i = syntax.Identifier/ i,
+    literal l = printLiteral l,
+    array inner = strings.concat
+        ["ReadonlyArray<", printTypeExpression (syntax.ArrayTypeExpression/ inner), ">"],
+    tuple ts = strings.concat
+        ["readonly [", strings.join ", " (lists.map printTypeExpression ts), "]"],
+    union ts = strings.join " | " (lists.map printTypeExpression ts),
+    intersection ts = strings.join " & " (lists.map printTypeExpression ts),
+    parameterized p = strings.concat
+        [
+          printTypeExpression (syntax.ParameterizedTypeExpression/base p),
+          "<",
+          strings.join ", " (lists.map printTypeExpression (syntax.ParameterizedTypeExpression/arguments p)),
+          ">"],
+    optional inner = strings.concat [printTypeExpression inner, " | undefined"],
+    readonly inner = strings.concat2 "readonly " (printTypeExpression inner),
+    object ms = strings.concat
+        ["{ ", strings.join "; " (lists.map printPropertySignature ms), " }"],
+    function _ = "((...args: any[]) => any)",
+    any _ = "any",
+    unknown _ = "unknown",
+    void _ = "void",
+    never _ = "never",
+    _ = "unknown"}
+
+## Render one generic type parameter, with an optional extends constraint
+term printTypeParameter = λtp.
+  let name := syntax.Identifier/ (syntax.TypeParameter/name tp) in
+  let constraint := syntax.TypeParameter/constraint tp in
+  optionals.match
+    constraint
+    name
+    (λc. strings.concat [name, " extends ", printTypeExpression c])
+
+## Render a generic parameter list, or the empty string when there are no parameters
+term printTypeParameterList = λtps. ifElse
+    (lists.isEmpty tps)
+    ""
+    (strings.concat ["<", strings.join ", " (lists.map printTypeParameter tps), ">"])
+
+## Sanitize a Hydra parameter name into a valid, non-reserved TS identifier
+term sanitizeParamName = λn. formatting.sanitizeWithUnderscores typeScriptReservedWords (localNameOf n)
+
+## Reorder let-bindings so each appears after the sibling bindings it depends on, avoiding JS temporal-dead-zone errors
+term sortBindingsTopologically = λbindings.
+  let byName := maps.fromList
+      (lists.map (λb. (model.Binding/name b, b)) bindings) in
+  let adjacency := lists.map
+      (λb.
+        let bname := model.Binding/name b in
+        let bterm := model.Binding/term b in
+        let freeVars := freeVariablesInTerm bterm in
+        let deps := lists.filter
+            (λn. maps.member n byName)
+            (sets.toList freeVars) in
+        (bname, deps))
+      bindings in
+  let sccs := topologicalSortComponents adjacency in
+  optionals.givens
+    (lists.map (λn. maps.lookup n byName) (lists.concat sccs))
+
+## Reorder term definitions so each appears after the intra-module definitions it depends on
+term sortTermDefsTopologically = λcurrentNs, tdefs.
+  let byName := maps.fromList
+      (lists.map (λtd. (TermDefinition/name td, td)) tdefs) in
+  let adjacency := lists.map
+      (λtd.
+        let tname := TermDefinition/name td in
+        let tterm := TermDefinition/body td in
+        let freeVars := eagerFreeVariablesInTerm tterm in
+        let deps := lists.filter
+            (λn. maps.member n byName)
+            (sets.toList freeVars) in
+        (tname, deps))
+      tdefs in
+  let sccs := topologicalSortComponents adjacency in
+  optionals.givens
+    (lists.map (λn. maps.lookup n byName) (lists.concat sccs))
+
+## Strip leading forall quantifiers from a type, returning the innermost body
+term stripForalls = λt.
+  let dt := deannotateType t
+  in case model.Type dt {forall fa = stripForalls (model.ForallType/body fa), _ = dt}
+
+## If a term reduces, through annotations and type applications, to a variable reference, return its name
+term termHeadVariable = λt.
+  let dt := deannotateTerm t
+  in case model.Term dt {
+    variable n = given n,
+    typeApplication ta = termHeadVariable (model.TypeApplicationTerm/body ta),
+    _ = none}
+
+## The bindings-and-body core of thunkLazyLet, shared by the Term_let encoder and the lifted-binding path in functionDeclarationFromTerm
+term thunkLazyBindings = λbindings, body.
+  let candidates := lists.filter (λb. letBindingIsThunkCandidate b) bindings
+  in ifElse
+    (lists.isEmpty candidates)
+    (bindings, body)
+    (let targets := sets.fromList (lists.map model.Binding/name candidates) in
+    let wrapCandidate := λb. ifElse
+          (letBindingIsThunkCandidate b)
+          model.Binding{
+            name = model.Binding/name b,
+            term = model.Term{
+              lambda = model.Lambda{
+                parameter = model.Name{"_"},
+                body = forceLazyRefs
+                    targets
+                    (model.Binding/term b)}},
+            typeScheme = model.Binding/typeScheme b}
+          model.Binding{
+            name = model.Binding/name b,
+            term = forceLazyRefs
+                targets
+                (model.Binding/term b),
+            typeScheme = model.Binding/typeScheme b} in
+    (lists.map wrapCandidate bindings, forceLazyRefs targets body))
+
+## Thunk every let-binding for which letBindingIsThunkCandidate holds, and rewrite forced references to it accordingly
+term thunkLazyLet = λlt.
+  let result := thunkLazyBindings (model.Let/bindings lt) (model.Let/body lt)
+  in model.Let{bindings = first result, body = second result}
+
+## An array expression: [e1, e2, ...]
+term tsArray = λelems. syntax.Expression{array = lists.map (λe. syntax.ArrayElement{expression = e}) elems}
+
+## An untyped arrow function with an expression body
+term tsArrow = λparams, body. syntax.Expression{
+    arrow = syntax.ArrowFunctionExpression{
+      params = lists.map
+          (λp. syntax.Pattern{
+              identifier = tsIdent p})
+          params,
+      body = syntax.ArrowFunctionBody{
+        expression = body},
+      async = false}}
+
+## A typed arrow function with typed parameter patterns
+term tsArrowTyped = λpatterns, body. syntax.Expression{
+    arrow = syntax.ArrowFunctionExpression{
+      params = patterns,
+      body = syntax.ArrowFunctionBody{
+        expression = body},
+      async = false}}
+
+## Wrap an expression in a TypeScript 'as any' cast
+term tsAsAny = λe. syntax.Expression{
+    asExpression = syntax.AsExpression{
+      expression = e,
+      type = syntax.TypeExpression{any}}}
+
+## A call expression, parenthesizing the callee when it's an arrow function or other ambiguous call target
+term tsCall = λcallee, args. syntax.Expression{
+    call = syntax.CallExpression{
+      callee = callee,
+      arguments = args,
+      optional = false}}
+
+## A conditional (ternary) expression
+term tsCond = λtest, cons, alt. syntax.Expression{
+    conditional = syntax.ConditionalExpression{
+      test = test,
+      consequent = cons,
+      alternate = alt}}
+
+## A const variable-declaration statement
+term tsConstDeclStatement = λname, expr.
+  let declarator := syntax.VariableDeclarator{
+    id = syntax.Pattern{
+      identifier = tsIdent name},
+    init = given expr} in
+  let varDecl := syntax.VariableDeclaration{
+    kind = syntax.VariableKind{const},
+    declarations = [declarator]} in
+  syntax.Statement{variableDeclaration = varDecl}
+
+## Render a {@type hydra.core.packaging.EntityReference} as TSDoc link syntax
+term tsDocEntityRef =
+  cases(EntityReference){
+    definition d = strings.concat2
+        "{@link "
+        (strings.concat2
+          (case DefinitionReference d {
+            primitive n = localNameOf n,
+            term n = localNameOf n,
+            type n = localNameOf n})
+          "}"),
+    module m = ModuleName/ m,
+    package p = PackageName/ p,
+    termExpr s = strings.concat2 "`" (strings.concat2 s "`"),
+    typeExpr s = strings.concat2 "`" (strings.concat2 s "`")}
+
+## Identity getter for analyzeFunctionTerm when the environment is a Graph
+term tsEnvGetGraph = λg. g
+
+## Setter for analyzeFunctionTerm when the environment is a Graph
+term tsEnvSetGraph = λnewG, `_old`. newG
+
+## Escape a Hydra string for embedding as a double-quoted TypeScript string literal
+term tsEscapeString = λs.
+  let escapeChar := λc. ifElse
+        (equal c 34:int32)
+        "\\\""
+        (ifElse
+          (equal c 92:int32)
+          "\\\\"
+          (ifElse
+            (equal c 10:int32)
+            "\\n"
+            (ifElse
+              (equal c 13:int32)
+              "\\r"
+              (ifElse
+                (equal c 9:int32)
+                "\\t"
+                (ifElse
+                  (equal c 8:int32)
+                  "\\b"
+                  (ifElse (equal c 12:int32) "\\f" (strings.fromList (lists.singleton c))))))))
+  in strings.concat ["\"", strings.concat (lists.map escapeChar (strings.toList s)), "\""]
+
+## A bare identifier expression
+term tsExprIdent = λs. syntax.Expression{identifier = tsIdent s}
+
+## A string-literal expression
+term tsExprStr = λs. syntax.Expression{
+    literal = syntax.Literal{
+      string = syntax.StringLiteral{
+        value = s,
+        singleQuote = false}}}
+
+## Wrap a string into a TypeScript identifier
+term tsIdent = λs. wrap(syntax.Identifier){s}
+
+## A member-access expression: obj.prop
+term tsMember = λobj, prop. syntax.Expression{
+    member = syntax.MemberExpression{
+      object = obj,
+      property = tsExprIdent prop,
+      computed = false,
+      optional = false}}
+
+## A bare named type reference
+term tsNamedType = λn. syntax.TypeExpression{identifier = tsIdent n}
+
+## A new-expression: new C(args)
+term tsNew = λcallee, args. syntax.Expression{
+    new = syntax.CallExpression{
+      callee = callee,
+      arguments = args,
+      optional = false}}
+
+## An object literal with identifier-style keys
+term tsObject = λprops. syntax.Expression{
+    object = lists.map
+        (λkv.
+          let k := first kv in
+          let v := second kv in
+          syntax.Property{
+            key = tsExprIdent k,
+            value = v,
+            kind = syntax.PropertyKind{init},
+            computed = false,
+            shorthand = false})
+        props}
+
+## A generic type parameter with no constraint
+term tsParam = λn. syntax.TypeParameter{name = tsIdent n}
+
+## A parameterized type with one type argument
+term tsParamApp1 = λn, arg. syntax.TypeExpression{
+    parameterized = syntax.ParameterizedTypeExpression{
+      base = tsNamedType n,
+      arguments = [arg]}}
+
+## A parameterized type with two type arguments
+term tsParamApp2 = λn, a, b. syntax.TypeExpression{
+    parameterized = syntax.ParameterizedTypeExpression{
+      base = tsNamedType n,
+      arguments = [a, b]}}
+
+## Wrap an expression in parentheses when its serialized form needs grouping
+term tsParen = λe. syntax.Expression{parenthesized = e}
+
+## A readonly property signature, with the name sanitized for TS reserved words
+term tsPropSig = λname, `optional`, typ. tsPropSigWithDoc name `optional` typ none
+
+## A readonly property signature with an optional JSDoc comment above the property line
+term tsPropSigWithDoc = λname, `optional`, typ, mcomments.
+  let safe := formatting.sanitizeWithUnderscores
+      typeScriptReservedWords
+      name
+  in syntax.PropertySignature{
+    name = tsIdent safe,
+    type = typ,
+    optional = `optional`,
+    readonly = true,
+    comments = mcomments}
+
+## A ReadonlyMap type with the given key and value types
+term tsReadonlyMap = λk, v. tsParamApp2 "ReadonlyMap" k v
+
+## A ReadonlySet type with the given element type
+term tsReadonlySet = λt. tsParamApp1 "ReadonlySet" t
+
+## A tuple type
+term tsTuple = λts. syntax.TypeExpression{tuple = ts}
+
+## A typed-identifier pattern for a function parameter with a known domain type
+term tsTypedIdent = λname, typ. syntax.Pattern{
+    typed = syntax.TypedPattern{
+      pattern = syntax.Pattern{
+        identifier = tsIdent name},
+      type = typ}}
+
+## The undefined value as an expression
+term tsUndefined = tsExprIdent "undefined"

@@ -1,0 +1,123 @@
+# hydra-syntax: 2
+## AST operators for TypeScript with precedence and associativity
+module hydra.typescript.operators
+
+import hydra.core.ast
+import hydra.core.serialization
+
+## Addition operator (+)
+term addOp = op "+" 14:int32 Associativity{`left`}
+
+## Function application (whitespace)
+term appOp =
+  Op{
+    symbol = Symbol{""},
+    padding = Padding{left = Ws{`none`}, right = Ws{`none`}},
+    precedence = Precedence{20:int32},
+    associativity = Associativity{`left`}}
+
+## Arrow function operator (=>)
+term arrowOp = op "=>" 2:int32 Associativity{`right`}
+
+## Assignment operator (=)
+term assignOp = op "=" 2:int32 Associativity{`right`}
+
+## Bitwise AND operator (&)
+term bitwiseAndOp = op "&" 10:int32 Associativity{`left`}
+
+## Bitwise OR operator (|)
+term bitwiseOrOp = op "|" 8:int32 Associativity{`left`}
+
+## Bitwise XOR operator (^)
+term bitwiseXorOp = op "^" 9:int32 Associativity{`left`}
+
+## Type annotation colon (:)
+term colonOp = op ":" 0:int32 Associativity{`none`}
+
+## Comma operator (,)
+term commaOp = op "," 1:int32 Associativity{`left`}
+
+## Definition operator (= in const x = ...)
+term defineOp = op "=" 0:int32 Associativity{`none`}
+
+## Division operator (/)
+term divideOp = op "/" 15:int32 Associativity{`left`}
+
+## Equality operator (==)
+term equalOp = op "==" 11:int32 Associativity{`left`}
+
+## Exponentiation operator (**)
+term exponentiateOp = op "**" 16:int32 Associativity{`right`}
+
+## Greater than operator (>)
+term greaterThanOp = op ">" 12:int32 Associativity{`left`}
+
+## Greater than or equal operator (>=)
+term greaterThanOrEqualOp = op ">=" 12:int32 Associativity{`left`}
+
+## In operator (in)
+term inOp = op "in" 12:int32 Associativity{`left`}
+
+## Instance of operator (instanceof)
+term instanceOfOp = op "instanceof" 12:int32 Associativity{`left`}
+
+## Left shift operator (<<)
+term leftShiftOp = op "<<" 13:int32 Associativity{`left`}
+
+## Less than operator (<)
+term lessThanOp = op "<" 12:int32 Associativity{`left`}
+
+## Less than or equal operator (<=)
+term lessThanOrEqualOp = op "<=" 12:int32 Associativity{`left`}
+
+## Logical AND operator (&&)
+term logicalAndOp = op "&&" 6:int32 Associativity{`left`}
+
+## Logical OR operator (||)
+term logicalOrOp = op "||" 5:int32 Associativity{`left`}
+
+## Member access operator (.)
+term memberOp =
+  Op{
+    symbol = Symbol{"."},
+    padding = Padding{left = Ws{`none`}, right = Ws{`none`}},
+    precedence = Precedence{20:int32},
+    associativity = Associativity{`left`}}
+
+## Modulo operator (%)
+term moduloOp = op "%" 15:int32 Associativity{`left`}
+
+## Multiplication operator (*)
+term multiplyOp = op "*" 15:int32 Associativity{`left`}
+
+## Inequality operator (!=)
+term notEqualOp = op "!=" 11:int32 Associativity{`left`}
+
+## Nullish coalescing operator (??)
+term nullishCoalescingOp = op "??" 4:int32 Associativity{`left`}
+
+## Optional chaining operator (?.)
+term optionalChainOp =
+  Op{
+    symbol = Symbol{"?."},
+    padding = Padding{left = Ws{`none`}, right = Ws{`none`}},
+    precedence = Precedence{20:int32},
+    associativity = Associativity{`left`}}
+
+## Right shift operator (>>)
+term rightShiftOp = op ">>" 13:int32 Associativity{`left`}
+
+## Strict equality operator (===)
+term strictEqualOp = op "===" 11:int32 Associativity{`left`}
+
+## Strict inequality operator (!==)
+term strictNotEqualOp = op "!==" 11:int32 Associativity{`left`}
+
+## Subtraction operator (-)
+term subtractOp = op "-" 14:int32 Associativity{`left`}
+
+## Ternary operator (?:) - represents the ? part
+term ternaryOp = op "?" 3:int32 Associativity{`right`}
+
+## Unsigned right shift operator (>>>)
+term unsignedRightShiftOp = op ">>>" 13:int32 Associativity{`left`}

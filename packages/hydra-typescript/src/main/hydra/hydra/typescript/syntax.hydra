@@ -1,0 +1,1036 @@
+# hydra-syntax: 2
+## A TypeScript 5.x syntax model for Hydra code generation
+module hydra.typescript.syntax
+
+## An element in an array expression
+type ArrayElement = union{
+
+  ## A regular expression element
+  expression: Expression,
+
+  ## A spread element ...x
+  spread: SpreadElement,
+
+  ## An empty slot (elision)
+  hole: unit}
+
+## An array expression [a, b, c]
+type ArrayExpression = list ArrayElement
+
+## An array destructuring pattern [a, b, c]
+type ArrayPattern = list (optional Pattern)
+
+## An array type (T[])
+type ArrayTypeExpression = wrap TypeExpression
+
+## The body of an arrow function (expression or block)
+type ArrowFunctionBody = union{
+  expression: Expression,
+  block: BlockStatement}
+
+## An arrow function expression
+type ArrowFunctionExpression = record{
+
+  ## Function parameters
+  params: list Pattern,
+
+  ## Function body (expression or block)
+  body: ArrowFunctionBody,
+
+  ## Whether the function is async
+  async: boolean}
+
+## A TypeScript `<expression> as <type>` cast
+type AsExpression = record{
+
+  ## The expression being cast
+  expression: Expression,
+
+  ## The target type
+  type: TypeExpression}
+
+## An assignment expression
+type AssignmentExpression = record{
+  operator: AssignmentOperator,
+  left: Pattern,
+  right: Expression}
+
+## An assignment operator
+type AssignmentOperator = union{
+
+  ## =
+  assign: unit,
+
+  ## +=
+  addAssign: unit,
+
+  ## -=
+  subtractAssign: unit,
+
+  ## *=
+  multiplyAssign: unit,
+
+  ## /=
+  divideAssign: unit,
+
+  ## %=
+  moduloAssign: unit,
+
+  ## **=
+  exponentiateAssign: unit,
+
+  ## <<=
+  leftShiftAssign: unit,
+
+  ## >>=
+  rightShiftAssign: unit,
+
+  ## >>>=
+  unsignedRightShiftAssign: unit,
+
+  ## &=
+  bitwiseAndAssign: unit,
+
+  ## |=
+  bitwiseOrAssign: unit,
+
+  ## ^=
+  bitwiseXorAssign: unit,
+
+  ## &&=
+  andAssign: unit,
+
+  ## ||=
+  orAssign: unit,
+
+  ## ??=
+  nullishAssign: unit}
+
+## A pattern with default value (param = default)
+type AssignmentPattern = record{
+  left: Pattern,
+  right: Expression}
+
+## A binary operation expression
+type BinaryExpression = record{
+  operator: BinaryOperator,
+  left: Expression,
+  right: Expression}
+
+## A binary operator
+type BinaryOperator = union{
+
+  ## +
+  add: unit,
+
+  ## -
+  subtract: unit,
+
+  ## *
+  multiply: unit,
+
+  ## /
+  divide: unit,
+
+  ## %
+  modulo: unit,
+
+  ## **
+  exponentiate: unit,
+
+  ## ==
+  equal: unit,
+
+  ## !=
+  notEqual: unit,
+
+  ## ===
+  strictEqual: unit,
+
+  ## !==
+  strictNotEqual: unit,
+
+  ## <
+  lessThan: unit,
+
+  ## <=
+  lessThanOrEqual: unit,
+
+  ## >
+  greaterThan: unit,
+
+  ## >=
+  greaterThanOrEqual: unit,
+
+  ## &&
+  and: unit,
+
+  ## ||
+  or: unit,
+
+  ## ??
+  nullishCoalescing: unit,
+
+  ## &
+  bitwiseAnd: unit,
+
+  ## |
+  bitwiseOr: unit,
+
+  ## ^
+  bitwiseXor: unit,
+
+  ## <<
+  leftShift: unit,
+
+  ## >>
+  rightShift: unit,
+
+  ## >>>
+  unsignedRightShift: unit,
+
+  ## in
+  in: unit,
+
+  ## instanceof
+  instanceof: unit}
+
+## A block statement { ... }
+type BlockStatement = list Statement
+
+## A break statement
+type BreakStatement = optional Identifier
+
+## A function call expression
+type CallExpression = record{
+
+  ## The function being called
+  callee: Expression,
+
+  ## The arguments
+  arguments: list Expression,
+
+  ## Whether using optional chaining (?.)
+  optional: boolean}
+
+## A catch clause
+type CatchClause = record{
+
+  ## The catch parameter (can be omitted in ES2019+)
+  param: optional Pattern,
+
+  body: BlockStatement}
+
+## A class body
+type ClassBody = list MethodDefinition
+
+## A class declaration
+type ClassDeclaration = record{
+
+  ## Class name
+  id: Identifier,
+
+  ## Optional superclass
+  superClass: optional Expression,
+
+  ## Class body
+  body: ClassBody}
+
+## A class declaration with optional JSDoc
+type ClassDeclarationWithComments = record{
+
+  ## The class declaration
+  body: ClassDeclaration,
+
+  ## Optional JSDoc comment
+  comments: optional DocumentationComment}
+
+## A TypeScript comment
+type Comment = union{
+
+  ## A single-line comment (// ...)
+  line: string,
+
+  ## A block comment, delimited by slash-star and star-slash
+  block: string,
+
+  ## A documentation comment, delimited by slash-double-star and star-slash (JSDoc)
+  documentation: DocumentationComment}
+
+## A conditional (ternary) expression: test ? consequent : alternate
+type ConditionalExpression = record{
+  test: Expression,
+  consequent: Expression,
+  alternate: Expression}
+
+## A continue statement
+type ContinueStatement = optional Identifier
+
+## A do-while statement
+type DoWhileStatement = record{
+  body: Statement,
+  test: Expression}
+
+## A documentation comment (JSDoc) with structured tags
+type DocumentationComment = record{
+
+  ## The main description
+  description: string,
+
+  ## Documentation tags (@param, @returns, etc.)
+  tags: list DocumentationTag}
+
+## A documentation tag (@param, @returns, @type, etc.)
+type DocumentationTag = record{
+
+  ## Tag name (param, returns, type, etc.)
+  name: string,
+
+  ## Optional type expression
+  type: optional TypeExpression,
+
+  ## Optional parameter name (for @param)
+  paramName: optional Identifier,
+
+  ## Tag description
+  description: string}
+
+## Export all declaration (export * from ...)
+type ExportAllDeclaration = record{
+  exported: optional Identifier,
+  source: StringLiteral}
+
+## An export declaration
+type ExportDeclaration = union{
+
+  ## Named exports (export {x, y as z})
+  named: NamedExport,
+
+  ## Default export (export default ...)
+  default: Expression,
+
+  ## Export a declaration (export const x = ...)
+  declaration: Statement,
+
+  ## Export all (export * from ...)
+  all: ExportAllDeclaration}
+
+## An export specifier (x as y)
+type ExportSpecifier = record{
+  local: Identifier,
+  exported: Identifier}
+
+## A TypeScript expression
+type Expression = union{
+
+  ## A simple identifier
+  identifier: Identifier,
+
+  ## A literal value
+  literal: Literal,
+
+  ## An array expression [a, b, c]
+  array: ArrayExpression,
+
+  ## An object expression {a: 1, b: 2}
+  object: ObjectExpression,
+
+  ## A function expression
+  function: FunctionExpression,
+
+  ## An arrow function expression
+  arrow: ArrowFunctionExpression,
+
+  ## A function call expression
+  call: CallExpression,
+
+  ## A member access expression (obj.prop or obj[prop])
+  member: MemberExpression,
+
+  ## A conditional (ternary) expression
+  conditional: ConditionalExpression,
+
+  ## A binary operation expression
+  binary: BinaryExpression,
+
+  ## A unary operation expression
+  unary: UnaryExpression,
+
+  ## An assignment expression
+  assignment: AssignmentExpression,
+
+  ## A sequence expression (a, b, c)
+  sequence: list Expression,
+
+  ## The 'this' keyword
+  this: unit,
+
+  ## A 'new' expression
+  new: CallExpression,
+
+  ## A yield expression
+  yield: optional Expression,
+
+  ## An await expression
+  await: Expression,
+
+  ## A spread expression (...x)
+  spread: SpreadElement,
+
+  ## A parenthesized expression
+  parenthesized: Expression,
+
+  ## A TypeScript type assertion `<expr> as <type>`
+  asExpression: AsExpression}
+
+## Left-hand side of a for-in or for-of statement
+type ForInLeft = union{
+  variable: VariableDeclaration,
+  pattern: Pattern}
+
+## A for-in statement
+type ForInStatement = record{
+  left: ForInLeft,
+  right: Expression,
+  body: Statement}
+
+## Initialization clause of a for statement
+type ForInit = union{
+  variable: VariableDeclaration,
+  expression: Expression}
+
+## A for-of statement
+type ForOfStatement = record{
+
+  ## Whether this is a for-await-of
+  await: boolean,
+
+  left: ForInLeft,
+
+  right: Expression,
+
+  body: Statement}
+
+## A for statement
+type ForStatement = record{
+
+  ## Initialization
+  init: optional ForInit,
+
+  ## Test condition
+  test: optional Expression,
+
+  ## Update expression
+  update: optional Expression,
+
+  body: Statement}
+
+## A function declaration
+type FunctionDeclaration = record{
+
+  ## Function name
+  id: Identifier,
+
+  ## Function parameters
+  params: list Pattern,
+
+  ## Return type annotation, if any; printed as `any` when absent
+  returnType: optional TypeExpression,
+
+  ## Function body
+  body: BlockStatement,
+
+  ## Whether the function is async
+  async: boolean,
+
+  ## Whether the function is a generator
+  generator: boolean}
+
+## A function declaration with optional JSDoc
+type FunctionDeclarationWithComments = record{
+
+  ## The function declaration
+  body: FunctionDeclaration,
+
+  ## Optional JSDoc comment
+  comments: optional DocumentationComment}
+
+## A function expression
+type FunctionExpression = record{
+
+  ## Optional function name
+  id: optional Identifier,
+
+  ## Function parameters
+  params: list Pattern,
+
+  ## Function body
+  body: BlockStatement,
+
+  ## Whether the function is async
+  async: boolean,
+
+  ## Whether the function is a generator
+  generator: boolean}
+
+## A function type expression
+type FunctionTypeExpression = record{
+
+  ## Type parameters (generics)
+  typeParameters: list TypeParameter,
+
+  ## Parameter types
+  parameters: list TypeExpression,
+
+  ## Return type
+  returnType: TypeExpression}
+
+## A TypeScript identifier (variable, function, class name, etc.)
+type Identifier = wrap string
+
+## An if statement
+type IfStatement = record{
+  test: Expression,
+  consequent: Statement,
+  alternate: optional Statement}
+
+## An import clause (named, default, or namespace import)
+type ImportClause = union{
+  named: ImportSpecifier,
+  default: ImportDefaultSpecifier,
+  namespace: ImportNamespaceSpecifier}
+
+## An import declaration
+type ImportDeclaration = record{
+
+  ## What to import
+  specifiers: list ImportClause,
+
+  ## The module to import from
+  source: StringLiteral}
+
+## A default import specifier (import x from ...)
+type ImportDefaultSpecifier = wrap Identifier
+
+## A namespace import specifier (import * as x from ...)
+type ImportNamespaceSpecifier = wrap Identifier
+
+## A named import specifier (import {x as y} from ...)
+type ImportSpecifier = record{
+  imported: Identifier,
+  local: Identifier}
+
+## A TypeScript interface declaration (interface Foo<T> extends Bar { ... })
+type InterfaceDeclaration = record{
+
+  ## Interface name
+  name: Identifier,
+
+  ## Generic parameters
+  typeParameters: list TypeParameter,
+
+  ## Interfaces this one extends
+  extends: list TypeExpression,
+
+  ## Property signatures (the interface body)
+  members: list PropertySignature}
+
+## An intersection type (A & B & C)
+type IntersectionTypeExpression = list TypeExpression
+
+## A labeled statement
+type LabeledStatement = record{
+  label: Identifier,
+  body: Statement}
+
+## A literal value
+type Literal = union{
+
+  ## A string literal
+  string: StringLiteral,
+
+  ## A numeric literal
+  number: NumericLiteral,
+
+  ## A boolean literal (true or false)
+  boolean: boolean,
+
+  ## The null literal
+  null: unit,
+
+  ## The undefined literal
+  undefined: unit,
+
+  ## A BigInt literal (e.g., 123n)
+  bigInt: bigint,
+
+  ## A template literal
+  template: TemplateLiteral}
+
+## A member access expression
+type MemberExpression = record{
+
+  ## The object
+  object: Expression,
+
+  ## The property
+  property: Expression,
+
+  ## Whether using bracket notation (obj[prop])
+  computed: boolean,
+
+  ## Whether using optional chaining (?.)
+  optional: boolean}
+
+## A method definition in a class
+type MethodDefinition = record{
+
+  ## Method name
+  key: Expression,
+
+  ## Method function
+  value: FunctionExpression,
+
+  ## Method kind
+  kind: MethodKind,
+
+  ## Whether the key is computed
+  computed: boolean,
+
+  ## Whether the method is static
+  static: boolean}
+
+## The kind of a class method
+type MethodKind = union{
+  constructor: unit,
+  method: unit,
+  get: unit,
+  set: unit}
+
+## A top-level item in a module
+type ModuleItem = union{
+
+  statement: Statement,
+
+  import: ImportDeclaration,
+
+  export: ExportDeclaration,
+
+  ## A top-level interface declaration
+  interface: InterfaceDeclaration,
+
+  ## A top-level type alias declaration
+  typeAlias: TypeAliasDeclaration}
+
+## A module item with optional documentation
+type ModuleItemWithComments = record{
+
+  ## The module item
+  body: ModuleItem,
+
+  ## Optional documentation comment
+  comments: optional DocumentationComment}
+
+## Named exports (export {x, y as z})
+type NamedExport = record{
+  specifiers: list ExportSpecifier,
+  source: optional StringLiteral}
+
+## A numeric literal (integer or floating-point)
+type NumericLiteral = union{
+
+  ## An integer literal
+  integer: int64,
+
+  ## A floating-point literal
+  float: float64}
+
+## An object expression {a: 1, b: 2}
+type ObjectExpression = list Property
+
+## An object destructuring pattern {a, b: c}
+type ObjectPattern = record{
+
+  ## The property patterns
+  properties: list ObjectPatternProperty}
+
+## A property in an object pattern
+type ObjectPatternProperty = union{
+  property: Property,
+  rest: RestElement}
+
+## An object type with property signatures
+type ObjectTypeExpression = list PropertySignature
+
+## A parameterized type (e.g., Array<T>, Map<K, V>)
+type ParameterizedTypeExpression = record{
+  base: TypeExpression,
+  arguments: list TypeExpression}
+
+## A binding pattern (for destructuring)
+type Pattern = union{
+
+  ## A simple identifier binding
+  identifier: Identifier,
+
+  ## An object destructuring pattern
+  object: ObjectPattern,
+
+  ## An array destructuring pattern
+  array: ArrayPattern,
+
+  ## A pattern with default value
+  assignment: AssignmentPattern,
+
+  ## A rest element (...x)
+  rest: RestElement,
+
+  ## A pattern with a TypeScript type annotation (`x: T`)
+  typed: TypedPattern}
+
+## A TypeScript program (module)
+type Program = record{
+
+  ## The module items
+  body: list ModuleItem,
+
+  ## Whether this is a module or script
+  sourceType: SourceType}
+
+## A property in an object expression
+type Property = record{
+
+  ## Property key (identifier, literal, or computed)
+  key: Expression,
+
+  ## Property value
+  value: Expression,
+
+  ## Property kind (init, get, set)
+  kind: PropertyKind,
+
+  ## Whether the key is computed [expr]
+  computed: boolean,
+
+  ## Whether using shorthand syntax {x} for {x: x}
+  shorthand: boolean}
+
+## The kind of an object property
+type PropertyKind = union{
+
+  ## A normal property initialization
+  init: unit,
+
+  ## A getter
+  get: unit,
+
+  ## A setter
+  set: unit}
+
+## A property signature in an object type
+type PropertySignature = record{
+
+  ## Property name
+  name: Identifier,
+
+  ## Property type
+  type: TypeExpression,
+
+  ## Whether the property is optional
+  optional: boolean,
+
+  ## Whether the property is readonly
+  readonly: boolean,
+
+  ## Optional JSDoc documentation comment to emit above this property
+  comments: optional DocumentationComment}
+
+## A qualified name like 'module.submodule.name'
+type QualifiedName = list Identifier
+
+## A rest element pattern (...x)
+type RestElement = wrap Pattern
+
+## A return statement
+type ReturnStatement = optional Expression
+
+## Whether the program is a module or script
+type SourceType = union{
+  module: unit,
+  script: unit}
+
+## A spread element (...x)
+type SpreadElement = wrap Expression
+
+## A TypeScript statement
+type Statement = union{
+
+  ## An expression statement
+  expression: Expression,
+
+  ## A block statement
+  block: BlockStatement,
+
+  ## An empty statement (;)
+  empty: unit,
+
+  ## A debugger statement
+  debugger: unit,
+
+  ## A return statement
+  return: ReturnStatement,
+
+  ## A break statement
+  break: BreakStatement,
+
+  ## A continue statement
+  continue: ContinueStatement,
+
+  ## An if statement
+  if: IfStatement,
+
+  ## A switch statement
+  switch: SwitchStatement,
+
+  ## A throw statement
+  throw: ThrowStatement,
+
+  ## A try statement
+  try: TryStatement,
+
+  ## A while statement
+  while: WhileStatement,
+
+  ## A do-while statement
+  doWhile: DoWhileStatement,
+
+  ## A for statement
+  for: ForStatement,
+
+  ## A for-in statement
+  forIn: ForInStatement,
+
+  ## A for-of statement
+  forOf: ForOfStatement,
+
+  ## A variable declaration
+  variableDeclaration: VariableDeclaration,
+
+  ## A function declaration
+  functionDeclaration: FunctionDeclaration,
+
+  ## A class declaration
+  classDeclaration: ClassDeclaration,
+
+  ## A labeled statement
+  labeled: LabeledStatement}
+
+## A statement with optional documentation
+type StatementWithComments = record{
+
+  ## The statement
+  body: Statement,
+
+  ## Optional documentation comment
+  comments: optional DocumentationComment}
+
+## A string literal with quote style
+type StringLiteral = record{
+
+  ## The string value
+  value: string,
+
+  ## Whether to use single quotes (true) or double quotes (false)
+  singleQuote: boolean}
+
+## A case clause in a switch statement
+type SwitchCase = record{
+
+  ## The test expression (Nothing for default)
+  test: optional Expression,
+
+  ## The statements to execute
+  consequent: list Statement}
+
+## A switch statement
+type SwitchStatement = record{
+  discriminant: Expression,
+  cases: list SwitchCase}
+
+## A static part of a template literal
+type TemplateElement = record{
+
+  ## The raw string value
+  value: string,
+
+  ## Whether this is the last element
+  tail: boolean}
+
+## A template literal (backtick string with interpolations)
+type TemplateLiteral = record{
+
+  ## The static string parts
+  quasis: list TemplateElement,
+
+  ## The interpolated expressions
+  expressions: list Expression}
+
+## A throw statement
+type ThrowStatement = wrap Expression
+
+## A try statement
+type TryStatement = record{
+  block: BlockStatement,
+  handler: optional CatchClause,
+  finalizer: optional BlockStatement}
+
+## A tuple type ([A, B] or readonly [A, B])
+type TupleTypeExpression = list TypeExpression
+
+## A TypeScript type alias declaration (type Foo<T> = ...)
+type TypeAliasDeclaration = record{
+
+  ## Alias name
+  name: Identifier,
+
+  ## Generic parameters
+  typeParameters: list TypeParameter,
+
+  ## The right-hand-side type
+  type: TypeExpression}
+
+## A type annotation (for JSDoc comments or TypeScript)
+type TypeAnnotation = wrap TypeExpression
+
+## A type expression
+type TypeExpression = union{
+
+  ## A named type (e.g., 'string', 'number', 'MyClass')
+  identifier: Identifier,
+
+  ## A literal type (e.g., 'hello', 42)
+  literal: Literal,
+
+  ## An array type
+  array: ArrayTypeExpression,
+
+  ## A function type
+  function: FunctionTypeExpression,
+
+  ## An object type
+  object: ObjectTypeExpression,
+
+  ## A tuple type (readonly [A, B, C])
+  tuple: TupleTypeExpression,
+
+  ## A union type (A | B)
+  union: UnionTypeExpression,
+
+  ## An intersection type (A & B)
+  intersection: IntersectionTypeExpression,
+
+  ## A parameterized type (e.g., Array<T>, Map<K, V>)
+  parameterized: ParameterizedTypeExpression,
+
+  ## An optional type (T | undefined or T?)
+  optional: TypeExpression,
+
+  ## A readonly modifier (readonly T[], readonly [A, B])
+  readonly: TypeExpression,
+
+  ## The 'any' type
+  any: unit,
+
+  ## The 'unknown' type
+  unknown: unit,
+
+  ## The 'void' type
+  void: unit,
+
+  ## The 'never' type
+  never: unit}
+
+## A type parameter (generic)
+type TypeParameter = record{
+
+  ## Parameter name
+  name: Identifier,
+
+  ## Optional constraint (extends clause)
+  constraint: optional TypeExpression,
+
+  ## Optional default type
+  default: optional TypeExpression}
+
+## A pattern with a TypeScript type annotation (`x: T`)
+type TypedPattern = record{
+
+  ## The underlying binding pattern
+  pattern: Pattern,
+
+  ## The TypeScript type annotation
+  type: TypeExpression}
+
+## A unary operation expression
+type UnaryExpression = record{
+
+  operator: UnaryOperator,
+
+  argument: Expression,
+
+  ## Whether the operator is prefix (true) or postfix (false)
+  prefix: boolean}
+
+## A unary operator
+type UnaryOperator = union{
+
+  ## -
+  negate: unit,
+
+  ## +
+  plus: unit,
+
+  ## !
+  not: unit,
+
+  ## ~
+  bitwiseNot: unit,
+
+  ## typeof
+  typeof: unit,
+
+  ## void
+  void: unit,
+
+  ## delete
+  delete: unit,
+
+  ## ++
+  increment: unit,
+
+  ## --
+  decrement: unit}
+
+## A union type (A | B | C)
+type UnionTypeExpression = list TypeExpression
+
+## A variable declaration (var, let, const)
+type VariableDeclaration = record{
+  kind: VariableKind,
+  declarations: list VariableDeclarator}
+
+## A variable declarator (id = init)
+type VariableDeclarator = record{
+  id: Pattern,
+  init: optional Expression}
+
+## The kind of variable declaration
+type VariableKind = union{
+  var: unit,
+  let: unit,
+  const: unit}
+
+## A while statement
+type WhileStatement = record{
+  test: Expression,
+  body: Statement}
