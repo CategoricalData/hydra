@@ -5,9 +5,7 @@
     {"module": "hydra.typescript.syntax"},
     {"module": "hydra.core.typed"},
     {"module": "hydra.typescript.encode.syntax"},
-    {"module": "hydra.typescript.decode.syntax"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.typescript.decode.syntax"}],
   "definitions": [
     {
       "term": {
