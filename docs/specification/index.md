@@ -35,10 +35,12 @@ This specification defines:
 - the encodings of terms and types into graph models (property graphs, RDF and SHACL);
 - validation: the well-formedness constraints on terms, types, modules, and packages;
 - the standard primitive library (`hydra.core.lib.*`);
-- the JSON interchange format.
+- the JSON interchange format;
+- the build of a Hydra-based project: its packages and modules, `dist/json`, freshness, and code generation
+  (the [build specification](build/index.md), with its own conformance class).
 
-It does not define: the host-language authoring DSLs, the build and code-generation
-system, or the internal architecture of any implementation.
+It does not define: the host-language authoring DSLs, the specifics of how Hydra itself is built
+(bootstrapping, the cross-host matrix, CI, migration shims), or the internal architecture of any implementation.
 This specification is also the formal treatment of the underlying calculus, LambdaGraph;
 the type-inference rules are in the [type system](type-system.md) chapter.
 For the conceptual account see the wiki's [Concepts](https://github.com/CategoricalData/hydra/wiki/Concepts) page;
@@ -224,6 +226,12 @@ Part IV — Interchange:
 - [Encodings](encodings.md) — the conformance law common to the graph encodings, and an index of them *(outline)*
 - [Property-graph encodings](pg/index.md) — the chapter overview: [subterm graph](pg/subterm-graph.md) (terms),
   [subtype graph](pg/subtype-graph.md) (types), and [annotated records](pg/annotated-records.md)
+
+Part V — The build:
+
+- [The build specification](build/index.md) — scope and conformance of building a Hydra-based project, and host neutrality *(Draft; parts provisional)*
+- [Packages](build/packages.md) · [Modules](build/modules.md) · [Distribution layout](build/distribution.md) ·
+  [Freshness](build/freshness.md) · [Code generation](build/generation.md)
 
 Planned (deferred beyond the current release): effects · graphs and modules ·
 a normative RDF/SHACL encoding · appendices (conformance-suite format).

@@ -5,9 +5,9 @@
 This document specifies Hydra's JSON encoding for terms and types.
 It covers the rules of the JSON coder itself, independent of the shape of the `Module` type
 or any other particular kernel type being encoded.
-It also specifies the three JSON **sidecar and metadata files** that travel alongside the
-encoded modules — `manifest.json`, `package.json`, and `digest.json` — in
-[Sidecar and metadata files](#sidecar-and-metadata-files).
+The three JSON **sidecar and metadata files** that travel alongside the
+encoded modules — `manifest.json`, `package.json`, and `digest.json` — are specified by the
+[build specification](build/index.md); see [Sidecar and metadata files](#sidecar-and-metadata-files).
 
 The encoding is intended to be stable for the lifetime of the v1 series.
 A `moduleFormatVersion` field on the per-package `build/<set>/digest.json` records the encoding version,
@@ -653,107 +653,7 @@ A conforming decoder must:
 
 ## Sidecar and metadata files
 
-Three JSON files describe and track the encoded modules rather than encoding terms themselves.
-Unlike module files (which are pure `Module` serializations governed by `moduleFormatVersion`),
-each of these carries its own schema-version field, all reset to `1` for the 0.16.0 release.
-They are plain JSON objects: 2-space indent, LF line endings, and the same lexicographic key
-ordering described in [Stability of byte order](#stability-of-byte-order).
-
-### `manifest.json` — per-package module listing
-
-One per package at `dist/json/<pkg>/src/main/json/manifest.json` (generated; tracked in git).
-It lists the modules each package owns, grouped by role, so a host can load a package without
-scanning the filesystem. Each array is sorted lexicographically by module name.
-
-| Field | Type | Meaning |
-|-------|------|---------|
-| `manifestFormatVersion` | integer | Schema version of this manifest file. Currently `1`. |
-| `moduleFormatVersion` | integer | JSON wire-format version used to encode every module file in this package. Currently `1`. External consumers and `bootstrap-from-json` compare this against the local kernel's expected version and fail loudly on mismatch. |
-| `package` | string | The package name (e.g. `hydra-rdf`). |
-| `mainModules` | array of string | Module names making up the package's main source set. |
-| `testModules` | array of string | Module names in the package's test source set (empty for most packages). |
-| `dslModules` | array of string | Generated DSL-wrapper module names (empty when the package defines no DSL-wrapped types). |
-
-Example (`mainModules` abbreviated):
-
-```json
-{
-  "dslModules": [],
-  "mainModules": ["hydra.rdf.owl.syntax", "hydra.rdf.serde", "hydra.rdf.syntax"],
-  "manifestFormatVersion": 1,
-  "moduleFormatVersion": 1,
-  "package": "hydra-rdf",
-  "testModules": []
-}
-```
-
-The monolithic universe manifest (written to `dist/json/manifest.json` rather than per package)
-carries one additional `kernelModules` array; the per-package manifests above do not.
-
-### `package.json` — hand-authored package descriptor
-
-One per package at `packages/<pkg>/package.json` (hand-authored; the canonical source of package
-metadata). It is the single source of truth for a package's identity and dependency edges, which
-drive build ordering and per-language packaging. This is **distinct** from the npm `package.json`
-files under `heads/typescript/` and `heads/wasm/`, which follow npm's own schema and are unrelated.
-
-| Field | Type | Required | Meaning |
-|-------|------|----------|---------|
-| `packageFormatVersion` | integer | yes | Schema version of this descriptor. Currently `1`. |
-| `name` | string | yes | The package name (matches the directory, e.g. `hydra-kernel`). |
-| `description` | string | yes | One-line human-readable summary; flows into per-language package metadata. |
-| `sourceLanguage` | string | yes | The host language the package's DSL sources are authored in. Most packages use `haskell`; the `hydra-java`/`hydra-jvm`, `hydra-python`, and `hydra-scala` packages declare their host-native source language (`java`, `python`, `scala`). |
-| `dependencies` | array of string | yes | Other package names this package depends on; build order is a topological sort over these edges. May be empty. |
-| `targetLanguages` | array of string | no | Restricts which target languages the package is regenerated to. Omitted means every target. |
-
-```json
-{
-  "packageFormatVersion": 1,
-  "name": "hydra-rdf",
-  "description": "RDF ecosystem support for Hydra: RDF, OWL, SHACL, ShEx, XML Schema",
-  "sourceLanguage": "haskell",
-  "targetLanguages": ["haskell", "java", "python"],
-  "dependencies": ["hydra-kernel"]
-}
-```
-
-### `digest.json` — build-cache sidecar
-
-The digest tracks content hashes so the build can skip regenerating unchanged work. It lives under
-`dist/json/<pkg>/build/<set>/digest.json` (and a universe digest at `dist/json/build/digest.json`).
-It is **gitignored and regenerated every sync**, so it is not shipped in a published package. Parsing
-is deliberately tolerant: unknown keys are ignored and a malformed digest degrades to an empty cache,
-so renaming or adding fields never breaks an older reader, and no migration step is needed.
-
-Two layouts exist, both carrying the two version fields and a content-hash core:
-
-- **Hashes layout** — a flat per-namespace hash map. Used for source-set digests.
-- **Inputs/outputs layout** — records each input and output file with its `kind` and `hash`,
-  plus a `generator` stamp. Used by the `digest-check` executable.
-
-| Field | Type | Layout | Meaning |
-|-------|------|--------|---------|
-| `digestFormatVersion` | integer | both | Schema version of the digest file's own format. Currently `1`. |
-| `moduleFormatVersion` | integer | both | The [module wire-format version](#format-versioning) the sibling `*.json` files were written at. Currently `1`. |
-| `hashes` | object | hashes | Map of module namespace → content hash (hex), sorted by namespace. |
-| `selfHash` | string | both | Hash over this package's own `hashes`; empty on legacy digests. |
-| `depHash:<pkg>` | string | both | Recorded `selfHash` of dependency `<pkg>` at write time. The `depHash:` prefix keeps these distinct from namespace keys; transitive invalidation compares them against deps' current `selfHash`. |
-| `generator` | string | inputs/outputs | Per-target generator-stamp identity (see [build-system.md](../build-system.md)). |
-| `inputs` | object | inputs/outputs | Map of input path → `{ "kind": ..., "hash": ... }`. |
-| `outputs` | object | inputs/outputs | Map of output path → `{ "kind": ..., "hash": ... }`. |
-
-```json
-{
-  "digestFormatVersion": 1,
-  "moduleFormatVersion": 1,
-  "selfHash": "…",
-  "depHash:hydra-kernel": "…",
-  "hashes": {
-    "hydra.rdf.syntax": "…",
-    "hydra.rdf.utils": "…"
-  }
-}
-```
-
-See [Format versioning](#format-versioning) for the distinction between the two version fields and the
-bump rules, and [build-system.md](../build-system.md) for the digest's role in the cache hierarchy.
+The files that travel beside the encoded modules rather than encoding terms (`manifest.json`, `package.json`, `digest.json`)
+are specified by the [build specification](build/index.md), not here:
+[manifests](build/distribution.md#manifests), [descriptors](build/packages.md), and [digests](build/freshness.md).
+Their schemas are the types of `hydra.build.format`.
