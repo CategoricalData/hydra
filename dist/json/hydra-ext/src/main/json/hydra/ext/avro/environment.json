@@ -6,11 +6,11 @@
     "seeAlso": [],
     "provisions": []},
   "dependencies": [
-    {"module": "hydra.core.model"},
     {"module": "hydra.core.coders"},
     {"module": "hydra.core.errors"},
-    {"module": "hydra.ext.avro.schema"},
-    {"module": "hydra.core.json.model"}],
+    {"module": "hydra.core.json.model"},
+    {"module": "hydra.core.model"},
+    {"module": "hydra.ext.avro.schema"}],
   "definitions": [
     {
       "type": {

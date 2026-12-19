@@ -5,7 +5,7 @@
     "comments": [],
     "seeAlso": [],
     "provisions": []},
-  "dependencies": [{"module": "hydra.ext.geojson.model"}, {"module": "hydra.ext.iana.linkrelations"}, {"module": "hydra.core.model"}],
+  "dependencies": [{"module": "hydra.ext.geojson.model"}, {"module": "hydra.ext.iana.linkrelations"}],
   "definitions": [
     {
       "type": {

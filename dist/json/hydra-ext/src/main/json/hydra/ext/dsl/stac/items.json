@@ -8,10 +8,8 @@
     {"module": "hydra.ext.decode.stac.items"},
     {"module": "hydra.ext.geojson.model"},
     {"module": "hydra.ext.iana.linkrelations"},
-    {"module": "hydra.core.model"},
     {"module": "hydra.ext.dsl.geojson.model"},
-    {"module": "hydra.ext.dsl.iana.linkrelations"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.ext.dsl.iana.linkrelations"}],
   "definitions": [
     {
       "term": {

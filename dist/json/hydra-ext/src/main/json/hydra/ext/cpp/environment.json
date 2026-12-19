@@ -1,7 +1,7 @@
 {
   "name": "hydra.ext.cpp.environment",
   "metadata": {"description": "Type definitions for C++ code generation environment", "comments": [], "seeAlso": [], "provisions": []},
-  "dependencies": [{"module": "hydra.core.model"}, {"module": "hydra.core.packaging"}, {"module": "hydra.core.util"}],
+  "dependencies": [{"module": "hydra.core.model"}, {"module": "hydra.core.util"}],
   "definitions": [
     {
       "type": {

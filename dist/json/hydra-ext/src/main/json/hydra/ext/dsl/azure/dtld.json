@@ -5,9 +5,7 @@
     {"module": "hydra.ext.azure.dtld"},
     {"module": "hydra.core.typed"},
     {"module": "hydra.ext.encode.azure.dtld"},
-    {"module": "hydra.ext.decode.azure.dtld"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.ext.decode.azure.dtld"}],
   "definitions": [
     {
       "term": {

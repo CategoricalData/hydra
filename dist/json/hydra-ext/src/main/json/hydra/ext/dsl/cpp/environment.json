@@ -7,10 +7,8 @@
     {"module": "hydra.ext.encode.cpp.environment"},
     {"module": "hydra.ext.decode.cpp.environment"},
     {"module": "hydra.core.model"},
-    {"module": "hydra.core.packaging"},
     {"module": "hydra.core.util"},
     {"module": "hydra.core.dsl.model"},
-    {"module": "hydra.core.dsl.packaging"},
     {"module": "hydra.core.dsl.util"}],
   "definitions": [
     {

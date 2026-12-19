@@ -5,9 +5,7 @@
     {"module": "hydra.ext.protobuf.any"},
     {"module": "hydra.core.typed"},
     {"module": "hydra.ext.encode.protobuf.any"},
-    {"module": "hydra.ext.decode.protobuf.any"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.ext.decode.protobuf.any"}],
   "definitions": [
     {
       "term": {

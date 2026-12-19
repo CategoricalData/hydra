@@ -6,12 +6,12 @@
     {"module": "hydra.core.typed"},
     {"module": "hydra.ext.encode.avro.testing"},
     {"module": "hydra.ext.decode.avro.testing"},
+    {"module": "hydra.core.json.model"},
     {"module": "hydra.core.model"},
     {"module": "hydra.ext.avro.schema"},
-    {"module": "hydra.core.json.model"},
+    {"module": "hydra.core.dsl.json.model"},
     {"module": "hydra.core.dsl.model"},
-    {"module": "hydra.ext.dsl.avro.schema"},
-    {"module": "hydra.core.dsl.json.model"}],
+    {"module": "hydra.ext.dsl.avro.schema"}],
   "definitions": [
     {
       "term": {

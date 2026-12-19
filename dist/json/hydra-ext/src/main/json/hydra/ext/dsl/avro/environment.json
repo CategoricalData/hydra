@@ -6,16 +6,16 @@
     {"module": "hydra.core.typed"},
     {"module": "hydra.ext.encode.avro.environment"},
     {"module": "hydra.ext.decode.avro.environment"},
-    {"module": "hydra.core.model"},
     {"module": "hydra.core.coders"},
     {"module": "hydra.core.errors"},
-    {"module": "hydra.ext.avro.schema"},
     {"module": "hydra.core.json.model"},
-    {"module": "hydra.core.dsl.model"},
+    {"module": "hydra.core.model"},
+    {"module": "hydra.ext.avro.schema"},
     {"module": "hydra.core.dsl.coders"},
     {"module": "hydra.core.dsl.errors"},
-    {"module": "hydra.ext.dsl.avro.schema"},
-    {"module": "hydra.core.dsl.json.model"}],
+    {"module": "hydra.core.dsl.json.model"},
+    {"module": "hydra.core.dsl.model"},
+    {"module": "hydra.ext.dsl.avro.schema"}],
   "definitions": [
     {
       "term": {

@@ -5,9 +5,7 @@
     {"module": "hydra.ext.cpp.syntax"},
     {"module": "hydra.core.typed"},
     {"module": "hydra.ext.encode.cpp.syntax"},
-    {"module": "hydra.ext.decode.cpp.syntax"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.ext.decode.cpp.syntax"}],
   "definitions": [
     {
       "term": {

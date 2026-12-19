@@ -1,7 +1,7 @@
 {
   "name": "hydra.ext.workflow",
   "metadata": {"description": "A model for Hydra transformation workflows", "comments": [], "seeAlso": [], "provisions": []},
-  "dependencies": [{"module": "hydra.core.graph"}, {"module": "hydra.core.packaging"}, {"module": "hydra.core.model"}],
+  "dependencies": [{"module": "hydra.core.model"}, {"module": "hydra.core.packaging"}],
   "definitions": [
     {
       "type": {

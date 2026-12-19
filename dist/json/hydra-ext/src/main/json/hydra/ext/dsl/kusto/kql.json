@@ -5,9 +5,7 @@
     {"module": "hydra.ext.kusto.kql"},
     {"module": "hydra.core.typed"},
     {"module": "hydra.ext.encode.kusto.kql"},
-    {"module": "hydra.ext.decode.kusto.kql"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.ext.decode.kusto.kql"}],
   "definitions": [
     {
       "term": {

@@ -5,9 +5,7 @@
     {"module": "hydra.ext.csharp.syntax"},
     {"module": "hydra.core.typed"},
     {"module": "hydra.ext.encode.csharp.syntax"},
-    {"module": "hydra.ext.decode.csharp.syntax"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.ext.decode.csharp.syntax"}],
   "definitions": [
     {
       "term": {

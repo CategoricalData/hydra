@@ -1,7 +1,7 @@
 {
   "name": "hydra.ext.avro.testing",
   "metadata": {"description": "Test case types for the bidirectional Avro coder", "comments": [], "seeAlso": [], "provisions": []},
-  "dependencies": [{"module": "hydra.core.model"}, {"module": "hydra.ext.avro.schema"}, {"module": "hydra.core.json.model"}],
+  "dependencies": [{"module": "hydra.core.json.model"}, {"module": "hydra.core.model"}, {"module": "hydra.ext.avro.schema"}],
   "definitions": [
     {
       "type": {

@@ -7,9 +7,7 @@
     {"module": "hydra.ext.encode.json.schema.model"},
     {"module": "hydra.ext.decode.json.schema.model"},
     {"module": "hydra.core.json.model"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.json.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.core.dsl.json.model"}],
   "definitions": [
     {
       "term": {

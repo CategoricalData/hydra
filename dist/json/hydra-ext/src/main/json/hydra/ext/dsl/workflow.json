@@ -6,12 +6,10 @@
     {"module": "hydra.core.typed"},
     {"module": "hydra.ext.encode.workflow"},
     {"module": "hydra.ext.decode.workflow"},
-    {"module": "hydra.core.graph"},
-    {"module": "hydra.core.packaging"},
     {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.graph"},
-    {"module": "hydra.core.dsl.packaging"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.core.packaging"},
+    {"module": "hydra.core.dsl.model"},
+    {"module": "hydra.core.dsl.packaging"}],
   "definitions": [
     {
       "term": {

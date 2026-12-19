@@ -5,9 +5,7 @@
     {"module": "hydra.ext.parquet.format"},
     {"module": "hydra.core.typed"},
     {"module": "hydra.ext.encode.parquet.format"},
-    {"module": "hydra.ext.decode.parquet.format"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.ext.decode.parquet.format"}],
   "definitions": [
     {
       "term": {
