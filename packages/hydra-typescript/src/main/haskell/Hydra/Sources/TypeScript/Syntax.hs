@@ -40,7 +40,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [Core.ns],
+            moduleDependencies = [],
             moduleMetadata = descriptionMetadata (Just "A TypeScript 5.x syntax model for Hydra code generation")}
   where
     -- Alphabetical order by local type name, per the definition-ordering style guide
