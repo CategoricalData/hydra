@@ -31,6 +31,7 @@ import hydra.core.resolution
 import hydra.core.rewriting
 import hydra.core.scoping
 import hydra.core.sorting
+import hydra.core.strip
 import hydra.core.substitution
 import hydra.core.typing
 import hydra.core.unification
@@ -156,6 +157,80 @@ term dischargeClassConstraints = λfcx, schema, subst, constraints.
     (eithers.mapList checkOne (maps.toList constraints))
     (λ_. right unit)
 
+## Expand transparent schema aliases (type Foo = bar) in the type annotations within a term: lambda domains, type applications, and the type schemes of let bindings. Record, union and wrapper types are never expanded; see expandTransparentAliasesInType.
+term expandTransparentAliasesInTerm = λschema, term0.
+  let expandType := expandTransparentAliasesInType schema in
+  let rewrite := λrecurse, `term`.
+      let dflt := recurse `term` in
+      let forLambda := λl. Term{
+            lambda = Lambda{
+              parameter = Lambda/parameter l,
+              domain = optionals.map
+                  expandType
+                  (Lambda/domain l),
+              body = expandTransparentAliasesInTerm
+                  schema
+                  (Lambda/body l)}} in
+      let forLet := λl.
+          let rewriteBinding := λb. Binding{
+                name = Binding/name b,
+                term = expandTransparentAliasesInTerm
+                    schema
+                    (Binding/term b),
+                typeScheme = optionals.map
+                    (λts. TypeScheme{
+                        variables = TypeScheme/variables ts,
+                        body = expandType (TypeScheme/body ts),
+                        constraints = TypeScheme/constraints ts})
+                    (Binding/typeScheme b)}
+          in Term{
+            let = Let{
+              bindings = lists.map
+                  rewriteBinding
+                  (Let/bindings l),
+              body = expandTransparentAliasesInTerm
+                  schema
+                  (Let/body l)}} in
+      let forTypeApplication := λtt. Term{
+            typeApplication = TypeApplicationTerm{
+              body = expandTransparentAliasesInTerm
+                  schema
+                  (TypeApplicationTerm/body tt),
+              type = expandType (TypeApplicationTerm/type tt)}} in
+      case Term `term` {
+        lambda l = forLambda l,
+        let l = forLet l,
+        typeApplication ta = forTypeApplication ta,
+        _ = dflt} in
+  rewriteTerm rewrite term0
+
+## Expand transparent schema aliases (type Foo = bar) in a type, so that the same type always has one form. Only a non-parameterized schema type whose body is not a record, union or wrapper is expanded: nominal types such as a record Person or a wrapper Degrees keep their names (#901, #875).
+term expandTransparentAliasesInType = λschema, typ.
+  let isOpaque := λbody. case Type body {
+        record _ = true,
+        union _ = true,
+        wrap _ = true,
+        _ = false} in
+  let rewrite := λrecurse, t. case Type t {
+        variable v = optionals.match
+            (maps.lookup v schema)
+            t
+            (λts.
+              let body := deannotateType (TypeScheme/body ts)
+              in ifElse
+                (and
+                  (lists.isEmpty (TypeScheme/variables ts))
+                  (and
+                    (not (isOpaque body))
+                    (not (equal body Type{
+                      variable = v}))))
+                (expandTransparentAliasesInType
+                  schema
+                  body)
+                t),
+        _ = recurse t} in
+  rewriteType rewrite typ
+
 ## Add (term variable, type scheme) pairs to the graph's bound types
 term extendContext = λpairs, cx. Graph{
     boundTerms = Graph/boundTerms cx,
@@ -255,7 +330,32 @@ term inferGraphTypes = λfcx0, bindings0, g0.
         (λ_. eithers.bind
             (finalizeInferredTerm fcx2 g0 schema `term`)
             (λfinalized. case Term finalized {
-                let l = right (fromLetTerm l, fcx2),
+                let l = let unannotated := sets.fromList
+                      (lists.map
+                        (λb. Binding/name b)
+                        (lists.filter
+                          (λb. optionals.isNone (Binding/typeScheme b))
+                          bindings0)) in
+                  let canonicalize := λb. ifElse
+                        (sets.member (Binding/name b) unannotated)
+                        Binding{
+                          name = Binding/name b,
+                          term = expandTransparentAliasesInTerm
+                              schema
+                              (Binding/term b),
+                          typeScheme = optionals.map
+                              (λts. TypeScheme{
+                                  variables = TypeScheme/variables ts,
+                                  body = expandTransparentAliasesInType
+                                      schema
+                                      (TypeScheme/body ts),
+                                  constraints = TypeScheme/constraints ts})
+                              (Binding/typeScheme b)}
+                        b in
+                  let canonical := Let{
+                    bindings = lists.map canonicalize (Let/bindings l),
+                    body = Let/body l} in
+                  right (fromLetTerm canonical, fcx2),
                 variable _ = left Error{
                     inference = InferenceError{
                       other = OtherInferenceError{

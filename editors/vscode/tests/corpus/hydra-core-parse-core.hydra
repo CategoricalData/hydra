@@ -158,7 +158,7 @@ term atomicTerm =
       lambdaTerm,
       parsers.try letTerm,
       listTerm,
-      parsers.map (λl. Term{literal = l}) literalLit,
+      parsers.try (parsers.map (λl. Term{literal = l}) literalLit),
       parsers.try
         (parsers.bind
           (termKeyword "map")
@@ -1985,7 +1985,7 @@ term sugarField =
     (parsers.map (λfname. Field{name = fname, term = Term{`unit`}}) name)
 
 ## Parse a full term: operator-precedence bands down to application of postfix-level terms
-term term = parsers.lazy (λ_. pipelineLevel)
+term `term` = parsers.lazy (λ_. pipelineLevel)
 
 ## Parse a single term field: name '=' term, where the name may be a reserved word (#857)
 term termField =
@@ -2255,7 +2255,7 @@ term trailingAnnotations =
             _ = parsers.fail "a parameter or result annotation must be a map: @{key = value, ...}"}))
 
 ## Parse a full type
-term type = typeFunction
+term `type` = typeFunction
 
 ## Parse a term-level type-application suffix: '⟨' type '⟩', or its ASCII form '.<' type '>' abutting the term (#857)
 term typeApplicationSuffix =

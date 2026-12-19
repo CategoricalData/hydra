@@ -6469,40 +6469,47 @@
 #                         ^ source.hydra
 #                          ^^ source.hydra variable.other.hydra
 >
->## Parse a bare dotted name (TODO: backtick-escaped form per syntax.md 2.4)
+>## Parse a definition's local name: a bare alphanumeric run, or a backtick-escaped name (syntax.md 2.4)
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term identifier = token (parsers.map (λxs. strings.fromList xs) (parsers.some (parsers.satisfy (λc. isAlphaNum c))))
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>term identifier =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^ source.hydra entity.name.function.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.operator.equals.hydra
-#                 ^ source.hydra
-#                  ^^^^^ source.hydra variable.other.hydra
+>  parsers.alt
+#^^ source.hydra
+#  ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>    core.backtickedName
+#^^^^ source.hydra
+#    ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>    (token (parsers.map (λxs. strings.fromList xs) (parsers.some (parsers.satisfy (λc. isAlphaNum c)))))
+#^^^^^ source.hydra
+#     ^^^^^ source.hydra variable.other.hydra
+#          ^^ source.hydra
+#            ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                       ^^ source.hydra
-#                         ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                    ^^ source.hydra
-#                                      ^ source.hydra storage.type.function.lambda.hydra
-#                                       ^^ source.hydra variable.parameter.hydra
-#                                         ^ source.hydra punctuation.separator.binder.hydra
-#                                          ^ source.hydra
-#                                           ^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                           ^ source.hydra
-#                                                            ^^ source.hydra variable.other.hydra
-#                                                              ^^^ source.hydra
-#                                                                 ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                             ^^ source.hydra
-#                                                                               ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                                              ^^ source.hydra
-#                                                                                                ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                                 ^ source.hydra variable.parameter.hydra
-#                                                                                                  ^ source.hydra punctuation.separator.binder.hydra
-#                                                                                                   ^ source.hydra
-#                                                                                                    ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                                                                              ^ source.hydra
-#                                                                                                               ^ source.hydra variable.other.hydra
-#                                                                                                                ^^^^^ source.hydra
+#                         ^ source.hydra storage.type.function.lambda.hydra
+#                          ^^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra punctuation.separator.binder.hydra
+#                             ^ source.hydra
+#                              ^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                              ^ source.hydra
+#                                               ^^ source.hydra variable.other.hydra
+#                                                 ^^^ source.hydra
+#                                                    ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                ^^ source.hydra
+#                                                                  ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                                 ^^ source.hydra
+#                                                                                   ^ source.hydra storage.type.function.lambda.hydra
+#                                                                                    ^ source.hydra variable.parameter.hydra
+#                                                                                     ^ source.hydra punctuation.separator.binder.hydra
+#                                                                                      ^ source.hydra
+#                                                                                       ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                                 ^ source.hydra
+#                                                                                                  ^ source.hydra variable.other.hydra
+#                                                                                                   ^^^^^^ source.hydra
 >
 >## Parse an import declaration, returning its ModuleDependency paired with the optional alias
 #^^ source.hydra comment.block.documentation.hydra

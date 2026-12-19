@@ -405,7 +405,7 @@ term primitiveDefinition = λaliases, pd.
       ""
       (λimpl. strings.concat [" = ", termAliased aliases impl]) in
   let declStr := strings.concat
-      [impureStr, partialStr, "primitive ", localName, " ", sigStr, implStr] in
+      [impureStr, partialStr, "primitive ", printName wrap(Name){localName}, " ", sigStr, implStr] in
   let baseDoc := optionals.match
       (PrimitiveDefinition/metadata pd)
       ""
@@ -454,7 +454,8 @@ term termDefinition = λaliases, td.
   let peeled := peelTermDescriptionAnnotation (TermDefinition/body td) in
   let mdesc := first peeled in
   let body := second peeled in
-  let headStr := strings.concat ["term ", localName, sigStr, "="] in
+  let headStr := strings.concat
+      ["term ", printName wrap(Name){localName}, sigStr, "="] in
   let inlineBudget := sub maxLineWidth (add (strings.length headStr) 1:int32) in
   let inlineBodyExpr := termExprAtPrecBudget inlineBudget aliases 0:int32 body in
   let declStr := ifElse
@@ -527,7 +528,8 @@ term typeDefinition = λaliases, td.
       (lists.map
         (λv. strings.concat2 " " (printBinderName v))
         (first paramsAndBody)) in
-  let headStr := strings.concat ["type ", localName, paramsStr, " ="] in
+  let headStr := strings.concat
+      ["type ", printName wrap(Name){localName}, paramsStr, " ="] in
   let declStr := optionals.match
       mcmt
       (strings.concat [headStr, " ", typeStr])

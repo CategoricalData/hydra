@@ -752,8 +752,11 @@ term fillOptionalFieldsInTerm = λenv, t0.
         _ = recurse `term`}
   in rewriteTermM rewrite t0
 
-## Parse a bare dotted name (TODO: backtick-escaped form per syntax.md 2.4)
-term identifier = token (parsers.map (λxs. strings.fromList xs) (parsers.some (parsers.satisfy (λc. isAlphaNum c))))
+## Parse a definition's local name: a bare alphanumeric run, or a backtick-escaped name (syntax.md 2.4)
+term identifier =
+  parsers.alt
+    core.backtickedName
+    (token (parsers.map (λxs. strings.fromList xs) (parsers.some (parsers.satisfy (λc. isAlphaNum c)))))
 
 ## Parse an import declaration, returning its ModuleDependency paired with the optional alias
 term importDecl =
