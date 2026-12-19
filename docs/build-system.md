@@ -4,6 +4,11 @@ This document is the canonical entry point for Hydra's build, sync, and code-gen
 pipeline. It covers the conceptual model — what gets generated, what gets cached, and
 what invalidates what — and links out to operational recipes for day-to-day workflows.
 
+The build of a Hydra-based project in general — descriptors, modules, `dist/`, freshness, the code-generation contract —
+is specified in the [build specification](specification/build/index.md).
+This document keeps what is specific to building Hydra itself (the kernel bootstrap, the sync phases, the cache hierarchy,
+CI, and the migration machinery) and links to the specification for the rest.
+
 For step-by-step "how do I regenerate X" instructions, see
 [recipes/code-generation.md](recipes/code-generation.md).
 For the broader architectural context, see [implementation.md](implementation.md).
@@ -454,25 +459,11 @@ worktree builds.
 
 ## Package modules and generation profiles
 
-Each `packages/<pkg>/package.json` declares which modules the package has and which derived modules are generated
-from them (#851).
-These are the declarative replacement for the module lists in the Haskell `Manifest.hs` files and the hardcoded
-selections in the native Java, Python and Scala drivers.
-
-- `"modules"` is one of:
-  - `{"scan": {"test": <filter>}}` for `.hydra`-sourced packages.
-    The modules are every `src/main/hydra/**.hydra` file (path → dotted name); those matched by `test` are test
-    modules, and the rest are main modules.
-  - `{"list": {"main": [...], "test": [...]}}` for packages authored in a host DSL (Haskell, Java, Python, Scala).
-    These list the declared source modules, without derived encode/decode names.
-- `"generation"` selects, per derived family (`dsl`, `encode`, `decode`), which main modules get one.
-  Each family is `{"select": "none" | "types" | "all", "include": [...], "exclude": [...]}`, where `"types"` means
-  modules with at least one type definition.
-  The result is `(base ∪ include) − exclude`.
-  A family the profile omits generates nothing, so any new derived family is opt-in.
-
-A filter's patterns are exact module names, or `prefix.*`.
-An `include` pattern that matches no main module is an error.
+The descriptor fields (`modules`, `generation` and its families, filter patterns, the selection rule
+`(base ∪ include) − exclude`) are specified in the build specification:
+[packages](specification/build/packages.md#3-module-selection) and
+[generation profiles](specification/build/packages.md#5-generation-profiles) (#851).
+The rest of this section is the state of Hydra's own drivers.
 `bin/lib/generation_profile.py` is the Python reference reader.
 
 **Current state (P1).** The Haskell drivers (`update-json-main`, `update-json-manifest`, `update-json-kernel`,
@@ -687,6 +678,9 @@ The caches form a hierarchy: a hit at a coarser layer skips a finer one.
 
 ### Why `digest.json` is separate from `manifest.json`
 
+The two files are specified in [distribution](specification/build/distribution.md#3-manifests) and
+[freshness](specification/build/freshness.md#3-package-level-hashes-and-the-input-digest).
+
 The two files serve different purposes — manifest describes the source
 package, digest describes generated artifacts:
 
@@ -707,16 +701,13 @@ artifacts separate keeps each one's lifecycle clean.
 
 ### Build-format schemas as Hydra types
 
-The build system's JSON formats are specified as Hydra types in the `hydra.build.format`
-module (in the `hydra-build` package; #512):
-`hydra.json` is a `RepositoryDescriptor`, each `packages/<pkg>/package.json` a
-`PackageDescriptor`, the input and output digests `InputDigest` and `OutputDigest`, and
-`manifest.json` a `PackageManifest`.
-Overlay build configuration (`overlay/<lang>/<pkg>/build.json`) is specified separately by
-`hydra.java.gradle` and `hydra.python.pyproject` (see [docs/overlays.md](overlays.md)).
+The build system's JSON formats are the types of the `hydra.build.format` module (#512), and are specified in the
+[build specification](specification/build/packages.md#1-normative-sources).
 The scripts and drivers listed in this document still parse the files by hand; replacing
 those hand parsers with the generated `hydra.build.decode.format` decoders is deferred
 until a published host carries the module (#416).
+Overlay build configuration (`overlay/<lang>/<pkg>/build.json`) is specified separately by
+`hydra.java.gradle` and `hydra.python.pyproject` (see [docs/overlays.md](overlays.md)).
 
 ### Cache files are not tracked
 
@@ -767,6 +758,9 @@ guard: the input digest for a package must hash *every* source module that feeds
 generation, including ones whose JSON output is written by a different producer.
 
 ### Per-module Merkle hashing (#701)
+
+The rule is specified in [freshness](specification/build/freshness.md#2-per-module-hashes)
+(`HYDRA-BUILD-FRESHNESS-REFERENCE-CLOSURE`, `HYDRA-BUILD-FRESHNESS-MERKLE`); this section is the history and rationale.
 
 Cross-package invalidation (`ppDeps`/`selfHash`, #347) has always been transitive: a package's
 recorded digest carries each declared dependency package's `selfHash`, so editing package B
@@ -822,6 +816,9 @@ fixes `closeDirtySet`'s in-process completeness but leaves the persisted key str
 unsound in principle.
 
 ### The per-target generator stamp
+
+The property a generator identity must have is specified in
+[freshness](specification/build/freshness.md#5-generator-identity); the composition below is how Hydra computes it.
 
 The Layer 2 cache is keyed on (a) per-module-name input hashes and (b) a per-target
 **generator stamp** — a fingerprint of the transform that produced the output. Without
