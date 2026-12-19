@@ -23,7 +23,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [Core.ns],
+            moduleDependencies = [],
             moduleMetadata = descriptionMetadata (Just "Based on https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/any.proto")}
   where
     definitions = [any_]

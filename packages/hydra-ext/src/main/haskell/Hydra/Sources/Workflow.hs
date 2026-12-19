@@ -21,7 +21,8 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [Graph.ns, Module.ns, Core.ns],
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.model", ModuleName "hydra.core.packaging"],
             moduleMetadata = descriptionMetadata (Just "A model for Hydra transformation workflows")}
   where
     definitions = [

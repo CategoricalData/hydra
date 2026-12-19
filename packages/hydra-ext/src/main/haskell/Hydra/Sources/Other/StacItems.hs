@@ -27,7 +27,8 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [GeoJson.ns, IanaRelations.ns, Core.ns],
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.ext.geojson.model", ModuleName "hydra.ext.iana.linkrelations"],
             moduleMetadata = descriptionMetadata (Just ("A model for SpatioTemporal Asset Catalog (STAC) Items. " ++
           "See https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md"))}
   where

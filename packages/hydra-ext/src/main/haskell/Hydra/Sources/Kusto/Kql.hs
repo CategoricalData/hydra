@@ -23,7 +23,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [Core.ns],
+            moduleDependencies = [],
             moduleMetadata = descriptionMetadata (Just ("A partial KQL (Kusto Query Language) model, based on examples from the documentation. Not normative."))}
   where
     definitions = [

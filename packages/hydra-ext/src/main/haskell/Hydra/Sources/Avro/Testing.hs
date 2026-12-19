@@ -22,7 +22,8 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [Core.ns, AvroSchema.ns, JsonModel.ns],
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.json.model", ModuleName "hydra.core.model", ModuleName "hydra.ext.avro.schema"],
             moduleMetadata = descriptionMetadata (Just "Test case types for the bidirectional Avro coder")}
   where
     definitions = [

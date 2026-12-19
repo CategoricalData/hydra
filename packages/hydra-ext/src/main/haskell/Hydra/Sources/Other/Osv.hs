@@ -24,7 +24,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [],
+            moduleDependencies = [],
             moduleMetadata = descriptionMetadata (Just "See https://ossf.github.io/osv-schema")}
   where
     definitions = [

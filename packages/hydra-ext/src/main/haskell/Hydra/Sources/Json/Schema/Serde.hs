@@ -91,7 +91,12 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([jsonWriterNs] L.++ (jsonSchemaSyntaxNs:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.json.model", ModuleName "hydra.core.json.writer",
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals",
+              ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps",
+              ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.pairs",
+              ModuleName "hydra.ext.json.schema.model"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Serialization functions for converting JSON Schema documents to JSON values")}
   where
     definitions = [

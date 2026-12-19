@@ -92,7 +92,9 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Serialization.ns] L.++ (moduleName GraphqlSyntax.module_:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.optionals",
+              ModuleName "hydra.core.serialization", ModuleName "hydra.ext.graphql.syntax"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Serialization functions for converting GraphQL AST to abstract expressions")}
   where
     definitions = [

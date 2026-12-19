@@ -26,7 +26,8 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [JsonModel.ns, Core.ns],
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.json.model"],
             moduleMetadata = descriptionMetadata (Just ("A model for Avro schemas. Based on the Avro 1.11.1 specification:\n" ++
       "  https://avro.apache.org/docs/1.11.1/specification"))}
   where

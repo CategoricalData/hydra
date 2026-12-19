@@ -30,7 +30,10 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = [toDefinition yamlLanguage],
-            moduleDependencies = unqualifiedDep <$> ([Strip.ns] L.++ KernelTypes.kernelTypesModuleNames),
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.coders", ModuleName "hydra.core.file", ModuleName "hydra.core.lib.sets",
+              ModuleName "hydra.core.model", ModuleName "hydra.core.strip", ModuleName "hydra.core.util",
+              ModuleName "hydra.core.variants"],
             moduleMetadata = descriptionMetadata (Just "Language constraints for YAML")}
 define :: String -> TypedTerm a -> TypedTermDefinition a
 define = definitionInModule module_

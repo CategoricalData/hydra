@@ -20,7 +20,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [Core.ns],
+            moduleDependencies = [],
             moduleMetadata = descriptionMetadata (Just ("A C# syntax module based on the ANTLR grammar dated 02/07/2024 and available at:\n"
       ++ "  https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/grammar"))}
   where

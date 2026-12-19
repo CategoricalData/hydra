@@ -22,7 +22,8 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [CoreTypes.ns, ModuleTypes.ns, UtilTypes.ns],
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.model", ModuleName "hydra.core.util"],
             moduleMetadata = descriptionMetadata (Just "Type definitions for C++ code generation environment")}
   where
     definitions = [

@@ -58,11 +58,18 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([moduleName CppLanguageSource.module_,
-      CppSerde.ns,
-      Formatting.ns, Names.ns, Dependencies.ns, Strip.ns, Environment.ns, Predicates.ns, Resolution.ns, Lexical.ns,
-      PrintCore.ns, Annotations.ns, Sorting.ns, SerializationSource.ns,
-      ModuleName "hydra.core.decode.model", ModuleName "hydra.core.encode.model"] L.++ (CppSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.dependencies", ModuleName "hydra.core.environment",
+              ModuleName "hydra.core.errors", ModuleName "hydra.core.file", ModuleName "hydra.core.formatting",
+              ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.equality",
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps",
+              ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.pairs",
+              ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model",
+              ModuleName "hydra.core.names", ModuleName "hydra.core.packaging", ModuleName "hydra.core.predicates",
+              ModuleName "hydra.core.print.model", ModuleName "hydra.core.resolution",
+              ModuleName "hydra.core.serialization", ModuleName "hydra.core.strip", ModuleName "hydra.core.util",
+              ModuleName "hydra.ext.cpp.language", ModuleName "hydra.ext.cpp.serde",
+              ModuleName "hydra.ext.cpp.syntax"],
             moduleMetadata = descriptionMetadata (Just "C++ code generator: converts Hydra modules to C++ header files")}
   where
     definitions = [

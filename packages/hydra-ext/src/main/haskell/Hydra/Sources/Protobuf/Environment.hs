@@ -20,7 +20,8 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [CoreTypes.ns, TypingTypes.ns],
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.model", ModuleName "hydra.core.typing"],
             moduleMetadata = descriptionMetadata (Just "Type definitions for the Protobuf code generation environment")}
   where
     definitions = [

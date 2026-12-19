@@ -66,10 +66,23 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([moduleName ProtobufSerdeSource.module_, moduleName ProtobufLanguageSource.module_,
-      Formatting.ns, Names.ns, Rewriting.ns, Strip.ns, Variables.ns, Analysis.ns, Environment.ns, Predicates.ns, Lexical.ns, Serialization.ns,
-      Annotations.ns, Constants.ns, ExtractCore.ns, Adapt.ns, PrintCore.ns, PrintError.ns,
-      ModuleName "hydra.core.decode.model"] L.++ (ProtobufEnvironment.ns:Proto3Syntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.adapt", ModuleName "hydra.core.analysis", ModuleName "hydra.core.annotations",
+              ModuleName "hydra.core.coders", ModuleName "hydra.core.constants",
+              ModuleName "hydra.core.decode.model", ModuleName "hydra.core.environment",
+              ModuleName "hydra.core.errors", ModuleName "hydra.core.extract.model",
+              ModuleName "hydra.core.formatting", ModuleName "hydra.core.lexical",
+              ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.equality",
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps",
+              ModuleName "hydra.core.lib.math", ModuleName "hydra.core.lib.optionals",
+              ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets",
+              ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.names",
+              ModuleName "hydra.core.packaging", ModuleName "hydra.core.predicates",
+              ModuleName "hydra.core.print.model", ModuleName "hydra.core.rewriting",
+              ModuleName "hydra.core.serialization", ModuleName "hydra.core.strip", ModuleName "hydra.core.util",
+              ModuleName "hydra.core.variables", ModuleName "hydra.ext.protobuf.environment",
+              ModuleName "hydra.ext.protobuf.language", ModuleName "hydra.ext.protobuf.proto3",
+              ModuleName "hydra.ext.protobuf.serde"],
             moduleMetadata = descriptionMetadata (Just "Protobuf code generator: converts Hydra modules to Protocol Buffers v3 definitions")}
   where
     definitions = [

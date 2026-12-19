@@ -26,7 +26,8 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [JsonModel.ns, Core.ns],
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.json.model"],
             moduleMetadata = descriptionMetadata (Just ("A model for PDL (Pegasus Data Language) schemas. Based on the specification at:\n" ++
       "  https://linkedin.github.io/rest.li/pdl_schema"))}
   where

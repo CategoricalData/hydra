@@ -106,7 +106,9 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ((CppSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic",
+              ModuleName "hydra.ext.cpp.syntax"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "C++ utilities for constructing C++ syntax trees")}
   where
     definitions = [

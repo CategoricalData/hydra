@@ -21,7 +21,9 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [CoreTypes.ns, Coders.ns, Errors.ns, ModuleName "hydra.ext.avro.schema", ModuleName "hydra.core.json.model"],
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.coders", ModuleName "hydra.core.errors", ModuleName "hydra.core.json.model",
+              ModuleName "hydra.core.model", ModuleName "hydra.ext.avro.schema"],
             moduleMetadata = descriptionMetadata (Just "Type definitions for the Avro code generation environment")}
   where
     definitions = [

@@ -85,7 +85,10 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = [toDefinition jsonSchemaLanguage],
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Reflect.ns] L.++ KernelTypes.kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.coders", ModuleName "hydra.core.file", ModuleName "hydra.core.lib.sets",
+              ModuleName "hydra.core.model", ModuleName "hydra.core.reflect", ModuleName "hydra.core.util",
+              ModuleName "hydra.core.variants"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Language constraints for JSON Schema")}
 define :: String -> TypedTerm a -> TypedTermDefinition a
 define = definitionInModule module_

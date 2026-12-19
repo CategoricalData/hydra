@@ -94,7 +94,14 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Names.ns, Formatting.ns, cppLanguageNs, CppUtils.ns] L.++ (CppEnvironment.ns:CppSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.formatting", ModuleName "hydra.core.lib.equality",
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps",
+              ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.pairs",
+              ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.names",
+              ModuleName "hydra.core.packaging", ModuleName "hydra.core.util",
+              ModuleName "hydra.ext.cpp.environment", ModuleName "hydra.ext.cpp.language",
+              ModuleName "hydra.ext.cpp.syntax", ModuleName "hydra.ext.cpp.utils"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "C++ naming utilities: encoding Hydra names as C++ names")}
   where
     definitions = [

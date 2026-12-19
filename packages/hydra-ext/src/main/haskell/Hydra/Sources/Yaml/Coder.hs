@@ -47,7 +47,15 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([Adapt.ns, ExtractCore.ns, HydraLiterals.ns, YamlLanguage.ns, Strip.ns, ModuleName "hydra.core.print.model"] L.++ (KernelTypes.kernelTypesModuleNames L.++ [ModuleName "hydra.core.yaml.model"])),
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.adapt", ModuleName "hydra.core.coders", ModuleName "hydra.core.errors",
+              ModuleName "hydra.core.extract.model", ModuleName "hydra.core.lib.eithers",
+              ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic",
+              ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals",
+              ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model",
+              ModuleName "hydra.core.print.model", ModuleName "hydra.core.strip", ModuleName "hydra.core.yaml.model",
+              ModuleName "hydra.ext.yaml.language"],
             moduleMetadata = descriptionMetadata (Just "YAML encoding and decoding for Hydra terms")}
   where
     definitions = [

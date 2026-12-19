@@ -86,7 +86,10 @@ module_ :: Module
 module_ = Module {
             moduleName = (ModuleName "hydra.ext.cpp.language"),
             moduleDefinitions = [toDefinition cppLanguage, toDefinition cppReservedWords],
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Lexical.ns] L.++ KernelTypes.kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.coders", ModuleName "hydra.core.file", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.model", ModuleName "hydra.core.util",
+              ModuleName "hydra.core.variants"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Language constraints and reserved words for C++")}
 cppLanguage :: TypedTermDefinition Language
 cppLanguage = define "cppLanguage" $

@@ -99,7 +99,17 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([ExtractCore.ns, Strip.ns, Names.ns] L.++ (avroEnvironmentNs:AvroSchema.ns:jsonModelNs:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.coders", ModuleName "hydra.core.errors", ModuleName "hydra.core.extract.model",
+              ModuleName "hydra.core.graph", ModuleName "hydra.core.json.model", ModuleName "hydra.core.lib.eithers",
+              ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic",
+              ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.optionals",
+              ModuleName "hydra.core.lib.ordering", ModuleName "hydra.core.lib.pairs",
+              ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model",
+              ModuleName "hydra.core.names", ModuleName "hydra.core.packaging", ModuleName "hydra.core.strip",
+              ModuleName "hydra.core.util", ModuleName "hydra.ext.avro.environment",
+              ModuleName "hydra.ext.avro.schema"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Avro-to-Hydra adapter for converting Avro schemas and data to Hydra types and terms")}
   where
     definitions = [

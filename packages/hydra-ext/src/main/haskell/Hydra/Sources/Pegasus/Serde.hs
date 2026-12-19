@@ -92,7 +92,11 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Formatting.ns, Serialization.ns] L.++ (PdlSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.formatting", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.optionals",
+              ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.serialization",
+              ModuleName "hydra.ext.pegasus.pdl"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Serialization functions for converting Pegasus PDL AST to abstract expressions")}
   where
     definitions = [

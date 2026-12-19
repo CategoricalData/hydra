@@ -94,7 +94,11 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Serialization.ns] L.++ (CppSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic",
+              ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.strings",
+              ModuleName "hydra.core.serialization", ModuleName "hydra.ext.cpp.syntax"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Serialization functions for converting C++ AST to abstract expressions")}
   where
     definitions = [

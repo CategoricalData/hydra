@@ -97,7 +97,18 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([PegasusSerdeSource.ns, moduleName PegasusLanguageSource.module_, Formatting.ns, Names.ns, Analysis.ns, Environment.ns, Sorting.ns, Strip.ns, Annotations.ns, Serialization.ns, PrintCore.ns, Dependencies.ns] L.++ (PdlSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.analysis", ModuleName "hydra.core.annotations",
+              ModuleName "hydra.core.dependencies", ModuleName "hydra.core.environment",
+              ModuleName "hydra.core.errors", ModuleName "hydra.core.file", ModuleName "hydra.core.formatting",
+              ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.equality",
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps",
+              ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering",
+              ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets",
+              ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.names",
+              ModuleName "hydra.core.packaging", ModuleName "hydra.core.print.model",
+              ModuleName "hydra.core.serialization", ModuleName "hydra.core.strip", ModuleName "hydra.core.util",
+              ModuleName "hydra.ext.pegasus.pdl", ModuleName "hydra.ext.pegasus.serde"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Pegasus PDL code generator: converts Hydra modules to PDL schema files")}
   where
     definitions = [

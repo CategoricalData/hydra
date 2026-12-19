@@ -81,7 +81,10 @@ module_ :: Module
 module_ = Module {
             moduleName = (ModuleName "hydra.ext.protobuf.language"),
             moduleDefinitions = [toDefinition protobufLanguage, toDefinition protobufReservedWords],
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Lexical.ns, Strip.ns] L.++ KernelTypes.kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.coders", ModuleName "hydra.core.file", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.model", ModuleName "hydra.core.strip",
+              ModuleName "hydra.core.util", ModuleName "hydra.core.variants"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Language constraints for Protobuf v3")}
 definition_ :: String -> TypedTerm a -> TypedTermDefinition a
 definition_ = definitionInModule module_
