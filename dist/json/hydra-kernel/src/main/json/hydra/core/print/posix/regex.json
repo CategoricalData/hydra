@@ -19,14 +19,14 @@
         "name": "hydra.core.print.posix.regex.alternation",
         "signature": {
           "typeParameters": [],
-          "parameters": [{"name": "arg0", "type": {"list": {"variable": "hydra.core.regex.RegexSequence"}}, "isLazy": false}],
+          "parameters": [{"name": "arg0", "type": {"list": {"list": {"variable": "hydra.core.regex.Quantified"}}}, "isLazy": false}],
           "result": {"type": {"literal": "string"}}},
         "body": {
           "annotated": {
             "body": {
               "lambda": {
                 "parameter": "alt",
-                "domain": {"list": {"variable": "hydra.core.regex.RegexSequence"}},
+                "domain": {"list": {"list": {"variable": "hydra.core.regex.Quantified"}}},
                 "body": {
                   "application": {
                     "function": {"application": {"function": {"variable": "hydra.core.lib.strings.join"}, "argument": {"literal": {"string": "|"}}}},
@@ -37,7 +37,7 @@
                             "function": {
                               "typeApplication": {
                                 "body": {
-                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.regex.RegexSequence"}}},
+                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"list": {"variable": "hydra.core.regex.Quantified"}}}},
                                 "type": {"literal": "string"}}},
                             "argument": {"variable": "hydra.core.print.posix.regex.regexSequence"}}},
                         "argument": {"variable": "alt"}}}}}}},
@@ -110,7 +110,7 @@
                             "handler": {
                               "lambda": {
                                 "parameter": "g",
-                                "domain": {"variable": "hydra.core.regex.Alternation"},
+                                "domain": {"list": {"list": {"variable": "hydra.core.regex.Quantified"}}},
                                 "body": {
                                   "application": {
                                     "function": {"variable": "hydra.core.lib.strings.concat"},
@@ -585,14 +585,14 @@
         "name": "hydra.core.print.posix.regex.printRegex",
         "signature": {
           "typeParameters": [],
-          "parameters": [{"name": "arg0", "type": {"list": {"variable": "hydra.core.regex.RegexSequence"}}, "isLazy": false}],
+          "parameters": [{"name": "arg0", "type": {"list": {"list": {"variable": "hydra.core.regex.Quantified"}}}, "isLazy": false}],
           "result": {"type": {"literal": "string"}}},
         "body": {
           "annotated": {
             "body": {
               "lambda": {
                 "parameter": "r",
-                "domain": {"list": {"variable": "hydra.core.regex.RegexSequence"}},
+                "domain": {"list": {"list": {"variable": "hydra.core.regex.Quantified"}}},
                 "body": {"application": {"function": {"variable": "hydra.core.print.posix.regex.alternation"}, "argument": {"variable": "r"}}}}},
             "annotation": {
               "map": [

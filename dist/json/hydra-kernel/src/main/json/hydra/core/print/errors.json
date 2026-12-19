@@ -127,11 +127,7 @@
                         "cases": [
                           {
                             "name": "emptyList",
-                            "handler": {
-                              "lambda": {
-                                "parameter": "_",
-                                "domain": {"variable": "hydra.core.errors.EmptyListError"},
-                                "body": {"literal": {"string": "empty list"}}}}},
+                            "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "empty list"}}}}},
                           {
                             "name": "multipleBindings",
                             "handler": {
@@ -206,11 +202,7 @@
                                             "argument": {"variable": "e"}}}}}}}}}},
                           {
                             "name": "notEnoughCases",
-                            "handler": {
-                              "lambda": {
-                                "parameter": "_",
-                                "domain": {"variable": "hydra.core.errors.NotEnoughCasesError"},
-                                "body": {"literal": {"string": "not enough cases"}}}}},
+                            "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "not enough cases"}}}}},
                           {
                             "name": "unexpectedShape",
                             "handler": {

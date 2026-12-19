@@ -6512,7 +6512,7 @@
                                                             "argument": {
                                                               "lambda": {
                                                                 "parameter": "members",
-                                                                "domain": {"variable": "hydra.typescript.syntax.ObjectTypeExpression"},
+                                                                "domain": {"list": {"variable": "hydra.typescript.syntax.PropertySignature"}},
                                                                 "body": {
                                                                   "typeApplication": {
                                                                     "body": {
@@ -6660,7 +6660,7 @@
                                                             "argument": {
                                                               "lambda": {
                                                                 "parameter": "arms",
-                                                                "domain": {"variable": "hydra.typescript.syntax.UnionTypeExpression"},
+                                                                "domain": {"list": {"variable": "hydra.typescript.syntax.TypeExpression"}},
                                                                 "body": {
                                                                   "typeApplication": {
                                                                     "body": {
@@ -7262,7 +7262,7 @@
                                                                                             "argument": {
                                                                                               "lambda": {
                                                                                                 "parameter": "arms",
-                                                                                                "domain": {"variable": "hydra.typescript.syntax.UnionTypeExpression"},
+                                                                                                "domain": {"list": {"variable": "hydra.typescript.syntax.TypeExpression"}},
                                                                                                 "body": {
                                                                                                   "typeApplication": {
                                                                                                     "body": {
@@ -12923,14 +12923,14 @@
         "name": "hydra.typescript.coder.tsTuple",
         "signature": {
           "typeParameters": [],
-          "parameters": [{"name": "arg0", "type": {"variable": "hydra.typescript.syntax.TupleTypeExpression"}, "isLazy": false}],
+          "parameters": [{"name": "arg0", "type": {"list": {"variable": "hydra.typescript.syntax.TypeExpression"}}, "isLazy": false}],
           "result": {"type": {"variable": "hydra.typescript.syntax.TypeExpression"}}},
         "body": {
           "annotated": {
             "body": {
               "lambda": {
                 "parameter": "ts",
-                "domain": {"variable": "hydra.typescript.syntax.TupleTypeExpression"},
+                "domain": {"list": {"variable": "hydra.typescript.syntax.TypeExpression"}},
                 "body": {
                   "inject": {"typeName": "hydra.typescript.syntax.TypeExpression", "field": {"name": "tuple", "term": {"variable": "ts"}}}}}},
             "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A tuple type"}}}]}}}}},

@@ -4926,26 +4926,20 @@
                             "handler": {
                               "lambda": {
                                 "parameter": "e",
-                                "domain": {"variable": "hydra.ext.cpp.syntax.ElseDirective"},
+                                "domain": "unit",
                                 "body": {
                                   "application": {
-                                    "function": {
-                                      "typeApplication": {
-                                        "body": {"variable": "hydra.ext.cpp.serde.elseDirectiveToExpr"},
-                                        "type": {"variable": "hydra.ext.cpp.syntax.ElseDirective"}}},
+                                    "function": {"typeApplication": {"body": {"variable": "hydra.ext.cpp.serde.elseDirectiveToExpr"}, "type": "unit"}},
                                     "argument": {"variable": "e"}}}}}},
                           {
                             "name": "endif",
                             "handler": {
                               "lambda": {
                                 "parameter": "e",
-                                "domain": {"variable": "hydra.ext.cpp.syntax.EndifDirective"},
+                                "domain": "unit",
                                 "body": {
                                   "application": {
-                                    "function": {
-                                      "typeApplication": {
-                                        "body": {"variable": "hydra.ext.cpp.serde.endifDirectiveToExpr"},
-                                        "type": {"variable": "hydra.ext.cpp.syntax.EndifDirective"}}},
+                                    "function": {"typeApplication": {"body": {"variable": "hydra.ext.cpp.serde.endifDirectiveToExpr"}, "type": "unit"}},
                                     "argument": {"variable": "e"}}}}}},
                           {
                             "name": "line",
