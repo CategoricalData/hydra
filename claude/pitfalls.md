@@ -1261,6 +1261,14 @@ build|JavaSelfHost|hydra.bootstrap'` across all worktrees, and
 either wait for sibling activity to clear or warn the user that
 numbers will be pessimistic.
 
+### No `/usr/bin/time` on the build machine
+
+GNU `time` is not installed (no `/usr/bin/time`), so `/usr/bin/time -v` fails with rc 127, and a
+lane hold that reaches it after a long build is lost. For a Haskell executable, use the GHC runtime's
+own report (`+RTS -s`, which prints max residency, GC time and elapsed time); otherwise use the bash
+`time` keyword, or Python's `resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss` for peak memory.
+Check every tool a lane script calls with `command -v` at its top, before the first build step.
+
 ## Claude session dynamics
 
 ### Bash heredoc hangs in Claude shell snapshot
