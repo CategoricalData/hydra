@@ -758,9 +758,8 @@ specification land.
 
 A module is a namespace, a list of dependencies on other modules, and a list of definitions
 (§6.1), each optionally preceded by a `##` doc-comment block (§6.2). Dependencies may be
-imported bare or under a local alias (§6.3), chosen by a module-wide collision-avoidance rule
-(§6.4) that this specification does not need to restate in full (it governs *which* imports are
-aliased, not the syntax of an import line). Produced and consumed by the
+imported bare or under a local alias (§6.3); names are resolved per reference, and the printer prefixes
+only the ambiguous ones (§6.4), a choice that governs how a module is printed, not the syntax of an import line. Produced and consumed by the
 `hydra.core.print.packaging` and `hydra.core.parse.packaging` kernel functions.
 
 ### 6.1 Grammar
@@ -883,62 +882,61 @@ description.
 The richer `@key` forms above (including `@comment`, `@param`, and `@return`) are module- and
 definition-level only.
 
-### 6.3 Import aliasing
+### 6.3 Imports and name resolution
 
-An import is written bare (`import <module>`) unless a local-name collision requires an alias
-(`import <module> as <alias>`); the choice is the printer's to make, not the author's, each time
-a module is printed (§6.4). An alias may itself be multi-segment (e.g. `as error.file`), when a
-shorter candidate alias collides. The `from <package>` clause disambiguates a module name that
-more than one package publishes; it is independent of aliasing and may appear on either a bare
-or an aliased import.
+An import is written `import <module>` or `import <module> as <alias>`.
+Any module can be imported bare, even when some of its names collide with names from other imports.
+The `from <package>` clause disambiguates a module name that more than one package publishes;
+it is independent of aliasing and may appear on either form.
+An alias may itself be multi-segment (e.g. `as error.file`).
+There is no `import qualified` form.
 
-A body reference to an imported name is written bare (`cos`), fully qualified (`hydra.core.lib.math.cos`),
-or qualified by the import's alias (`m.cos` after `import hydra.core.lib.math as m`).
-A shortened prefix is not an alias: after a bare `import hydra.core.lib.math`, `math.cos` is read as the
-absolute name `math.cos`, not as a reference into the imported module.
-When no module in scope declares that absolute name, and its prefix matches the trailing segment(s) of a
-bare import's module name, parsing fails with
-``math.cos: no binding; did you mean `import hydra.core.lib.math as math`?`` (#884).
-To write `math.cos`, import the module `as math`.
-(If a module named `math` is itself in scope, `math.cos` resolves as an absolute name and is not flagged.)
+A body reference to a name is resolved per reference, not per import:
 
-Every module a file actually depends on gets its own `import` line — bare or aliased — regardless
-of whether any BODY reference to it ends up printed unqualified (§6.4); an import line is never
-omitted just because its dependency happens to be read-safe. The printed text is required to
-state its own dependencies in full: a build or editor tool loading a `.hydra` file in isolation
-reads the import list to know what else to load, and a reparse must be able to resolve every name
-the file uses without any information beyond the file's own text plus each imported module's
-declared names (#711).
+1. A local variable (a lambda or let binding) shadows the module's own definitions, and those shadow imports.
+   A library that later adds a name therefore never breaks a module that defines the same name.
+2. A bare reference `foo` that no binder or own definition claims resolves when exactly one imported module defines it.
+3. An alias is permission, not obligation.
+   After `import hydra.core.lib.math as math`, both `math.cos` and a bare `cos` are valid, as long as `cos` is unambiguous.
+4. A bare reference that two or more imported modules define is an error.
+   The message names every candidate module and suggests the prefixed form (`a.foo` or `b.foo`),
+   noting that the module must be aliased if it has no alias yet.
+   No preference rule ever picks one candidate, so a library that later adds a colliding definition breaks the build
+   loudly instead of silently changing what a program means.
+5. A fully qualified name (`hydra.core.lib.math.cos`) always resolves.
 
-### 6.4 Alias selection and body-reference bareness (informative)
+A prefix is only an alias when the import declares one.
+After a bare `import hydra.core.lib.math`, `math.cos` is read as the absolute name `math.cos`, which names nothing and
+fails with an error suggesting `import hydra.core.lib.math as math`.
 
-The alias (or bareness) of each import LINE is chosen by the printer, not carried in the AST: a
-module dependency has no alias field of its own. Printing a module computes, for every imported
-module, whether its import line can stay bare — leaving it unqualified introduces no local-name
-collision, either against another import or against the printed module's own declared names — and
-resolves the remaining collisions with the shortest-unique-dotted-suffix available, preferring to
-leave the more heavily referenced side of a collision bare.
+Every module a file actually depends on gets its own `import` line, bare or aliased, regardless of how its names are
+written in the body.
+A build or editor tool loading a `.hydra` file in isolation reads the import list to know what else to load, and a reparse
+must be able to resolve every name the file uses from the file's own text plus each imported module's declared names (#711).
+Type-level and term-level names are resolved separately, each by the rules above (#906).
 
-Separately, and independently of the import line's own bareness, a BODY reference to a name from
-an aliased import may still print unqualified (e.g. `ifElse` rather than `logic.ifElse`) when doing
-so is provably safe for the round trip (the readability rule "only use namespace prefixes when there
-are conflicts", #711, #805). A referenced local name prints bare only when it is
-(a) declared by the imported module, (b) not declared by any OTHER import this file also declares
-or by the file's own definitions, and (c) never shadowed by a lambda/let/forall binder anywhere in
-the file — condition (c) is a module-wide, not site-local, check: a binder with the same name
-ANYWHERE in the file forces qualification for that name everywhere, even where the specific
-reference site has no actual conflict. This is conservative (never prints an unsafe bare name, but
-occasionally qualifies a name that a site-local analysis could have left bare) by deliberate
-choice, trading a strictly safe over-approximation for not needing to thread binder scope through
-every term/type printing function.
+### 6.4 Alias selection and reference prefixes (informative)
 
-A body reference's bareness is resolved the same way on reparse: the parser looks up each bare
-name against (in order) the current binder scope, the file's own definitions, then the unique
-module AMONG THIS FILE'S OWN DECLARED IMPORTS that defines it — using each imported module's
-declared-name set (supplied to the parser by its caller; see `hydra.core.parse.packaging`'s
-`parseModuleWith`) purely to answer "does this import declare this name," never to search outside
-the file's own import list. An unresolved or ambiguous bare name (declared by zero or more than
-one of the file's own imports) is a hard parse error — the parser never guesses.
+The printer chooses the form of every import and reference deterministically, so that printing then parsing round-trips.
+An import is printed bare unless at least one of the module's references to it is ambiguous.
+A reference is ambiguous when its local name is also declared by another import or by the printed module itself,
+when a lambda, let or forall binder anywhere in the module uses the same name, or when the printer does not know the
+imported module's declared names (a context-free print, with no universe).
+An ambiguous reference needs a prefix; every other reference to the module prints bare.
+The check is on the local name, so one ambiguous name prefixes every reference to it, from any module.
+The binder check is module-wide rather than site-local: it is conservative, never printing an unsafe bare name, but it
+can prefix a name that a site-local analysis would have left bare.
+
+A module with at least one ambiguous reference gets an alias on its import line:
+the shortest unique dotted suffix of its name, so `hydra.core.lib.math` becomes `math`
+and two modules ending in `.file` become `error.file` and `file`.
+Only the ambiguous references carry the alias prefix.
+
+On reparse, the parser resolves each bare name against, in order, the current binder scope, the file's own definitions,
+then the unique module among the file's own declared imports that defines it.
+It uses each imported module's declared-name set (supplied by its caller; see `hydra.core.parse.packaging`'s
+`parseModuleWith`) purely to answer whether an import declares a name.
+An unresolved name, or one declared by more than one of the file's imports, is a hard parse error; the parser never guesses.
 
 When the reader also has a type environment (`parseModuleWithTypes`, which `parseModules` uses; §6.5),
 a module is read in this order:
@@ -950,9 +948,8 @@ and omitted optional record fields are filled with `none` (§4, #877).
 Because the wrapper correction comes before name resolution, the wrapped variable is resolved like any other
 bare name.
 
-This specification states the *syntax* an import line may take (§6.3) and the fact that a body
-reference may be qualified or bare; the collision-resolution and bareness-decision algorithms
-themselves are implementation details of the printer/parser pair, not part of the grammar.
+This specification states the syntax an import line may take and the resolution rules of §6.3;
+the printer's collision and prefix decisions (§6.4) are implementation details of the printer/parser pair, not part of the grammar.
 
 ### 6.5 File layout
 
@@ -1010,15 +1007,14 @@ definition that exists only in `.hydra` (with no Haskell DSL copy) is visible to
   readability win to close the gap. The readability rule "only use namespace prefixes when there
   are conflicts" (2026-11-09) replaced it with the richer fix the 2026-10-31 note had left for later: give the
   parser access to each imported module's own declared names. Both the import LINE's own
-  bareness/alias choice (§6.4, unconditional per-import, independent of body usage) and a BODY
-  reference's bareness (also §6.4, conditional on provable round-trip safety) are now resolved by
+  bareness/alias choice and each BODY reference's prefix (both §6.4, decided per reference since #906) are resolved by
   threading a `Map ModuleName (Set Name)` universe through both the printer
   (`moduleAliasesWith`) and the parser (`parseModuleWith`) — the parser scopes its lookups to the
   file's own declared imports (recovered from the text, per the invariant that every dependency
   always gets a printed import line), using the universe only to answer "does THIS import declare
   that name." The round trip is therefore exact in both directions: a reparse resolves every bare
-  reference the printer judged safe, and a context-free caller (no universe supplied) gets the
-  fully-conservative pre-fix behavior — every import aliased, nothing printed bare — as the exact
+  reference the printer left bare, and a context-free caller (no universe supplied) gets the
+  fully-conservative behavior — every import aliased, every reference prefixed — as the exact
   `Map.empty` degenerate case of the same functions, not a separate code path.
 - **Doc-comment description placement, by definition kind (#711).** In printed `.hydra` files, a
   definition's description is always a leading `##` block; a trailing `@{description=...}` never
