@@ -1,0 +1,855 @@
+# hydra-syntax: 2
+## Lisp serializer: converts Lisp AST to concrete syntax for Clojure, Emacs Lisp, Common Lisp, or Scheme
+module hydra.lisp.serde
+
+import hydra.core.constants
+import hydra.core.formatting
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.math
+import hydra.core.lib.optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+import hydra.core.serialization
+import hydra.lisp.syntax
+
+## Serialize an and expression: (and expr1 expr2 ...)
+term andExpressionToExpr = λd, andExpr. parens
+    (spaceSepAdaptive
+      (lists.concat2
+        [cst "and"]
+        (lists.map (expressionToExpr d) (AndExpression/expressions andExpr))))
+
+## Serialize a function application, using funcall for computed function positions in Lisp-2 dialects
+term applicationToExpr = λd, app.
+  let funExpr := Application/function app, fun := expressionToExpr d funExpr, args := lists.map (expressionToExpr d) (Application/arguments app), funcallWhenComputed := case Expression funExpr {variable s = false, _ = true}, needsFuncall := case Dialect d {
+      commonLisp u = funcallWhenComputed,
+      emacsLisp u = funcallWhenComputed,
+      _ = false}, allParts := ifElse
+      needsFuncall
+      (lists.concat2 [cst "funcall", fun] args)
+      (lists.concat2 [fun] args)
+  in parens (spaceSepAdaptive allParts)
+
+## Serialize a case expression
+term caseExpressionToExpr = λd, caseExpr.
+  let scrutinee := expressionToExpr d (CaseExpression/scrutinee caseExpr), clauses := CaseExpression/clauses caseExpr, dflt := CaseExpression/default caseExpr, clauseExprs := lists.map
+      (λc. parens
+          (spaceSepAdaptive
+            [parens (spaceSepAdaptive (lists.map (expressionToExpr d) (CaseClause/keys c))), expressionToExpr d (CaseClause/body c)]))
+      clauses, defaultPart := match
+      dflt
+      []
+      (λe. [parens (spaceSepAdaptive [cst "else", expressionToExpr d e])])
+  in parens
+    (spaceSepAdaptive
+      (lists.concat [[cst "case", scrutinee], clauseExprs, defaultPart]))
+
+## Serialize a comment
+term commentToExpr = λc. let text := Comment/text c in cst (ifElse (equal text "") ";" (strings.concat2 "; " text))
+
+## Serialize a cond expression
+term condExpressionToExpr = λd, condExpr.
+  let clauses := CondExpression/clauses condExpr, dflt := CondExpression/default condExpr
+  in case Dialect d {
+    clojure _ = let clauseExprs := lists.concat
+          (lists.map
+            (λc. [expressionToExpr d (CondClause/condition c), expressionToExpr d (CondClause/body c)])
+            clauses), defaultPart := match
+          dflt
+          []
+          (λe. [cst ":else", expressionToExpr d e])
+      in parens
+        (spaceSepAdaptive
+          (lists.concat [[cst "cond"], clauseExprs, defaultPart])),
+    emacsLisp _ = let clauseExprs := lists.map
+          (λc. parens
+              (spaceSepAdaptive
+                [expressionToExpr d (CondClause/condition c), expressionToExpr d (CondClause/body c)]))
+          clauses, defaultPart := match
+          dflt
+          []
+          (λe. [parens (spaceSepAdaptive [cst "t", expressionToExpr d e])])
+      in parens
+        (spaceSepAdaptive
+          (lists.concat [[cst "cond"], clauseExprs, defaultPart])),
+    commonLisp _ = let clauseExprs := lists.map
+          (λc. parens
+              (spaceSepAdaptive
+                [expressionToExpr d (CondClause/condition c), expressionToExpr d (CondClause/body c)]))
+          clauses, defaultPart := match
+          dflt
+          []
+          (λe. [parens (spaceSepAdaptive [cst "t", expressionToExpr d e])])
+      in parens
+        (spaceSepAdaptive
+          (lists.concat [[cst "cond"], clauseExprs, defaultPart])),
+    scheme _ = let clauseExprs := lists.map
+          (λc. parens
+              (spaceSepAdaptive
+                [expressionToExpr d (CondClause/condition c), expressionToExpr d (CondClause/body c)]))
+          clauses, defaultPart := match
+          dflt
+          []
+          (λe. [parens (spaceSepAdaptive [cst "else", expressionToExpr d e])])
+      in parens
+        (spaceSepAdaptive
+          (lists.concat [[cst "cond"], clauseExprs, defaultPart]))}
+
+## Serialize a constant definition
+term constantDefinitionToExpr = λd, cdef.
+  let name := symbolToExpr (ConstantDefinition/name cdef), value := expressionToExpr d (ConstantDefinition/value cdef)
+  in parens (spaceSepAdaptive [cst (defconstKeyword d), name, value])
+
+## Decode a canonical decimal digit string into a ((sign, digits), scale) nested pair
+term decimalDigitsAndScale = λs.
+  let eParts := strings.splitOn "e" s in
+  let mantissa := withDefault "" (lists.head eParts) in
+  let expText := withDefault "" (lists.head (lists.drop 1:int32 eParts)) in
+  let expTextUnplussed := ifElse
+      (equal
+        (withDefault 0:int32 (strings.charAt 0:int32 expText))
+        43:int32)
+      (strings.fromList (lists.drop 1:int32 (strings.toList expText)))
+      expText in
+  let expPart := withDefault 0:int32 (parseInt32 expTextUnplussed) in
+  let isNeg := equal (withDefault 0:int32 (strings.charAt 0:int32 mantissa)) 45:int32 in
+  let unsigned := ifElse
+      isNeg
+      (strings.fromList (lists.drop 1:int32 (strings.toList mantissa)))
+      mantissa in
+  let dotParts := strings.splitOn "." unsigned in
+  let intPart := withDefault "" (lists.head dotParts) in
+  let fracPart := withDefault "" (lists.head (lists.drop 1:int32 dotParts)) in
+  let rawDigits := strings.concat2 intPart fracPart in
+  let rawScale := sub (strings.length fracPart) expPart in
+  let sign := ifElse isNeg "-" "" in
+  ifElse
+    (lt rawScale 0:int32)
+    ((sign, strings.concat2 rawDigits (strings.fromList (lists.replicate (negate rawScale) 48:int32))), 0:int32)
+    ((sign, rawDigits), rawScale)
+
+## The keyword for variable definitions
+term defKeyword = λd. case Dialect d {
+    clojure _ = "def",
+    emacsLisp _ = "defvar",
+    commonLisp _ = "cl:defvar",
+    scheme _ = "define"}
+
+## The keyword for constant definitions
+term defconstKeyword = λd. case Dialect d {
+    clojure _ = "def",
+    emacsLisp _ = "defconst",
+    commonLisp _ = "cl:defconstant",
+    scheme _ = "define"}
+
+## The keyword for named function definitions
+term defnKeyword = λd. case Dialect d {
+    clojure _ = "defn",
+    emacsLisp _ = "defun",
+    commonLisp _ = "cl:defun",
+    scheme _ = "define"}
+
+## The keyword for record/struct definitions
+term defrecordKeyword = λd. case Dialect d {
+    clojure _ = "defrecord",
+    emacsLisp _ = "cl-defstruct",
+    commonLisp _ = "cl:defstruct",
+    scheme _ = "define-record-type"}
+
+## Serialize a do/progn/begin expression
+term doExpressionToExpr = λd, doExpr.
+  let kw := case Dialect d {
+      clojure _ = "do",
+      emacsLisp _ = "progn",
+      commonLisp _ = "progn",
+      scheme _ = "begin"}
+  in parens
+    (spaceSepAdaptive
+      (lists.concat2
+        [cst kw]
+        (lists.map (expressionToExpr d) (DoExpression/expressions doExpr))))
+
+## Serialize a docstring as a comment
+term docstringToExpr = λds.
+  let text := Docstring/ ds
+  in cst (ifElse (equal text "") ";;" (strings.concat [";; ", text]))
+
+## Serialize an export declaration
+term exportDeclarationToExpr = λd, edecl.
+  let syms := lists.map symbolToExpr (ExportDeclaration/symbols edecl)
+  in case Dialect d {
+    clojure _ = cst "",
+    emacsLisp _ = newlineSep
+        (lists.map
+          (λs. parens
+              (spaceSepAdaptive [cst "provide", noSep [cst "'", s]]))
+          syms),
+    commonLisp _ = parens
+        (spaceSepAdaptive
+          (lists.concat2
+            [cst ":export"]
+            (lists.map (λs. noSep [cst ":", s]) syms))),
+    scheme _ = parens (spaceSepAdaptive (lists.concat2 [cst "export"] syms))}
+
+## Serialize a Lisp expression
+term expressionToExpr = λd, expr. case Expression expr {
+    application a = applicationToExpr d a,
+    lambda l = lambdaToExpr d l,
+    let l = letExpressionToExpr d l,
+    if i = ifExpressionToExpr d i,
+    cond c = condExpressionToExpr d c,
+    case c = caseExpressionToExpr d c,
+    and a = andExpressionToExpr d a,
+    or o = orExpressionToExpr d o,
+    not n = notExpressionToExpr d n,
+    do e = doExpressionToExpr d e,
+    begin e = parens
+        (spaceSepAdaptive
+          (lists.concat2
+            [cst "begin"]
+            (lists.map (expressionToExpr d) (BeginExpression/expressions e)))),
+    variable v = variableReferenceToExpr d v,
+    literal l = literalToExpr d l,
+    list l = listLiteralToExpr d l,
+    vector v = vectorLiteralToExpr d v,
+    map m = mapLiteralToExpr d m,
+    set s = setLiteralToExpr d s,
+    cons c = parens
+        (spaceSepAdaptive
+          [cst "cons", expressionToExpr d (ConsExpression/head c), expressionToExpr d (ConsExpression/tail c)]),
+    dottedPair p = parens
+        (spaceSepAdaptive
+          [expressionToExpr d (DottedPair/car p), cst ".", expressionToExpr d (DottedPair/cdr p)]),
+    fieldAccess fa = fieldAccessToExpr d fa,
+    typeAnnotation ta = expressionToExpr d (TypeAnnotation/expression ta),
+    quote q = noSep [cst "'", expressionToExpr d (QuoteExpression/body q)],
+    quasiquote q = noSep [cst "`", expressionToExpr d (QuasiquoteExpression/body q)],
+    unquote u = case Dialect d {
+        clojure _ = noSep
+            [cst "~", expressionToExpr d (UnquoteExpression/body u)],
+        emacsLisp _ = noSep
+            [cst ",", expressionToExpr d (UnquoteExpression/body u)],
+        commonLisp _ = noSep
+            [cst ",", expressionToExpr d (UnquoteExpression/body u)],
+        scheme _ = noSep
+            [cst ",", expressionToExpr d (UnquoteExpression/body u)]},
+    splicingUnquote su = case Dialect d {
+        clojure _ = noSep
+            [cst "~@", expressionToExpr d (SplicingUnquoteExpression/body su)],
+        emacsLisp _ = noSep
+            [cst ",@", expressionToExpr d (SplicingUnquoteExpression/body su)],
+        commonLisp _ = noSep
+            [cst ",@", expressionToExpr d (SplicingUnquoteExpression/body su)],
+        scheme _ = noSep
+            [cst ",@", expressionToExpr d (SplicingUnquoteExpression/body su)]},
+    sExpression s = sExpressionToExpr s}
+
+## The boolean false expression
+term falseExpr = λd. case Dialect d {
+    clojure _ = cst "false",
+    emacsLisp _ = cst "nil",
+    commonLisp _ = cst "cl:nil",
+    scheme _ = cst "#f"}
+
+## Serialize a field access expression
+term fieldAccessToExpr = λd, fa.
+  let rtype := symbolToExpr (FieldAccess/recordType fa), field := symbolToExpr (FieldAccess/field fa), target := expressionToExpr d (FieldAccess/target fa)
+  in case Dialect d {
+    clojure _ = parens (spaceSepAdaptive [noSep [cst ":", field], target]),
+    emacsLisp _ = parens (spaceSepAdaptive [noSep [rtype, cst "-", field], target]),
+    commonLisp _ = parens (spaceSepAdaptive [noSep [rtype, cst "-", field], target]),
+    scheme _ = parens (spaceSepAdaptive [noSep [rtype, cst "-", field], target])}
+
+## Format a float64 value as a dialect-specific literal string, including special values like NaN and infinities
+term formatLispFloat = λd, v.
+  let s := printFloat64 v
+  in ifElse
+    (equal s "NaN")
+    (case Dialect d {
+      clojure _ = "Double/NaN",
+      scheme _ = "+nan.0",
+      commonLisp _ = "+hydra-nan+",
+      emacsLisp _ = "0.0e+NaN"})
+    (ifElse
+      (equal s "Infinity")
+      (case Dialect d {
+        clojure _ = "Double/POSITIVE_INFINITY",
+        scheme _ = "+inf.0",
+        commonLisp _ = "+hydra-pos-inf+",
+        emacsLisp _ = "1.0e+INF"})
+      (ifElse
+        (equal s "-Infinity")
+        (case Dialect d {
+          clojure _ = "Double/NEGATIVE_INFINITY",
+          scheme _ = "-inf.0",
+          commonLisp _ = "+hydra-neg-inf+",
+          emacsLisp _ = "-1.0e+INF"})
+        s))
+
+## Serialize a function definition
+term functionDefinitionToExpr = λd, fdef.
+  let name := symbolToExpr (FunctionDefinition/name fdef), params := lists.map symbolToExpr (FunctionDefinition/params fdef), body := lists.map (expressionToExpr d) (FunctionDefinition/body fdef)
+  in case Dialect d {
+    clojure _ = parens
+        (spaceSepAdaptive
+          (lists.concat
+            [[cst "defn", name], [brackets squareBrackets inlineStyle (spaceSep params)], body])),
+    emacsLisp _ = parens
+        (spaceSepAdaptive
+          (lists.concat
+            [[cst "defun", name], [parens (spaceSepAdaptive params)], body])),
+    commonLisp _ = parens
+        (spaceSepAdaptive
+          (lists.concat
+            [[cst "defun", name], [parens (spaceSepAdaptive params)], body])),
+    scheme _ = parens
+        (spaceSepAdaptive
+          (lists.concat
+            [[cst "define"], [parens (spaceSepAdaptive (lists.concat2 [name] params))], body]))}
+
+## Serialize an if expression: (if test then else)
+term ifExpressionToExpr = λd, ifExpr.
+  let cond := expressionToExpr d (IfExpression/condition ifExpr), then := expressionToExpr d (IfExpression/then ifExpr), else := IfExpression/else ifExpr, elsePart := match else [] (λe. [expressionToExpr d e])
+  in parens (spaceSepAdaptive (lists.concat [[cst "if", cond, then], elsePart]))
+
+## Serialize an import declaration
+term importDeclarationToExpr = λd, idecl.
+  let modName := NamespaceName/ (ImportDeclaration/module idecl)
+  in case Dialect d {
+    clojure _ = parens
+        (spaceSepAdaptive
+          [cst ":require", brackets squareBrackets inlineStyle (spaceSep [cst modName])]),
+    emacsLisp _ = parens
+        (spaceSepAdaptive
+          [cst "require", noSep [cst "'", cst modName]]),
+    commonLisp _ = parens
+        (spaceSepAdaptive
+          [cst ":use", cst (strings.concat2 ":" modName)]),
+    scheme _ = parens (spaceSepAdaptive [cst "import", parens (cst modName)])}
+
+## Serialize a keyword
+term keywordToExpr = λd, k.
+  let name := Keyword/name k, ns := Keyword/namespace k
+  in case Dialect d {
+    scheme _ = noSep [cst "'", cst name],
+    _ = cst (match ns (strings.concat2 ":" name) (λn. strings.concat [n, "/:", name]))}
+
+## The keyword for anonymous functions
+term lambdaKeyword = λd. case Dialect d {
+    clojure _ = "fn",
+    emacsLisp _ = "lambda",
+    commonLisp _ = "cl:lambda",
+    scheme _ = "lambda"}
+
+## Serialize a lambda expression
+term lambdaToExpr = λd, lam.
+  let params := lists.map symbolToExpr (Lambda/params lam), body := lists.map (expressionToExpr d) (Lambda/body lam), mname := Lambda/name lam, kw := lambdaKeyword d
+  in case Dialect d {
+    clojure _ = match
+        mname
+        (parens
+          (spaceSepAdaptive
+            (lists.concat
+              [[cst kw], [brackets squareBrackets inlineStyle (spaceSep params)], body])))
+        (λsym. parens
+            (spaceSepAdaptive
+              (lists.concat
+                [[cst kw, symbolToExpr sym], [brackets squareBrackets inlineStyle (spaceSep params)], body]))),
+    emacsLisp _ = parens
+        (spaceSepAdaptive
+          (lists.concat [[cst kw], [parens (spaceSepAdaptive params)], body])),
+    commonLisp _ = parens
+        (spaceSepAdaptive
+          (lists.concat [[cst kw], [parens (spaceSepAdaptive params)], body])),
+    scheme _ = parens
+        (spaceSepAdaptive
+          (lists.concat [[cst kw], [parens (spaceSepAdaptive params)], body]))}
+
+## Serialize a let expression
+term letExpressionToExpr = λd, letExpr.
+  let `kind` := LetExpression/kind letExpr, bindings := LetExpression/bindings letExpr, body := lists.map (expressionToExpr d) (LetExpression/body letExpr), bindingPairs := lists.map
+      (λb. case LetBinding b {
+          simple sb = (symbolToExpr (SimpleBinding/name sb), expressionToExpr d (SimpleBinding/value sb)),
+          destructuring _ = (cst "<destructuring>", cst "<destructuring>")})
+      bindings
+  in case Dialect d {
+    clojure _ = case LetKind `kind` {
+        recursive _ = let fnSpecs := lists.map
+              (λb. case LetBinding b {
+                  simple sb = let name := symbolToExpr (SimpleBinding/name sb), val := SimpleBinding/value sb
+                    in case Expression val {
+                      lambda lam = let params := lists.map
+                            symbolToExpr
+                            (Lambda/params lam), lbody := lists.map
+                            (expressionToExpr d)
+                            (Lambda/body lam)
+                        in parens
+                          (spaceSepAdaptive
+                            (lists.concat
+                              [[name], [brackets squareBrackets inlineStyle (spaceSep params)], lbody])),
+                      _ = parens
+                          (spaceSepAdaptive
+                            [name, expressionToExpr d val])},
+                  destructuring _ = cst "<destructuring>"})
+              bindings
+          in parens
+            (spaceSepAdaptive
+              (lists.concat
+                [[cst "letfn"], [brackets squareBrackets inlineStyle (spaceSep fnSpecs)], body])),
+        parallel _ = parens
+            (spaceSepAdaptive
+              (lists.concat
+                [
+                  [cst "let"],
+                  [brackets squareBrackets inlineStyle (spaceSep (lists.concat (lists.map (λp. [first p, second p]) bindingPairs)))],
+                  body])),
+        sequential _ = parens
+            (spaceSepAdaptive
+              (lists.concat
+                [
+                  [cst "let"],
+                  [brackets squareBrackets inlineStyle (spaceSep (lists.concat (lists.map (λp. [first p, second p]) bindingPairs)))],
+                  body]))},
+    emacsLisp _ = let kw := case LetKind `kind` {
+          parallel _ = "let",
+          sequential _ = "let*",
+          recursive _ = "letrec"}, bindingExprs := lists.map
+          (λp. parens
+              (spaceSepAdaptive [first p, second p]))
+          bindingPairs
+      in parens
+        (spaceSepAdaptive
+          (lists.concat
+            [[cst kw], [parens (spaceSepAdaptive bindingExprs)], body])),
+    commonLisp _ = let kw := case LetKind `kind` {
+          parallel _ = "let",
+          sequential _ = "let*",
+          recursive _ = "letrec"}, bindingExprs := lists.map
+          (λp. parens
+              (spaceSepAdaptive [first p, second p]))
+          bindingPairs
+      in parens
+        (spaceSepAdaptive
+          (lists.concat
+            [[cst kw], [parens (spaceSepAdaptive bindingExprs)], body])),
+    scheme _ = let kw := case LetKind `kind` {
+          parallel _ = "let",
+          sequential _ = "let*",
+          recursive _ = "letrec"}, bindingExprs := lists.map
+          (λp. parens
+              (spaceSepAdaptive [first p, second p]))
+          bindingPairs
+      in parens
+        (spaceSepAdaptive
+          (lists.concat
+            [[cst kw], [parens (spaceSepAdaptive bindingExprs)], body]))}
+
+## The keyword for list construction
+term listKeyword = λd. case Dialect d {clojure _ = "list", emacsLisp _ = "list", commonLisp _ = "cl:list", scheme _ = "list"}
+
+## Serialize a list literal
+term listLiteralToExpr = λd, ll.
+  let elems := lists.map (expressionToExpr d) (ListLiteral/elements ll), quoted := ListLiteral/quoted ll
+  in ifElse
+    quoted
+    (noSep [cst "'", parens (spaceSepAdaptive elems)])
+    (parens (spaceSepAdaptive (lists.concat2 [cst (listKeyword d)] elems)))
+
+## Serialize a literal value
+term literalToExpr = λd, lit. case Literal lit {
+    integer i = cst (printBigint (IntegerLiteral/value i)),
+    float f = cst (formatLispFloat d (FloatLiteral/value f)),
+    decimal dec = let digits := DecimalLiteral/digits dec
+      in case Dialect d {
+        clojure _ = cst (strings.concat2 digits "M"),
+        commonLisp _ = let parts := decimalDigitsAndScale digits in
+          let signDigits := first parts in
+          let scale := second parts in
+          let coefficientText := strings.concat2
+              (first signDigits)
+              (second signDigits) in
+          cst
+            (strings.concat
+              ["'(", coefficientText, " . ", printInt32 scale, ")"]),
+        emacsLisp _ = let parts := decimalDigitsAndScale digits in
+          let signDigits := first parts in
+          let scale := second parts in
+          let coefficientText := strings.concat2
+              (first signDigits)
+              (second signDigits) in
+          cst
+            (strings.concat
+              ["'(", coefficientText, " . ", printInt32 scale, ")"]),
+        scheme _ = let parts := decimalDigitsAndScale digits in
+          let signDigits := first parts in
+          let scale := second parts in
+          let coefficientText := strings.concat2
+              (first signDigits)
+              (second signDigits) in
+          cst
+            (strings.concat
+              ["'(", coefficientText, " . ", printInt32 scale, ")"]),
+        _ = cst (strings.concat2 digits "M")},
+    string s = let e1 := strings.join "\\\\" (strings.splitOn "\\" s)
+      in case Dialect d {
+        commonLisp _ = let escaped := strings.join
+              "\\\""
+              (strings.splitOn "\"" e1)
+          in cst (strings.concat ["\"", escaped, "\""]),
+        clojure _ = let e2 := strings.join
+              "\\n"
+              (strings.splitOn (strings.fromList [10:int32]) e1) in
+          let e3 := strings.join
+              "\\r"
+              (strings.splitOn (strings.fromList [13:int32]) e2) in
+          let e4 := strings.join
+              "\\t"
+              (strings.splitOn (strings.fromList [9:int32]) e3) in
+          let escaped := strings.join
+              "\\\""
+              (strings.splitOn "\"" e4) in
+          cst (strings.concat ["\"", escaped, "\""]),
+        emacsLisp _ = let e2 := strings.join
+              "\\n"
+              (strings.splitOn
+                (strings.fromList [10:int32])
+                e1) in
+          let e3 := strings.join
+              "\\r"
+              (strings.splitOn
+                (strings.fromList [13:int32])
+                e2) in
+          let e4 := strings.join
+              "\\t"
+              (strings.splitOn (strings.fromList [9:int32]) e3) in
+          let escaped := strings.join
+              "\\\""
+              (strings.splitOn "\"" e4) in
+          cst (strings.concat ["\"", escaped, "\""]),
+        scheme _ = let e2 := strings.join
+              "\\n"
+              (strings.splitOn (strings.fromList [10:int32]) e1) in
+          let e3 := strings.join
+              "\\r"
+              (strings.splitOn (strings.fromList [13:int32]) e2) in
+          let e4 := strings.join
+              "\\t"
+              (strings.splitOn (strings.fromList [9:int32]) e3) in
+          let escaped := strings.join "\\\"" (strings.splitOn "\"" e4) in
+          cst (strings.concat ["\"", escaped, "\""])},
+    character c = let ch := CharacterLiteral/value c
+      in case Dialect d {
+        clojure _ = cst (strings.concat2 "\\" ch),
+        emacsLisp _ = cst (strings.concat2 "?" ch),
+        commonLisp _ = cst (strings.concat2 "#\\" ch),
+        scheme _ = cst (strings.concat2 "#\\" ch)},
+    boolean b = ifElse b (trueExpr d) (falseExpr d),
+    nil _ = nilExpr d,
+    keyword k = keywordToExpr d k,
+    symbol s = noSep [cst "'", symbolToExpr s]}
+
+## Serialize a macro definition
+term macroDefinitionToExpr = λd, mdef.
+  let name := symbolToExpr (MacroDefinition/name mdef), params := lists.map symbolToExpr (MacroDefinition/params mdef), body := lists.map (expressionToExpr d) (MacroDefinition/body mdef)
+  in case Dialect d {
+    clojure _ = parens
+        (spaceSepAdaptive
+          (lists.concat
+            [[cst "defmacro", name], [brackets squareBrackets inlineStyle (spaceSep params)], body])),
+    emacsLisp _ = parens
+        (spaceSepAdaptive
+          (lists.concat
+            [[cst "defmacro", name], [parens (spaceSepAdaptive params)], body])),
+    commonLisp _ = parens
+        (spaceSepAdaptive
+          (lists.concat
+            [[cst "defmacro", name], [parens (spaceSepAdaptive params)], body])),
+    scheme _ = parens
+        (spaceSepAdaptive
+          (lists.concat [[cst "define-syntax", name], body]))}
+
+## Serialize a map literal
+term mapLiteralToExpr = λd, ml.
+  let entries := MapLiteral/entries ml
+  in case Dialect d {
+    clojure _ = brackets
+        curlyBraces
+        inlineStyle
+        (spaceSep
+          (lists.concat
+            (lists.map
+              (λe. [expressionToExpr d (MapEntry/key e), expressionToExpr d (MapEntry/value e)])
+              entries))),
+    emacsLisp _ = noSep
+        [
+          cst "'",
+          parens
+            (spaceSepAdaptive
+              (lists.map
+                (λe. parens (spaceSepAdaptive [expressionToExpr d (MapEntry/key e), cst ".", expressionToExpr d (MapEntry/value e)]))
+                entries))],
+    commonLisp _ = noSep
+        [
+          cst "'",
+          parens
+            (spaceSepAdaptive
+              (lists.map
+                (λe. parens (spaceSepAdaptive [expressionToExpr d (MapEntry/key e), cst ".", expressionToExpr d (MapEntry/value e)]))
+                entries))],
+    scheme _ = parens
+        (spaceSepAdaptive
+          (lists.concat2
+            [cst "list"]
+            (lists.map
+              (λe. parens
+                  (spaceSepAdaptive
+                    [cst "cons", expressionToExpr d (MapEntry/key e), expressionToExpr d (MapEntry/value e)]))
+              entries)))}
+
+## Serialize a module declaration
+term moduleDeclarationToExpr = λd, mdecl.
+  let name := NamespaceName/ (ModuleDeclaration/name mdecl)
+  in case Dialect d {
+    clojure _ = parens (spaceSepAdaptive [cst "ns", cst name]),
+    emacsLisp _ = newlineSep
+        [
+          parens (spaceSepAdaptive [cst "require", noSep [cst "'", cst "cl-lib"]]),
+          parens (spaceSepAdaptive [cst "provide", noSep [cst "'", cst name]])],
+    commonLisp _ = newlineSep
+        [
+          parens (spaceSepAdaptive [cst "defpackage", cst (strings.concat2 ":" name)]),
+          parens (spaceSepAdaptive [cst "in-package", cst (strings.concat2 ":" name)])],
+    scheme _ = parens
+        (spaceSepAdaptive [cst "define-library", parens (cst name)])}
+
+## The nil expression
+term nilExpr = λd. case Dialect d {
+    clojure _ = cst "nil",
+    emacsLisp _ = cst "nil",
+    commonLisp _ = cst "cl:nil",
+    scheme _ = cst "'()"}
+
+## Serialize a not expression: (not expr)
+term notExpressionToExpr = λd, notExpr. parens
+    (spaceSepAdaptive
+      [cst "not", expressionToExpr d (NotExpression/expression notExpr)])
+
+## Serialize an or expression: (or expr1 expr2 ...)
+term orExpressionToExpr = λd, orExpr. parens
+    (spaceSepAdaptive
+      (lists.concat2
+        [cst "or"]
+        (lists.map (expressionToExpr d) (OrExpression/expressions orExpr))))
+
+## Serialize a full Lisp program
+term programToExpr = λprog.
+  let d := Program/dialect prog, modDecl := Program/module prog, imports := Program/imports prog, exports := Program/exports prog, forms := Program/forms prog, formPart := lists.map (topLevelFormWithCommentsToExpr d) forms, warning := case Dialect d {
+      emacsLisp _ = [cst ";; -*- lexical-binding: t -*-", cst (strings.concat2 "; " warningAutoGeneratedFile)],
+      _ = [cst (strings.concat2 "; " warningAutoGeneratedFile)]}, importNames := lists.map
+      (λidecl. NamespaceName/ (ImportDeclaration/module idecl))
+      imports, exportSyms := lists.concat
+      (lists.map
+        (λedecl. lists.map symbolToExpr (ExportDeclaration/symbols edecl))
+        exports)
+  in case Dialect d {
+    clojure _ = match
+        modDecl
+        (doubleNewlineSep (lists.concat2 warning formPart))
+        (λm.
+          let nameStr := NamespaceName/ (ModuleDeclaration/name m), requireClauses := lists.map
+              (λimp. brackets
+                  squareBrackets
+                  inlineStyle
+                  (spaceSep [cst imp, cst ":refer", cst ":all"]))
+              importNames, nsForm := ifElse
+              (lists.isEmpty requireClauses)
+              (parens (spaceSepAdaptive [cst "ns", cst nameStr]))
+              (parens
+                (newlineSep
+                  [spaceSep [cst "ns", cst nameStr], spaceSep (lists.concat2 [cst "  (:require"] requireClauses), cst ")"])) in
+          let varNames := lists.concat
+              (lists.map
+                (λfwc.
+                  let form := TopLevelFormWithComments/form fwc
+                  in case TopLevelForm form {
+                    variable vd = [symbolToExpr (VariableDefinition/name vd)],
+                    function fd = [symbolToExpr (FunctionDefinition/name fd)],
+                    _ = []})
+                forms) in
+          let declareForm := ifElse
+              (lists.isEmpty varNames)
+              []
+              [parens (spaceSepAdaptive (lists.concat2 [cst "declare"] varNames))] in
+          doubleNewlineSep
+            (lists.concat [warning, [nsForm], declareForm, formPart])),
+    emacsLisp _ = match
+        modDecl
+        (doubleNewlineSep (lists.concat2 warning formPart))
+        (λm.
+          let nameStr := NamespaceName/ (ModuleDeclaration/name m), requireClLib := parens
+              (spaceSepAdaptive
+                [cst "require", noSep [cst "'", cst "cl-lib"]]), requireImports := lists.map
+              (λimp. parens
+                  (spaceSepAdaptive
+                    [cst "require", noSep [cst "'", cst imp]]))
+              importNames, provideForm := parens
+              (spaceSepAdaptive
+                [cst "provide", noSep [cst "'", cst nameStr]])
+          in doubleNewlineSep
+            (lists.concat
+              [warning, [requireClLib], requireImports, formPart, [provideForm]])),
+    commonLisp _ = match
+        modDecl
+        (doubleNewlineSep (lists.concat2 warning formPart))
+        (λm.
+          let nameStr := NamespaceName/ (ModuleDeclaration/name m), colonName := strings.concat2 ":" nameStr, useClause := parens
+              (spaceSepAdaptive
+                (lists.concat2
+                  [cst ":use", cst ":cl"]
+                  (lists.map
+                    (λimp. cst (strings.concat2 ":" imp))
+                    importNames))), exportClause := ifElse
+              (lists.isEmpty exportSyms)
+              []
+              [parens (spaceSepAdaptive (lists.concat2 [cst ":export"] (lists.map (λs. noSep [cst ":", s]) exportSyms)))], defpkgForm := parens
+              (newlineSep
+                (lists.concat
+                  [[spaceSep [cst "defpackage", cst colonName]], [useClause], exportClause])), inpkgForm := parens
+              (spaceSepAdaptive [cst "in-package", cst colonName])
+          in doubleNewlineSep
+            (lists.concat [warning, [defpkgForm, inpkgForm], formPart])),
+    scheme _ = match
+        modDecl
+        (doubleNewlineSep (lists.concat2 warning formPart))
+        (λm.
+          let nameStr := NamespaceName/ (ModuleDeclaration/name m), nameParts := lists.map
+              (λp. convertCaseCamelToLowerSnake p)
+              (strings.splitOn "." nameStr), nameExpr := parens
+              (spaceSepAdaptive (lists.map (λp. cst p) nameParts)), domainImportExprs := lists.map
+              (λidecl.
+                let nsName := NamespaceName/
+                    (ImportDeclaration/module idecl), nsParts := lists.map
+                    (λp. convertCaseCamelToLowerSnake p)
+                    (strings.splitOn "." nsName)
+                in parens
+                  (spaceSepAdaptive
+                    (lists.map (λp. cst p) nsParts)))
+              imports, schemeBaseExpr := parens
+              (spaceSepAdaptive [cst "scheme", cst "base"]), allImportExprs := lists.concat2 [schemeBaseExpr] domainImportExprs, importClause := parens
+              (spaceSepAdaptive
+                (lists.concat2 [cst "import"] allImportExprs)), exportClauses := lists.map
+              (λedecl. exportDeclarationToExpr d edecl)
+              exports, beginClause := parens
+              (newlineSep (lists.concat2 [cst "begin"] formPart)), libraryExpr := parens
+              (newlineSep
+                (lists.concat
+                  [[spaceSep [cst "define-library", nameExpr]], exportClauses, [importClause], [beginClause]]))
+          in doubleNewlineSep (lists.concat2 warning [libraryExpr]))}
+
+## Serialize a record type definition
+term recordTypeDefinitionToExpr = λd, rdef.
+  let name := symbolToExpr (RecordTypeDefinition/name rdef), fields := lists.map
+      (λf. symbolToExpr (FieldDefinition/name f))
+      (RecordTypeDefinition/fields rdef)
+  in case Dialect d {
+    clojure _ = let nameStr := Symbol/ (RecordTypeDefinition/name rdef), fieldNames := lists.map
+          (λf. Symbol/ (FieldDefinition/name f))
+          (RecordTypeDefinition/fields rdef), defrecordForm := parens
+          (spaceSepAdaptive
+            [cst "defrecord", name, brackets squareBrackets inlineStyle (spaceSep fields)]), makeAlias := parens
+          (spaceSepAdaptive
+            (lists.concat
+              [
+                [cst "defn", cst (strings.concat2 "make-" nameStr)],
+                [brackets squareBrackets inlineStyle (spaceSep fields)],
+                [parens (spaceSepAdaptive (lists.concat2 [cst (strings.concat2 "->" nameStr)] (lists.map (λfn. cst fn) fieldNames)))]]))
+      in newlineSep [defrecordForm, makeAlias],
+    emacsLisp _ = parens
+        (spaceSepAdaptive
+          (lists.concat [[cst "cl-defstruct", name], fields])),
+    commonLisp _ = parens
+        (spaceSepAdaptive
+          (lists.concat [[cst "cl:defstruct", name], fields])),
+    scheme _ = let nameStr := Symbol/ (RecordTypeDefinition/name rdef), fieldNames := lists.map
+          (λf. Symbol/ (FieldDefinition/name f))
+          (RecordTypeDefinition/fields rdef), constructor := parens
+          (spaceSepAdaptive
+            (lists.concat2
+              [cst (strings.concat2 "make-" nameStr)]
+              (lists.map (λfn. cst fn) fieldNames))), predicate := cst (strings.concat2 nameStr "?"), accessors := lists.map
+          (λfn. parens
+              (spaceSepAdaptive
+                [cst fn, cst (strings.concat [nameStr, "-", fn])]))
+          fieldNames
+      in parens
+        (spaceSepAdaptive
+          (lists.concat
+            [[cst "define-record-type", name, constructor, predicate], accessors]))}
+
+## Serialize an S-expression escape hatch
+term sExpressionToExpr = λsexpr. case SExpression sexpr {
+    atom a = cst a,
+    list elems = parens (spaceSepAdaptive (lists.map sExpressionToExpr elems))}
+
+## Serialize a set literal
+term setLiteralToExpr = λd, sl.
+  let elems := lists.map (expressionToExpr d) (SetLiteral/elements sl)
+  in case Dialect d {
+    clojure _ = noSep [cst "#", brackets curlyBraces inlineStyle (spaceSep elems)],
+    emacsLisp _ = parens (spaceSepAdaptive (lists.concat2 [cst "list"] elems)),
+    commonLisp _ = parens (spaceSepAdaptive (lists.concat2 [cst "cl:list"] elems)),
+    scheme _ = parens (spaceSepAdaptive (lists.concat2 [cst "list"] elems))}
+
+## Serialize a symbol
+term symbolToExpr = λs. cst (Symbol/ s)
+
+## Serialize a top-level form
+term topLevelFormToExpr = λd, form. case TopLevelForm form {
+    function f = functionDefinitionToExpr d f,
+    variable v = variableDefinitionToExpr d v,
+    constant c = constantDefinitionToExpr d c,
+    recordType r = recordTypeDefinitionToExpr d r,
+    macro m = macroDefinitionToExpr d m,
+    expression e = expressionToExpr d e}
+
+## Serialize a top-level form together with its comments
+term topLevelFormWithCommentsToExpr = λd, fwc.
+  let mdoc := TopLevelFormWithComments/doc fwc, mcomment := TopLevelFormWithComments/comment fwc, form := TopLevelFormWithComments/form fwc, docPart := match mdoc [] (λds. [docstringToExpr ds]), commentPart := match mcomment [] (λc. [commentToExpr c]), formExpr := topLevelFormToExpr d form
+  in newlineSep (lists.concat [commentPart, docPart, [formExpr]])
+
+## The boolean true expression
+term trueExpr = λd. case Dialect d {
+    clojure _ = cst "true",
+    emacsLisp _ = cst "t",
+    commonLisp _ = cst "cl:t",
+    scheme _ = cst "#t"}
+
+## Serialize a variable definition
+term variableDefinitionToExpr = λd, vdef.
+  let name := symbolToExpr (VariableDefinition/name vdef), value := expressionToExpr d (VariableDefinition/value vdef)
+  in parens (spaceSepAdaptive [cst (defKeyword d), name, value])
+
+## Serialize a variable reference
+term variableReferenceToExpr = λd, vref.
+  let name := symbolToExpr (VariableReference/name vref), isFnNs := VariableReference/functionNamespace vref
+  in ifElse
+    isFnNs
+    (case Dialect d {
+      commonLisp _ = noSep [cst "#'", name],
+      clojure _ = name,
+      emacsLisp _ = name,
+      scheme _ = name})
+    name
+
+## Serialize a vector literal
+term vectorLiteralToExpr = λd, vl.
+  let elems := lists.map (expressionToExpr d) (VectorLiteral/elements vl)
+  in case Dialect d {
+    clojure _ = brackets squareBrackets inlineStyle (spaceSep elems),
+    emacsLisp _ = brackets squareBrackets inlineStyle (spaceSep elems),
+    commonLisp _ = noSep [cst "#", parens (spaceSepAdaptive elems)],
+    scheme _ = noSep [cst "#", parens (spaceSepAdaptive elems)]}

@@ -83,7 +83,10 @@ module_ :: Module
 module_ = Module {
             moduleName = (ModuleName "hydra.lisp.language"),
             moduleDefinitions = [toDefinition clojureLanguage, toDefinition commonLispLanguage, toDefinition emacsLispLanguage, toDefinition lispLanguage, toDefinition lispReservedWords, toDefinition schemeLanguage],
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Lexical.ns] L.++ KernelTypes.kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [
+              ModuleName "hydra.core.coders", ModuleName "hydra.core.file", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.model", ModuleName "hydra.core.util",
+              ModuleName "hydra.core.variants"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Language constraints and reserved words for Lisp (covering Clojure, Emacs Lisp, Common Lisp, and Scheme)")}
 -- | Language constraints for Lisp.
 --

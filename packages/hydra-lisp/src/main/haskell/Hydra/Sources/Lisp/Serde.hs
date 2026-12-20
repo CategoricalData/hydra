@@ -50,7 +50,14 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([Constants.ns, Formatting.ns, Serialization.ns] DL.++ (LispSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.constants", ModuleName "hydra.core.formatting",
+              ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists",
+              ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic",
+              ModuleName "hydra.core.lib.math", ModuleName "hydra.core.lib.optionals",
+              ModuleName "hydra.core.lib.ordering", ModuleName "hydra.core.lib.pairs",
+              ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.serialization",
+              ModuleName "hydra.lisp.syntax"],
             moduleMetadata = descriptionMetadata (Just "Lisp serializer: converts Lisp AST to concrete syntax for Clojure, Emacs Lisp, Common Lisp, or Scheme")}
   where
     definitions = [

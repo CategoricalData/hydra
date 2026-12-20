@@ -64,7 +64,19 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> ([moduleName LispLanguageSource.module_, Formatting.ns, Names.ns, Strip.ns, Variables.ns, Analysis.ns, Environment.ns, Predicates.ns, Sorting.ns, Lexical.ns, ModuleName "hydra.core.print.model"] L.++ (LispSyntax.ns:KernelTypes.kernelTypesModuleNames)),
+            moduleDependencies = unqualifiedDep <$> [
+              ModuleName "hydra.core.analysis", ModuleName "hydra.core.environment",
+              ModuleName "hydra.core.formatting", ModuleName "hydra.core.graph",
+              ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.equality",
+              ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals",
+              ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps",
+              ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering",
+              ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.sets",
+              ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.names",
+              ModuleName "hydra.core.packaging", ModuleName "hydra.core.predicates",
+              ModuleName "hydra.core.print.model", ModuleName "hydra.core.sorting", ModuleName "hydra.core.strip",
+              ModuleName "hydra.core.typing", ModuleName "hydra.core.variables", ModuleName "hydra.lisp.language",
+              ModuleName "hydra.lisp.syntax"],
             moduleMetadata = descriptionMetadata (Just "Lisp code generator: converts Hydra type and term modules to Lisp AST")}
   where
     definitions = [

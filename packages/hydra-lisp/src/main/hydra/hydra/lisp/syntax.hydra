@@ -1,0 +1,726 @@
+# hydra-syntax: 2
+## A unified Lisp syntax model covering Clojure, Emacs Lisp, Common Lisp, and Scheme (R7RS). Designed for code generation from Hydra types and terms.
+module hydra.lisp.syntax
+
+## Logical and: (and expr1 expr2 ...)
+type AndExpression = record{
+
+  ## The operand expressions
+  expressions: list Expression}
+
+## Function application: (function arg1 arg2 ...)
+type Application = record{
+
+  ## The function being applied
+  function: Expression,
+
+  ## The arguments
+  arguments: list Expression}
+
+## An explicit begin block (distinct from do for Scheme compatibility)
+type BeginExpression = record{
+
+  ## The expressions to evaluate in sequence
+  expressions: list Expression}
+
+## The style of boolean literals in a dialect
+type BooleanStyle = union{
+  trueFalse: unit,
+  tNil: unit,
+  hashTF: unit}
+
+## A clause in a case expression
+type CaseClause = record{
+
+  ## The matching keys (one or more datum values)
+  keys: list Expression,
+
+  ## The result expression
+  body: Expression}
+
+## Case dispatch on a value. Serializes as (case x key1 expr1 key2 expr2 default) in Clojure, (case x (key1 expr1) (key2 expr2) (otherwise default)) in Common Lisp, (case x ((key1) expr1) ((key2) expr2) (else default)) in Scheme
+type CaseExpression = record{
+
+  ## The expression being dispatched on
+  scrutinee: Expression,
+
+  ## The case clauses
+  clauses: list CaseClause,
+
+  ## Optional default clause
+  default: optional Expression}
+
+## A character literal. Concrete syntax varies: \a (Clojure), ?a (Emacs Lisp), #\a (Common Lisp, Scheme)
+type CharacterLiteral = record{
+
+  ## The character value
+  value: string}
+
+## A comment
+type Comment = record{
+
+  ## The comment style
+  style: CommentStyle,
+
+  ## The comment text
+  text: string}
+
+## The style of a comment
+type CommentStyle = union{
+  line: unit,
+  block: unit,
+  datum: unit}
+
+## A clause in a cond expression
+type CondClause = record{
+
+  ## The test condition
+  condition: Expression,
+
+  ## The result expression
+  body: Expression}
+
+## Multi-branch conditional. Serializes as (cond test1 expr1 test2 expr2 :else default) in Clojure, (cond (test1 expr1) (test2 expr2) (t default)) in Emacs Lisp and Common Lisp, (cond (test1 expr1) (test2 expr2) (else default)) in Scheme
+type CondExpression = record{
+
+  ## The condition-expression pairs
+  clauses: list CondClause,
+
+  ## Optional default expression
+  default: optional Expression}
+
+## A cons expression: (cons head tail)
+type ConsExpression = record{
+
+  ## The head element
+  head: Expression,
+
+  ## The tail (typically a list or another cons)
+  tail: Expression}
+
+## A constant definition. Serializes as (def ^:const name value) in Clojure, (defconst name value) in Emacs Lisp, (defconstant name value) in Common Lisp. Scheme has no dedicated constant form; uses define.
+type ConstantDefinition = record{
+
+  ## The constant name
+  name: Symbol,
+
+  ## The constant value
+  value: Expression,
+
+  ## Optional docstring
+  doc: optional Docstring}
+
+## A constructor pattern matching a tagged value
+type ConstructorPattern = record{
+
+  ## The constructor/tag name
+  constructor: Symbol,
+
+  ## The sub-patterns for constructor arguments
+  arguments: list Pattern}
+
+## An arbitrary-precision, scale-preserving decimal literal, pre-rendered as a plain (non-scientific) decimal digit string with the exact scale to preserve (e.g. "1.10", not "1.1"). Serializes as 1.10M in Clojure.
+type DecimalLiteral = record{
+
+  ## The decimal value as a plain (non-scientific) digit string, e.g. "1.10" or "-0.5"
+  digits: string}
+
+## A destructuring binding in a let expression
+type DestructuringBinding = record{
+
+  ## The destructuring pattern
+  pattern: DestructuringPattern,
+
+  ## The value to destructure
+  value: Expression}
+
+## A destructuring pattern
+type DestructuringPattern = union{
+
+  ## Sequential destructuring: [a b c] in Clojure, (a b c) in others
+  sequential: list Symbol,
+
+  ## Associative/map destructuring: {:keys [a b]} in Clojure
+  associative: list Symbol,
+
+  ## Destructuring with a rest element: [a b & rest] (leading symbols + rest symbol)
+  rest: list Symbol}
+
+## A Lisp dialect
+type Dialect = union{
+  clojure: unit,
+  emacsLisp: unit,
+  commonLisp: unit,
+  scheme: unit}
+
+## Sequential evaluation of expressions, returning the last. Serializes as (do expr1 expr2 ...) in Clojure, (progn expr1 expr2 ...) in Emacs Lisp and Common Lisp, (begin expr1 expr2 ...) in Scheme
+type DoExpression = record{
+
+  ## The expressions to evaluate in sequence
+  expressions: list Expression}
+
+## A documentation string
+type Docstring = wrap string
+
+## A dotted pair literal: '(a . b). Not available in Clojure.
+type DottedPair = record{
+
+  ## The first element
+  car: Expression,
+
+  ## The second element
+  cdr: Expression}
+
+## An export/provide declaration. Serializes as (provide 'name) in Emacs Lisp, (:export :sym1 :sym2) in Common Lisp, (export sym1 sym2) in Scheme. In Clojure, symbols are public by default.
+type ExportDeclaration = record{
+
+  ## The symbols to export
+  symbols: list Symbol}
+
+## A Lisp expression
+type Expression = union{
+
+  ## Function application: (f arg1 arg2 ...)
+  application: Application,
+
+  ## Anonymous function
+  lambda: Lambda,
+
+  ## Local variable binding
+  let: LetExpression,
+
+  ## Conditional expression
+  if: IfExpression,
+
+  ## Multi-branch conditional
+  cond: CondExpression,
+
+  ## Case/match dispatch
+  case: CaseExpression,
+
+  ## Logical and (short-circuiting)
+  and: AndExpression,
+
+  ## Logical or (short-circuiting)
+  or: OrExpression,
+
+  ## Logical negation
+  not: NotExpression,
+
+  ## Sequential evaluation (progn/do/begin)
+  do: DoExpression,
+
+  ## Sequential evaluation (explicit begin block)
+  begin: BeginExpression,
+
+  ## Variable reference
+  variable: VariableReference,
+
+  ## A literal value
+  literal: Literal,
+
+  ## A list literal
+  list: ListLiteral,
+
+  ## A vector literal
+  vector: VectorLiteral,
+
+  ## A map/association literal
+  map: MapLiteral,
+
+  ## A set literal
+  set: SetLiteral,
+
+  ## A cons expression
+  cons: ConsExpression,
+
+  ## A dotted pair literal
+  dottedPair: DottedPair,
+
+  ## Field access on a record/struct
+  fieldAccess: FieldAccess,
+
+  ## A type-annotated expression
+  typeAnnotation: TypeAnnotation,
+
+  ## A quoted expression
+  quote: QuoteExpression,
+
+  ## A quasiquoted expression
+  quasiquote: QuasiquoteExpression,
+
+  ## An unquoted expression within a quasiquote
+  unquote: UnquoteExpression,
+
+  ## A splicing unquote within a quasiquote
+  splicingUnquote: SplicingUnquoteExpression,
+
+  ## An arbitrary S-expression (escape hatch for dialect-specific forms)
+  sExpression: SExpression}
+
+## Field access on a record/struct. Serializes as (:field record) in Clojure, (struct-field record) in Emacs Lisp and Common Lisp, (record-field record) in Scheme
+type FieldAccess = record{
+
+  ## The record type name (used to form accessor name)
+  recordType: Symbol,
+
+  ## The field name
+  field: Symbol,
+
+  ## The expression being accessed
+  target: Expression}
+
+## A field in a record type definition
+type FieldDefinition = record{
+
+  ## The field name
+  name: Symbol,
+
+  ## Optional default value
+  defaultValue: optional Expression}
+
+## A floating-point literal
+type FloatLiteral = record{
+
+  ## The float value
+  value: float64,
+
+  ## Optional precision hint (e.g. 3.14d0 vs 3.14f0 in Common Lisp)
+  precision: optional string}
+
+## A named function definition. Serializes as (defn name [params] body) in Clojure, (defun name (params) body) in Emacs Lisp and Common Lisp, (define (name params) body) in Scheme
+type FunctionDefinition = record{
+
+  ## The function name
+  name: Symbol,
+
+  ## The parameter list
+  params: list Symbol,
+
+  ## Optional rest/variadic parameter
+  restParam: optional Symbol,
+
+  ## Optional docstring
+  doc: optional Docstring,
+
+  ## Optional type hints for parameters and return type
+  typeHints: list TypeHint,
+
+  ## The function body (one or more expressions)
+  body: list Expression}
+
+## Conditional: (if test then else)
+type IfExpression = record{
+
+  ## The test expression
+  condition: Expression,
+
+  ## The then branch
+  then: Expression,
+
+  ## Optional else branch
+  else: optional Expression}
+
+## An import/require declaration. Serializes as (:require [name ...]) in Clojure, (require 'name) in Emacs Lisp, (:use :name) or (:import-from :name ...) in Common Lisp, (import (name)) in Scheme
+type ImportDeclaration = record{
+
+  ## The module being imported
+  module: NamespaceName,
+
+  ## Import specification
+  spec: ImportSpec}
+
+## An import specification describing how to import symbols
+type ImportSpec = union{
+
+  ## Import everything
+  all: unit,
+
+  ## Import with an alias: (:require [name :as alias]) in Clojure
+  alias: Symbol,
+
+  ## Import specific symbols: (:require [name :refer [sym1 sym2]]) in Clojure
+  only: list Symbol,
+
+  ## Import with renaming: list of (from, to) symbol pairs
+  rename: list (list Symbol)}
+
+## An integer literal
+type IntegerLiteral = record{
+
+  ## The integer value
+  value: bigint,
+
+  ## Whether this is explicitly a big integer (e.g. 42N in Clojure)
+  bigint: boolean}
+
+## A keyword (self-evaluating symbol). Serializes as :name in Clojure, Emacs Lisp, and Common Lisp
+type Keyword = record{
+
+  ## The keyword name (without the leading colon)
+  name: string,
+
+  ## Optional namespace (e.g. my.ns/foo in Clojure)
+  namespace: optional string}
+
+## An anonymous function. Serializes as (fn [params] body) in Clojure, (lambda (params) body) in Emacs Lisp, Common Lisp, and Scheme. If name is provided, emits (fn name [params] body) in Clojure for self-reference.
+type Lambda = record{
+
+  ## Optional name for self-referential lambdas (Clojure named fn)
+  name: optional Symbol,
+
+  ## The parameter list
+  params: list Symbol,
+
+  ## Optional rest parameter
+  restParam: optional Symbol,
+
+  ## The lambda body
+  body: list Expression}
+
+## A single binding in a let expression
+type LetBinding = union{
+
+  ## A simple name-value binding
+  simple: SimpleBinding,
+
+  ## A destructuring binding
+  destructuring: DestructuringBinding}
+
+## Local variable bindings. Serializes as (let [x 1 y 2] body) in Clojure (always sequential), (let ((x 1) (y 2)) body) or (let* ...) in other dialects
+type LetExpression = record{
+
+  ## The kind of let (parallel or sequential)
+  kind: LetKind,
+
+  ## The variable bindings
+  bindings: list LetBinding,
+
+  ## The body expressions
+  body: list Expression}
+
+## The kind of let binding
+type LetKind = union{
+  parallel: unit,
+  sequential: unit,
+  recursive: unit}
+
+## A list literal: '(1 2 3) or (list 1 2 3)
+type ListLiteral = record{
+
+  ## The list elements
+  elements: list Expression,
+
+  ## Whether to use quote syntax vs constructor syntax
+  quoted: boolean}
+
+## A Lisp literal value
+type Literal = union{
+
+  ## An integer literal
+  integer: IntegerLiteral,
+
+  ## A floating-point literal
+  float: FloatLiteral,
+
+  ## An arbitrary-precision, scale-preserving decimal literal (java.math.BigDecimal in Clojure, e.g. 1.10M). Dialects without a native decimal type have no use for this variant.
+  decimal: DecimalLiteral,
+
+  ## A string literal
+  string: string,
+
+  ## A character literal
+  character: CharacterLiteral,
+
+  ## A boolean literal (dialect-specific rendering)
+  boolean: boolean,
+
+  ## Nil/null/empty list (dialect-specific rendering)
+  nil: unit,
+
+  ## A keyword literal
+  keyword: Keyword,
+
+  ## A quoted symbol literal
+  symbol: Symbol}
+
+## A pattern matching a literal value
+type LiteralPattern = record{
+
+  ## The literal to match
+  value: Literal}
+
+## A macro definition. Serializes as (defmacro name [params] body) in Clojure, (defmacro name (params) body) in Emacs Lisp and Common Lisp, (define-syntax name ...) in Scheme
+type MacroDefinition = record{
+
+  ## The macro name
+  name: Symbol,
+
+  ## The parameter list
+  params: list Symbol,
+
+  ## Optional rest parameter
+  restParam: optional Symbol,
+
+  ## The macro body
+  body: list Expression}
+
+## A key-value pair in a map literal
+type MapEntry = record{
+
+  ## The key expression
+  key: Expression,
+
+  ## The value expression
+  value: Expression}
+
+## A map/dictionary literal. Serializes as {:a 1 :b 2} in Clojure, as an alist '((a . 1) (b . 2)) in other dialects
+type MapLiteral = record{
+
+  ## The key-value pairs
+  entries: list MapEntry}
+
+## A module/namespace declaration. Serializes as (ns name ...) in Clojure, (provide 'name) in Emacs Lisp, (defpackage :name ... ) (in-package :name) in Common Lisp, (define-library (name) ...) in Scheme
+type ModuleDeclaration = record{
+
+  ## The module/namespace name
+  name: NamespaceName,
+
+  ## Optional module documentation
+  doc: optional Docstring}
+
+## A namespace or package name
+type NamespaceName = wrap string
+
+## The style of nil/null in a dialect
+type NilStyle = union{
+  nil: unit,
+  emptyList: unit}
+
+## Logical negation: (not expr)
+type NotExpression = record{
+
+  ## The operand expression
+  expression: Expression}
+
+## Logical or: (or expr1 expr2 ...)
+type OrExpression = record{
+
+  ## The operand expressions
+  expressions: list Expression}
+
+## A pattern for use in case expressions or match forms
+type Pattern = union{
+
+  ## A constructor pattern (for union/sum type matching)
+  constructor: ConstructorPattern,
+
+  ## A literal pattern
+  literal: LiteralPattern,
+
+  ## A wildcard pattern matching anything
+  wildcard: WildcardPattern,
+
+  ## A variable pattern that binds the matched value
+  variable: Symbol}
+
+## A Lisp program, consisting of a sequence of top-level forms
+type Program = record{
+
+  ## The target Lisp dialect
+  dialect: Dialect,
+
+  ## Optional module/namespace declaration
+  module: optional ModuleDeclaration,
+
+  ## Import/require declarations
+  imports: list ImportDeclaration,
+
+  ## Export/provide declarations
+  exports: list ExportDeclaration,
+
+  ## The top-level forms in the program
+  forms: list TopLevelFormWithComments}
+
+## A namespace-qualified symbol. Serializes as ns/name in Clojure, pkg:name or pkg::name in Common Lisp
+type QualifiedSymbol = record{
+
+  ## The namespace or package
+  namespace: string,
+
+  ## The local name
+  name: string}
+
+## A quasiquoted form: `expr
+type QuasiquoteExpression = record{
+
+  ## The quasiquoted form
+  body: Expression}
+
+## A quoted form: 'expr or (quote expr)
+type QuoteExpression = record{
+
+  ## The quoted form
+  body: Expression}
+
+## A record/struct type definition. Serializes as (defrecord Name [fields]) in Clojure, (cl-defstruct name fields) in Emacs Lisp, (defstruct name fields) in Common Lisp, (define-record-type <Name> ...) in Scheme
+type RecordTypeDefinition = record{
+
+  ## The record type name
+  name: Symbol,
+
+  ## The field definitions
+  fields: list FieldDefinition,
+
+  ## Optional docstring
+  doc: optional Docstring}
+
+## A raw S-expression. This is an escape hatch for expressing arbitrary Lisp forms that do not fit into the structured AST above.
+type SExpression = union{
+
+  ## An atomic value
+  atom: string,
+
+  ## A list of S-expressions
+  list: list SExpression}
+
+## A set literal. Serializes as #{1 2 3} in Clojure. Other dialects use a list-based construction.
+type SetLiteral = record{
+
+  ## The set elements
+  elements: list Expression}
+
+## A simple name-value binding in a let expression
+type SimpleBinding = record{
+
+  ## The bound variable
+  name: Symbol,
+
+  ## The value expression
+  value: Expression}
+
+## A splicing unquote within a quasiquote: ~@expr or ,@expr
+type SplicingUnquoteExpression = record{
+
+  ## The spliced form
+  body: Expression}
+
+## A Lisp symbol (identifier)
+type Symbol = wrap string
+
+## A top-level form in a Lisp program
+type TopLevelForm = union{
+
+  ## A named function definition
+  function: FunctionDefinition,
+
+  ## A global variable definition
+  variable: VariableDefinition,
+
+  ## A constant definition
+  constant: ConstantDefinition,
+
+  ## A record/struct type definition
+  recordType: RecordTypeDefinition,
+
+  ## A macro definition
+  macro: MacroDefinition,
+
+  ## A bare expression at the top level
+  expression: Expression}
+
+## A top-level form together with optional documentation
+type TopLevelFormWithComments = record{
+
+  ## Optional documentation string
+  doc: optional Docstring,
+
+  ## Optional comment
+  comment: optional Comment,
+
+  ## The form itself
+  form: TopLevelForm}
+
+## An expression with a type annotation
+type TypeAnnotation = record{
+
+  ## The annotated expression
+  expression: Expression,
+
+  ## The type specifier
+  type: TypeSpecifier}
+
+## A type hint or annotation. In Clojure: ^Type name. In Common Lisp: (declare (type Type name)). In Scheme and Emacs Lisp: typically unused.
+type TypeHint = record{
+
+  ## The annotated symbol
+  name: Symbol,
+
+  ## The type specifier
+  type: TypeSpecifier}
+
+## A type specifier
+type TypeSpecifier = union{
+
+  ## A named type reference
+  named: Symbol,
+
+  ## A list type
+  list: TypeSpecifier,
+
+  ## A function type (params and return)
+  function: list TypeSpecifier,
+
+  ## An optional type
+  maybe: TypeSpecifier,
+
+  ## A map type (key and value type specifiers)
+  map: list TypeSpecifier,
+
+  ## A set type
+  set: TypeSpecifier,
+
+  ## A pair/tuple type (two type specifiers)
+  pair: list TypeSpecifier,
+
+  ## An either/union type (two type specifiers)
+  either: list TypeSpecifier,
+
+  ## The unit type
+  unit: unit}
+
+## An unquoted form within a quasiquote: ~expr or ,expr
+type UnquoteExpression = record{
+
+  ## The unquoted form
+  body: Expression}
+
+## A global variable definition. Serializes as (def name value) in Clojure, (defvar name value) in Emacs Lisp and Common Lisp, (define name value) in Scheme
+type VariableDefinition = record{
+
+  ## The variable name
+  name: Symbol,
+
+  ## The initial value
+  value: Expression,
+
+  ## Optional docstring
+  doc: optional Docstring}
+
+## A reference to a variable by name
+type VariableReference = record{
+
+  ## The variable name
+  name: Symbol,
+
+  ## Whether to reference from the function namespace. In Lisp-2 dialects (Common Lisp), this emits #'name. In Lisp-1 dialects, this has no effect.
+  functionNamespace: boolean}
+
+## A vector literal. Serializes as [1 2 3] in Clojure and Emacs Lisp, #(1 2 3) in Common Lisp and Scheme
+type VectorLiteral = record{
+
+  ## The vector elements
+  elements: list Expression}
+
+## A wildcard pattern that matches any value
+type WildcardPattern = unit

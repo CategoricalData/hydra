@@ -1,0 +1,955 @@
+# hydra-syntax: 2
+## Lisp code generator: converts Hydra type and term modules to Lisp AST
+module hydra.lisp.coder
+
+import hydra.core.analysis
+import hydra.core.environment
+import hydra.core.formatting
+import hydra.core.graph
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.names
+import hydra.core.packaging
+import hydra.core.predicates
+import hydra.core.print.model
+import hydra.core.sorting
+import hydra.core.strip
+import hydra.core.typing
+import hydra.core.variables
+import hydra.lisp.language
+import hydra.lisp.syntax as syntax
+
+## Dialect-aware name for "cadr" (second element of a list); Clojure uses "second", other dialects use "cadr"
+term dialectCadr = λd. case syntax.Dialect d {clojure _ = "second", _ = "cadr"}
+
+## Dialect-aware name for "car" (first element of a list); Clojure uses "first", other dialects use "car"
+term dialectCar = λd. case syntax.Dialect d {clojure _ = "first", _ = "car"}
+
+## Dialect-aware constructor prefix for record types; Clojure uses "->", other dialects use "make-"
+term dialectConstructorPrefix = λd. case syntax.Dialect d {clojure _ = "->", _ = "make-"}
+
+## Dialect-aware name for "equal?" (equality test): Clojure uses "=", Common Lisp/Emacs Lisp use "equal", Scheme uses "equal?"
+term dialectEqual = λd. case syntax.Dialect d {clojure _ = "=", commonLisp _ = "equal", emacsLisp _ = "equal", _ = "equal?"}
+
+## Whether a dialect provides a native letrec (mutually recursive let); Clojure has only sequential let
+term dialectSupportsLetrec = λd. case syntax.Dialect d {clojure _ = false, _ = true}
+
+## Encode a function application, detecting ifElse and other lazy primitives; transforms (((hydra.core.lib.logic.ifElse C) T) E) into native (if C T E)
+term encodeApplication = λdialect, overlaySubs, cx, g, rawFun, rawArg.
+  let dFun := deannotateTerm rawFun in
+  let normal := λ_. eithers.bind
+        (encodeTerm
+          dialect
+          overlaySubs
+          cx
+          g
+          rawFun)
+        (λfun. eithers.bind
+            (encodeTerm
+              dialect
+              overlaySubs
+              cx
+              g
+              rawArg)
+            (λarg. right (lispApp fun [arg]))) in
+  let enc := λt. encodeTerm dialect overlaySubs cx g t in
+  case model.Term dFun {
+    application app2 = let midFun := model.Application/function app2 in
+      let midArg := model.Application/argument app2 in
+      let dMidFun := deannotateTerm midFun in
+      let isLazy2 := primIsLazyAt g dMidFun 0:int32 in
+      ifElse
+        isLazy2
+        (eithers.bind
+          (enc midFun)
+          (λePrim. eithers.bind
+              (enc midArg)
+              (λeDef. eithers.bind
+                  (enc rawArg)
+                  (λeArg. right (lispApp
+                      (lispApp ePrim [wrapInThunk eDef])
+                      [eArg])))))
+        (case model.Term dMidFun {
+          application app3 = let innerFun := model.Application/function app3 in
+            let innerArg := model.Application/argument app3 in
+            let dInnerFun := deannotateTerm innerFun in
+            ifElse
+              (isPrimitiveRef
+                "hydra.core.lib.logic.ifElse"
+                dInnerFun)
+              (eithers.bind
+                (enc innerArg)
+                (λeC. eithers.bind
+                    (enc midArg)
+                    (λeT. eithers.bind
+                        (enc rawArg)
+                        (λeE. right syntax.Expression{
+                            if = syntax.IfExpression{
+                              condition = eC,
+                              then = eT,
+                              else = given eE}}))))
+              (ifElse
+                (primIsLazyAt g dInnerFun 0:int32)
+                (eithers.bind
+                  (enc innerFun)
+                  (λeP. eithers.bind
+                      (enc innerArg)
+                      (λeDef. eithers.bind
+                          (enc midArg)
+                          (λeF. eithers.bind
+                              (enc rawArg)
+                              (λeM. right (lispApp
+                                  (lispApp
+                                    (lispApp eP [wrapInThunk eDef])
+                                    [eF])
+                                  [eM]))))))
+                (ifElse
+                  (primIsLazyAt g dInnerFun 1:int32)
+                  (eithers.bind
+                    (enc innerFun)
+                    (λeP. eithers.bind
+                        (enc innerArg)
+                        (λeM. eithers.bind
+                            (enc midArg)
+                            (λeN. eithers.bind
+                                (enc rawArg)
+                                (λeJ. right (lispApp
+                                    (lispApp
+                                      (lispApp eP [eM])
+                                      [wrapInThunk eN])
+                                    [eJ]))))))
+                  (normal unit))),
+          _ = normal unit}),
+    _ = normal unit}
+
+## Encode a Hydra field type as a Lisp field definition
+term encodeFieldDef = λft.
+  let fname := model.Name/ (model.FieldType/name ft)
+  in syntax.FieldDefinition{name = syntax.Symbol{convertCaseCamelToLowerSnake fname}}
+
+## Encode a Hydra lambda as a Lisp expression
+term encodeLambdaTerm = λdialect, overlaySubs, cx, g, lam.
+  let param := convertCaseCamelOrUnderscoreToLowerSnake
+      (sanitizeWithUnderscores
+        lispReservedWords
+        (model.Name/ (model.Lambda/parameter lam)))
+  in eithers.bind
+    (encodeTerm dialect overlaySubs cx g (model.Lambda/body lam))
+    (λbody. right (lispLambdaExpr [param] body))
+
+## Encode let bindings as nested ((lambda (x) body) init) applications, for self-referential non-lambda bindings
+term encodeLetAsLambdaApp = λdialect, overlaySubs, cx, g, bindings, body. eithers.bind
+    (encodeTerm dialect overlaySubs cx g body)
+    (λbodyExpr. eithers.foldList
+        (λacc, b.
+          let bname := convertCaseCamelOrUnderscoreToLowerSnake
+              (sanitizeWithUnderscores
+                lispReservedWords
+                (model.Name/ (model.Binding/name b)))
+          in eithers.bind
+            (encodeTerm
+              dialect
+              overlaySubs
+              cx
+              g
+              (model.Binding/term b))
+            (λbval. right (lispApp
+                (lispLambdaExpr [bname] acc)
+                [bval])))
+        bodyExpr
+        (lists.reverse bindings))
+
+## Encode let bindings as native let, let*, or letrec expressions depending on self-reference and binding count
+term encodeLetAsNative = λdialect, overlaySubs, cx, g, bindings, body. eithers.bind
+    (encodeTerm dialect overlaySubs cx g body)
+    (λbodyExpr.
+      let supportsLetrec := dialectSupportsLetrec dialect in
+      let allNames := sets.fromList
+          (lists.map
+            (λb. model.Binding/name b)
+            bindings) in
+      let adjList := lists.map
+          (λb. (model.Binding/name b, sets.toList (sets.intersection allNames (freeVariablesInTerm (model.Binding/term b)))))
+          bindings in
+      let sccs := topologicalSortComponents adjList in
+      let nameToBinding := maps.fromList
+          (lists.map
+            (λb. (model.Binding/name b, b))
+            bindings) in
+      let sortedBindings := optionals.givens
+          (lists.map
+            (λname. maps.lookup name nameToBinding)
+            (lists.concat sccs)) in
+      let hasCycle := lists.foldl
+          (λacc, scc. or acc (gt (lists.length scc) 1:int32))
+          false
+          sccs in
+      eithers.bind
+        (eithers.mapList
+          (λb.
+            let bname := convertCaseCamelOrUnderscoreToLowerSnake
+                (sanitizeWithUnderscores
+                  lispReservedWords
+                  (model.Name/ (model.Binding/name b))) in
+            let isSelfRef := sets.member
+                (model.Binding/name b)
+                (freeVariablesInTerm
+                  (model.Binding/term b)) in
+            let isLambda := case model.Term (deannotateTerm (model.Binding/term b)) {
+                lambda _ = true,
+                _ = false} in
+            eithers.bind
+              (encodeTerm
+                dialect
+                overlaySubs
+                cx
+                g
+                (model.Binding/term b))
+              (λbval.
+                let isClojure := not supportsLetrec in
+                let wrappedVal := ifElse
+                    isClojure
+                    (ifElse
+                      isSelfRef
+                      (ifElse
+                        isLambda
+                        (case syntax.Expression bval {
+                          lambda lam = syntax.Expression{
+                            lambda = syntax.Lambda{
+                              name = given wrap(syntax.Symbol){bname},
+                              params = syntax.Lambda/params lam,
+                              restParam = syntax.Lambda/restParam lam,
+                              body = syntax.Lambda/body lam}},
+                          _ = bval})
+                        (lispNamedLambdaExpr
+                          bname
+                          ["_arg"]
+                          (lispApp bval [lispVar "_arg"])))
+                      bval)
+                    (ifElse
+                      (and isSelfRef (not isLambda))
+                      (lispLambdaExpr
+                        ["_arg"]
+                        (lispApp bval [lispVar "_arg"]))
+                      bval) in
+                right (bname, wrappedVal)))
+          sortedBindings)
+        (λencodedBindings.
+          let hasSelfRef := lists.foldl
+              (λacc, b. or
+                  acc
+                  (sets.member
+                    (model.Binding/name b)
+                    (freeVariablesInTerm
+                      (model.Binding/term b))))
+              false
+              bindings in
+          let isRecursive := or hasSelfRef hasCycle in
+          let letKind := ifElse
+              isRecursive
+              syntax.LetKind{
+                recursive}
+              (ifElse
+                (lte (lists.length bindings) 1:int32)
+                syntax.LetKind{
+                  parallel}
+                syntax.LetKind{
+                  sequential}) in
+          let lispBindings := lists.map
+              (λeb. syntax.LetBinding{
+                  simple = syntax.SimpleBinding{
+                    name = syntax.Symbol{first eb},
+                    value = second eb}})
+              encodedBindings in
+          right syntax.Expression{
+            let = syntax.LetExpression{
+              kind = letKind,
+              bindings = lispBindings,
+              body = [bodyExpr]}}))
+
+## Encode a Hydra literal as a Lisp expression
+term encodeLiteral = λlit. case model.Literal lit {
+    boolean b = syntax.Expression{literal = syntax.Literal{boolean = b}},
+    decimal d = syntax.Expression{
+      literal = syntax.Literal{
+        decimal = syntax.DecimalLiteral{
+          digits = printDecimal d}}},
+    string s = syntax.Expression{literal = syntax.Literal{string = s}},
+    float fv = case model.FloatValue fv {
+        float32 f = syntax.Expression{
+          literal = syntax.Literal{
+            float = syntax.FloatLiteral{
+              value = float32ToFloat64 f}}},
+        float64 f = syntax.Expression{
+          literal = syntax.Literal{
+            float = syntax.FloatLiteral{
+              value = f}}}},
+    integer iv = case model.IntegerValue iv {
+        int8 i = syntax.Expression{
+          literal = syntax.Literal{
+            integer = syntax.IntegerLiteral{
+              value = int8ToBigint i,
+              bigint = false}}},
+        int16 i = syntax.Expression{
+          literal = syntax.Literal{
+            integer = syntax.IntegerLiteral{
+              value = int16ToBigint i,
+              bigint = false}}},
+        int32 i = syntax.Expression{
+          literal = syntax.Literal{
+            integer = syntax.IntegerLiteral{
+              value = int32ToBigint i,
+              bigint = false}}},
+        int64 i = syntax.Expression{
+          literal = syntax.Literal{
+            integer = syntax.IntegerLiteral{
+              value = int64ToBigint i,
+              bigint = false}}},
+        uint8 i = syntax.Expression{
+          literal = syntax.Literal{
+            integer = syntax.IntegerLiteral{
+              value = uint8ToBigint i,
+              bigint = false}}},
+        uint16 i = syntax.Expression{
+          literal = syntax.Literal{
+            integer = syntax.IntegerLiteral{
+              value = uint16ToBigint i,
+              bigint = false}}},
+        uint32 i = syntax.Expression{
+          literal = syntax.Literal{
+            integer = syntax.IntegerLiteral{
+              value = uint32ToBigint i,
+              bigint = false}}},
+        uint64 i = syntax.Expression{
+          literal = syntax.Literal{
+            integer = syntax.IntegerLiteral{
+              value = uint64ToBigint i,
+              bigint = false}}},
+        bigint i = syntax.Expression{
+          literal = syntax.Literal{
+            integer = syntax.IntegerLiteral{
+              value = i,
+              bigint = true}}}},
+    binary b = let byteValues := binaryToBytes b
+      in syntax.Expression{
+        vector = syntax.VectorLiteral{
+          elements = lists.map
+              (λbv. syntax.Expression{
+                  literal = syntax.Literal{
+                    integer = syntax.IntegerLiteral{
+                      value = int32ToBigint bv,
+                      bigint = false}}})
+              byteValues}}}
+
+## Encode a Hydra record projection as a Lisp expression, with an optional argument for applied projections
+term encodeProjectionElim = λdialect, overlaySubs, cx, g, proj, marg.
+  let fname := convertCaseCamelToLowerSnake
+      (model.Name/
+        (model.Projection/fieldName proj)) in
+  let tname := qualifiedSnakeName
+      (model.Projection/typeName proj) in
+  optionals.match
+    marg
+    (right (lispLambdaExpr
+      ["__rec"]
+      syntax.Expression{
+        fieldAccess = syntax.FieldAccess{
+          recordType = wrap(syntax.Symbol){tname},
+          field = wrap(syntax.Symbol){fname},
+          target = lispVar "__rec"}}))
+    (λarg. eithers.bind
+        (encodeTerm dialect overlaySubs cx g arg)
+        (λsarg. right syntax.Expression{
+            fieldAccess = syntax.FieldAccess{
+              recordType = wrap(syntax.Symbol){tname},
+              field = wrap(syntax.Symbol){fname},
+              target = sarg}}))
+
+## Encode a Hydra term as a Lisp expression
+term encodeTerm = λdialect, overlaySubs, cx, g, `term`. case model.Term `term` {
+    annotated at = encodeTerm
+        dialect
+        overlaySubs
+        cx
+        g
+        (model.AnnotatedTerm/body at),
+    application app = let rawFun := model.Application/function app in
+      let rawArg := model.Application/argument app in
+      encodeApplication
+        dialect
+        overlaySubs
+        cx
+        g
+        rawFun
+        rawArg,
+    either e = eithers.either
+        (λl. eithers.bind
+            (encodeTerm dialect overlaySubs cx g l)
+            (λsl. right (lispApp
+                (lispVar "list")
+                [lispKeyword "left", sl])))
+        (λr. eithers.bind
+            (encodeTerm dialect overlaySubs cx g r)
+            (λsr. right (lispApp
+                (lispVar "list")
+                [lispKeyword "right", sr])))
+        e,
+    lambda lam = encodeLambdaTerm dialect overlaySubs cx g lam,
+    project proj = encodeProjectionElim
+        dialect
+        overlaySubs
+        cx
+        g
+        proj
+        none,
+    cases cs = encodeUnionElim dialect overlaySubs cx g cs none,
+    unwrap name = encodeUnwrapElim
+        dialect
+        overlaySubs
+        cx
+        g
+        name
+        none,
+    let lt = let bindings := model.Let/bindings lt in
+      let body := model.Let/body lt in
+      encodeLetAsNative
+        dialect
+        overlaySubs
+        cx
+        g
+        bindings
+        body,
+    list els = eithers.bind
+        (eithers.mapList
+          (encodeTerm dialect overlaySubs cx g)
+          els)
+        (λsels. right (lispListExpr sels)),
+    literal lit = right (encodeLiteral lit),
+    map m = eithers.bind
+        (eithers.mapList
+          (λentry. eithers.bind
+              (encodeTerm
+                dialect
+                overlaySubs
+                cx
+                g
+                (first entry))
+              (λk. eithers.bind
+                  (encodeTerm
+                    dialect
+                    overlaySubs
+                    cx
+                    g
+                    (second entry))
+                  (λv. right syntax.MapEntry{
+                      key = k,
+                      value = v})))
+          (maps.toList m))
+        (λpairs. right syntax.Expression{
+            map = syntax.MapLiteral{
+              entries = pairs}}),
+    optional mt = optionals.match
+        mt
+        (right (lispApp
+          (lispVar "list")
+          [lispKeyword "none"]))
+        (λval. eithers.bind
+            (encodeTerm dialect overlaySubs cx g val)
+            (λsval. right (lispApp
+                (lispVar "list")
+                [lispKeyword "given", sval]))),
+    pair p = eithers.bind
+        (encodeTerm dialect overlaySubs cx g (first p))
+        (λf. eithers.bind
+            (encodeTerm dialect overlaySubs cx g (second p))
+            (λs. right (lispListExpr [f, s]))),
+    record rec = let rname := model.Record/typeName rec in
+      let fields := model.Record/fields rec in
+      eithers.bind
+        (eithers.mapList
+          (λf. encodeTerm
+              dialect
+              overlaySubs
+              cx
+              g
+              (model.Field/term f))
+          fields)
+        (λsfields.
+          let constructorName := strings.concat2
+              (dialectConstructorPrefix dialect)
+              (qualifiedSnakeName rname)
+          in right (lispApp
+            (lispVar constructorName)
+            sfields)),
+    set s = eithers.bind
+        (eithers.mapList
+          (encodeTerm dialect overlaySubs cx g)
+          (sets.toList s))
+        (λsels. right syntax.Expression{
+            set = syntax.SetLiteral{
+              elements = sels}}),
+    inject inj = let tname := localNameOf
+          (model.Injection/typeName inj) in
+      let field := model.Injection/field inj in
+      let fname := model.Name/ (model.Field/name field) in
+      let fterm := model.Field/term field in
+      let dterm := deannotateTerm fterm in
+      let isUnit := case model.Term dterm {
+          unit _ = true,
+          record rt = lists.isEmpty (model.Record/fields rt),
+          _ = false} in
+      ifElse
+        isUnit
+        (right (lispApp
+          (lispVar "list")
+          [lispKeyword (convertCaseCamelToLowerSnake fname), lispNilExpr]))
+        (eithers.bind
+          (encodeTerm dialect overlaySubs cx g fterm)
+          (λsval. right (lispApp
+              (lispVar "list")
+              [lispKeyword (convertCaseCamelToLowerSnake fname), sval]))),
+    unit _ = right lispNilExpr,
+    variable name = let fullName := model.Name/ name in
+      let parts := strings.splitOn "." fullName in
+      let sub := optionals.withDefault
+          ""
+          (lists.at 3:int32 parts) in
+      let redirectedName := ifElse
+          (and
+            (and
+              (equal (lists.length parts) 5:int32)
+              (equal
+                (lists.take 3:int32 parts)
+                ["hydra", "core", "lib"]))
+            (sets.member sub overlaySubs))
+          (strings.concat
+            [
+              "hydra.overlay.",
+              case syntax.Dialect dialect {
+                clojure _ = "clojure",
+                scheme _ = "scheme",
+                commonLisp _ = "common_lisp",
+                emacsLisp _ = "emacs_lisp",
+                _ = "lisp"},
+              ".lib.",
+              strings.join "." (lists.drop 3:int32 parts)])
+          fullName in
+      let symbol := lispVar
+          (convertCaseCamelOrUnderscoreToLowerSnake
+            (sanitizeWithUnderscores
+              lispReservedWords
+              redirectedName)) in
+      right (ifElse
+        (isNullaryEffectPrimitive g name)
+        (lispApp symbol [])
+        symbol),
+    typeApplication ta = encodeTerm
+        dialect
+        overlaySubs
+        cx
+        g
+        (model.TypeApplicationTerm/body ta),
+    typeLambda tl = encodeTerm
+        dialect
+        overlaySubs
+        cx
+        g
+        (model.TypeLambda/body tl),
+    wrap wt = encodeTerm
+        dialect
+        overlaySubs
+        cx
+        g
+        (model.WrappedTerm/body wt)}
+
+## Encode a Hydra term definition as a Lisp top-level form
+term encodeTermDefinition = λdialect, overlaySubs, cx, g, tdef.
+  let name := TermDefinition/name tdef in
+  let `term` := TermDefinition/body tdef in
+  let lname := qualifiedSnakeName name in
+  let dterm := deannotateTerm `term` in
+  case model.Term dterm {
+    lambda lam = eithers.bind
+        (encodeTerm
+          dialect
+          overlaySubs
+          cx
+          g
+          `term`)
+        (λsterm. right (lispTopForm
+            syntax.TopLevelForm{
+              variable = syntax.VariableDefinition{
+                name = wrap(syntax.Symbol){lname},
+                value = sterm}})),
+    _ = eithers.bind
+        (encodeTerm dialect overlaySubs cx g `term`)
+        (λsterm. right (lispTopForm
+            syntax.TopLevelForm{
+              variable = syntax.VariableDefinition{
+                name = wrap(syntax.Symbol){lname},
+                value = sterm}}))}
+
+## Encode a Hydra type as a Lisp type specifier, used for type annotations
+term encodeType = λcx, g, t.
+  let typ := deannotateType t
+  in case model.Type typ {
+    annotated at = encodeType cx g (model.AnnotatedType/body at),
+    application at = encodeType cx g (model.ApplicationType/function at),
+    unit _ = right syntax.TypeSpecifier{`unit`},
+    literal lt = right (case model.LiteralType lt {
+        binary _ = syntax.TypeSpecifier{
+          named = syntax.Symbol{"ByteArray"}},
+        boolean _ = syntax.TypeSpecifier{
+          named = syntax.Symbol{"Boolean"}},
+        decimal _ = syntax.TypeSpecifier{
+          named = syntax.Symbol{"Decimal"}},
+        float _ = syntax.TypeSpecifier{named = syntax.Symbol{"Float"}},
+        integer _ = syntax.TypeSpecifier{
+          named = syntax.Symbol{"Integer"}},
+        string _ = syntax.TypeSpecifier{named = syntax.Symbol{"String"}}}),
+    list inner = eithers.map
+        (λenc. syntax.TypeSpecifier{list = enc})
+        (encodeType cx g inner),
+    set inner = eithers.map
+        (λenc. syntax.TypeSpecifier{set = enc})
+        (encodeType cx g inner),
+    map mt = right syntax.TypeSpecifier{named = syntax.Symbol{"Map"}},
+    optional inner = eithers.map
+        (λenc. syntax.TypeSpecifier{maybe = enc})
+        (encodeType cx g inner),
+    either et = right syntax.TypeSpecifier{named = syntax.Symbol{"Either"}},
+    effect inner = encodeType cx g inner,
+    pair pt = right syntax.TypeSpecifier{named = syntax.Symbol{"Pair"}},
+    function ft = right syntax.TypeSpecifier{named = syntax.Symbol{"Function"}},
+    record _ = right syntax.TypeSpecifier{named = syntax.Symbol{"Record"}},
+    union _ = right syntax.TypeSpecifier{named = syntax.Symbol{"Union"}},
+    wrap _ = right syntax.TypeSpecifier{named = syntax.Symbol{"Wrapper"}},
+    variable name = right syntax.TypeSpecifier{named = syntax.Symbol{model.Name/ name}},
+    forall fa = encodeType cx g (model.ForallType/body fa),
+    _ = right syntax.TypeSpecifier{named = syntax.Symbol{"Any"}}}
+
+## Encode a type body, after stripping annotations and foralls, as a Lisp top-level form
+term encodeTypeBody = λlname, origTyp, typ. case model.Type typ {
+    forall ft = encodeTypeBody lname origTyp (model.ForallType/body ft),
+    record rt = let fields := lists.map encodeFieldDef rt
+      in right (lispTopForm
+        syntax.TopLevelForm{
+          recordType = syntax.RecordTypeDefinition{
+            name = wrap(syntax.Symbol){lname},
+            fields = fields}}),
+    union rt = let variantNames := lists.map
+          (λf. syntax.Expression{
+              literal = syntax.Literal{
+                keyword = syntax.Keyword{
+                  name = convertCaseCamelToLowerSnake
+                      (model.Name/ (model.FieldType/name f))}}})
+          rt
+      in right (lispTopForm
+        syntax.TopLevelForm{
+          variable = syntax.VariableDefinition{
+            name = syntax.Symbol{strings.concat2 lname "-variants"},
+            value = lispListExpr variantNames,
+            doc = given syntax.Docstring{strings.concat2 "Variants of the " lname}}}),
+    wrap wt = right (lispTopForm
+        syntax.TopLevelForm{
+          recordType = syntax.RecordTypeDefinition{
+            name = wrap(syntax.Symbol){lname},
+            fields = [syntax.FieldDefinition{name = syntax.Symbol{"value"}}]}}),
+    _ = right syntax.TopLevelFormWithComments{
+        comment = given syntax.Comment{
+            style = syntax.CommentStyle{
+              line},
+            text = strings.concat2
+                (strings.concat2 lname " = ")
+                (`type` origTyp)},
+        form = syntax.TopLevelForm{
+          expression = syntax.Expression{
+            literal = syntax.Literal{
+              nil}}}}}
+
+## Encode a Hydra type definition as a Lisp top-level form
+term encodeTypeDefinition = λcx, g, tdef.
+  let name := TypeDefinition/name tdef in
+  let typ := model.TypeScheme/body (TypeDefinition/body tdef) in
+  let lname := qualifiedSnakeName name in
+  let dtyp := deannotateType typ in
+  encodeTypeBody lname typ dtyp
+
+## Encode a Hydra case statement (union elimination) as a Lisp expression, with an optional argument for applied case statements
+term encodeUnionElim = λdialect, overlaySubs, cx, g, cs, marg.
+  let tname := localNameOf
+      (model.CaseStatement/typeName cs) in
+  let caseFields := model.CaseStatement/cases cs in
+  let defCase := model.CaseStatement/default cs in
+  eithers.bind
+    (eithers.mapList
+      (λcf.
+        let cfname := convertCaseCamelToLowerSnake
+            (model.Name/
+              (model.CaseAlternative/name cf)) in
+        let cfterm := model.CaseAlternative/handler cf in
+        let condExpr := lispApp
+            (lispVar (dialectEqual dialect))
+            [lispApp (lispVar (dialectCar dialect)) [lispVar "match_target"], lispKeyword cfname] in
+        eithers.bind
+          (encodeTerm
+            dialect
+            overlaySubs
+            cx
+            g
+            model.Term{
+              application = model.Application{
+                function = cfterm,
+                argument = model.Term{
+                  variable = model.Name{"match_value"}}}})
+          (λbodyExpr. right syntax.CondClause{
+              condition = condExpr,
+              body = bodyExpr}))
+      caseFields)
+    (λclauses. eithers.bind
+        (optionals.match
+          defCase
+          (right none)
+          (λdt. eithers.bind
+              (encodeTerm dialect overlaySubs cx g dt)
+              (λdefBody. right (given defBody))))
+        (λdefExpr.
+          let condExpr := syntax.Expression{
+            cond = syntax.CondExpression{
+              clauses = clauses,
+              default = defExpr}} in
+          let innerExpr := lispApp
+              (lispLambdaExpr ["match_value"] condExpr)
+              [lispApp (lispVar (dialectCadr dialect)) [lispVar "match_target"]] in
+          optionals.match
+            marg
+            (right (lispLambdaExpr
+              ["match_target"]
+              innerExpr))
+            (λarg. eithers.bind
+                (encodeTerm dialect overlaySubs cx g arg)
+                (λsarg. right (lispApp
+                    (lispLambdaExpr
+                      ["match_target"]
+                      innerExpr)
+                    [sarg])))))
+
+## Encode a Hydra wrap elimination (unwrap) as a Lisp expression, with an optional argument for applied unwraps
+term encodeUnwrapElim = λdialect, overlaySubs, cx, g, name, marg. optionals.match
+    marg
+    (right (lispLambdaExpr ["__rec"] (lispVar "__rec")))
+    (λarg. encodeTerm dialect overlaySubs cx g arg)
+
+## Whether a name refers to a registered primitive with no parameters whose result type is an effect
+term isNullaryEffectPrimitive = λg, name. optionals.match
+    (maps.lookup name (Graph/primitives g))
+    false
+    (λprim.
+      let sig := PrimitiveDefinition/signature (Primitive/definition prim)
+      in and
+        (lists.isEmpty (TermSignature/parameters sig))
+        (case model.Type (deannotateType (Result/type (TermSignature/result sig))) {effect _ = true, _ = false}))
+
+## Check whether a term is a reference to a specific primitive, stripping type applications, type lambdas, and annotations
+term isPrimitiveRef = λprimName, `term`. case model.Term `term` {
+    variable name = equal (model.Name/ name) primName,
+    annotated at = isPrimitiveRef primName (model.AnnotatedTerm/body at),
+    typeApplication ta = isPrimitiveRef
+        primName
+        (model.TypeApplicationTerm/body ta),
+    typeLambda tl = isPrimitiveRef primName (model.TypeLambda/body tl),
+    _ = false}
+
+## The per-parameter isLazy flags of the primitive a head term refers to, in order; empty if the head is not a registered primitive
+term lazyFlagsForPrimitiveTerm = λg, headTerm. optionals.match
+    (primHeadName headTerm)
+    []
+    (λname. optionals.match
+        (maps.lookup name (Graph/primitives g))
+        []
+        (λprim. lists.map
+            (λp. Parameter/isLazy p)
+            (TermSignature/parameters
+              (PrimitiveDefinition/signature (Primitive/definition prim)))))
+
+## A Lisp function application expression
+term lispApp = λfun, args. syntax.Expression{application = syntax.Application{function = fun, arguments = args}}
+
+## Construct a Lisp keyword expression from a string
+term lispKeyword = λname. syntax.Expression{literal = syntax.Literal{keyword = syntax.Keyword{name = name}}}
+
+## An unnamed Lisp lambda expression
+term lispLambdaExpr = λparams, body. syntax.Expression{
+    lambda = syntax.Lambda{
+      params = lists.map
+          (λp. wrap(syntax.Symbol){p})
+          params,
+      body = [body]}}
+
+## Construct a Lisp list expression
+term lispListExpr = λelements. syntax.Expression{list = syntax.ListLiteral{elements = elements, quoted = false}}
+
+## Wrap a Lisp literal as an expression
+term lispLitExpr = λlit. syntax.Expression{literal = lit}
+
+## A named Lisp lambda expression, for Clojure self-referential fn forms
+term lispNamedLambdaExpr = λname, params, body. syntax.Expression{
+    lambda = syntax.Lambda{
+      name = given wrap(syntax.Symbol){name},
+      params = lists.map
+          (λp. wrap(syntax.Symbol){p})
+          params,
+      body = [body]}}
+
+## The Lisp nil expression
+term lispNilExpr = syntax.Expression{literal = syntax.Literal{nil}}
+
+## Construct a Lisp symbol expression from a string
+term lispSymbol = λname. wrap(syntax.Symbol){name}
+
+## Wrap a Lisp top-level form with no doc comment
+term lispTopForm = λform. syntax.TopLevelFormWithComments{form = form}
+
+## Wrap a Lisp top-level form with an optional docstring
+term lispTopFormWithComments = λmdoc, form. syntax.TopLevelFormWithComments{
+    doc = optionals.map
+        (λd. wrap(syntax.Docstring){d})
+        mdoc,
+    form = form}
+
+## A Lisp variable-reference expression (Lisp-1 style, no separate function namespace)
+term lispVar = λname. syntax.Expression{
+    variable = syntax.VariableReference{
+      name = wrap(syntax.Symbol){name},
+      functionNamespace = false}}
+
+## Generate export declarations for all symbols defined in a module
+term moduleExports = λforms.
+  let symbols := lists.concat
+      (lists.map
+        (λfwc.
+          let form := syntax.TopLevelFormWithComments/form fwc
+          in case syntax.TopLevelForm form {
+            variable vd = [syntax.VariableDefinition/name vd],
+            recordType rdef = let rname := syntax.Symbol/
+                  (syntax.RecordTypeDefinition/name rdef) in
+              let fields := syntax.RecordTypeDefinition/fields rdef in
+              let fieldSyms := lists.map
+                  (λf.
+                    let fn := syntax.Symbol/
+                        (syntax.FieldDefinition/name f)
+                    in syntax.Symbol{strings.concat [rname, "-", fn]})
+                  fields in
+              lists.concat
+                [[syntax.Symbol{strings.concat2 "make-" rname}, syntax.Symbol{strings.concat2 rname "?"}], fieldSyms],
+            _ = []})
+        forms)
+  in ifElse (lists.isEmpty symbols) [] [syntax.ExportDeclaration{symbols = symbols}]
+
+## Generate import declarations from the dependency namespaces of a module's definitions
+term moduleImports = λdialect, overlaySubs, focusNs, defs.
+  let langSeg := case syntax.Dialect dialect {
+      clojure _ = "clojure",
+      scheme _ = "scheme",
+      commonLisp _ = "common_lisp",
+      emacsLisp _ = "emacs_lisp",
+      _ = "lisp"} in
+  let overlayNsPrefix := case syntax.Dialect dialect {
+      clojure _ = "hydra.core.overlay.",
+      _ = "hydra.overlay."} in
+  let redirectedNsString := λns.
+      let raw := ModuleName/ ns in
+      let parts := strings.splitOn "." raw in
+      let sub := strings.join
+          "."
+          (lists.drop 3:int32 parts) in
+      ifElse
+        (and
+          (and
+            (equal (lists.length parts) 4:int32)
+            (equal
+              (lists.take 3:int32 parts)
+              ["hydra", "core", "lib"]))
+          (sets.member sub overlaySubs))
+        (strings.concat
+          [overlayNsPrefix, langSeg, ".lib.", sub])
+        raw in
+  let depNss := sets.toList
+      (sets.delete
+        focusNs
+        (definitionDependencyModuleNames defs)) in
+  lists.map
+    (λns. syntax.ImportDeclaration{
+        module = syntax.NamespaceName{redirectedNsString ns},
+        spec = syntax.ImportSpec{all}})
+    depNss
+
+## Convert a Hydra module to a Lisp program
+term moduleToLisp = λdialect, overlaySubs, mod, defs0, cx, g.
+  let defs := reorderDefs defs0 in
+  let partitioned := partitionDefinitions defs in
+  let allTypeDefs := first partitioned in
+  let termDefs := second partitioned in
+  let typeDefs := lists.filter
+      (λtd. isNominalType
+          (model.TypeScheme/body
+            (TypeDefinition/body td)))
+      allTypeDefs in
+  eithers.bind
+    (eithers.mapList (encodeTypeDefinition cx g) typeDefs)
+    (λtypeItems. eithers.bind
+        (eithers.mapList
+          (encodeTermDefinition dialect overlaySubs cx g)
+          termDefs)
+        (λtermItems.
+          let allItems := lists.concat2 typeItems termItems in
+          let nsName := ModuleName/ (Module/name mod) in
+          let focusNs := Module/name mod in
+          let imports := moduleImports
+              dialect
+              overlaySubs
+              focusNs
+              defs in
+          let exports := moduleExports allItems in
+          right syntax.Program{
+            dialect = dialect,
+            module = given syntax.ModuleDeclaration{
+                name = wrap(syntax.NamespaceName){nsName}},
+            imports = imports,
+            exports = exports,
+            forms = allItems}))
+
+## Extract the primitive or variable name a head term refers to, or nothing if the head is not a plain reference
+term primHeadName = λ`term`. case model.Term `term` {
+    variable name = given name,
+    annotated at = primHeadName (model.AnnotatedTerm/body at),
+    typeApplication ta = primHeadName (model.TypeApplicationTerm/body ta),
+    typeLambda tl = primHeadName (model.TypeLambda/body tl),
+    _ = none}
+
+## Whether the primitive referenced by a head term is lazy in the parameter at the given zero-based position
+term primIsLazyAt = λg, headTerm, i. optionals.withDefault false (lists.at i (lazyFlagsForPrimitiveTerm g headTerm))
+
+## Convert a fully-qualified Hydra Name to a snake_case identifier string
+term qualifiedSnakeName = λname.
+  let raw := model.Name/ name in
+  let parts := strings.splitOn "." raw in
+  let snakeParts := lists.map (λp. convertCaseCamelOrUnderscoreToLowerSnake p) parts in
+  let joined := strings.join "_" snakeParts in
+  sanitizeWithUnderscores lispReservedWords joined
+
+## Convert a fully-qualified Hydra Name to a PascalCase type identifier string
+term qualifiedTypeName = λname. capitalize (localNameOf name)
+
+## Wrap an expression in a zero-argument lambda for lazy evaluation
+term wrapInThunk = λexpr. syntax.Expression{lambda = syntax.Lambda{params = [], body = [expr]}}
