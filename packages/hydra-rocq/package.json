@@ -6,15 +6,7 @@
   "targetLanguages": ["haskell"],
   "dependencies": ["hydra-kernel"],
   "publishable": false,
-  "textualSources": {"only": [
-    "hydra.rocq.coder",
-    "hydra.rocq.environment",
-    "hydra.rocq.generate",
-    "hydra.rocq.language",
-    "hydra.rocq.serde",
-    "hydra.rocq.syntax",
-    "hydra.rocq.utils"
-  ]},
+  "textualSources": "all",
   "modules": {
     "list": {
       "main": [
