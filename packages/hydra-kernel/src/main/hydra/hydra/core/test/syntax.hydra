@@ -4955,6 +4955,37 @@ term parseModulesGroup =
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
+        name = "parseModules rejects a bare reference that two imports define, naming both (#906)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        (lists.drop 2:int32 mods)))
+                  (parseModules
+                    []
+                    [
+                      ("a.hydra", "module test.a\n\nterm foo = 1:int32\nterm solo = 2:int32\n"),
+                      ("b.hydra", "module test.b\n\nterm foo = 3:int32\n"),
+                      ("v.hydra", "module test.v\n\nimport test.a as x\nimport test.b\n\nterm t = foo\n")]),
+            expected = λ_. "v.hydra: ambiguous bare name reference: 'foo' is declared by 2 imported modules: test.a, test.b; write `a.foo` or `b.foo` (aliasing the module with `import <module> as <alias>` if it has no alias)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
         name = "parseModules resolves bare references between the caller's own files (#842)",
         case = TestCase{
           universal = UniversalTestCase{
@@ -5163,6 +5194,191 @@ term parseModulesGroup =
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
+        name = "parseModules resolves a fully qualified reference to an ambiguous name (#906)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        (lists.drop 2:int32 mods)))
+                  (parseModules
+                    []
+                    [
+                      ("a.hydra", "module test.a\n\nterm foo = 1:int32\nterm solo = 2:int32\n"),
+                      ("b.hydra", "module test.b\n\nterm foo = 3:int32\n"),
+                      ("v.hydra", "module test.v\n\nimport test.a\nimport test.b\n\nterm t = test.b.foo\n")]),
+            expected = λ_. strings.concat
+                  [
+                    ModuleName/
+                      (Module/name
+                        Module{
+                          name = ModuleName{"test.v"},
+                          dependencies = [],
+                          definitions = [Definition{term = TermDefinition{name = Name{"test.v.t"}, body = Term{variable = Name{"test.b.foo"}}}}]}),
+                    "\n",
+                    strings.join
+                      "\n"
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                            term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                            primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                        (Module/definitions
+                          Module{
+                            name = ModuleName{"test.v"},
+                            dependencies = [],
+                            definitions = [Definition{term = TermDefinition{name = Name{"test.v.t"}, body = Term{variable = Name{"test.b.foo"}}}}]}))]}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parseModules lets a local binder shadow the module's own definition (#906)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        (lists.drop 2:int32 mods)))
+                  (parseModules
+                    []
+                    [
+                      ("a.hydra", "module test.a\n\nterm foo = 1:int32\nterm solo = 2:int32\n"),
+                      ("b.hydra", "module test.b\n\nterm foo = 3:int32\n"),
+                      ("v.hydra", "module test.v\n\nterm foo = 4:int32\nterm t = λfoo. foo\n")]),
+            expected = λ_. strings.concat
+                  [
+                    ModuleName/
+                      (Module/name
+                        Module{
+                          name = ModuleName{"test.v"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"test.v.foo"},
+                                body = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}},
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"test.v.t"},
+                                body = Term{
+                                  lambda = Lambda{
+                                    parameter = Name{"foo"},
+                                    body = Term{variable = Name{"foo"}}}}}}]}),
+                    "\n",
+                    strings.join
+                      "\n"
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                            term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                            primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                        (Module/definitions
+                          Module{
+                            name = ModuleName{"test.v"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"test.v.foo"},
+                                  body = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}},
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"test.v.t"},
+                                  body = Term{
+                                    lambda = Lambda{
+                                      parameter = Name{"foo"},
+                                      body = Term{variable = Name{"foo"}}}}}}]}))]}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parseModules lets a module's own definition shadow its imports (#906)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        (lists.drop 2:int32 mods)))
+                  (parseModules
+                    []
+                    [
+                      ("a.hydra", "module test.a\n\nterm foo = 1:int32\nterm solo = 2:int32\n"),
+                      ("b.hydra", "module test.b\n\nterm foo = 3:int32\n"),
+                      ("v.hydra", "module test.v\n\nimport test.a\nimport test.b\n\nterm foo = 4:int32\nterm t = foo\n")]),
+            expected = λ_. strings.concat
+                  [
+                    ModuleName/
+                      (Module/name
+                        Module{
+                          name = ModuleName{"test.v"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"test.v.foo"},
+                                body = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}},
+                            Definition{term = TermDefinition{name = Name{"test.v.t"}, body = Term{variable = Name{"test.v.foo"}}}}]}),
+                    "\n",
+                    strings.join
+                      "\n"
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                            term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                            primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                        (Module/definitions
+                          Module{
+                            name = ModuleName{"test.v"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"test.v.foo"},
+                                  body = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}},
+                              Definition{term = TermDefinition{name = Name{"test.v.t"}, body = Term{variable = Name{"test.v.foo"}}}}]}))]}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
         name = "parseModules leaves T{x} over a record type as a record (#887)",
         case = TestCase{
           universal = UniversalTestCase{
@@ -5224,6 +5440,61 @@ term parseModulesGroup =
                                     record = Record{
                                       typeName = Name{"test.u.Pt"},
                                       fields = [Field{name = Name{"x"}, term = Term{`unit`}}]}}}}]}))]}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parseModules resolves a bare reference that one import defines, aliased or not (#906)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        (lists.drop 2:int32 mods)))
+                  (parseModules
+                    []
+                    [
+                      ("a.hydra", "module test.a\n\nterm foo = 1:int32\nterm solo = 2:int32\n"),
+                      ("b.hydra", "module test.b\n\nterm foo = 3:int32\n"),
+                      ("v.hydra", "module test.v\n\nimport test.a as a\nimport test.b\n\nterm t = solo\nterm u = a.foo\n")]),
+            expected = λ_. strings.concat
+                  [
+                    ModuleName/
+                      (Module/name
+                        Module{
+                          name = ModuleName{"test.v"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{term = TermDefinition{name = Name{"test.v.t"}, body = Term{variable = Name{"test.a.solo"}}}},
+                            Definition{term = TermDefinition{name = Name{"test.v.u"}, body = Term{variable = Name{"test.a.foo"}}}}]}),
+                    "\n",
+                    strings.join
+                      "\n"
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                            term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                            primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                        (Module/definitions
+                          Module{
+                            name = ModuleName{"test.v"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{term = TermDefinition{name = Name{"test.v.t"}, body = Term{variable = Name{"test.a.solo"}}}},
+                              Definition{term = TermDefinition{name = Name{"test.v.u"}, body = Term{variable = Name{"test.a.foo"}}}}]}))]}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{

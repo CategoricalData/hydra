@@ -1680,13 +1680,25 @@ term resolveNameRefWith = λmodName, ownNames, universe, n.
               "unresolved bare name reference: '",
               s,
               "' is not a local binder, not one of the module's own definitions, and not declared by any module in scope"]))
-          (left (strings.concat
+          (let candidates := lists.sortBy
+              (λm. m)
+              (lists.map
+                (λentry. ModuleName/ (first entry))
+                owners) in
+          let lastSeg := λm. optionals.withDefault
+                m
+                (lists.last (strings.splitOn "." m)) in
+          left (strings.concat
             [
               "ambiguous bare name reference: '",
               s,
               "' is declared by ",
               printInt32 (lists.length owners),
-              " different imported modules in scope"])))))
+              " imported modules: ",
+              strings.join ", " candidates,
+              "; write ",
+              strings.join " or " (lists.map (λm. strings.concat ["`", lastSeg m, ".", s, "`"]) candidates),
+              " (aliasing the module with `import <module> as <alias>` if it has no alias)"])))))
 
 ## Resolve every remaining bare name reference inside a definition's body/signature against the printer's universe
 term resolveNameRefsInDefinitionWith = λmodName, ownNames, universe, def.

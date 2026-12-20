@@ -864,9 +864,15 @@ resolveNameRefWith = define "resolveNameRefWith" $
            (left (Strings.concat (list [
              string "unresolved bare name reference: '", var "s",
              string "' is not a local binder, not one of the module's own definitions, and not declared by any module in scope"])))
-           (left (Strings.concat (list [
+           ("candidates" <~ Lists.sortBy ("m" ~> var "m") (Lists.map ("entry" ~> Packaging.unModuleName (Pairs.first $ var "entry")) (var "owners")) $
+            "lastSeg" <~ ("m" ~> Optionals.withDefault (var "m") (Lists.last (Strings.splitOn (string ".") (var "m")))) $
+            left (Strings.concat (list [
              string "ambiguous bare name reference: '", var "s", string "' is declared by ",
-             Literals.printInt32 (Lists.length $ var "owners"), string " different imported modules in scope"]))))))
+             Literals.printInt32 (Lists.length $ var "owners"), string " imported modules: ",
+             Strings.join (string ", ") (var "candidates"),
+             string "; write ",
+             Strings.join (string " or ") (Lists.map ("m" ~> Strings.concat (list [string "`", var "lastSeg" @@ var "m", string ".", var "s", string "`"])) (var "candidates")),
+             string " (aliasing the module with `import <module> as <alias>` if it has no alias)"]))))))
 
 -- | Recursively resolve bare name references inside a type against the printer's universe,
 -- tracking bound type variables (forall parameters) so a genuinely bound variable is never

@@ -1953,6 +1953,54 @@ parseModulesRecordStaysRecordTest = universalCase "parseModules leaves T{x} over
   (moduleFingerprint (termsOnlyModule "test.v"
     [("p", Core.termRecord (Core.record (nm "test.u.Pt") (Phantoms.list [unitFld "x"])))]))
 
+-- | Two modules that both define 'foo' (test.a also defines 'solo'), as the
+-- first two sources of the per-reference ambiguity tests (#906).
+ambiguityBaseSources :: [(String, String)]
+ambiguityBaseSources = [
+  ("a.hydra", "module test.a\n\nterm foo = 1:int32\nterm solo = 2:int32\n"),
+  ("b.hydra", "module test.b\n\nterm foo = 3:int32\n")]
+
+-- | A bare reference to a name that exactly one import defines resolves, whether or not the import carries an alias,
+-- even though another import ('test.b') shares the name 'foo' with it (#906, rules 1-3).
+parseModulesUniqueBareAliasedTest :: TypedTerm TestCaseWithMetadata
+parseModulesUniqueBareAliasedTest = universalCase "parseModules resolves a bare reference that one import defines, aliased or not (#906)"
+  (parseModulesLastText (ambiguityBaseSources L.++ [
+    ("v.hydra", "module test.v\n\nimport test.a as a\nimport test.b\n\nterm t = solo\nterm u = a.foo\n")]))
+  (moduleFingerprint (termsOnlyModule "test.v"
+    [("t", varT "test.a.solo"), ("u", varT "test.a.foo")]))
+
+-- | A bare reference that two imports define is an error naming every candidate and the prefixed forms, even when
+-- one of the imports is aliased (#906, rule 4).
+parseModulesAmbiguousBareTest :: TypedTerm TestCaseWithMetadata
+parseModulesAmbiguousBareTest = universalCase "parseModules rejects a bare reference that two imports define, naming both (#906)"
+  (parseModulesLastText (ambiguityBaseSources L.++ [
+    ("v.hydra", "module test.v\n\nimport test.a as x\nimport test.b\n\nterm t = foo\n")]))
+  (string "v.hydra: ambiguous bare name reference: 'foo' is declared by 2 imported modules: test.a, test.b; write `a.foo` or `b.foo` (aliasing the module with `import <module> as <alias>` if it has no alias)")
+
+-- | The module's own definition shadows an import that defines the same name (#906, rule 5).
+parseModulesOwnShadowsImportTest :: TypedTerm TestCaseWithMetadata
+parseModulesOwnShadowsImportTest = universalCase "parseModules lets a module's own definition shadow its imports (#906)"
+  (parseModulesLastText (ambiguityBaseSources L.++ [
+    ("v.hydra", "module test.v\n\nimport test.a\nimport test.b\n\nterm foo = 4:int32\nterm t = foo\n")]))
+  (moduleFingerprint (termsOnlyModule "test.v"
+    [("foo", i32T 4), ("t", varT "test.v.foo")]))
+
+-- | A lambda binder shadows the module's own definition of the same name (#906, rule 5).
+parseModulesLocalShadowsOwnTest :: TypedTerm TestCaseWithMetadata
+parseModulesLocalShadowsOwnTest = universalCase "parseModules lets a local binder shadow the module's own definition (#906)"
+  (parseModulesLastText (ambiguityBaseSources L.++ [
+    ("v.hydra", "module test.v\n\nterm foo = 4:int32\nterm t = \955foo. foo\n")]))
+  (moduleFingerprint (termsOnlyModule "test.v"
+    [("foo", i32T 4), ("t", lamT "foo" (varT "foo"))]))
+
+-- | A fully qualified reference resolves even where the bare name is ambiguous (#906, rule 6).
+parseModulesFullyQualifiedTest :: TypedTerm TestCaseWithMetadata
+parseModulesFullyQualifiedTest = universalCase "parseModules resolves a fully qualified reference to an ambiguous name (#906)"
+  (parseModulesLastText (ambiguityBaseSources L.++ [
+    ("v.hydra", "module test.v\n\nimport test.a\nimport test.b\n\nterm t = test.b.foo\n")]))
+  (moduleFingerprint (termsOnlyModule "test.v"
+    [("t", varT "test.b.foo")]))
+
 -- | A single-entry annotation map {key = "value"}, as a parameter's or result's annotations.
 annMap :: String -> String -> TypedTerm (M.Map Name Term)
 annMap k v = Maps.fromList $ Phantoms.list [Phantoms.pair (nm k) (strT v)]
@@ -2073,11 +2121,16 @@ parseModulesGroup :: TypedTermDefinition TestGroup
 parseModulesGroup = define "parseModulesGroup" $
   doc "'parseModules': the downstream '.hydra'-sources two-pass entry point (#842)" $
   Testing.testGroup (string "parseModules") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    parseModulesAmbiguousBareTest,
     parseModulesCrossFileTest,
     parseModulesDuplicateNameTest,
     parseModulesDependencyClashTest,
     parseModulesDocumentedUnionTest,
+    parseModulesFullyQualifiedTest,
+    parseModulesLocalShadowsOwnTest,
+    parseModulesOwnShadowsImportTest,
     parseModulesRecordStaysRecordTest,
+    parseModulesUniqueBareAliasedTest,
     parseModulesWrapperImportedDefinitionTest,
     parseModulesWrapperLocalVariableTest])
 
