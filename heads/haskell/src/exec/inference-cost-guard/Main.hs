@@ -47,6 +47,7 @@ import qualified GHC.Stats          as Stats
 import qualified System.Environment as Env
 import qualified System.Exit        as Exit
 import qualified System.IO          as IO
+import qualified System.Mem         as Mem
 import           Text.Printf        (printf, hPrintf)
 
 -- | Deduplicate modules by namespace, keeping the first occurrence. Mirrors
@@ -135,6 +136,20 @@ main = do
     if not ok
       then IO.hPutStrLn IO.stderr ("Inference FAILED: " ++ err)
       else return ()
+
+    -- #901: optional diagnostic (HYDRA_INFERENCE_COST_FORCE=1). The measurement above forces only the Right constructor,
+    -- so what stays reachable depends on evaluation order. Forcing the whole result (a length over its printed form)
+    -- and then taking a major GC says whether extra live data is retained or only a transient peak. It runs after
+    -- the figures above are taken, so the recorded elapsed and max_live are unaffected.
+    forceMode <- Env.lookupEnv "HYDRA_INFERENCE_COST_FORCE"
+    case (forceMode, result) of
+      (Just "1", Right ms) -> do
+        let !chars = length (show ms)
+        Mem.performMajorGC
+        sF <- Stats.getRTSStats
+        hPrintf IO.stderr "Forced result: %d chars, %d modules; live after major GC with the result retained=%d  max_live_bytes now=%d\n"
+          chars (length ms) (Stats.gcdetails_live_bytes (Stats.gc sF)) (Stats.max_live_bytes sF)
+      _ -> return ()
 
     let jsonBody = resultJson elapsed maxLive maxInUse moduleCount ok
     case mOut of
