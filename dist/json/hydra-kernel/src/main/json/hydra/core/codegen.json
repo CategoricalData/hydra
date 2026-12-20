@@ -643,8 +643,17 @@
                                         "argument": {
                                           "typeApplication": {
                                             "body": {
-                                              "typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
-                                            "type": {"literal": "string"}}}}},
+                                              "typeApplication": {
+                                                "body": {
+                                                  "pair": {
+                                                    "first": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                        "type": {"literal": "string"}}},
+                                                    "second": {"typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"literal": "string"}}}}},
+                                                "type": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}}}},
+                                            "type": {"set": {"literal": "string"}}}}}},
                                     "argument": {
                                       "application": {
                                         "function": {"project": {"typeName": "hydra.core.packaging.PrimitiveDefinition", "fieldName": "signature"}},
@@ -1752,8 +1761,17 @@
                                                                                     "argument": {
                                                                                       "typeApplication": {
                                                                                         "body": {
-                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
-                                                                                        "type": {"literal": "string"}}}}},
+                                                                                          "typeApplication": {
+                                                                                            "body": {
+                                                                                              "pair": {
+                                                                                                "first": {
+                                                                                                  "typeApplication": {
+                                                                                                    "body": {
+                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
+                                                                                                    "type": {"literal": "string"}}},
+                                                                                                "second": {"typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"literal": "string"}}}}},
+                                                                                            "type": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}}}},
+                                                                                        "type": {"set": {"literal": "string"}}}}}},
                                                                                 "argument": {
                                                                                   "application": {
                                                                                     "function": {"project": {"typeName": "hydra.core.packaging.PrimitiveDefinition", "fieldName": "signature"}},

@@ -8,39 +8,39 @@ import hydra.core.lib.equality
 import hydra.core.lib.logic
 import hydra.core.lib.optionals
 import hydra.core.lib.pairs
-import hydra.core.lib.strings as strings
+import hydra.core.lib.strings
 import hydra.core.model
 
 ## Differentiate a binary primitive application given both arguments and their derivatives
 term differentiateBinary = λbfname, a, b, da, db. ifElse
-  (or
+    (or
       (equal bfname Name{"hydra.core.lib.math.add"})
       (equal bfname Name{"hydra.core.lib.math.addFloat64"}))
-  (right (Term{
+    (right Term{
       application = Application{
         function = Term{
           application = Application{
             function = Term{
               variable = Name{"hydra.core.lib.math.addFloat64"}},
             argument = da}},
-        argument = db}}))
-  (ifElse
-  (or
+        argument = db}})
+    (ifElse
+      (or
         (equal bfname Name{"hydra.core.lib.math.sub"})
         (equal bfname Name{"hydra.core.lib.math.subFloat64"}))
-  (right (Term{
+      (right Term{
         application = Application{
           function = Term{
             application = Application{
               function = Term{
                 variable = Name{"hydra.core.lib.math.subFloat64"}},
               argument = da}},
-          argument = db}}))
-  (ifElse
-  (or
+          argument = db}})
+      (ifElse
+        (or
           (equal bfname Name{"hydra.core.lib.math.mul"})
           (equal bfname Name{"hydra.core.lib.math.mulFloat64"}))
-  (right (Term{
+        (right Term{
           application = Application{
             function = Term{
               application = Application{
@@ -61,10 +61,10 @@ term differentiateBinary = λbfname, a, b, da, db. ifElse
                     function = Term{
                       variable = Name{"hydra.core.lib.math.mulFloat64"}},
                     argument = b}},
-                argument = da}}}}))
-  (ifElse
-  (equal bfname Name{"hydra.core.lib.math.pow"})
-  (right (Term{
+                argument = da}}}})
+        (ifElse
+          (equal bfname Name{"hydra.core.lib.math.pow"})
+          (right Term{
             application = Application{
               function = Term{
                 application = Application{
@@ -120,10 +120,10 @@ term differentiateBinary = λbfname, a, b, da, db. ifElse
                           argument = Term{
                             literal = Literal{
                               float = FloatValue{
-                                float64 = -1.0:float64}}}}}}}}}}}))
-  (ifElse
-  (equal bfname Name{"hydra.core.lib.math.atan2"})
-  (right (Term{
+                                float64 = -1.0:float64}}}}}}}}}}})
+          (ifElse
+            (equal bfname Name{"hydra.core.lib.math.atan2"})
+            (right Term{
               application = Application{
                 function = Term{
                   application = Application{
@@ -182,10 +182,10 @@ term differentiateBinary = λbfname, a, b, da, db. ifElse
                     argument = Term{
                       literal = Literal{
                         float = FloatValue{
-                          float64 = -1.0:float64}}}}}}}))
-  (ifElse
-  (equal bfname Name{"hydra.core.lib.math.logBase"})
-  (right (Term{
+                          float64 = -1.0:float64}}}}}}})
+            (ifElse
+              (equal bfname Name{"hydra.core.lib.math.logBase"})
+              (right Term{
                 application = Application{
                   function = Term{
                     application = Application{
@@ -280,8 +280,10 @@ term differentiateBinary = λbfname, a, b, da, db. ifElse
                       argument = Term{
                         literal = Literal{
                           float = FloatValue{
-                            float64 = -1.0:float64}}}}}}}))
-  (left Error{other = OtherError{strings.concat ["differentiateBinary: no derivative known for binary primitive ", Name/ bfname]}}))))))
+                            float64 = -1.0:float64}}}}}}})
+              (left Error{
+                other = OtherError{concat
+                  ["differentiateBinary: no derivative known for binary primitive ", Name/ bfname]}}))))))
 
 ## Differentiate a function term (Float64 -> Float64) with respect to its parameter
 term differentiateFunction = λ`term`. case Term `term` {
@@ -296,29 +298,39 @@ term differentiateFunction = λ`term`. case Term `term` {
               body = dbody}})
         (differentiateTerm paramName body),
     _ = left Error{
-      other = OtherError{"differentiateFunction: not a function term"}}}
+        other = OtherError{"differentiateFunction: not a function term"}}}
 
 ## Differentiate a term with respect to a named variable
 term differentiateTerm = λdx, `term`. case Term `term` {
     variable v = right (ifElse
         (equal v dx)
-        Term{literal = Literal{float = FloatValue{float64 = 1.0:float64}}}
-        Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}),
-    literal _ = right Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
+        Term{
+          literal = Literal{
+            float = FloatValue{
+              float64 = 1.0:float64}}}
+        Term{
+          literal = Literal{
+            float = FloatValue{
+              float64 = 0.0:float64}}}),
+    literal _ = right Term{
+        literal = Literal{
+          float = FloatValue{
+            float64 = 0.0:float64}}},
     application app = let func := Application/function app in
       let arg := Application/argument app in
       case Term func {
         variable fname = match
             (primitiveDerivative fname)
             (left Error{
-              other = OtherError{
-                strings.concat ["differentiateTerm: no derivative known for function ", Name/ fname]}})
+              other = OtherError{concat
+                ["differentiateTerm: no derivative known for function ", Name/ fname]}})
             (λderivTerm. eithers.map
                 (λdarg. Term{
                     application = Application{
                       function = Term{
                         application = Application{
-                          function = Term{variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                          function = Term{
+                            variable = Name{"hydra.core.lib.math.mulFloat64"}},
                           argument = Term{
                             application = Application{
                               function = derivTerm,
@@ -332,9 +344,14 @@ term differentiateTerm = λdx, `term`. case Term `term` {
                 (differentiateTerm dx innerArg)
                 (λdinner. eithers.bind
                     (differentiateTerm dx arg)
-                    (λdarg. differentiateBinary bfname innerArg arg dinner darg)),
+                    (λdarg. differentiateBinary
+                        bfname
+                        innerArg
+                        arg
+                        dinner
+                        darg)),
             _ = left Error{
-              other = OtherError{"differentiateTerm: application head is not a variable or a lambda"}}},
+                other = OtherError{"differentiateTerm: application head is not a variable or a lambda"}}},
         lambda _ = eithers.bind
             (differentiateFunction func)
             (λdfunc. eithers.map
@@ -342,7 +359,8 @@ term differentiateTerm = λdx, `term`. case Term `term` {
                     application = Application{
                       function = Term{
                         application = Application{
-                          function = Term{variable = Name{"hydra.core.lib.math.mulFloat64"}},
+                          function = Term{
+                            variable = Name{"hydra.core.lib.math.mulFloat64"}},
                           argument = Term{
                             application = Application{
                               function = dfunc,
@@ -350,14 +368,17 @@ term differentiateTerm = λdx, `term`. case Term `term` {
                       argument = darg}})
                 (differentiateTerm dx arg)),
         _ = left Error{
-          other = OtherError{"differentiateTerm: application head is not a variable or a lambda"}}},
+            other = OtherError{"differentiateTerm: application head is not a variable or a lambda"}}},
     lambda l = ifElse
         (equal (Lambda/parameter l) dx)
         (right Term{
           lambda = Lambda{
             parameter = Lambda/parameter l,
             domain = Lambda/domain l,
-            body = Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}}})
+            body = Term{
+              literal = Literal{
+                float = FloatValue{
+                  float64 = 0.0:float64}}}}})
         (eithers.map
           (λdbody. Term{
               lambda = Lambda{
@@ -365,15 +386,22 @@ term differentiateTerm = λdx, `term`. case Term `term` {
                 domain = Lambda/domain l,
                 body = dbody}})
           (differentiateTerm dx (Lambda/body l))),
-    cases _ = right Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-    project _ = right Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-    unwrap _ = right Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
+    cases _ = right Term{
+        literal = Literal{
+          float = FloatValue{
+            float64 = 0.0:float64}}},
+    project _ = right Term{
+        literal = Literal{
+          float = FloatValue{
+            float64 = 0.0:float64}}},
+    unwrap _ = right Term{
+        literal = Literal{
+          float = FloatValue{
+            float64 = 0.0:float64}}},
     let l = eithers.bind
         (eithers.mapList
           (λb. eithers.map
-              (λdterm. Binding{
-                  name = Binding/name b,
-                  term = dterm})
+              (λdterm. Binding{name = Binding/name b, term = dterm})
               (differentiateTerm dx (Binding/term b)))
           (Let/bindings l))
         (λdbindings. eithers.map
@@ -398,32 +426,46 @@ term differentiateTerm = λdx, `term`. case Term `term` {
               fields = dfields}})
         (eithers.mapList
           (λfld. eithers.map
-              (λdterm. Field{
-                  name = Field/name fld,
-                  term = dterm})
+              (λdterm. Field{name = Field/name fld, term = dterm})
               (differentiateTerm dx (Field/term fld)))
           (Record/fields r)),
     typeApplication ta = differentiateTerm dx (TypeApplicationTerm/body ta),
     typeLambda tl = differentiateTerm dx (TypeLambda/body tl),
-    unit _ = right Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-    set _ = right Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-    map _ = right Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-    either _ = right Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-    optional _ = right Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-    inject _ = right Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}},
-    wrap _ = right Term{literal = Literal{float = FloatValue{float64 = 0.0:float64}}}}
+    unit _ = right Term{
+        literal = Literal{
+          float = FloatValue{
+            float64 = 0.0:float64}}},
+    set _ = right Term{
+        literal = Literal{
+          float = FloatValue{
+            float64 = 0.0:float64}}},
+    map _ = right Term{
+        literal = Literal{
+          float = FloatValue{
+            float64 = 0.0:float64}}},
+    either _ = right Term{
+        literal = Literal{
+          float = FloatValue{
+            float64 = 0.0:float64}}},
+    optional _ = right Term{
+        literal = Literal{
+          float = FloatValue{
+            float64 = 0.0:float64}}},
+    inject _ = right Term{
+        literal = Literal{
+          float = FloatValue{
+            float64 = 0.0:float64}}},
+    wrap _ = right Term{
+        literal = Literal{
+          float = FloatValue{
+            float64 = 0.0:float64}}}}
 
 ## Compute the gradient of a term as a record of partial derivatives
 term gradient = λtypeName, vars, `term`. eithers.map
-    (λfields. Term{
-        record = Record{
-          typeName = typeName,
-          fields = fields}})
+    (λfields. Term{record = Record{typeName = typeName, fields = fields}})
     (eithers.mapList
       (λv. eithers.map
-          (λdterm. Field{
-              name = v,
-              term = dterm})
+          (λdterm. Field{name = v, term = dterm})
           (differentiateTerm v `term`))
       vars)
 

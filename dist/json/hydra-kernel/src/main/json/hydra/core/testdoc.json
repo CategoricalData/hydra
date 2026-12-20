@@ -68,7 +68,10 @@
                                 "term": {"application": {"function": {"variable": "hydra.core.print.packaging.moduleAliases"}, "argument": {"variable": "mod"}}},
                                 "typeScheme": {
                                   "variables": [],
-                                  "body": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}},
+                                  "body": {
+                                    "pair": {
+                                      "first": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}},
+                                      "second": {"set": {"literal": "string"}}}},
                                   "constraints": []}}],
                             "body": {
                               "let": {
@@ -194,7 +197,16 @@
                                                         "body": {
                                                           "typeApplication": {"body": {"variable": "hydra.core.lib.maps.keys"}, "type": {"variable": "hydra.core.packaging.ModuleName"}}},
                                                         "type": {"literal": "string"}}},
-                                                    "argument": {"variable": "aliases"}}}}}}},
+                                                    "argument": {
+                                                      "application": {
+                                                        "function": {
+                                                          "typeApplication": {
+                                                            "body": {
+                                                              "typeApplication": {
+                                                                "body": {"variable": "hydra.core.lib.pairs.first"},
+                                                                "type": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}}}},
+                                                            "type": {"set": {"literal": "string"}}}},
+                                                        "argument": {"variable": "aliases"}}}}}}}}},
                                         "typeScheme": {"variables": [], "body": {"list": {"variable": "hydra.core.packaging.ModuleDependency"}}, "constraints": []}}],
                                     "body": {
                                       "let": {
@@ -211,7 +223,10 @@
                                                           "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.core.packaging.ModuleDependency"}}},
                                                         "type": {"literal": "string"}}},
                                                     "argument": {
-                                                      "application": {"function": {"variable": "hydra.core.print.packaging.importDecl"}, "argument": {"variable": "aliases"}}}}},
+                                                      "application": {
+                                                        "function": {
+                                                          "typeApplication": {"body": {"variable": "hydra.core.print.packaging.importDecl"}, "type": {"set": {"literal": "string"}}}},
+                                                        "argument": {"variable": "aliases"}}}}},
                                                 "argument": {"variable": "usedDeps"}}},
                                             "typeScheme": {"variables": [], "body": {"list": {"literal": "string"}}, "constraints": []}}],
                                         "body": {
@@ -1038,7 +1053,10 @@
           "parameters": [
             {
               "name": "arg0",
-              "type": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}},
+              "type": {
+                "pair": {
+                  "first": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}},
+                  "second": {"set": {"literal": "string"}}}},
               "isLazy": false},
             {
               "name": "arg1",
@@ -1052,7 +1070,10 @@
             "body": {
               "lambda": {
                 "parameter": "aliases",
-                "domain": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}},
+                "domain": {
+                  "pair": {
+                    "first": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}},
+                    "second": {"set": {"literal": "string"}}}},
                 "body": {
                   "lambda": {
                     "parameter": "defs",
@@ -1573,7 +1594,10 @@
           "parameters": [
             {
               "name": "arg0",
-              "type": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}},
+              "type": {
+                "pair": {
+                  "first": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}},
+                  "second": {"set": {"literal": "string"}}}},
               "isLazy": false},
             {
               "name": "arg1",
@@ -1587,7 +1611,10 @@
             "body": {
               "lambda": {
                 "parameter": "aliases",
-                "domain": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}},
+                "domain": {
+                  "pair": {
+                    "first": {"map": {"keys": {"variable": "hydra.core.packaging.ModuleName"}, "values": {"literal": "string"}}},
+                    "second": {"set": {"literal": "string"}}}},
                 "body": {
                   "lambda": {
                     "parameter": "defs",
