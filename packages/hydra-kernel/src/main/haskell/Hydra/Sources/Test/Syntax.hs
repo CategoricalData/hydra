@@ -455,7 +455,7 @@ termDefOf localName body = Packaging.termDefinition (nm localName) nothing nothi
 -- exact expected string.
 termDefinitionPrintTest :: String -> TypedTerm TermDefinition -> String -> TypedTerm TestCaseWithMetadata
 termDefinitionPrintTest testName td expectedStr = universalCase testName
-  (PrintPackaging.termDefinition @@ (Maps.empty :: TypedTerm (M.Map ModuleName String)) @@ td)
+  (PrintPackaging.termDefinition @@ PrintCore.noAliases @@ td)
   (Phantoms.string expectedStr)
 
 -- | A single-key description annotation: '<body>@{description="<d>"}'.
@@ -570,7 +570,7 @@ typeDefOf localName body = Packaging.typeDefinition (nm localName) nothing (mono
 -- exact expected string.
 typeDefinitionPrintTest :: String -> TypedTerm TypeDefinition -> String -> TypedTerm TestCaseWithMetadata
 typeDefinitionPrintTest testName td expectedStr = universalCase testName
-  (PrintPackaging.typeDefinition @@ (Maps.empty :: TypedTerm (M.Map ModuleName String)) @@ td)
+  (PrintPackaging.typeDefinition @@ PrintCore.noAliases @@ td)
   (Phantoms.string expectedStr)
 
 -- | A single-key description annotation on a TYPE: '<body>@{description="<d>"}' (the type-level
@@ -1080,7 +1080,11 @@ moduleAliasGroup = define "moduleAliasGroup" $
     moduleAliasPathTest,
     moduleAliasRoundtripTest,
     moduleCollisionRoundtripTest,
-    annotationPayloadBareRefRoundtripTest])
+    annotationPayloadBareRefRoundtripTest,
+    noCollisionPrintTest,
+    noCollisionRoundtripTest,
+    perReferencePrintTest,
+    perReferenceRoundtripTest])
 
 -- | A universe entry: (module name, its full set of declared names). The universe map's values
 -- are FULLY QUALIFIED 'Name's ('module.local', matching 'Names.qname's own construction and
@@ -1118,6 +1122,79 @@ moduleWithUniverseRoundtripTest testName m universeEntries = universalCase testN
       (Phantoms.lambda "mod2" $ moduleFingerprint (Phantoms.var "mod2"))
       (ParsePackaging.parseModuleWith @@ universeMap @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ printed)
     expected = moduleFingerprint m
+
+-- | Two modules that both declare 'Foo', with 'hydra.a' also declaring 'Solo' (#906). 'T3' references only 'Solo', which no
+-- other import declares.
+perReferenceModule :: TypedTerm Module
+perReferenceModule = testModule "hydra.app"
+  ["hydra.a", "hydra.b"]
+  [("T1", monoScheme (T.variable "hydra.a.Foo")),
+   ("T2", monoScheme (T.pair (T.variable "hydra.a.Foo") (T.variable "hydra.b.Foo"))),
+   ("T3", monoScheme (T.variable "hydra.a.Solo"))]
+
+perReferenceUniverse :: [(TypedTerm ModuleName, TypedTerm (S.Set Name))]
+perReferenceUniverse = [
+  universeEntry "hydra.a" ["Foo", "Solo"],
+  universeEntry "hydra.b" ["Foo"]]
+
+-- | With a universe, a colliding name is prefixed and a unique name from the same module stays bare, while the module
+-- that has an ambiguous reference is the only one that needs an alias (#906).
+perReferencePrintTest :: TypedTerm TestCaseWithMetadata
+perReferencePrintTest = moduleWithUniversePrintTest
+  "only the ambiguous references carry the alias prefix (#906)"
+  perReferenceModule
+  perReferenceUniverse
+  (L.intercalate "\n" [
+    "# hydra-syntax: 2",
+    "module hydra.app",
+    "",
+    "import hydra.a as a",
+    "import hydra.b as b",
+    "",
+    "type T1 = a.Foo",
+    "",
+    "type T2 = (a.Foo, b.Foo)",
+    "",
+    "type T3 = Solo"])
+
+-- | Print and reparse against the same universe: the bare 'Solo' resolves to 'hydra.a.Solo' and the prefixed names to their
+-- own modules (#906).
+perReferenceRoundtripTest :: TypedTerm TestCaseWithMetadata
+perReferenceRoundtripTest = moduleWithUniverseRoundtripTest
+  "a module with colliding and unique imports round-trips through per-reference printing (#906)"
+  perReferenceModule
+  perReferenceUniverse
+
+-- | Without a collision every import prints bare, and so does every reference (#906).
+noCollisionModule :: TypedTerm Module
+noCollisionModule = testModule "hydra.app"
+  ["hydra.a", "hydra.c"]
+  [("T1", monoScheme (T.pair (T.variable "hydra.a.Foo") (T.variable "hydra.c.Bar")))]
+
+noCollisionUniverse :: [(TypedTerm ModuleName, TypedTerm (S.Set Name))]
+noCollisionUniverse = [
+  universeEntry "hydra.a" ["Foo"],
+  universeEntry "hydra.c" ["Bar"]]
+
+noCollisionPrintTest :: TypedTerm TestCaseWithMetadata
+noCollisionPrintTest = moduleWithUniversePrintTest
+  "without a collision every import and reference prints bare (#906)"
+  noCollisionModule
+  noCollisionUniverse
+  (L.intercalate "\n" [
+    "# hydra-syntax: 2",
+    "module hydra.app",
+    "",
+    "import hydra.a",
+    "import hydra.c",
+    "",
+    "type T1 = (Foo, Bar)"])
+
+noCollisionRoundtripTest :: TypedTerm TestCaseWithMetadata
+noCollisionRoundtripTest = moduleWithUniverseRoundtripTest
+  "a module with no collisions round-trips through per-reference printing (#906)"
+  noCollisionModule
+  noCollisionUniverse
 
 -- | Staging's original counterexample (2026-11-11) argued that module A importing 'logic'
 -- (referencing only 'logic.ifElse') and 'foo' (an UNRELATED, never-referenced import that also

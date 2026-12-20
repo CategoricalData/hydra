@@ -2382,6 +2382,302 @@ term moduleAliasGroup =
                                         map = maps.fromList
                                             [(Term{variable = Name{"variable"}}, Term{variable = Name{"test.annPayloadDep.Thing"}})]}}}}}]}))]}},
         tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "without a collision every import and reference prints bare (#906)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. moduleDefinitionWith
+                  (maps.fromList
+                    [
+                      (ModuleName{"hydra.a"}, sets.fromList [Name{"hydra.a.Foo"}]),
+                      (ModuleName{"hydra.c"}, sets.fromList [Name{"hydra.c.Bar"}])])
+                  Module{
+                    name = ModuleName{"hydra.app"},
+                    dependencies = [ModuleDependency{module = ModuleName{"hydra.a"}}, ModuleDependency{module = ModuleName{"hydra.c"}}],
+                    definitions = [
+                      Definition{
+                        type = TypeDefinition{
+                          name = Name{"hydra.app.T1"},
+                          body = TypeScheme{
+                            variables = [],
+                            body = Type{
+                              pair = PairType{
+                                first = Type{
+                                  variable = Name{"hydra.a.Foo"}},
+                                second = Type{
+                                  variable = Name{"hydra.c.Bar"}}}},
+                            constraints = maps.empty}}}]},
+            expected = λ_. "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.a\nimport hydra.c\n\ntype T1 = (Foo, Bar)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a module with no collisions round-trips through per-reference printing (#906)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmod2. strings.concat
+                      [
+                        ModuleName/ (Module/name mod2),
+                        "\n",
+                        strings.join
+                          "\n"
+                          (lists.map
+                            (λd. case Definition d {
+                                type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                            (Module/definitions mod2))])
+                  (parseModuleWith
+                    (maps.fromList
+                      [
+                        (ModuleName{"hydra.a"}, sets.fromList [Name{"hydra.a.Foo"}]),
+                        (ModuleName{"hydra.c"}, sets.fromList [Name{"hydra.c.Bar"}])])
+                    sets.empty
+                    (moduleDefinitionWith
+                      (maps.fromList
+                        [
+                          (ModuleName{"hydra.a"}, sets.fromList [Name{"hydra.a.Foo"}]),
+                          (ModuleName{"hydra.c"}, sets.fromList [Name{"hydra.c.Bar"}])])
+                      Module{
+                        name = ModuleName{"hydra.app"},
+                        dependencies = [ModuleDependency{module = ModuleName{"hydra.a"}}, ModuleDependency{module = ModuleName{"hydra.c"}}],
+                        definitions = [
+                          Definition{
+                            type = TypeDefinition{
+                              name = Name{"hydra.app.T1"},
+                              body = TypeScheme{
+                                variables = [],
+                                body = Type{
+                                  pair = PairType{
+                                    first = Type{
+                                      variable = Name{"hydra.a.Foo"}},
+                                    second = Type{
+                                      variable = Name{"hydra.c.Bar"}}}},
+                                constraints = maps.empty}}}]})),
+            expected = λ_. strings.concat
+                  [
+                    ModuleName/
+                      (Module/name
+                        Module{
+                          name = ModuleName{"hydra.app"},
+                          dependencies = [ModuleDependency{module = ModuleName{"hydra.a"}}, ModuleDependency{module = ModuleName{"hydra.c"}}],
+                          definitions = [
+                            Definition{
+                              type = TypeDefinition{
+                                name = Name{"hydra.app.T1"},
+                                body = TypeScheme{
+                                  variables = [],
+                                  body = Type{
+                                    pair = PairType{
+                                      first = Type{
+                                        variable = Name{"hydra.a.Foo"}},
+                                      second = Type{
+                                        variable = Name{"hydra.c.Bar"}}}},
+                                  constraints = maps.empty}}}]}),
+                    "\n",
+                    strings.join
+                      "\n"
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                            term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                            primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                        (Module/definitions
+                          Module{
+                            name = ModuleName{"hydra.app"},
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.a"}}, ModuleDependency{module = ModuleName{"hydra.c"}}],
+                            definitions = [
+                              Definition{
+                                type = TypeDefinition{
+                                  name = Name{"hydra.app.T1"},
+                                  body = TypeScheme{
+                                    variables = [],
+                                    body = Type{
+                                      pair = PairType{
+                                        first = Type{
+                                          variable = Name{"hydra.a.Foo"}},
+                                        second = Type{
+                                          variable = Name{"hydra.c.Bar"}}}},
+                                    constraints = maps.empty}}}]}))]}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "only the ambiguous references carry the alias prefix (#906)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. moduleDefinitionWith
+                  (maps.fromList
+                    [
+                      (ModuleName{"hydra.a"}, sets.fromList [Name{"hydra.a.Foo"}, Name{"hydra.a.Solo"}]),
+                      (ModuleName{"hydra.b"}, sets.fromList [Name{"hydra.b.Foo"}])])
+                  Module{
+                    name = ModuleName{"hydra.app"},
+                    dependencies = [ModuleDependency{module = ModuleName{"hydra.a"}}, ModuleDependency{module = ModuleName{"hydra.b"}}],
+                    definitions = [
+                      Definition{
+                        type = TypeDefinition{
+                          name = Name{"hydra.app.T1"},
+                          body = TypeScheme{
+                            variables = [],
+                            body = Type{variable = Name{"hydra.a.Foo"}},
+                            constraints = maps.empty}}},
+                      Definition{
+                        type = TypeDefinition{
+                          name = Name{"hydra.app.T2"},
+                          body = TypeScheme{
+                            variables = [],
+                            body = Type{
+                              pair = PairType{
+                                first = Type{
+                                  variable = Name{"hydra.a.Foo"}},
+                                second = Type{
+                                  variable = Name{"hydra.b.Foo"}}}},
+                            constraints = maps.empty}}},
+                      Definition{
+                        type = TypeDefinition{
+                          name = Name{"hydra.app.T3"},
+                          body = TypeScheme{
+                            variables = [],
+                            body = Type{variable = Name{"hydra.a.Solo"}},
+                            constraints = maps.empty}}}]},
+            expected = λ_. "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.a as a\nimport hydra.b as b\n\ntype T1 = a.Foo\n\ntype T2 = (a.Foo, b.Foo)\n\ntype T3 = Solo"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a module with colliding and unique imports round-trips through per-reference printing (#906)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmod2. strings.concat
+                      [
+                        ModuleName/ (Module/name mod2),
+                        "\n",
+                        strings.join
+                          "\n"
+                          (lists.map
+                            (λd. case Definition d {
+                                type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                            (Module/definitions mod2))])
+                  (parseModuleWith
+                    (maps.fromList
+                      [
+                        (ModuleName{"hydra.a"}, sets.fromList [Name{"hydra.a.Foo"}, Name{"hydra.a.Solo"}]),
+                        (ModuleName{"hydra.b"}, sets.fromList [Name{"hydra.b.Foo"}])])
+                    sets.empty
+                    (moduleDefinitionWith
+                      (maps.fromList
+                        [
+                          (ModuleName{"hydra.a"}, sets.fromList [Name{"hydra.a.Foo"}, Name{"hydra.a.Solo"}]),
+                          (ModuleName{"hydra.b"}, sets.fromList [Name{"hydra.b.Foo"}])])
+                      Module{
+                        name = ModuleName{"hydra.app"},
+                        dependencies = [ModuleDependency{module = ModuleName{"hydra.a"}}, ModuleDependency{module = ModuleName{"hydra.b"}}],
+                        definitions = [
+                          Definition{
+                            type = TypeDefinition{
+                              name = Name{"hydra.app.T1"},
+                              body = TypeScheme{
+                                variables = [],
+                                body = Type{variable = Name{"hydra.a.Foo"}},
+                                constraints = maps.empty}}},
+                          Definition{
+                            type = TypeDefinition{
+                              name = Name{"hydra.app.T2"},
+                              body = TypeScheme{
+                                variables = [],
+                                body = Type{
+                                  pair = PairType{
+                                    first = Type{
+                                      variable = Name{"hydra.a.Foo"}},
+                                    second = Type{
+                                      variable = Name{"hydra.b.Foo"}}}},
+                                constraints = maps.empty}}},
+                          Definition{
+                            type = TypeDefinition{
+                              name = Name{"hydra.app.T3"},
+                              body = TypeScheme{
+                                variables = [],
+                                body = Type{variable = Name{"hydra.a.Solo"}},
+                                constraints = maps.empty}}}]})),
+            expected = λ_. strings.concat
+                  [
+                    ModuleName/
+                      (Module/name
+                        Module{
+                          name = ModuleName{"hydra.app"},
+                          dependencies = [ModuleDependency{module = ModuleName{"hydra.a"}}, ModuleDependency{module = ModuleName{"hydra.b"}}],
+                          definitions = [
+                            Definition{
+                              type = TypeDefinition{
+                                name = Name{"hydra.app.T1"},
+                                body = TypeScheme{
+                                  variables = [],
+                                  body = Type{variable = Name{"hydra.a.Foo"}},
+                                  constraints = maps.empty}}},
+                            Definition{
+                              type = TypeDefinition{
+                                name = Name{"hydra.app.T2"},
+                                body = TypeScheme{
+                                  variables = [],
+                                  body = Type{
+                                    pair = PairType{
+                                      first = Type{
+                                        variable = Name{"hydra.a.Foo"}},
+                                      second = Type{
+                                        variable = Name{"hydra.b.Foo"}}}},
+                                  constraints = maps.empty}}},
+                            Definition{
+                              type = TypeDefinition{
+                                name = Name{"hydra.app.T3"},
+                                body = TypeScheme{
+                                  variables = [],
+                                  body = Type{variable = Name{"hydra.a.Solo"}},
+                                  constraints = maps.empty}}}]}),
+                    "\n",
+                    strings.join
+                      "\n"
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                            term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                            primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                        (Module/definitions
+                          Module{
+                            name = ModuleName{"hydra.app"},
+                            dependencies = [ModuleDependency{module = ModuleName{"hydra.a"}}, ModuleDependency{module = ModuleName{"hydra.b"}}],
+                            definitions = [
+                              Definition{
+                                type = TypeDefinition{
+                                  name = Name{"hydra.app.T1"},
+                                  body = TypeScheme{
+                                    variables = [],
+                                    body = Type{variable = Name{"hydra.a.Foo"}},
+                                    constraints = maps.empty}}},
+                              Definition{
+                                type = TypeDefinition{
+                                  name = Name{"hydra.app.T2"},
+                                  body = TypeScheme{
+                                    variables = [],
+                                    body = Type{
+                                      pair = PairType{
+                                        first = Type{
+                                          variable = Name{"hydra.a.Foo"}},
+                                        second = Type{
+                                          variable = Name{"hydra.b.Foo"}}}},
+                                    constraints = maps.empty}}},
+                              Definition{
+                                type = TypeDefinition{
+                                  name = Name{"hydra.app.T3"},
+                                  body = TypeScheme{
+                                    variables = [],
+                                    body = Type{variable = Name{"hydra.a.Solo"}},
+                                    constraints = maps.empty}}}]}))]}},
+        tags = [],
         provisions = []}]}
 
 ## Print/parse/round-trip cases for multi-line and multi-paragraph '##' doc comments (#711/#878)
@@ -2395,7 +2691,7 @@ term multiLineDocCommentGroup =
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. termDefinition
-                  maps.empty
+                  (maps.empty, sets.empty)
                   TermDefinition{
                     name = Name{"unifyTypeConstraints"},
                     body = Term{
@@ -2454,7 +2750,7 @@ term multiLineDocCommentGroup =
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. typeDefinition
-                  maps.empty
+                  (maps.empty, sets.empty)
                   TypeDefinition{
                     name = Name{"Config"},
                     body = TypeScheme{
@@ -2571,7 +2867,7 @@ term multiLineDocCommentGroup =
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. typeDefinition
-                  maps.empty
+                  (maps.empty, sets.empty)
                   TypeDefinition{
                     name = Name{"Config"},
                     body = TypeScheme{
@@ -7483,7 +7779,7 @@ term syntaxRevisionGroup =
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. typeDefinition
-                  maps.empty
+                  (maps.empty, sets.empty)
                   TypeDefinition{
                     name = Name{"Pair"},
                     body = TypeScheme{
@@ -8019,7 +8315,7 @@ term termDocCommentGroup =
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. termDefinition
-                  maps.empty
+                  (maps.empty, sets.empty)
                   TermDefinition{
                     name = Name{"capitalize"},
                     body = Term{
@@ -8037,7 +8333,7 @@ term termDocCommentGroup =
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. termDefinition
-                  maps.empty
+                  (maps.empty, sets.empty)
                   TermDefinition{
                     name = Name{"identity"},
                     body = Term{
@@ -8050,7 +8346,7 @@ term termDocCommentGroup =
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. termDefinition
-                  maps.empty
+                  (maps.empty, sets.empty)
                   TermDefinition{
                     name = Name{"charAt"},
                     body = Term{
@@ -8070,7 +8366,7 @@ term termDocCommentGroup =
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. termDefinition
-                  maps.empty
+                  (maps.empty, sets.empty)
                   TermDefinition{
                     name = Name{"wrapped"},
                     body = Term{

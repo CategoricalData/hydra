@@ -32,7 +32,7 @@ term annotationExpr = λbudget, aliases, ann.
     _ = asTerm}
 
 ## Print a binding as a string
-term binding = bindingAliased maps.empty
+term binding = bindingAliased (maps.empty, sets.empty)
 
 ## Print a binding as a string, shortening nominal references via the given import-alias map (#803)
 term bindingAliased = λaliases, el.
@@ -580,7 +580,7 @@ term lambdaExprAliased = λbudget, aliases, l.
         bodyExpr))
 
 ## Print a let expression as a string
-term let = letAliased maps.empty
+term let = letAliased (maps.empty, sets.empty)
 
 ## Print a let expression as a string, shortening nominal references via the given import-alias map (#803)
 term letAliased = λaliases, l.
@@ -940,10 +940,10 @@ term printNameAliased = λaliases, n.
     let modStr := strings.join "." (lists.take dropCount segs) in
     let modName := wrap(ModuleName){modStr} in
     optionals.match
-      (maps.lookup modName aliases)
+      (maps.lookup modName (first aliases))
       (printName n)
       (λalias. ifElse
-          (strings.isEmpty alias)
+          (or (strings.isEmpty alias) (not (sets.member localName (second aliases))))
           (printName wrap(Name){localName})
           (printName Name{strings.concat [alias, ".", localName]})))
 
@@ -1047,7 +1047,7 @@ term sugarFieldsExprAliased = λbudget, aliases, flds.
     (curlyBracesList none halfBlockStyle fieldExprs)
 
 ## Print a term as a string
-term term = termAliased maps.empty
+term term = termAliased (maps.empty, sets.empty)
 
 ## Print a term as a string, shortening nominal references via the given import-alias map (#803)
 term termAliased = λaliases, t. printExpr (termExprAliased aliases t)
@@ -1393,7 +1393,7 @@ term termExprAtPrecBudget = λbudget, aliases, ctx, t.
               term1)))}
 
 ## Print a term signature as a string, preserving each parameter's lazy marking
-term termSignature = termSignatureAliased maps.empty
+term termSignature = termSignatureAliased (maps.empty, sets.empty)
 
 ## Print a term signature as a string (preserving lazy markings), shortening nominal references via the given alias map (#803)
 term termSignatureAliased = λaliases, sig.
@@ -1461,7 +1461,7 @@ term toHex2 = λc.
   strings.concat [hexDigit hi, hexDigit lo]
 
 ## Print a type as a string
-term type = typeAliased maps.empty
+term type = typeAliased (maps.empty, sets.empty)
 
 ## Print a type as a string, shortening nominal references via the given import-alias map (#803)
 term typeAliased = λaliases, typ. typeAtPrec aliases 0:int32 typ
@@ -1575,7 +1575,7 @@ term typeAtPrec = λaliases, ctx, typ.
     wrap wt = keywordApplication "wrap" [wt]}
 
 ## Print a type scheme as a string
-term typeScheme = typeSchemeAliased maps.empty
+term typeScheme = typeSchemeAliased (maps.empty, sets.empty)
 
 ## Print a type scheme as a string, shortening nominal references in its body via the given alias map (#803)
 term typeSchemeAliased = λaliases, ts.

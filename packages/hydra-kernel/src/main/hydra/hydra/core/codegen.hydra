@@ -113,7 +113,7 @@ term formatPrimitive = λprim.
         "primitive ",
         Name/ (PrimitiveDefinition/name pd),
         " ",
-        primitiveSignatureAliased maps.empty (PrimitiveDefinition/signature pd)])
+        primitiveSignatureAliased (maps.empty, sets.empty) (PrimitiveDefinition/signature pd)])
 
 ## Format a term binding for the lexicon
 term formatTermBinding = λbinding.
@@ -252,7 +252,7 @@ term generateModuleDoc = λmod.
                   "primitive ",
                   localNameOf (PrimitiveDefinition/name pd),
                   " ",
-                  primitiveSignatureAliased maps.empty (PrimitiveDefinition/signature pd)] in
+                  primitiveSignatureAliased (maps.empty, sets.empty) (PrimitiveDefinition/signature pd)] in
             let provisions := optionals.withDefault
                 []
                 (optionals.map

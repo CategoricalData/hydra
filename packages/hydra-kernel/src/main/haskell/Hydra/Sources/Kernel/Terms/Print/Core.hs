@@ -207,14 +207,21 @@ parenthesizeIfNeededExpr ownPrec ctx e = Logic.ifElse (Ordering.lt (int32 ownPre
   (Serialization.parens @@ e)
   e
 
+-- | What the printer knows about the printed module's imports (#906): the alias to print before a
+-- name from each module (the empty string for the printed module itself and for an import none of
+-- whose references is ambiguous), paired with the local names that need that alias prefix because
+-- a bare reference to them would be ambiguous or captured on reparse. A name from an aliased
+-- module prints with its prefix only when its local name is in the second component.
+type PrintAliases = (M.Map ModuleName String, S.Set String)
+
 -- | The empty import-alias map: resolving any name against it falls through to the full dotted
 -- form (see 'printNameAliased'). Every public, no-module-context entry point ('term', 'type_',
 -- 'typeScheme', 'termSignature', 'binding', 'let_') delegates to its '*Aliased' sibling with this,
 -- so their output is byte-for-byte what it was before #803.
-noAliases :: TypedTerm (M.Map ModuleName String)
-noAliases = Maps.empty
+noAliases :: TypedTerm PrintAliases
+noAliases = pair (Maps.empty :: TypedTerm (M.Map ModuleName String)) (Sets.empty :: TypedTerm (S.Set String))
 
-annotationExpr :: TypedTermDefinition (Int -> M.Map ModuleName String -> Term -> Expr)
+annotationExpr :: TypedTermDefinition (Int -> PrintAliases -> Term -> Expr)
 annotationExpr = define "annotationExpr" $
   doc "Print an annotation payload (after '@'): a nonempty map prints headless as '{k = v, ...}', anything else as a term (#857 R7)" $
   "budget" ~> "aliases" ~> "ann" ~>
@@ -231,7 +238,7 @@ binding = define "binding" $
   doc "Print a binding as a string" $
   bindingAliased @@ noAliases
 
-bindingAliased :: TypedTermDefinition (M.Map ModuleName String -> Binding -> String)
+bindingAliased :: TypedTermDefinition (PrintAliases -> Binding -> String)
 bindingAliased = define "bindingAliased" $
   doc "Print a binding as a string, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "el" ~>
@@ -254,7 +261,7 @@ bindingAliased = define "bindingAliased" $
 -- 'Serialization.maxLineWidth' at each nested fit-or-break decision so a construct that measures
 -- as "fits" in isolation does not silently overflow once its real on-page column is accounted
 -- for (the limitation 'Serialization.chooseLayout' documents and asks callers to compensate for).
-bindingExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> Binding -> Expr)
+bindingExprAliased :: TypedTermDefinition (Int -> PrintAliases -> Binding -> Expr)
 bindingExprAliased = define "bindingExprAliased" $
   doc "Print a binding as a line-layout expression, shortening nominal references via the given import-alias map (#803)" $
   "budget" ~> "aliases" ~> "el" ~>
@@ -295,7 +302,7 @@ caseBranch = define "caseBranch" $
 -- | Show a case statement applied to a scrutinee in the 'case' form (#857 R3): 'case T x {branches}'. The
 -- scrutinee prints at postfix precedence, so a compound scrutinee is parenthesized. This is the exact
 -- inverse of the parser's 'caseSugarTerm', which desugars the form to 'application(cases, x)'.
-caseApplicationExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> CaseStatement -> Term -> Expr)
+caseApplicationExprAliased :: TypedTermDefinition (Int -> PrintAliases -> CaseStatement -> Term -> Expr)
 caseApplicationExprAliased = define "caseApplicationExprAliased" $
   doc "Print a case statement applied to a scrutinee as 'case T x {...}', shortening nominal references via the given import-alias map (#857)" $
   "budget" ~> "aliases" ~> "cs" ~> "scrutinee" ~>
@@ -319,7 +326,7 @@ caseApplicationExprAliased = define "caseApplicationExprAliased" $
       @@ (Serialization.curlyBracesList @@ nothing @@ Serialization.inlineStyle @@ var "fieldExprs")
       @@ (Serialization.curlyBracesList @@ nothing @@ Serialization.halfBlockStyle @@ var "fieldExprs"))
 
-caseStatement :: TypedTermDefinition (M.Map ModuleName String -> CaseStatement -> String)
+caseStatement :: TypedTermDefinition (PrintAliases -> CaseStatement -> String)
 caseStatement = define "caseStatement" $
   doc "Print a case statement as a string, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "cs" ~>
@@ -341,7 +348,7 @@ caseStatement = define "caseStatement" $
 -- one branch per line, indented, when it does not fit inline (heuristic #7). 'budget' is the
 -- number of columns already consumed on the current line before this cases-statement's own text
 -- starts (see 'bindingExprAliased' for why this is threaded through).
-caseStatementExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> CaseStatement -> Expr)
+caseStatementExprAliased :: TypedTermDefinition (Int -> PrintAliases -> CaseStatement -> Expr)
 caseStatementExprAliased = define "caseStatementExprAliased" $
   doc "Print a case statement as a line-layout expression, shortening nominal references via the given import-alias map (#803)" $
   "budget" ~> "aliases" ~> "cs" ~>
@@ -375,7 +382,7 @@ either_ = define "either" $
     ("b" ~> Strings.concat2 (string "right(") (Strings.concat2 (var "showB" @@ var "b") (string ")")))
     (var "e")
 
-field :: TypedTermDefinition (M.Map ModuleName String -> Field -> String)
+field :: TypedTermDefinition (PrintAliases -> Field -> String)
 field = define "field" $
   doc "Print a field as a string, shortening nominal references in its term via the given alias map (#803)" $
   "aliases" ~> "field" ~>
@@ -403,7 +410,7 @@ isBracketedTerm = define "isBracketedTerm" $
     _Term_wrap>>: constant true,
     _Term_cases>>: constant true]
 
-fieldExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> Field -> Expr)
+fieldExprAliased :: TypedTermDefinition (Int -> PrintAliases -> Field -> Expr)
 fieldExprAliased = define "fieldExprAliased" $
   doc "Print a field as a line-layout expression, shortening nominal references in its term via the given alias map (#803)" $
   "budget" ~> "aliases" ~> "field" ~>
@@ -573,7 +580,7 @@ peelCommentForExpr = define "peelCommentForExpr" $
                 (Core.termAnnotated $ Core.annotatedTerm (var "body") (Core.termMap $ var "rest")) $
               just (pair (var "s") (var "remainingBody"))]])]
 
-fieldType :: TypedTermDefinition (M.Map ModuleName String -> FieldType -> String)
+fieldType :: TypedTermDefinition (PrintAliases -> FieldType -> String)
 fieldType = define "fieldType" $
   doc "Print a field type as a string, shortening nominal references in its type via the given alias map (#803)" $
   "aliases" ~> "ft" ~>
@@ -589,7 +596,7 @@ fieldType = define "fieldType" $
 -- (if the field's type carries a description annotation), then the 'name: type' declaration line.
 -- Used by the record/union row-type printer to lay out each field on its own line, indented,
 -- rather than inline with a trailing '@{description=...}' suffix.
-fieldTypeExpr :: TypedTermDefinition (M.Map ModuleName String -> FieldType -> Expr)
+fieldTypeExpr :: TypedTermDefinition (PrintAliases -> FieldType -> Expr)
 fieldTypeExpr = define "fieldTypeExpr" $
   doc "Print a field type as a block-layout expression, with its description (if any) as preceding '##' comment lines, one per line of the description" $
   "aliases" ~> "ft" ~>
@@ -612,7 +619,7 @@ fieldTypeExpr = define "fieldTypeExpr" $
       string "\n",
       var "declLine"])
 
-fields :: TypedTermDefinition (M.Map ModuleName String -> [Field] -> String)
+fields :: TypedTermDefinition (PrintAliases -> [Field] -> String)
 fields = define "fields" $
   doc "Print a list of fields as a string, shortening nominal references via the given alias map (#803)" $
   "aliases" ~> "flds" ~>
@@ -645,7 +652,7 @@ isVariableTerm = define "isVariableTerm" $
 -- unit-valued field abbreviates to a bareword 'name' (the unit-field shorthand). Shared by the
 -- record and injection sugar printers. The brace style (no keyword wrapper) is what distinguishes
 -- sugar from the legacy 'fields' helper, which this otherwise mirrors.
-sugarFields :: TypedTermDefinition (M.Map ModuleName String -> [Field] -> String)
+sugarFields :: TypedTermDefinition (PrintAliases -> [Field] -> String)
 sugarFields = define "sugarFields" $
   doc "Print fields as nominal-construction sugar, abbreviating unit-valued fields bareword (#809)" $
   "aliases" ~> "flds" ~>
@@ -659,7 +666,7 @@ sugarFields = define "sugarFields" $
 -- field per line, indented, when it does not fit inline (heuristic #6). 'budget' is the number of
 -- columns already consumed on the current line before this field list's own text starts (see
 -- 'bindingExprAliased').
-sugarFieldsExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> [Field] -> Expr)
+sugarFieldsExprAliased :: TypedTermDefinition (Int -> PrintAliases -> [Field] -> Expr)
 sugarFieldsExprAliased = define "sugarFieldsExprAliased" $
   doc "Print fields as a line-layout nominal-construction-sugar expression, abbreviating unit-valued fields bareword (#809)" $
   "budget" ~> "aliases" ~> "flds" ~>
@@ -670,7 +677,7 @@ sugarFieldsExprAliased = define "sugarFieldsExprAliased" $
 
 -- | Show a single field in sugar form: 'name' if its term is unit (bareword shorthand), else
 -- 'name = term' (#809).
-sugarField :: TypedTermDefinition (M.Map ModuleName String -> Field -> String)
+sugarField :: TypedTermDefinition (PrintAliases -> Field -> String)
 sugarField = define "sugarField" $
   doc "Print a single field in sugar form: bareword 'name' for a unit value, else 'name = term' (#809)" $
   "aliases" ~> "field" ~>
@@ -683,7 +690,7 @@ sugarField = define "sugarField" $
 -- | Like 'sugarField', but builds an 'Expr' (#711 line-layout pass) so a long term value can
 -- break onto following lines, indented. 'budget' is the number of columns already consumed on
 -- the current line before this field's own text starts (see 'bindingExprAliased').
-sugarFieldExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> Field -> Expr)
+sugarFieldExprAliased :: TypedTermDefinition (Int -> PrintAliases -> Field -> Expr)
 sugarFieldExprAliased = define "sugarFieldExprAliased" $
   doc "Print a single field as a line-layout sugar expression: bareword 'name' for a unit value, else 'name = term' (#809)" $
   "budget" ~> "aliases" ~> "field" ~>
@@ -718,7 +725,7 @@ floatType = define "floatType" $
     _FloatType_float32>>: constant $ string "float32",
     _FloatType_float64>>: constant $ string "float64"]
 
-injection :: TypedTermDefinition (M.Map ModuleName String -> Injection -> String)
+injection :: TypedTermDefinition (PrintAliases -> Injection -> String)
 injection = define "injection" $
   doc "Print an injection as a string, shortening the type name via the given import-alias map (#803)" $
   "aliases" ~> "inj" ~>
@@ -732,7 +739,7 @@ injection = define "injection" $
     sugarFields @@ var "aliases" @@ (list [var "f"])]
 
 -- | Like 'injection', but builds an 'Expr' (#711 line-layout pass).
-injectionExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> Injection -> Expr)
+injectionExprAliased :: TypedTermDefinition (Int -> PrintAliases -> Injection -> Expr)
 injectionExprAliased = define "injectionExprAliased" $
   doc "Print an injection as a line-layout expression, shortening the type name via the given import-alias map (#803)" $
   "budget" ~> "aliases" ~> "inj" ~>
@@ -962,14 +969,15 @@ printName = define "printName" $
 -- per syntax.md §6.4). The alias map is keyed by full 'ModuleName'; its values are the printed
 -- aliases ('moduleAliases'/'Print/Packaging.hs'). Resolution: split the name into its module part
 -- (all segments but the last, joined by '.') and local part (the last segment); if the module part
--- is in the alias map, print '<alias>.<local>' (or just '<local>' when the alias is empty); on any
+-- is in the alias map, print '<alias>.<local>' (or just '<local>' when the alias is empty, or when the
+-- local name is not one of the map's names that need a prefix, #906); on any
 -- miss -- a single-segment (unqualified, e.g. a lambda/let/forall-bound variable) name, or a module
 -- not in the map -- fall back to the full dotted name via 'printName'. An empty alias map therefore
 -- reproduces 'printName' exactly for every input, which is how every non-module-context caller
 -- (tests, the lexicon generator, the JSON coder, standalone spec examples) keeps full-name output.
 -- The chosen short form is routed back through 'printName' so the same backtick-escaping of the #2.4
 -- interference cases still applies to the shortened (still dotted) name.
-printNameAliased :: TypedTermDefinition (M.Map ModuleName String -> Name -> String)
+printNameAliased :: TypedTermDefinition (PrintAliases -> Name -> String)
 printNameAliased = define "printNameAliased" $
   doc "Print a nominal name, shortened via the given import-alias map when its module is aliased (#803)." $
   "aliases" ~> "n" ~>
@@ -982,9 +990,12 @@ printNameAliased = define "printNameAliased" $
      "localName" <~ Strings.join (string ".") (Lists.drop (var "dropCount") (var "segs")) $
      "modStr" <~ Strings.join (string ".") (Lists.take (var "dropCount") (var "segs")) $
      "modName" <~ Packaging.moduleName2 (var "modStr") $
-     Optionals.match (Maps.lookup (var "modName") (var "aliases" :: TypedTerm (M.Map ModuleName String)))
+     Optionals.match (Maps.lookup (var "modName") (Pairs.first (var "aliases" :: TypedTerm PrintAliases)))
        (printName @@ var "n")
-       ("alias" ~> Logic.ifElse (Strings.isEmpty $ var "alias")
+       ("alias" ~> Logic.ifElse
+         (Logic.or
+           (Strings.isEmpty $ var "alias")
+           (Logic.not (Sets.member (var "localName" :: TypedTerm String) (Pairs.second (var "aliases" :: TypedTerm PrintAliases)))))
          (printName @@ (Core.name $ var "localName"))
          (printName @@ (Core.name $ Strings.concat $ list [var "alias", string ".", var "localName"]))))
 
@@ -1015,7 +1026,7 @@ gatherTypeLambdaBinders = define "gatherTypeLambdaBinders" $
       "body" <~ Core.typeLambdaBody (var "ta") $
       gatherTypeLambdaBinders @@ (Lists.cons (var "v") (var "prev")) @@ var "body"]
 
-lambda :: TypedTermDefinition (M.Map ModuleName String -> Lambda -> String)
+lambda :: TypedTermDefinition (PrintAliases -> Lambda -> String)
 lambda = define "lambda" $
   doc "Print a lambda as a string, shortening nominal references in its domain/body via the given alias map (#803)" $
   "aliases" ~> "l" ~>
@@ -1108,7 +1119,7 @@ casesHasCommentedField = define "casesHasCommentedField" $
         false
         (Lists.concat $ list [var "altHandlers", var "defHandlers"])]
 
-lambdaExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> Lambda -> Expr)
+lambdaExprAliased :: TypedTermDefinition (Int -> PrintAliases -> Lambda -> Expr)
 lambdaExprAliased = define "lambdaExprAliased" $
   doc "Print a lambda as a line-layout expression, shortening nominal references in its domain/body via the given alias map (#803)" $
   "budget" ~> "aliases" ~> "l" ~>
@@ -1156,7 +1167,7 @@ let_ = define "let" $
   doc "Print a let expression as a string" $
   letAliased @@ noAliases
 
-letAliased :: TypedTermDefinition (M.Map ModuleName String -> Let -> String)
+letAliased :: TypedTermDefinition (PrintAliases -> Let -> String)
 letAliased = define "letAliased" $
   doc "Print a let expression as a string, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "l" ~>
@@ -1199,7 +1210,7 @@ gatherLetChain = define "gatherLetChain" $
 --
 -- Either way, a binding whose own value does not fit breaks the value onto following lines,
 -- indented one further level (via 'bindingExprAliased', which receives this same 'budget').
-letExprAliased :: TypedTermDefinition (Int -> M.Map ModuleName String -> Let -> Expr)
+letExprAliased :: TypedTermDefinition (Int -> PrintAliases -> Let -> Expr)
 letExprAliased = define "letExprAliased" $
   doc "Print a let expression as a line-layout expression, shortening nominal references via the given import-alias map (#803)" $
   "budget" ~> "aliases" ~> "l" ~>
@@ -1320,7 +1331,7 @@ map_ = define "map" $
 -- '{k = v, ...}' when not (a nonempty annotation payload, 'x@{k = v}'). An empty map prints as 'map{}' either way:
 -- bare '{}' is the empty set, so a headless empty map would reparse as a set (#711/#842; the one real instance was
 -- the empty-map annotation payload 'mapTermEmpty' in Test/Checking/Advanced.hs).
-mapTermExpr :: TypedTermDefinition (Int -> M.Map ModuleName String -> Bool -> M.Map Term Term -> Expr)
+mapTermExpr :: TypedTermDefinition (Int -> PrintAliases -> Bool -> M.Map Term Term -> Expr)
 mapTermExpr = define "mapTermExpr" $
   doc "Print a map term's entries in braces, with a 'map' head if requested; the empty map is always 'map{}'" $
   "budget" ~> "aliases" ~> "headed" ~> "m" ~>
@@ -1390,7 +1401,7 @@ eliminationPath = define "eliminationPath" $
 -- name is projected within that type and is an unqualified local identifier, so 'printNameAliased'
 -- leaves it unchanged (a single-segment name never matches a module alias). Aliasing both keeps
 -- this symmetric with the parser's 'expandAliasesInTerm' (#803).
-projection :: TypedTermDefinition (M.Map ModuleName String -> Projection -> String)
+projection :: TypedTermDefinition (PrintAliases -> Projection -> String)
 projection = define "projection" $
   doc "Print a projection as a string, shortening the type name via the given import-alias map (#803)" $
   "aliases" ~> "proj" ~>
@@ -1436,7 +1447,7 @@ term = define "term" $
 -- Delegates to 'termExprAliased' (#711 line-layout pass) and renders the resulting 'Expr' with
 -- 'Serialization.printExpr', so every term definition gets the same fit-or-break layout as
 -- every other construct built on the shared 'Expr'/'chooseLayout' machinery.
-termAliased :: TypedTermDefinition (M.Map ModuleName String -> Term -> String)
+termAliased :: TypedTermDefinition (PrintAliases -> Term -> String)
 termAliased = define "termAliased" $
   doc "Print a term as a string, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "t" ~> Serialization.printExpr @@ (termExprAliased @@ var "aliases" @@ var "t")
@@ -1445,7 +1456,7 @@ termAliased = define "termAliased" $
 -- exactly when the term's own construct is looser than that context. Thin 'String' wrapper over
 -- 'termExprAtPrec' (#711 line-layout pass); kept for callers (and tests) that still want a plain
 -- string at a given precedence without going through the top-level entry point.
-termAtPrec :: TypedTermDefinition (M.Map ModuleName String -> Int -> Term -> String)
+termAtPrec :: TypedTermDefinition (PrintAliases -> Int -> Term -> String)
 termAtPrec = define "termAtPrec" $
   doc "Print a term as a string at a given minimum context precedence, adding minimal parentheses" $
   "aliases" ~> "ctx" ~> "t" ~>
@@ -1454,14 +1465,14 @@ termAtPrec = define "termAtPrec" $
 -- | Like 'termAliased', but builds an 'Expr' (#711 line-layout pass) instead of a 'String'
 -- directly. Entry point at the loosest (top-level) context, with a full 'Serialization.maxLineWidth'
 -- budget (nothing has consumed any columns yet).
-termExprAliased :: TypedTermDefinition (M.Map ModuleName String -> Term -> Expr)
+termExprAliased :: TypedTermDefinition (PrintAliases -> Term -> Expr)
 termExprAliased = define "termExprAliased" $
   doc "Print a term as a line-layout expression at the top-level context, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "t" ~> termExprAtPrecBudget @@ Serialization.maxLineWidth @@ var "aliases" @@ int32 precMin @@ var "t"
 
 -- | Like 'termExprAtPrecBudget', but with a full 'Serialization.maxLineWidth' budget. Kept for
 -- callers (and tests) that do not yet track an available-width budget of their own.
-termExprAtPrec :: TypedTermDefinition (M.Map ModuleName String -> Int -> Term -> Expr)
+termExprAtPrec :: TypedTermDefinition (PrintAliases -> Int -> Term -> Expr)
 termExprAtPrec = define "termExprAtPrec" $
   doc "Print a term as a line-layout expression at a given minimum context precedence, with a full line-width budget" $
   "aliases" ~> "ctx" ~> "t" ~> termExprAtPrecBudget @@ Serialization.maxLineWidth @@ var "aliases" @@ var "ctx" @@ var "t"
@@ -1493,7 +1504,7 @@ termExprAtPrec = define "termExprAtPrec" $
 -- when it does not fit within budget -- see 'letExprAliased' (let chains), 'lambdaExprAliased'
 -- (lambda bodies), the application branch below (argument spines), and
 -- 'sugarFieldsExprAliased'/'caseStatementExprAliased' (field/branch lists).
-termExprAtPrecBudget :: TypedTermDefinition (Int -> M.Map ModuleName String -> Int -> Term -> Expr)
+termExprAtPrecBudget :: TypedTermDefinition (Int -> PrintAliases -> Int -> Term -> Expr)
 termExprAtPrecBudget = define "termExprAtPrecBudget" $
   doc "Print a term as a line-layout expression at a given minimum context precedence and available-width budget, adding minimal parentheses" $
   "budget" ~> "aliases" ~> "ctx" ~> "t" ~>
@@ -1686,7 +1697,7 @@ type_ = define "type" $
 
 -- | Like 'type_', but shortening nominal references via the given import-alias map (#803). This is
 -- the module-context entry point used by 'Print/Packaging.hs' when printing a type definition.
-typeAliased :: TypedTermDefinition (M.Map ModuleName String -> Type -> String)
+typeAliased :: TypedTermDefinition (PrintAliases -> Type -> String)
 typeAliased = define "typeAliased" $
   doc "Print a type as a string, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "typ" ~> typeAtPrec @@ var "aliases" @@ int32 precMin @@ var "typ"
@@ -1695,7 +1706,7 @@ typeAliased = define "typeAliased" $
 -- exactly when the type's own construct is looser than that context (see the precedence
 -- constants above, and docs/specification/syntax.md #3-4). The alias map (#803) is threaded
 -- through every recursive call so nominal references inside the type are shortened consistently.
-typeAtPrec :: TypedTermDefinition (M.Map ModuleName String -> Int -> Type -> String)
+typeAtPrec :: TypedTermDefinition (PrintAliases -> Int -> Type -> String)
 typeAtPrec = define "typeAtPrec" $
   doc "Print a type as a string at a given minimum context precedence, adding minimal parentheses" $
   "aliases" ~> "ctx" ~> "typ" ~>
@@ -1805,7 +1816,7 @@ typeScheme = define "typeScheme" $
   doc "Print a type scheme as a string" $
   typeSchemeAliased @@ noAliases
 
-typeSchemeAliased :: TypedTermDefinition (M.Map ModuleName String -> TypeScheme -> String)
+typeSchemeAliased :: TypedTermDefinition (PrintAliases -> TypeScheme -> String)
 typeSchemeAliased = define "typeSchemeAliased" $
   doc "Print a type scheme as a string, shortening nominal references in its body via the given alias map (#803)" $
   "aliases" ~> "ts" ~>
@@ -1852,7 +1863,7 @@ parenthesizeIfAnnotated s = Logic.ifElse (Lists.member (int32 64) (Strings.toLis
 
 -- | Show a parameter's or result's description and annotations as a trailing ' @{key = value, ...}' (#857), or as
 -- nothing when there are none. The description, if given, is shown under the 'description' key.
-signatureAnnotations :: TypedTermDefinition (M.Map ModuleName String -> Maybe String -> Maybe (M.Map Name Term) -> String)
+signatureAnnotations :: TypedTermDefinition (PrintAliases -> Maybe String -> Maybe (M.Map Name Term) -> String)
 signatureAnnotations = define "signatureAnnotations" $
   doc "Show a parameter's or result's description and annotations as a trailing ' @{key = value, ...}', or nothing when there are none" $
   "aliases" ~> "mdesc" ~> "manns" ~>
@@ -1875,7 +1886,7 @@ signatureAnnotations = define "signatureAnnotations" $
 -- (primitiveDefinitionDoc) emits them as '@param'/'@return' lines in the definition's leading '##' doc-comment block,
 -- since descriptions are prose that belongs in a comment, not in the signature itself. The header is omitted
 -- entirely for a monomorphic primitive.
-primitiveSignatureAliased :: TypedTermDefinition (M.Map ModuleName String -> TermSignature -> String)
+primitiveSignatureAliased :: TypedTermDefinition (PrintAliases -> TermSignature -> String)
 primitiveSignatureAliased = define "primitiveSignatureAliased" $
   doc "Print a primitive's signature as a string in the curried form, shortening nominal references via the given alias map (#837, #857)" $
   "aliases" ~> "sig" ~>
@@ -1940,7 +1951,7 @@ termSignature = define "termSignature" $
   doc "Print a term signature as a string, preserving each parameter's lazy marking" $
   termSignatureAliased @@ noAliases
 
-termSignatureAliased :: TypedTermDefinition (M.Map ModuleName String -> TermSignature -> String)
+termSignatureAliased :: TypedTermDefinition (PrintAliases -> TermSignature -> String)
 termSignatureAliased = define "termSignatureAliased" $
   doc "Print a term signature as a string (preserving lazy markings), shortening nominal references via the given alias map (#803)" $
   "aliases" ~> "sig" ~>

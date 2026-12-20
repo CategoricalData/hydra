@@ -325,7 +325,7 @@ primitiveDeclaration lname pd = Strings.concat $ list [
   Logic.ifElse (Packaging.primitiveDefinitionIsPure pd) (string "") (string "impure "),
   Logic.ifElse (Packaging.primitiveDefinitionIsTotal pd) (string "") (string "partial "),
   string "primitive ", lname, string " ",
-  PrintCore.primitiveSignatureAliased @@ Maps.empty @@ Packaging.primitiveDefinitionSignature pd]
+  PrintCore.primitiveSignatureAliased @@ PrintCore.noAliases @@ Packaging.primitiveDefinitionSignature pd]
 
 -- | A term's declaration with its signature, as it is written in a .hydra module, e.g.
 -- `term ifElse : ∀x. boolean → lazy x → lazy x → x` (#857). Parameter and result descriptions are left out, as the

@@ -339,11 +339,13 @@ growAliasesStep = define "growAliasesStep" $
 --       (2026-11-11, staging/Josh "option 2") over threading site-local binder scope through every
 --       one of 'Print/Core.hs's dozen-plus mutually-recursive print functions, which would be a
 --       rewrite comparable in size to the held line-layout work.
--- A dependency module is only printed FULLY bare (i.e. assigned the "" alias) when EVERY local
--- name the printed module actually references from it satisfies (a)-(d); if even one referenced
--- name fails, the whole module stays aliased (shortest-unique-suffix, as before) -- there is no
--- "aliased for this reference, bare for that one" split within a single dependency module, since
--- 'PrintCore.printNameAliased' keys off a single alias string per 'ModuleName'.
+-- Per-reference ambiguity (#906): a dependency module is assigned the "" alias (printed bare, with
+-- no alias on its import line) when none of the local names the printed module references from it
+-- fails (a)-(d). Otherwise it gets an alias (the shortest unique dotted suffix, as before), but
+-- only the failing names, collected in the second component of the result, are printed with that
+-- prefix: 'PrintCore.printNameAliased' prints every other name from the module bare, and the
+-- reader resolves it because exactly one import declares it. A name's local part is the unit of
+-- ambiguity, so one failing name prefixes every reference to that name, from any module.
 --
 -- With an empty universe (no module's declared-name set is known), condition (a) fails for every
 -- dependency, so every dependency stays aliased -- 'moduleAliases' (the context-free wrapper,
@@ -355,7 +357,7 @@ growAliasesStep = define "growAliasesStep" $
 -- import-line generation by 'module'''s own filtering (a module never imports itself) and from
 -- the per-name bareness check above the same way (a self-reference is Hydra.Kernel-term printing,
 -- not an import), so it doesn't interact with conditions (a)-(d) at all.
-moduleAliasesWith :: TypedTermDefinition (M.Map ModuleName (S.Set Name) -> Module -> M.Map ModuleName String)
+moduleAliasesWith :: TypedTermDefinition (M.Map ModuleName (S.Set Name) -> Module -> PrintCore.PrintAliases)
 moduleAliasesWith = define "moduleAliasesWith" $
   doc "Compute the printing alias for every module referenced by the given module's definitions, given the full declared-name universe of modules in scope (#5/#711); the printed module's own namespace is always mapped to the empty alias for self-reference shortening (#711/#803)" $
   "universe" ~> "mod" ~>
@@ -418,12 +420,12 @@ moduleAliasesWith = define "moduleAliasesWith" $
   -- is (a) present in 'd''s own declared set per the universe, (b)/(c) claimed by no other module
   -- in scope (including the printed module's own definitions), and (d) never used as a binder
   -- anywhere in the printed module. Compared by bare local-name string throughout.
-  "isSafeBare" <~ ("d" ~>
+  "unsafeLocalsOf" <~ ("d" ~>
+    "referencedLocalNames" <~ Maps.keys (Optionals.withDefault (Maps.empty :: TypedTerm (M.Map String Int)) (Maps.lookup (var "d") (var "namesByMod" :: TypedTerm (M.Map ModuleName (M.Map String Int))))) $
     Optionals.match (Maps.lookup (var "d") (var "universe" :: TypedTerm (M.Map ModuleName (S.Set Name))))
-      false
+      (var "referencedLocalNames")
       ("declaredNames" ~>
         "declaredLocalNames" <~ Sets.map (asTerm Names.localNameOf) (var "declaredNames" :: TypedTerm (S.Set Name)) $
-        "referencedLocalNames" <~ Maps.keys (Optionals.withDefault (Maps.empty :: TypedTerm (M.Map String Int)) (Maps.lookup (var "d") (var "namesByMod" :: TypedTerm (M.Map ModuleName (M.Map String Int))))) $
         "otherLocalNames" <~ var "otherLocalNamesExcluding" @@ var "d" $
         "isUnsafe" <~ ("local" ~>
           Logic.not (Logic.and
@@ -431,7 +433,9 @@ moduleAliasesWith = define "moduleAliasesWith" $
             (Logic.and
               (Logic.not (Sets.member (var "local" :: TypedTerm String) (var "otherLocalNames" :: TypedTerm (S.Set String))))
               (Logic.not (Sets.member (var "local" :: TypedTerm String) (var "allBinderLocalNames" :: TypedTerm (S.Set String))))))) $
-        Lists.isEmpty (Lists.filter (var "isUnsafe") (var "referencedLocalNames")))) $
+        Lists.filter (var "isUnsafe") (var "referencedLocalNames"))) $
+  "isSafeBare" <~ ("d" ~> Lists.isEmpty (var "unsafeLocalsOf" @@ var "d")) $
+  "needsPrefix" <~ Sets.fromList (Lists.concat (Lists.map (var "unsafeLocalsOf") (var "nssAsList"))) $
   "bareList" <~ Lists.filter (var "isSafeBare") (var "nssAsList") $
   "aliasedList" <~ Lists.filter ("nm" ~> Logic.not (var "isSafeBare" @@ var "nm")) (var "nssAsList") $
   "segmentsOf" <~ ("nm" ~> Strings.splitOn (string ".") (Packaging.unModuleName $ var "nm")) $
@@ -455,7 +459,7 @@ moduleAliasesWith = define "moduleAliasesWith" $
                        @@ (Optionals.withDefault (int32 1) (Maps.lookup (var "nm") (var "finalState" :: TypedTerm (M.Map ModuleName Int))))))
     (var "aliasedList")) $
   "otherAliases" <~ Maps.union (var "bareAliases" :: TypedTerm (M.Map ModuleName String)) (var "aliasedAliases" :: TypedTerm (M.Map ModuleName String)) $
-  Maps.insert (var "ownNs") (string "") (var "otherAliases" :: TypedTerm (M.Map ModuleName String))
+  pair (Maps.insert (var "ownNs") (string "") (var "otherAliases" :: TypedTerm (M.Map ModuleName String))) (var "needsPrefix" :: TypedTerm (S.Set String))
 
 -- | Context-free wrapper over 'moduleAliasesWith': no module's declared-name set is known, so
 -- every dependency fails condition (a) and stays aliased, exactly reproducing this function's
@@ -464,7 +468,7 @@ moduleAliasesWith = define "moduleAliasesWith" $
 -- module with no access to its imports' real content (most of the kernel's own print-from-DSL
 -- conversion harnesses, standalone tests, the lexicon generator): see 'moduleAliasesWith's own doc
 -- comment for the full design.
-moduleAliases :: TypedTermDefinition (Module -> M.Map ModuleName String)
+moduleAliases :: TypedTermDefinition (Module -> PrintCore.PrintAliases)
 moduleAliases = define "moduleAliases" $
   doc "Compute the printing alias for every module referenced by the given module's definitions, plus the module's own namespace (mapped to the empty alias, for self-reference shortening, #711); context-free, so every real dependency stays aliased" $
   "mod" ~> moduleAliasesWith @@ (Maps.empty :: TypedTerm (M.Map ModuleName (S.Set Name))) @@ var "mod"
@@ -484,7 +488,7 @@ moduleAliases = define "moduleAliases" $
 -- round-trip its chosen alias through the AST; the printed alias is always the one 'moduleAliases'
 -- computes. The 'from <package>' disambiguation form IS written whenever ModuleDependency.package
 -- is present (that field exists on the model, so no analogous gap there).
-importDecl :: TypedTermDefinition (M.Map ModuleName String -> ModuleDependency -> String)
+importDecl :: TypedTermDefinition (PrintCore.PrintAliases -> ModuleDependency -> String)
 importDecl = define "importDecl" $
   doc "Print a module dependency as an import declaration, using the given alias map" $
   "aliases" ~> "d" ~>
@@ -493,7 +497,7 @@ importDecl = define "importDecl" $
   -- An empty-string alias (#804) marks a module imported BARE (unqualified): print a plain
   -- 'import <module>' with no 'as' clause. A non-empty alias prints 'import <module> as <alias>'.
   -- A module absent from the map (should not occur for a true dependency) also prints bare.
-  "aliasSuffix" <~ Optionals.match (Maps.lookup (var "depMod") (var "aliases" :: TypedTerm (M.Map ModuleName String)))
+  "aliasSuffix" <~ Optionals.match (Maps.lookup (var "depMod") (Pairs.first (var "aliases" :: TypedTerm PrintCore.PrintAliases)))
     (string "")
     ("alias" ~> Logic.ifElse (Strings.isEmpty $ var "alias")
       (string "")
@@ -552,7 +556,7 @@ withDescribedDefinitionDoc = "wddDesc" ~> "wddMeta" ~> "wddDecl" ~>
 -- 'PrintCore.peelDescriptionAnnotation', the same helper 'fieldTypeExpr' uses for fields) and
 -- printed as a leading '##' comment, instead of letting it ride through as a trailing
 -- '@{description=...}' suffix after the printed type (#711 readability pass).
-typeDefinition :: TypedTermDefinition (M.Map ModuleName String -> TypeDefinition -> String)
+typeDefinition :: TypedTermDefinition (PrintCore.PrintAliases -> TypeDefinition -> String)
 typeDefinition = define "typeDefinition" $
   doc "Print a type definition as a string, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "td" ~>
@@ -612,7 +616,7 @@ typeDefinition = define "typeDefinition" $
 -- via 'PrintCore.termExprAtPrecBudget' at a full 'Serialization.maxLineWidth' budget (a fresh
 -- line resets the available width) -- otherwise keep the whole declaration on one line, with the
 -- body printed at a budget reduced by the declaration head's own width.
-termDefinition :: TypedTermDefinition (M.Map ModuleName String -> TermDefinition -> String)
+termDefinition :: TypedTermDefinition (PrintCore.PrintAliases -> TermDefinition -> String)
 termDefinition = define "termDefinition" $
   doc "Print a term definition as a string, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "td" ~>
@@ -754,7 +758,7 @@ primitiveSignatureDocLines = define "primitiveSignatureDocLines" $
     (Typing.resultDescription $ Typing.termSignatureResult $ var "sig") $
   Lists.concat2 (var "paramLines") (Optionals.toList $ var "returnLine")
 
-primitiveDefinitionDoc :: TypedTermDefinition (M.Map ModuleName String -> PrimitiveDefinition -> String)
+primitiveDefinitionDoc :: TypedTermDefinition (PrintCore.PrintAliases -> PrimitiveDefinition -> String)
 primitiveDefinitionDoc = define "primitiveDefinition" $
   doc "Print a primitive definition as a string, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "pd" ~>
@@ -793,7 +797,7 @@ primitiveDefinitionDoc = define "primitiveDefinition" $
 
 -- | Show a definition (type, term, or primitive) by dispatching to the matching printer, threading
 -- the import-alias map (#803) into the body/signature printers.
-definition :: TypedTermDefinition (M.Map ModuleName String -> Definition -> String)
+definition :: TypedTermDefinition (PrintCore.PrintAliases -> Definition -> String)
 definition = define "definition" $
   doc "Print a definition as a string, shortening nominal references via the given import-alias map (#803)" $
   "aliases" ~> "def" ~> match _Definition (var "def") Nothing [
@@ -857,9 +861,9 @@ moduleDefinitionWith = define "moduleDefinitionWith" $
   "usedDeps" <~ Lists.map
     ("nm" ~> Maps.findWithDefault (Packaging.moduleDependency (var "nm") nothing) (var "nm") (var "declaredByModule" :: TypedTerm (M.Map ModuleName ModuleDependency)))
     (Lists.filter ("nm" ~> Logic.not (Equality.equal (var "nm") (var "ownNs")))
-      (Maps.keys (var "aliases" :: TypedTerm (M.Map ModuleName String)))) $
-  "importStrs" <~ Lists.map (importDecl @@ (var "aliases" :: TypedTerm (M.Map ModuleName String))) (var "usedDeps") $
-  "defStrs" <~ Lists.map (definition @@ (var "aliases" :: TypedTerm (M.Map ModuleName String))) (Packaging.moduleDefinitions $ var "mod") $
+      (Maps.keys (Pairs.first (var "aliases" :: TypedTerm PrintCore.PrintAliases)))) $
+  "importStrs" <~ Lists.map (importDecl @@ (var "aliases" :: TypedTerm PrintCore.PrintAliases)) (var "usedDeps") $
+  "defStrs" <~ Lists.map (definition @@ (var "aliases" :: TypedTerm PrintCore.PrintAliases)) (Packaging.moduleDefinitions $ var "mod") $
   "sections" <~ Logic.ifElse (Lists.isEmpty $ var "importStrs")
     (var "defStrs")
     (Lists.cons (Strings.join (string "\n") (var "importStrs")) (var "defStrs")) $
