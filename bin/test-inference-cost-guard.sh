@@ -127,7 +127,21 @@ echo "=== Running full-kernel inference (flat, cache-bypassing) ==="
 # HYDRA_INFERENCE_COST_HEAP_CAP (e.g. 6500M) overrides the cap; CI sets it from the
 # runner's MemTotal so a too-small runner fails the exec cleanly instead of being OOM-killed (#821).
 INFERENCE_COST_GUARD_RTS_FLAGS="+RTS -M${HYDRA_INFERENCE_COST_HEAP_CAP:-8G} -T -RTS"
-( cd "$HYDRA_ROOT_DIR/heads/haskell" && stack exec inference-cost-guard -- --out "$RESULT_JSON" $INFERENCE_COST_GUARD_RTS_FLAGS )
+# Hard timeout (#901): bounds a hang. In batch 52 the guard printed its universe line and then produced nothing
+# for 2h56m on a 16GB runner (batch 51: 135s), until the job's own timeout cancelled the whole job. The default
+# 1500s is about 4.5x the 320s measured locally with an 8G cap. HYDRA_INFERENCE_COST_TIMEOUT_SECONDS overrides it.
+INFERENCE_COST_TIMEOUT="${HYDRA_INFERENCE_COST_TIMEOUT_SECONDS:-1500}"
+set +e
+( cd "$HYDRA_ROOT_DIR/heads/haskell" && timeout --kill-after=30 "$INFERENCE_COST_TIMEOUT" stack exec inference-cost-guard -- --out "$RESULT_JSON" $INFERENCE_COST_GUARD_RTS_FLAGS )
+GUARD_RC=$?
+set -e
+if [ "$GUARD_RC" -eq 124 ]; then
+    report_fail "inference-cost-guard timed out after ${INFERENCE_COST_TIMEOUT}s (a hang or a severe slowdown in inference)"
+    exit 1
+elif [ "$GUARD_RC" -ne 0 ]; then
+    report_fail "inference-cost-guard exited $GUARD_RC (251 = heap overflow under the -M cap)"
+    exit 1
+fi
 
 # #821: optionally keep the raw result (for CI to upload/summarize) before any assertion can fail the run.
 if [ -n "${HYDRA_INFERENCE_COST_RESULT_OUT:-}" ] && [ -f "$RESULT_JSON" ]; then

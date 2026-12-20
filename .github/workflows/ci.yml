@@ -724,6 +724,9 @@ jobs:
       - name: Inference-cost oracle (non-blocking)
         id: inference_cost_oracle
         continue-on-error: true
+        # #901: a step timeout is a step failure, so continue-on-error keeps the job alive. Without it a thrashing
+        # guard ran until the job's own timeout-minutes (batch 52: 2h+) and cancelled the whole job.
+        timeout-minutes: 40
         env:
           HYDRA_INFERENCE_COST_ORACLE: "1"
           HYDRA_INFERENCE_COST_RESULT_OUT: ${{ runner.temp }}/inference-cost-result.json
