@@ -1388,6 +1388,10 @@ Because the driver regenerates only the changed package, the sync stays Haskell-
 package's interface unchanged (its types and its term and primitive signatures, `bin/lib/json-interface.py`), so no
 dependent's `dist/json` can go stale.
 Otherwise, a source edit sends a non-Haskell sync down the full path, and `sync.sh` prints why.
+The same check runs on the full path too, as when Haskell is in scope.
+When it leaves `dist/json` current, Phase 1 passes `--json-current` to `sync-haskell.sh`, which then skips GHC's
+DSL-to-JSON export, the kernel verification and the manifest writer, and only builds the Haskell target from
+`dist/json`.
 It no longer also requires a fresh `dist/<lang>/hydra-build` (#797): `hydra-build` seeds through the published Java
 target-driver rather than Haskell (see "Seeding `hydra-build`" under [the genuinely cold case](#the-genuinely-cold-case-seeding-disthaskellhydra-kernel-with-no-host-built-anywhere-yet)), so the
 fast path regenerates it like any other package.

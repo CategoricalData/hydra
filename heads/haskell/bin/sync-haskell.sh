@@ -52,6 +52,9 @@
 #   heads/haskell/bin/sync-haskell.sh             # Full sync (published host, all steps incl tests)
 #   heads/haskell/bin/sync-haskell.sh --local-host  # Build host from local source
 #   heads/haskell/bin/sync-haskell.sh --no-tests  # Skip tests (for faster iteration)
+#   heads/haskell/bin/sync-haskell.sh --json-current  # dist/json is already current with the sources
+#                                                 # (bin/sync.sh regenerated it with the Java driver, #672):
+#                                                 # skip steps 2-3 (DSL -> JSON, kernel verify, manifest)
 #   heads/haskell/bin/sync-haskell.sh --help      # Show this help
 
 set -euo pipefail
@@ -74,6 +77,7 @@ raise_open_file_limit 4096
 
 NO_TESTS=false
 HOST_MODE=published
+JSON_CURRENT=false
 
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -85,6 +89,9 @@ while [ $# -gt 0 ]; do
             ;;
         --local-host)
             HOST_MODE=local
+            ;;
+        --json-current)
+            JSON_CURRENT=true
             ;;
         --help|-h)
             sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'
@@ -184,6 +191,12 @@ stack build \
     hydra:exe:bootstrap-from-json \
     hydra:exe:digest-check
 
+if [ "$JSON_CURRENT" = true ]; then
+step 2 $TOTAL_STEPS "Exporting kernel + test modules to JSON (skipped: dist/json is current, #672)"
+echo ""
+step 3 $TOTAL_STEPS "Verifying JSON kernel and writing manifest (skipped: dist/json is current, #672)"
+echo ""
+else
 step 2 $TOTAL_STEPS "Exporting kernel + test modules to JSON"
 echo ""
 # #344: by default, the legacy Haskell DSL skips hydra.java.* / hydra.python.*
@@ -265,6 +278,7 @@ else
     fi
 fi
 stack exec update-json-manifest
+fi  # JSON_CURRENT
 
 # Registration-completeness check (#554): a kernel-authoring def can be written
 # as a top-level binding but never added to its module's `definitions = [...]`

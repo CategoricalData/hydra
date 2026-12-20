@@ -294,8 +294,6 @@ LANG_UNION=$(printf '%s\n' $HOSTS $TARGETS | awk '!seen[$0]++' | xargs)
 #     #787 removed Phase 3's Lisp-specific GENERATOR_HOST=haskell override, AND
 #   - go is in neither (heads/go/bin/assemble-distribution.sh generates through the Haskell host,
 #     so a go sync builds GHC however it starts), AND
-#   - HOST_MODE is not 'local' — an explicit --local-host sync is deliberately
-#     asking to build the Haskell host from source, AND
 #   - dist/json is present (the transform source of truth; it is git-tracked, so
 #     this holds on any checkout — guarded defensively regardless), AND
 #   - dist/json is current with packages/** (check-sources-fresh.py, below).
@@ -304,8 +302,10 @@ LANG_UNION=$(printf '%s\n' $HOSTS $TARGETS | awk '!seen[$0]++' | xargs)
 #     require every dist/<L>/hydra-build to be fresh (#797). Its non-Haskell targets now seed through
 #     the published Java target-driver (generators.bootstrapSeedHost), so the fast path regenerates
 #     it like any other package.
-#   - if the Java host is local (hostOverrides["java"] = "local"), dist/java already holds the kernel
-#     and coder trees that host's build compiles (see the check below).
+#   - if the Java host is local (--local-host, or hostOverrides["java"] = "local"), dist/java already holds
+#     the kernel and coder trees that host's build compiles (see the check below). The other local hosts read
+#     trees that Phase 3 regenerates before Phase 4 runs them, and --local-host builds no Haskell host when
+#     haskell is out of scope (#672).
 #
 # When taken, we skip Phase 0 (the stack build + cold Haskell seed + overlay),
 # Phase 1 (sync-haskell.sh), Phase 1.5's heal + update-json-main (its outputs
@@ -321,7 +321,9 @@ HASKELL_FREE_FAST_PATH=false
 # check, a source edit followed by a non-Haskell sync silently left dist/json stale.
 # check-sources-fresh.py compares against the stamp recorded after Phase 1 below or, on a cold tree,
 # against the merge-base with origin/main. When it is stale, the Java driver regenerates the changed packages'
-# dist/json on the published host if it can (#672 Step B: bin/lib/java-phase1.sh, which says why when it cannot).
+# dist/json if it can (#672 Step B: bin/lib/java-phase1.sh, which says why when it cannot).
+# This runs on every path (#672 C1): when it leaves dist/json current, the full path's Phase 1 skips GHC's
+# DSL -> JSON export and only builds the Haskell target from dist/json.
 _sources_fresh() {
     # Fresh, perhaps because a pull brought sources and dist/json together: record that, so the stamp is exact again.
     if python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT"; then
@@ -338,20 +340,22 @@ _sources_fresh() {
     fi
     python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT" --record
 }
-if [ "$HOST_MODE" != "local" ] \
-   && ! printf '%s\n' $LANG_UNION | grep -qxE 'haskell|go' \
-   && [ -d "$HYDRA_ROOT/dist/json" ] \
-   && _sources_fresh; then
+SOURCES_CURRENT=false
+if [ -d "$HYDRA_ROOT/dist/json" ] && _sources_fresh; then
+    SOURCES_CURRENT=true
+fi
+if ! printf '%s\n' $LANG_UNION | grep -qxE 'haskell|go' \
+   && [ "$SOURCES_CURRENT" = true ]; then
     # bin/digest.sh (the fast path's input-digest seeding below) resolves paths via $HYDRA_ROOT_DIR.
     export HYDRA_ROOT_DIR="$HYDRA_ROOT"
     HASKELL_FREE_FAST_PATH=true
-    # The fast path generates through the Java host (generators.default). When that host has no published version
-    # (hostOverrides["java"] = "local"), it is the local build, which compiles the dist/java kernel and coder trees
+    # The fast path generates through the Java host (generators.default). When that host is local (--local-host, or
+    # no published version: hostOverrides["java"] = "local"), it is the local build, which compiles the dist/java kernel and coder trees
     # themselves (packages/hydra-java/build.gradle, main source set), so it cannot regenerate them from nothing. A
     # cold, partial or stale dist/java then takes the normal path, where the Haskell host seeds it (#672). Stale
     # matters as much as missing: trees generated before a kernel type change build a host that emits the old
     # constructors, and the run fails in compileJava after minutes of generation.
-    if ! python3 "$HYDRA_ROOT/bin/lib/hydra-packages.py" host-version hydra-java >/dev/null 2>&1; then
+    if [ "$(java_host_mode)" = local ]; then
         if ! _why="$("$HYDRA_ROOT/bin/lib/check-local-java-host-fresh.sh" --root "$HYDRA_ROOT")"; then
             echo "$_why and the Java host is local: not taking the Haskell-free fast path."
             HASKELL_FREE_FAST_PATH=false
@@ -437,6 +441,12 @@ native_coder_step_failed() {  # native_coder_step_failed <step description>
         fi
     fi
     die "$1 failed"
+}
+
+# Every package with a dist/json main tree.
+json_packages() {
+    local d
+    for d in "$HYDRA_ROOT"/dist/json/*/src/main/json; do d="${d%/src/main/json}"; echo "${d##*/}"; done
 }
 
 # Seed the INPUT digests (dist/json/<pkg>/build/{main,test}/digest.json) of the given packages via the pure-bash,
@@ -652,7 +662,14 @@ if [ -x "$PHASE1_FRESH_CHECK" ] \
 else
     banner1 "Phase 1: DSL → JSON + Haskell kernel"
     echo ""
-    "$HYDRA_HASKELL_DIR/bin/sync-haskell.sh" --"$HASKELL_HOST_MODE"-host $NO_TESTS_FLAG
+    JSON_CURRENT_FLAG=""
+    if [ "$SOURCES_CURRENT" = true ]; then
+        JSON_CURRENT_FLAG="--json-current"
+        # Phase 1 skips update-json-main/update-json-test, which write the input digests, but sync-haskell.sh
+        # assembles the downstream packages' main trees itself: fill the gaps first (the gap-fill below runs after).
+        seed_package_input_digests --missing-only $(json_packages)
+    fi
+    "$HYDRA_HASKELL_DIR/bin/sync-haskell.sh" --"$HASKELL_HOST_MODE"-host $NO_TESTS_FLAG $JSON_CURRENT_FLAG
     # #825: Phase 1 regenerated dist/haskell/hydra-kernel from the DSL, so it matches the JSON again.
     python3 "$HASKELL_SEED_CHECK" record "$HYDRA_ROOT" hydra-kernel
 fi
@@ -667,8 +684,7 @@ python3 "$HYDRA_ROOT/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT" --record
 # digest ("input digest not found: dist/json/hydra-build/build/main/digest.json"). Every package with a dist/json
 # tree, not just the in-scope ones: the assemblers below reach out-of-scope packages too (hydra-build in the heal,
 # the #846 coder re-assemble, Phase 4's static host deps). --missing-only keeps Phase 1's digests where it wrote them.
-seed_package_input_digests --missing-only \
-    $(for d in "$HYDRA_ROOT"/dist/json/*/src/main/json; do d="${d%/src/main/json}"; echo "${d##*/}"; done)
+seed_package_input_digests --missing-only $(json_packages)
 
 # ────────────────────────────────────────────────────────────────────
 # Phase 1.5: Auto-heal stale hydra-java / hydra-python / hydra-scala coder
