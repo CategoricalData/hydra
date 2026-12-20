@@ -5,9 +5,7 @@
     {"module": "hydra.lisp.syntax"},
     {"module": "hydra.core.typed"},
     {"module": "hydra.lisp.encode.syntax"},
-    {"module": "hydra.lisp.decode.syntax"},
-    {"module": "hydra.core.model"},
-    {"module": "hydra.core.dsl.model"}],
+    {"module": "hydra.lisp.decode.syntax"}],
   "definitions": [
     {
       "term": {
