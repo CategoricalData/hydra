@@ -33,6 +33,8 @@ The `hydra-kernel` modules are sourced from textual `.hydra` files (`packages/hy
 (list such modules in `hydraAuthored` in `packages/hydra-kernel/package.json`).
 Until the remaining Haskell DSL copies of `.hydra`-sourced modules are deleted, an edit to a module
 that still has one must change **both** and keep them equal (`bin/verify-hydra-sources.sh` checks byte-identity).
+The `.hydra` file is what the build reads, test modules included (`textualSources: all`); a change made only in the
+twin never reaches the build. (`hydraAuthored` lists only the `.hydra`-only modules, which have no twin.)
 See [Textual sources](docs/build-system.md#textual-hydra-sources).
 **No new code in the Haskell DSL**, in any package: new modules, definitions, helpers and packages are written in
 `.hydra`. The routine exceptions: mirroring a `.hydra` edit in an existing twin (above), including a new definition
