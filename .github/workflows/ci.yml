@@ -156,7 +156,7 @@ jobs:
   generate:
     name: Generate target dists (Java/Python hosts, no GHC)
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
     steps:
       # Full history so check-sources-fresh.py can resolve the merge-base with origin/main.
       - uses: actions/checkout@v4
@@ -211,6 +211,11 @@ jobs:
           for tgt in java python; do
             heads/$tgt/bin/assemble-distribution.sh hydra-ext
           done
+      # The .hydra-sourced packages' dist/json must be what their sources produce, as the haskell job's Phase 1
+      # check does for every package. The Java driver runs on the local host the sync just built from dist/java,
+      # i.e. this commit's own kernel and parser (#672). About 25 min for hydra-kernel, minutes per other package.
+      - name: Check .hydra-sourced packages' dist/json reproduces from their sources
+        run: bin/update-json.sh --local-host --compare
       # Phase 5 regenerated the native coders' JSON (hydra-jvm, hydra-java, hydra-python, hydra-scala).
       - name: Fail if committed dist/json differs from regenerated
         run: |
