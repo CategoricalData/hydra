@@ -256,6 +256,9 @@ bin/verify-hydra-sources.sh --package hydra-kernel --flip
 ```
 
 `bin/reprint-hydra-sources.sh` calls the guard and has the same problem.
+It also prints the DSL twins over the `.hydra` sources, the wrong direction now that `.hydra` is the source, so it refuses to run
+without `--from-dsl` (reserved for a printer-format flag day).
+To check a twin against its `.hydra`, use `bin/verify-hydra-sources.sh --package <name> --dsl`.
 `print-hydra-sources.sh` builds its own executable, so it is not affected.
 
 ## Python issues

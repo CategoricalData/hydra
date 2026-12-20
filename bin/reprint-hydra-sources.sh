@@ -12,12 +12,28 @@
 #   3. bin/verify-hydra-sources.sh --package hydra-kernel --dsl: the Haskell DSL twins still agree with dist/json.
 #   4. editors/vscode/tests/refresh-corpus.sh: refresh the VS Code grammar corpus copies and snapshots.
 #
-# Usage: bin/reprint-hydra-sources.sh [--no-verify] [--no-corpus] [--force]
+# NOT a "regenerate" step. The .hydra files are the source and the Haskell DSL twins are mirrors of them, so this
+# overwrites the source with a print of the mirror. Use it only for a deliberate printer-format flag day, and say so
+# with --from-dsl. To check that a twin still matches its .hydra, run bin/verify-hydra-sources.sh --package <name> --dsl;
+# to change a module, edit the .hydra and mirror the edit into its twin.
+#
+# Usage: bin/reprint-hydra-sources.sh --from-dsl [--no-verify] [--no-corpus] [--force]
 #   --force: let the print overwrite .hydra files that define things their DSL twin lacks (default: refuse; see
 #   bin/guard-hydra-print.py). Modules in package.json "hydraAuthored" are always skipped.
 # Prerequisites: a built host whose printer is the one to reprint with (run bin/sync.sh --hosts haskell
 # --targets haskell first), dist/json current for the branch, and npx (for step 4).
 # Afterwards, commit the .hydra and corpus changes as their own commit, separate from source changes.
+
+# Refuse before queueing for the build slot (see the header: this is not a "regenerate" step).
+case " $* " in
+  *" --from-dsl "*|*" --help "*|*" -h "*) ;;
+  *)
+    echo "reprint-hydra-sources: refusing to run: this overwrites the .hydra sources with a print of their Haskell DSL twins," >&2
+    echo "  but the .hydra files are the source. To check a twin against its .hydra, use" >&2
+    echo "  bin/verify-hydra-sources.sh --package <name> --dsl; to change a module, edit the .hydra and mirror the edit into its twin." >&2
+    echo "  For a deliberate printer-format flag day, pass --from-dsl." >&2
+    exit 2 ;;
+esac
 
 # Serialize under the shared ~/.stack build slot unless already held; forwards the original argv.
 if [ -z "${HYDRA_STACK_SLOT_HELD:-}" ] && [ "${1:-}" != "--help" ] && [ "${1:-}" != "-h" ]; then
@@ -32,6 +48,7 @@ CORPUS=1
 FORCE=()
 for arg in "$@"; do
   case "$arg" in
+    --from-dsl) ;;
     --no-verify) VERIFY=0 ;;
     --no-corpus) CORPUS=0 ;;
     --force) FORCE=(--force) ;;
