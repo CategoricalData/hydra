@@ -5,6 +5,8 @@
 // (Name = { value: "..." } etc.), so internally we canonicalize each
 // element to a JSON string and keep the original element alongside.
 
+import { compareValues } from "./ordering.js";
+
 const canon = (k: unknown): string => {
   switch (typeof k) {
     case "string": return "s:" + k;
@@ -52,16 +54,10 @@ export const fromList = <A>(xs: readonly A[]): any => {
   return mkCanon(internal) as unknown as ReadonlySet<A>;
 };
 
-// Sets are conceptually ordered (matching Haskell's Data.Set). Sort by
-// the original element value (numeric/lexicographic) — canonicalized
-// strings would put "n:10" before "n:2".
-const compareElems = (a: unknown, b: unknown): number => {
-  if (typeof a === "number" && typeof b === "number") return a - b;
-  if (typeof a === "bigint" && typeof b === "bigint") return a < b ? -1 : a > b ? 1 : 0;
-  if (typeof a === "string" && typeof b === "string") return a < b ? -1 : a > b ? 1 : 0;
-  const ca = canon(a), cb = canon(b);
-  return ca < cb ? -1 : ca > cb ? 1 : 0;
-};
+// Sets are conceptually ordered (matching Haskell's Data.Set). Sort by the original element value with
+// Hydra's structural order (ordering.compareValues: code point order for strings, declared order for
+// unions), never by the canonical string, which would put "n:10" before "n:2" (#981).
+const compareElems = compareValues;
 
 export const toList = (s: any): readonly any[] => {
   const c = toCanon(s);
