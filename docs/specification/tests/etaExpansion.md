@@ -573,7 +573,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{variable = model.Name{"id"}}}})
 expected: print.model.term
   model.Term{
@@ -598,7 +598,7 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{variable = model.Name{"id"}}}}
 ```
 
@@ -634,7 +634,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       list = model.Type{
                         literal = model.LiteralType{
                           `string`}}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{variable = model.Name{"partial"}}}})
 expected: print.model.term
   model.Term{
@@ -668,7 +668,7 @@ expected: print.model.term
                     list = model.Type{
                       literal = model.LiteralType{
                         `string`}}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{variable = model.Name{"partial"}}}}
 ```
 
@@ -699,7 +699,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     codomain = model.Type{
                       literal = model.LiteralType{
                         `string`}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{variable = model.Name{"getter"}}}})
 expected: print.model.term
   model.Term{
@@ -728,7 +728,7 @@ expected: print.model.term
                   codomain = model.Type{
                     literal = model.LiteralType{
                       `string`}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{variable = model.Name{"getter"}}}}
 ```
 
@@ -765,7 +765,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           typeApplication = model.TypeApplicationTerm{
             body = model.Term{
@@ -796,7 +796,7 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         typeApplication = model.TypeApplicationTerm{
           body = model.Term{
@@ -837,7 +837,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -883,7 +883,7 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -939,7 +939,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -985,7 +985,7 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -1049,7 +1049,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1095,7 +1095,7 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -1151,7 +1151,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1202,7 +1202,7 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         lambda = model.Lambda{
           parameter = model.Name{"v1"},
@@ -1271,7 +1271,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1327,7 +1327,7 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -1693,7 +1693,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                             codomain = model.Type{
                               literal = model.LiteralType{
                                 `string`}}}}}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1748,7 +1748,7 @@ expected: print.model.term
                           codomain = model.Type{
                             literal = model.LiteralType{
                               `string`}}}}}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         lambda = model.Lambda{
           parameter = model.Name{"v1"},
@@ -1829,7 +1829,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                             codomain = model.Type{
                               literal = model.LiteralType{
                                 `string`}}}}}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1907,7 +1907,7 @@ expected: print.model.term
                           codomain = model.Type{
                             literal = model.LiteralType{
                               `string`}}}}}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -2016,7 +2016,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                                     codomain = model.Type{
                                       literal = model.LiteralType{
                                         `string`}}}}}}}},
-                        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                        constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -2039,7 +2039,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                         codomain = model.Type{
                           literal = model.LiteralType{
                             `string`}}}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{`unit`}}})
 expected: print.model.term
   model.Term{
@@ -2093,7 +2093,7 @@ expected: print.model.term
                                   codomain = model.Type{
                                     literal = model.LiteralType{
                                       `string`}}}}}}}},
-                      constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                      constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"v1"},
@@ -2132,7 +2132,7 @@ expected: print.model.term
                       codomain = model.Type{
                         literal = model.LiteralType{
                           `string`}}}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{`unit`}}}
 ```
 
@@ -2349,7 +2349,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     codomain = model.Type{
                       literal = model.LiteralType{
                         `string`}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{literal = model.Literal{string = "ignored"}}}})
 expected: print.model.term
   model.Term{
@@ -2388,7 +2388,7 @@ expected: print.model.term
                   codomain = model.Type{
                     literal = model.LiteralType{
                       `string`}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{literal = model.Literal{string = "ignored"}}}}
 ```
 
@@ -2435,7 +2435,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             typeScheme = given model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{literal = model.LiteralType{`string`}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{literal = model.Literal{string = "ignored"}}}})
 expected: print.model.term
   model.Term{
@@ -2472,7 +2472,7 @@ expected: print.model.term
           typeScheme = given model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{literal = model.LiteralType{`string`}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{literal = model.Literal{string = "ignored"}}}}
 ```
 
@@ -2525,7 +2525,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     codomain = model.Type{
                       literal = model.LiteralType{
                         `string`}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{literal = model.Literal{string = "ignored"}}}})
 expected: print.model.term
   model.Term{
@@ -2568,7 +2568,7 @@ expected: print.model.term
                   codomain = model.Type{
                     literal = model.LiteralType{
                       `string`}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{literal = model.Literal{string = "ignored"}}}}
 ```
 
@@ -2631,7 +2631,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     codomain = model.Type{
                       literal = model.LiteralType{
                         `string`}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{variable = model.Name{"test"}}}})
 expected: print.model.term
   model.Term{
@@ -2690,7 +2690,7 @@ expected: print.model.term
                   codomain = model.Type{
                     literal = model.LiteralType{
                       `string`}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{variable = model.Name{"test"}}}}
 ```
 
@@ -2756,7 +2756,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             typeScheme = given model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{literal = model.LiteralType{`string`}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{variable = model.Name{"test"}}}})
 expected: print.model.term
   model.Term{
@@ -2812,7 +2812,7 @@ expected: print.model.term
           typeScheme = given model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{literal = model.LiteralType{`string`}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{variable = model.Name{"test"}}}}
 ```
 
@@ -2888,7 +2888,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     codomain = model.Type{
                       literal = model.LiteralType{
                         `string`}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{variable = model.Name{"test"}}}})
 expected: print.model.term
   model.Term{
@@ -2954,7 +2954,7 @@ expected: print.model.term
                   codomain = model.Type{
                     literal = model.LiteralType{
                       `string`}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{variable = model.Name{"test"}}}}
 ```
 
@@ -3025,7 +3025,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                         codomain = model.Type{
                           literal = model.LiteralType{
                             `string`}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
             body = model.Term{
               typeApplication = model.TypeApplicationTerm{
                 body = model.Term{
@@ -3091,7 +3091,7 @@ expected: print.model.term
                       codomain = model.Type{
                         literal = model.LiteralType{
                           `string`}}}},
-                  constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                  constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
           body = model.Term{
             typeApplication = model.TypeApplicationTerm{
               body = model.Term{
@@ -3127,7 +3127,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     codomain = model.Type{
                       literal = model.LiteralType{
                         `string`}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           cases = model.CaseStatement{
             typeName = testTypes.testTypeUnionMonomorphicName,
@@ -3169,7 +3169,7 @@ expected: print.model.term
                   codomain = model.Type{
                     literal = model.LiteralType{
                       `string`}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         lambda = model.Lambda{
           parameter = model.Name{"v1"},

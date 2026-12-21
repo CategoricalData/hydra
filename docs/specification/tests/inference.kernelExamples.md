@@ -136,7 +136,7 @@ expected: print.model.typeScheme
             codomain = model.Type{
               literal = model.LiteralType{
                 `string`}}}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 #### Recursive let with pair return (ifElse)
@@ -291,7 +291,7 @@ expected: print.model.typeScheme
             second = model.Type{
               literal = model.LiteralType{
                 `string`}}}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 #### Recursive let with pair return (case on Type)
@@ -458,5 +458,5 @@ expected: print.model.typeScheme
                   variable = model.Name{"hydra.core.model.Name"}}}},
             second = model.Type{
               variable = model.Name{"hydra.core.model.Type"}}}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```

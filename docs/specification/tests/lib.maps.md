@@ -582,6 +582,26 @@ actual: (λxs:list int32. print.model.list⟨int32⟩ (λn:int32. literals.print
 expected: (λxs:list int32. print.model.list⟨int32⟩ (λn:int32. literals.printInt32 n) xs) [1:int32, 2:int32, 3:int32]
 ```
 
+##### astral key after BMP key (code point)
+
+**Provisions**: `model.Name{"hydra.core.lib.maps.keys.returnsKeysInOrder"}`
+
+```
+actual: (λxs:list string. print.model.list⟨string⟩ (λs:string. literals.printString s) xs)
+  (maps.keys⟨string⟩⟨int32⟩ map{"～" = 2:int32, "😀" = 1:int32})
+expected: (λxs:list string. print.model.list⟨string⟩ (λs:string. literals.printString s) xs) ["～", "😀"]
+```
+
+##### U+10000 key after U+E000 key (code point)
+
+**Provisions**: `model.Name{"hydra.core.lib.maps.keys.returnsKeysInOrder"}`
+
+```
+actual: (λxs:list string. print.model.list⟨string⟩ (λs:string. literals.printString s) xs)
+  (maps.keys⟨string⟩⟨int32⟩ map{"" = 2:int32, "𐀀" = 1:int32})
+expected: (λxs:list string. print.model.list⟨string⟩ (λs:string. literals.printString s) xs) ["", "𐀀"]
+```
+
 #### emptyInput
 
 ##### empty map

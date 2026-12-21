@@ -1240,6 +1240,31 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
 expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 ```
 
+##### astral after BMP (code point)
+
+**Provisions**: `model.Name{"hydra.core.lib.ordering.gt.strictGreaterThan"}`
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "<<eval error>>")
+  (λt:model.Term. print.model.term t)
+  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+    testGraph.testContext
+    testGraph.testGraph
+    true
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          application = model.Application{
+            function = model.Term{
+              variable = model.Name{"hydra.core.lib.ordering.gt"}},
+            argument = model.Term{
+              literal = model.Literal{
+                string = "😀"}}}},
+        argument = model.Term{literal = model.Literal{string = "～"}}}})
+expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
+```
+
 ### gte
 
 #### greaterThanOrEqual
@@ -1856,6 +1881,56 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
 expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 ```
 
+##### BMP before astral (code point)
+
+**Provisions**: `model.Name{"hydra.core.lib.ordering.lt.strictLessThan"}`
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "<<eval error>>")
+  (λt:model.Term. print.model.term t)
+  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+    testGraph.testContext
+    testGraph.testGraph
+    true
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          application = model.Application{
+            function = model.Term{
+              variable = model.Name{"hydra.core.lib.ordering.lt"}},
+            argument = model.Term{
+              literal = model.Literal{
+                string = "～"}}}},
+        argument = model.Term{literal = model.Literal{string = "😀"}}}})
+expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
+```
+
+##### U+E000 before U+10000 (code point)
+
+**Provisions**: `model.Name{"hydra.core.lib.ordering.lt.strictLessThan"}`
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "<<eval error>>")
+  (λt:model.Term. print.model.term t)
+  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+    testGraph.testContext
+    testGraph.testGraph
+    true
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          application = model.Application{
+            function = model.Term{
+              variable = model.Name{"hydra.core.lib.ordering.lt"}},
+            argument = model.Term{
+              literal = model.Literal{
+                string = ""}}}},
+        argument = model.Term{literal = model.Literal{string = "𐀀"}}}})
+expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
+```
+
 ### lte
 
 #### lessThanOrEqual
@@ -2381,6 +2456,31 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                 string = "hello"}}}},
         argument = model.Term{literal = model.Literal{string = "hello"}}}})
 expected: print.model.term model.Term{literal = model.Literal{string = "hello"}}
+```
+
+##### astral larger than BMP (code point)
+
+**Provisions**: `model.Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}`
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "<<eval error>>")
+  (λt:model.Term. print.model.term t)
+  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+    testGraph.testContext
+    testGraph.testGraph
+    true
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          application = model.Application{
+            function = model.Term{
+              variable = model.Name{"hydra.core.lib.ordering.max"}},
+            argument = model.Term{
+              literal = model.Literal{
+                string = "～"}}}},
+        argument = model.Term{literal = model.Literal{string = "😀"}}}})
+expected: print.model.term model.Term{literal = model.Literal{string = "😀"}}
 ```
 
 #### returnsLargerOperand

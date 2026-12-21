@@ -68,7 +68,7 @@ expected: print.model.typeScheme
           literal = model.LiteralType{
             integer = model.IntegerType{
               `int32`}}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 #### #2
@@ -125,7 +125,7 @@ expected: print.model.typeScheme
         codomain = model.Type{
           literal = model.LiteralType{
             `boolean`}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ### Projections
@@ -155,7 +155,7 @@ expected: print.model.typeScheme
         codomain = model.Type{
           literal = model.LiteralType{
             `string`}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 #### Pair projections
@@ -185,7 +185,7 @@ expected: print.model.typeScheme
             second = model.Type{
               variable = model.Name{"t1"}}}},
         codomain = model.Type{variable = model.Name{"t0"}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #2
@@ -211,7 +211,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{literal = model.LiteralType{`string`}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ### Records
@@ -244,7 +244,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypeLatLonName},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #2
@@ -280,7 +280,7 @@ expected: print.model.typeScheme
           literal = model.LiteralType{
             float = model.FloatType{
               `float32`}}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #3
@@ -324,7 +324,7 @@ expected: print.model.typeScheme
               literal = model.LiteralType{
                 float = model.FloatType{
                   `float32`}}}}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #4
@@ -361,7 +361,7 @@ expected: print.model.typeScheme
               variable = testTypes.testTypeLatLonPolyName},
             argument = model.Type{
               variable = model.Name{"t0"}}}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #5
@@ -378,7 +378,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypePersonName},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 #### Record instances of simply recursive record types
@@ -417,7 +417,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypeIntListName},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #2
@@ -460,7 +460,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypeIntListName},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #3
@@ -504,7 +504,7 @@ expected: print.model.typeScheme
           literal = model.LiteralType{
             integer = model.IntegerType{
               `int32`}}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #4
@@ -554,7 +554,7 @@ expected: print.model.typeScheme
           literal = model.LiteralType{
             integer = model.IntegerType{
               `int32`}}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #5
@@ -599,7 +599,7 @@ expected: print.model.typeScheme
               variable = testTypes.testTypeListName},
             argument = model.Type{
               variable = model.Name{"t0"}}}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 #### Record instances of mutually recursive record types
@@ -651,7 +651,7 @@ expected: print.model.typeScheme
           literal = model.LiteralType{
             integer = model.IntegerType{
               `int32`}}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #2
@@ -696,7 +696,7 @@ expected: print.model.typeScheme
               variable = testTypes.testTypeBuddyListAName},
             argument = model.Type{
               variable = model.Name{"t0"}}}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ### Variant terms
@@ -728,7 +728,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypeTimestampName},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #2
@@ -753,7 +753,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypeUnionMonomorphicName},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 #### Polymorphic and recursive variants
@@ -785,7 +785,7 @@ expected: print.model.typeScheme
           variable = testTypes.testTypeUnionPolymorphicRecursiveName},
         argument = model.Type{
           variable = model.Name{"t0"}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #2
@@ -816,7 +816,7 @@ expected: print.model.typeScheme
         argument = model.Type{
           literal = model.LiteralType{
             `string`}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #3
@@ -864,7 +864,7 @@ expected: print.model.typeScheme
           literal = model.LiteralType{
             integer = model.IntegerType{
               `int32`}}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ### Wrapper introductions and eliminations
@@ -891,7 +891,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypeStringAliasName},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #2
@@ -925,7 +925,7 @@ expected: print.model.typeScheme
             `string`}},
         codomain = model.Type{
           variable = testTypes.testTypeStringAliasName}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 #### Wrapper eliminations
@@ -950,7 +950,7 @@ expected: print.model.typeScheme
         codomain = model.Type{
           literal = model.LiteralType{
             `string`}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #2
@@ -978,5 +978,5 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{literal = model.LiteralType{`string`}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```

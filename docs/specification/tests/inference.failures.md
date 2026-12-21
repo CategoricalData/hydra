@@ -3966,7 +3966,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{literal = model.LiteralType{float = model.FloatType{`float64`}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #5
@@ -4006,7 +4006,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{literal = model.LiteralType{float = model.FloatType{`float64`}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ### Complex constraint failures

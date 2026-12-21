@@ -38,10 +38,10 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = []⟨packaging.Module⟩})
   "valid"
   (λe:error.packaging.InvalidPackageError. print.error.packaging.invalidPackageError e)
@@ -61,19 +61,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.foo"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foo",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩}]})
   "valid"
@@ -94,19 +94,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.foo"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foo",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩},
         packaging.Module{
@@ -114,9 +114,9 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.bar",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩}]})
   "valid"
@@ -137,19 +137,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.fooBar"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.fooBar",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩},
         packaging.Module{
@@ -157,9 +157,9 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foobar",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩}]})
   "valid"
@@ -185,9 +185,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = []⟨packaging.Definition⟩})
   "valid"
@@ -210,9 +210,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = []⟨packaging.Definition⟩})
   "valid"
@@ -233,9 +233,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -270,9 +270,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -304,9 +304,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = []⟨packaging.Definition⟩})
   "valid"
@@ -327,9 +327,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -364,9 +364,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -401,9 +401,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -443,9 +443,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -487,9 +487,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = []⟨packaging.Definition⟩})
   "valid"
@@ -510,9 +510,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -547,9 +547,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -589,9 +589,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = []⟨packaging.Definition⟩})
   "valid"
@@ -612,9 +612,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -649,9 +649,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -700,9 +700,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -755,9 +755,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -812,9 +812,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = []⟨packaging.Definition⟩})
   "valid"
@@ -835,9 +835,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -886,9 +886,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -942,10 +942,10 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = []⟨packaging.Module⟩})
   "valid"
   (λe:error.packaging.InvalidPackageError. print.error.packaging.invalidPackageError e)
@@ -965,19 +965,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.foo"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foo",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩},
         packaging.Module{
@@ -985,9 +985,9 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.bar",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩}]})
   "valid"
@@ -1008,19 +1008,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.foo"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foo",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩},
         packaging.Module{
@@ -1028,9 +1028,9 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foo",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩}]})
   "valid"
@@ -1055,9 +1055,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = []⟨packaging.Definition⟩})
   "valid"
@@ -1078,9 +1078,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo.bar",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = []⟨packaging.Definition⟩})
   "valid"
@@ -1101,9 +1101,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.core.test.testGraph",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = []⟨packaging.Definition⟩})
   "valid"
@@ -1124,9 +1124,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.Foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = []⟨packaging.Definition⟩})
   "valid"
@@ -1149,9 +1149,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo_bar",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = []⟨packaging.Definition⟩})
   "valid"
@@ -1340,10 +1340,10 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = []⟨packaging.Module⟩})
   "valid"
   (λe:error.packaging.InvalidPackageError. print.error.packaging.invalidPackageError e)
@@ -1363,19 +1363,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.foo"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foo",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩}]})
   "valid"
@@ -1396,19 +1396,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.foo"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foo",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩},
         packaging.Module{
@@ -1416,9 +1416,9 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.bar",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩}]})
   "valid"
@@ -1439,19 +1439,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.build.assembly"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.build.assembly",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩},
         packaging.Module{
@@ -1459,9 +1459,9 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.build.modules",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩}]})
   "valid"
@@ -1482,19 +1482,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.foo"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foo",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩},
         packaging.Module{
@@ -1502,9 +1502,9 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foobar",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩}]})
   "valid"
@@ -1525,19 +1525,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.core.codegen"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.core.codegen",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩},
         packaging.Module{
@@ -1545,9 +1545,9 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.core.codegen.docs",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩}]})
   "valid"
@@ -1571,19 +1571,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.core.codegen.docs"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.core.codegen.docs",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩},
         packaging.Module{
@@ -1591,9 +1591,9 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.core.codegen",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩}]})
   "valid"
@@ -1619,10 +1619,10 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package hydra",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = []⟨packaging.Module⟩})
   "valid"
   (λe:error.packaging.InvalidPackageError. print.error.packaging.invalidPackageError e)
@@ -1642,10 +1642,10 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package hydra-kernel",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = []⟨packaging.Module⟩})
   "valid"
   (λe:error.packaging.InvalidPackageError. print.error.packaging.invalidPackageError e)
@@ -1665,10 +1665,10 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package Hydra-kernel",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = []⟨packaging.Module⟩})
   "valid"
   (λe:error.packaging.InvalidPackageError. print.error.packaging.invalidPackageError e)
@@ -1690,10 +1690,10 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package hydra_kernel",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = []⟨packaging.Module⟩})
   "valid"
   (λe:error.packaging.InvalidPackageError. print.error.packaging.invalidPackageError e)
@@ -1715,10 +1715,10 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package hydra.kernel",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = []⟨packaging.Module⟩})
   "valid"
   (λe:error.packaging.InvalidPackageError. print.error.packaging.invalidPackageError e)
@@ -1742,9 +1742,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -1779,9 +1779,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -1789,7 +1789,7 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
             name = model.Name{"hydra.foo.bar"},
             metadata = none⟨packaging.EntityMetadata⟩,
             signature = given typing.TermSignature{
-                typeParameters = []⟨typing.TypeParameter⟩,
+                typeParameters = []⟨TypeParameter⟩,
                 parameters = [
                   typing.Parameter{
                     name = given model.Name{"x"},
@@ -1843,9 +1843,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -1853,7 +1853,7 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
             name = model.Name{"hydra.foo.bar"},
             metadata = none⟨packaging.EntityMetadata⟩,
             signature = given typing.TermSignature{
-                typeParameters = []⟨typing.TypeParameter⟩,
+                typeParameters = []⟨TypeParameter⟩,
                 parameters = [
                   typing.Parameter{
                     name = none⟨model.Name⟩,
@@ -1907,9 +1907,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -1917,7 +1917,7 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
             name = model.Name{"hydra.foo.bar"},
             metadata = none⟨packaging.EntityMetadata⟩,
             signature = given typing.TermSignature{
-                typeParameters = []⟨typing.TypeParameter⟩,
+                typeParameters = []⟨TypeParameter⟩,
                 parameters = [
                   typing.Parameter{
                     name = given model.Name{"arg0"},
@@ -1971,9 +1971,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -1981,7 +1981,7 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
             name = model.Name{"hydra.foo.bar"},
             metadata = none⟨packaging.EntityMetadata⟩,
             signature = given typing.TermSignature{
-                typeParameters = []⟨typing.TypeParameter⟩,
+                typeParameters = []⟨TypeParameter⟩,
                 parameters = [
                   typing.Parameter{
                     name = given model.Name{"arg1"},
@@ -2031,9 +2031,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -2041,7 +2041,7 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
             name = model.Name{"hydra.foo.bar"},
             metadata = none⟨packaging.EntityMetadata⟩,
             signature = given typing.TermSignature{
-                typeParameters = []⟨typing.TypeParameter⟩,
+                typeParameters = []⟨TypeParameter⟩,
                 parameters = [
                   typing.Parameter{
                     name = given model.Name{"x"},
@@ -2103,9 +2103,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -2113,7 +2113,7 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
             name = model.Name{"hydra.foo.prim"},
             metadata = none⟨packaging.EntityMetadata⟩,
             signature = typing.TermSignature{
-              typeParameters = []⟨typing.TypeParameter⟩,
+              typeParameters = []⟨TypeParameter⟩,
               parameters = [
                 typing.Parameter{
                   name = given model.Name{"x"},
@@ -2153,9 +2153,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -2163,7 +2163,7 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
             name = model.Name{"hydra.foo.prim"},
             metadata = none⟨packaging.EntityMetadata⟩,
             signature = typing.TermSignature{
-              typeParameters = []⟨typing.TypeParameter⟩,
+              typeParameters = []⟨TypeParameter⟩,
               parameters = [
                 typing.Parameter{
                   name = given model.Name{"x"},
@@ -2217,9 +2217,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -2242,9 +2242,9 @@ actual: strings.concat2
             metadata = given packaging.EntityMetadata{
                 description = given "Test module hydra.foo",
                 comments = []⟨string⟩,
-                seeAlso = []⟨packaging.EntityReference⟩,
-                lifecycle = none⟨packaging.LifecycleInfo⟩,
-                provisions = []⟨packaging.Provision⟩},
+                seeAlso = []⟨EntityReference⟩,
+                lifecycle = none⟨LifecycleInfo⟩,
+                provisions = []⟨Provision⟩},
             dependencies = []⟨packaging.ModuleDependency⟩,
             definitions = [
               packaging.Definition{
@@ -2291,9 +2291,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.bar",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -2315,9 +2315,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.bar"}, package = none⟨packaging.PackageName⟩}],
                 definitions = [
                   packaging.Definition{
@@ -2332,9 +2332,9 @@ actual: strings.concat2
             metadata = given packaging.EntityMetadata{
                 description = given "Test module hydra.foo",
                 comments = []⟨string⟩,
-                seeAlso = []⟨packaging.EntityReference⟩,
-                lifecycle = none⟨packaging.LifecycleInfo⟩,
-                provisions = []⟨packaging.Provision⟩},
+                seeAlso = []⟨EntityReference⟩,
+                lifecycle = none⟨LifecycleInfo⟩,
+                provisions = []⟨Provision⟩},
             dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.bar"}, package = none⟨packaging.PackageName⟩}],
             definitions = [
               packaging.Definition{
@@ -2373,9 +2373,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.core.dsls",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -2397,9 +2397,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.build.routing",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -2415,9 +2415,9 @@ actual: strings.concat2
             metadata = given packaging.EntityMetadata{
                 description = given "Test module hydra.build.routing",
                 comments = []⟨string⟩,
-                seeAlso = []⟨packaging.EntityReference⟩,
-                lifecycle = none⟨packaging.LifecycleInfo⟩,
-                provisions = []⟨packaging.Provision⟩},
+                seeAlso = []⟨EntityReference⟩,
+                lifecycle = none⟨LifecycleInfo⟩,
+                provisions = []⟨Provision⟩},
             dependencies = []⟨packaging.ModuleDependency⟩,
             definitions = [
               packaging.Definition{
@@ -2462,9 +2462,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.baz",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -2486,9 +2486,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.bar",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.baz"}, package = none⟨packaging.PackageName⟩}],
                 definitions = [
                   packaging.Definition{
@@ -2510,9 +2510,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.bar"}, package = none⟨packaging.PackageName⟩}],
                 definitions = [
                   packaging.Definition{
@@ -2527,9 +2527,9 @@ actual: strings.concat2
             metadata = given packaging.EntityMetadata{
                 description = given "Test module hydra.foo",
                 comments = []⟨string⟩,
-                seeAlso = []⟨packaging.EntityReference⟩,
-                lifecycle = none⟨packaging.LifecycleInfo⟩,
-                provisions = []⟨packaging.Provision⟩},
+                seeAlso = []⟨EntityReference⟩,
+                lifecycle = none⟨LifecycleInfo⟩,
+                provisions = []⟨Provision⟩},
             dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.bar"}, package = none⟨packaging.PackageName⟩}],
             definitions = [
               packaging.Definition{
@@ -2573,9 +2573,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -2591,9 +2591,9 @@ actual: strings.concat2
             metadata = given packaging.EntityMetadata{
                 description = given "Test module hydra.foo",
                 comments = []⟨string⟩,
-                seeAlso = []⟨packaging.EntityReference⟩,
-                lifecycle = none⟨packaging.LifecycleInfo⟩,
-                provisions = []⟨packaging.Provision⟩},
+                seeAlso = []⟨EntityReference⟩,
+                lifecycle = none⟨LifecycleInfo⟩,
+                provisions = []⟨Provision⟩},
             dependencies = []⟨packaging.ModuleDependency⟩,
             definitions = [
               packaging.Definition{
@@ -2633,9 +2633,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.core.lib.lists",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -2657,9 +2657,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -2675,9 +2675,9 @@ actual: strings.concat2
             metadata = given packaging.EntityMetadata{
                 description = given "Test module hydra.foo",
                 comments = []⟨string⟩,
-                seeAlso = []⟨packaging.EntityReference⟩,
-                lifecycle = none⟨packaging.LifecycleInfo⟩,
-                provisions = []⟨packaging.Provision⟩},
+                seeAlso = []⟨EntityReference⟩,
+                lifecycle = none⟨LifecycleInfo⟩,
+                provisions = []⟨Provision⟩},
             dependencies = []⟨packaging.ModuleDependency⟩,
             definitions = [
               packaging.Definition{
@@ -2717,9 +2717,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -2748,9 +2748,9 @@ actual: strings.concat2
             metadata = given packaging.EntityMetadata{
                 description = given "Test module hydra.foo",
                 comments = []⟨string⟩,
-                seeAlso = []⟨packaging.EntityReference⟩,
-                lifecycle = none⟨packaging.LifecycleInfo⟩,
-                provisions = []⟨packaging.Provision⟩},
+                seeAlso = []⟨EntityReference⟩,
+                lifecycle = none⟨LifecycleInfo⟩,
+                provisions = []⟨Provision⟩},
             dependencies = []⟨packaging.ModuleDependency⟩,
             definitions = [
               packaging.Definition{
@@ -2797,9 +2797,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -2834,9 +2834,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -2866,9 +2866,9 @@ actual: optionals.match⟨error.packaging.InvalidModuleError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test module hydra.foo",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
       dependencies = []⟨packaging.ModuleDependency⟩,
       definitions = [
         packaging.Definition{
@@ -2923,19 +2923,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.foo"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foo",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = [
             packaging.Definition{
@@ -2970,19 +2970,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package BadName",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.foo"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foo",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = [
             packaging.Definition{
@@ -3019,19 +3019,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.foo"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foo",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩},
         packaging.Module{
@@ -3039,9 +3039,9 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.foo",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩}]})
   "valid"
@@ -3065,19 +3065,19 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
       metadata = given packaging.EntityMetadata{
           description = given "Test package test-pkg",
           comments = []⟨string⟩,
-          seeAlso = []⟨packaging.EntityReference⟩,
-          lifecycle = none⟨packaging.LifecycleInfo⟩,
-          provisions = []⟨packaging.Provision⟩},
-      dependencies = []⟨packaging.PackageDependency⟩,
+          seeAlso = []⟨EntityReference⟩,
+          lifecycle = none⟨LifecycleInfo⟩,
+          provisions = []⟨Provision⟩},
+      dependencies = []⟨PackageDependency⟩,
       modules = [
         packaging.Module{
           name = packaging.ModuleName{"hydra.core.codegen"},
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.core.codegen",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩},
         packaging.Module{
@@ -3085,9 +3085,9 @@ actual: optionals.match⟨error.packaging.InvalidPackageError⟩⟨string⟩
           metadata = given packaging.EntityMetadata{
               description = given "Test module hydra.core.codegen.docs",
               comments = []⟨string⟩,
-              seeAlso = []⟨packaging.EntityReference⟩,
-              lifecycle = none⟨packaging.LifecycleInfo⟩,
-              provisions = []⟨packaging.Provision⟩},
+              seeAlso = []⟨EntityReference⟩,
+              lifecycle = none⟨LifecycleInfo⟩,
+              provisions = []⟨Provision⟩},
           dependencies = []⟨packaging.ModuleDependency⟩,
           definitions = []⟨packaging.Definition⟩}]})
   "valid"
@@ -3132,9 +3132,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -3175,9 +3175,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -3265,9 +3265,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -3308,9 +3308,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -3396,9 +3396,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -3437,9 +3437,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -3519,9 +3519,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{
@@ -3562,9 +3562,9 @@ actual: strings.concat2
                 metadata = given packaging.EntityMetadata{
                     description = given "Test module hydra.foo",
                     comments = []⟨string⟩,
-                    seeAlso = []⟨packaging.EntityReference⟩,
-                    lifecycle = none⟨packaging.LifecycleInfo⟩,
-                    provisions = []⟨packaging.Provision⟩},
+                    seeAlso = []⟨EntityReference⟩,
+                    lifecycle = none⟨LifecycleInfo⟩,
+                    provisions = []⟨Provision⟩},
                 dependencies = []⟨packaging.ModuleDependency⟩,
                 definitions = [
                   packaging.Definition{

@@ -42,8 +42,8 @@ actual: markdown.document
             metadata = given packaging.EntityMetadata{
                 description = given "The identity function",
                 comments = []⟨string⟩,
-                seeAlso = []⟨packaging.EntityReference⟩,
-                lifecycle = none⟨packaging.LifecycleInfo⟩,
+                seeAlso = []⟨EntityReference⟩,
+                lifecycle = none⟨LifecycleInfo⟩,
                 provisions = []⟨packaging.Provision⟩},
             signature = given (scoping.typeSchemeToTermSignature
                 model.TypeScheme{
@@ -54,7 +54,7 @@ actual: markdown.document
                         variable = model.Name{"a"}},
                       codomain = model.Type{
                         variable = model.Name{"a"}}}},
-                  constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                  constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
             body = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
@@ -80,8 +80,8 @@ actual: markdown.document
             metadata = given packaging.EntityMetadata{
                 description = given "The identity function",
                 comments = []⟨string⟩,
-                seeAlso = []⟨packaging.EntityReference⟩,
-                lifecycle = none⟨packaging.LifecycleInfo⟩,
+                seeAlso = []⟨EntityReference⟩,
+                lifecycle = none⟨LifecycleInfo⟩,
                 provisions = []⟨packaging.Provision⟩},
             signature = given (scoping.typeSchemeToTermSignature
                 model.TypeScheme{
@@ -92,7 +92,7 @@ actual: markdown.document
                         variable = model.Name{"a"}},
                       codomain = model.Type{
                         variable = model.Name{"a"}}}},
-                  constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                  constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
             body = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
@@ -112,7 +112,7 @@ actual: markdown.document
                         variable = model.Name{"a"}},
                       codomain = model.Type{
                         variable = model.Name{"a"}}}},
-                  constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                  constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
             body = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
@@ -138,8 +138,8 @@ actual: markdown.document
             metadata = given packaging.EntityMetadata{
                 description = given "A trivial constant primitive",
                 comments = []⟨string⟩,
-                seeAlso = []⟨packaging.EntityReference⟩,
-                lifecycle = none⟨packaging.LifecycleInfo⟩,
+                seeAlso = []⟨EntityReference⟩,
+                lifecycle = none⟨LifecycleInfo⟩,
                 provisions = [
                   packaging.Provision{
                     name = model.Name{"hydra.testInput.prim.example.constantValue"},
@@ -151,7 +151,7 @@ actual: markdown.document
                   body = model.Type{
                     literal = model.LiteralType{
                       `string`}},
-                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩},
+                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩},
             isPure = true,
             isTotal = true,
             defaultImplementation = none⟨model.Term⟩}}]})
@@ -174,15 +174,15 @@ actual: markdown.document
             metadata = given packaging.EntityMetadata{
                 description = given "A type alias for string",
                 comments = []⟨string⟩,
-                seeAlso = []⟨packaging.EntityReference⟩,
-                lifecycle = none⟨packaging.LifecycleInfo⟩,
+                seeAlso = []⟨EntityReference⟩,
+                lifecycle = none⟨LifecycleInfo⟩,
                 provisions = []⟨packaging.Provision⟩},
             body = model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{
                 literal = model.LiteralType{
                   `string`}},
-              constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]})
+              constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]})
 expected: "# hydra.testInput.typ\n\n## Example\n\nA type alias for string\n\n`string`"
 ```
 
@@ -209,7 +209,7 @@ actual: markdown.document
                         variable = model.Name{"a"}},
                       codomain = model.Type{
                         variable = model.Name{"a"}}}},
-                  constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                  constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
             body = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
@@ -271,7 +271,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -281,8 +281,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -301,8 +300,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -364,7 +362,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -374,8 +372,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -394,8 +391,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -462,7 +458,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -472,8 +468,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -507,7 +502,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -517,8 +512,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -580,7 +574,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -590,8 +584,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -625,7 +618,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -635,8 +628,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -711,7 +703,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                                   variable = model.Name{"t2"}},
                                 codomain = model.Type{
                                   variable = model.Name{"t2"}}}}}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -729,8 +721,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.w"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.v"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.v"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -760,8 +751,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.w"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.v"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.v"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -841,7 +831,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -851,8 +841,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -914,7 +903,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -924,8 +913,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -959,7 +947,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -969,8 +957,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -1038,7 +1025,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -1048,8 +1035,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -1111,7 +1097,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -1121,8 +1107,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -1156,7 +1141,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -1166,8 +1151,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{

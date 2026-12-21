@@ -867,7 +867,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{string = "foo"}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
@@ -876,7 +876,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{string = "bar"}},
-          typeScheme = none⟨model.TypeScheme⟩}],
+          typeScheme = none⟨TypeScheme⟩}],
       body = model.Term{variable = model.Name{"x"}}}}
 ```
 
@@ -897,7 +897,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{literal = model.Literal{string = "foo"}}}})
 expected: print.model.term
   model.Term{
@@ -906,7 +906,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨model.TypeScheme⟩}],
+          typeScheme = none⟨TypeScheme⟩}],
       body = model.Term{literal = model.Literal{string = "bar"}}}}
 ```
 
@@ -1119,11 +1119,11 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{string = "foo"}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"y"},
             term = model.Term{literal = model.Literal{string = "baz"}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
@@ -1132,11 +1132,11 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{string = "bar"}},
-          typeScheme = none⟨model.TypeScheme⟩},
+          typeScheme = none⟨TypeScheme⟩},
         model.Binding{
           name = model.Name{"y"},
           term = model.Term{literal = model.Literal{string = "baz"}},
-          typeScheme = none⟨model.TypeScheme⟩}],
+          typeScheme = none⟨TypeScheme⟩}],
       body = model.Term{variable = model.Name{"x"}}}}
 ```
 
@@ -1157,11 +1157,11 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{string = "baz"}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"y"},
             term = model.Term{literal = model.Literal{string = "foo"}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{variable = model.Name{"y"}}}})
 expected: print.model.term
   model.Term{
@@ -1170,11 +1170,11 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{string = "baz"}},
-          typeScheme = none⟨model.TypeScheme⟩},
+          typeScheme = none⟨TypeScheme⟩},
         model.Binding{
           name = model.Name{"y"},
           term = model.Term{literal = model.Literal{string = "bar"}},
-          typeScheme = none⟨model.TypeScheme⟩}],
+          typeScheme = none⟨TypeScheme⟩}],
       body = model.Term{variable = model.Name{"y"}}}}
 ```
 
@@ -1195,11 +1195,11 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{string = "foo"}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"y"},
             term = model.Term{literal = model.Literal{string = "foo"}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{literal = model.Literal{string = "foo"}}}})
 expected: print.model.term
   model.Term{
@@ -1208,11 +1208,11 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{string = "bar"}},
-          typeScheme = none⟨model.TypeScheme⟩},
+          typeScheme = none⟨TypeScheme⟩},
         model.Binding{
           name = model.Name{"y"},
           term = model.Term{literal = model.Literal{string = "bar"}},
-          typeScheme = none⟨model.TypeScheme⟩}],
+          typeScheme = none⟨TypeScheme⟩}],
       body = model.Term{literal = model.Literal{string = "bar"}}}}
 ```
 
@@ -1337,7 +1337,7 @@ actual: print.model.term
                 cases = [
                   model.CaseAlternative{name = model.Name{"ok"}, handler = model.Term{literal = model.Literal{string = "foo"}}},
                   model.CaseAlternative{name = model.Name{"err"}, handler = model.Term{literal = model.Literal{string = "baz"}}}]}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{variable = model.Name{"handler"}}}})
 expected: print.model.term
   model.Term{
@@ -1352,7 +1352,7 @@ expected: print.model.term
               cases = [
                 model.CaseAlternative{name = model.Name{"ok"}, handler = model.Term{literal = model.Literal{string = "bar"}}},
                 model.CaseAlternative{name = model.Name{"err"}, handler = model.Term{literal = model.Literal{string = "baz"}}}]}},
-          typeScheme = none⟨model.TypeScheme⟩}],
+          typeScheme = none⟨TypeScheme⟩}],
       body = model.Term{variable = model.Name{"handler"}}}}
 ```
 
@@ -1501,7 +1501,7 @@ actual: print.model.term
                   model.Binding{
                     name = model.Name{"x"},
                     term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}},
-                    typeScheme = none⟨model.TypeScheme⟩}],
+                    typeScheme = none⟨TypeScheme⟩}],
                 body = model.Term{
                   list = [
                     model.Term{variable = model.Name{"x"}},
@@ -1779,7 +1779,7 @@ actual: print.model.term
                               literal = model.Literal{
                                 integer = model.IntegerValue{
                                   int32 = 5:int32}}}}}}},
-                    typeScheme = none⟨model.TypeScheme⟩}],
+                    typeScheme = none⟨TypeScheme⟩}],
                 body = model.Term{
                   literal = model.Literal{
                     integer = model.IntegerValue{
@@ -1833,7 +1833,7 @@ actual: print.model.term
                   name = model.Name{"xs"},
                   term = model.Term{
                     list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]},
-                  typeScheme = none⟨model.TypeScheme⟩}],
+                  typeScheme = none⟨TypeScheme⟩}],
               body = model.Term{
                 list = [
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},

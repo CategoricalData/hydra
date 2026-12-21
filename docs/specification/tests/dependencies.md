@@ -1518,11 +1518,11 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
       model.Name{"A"} = model.TypeScheme{
         variables = []⟨model.Name⟩,
         body = model.Type{variable = model.Name{"B"}},
-        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩},
+        constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩},
       model.Name{"B"} = model.TypeScheme{
         variables = []⟨model.Name⟩,
         body = model.Type{variable = model.Name{"A"}},
-        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}
+        constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}
     model.Type{variable = model.Name{"A"}})
 expected: "error"
 ```
@@ -1538,7 +1538,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
       model.Name{"A"} = model.TypeScheme{
         variables = []⟨model.Name⟩,
         body = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
-        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}
+        constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}
     model.Type{list = model.Type{variable = model.Name{"A"}}})
 expected: print.model.type model.Type{list = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
 ```
@@ -1693,11 +1693,11 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨optional model.TypeScheme�
       model.Name{"A"} = model.TypeScheme{
         variables = []⟨model.Name⟩,
         body = model.Type{variable = model.Name{"B"}},
-        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩},
+        constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩},
       model.Name{"B"} = model.TypeScheme{
         variables = []⟨model.Name⟩,
         body = model.Type{variable = model.Name{"A"}},
-        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}})
+        constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}})
 expected: "error"
 ```
 
@@ -1713,7 +1713,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨optional model.TypeScheme�
       model.Name{"A"} = model.TypeScheme{
         variables = []⟨model.Name⟩,
         body = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
-        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}})
+        constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}})
 expected: "ok"
 ```
 
@@ -1756,11 +1756,11 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨map model.Name model.Type�
         model.Name{"A"} = model.TypeScheme{
           variables = []⟨model.Name⟩,
           body = model.Type{variable = model.Name{"B"}},
-          constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩},
+          constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩},
         model.Name{"B"} = model.TypeScheme{
           variables = []⟨model.Name⟩,
           body = model.Type{variable = model.Name{"A"}},
-          constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}
+          constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}
       []⟨model.Binding⟩)
     model.Type{variable = model.Name{"A"}})
 expected: "error"

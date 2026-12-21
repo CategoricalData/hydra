@@ -27,12 +27,12 @@ import hydra.core.testing as testing
 ##### true
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf testGraph.testContext testGraph.testGraph model.Term{literal = model.Literal{boolean = true}})
 expected: print.model.type model.Type{literal = model.LiteralType{`boolean`}}
@@ -41,12 +41,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{`boolean`}}
 ##### false
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf testGraph.testContext testGraph.testGraph model.Term{literal = model.Literal{boolean = false}})
 expected: print.model.type model.Type{literal = model.LiteralType{`boolean`}}
@@ -57,12 +57,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{`boolean`}}
 ##### simple string
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf testGraph.testContext testGraph.testGraph model.Term{literal = model.Literal{string = "hello"}})
 expected: print.model.type model.Type{literal = model.LiteralType{`string`}}
@@ -71,12 +71,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{`string`}}
 ##### empty string
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf testGraph.testContext testGraph.testGraph model.Term{literal = model.Literal{string = ""}})
 expected: print.model.type model.Type{literal = model.LiteralType{`string`}}
@@ -85,12 +85,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{`string`}}
 ##### unicode string
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf testGraph.testContext testGraph.testGraph model.Term{literal = model.Literal{string = "café"}})
 expected: print.model.type model.Type{literal = model.LiteralType{`string`}}
@@ -101,12 +101,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{`string`}}
 ##### bigint
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -118,12 +118,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### int8
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -135,12 +135,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### int16
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -152,12 +152,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### int32
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -169,12 +169,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### int64
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -186,12 +186,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### uint8
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -203,12 +203,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### uint16
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -220,12 +220,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### uint32
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -237,12 +237,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### uint64
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -256,12 +256,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### float32
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -273,12 +273,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{float = model.
 ##### float64
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -292,12 +292,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{float = model.
 ##### binary
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -311,12 +311,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{`binary`}}
 ##### literals in tuple
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -355,12 +355,12 @@ expected: print.model.type
 ##### literals in list
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -380,12 +380,12 @@ expected: print.model.type model.Type{list = model.Type{literal = model.LiteralT
 ##### int variable
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -410,12 +410,12 @@ expected: print.model.type
 ##### variable in let binding
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -426,7 +426,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.type model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
 ```
@@ -434,12 +434,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### multiple variables
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -450,11 +450,11 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{string = "hello"}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"y"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           pair = (model.Term{variable = model.Name{"x"}}, model.Term{variable = model.Name{"y"}})⟨model.Term⟩⟨model.Term⟩}}})
 expected: print.model.type
@@ -472,12 +472,12 @@ expected: print.model.type
 ##### lambda parameter
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -514,12 +514,12 @@ expected: print.model.type
 ##### let binding scope
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -530,14 +530,14 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           let = model.Let{
             bindings = [
               model.Binding{
                 name = model.Name{"y"},
                 term = model.Term{literal = model.Literal{string = "hello"}},
-                typeScheme = none⟨model.TypeScheme⟩}],
+                typeScheme = none⟨TypeScheme⟩}],
             body = model.Term{variable = model.Name{"x"}}}}}})
 expected: print.model.type model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
 ```
@@ -545,12 +545,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### variable shadowing
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -561,7 +561,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
@@ -582,12 +582,12 @@ expected: print.model.type
 ##### nested scoping
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -598,11 +598,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
         domain = none⟨model.Type⟩,
         body = model.Term{
           let = model.Let{
-            bindings = [
-              model.Binding{
-                name = model.Name{"y"},
-                term = model.Term{variable = model.Name{"x"}},
-                typeScheme = none⟨model.TypeScheme⟩}],
+            bindings = [model.Binding{name = model.Name{"y"}, term = model.Term{variable = model.Name{"x"}}, typeScheme = none⟨TypeScheme⟩}],
             body = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"z"},
@@ -644,12 +640,12 @@ expected: print.model.type
 ##### polymorphic function
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -664,7 +660,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                 parameter = model.Name{"x"},
                 domain = none⟨model.Type⟩,
                 body = model.Term{variable = model.Name{"x"}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{variable = model.Name{"id"}}}})
 expected: print.model.type
   model.Type{
@@ -681,12 +677,12 @@ expected: print.model.type
 ##### polymorphic application
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -701,7 +697,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                 parameter = model.Name{"x"},
                 domain = none⟨model.Type⟩,
                 body = model.Term{variable = model.Name{"x"}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           pair = (
               model.Term{
@@ -725,12 +721,12 @@ expected: print.model.type
 ##### higher order polymorphic
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -754,7 +750,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                           variable = model.Name{"f"}},
                         argument = model.Term{
                           variable = model.Name{"x"}}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{variable = model.Name{"apply"}}}})
 expected: print.model.type
   model.Type{
@@ -784,12 +780,12 @@ expected: print.model.type
 ##### variable in record
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -817,12 +813,12 @@ expected: print.model.type
 ##### variable in list
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -849,12 +845,12 @@ expected: print.model.type
 ##### variable in map
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -896,12 +892,12 @@ expected: print.model.type
 ##### variable in optional
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -929,12 +925,12 @@ expected: print.model.type
 ##### simple recursion
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -960,7 +956,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       literal = model.Literal{
                         integer = model.IntegerValue{
                           int32 = 1:int32}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.type
   model.Type{
@@ -978,12 +974,12 @@ expected: print.model.type
 ##### mutual recursion
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1003,7 +999,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       variable = model.Name{"g"}},
                     argument = model.Term{
                       variable = model.Name{"x"}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"g"},
             term = model.Term{
@@ -1022,7 +1018,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       literal = model.Literal{
                         integer = model.IntegerValue{
                           int32 = 1:int32}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.type
   model.Type{
@@ -1044,12 +1040,12 @@ expected: print.model.type
 ##### identity function
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1074,12 +1070,12 @@ expected: print.model.type
 ##### constant function
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1111,12 +1107,12 @@ expected: print.model.type
 ##### two parameters
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1153,12 +1149,12 @@ expected: print.model.type
 ##### three parameters
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1206,12 +1202,12 @@ expected: print.model.type
 ##### parameter reuse
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1261,12 +1257,12 @@ expected: print.model.type
 ##### lambda with primitive
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1303,12 +1299,12 @@ expected: print.model.type
 ##### lambda with application
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1353,12 +1349,12 @@ expected: print.model.type
 ##### lambda with construction
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1401,12 +1397,12 @@ expected: print.model.type
 ##### lambda returning lambda
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1454,12 +1450,12 @@ expected: print.model.type
 ##### lambda with let binding
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1470,11 +1466,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
         domain = none⟨model.Type⟩,
         body = model.Term{
           let = model.Let{
-            bindings = [
-              model.Binding{
-                name = model.Name{"y"},
-                term = model.Term{variable = model.Name{"x"}},
-                typeScheme = none⟨model.TypeScheme⟩}],
+            bindings = [model.Binding{name = model.Name{"y"}, term = model.Term{variable = model.Name{"x"}}, typeScheme = none⟨TypeScheme⟩}],
             body = model.Term{variable = model.Name{"y"}}}}}})
 expected: print.model.type
   model.Type{
@@ -1491,12 +1483,12 @@ expected: print.model.type
 ##### lambda with inner lambda
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1515,7 +1507,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                     parameter = model.Name{"x"},
                     domain = none⟨model.Type⟩,
                     body = model.Term{variable = model.Name{"x"}}}},
-                typeScheme = none⟨model.TypeScheme⟩}],
+                typeScheme = none⟨TypeScheme⟩}],
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -1539,12 +1531,12 @@ expected: print.model.type
 ##### lambda in tuple
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1578,12 +1570,12 @@ expected: print.model.type
 ##### lambda in list
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1639,12 +1631,12 @@ expected: print.model.type
 ##### lambda in record
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1674,12 +1666,12 @@ expected: print.model.type
 ##### function composition
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1743,12 +1735,12 @@ expected: print.model.type
 ##### function application
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1793,12 +1785,12 @@ expected: print.model.type
 ##### curried function
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1857,12 +1849,12 @@ expected: print.model.type
 ##### identity application
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1885,12 +1877,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### primitive application
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1915,12 +1907,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### string concatenation
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1943,12 +1935,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{`string`}}
 ##### partially applied add
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1976,12 +1968,12 @@ expected: print.model.type
 ##### partially applied string cat
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2003,12 +1995,12 @@ expected: print.model.type
 ##### apply function to function
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2032,7 +2024,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                           variable = model.Name{"f"}},
                         argument = model.Term{
                           variable = model.Name{"x"}}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"double"},
             term = model.Term{
@@ -2051,7 +2043,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       literal = model.Literal{
                         integer = model.IntegerValue{
                           int32 = 2:int32}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -2070,12 +2062,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### function composition
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2107,7 +2099,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                                   variable = model.Name{"g"}},
                                 argument = model.Term{
                                   variable = model.Name{"x"}}}}}}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"add1"},
             term = model.Term{
@@ -2126,7 +2118,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       literal = model.Literal{
                         integer = model.IntegerValue{
                           int32 = 1:int32}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"mul2"},
             term = model.Term{
@@ -2145,7 +2137,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       literal = model.Literal{
                         integer = model.IntegerValue{
                           int32 = 2:int32}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -2170,12 +2162,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### polymorphic identity
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2190,7 +2182,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                 parameter = model.Name{"x"},
                 domain = none⟨model.Type⟩,
                 body = model.Term{variable = model.Name{"x"}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           pair = (
               model.Term{
@@ -2214,12 +2206,12 @@ expected: print.model.type
 ##### polymorphic const
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2239,7 +2231,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                     domain = none⟨model.Type⟩,
                     body = model.Term{
                       variable = model.Name{"x"}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -2259,12 +2251,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{`string`}}
 ##### polymorphic flip
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2296,7 +2288,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                                   variable = model.Name{"y"}}}},
                             argument = model.Term{
                               variable = model.Name{"x"}}}}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -2321,12 +2313,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{`string`}}
 ##### application in tuple
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2367,12 +2359,12 @@ expected: print.model.type
 ##### application in record
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2418,12 +2410,12 @@ expected: print.model.type model.Type{variable = testTypes.testTypePersonName}
 ##### application in let binding
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2447,7 +2439,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                   literal = model.Literal{
                     integer = model.IntegerValue{
                       int32 = 7:int32}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{variable = model.Name{"result"}}}})
 expected: print.model.type model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
 ```
@@ -2455,12 +2447,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### nested applications
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2507,12 +2499,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### application with record argument
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2534,7 +2526,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                         fieldName = model.Name{"firstName"}}},
                     argument = model.Term{
                       variable = model.Name{"person"}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -2554,12 +2546,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{`string`}}
 ##### application with list argument
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2579,7 +2571,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       variable = model.Name{"hydra.core.lib.lists.head"}},
                     argument = model.Term{
                       variable = model.Name{"xs"}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -2596,12 +2588,12 @@ expected: print.model.type model.Type{optional = model.Type{literal = model.Lite
 ##### single binding
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2612,7 +2604,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.type model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
 ```
@@ -2620,12 +2612,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### multiple bindings
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2636,11 +2628,11 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"y"},
             term = model.Term{literal = model.Literal{string = "hello"}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           pair = (model.Term{variable = model.Name{"x"}}, model.Term{variable = model.Name{"y"}})⟨model.Term⟩⟨model.Term⟩}}})
 expected: print.model.type
@@ -2655,12 +2647,12 @@ expected: print.model.type
 ##### lambda parameter shadowing let binding
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2671,7 +2663,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
@@ -2692,12 +2684,12 @@ expected: print.model.type
 ##### nested lambda shadowing
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2708,11 +2700,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
         domain = none⟨model.Type⟩,
         body = model.Term{
           let = model.Let{
-            bindings = [
-              model.Binding{
-                name = model.Name{"y"},
-                term = model.Term{variable = model.Name{"x"}},
-                typeScheme = none⟨model.TypeScheme⟩}],
+            bindings = [model.Binding{name = model.Name{"y"}, term = model.Term{variable = model.Name{"x"}}, typeScheme = none⟨TypeScheme⟩}],
             body = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
@@ -2745,12 +2733,12 @@ expected: print.model.type
 ##### multiple levels of let shadowing
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2761,21 +2749,21 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           let = model.Let{
             bindings = [
               model.Binding{
                 name = model.Name{"x"},
                 term = model.Term{literal = model.Literal{string = "second"}},
-                typeScheme = none⟨model.TypeScheme⟩}],
+                typeScheme = none⟨TypeScheme⟩}],
             body = model.Term{
               let = model.Let{
                 bindings = [
                   model.Binding{
                     name = model.Name{"x"},
                     term = model.Term{literal = model.Literal{boolean = true}},
-                    typeScheme = none⟨model.TypeScheme⟩}],
+                    typeScheme = none⟨TypeScheme⟩}],
                 body = model.Term{
                   variable = model.Name{"x"}}}}}}}})
 expected: print.model.type model.Type{literal = model.LiteralType{`boolean`}}
@@ -2784,12 +2772,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{`boolean`}}
 ##### let shadowing with lambda and reference to outer binding
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2800,22 +2788,18 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"y"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 20:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
             domain = none⟨model.Type⟩,
             body = model.Term{
               let = model.Let{
-                bindings = [
-                  model.Binding{
-                    name = model.Name{"z"},
-                    term = model.Term{variable = model.Name{"y"}},
-                    typeScheme = none⟨model.TypeScheme⟩}],
+                bindings = [model.Binding{name = model.Name{"z"}, term = model.Term{variable = model.Name{"y"}}, typeScheme = none⟨TypeScheme⟩}],
                 body = model.Term{
                   pair = (model.Term{variable = model.Name{"x"}}, model.Term{variable = model.Name{"z"}})⟨model.Term⟩⟨model.Term⟩}}}}}}})
 expected: print.model.type
@@ -2841,12 +2825,12 @@ expected: print.model.type
 ##### simple arithmetic recursion
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2870,7 +2854,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                           variable = model.Name{"n"}}}},
                     argument = model.Term{
                       variable = model.Name{"n"}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -2887,12 +2871,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### mutually recursive data
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2910,7 +2894,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                     name = model.Name{"head"},
                     term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}},
                   model.Field{name = model.Name{"tail"}, term = model.Term{optional = given model.Term{variable = model.Name{"listB"}}}}]}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"listB"},
             term = model.Term{
@@ -2921,7 +2905,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                     name = model.Name{"head"},
                     term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}},
                   model.Field{name = model.Name{"tail"}, term = model.Term{optional = none⟨model.Term⟩}}]}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{variable = model.Name{"listA"}}}})
 expected: print.model.type
   model.Type{
@@ -2936,12 +2920,12 @@ expected: print.model.type
 ##### (monomorphic) mutually recursive functions
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2961,7 +2945,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       variable = model.Name{"g"}},
                     argument = model.Term{
                       variable = model.Name{"x"}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"g"},
             term = model.Term{
@@ -2980,7 +2964,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       literal = model.Literal{
                         integer = model.IntegerValue{
                           int32 = 1:int32}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -2997,12 +2981,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### monomorphic nesting
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3013,7 +2997,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           let = model.Let{
             bindings = [
@@ -3031,7 +3015,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       literal = model.Literal{
                         integer = model.IntegerValue{
                           int32 = 2:int32}}}}},
-                typeScheme = none⟨model.TypeScheme⟩}],
+                typeScheme = none⟨TypeScheme⟩}],
             body = model.Term{
               let = model.Let{
                 bindings = [
@@ -3049,7 +3033,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                           literal = model.Literal{
                             integer = model.IntegerValue{
                               int32 = 3:int32}}}}},
-                    typeScheme = none⟨model.TypeScheme⟩}],
+                    typeScheme = none⟨TypeScheme⟩}],
                 body = model.Term{
                   variable = model.Name{"z"}}}}}}}})
 expected: print.model.type model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
@@ -3058,12 +3042,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### polymorphic nesting
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3078,7 +3062,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                 parameter = model.Name{"x"},
                 domain = none⟨model.Type⟩,
                 body = model.Term{variable = model.Name{"x"}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           let = model.Let{
             bindings = [
@@ -3098,7 +3082,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                               variable = model.Name{"f"}},
                             argument = model.Term{
                               variable = model.Name{"x"}}}}}}}},
-                typeScheme = none⟨model.TypeScheme⟩}],
+                typeScheme = none⟨TypeScheme⟩}],
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -3116,12 +3100,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{`string`}}
 ##### variable capture avoidance
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3132,18 +3116,14 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
             domain = none⟨model.Type⟩,
             body = model.Term{
               let = model.Let{
-                bindings = [
-                  model.Binding{
-                    name = model.Name{"y"},
-                    term = model.Term{variable = model.Name{"x"}},
-                    typeScheme = none⟨model.TypeScheme⟩}],
+                bindings = [model.Binding{name = model.Name{"y"}, term = model.Term{variable = model.Name{"x"}}, typeScheme = none⟨TypeScheme⟩}],
                 body = model.Term{
                   variable = model.Name{"y"}}}}}}}})
 expected: print.model.type
@@ -3161,12 +3141,12 @@ expected: print.model.type
 ##### simple let in lambda
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3177,11 +3157,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
         domain = none⟨model.Type⟩,
         body = model.Term{
           let = model.Let{
-            bindings = [
-              model.Binding{
-                name = model.Name{"y"},
-                term = model.Term{variable = model.Name{"z"}},
-                typeScheme = none⟨model.TypeScheme⟩}],
+            bindings = [model.Binding{name = model.Name{"y"}, term = model.Term{variable = model.Name{"z"}}, typeScheme = none⟨TypeScheme⟩}],
             body = model.Term{variable = model.Name{"y"}}}}}})
 expected: print.model.type
   model.Type{
@@ -3200,12 +3176,12 @@ expected: print.model.type
 ##### let in record
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3222,11 +3198,11 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                   model.Binding{
                     name = model.Name{"first"},
                     term = model.Term{literal = model.Literal{string = "John"}},
-                    typeScheme = none⟨model.TypeScheme⟩},
+                    typeScheme = none⟨TypeScheme⟩},
                   model.Binding{
                     name = model.Name{"middle"},
                     term = model.Term{literal = model.Literal{string = "Q"}},
-                    typeScheme = none⟨model.TypeScheme⟩}],
+                    typeScheme = none⟨TypeScheme⟩}],
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -3247,12 +3223,12 @@ expected: print.model.type model.Type{variable = testTypes.testTypePersonName}
 ##### let in function application
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3263,11 +3239,11 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"y"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -3284,12 +3260,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### polymorphic let binding
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3304,7 +3280,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                 parameter = model.Name{"x"},
                 domain = none⟨model.Type⟩,
                 body = model.Term{variable = model.Name{"x"}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           pair = (
               model.Term{
@@ -3328,12 +3304,12 @@ expected: print.model.type
 ##### composition
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3365,7 +3341,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                                   variable = model.Name{"g"}},
                                 argument = model.Term{
                                   variable = model.Name{"x"}}}}}}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"add1"},
             term = model.Term{
@@ -3384,7 +3360,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       literal = model.Literal{
                         integer = model.IntegerValue{
                           int32 = 1:int32}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"double"},
             term = model.Term{
@@ -3403,7 +3379,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       literal = model.Literal{
                         integer = model.IntegerValue{
                           int32 = 2:int32}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -3430,12 +3406,12 @@ expected: print.model.type model.Type{literal = model.LiteralType{integer = mode
 ##### empty map
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3459,12 +3435,12 @@ expected: print.model.type
 ##### empty set
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3482,12 +3458,12 @@ expected: print.model.type
 ##### lists maybeHead
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3510,12 +3486,12 @@ expected: print.model.type
 ##### math neg
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3536,12 +3512,12 @@ expected: print.model.type
 ##### logic not
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3559,12 +3535,12 @@ expected: print.model.type
 ##### math add
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3589,12 +3565,12 @@ expected: print.model.type
 ##### lists cons
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3621,12 +3597,12 @@ expected: print.model.type
 ##### maps insert
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3668,12 +3644,12 @@ expected: print.model.type
 ##### logic ifElse
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3703,12 +3679,12 @@ expected: print.model.type
 ##### lists foldl
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3751,12 +3727,12 @@ expected: print.model.type
 ##### monomorphic math
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3778,12 +3754,12 @@ expected: print.model.type
 ##### polymorphic identity
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3804,12 +3780,12 @@ expected: print.model.type
 ##### polymorphic map
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3845,12 +3821,12 @@ expected: print.model.type
 ##### lists map function
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3892,12 +3868,12 @@ expected: print.model.type
 ##### lists filter
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3929,12 +3905,12 @@ expected: print.model.type
 ##### optionals cases
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -3973,12 +3949,12 @@ expected: print.model.type
 ##### primitive composition
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -4004,7 +3980,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       literal = model.Literal{
                         integer = model.IntegerValue{
                           int32 = 2:int32}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩},
+            typeScheme = none⟨TypeScheme⟩},
           model.Binding{
             name = model.Name{"increment"},
             term = model.Term{
@@ -4023,7 +3999,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeSc
                       literal = model.Literal{
                         integer = model.IntegerValue{
                           int32 = 1:int32}}}}}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -4051,12 +4027,12 @@ expected: print.model.type model.Type{list = model.Type{literal = model.LiteralT
 ##### nested higher-order
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
   (λe:hydra.core.errors.Error. "<<inference error>>")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.type
+  (λresult:((model.Term, TypeScheme), hydra.core.typing.InferenceContext). print.model.type
       (scoping.typeSchemeToFType
-        (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.second⟨model.Term⟩⟨TypeScheme⟩
+          (pairs.first⟨(model.Term, TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext

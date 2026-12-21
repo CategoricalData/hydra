@@ -505,7 +505,7 @@ actual: print.model.term
             typeScheme = given model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{literal = model.LiteralType{`string`}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           literal = model.Literal{
             integer = model.IntegerValue{
@@ -520,7 +520,7 @@ expected: print.model.term
           typeScheme = given model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{literal = model.LiteralType{`string`}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         literal = model.Literal{
           integer = model.IntegerValue{
@@ -541,7 +541,7 @@ actual: print.model.term
             typeScheme = given model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{literal = model.LiteralType{`string`}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           literal = model.Literal{
             integer = model.IntegerValue{
@@ -556,7 +556,7 @@ expected: print.model.term
           typeScheme = given model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{literal = model.LiteralType{`string`}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         literal = model.Literal{
           integer = model.IntegerValue{
@@ -577,7 +577,7 @@ actual: print.model.term
             typeScheme = given model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{variable = model.Name{"a"}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           literal = model.Literal{
             integer = model.IntegerValue{
@@ -592,7 +592,7 @@ expected: print.model.term
           typeScheme = given model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = model.Name{"a"}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         literal = model.Literal{
           integer = model.IntegerValue{
@@ -613,7 +613,7 @@ actual: print.model.term
             typeScheme = given model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{literal = model.LiteralType{`string`}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
@@ -639,7 +639,7 @@ expected: print.model.term
           typeScheme = given model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{literal = model.LiteralType{`string`}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         lambda = model.Lambda{
           parameter = model.Name{"x"},
@@ -671,7 +671,7 @@ actual: print.model.term
             typeScheme = given model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{variable = model.Name{"a"}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
@@ -697,7 +697,7 @@ expected: print.model.term
           typeScheme = given model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = model.Name{"a"}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         lambda = model.Lambda{
           parameter = model.Name{"x"},
@@ -738,7 +738,7 @@ actual: print.model.term
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -766,7 +766,7 @@ expected: print.model.term
                     variable = model.Name{"t0"}},
                   codomain = model.Type{
                     variable = model.Name{"t0"}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -809,7 +809,7 @@ actual: print.model.term
                           variable = model.Name{"b"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -851,7 +851,7 @@ expected: print.model.term
                         variable = model.Name{"t1"}},
                       codomain = model.Type{
                         variable = model.Name{"t0"}}}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -890,7 +890,7 @@ actual: print.model.term
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
@@ -925,7 +925,7 @@ expected: print.model.term
                     variable = model.Name{"t0"}},
                   codomain = model.Type{
                     variable = model.Name{"t0"}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         lambda = model.Lambda{
           parameter = model.Name{"x"},
@@ -966,7 +966,7 @@ actual: print.model.term
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           let = model.Let{
             bindings = [
@@ -985,7 +985,7 @@ actual: print.model.term
                           variable = model.Name{"b"}},
                         codomain = model.Type{
                           variable = model.Name{"b"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -1017,7 +1017,7 @@ expected: print.model.term
                     variable = model.Name{"t0"}},
                   codomain = model.Type{
                     variable = model.Name{"t0"}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -1036,7 +1036,7 @@ expected: print.model.term
                         variable = model.Name{"t0"}},
                       codomain = model.Type{
                         variable = model.Name{"t0"}}}},
-                  constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                  constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
           body = model.Term{
             application = model.Application{
               function = model.Term{
@@ -1074,7 +1074,7 @@ actual: print.model.term
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           let = model.Let{
             bindings = [
@@ -1093,7 +1093,7 @@ actual: print.model.term
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -1121,7 +1121,7 @@ expected: print.model.term
                     variable = model.Name{"t0"}},
                   codomain = model.Type{
                     variable = model.Name{"t0"}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -1140,7 +1140,7 @@ expected: print.model.term
                         variable = model.Name{"t0"}},
                       codomain = model.Type{
                         variable = model.Name{"t0"}}}},
-                  constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                  constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
           body = model.Term{
             application = model.Application{
               function = model.Term{
@@ -1179,7 +1179,7 @@ actual: print.model.term
                               variable = model.Name{"a"}},
                             codomain = model.Type{
                               variable = model.Name{"a"}}}},
-                        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                        constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
                 body = model.Term{
                   lambda = model.Lambda{
                     parameter = model.Name{"y"},
@@ -1199,7 +1199,7 @@ actual: print.model.term
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1232,7 +1232,7 @@ expected: print.model.term
                             variable = model.Name{"t1"}},
                           codomain = model.Type{
                             variable = model.Name{"t1"}}}},
-                      constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                      constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"y"},
@@ -1252,7 +1252,7 @@ expected: print.model.term
                     variable = model.Name{"t0"}},
                   codomain = model.Type{
                     variable = model.Name{"t0"}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -1291,7 +1291,7 @@ actual: print.model.term
                               variable = model.Name{"b"}},
                             codomain = model.Type{
                               variable = model.Name{"b"}}}},
-                        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                        constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
                 body = model.Term{
                   lambda = model.Lambda{
                     parameter = model.Name{"y"},
@@ -1311,7 +1311,7 @@ actual: print.model.term
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1344,7 +1344,7 @@ expected: print.model.term
                             variable = model.Name{"t1"}},
                           codomain = model.Type{
                             variable = model.Name{"t1"}}}},
-                      constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                      constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"y"},
@@ -1364,7 +1364,7 @@ expected: print.model.term
                     variable = model.Name{"t0"}},
                   codomain = model.Type{
                     variable = model.Name{"t0"}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -1417,7 +1417,7 @@ actual: print.model.term
                                           variable = model.Name{"c"}},
                                         second = model.Type{
                                           variable = model.Name{"b"}}}}}},
-                                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
                         body = model.Term{
                           application = model.Application{
                             function = model.Term{
@@ -1440,7 +1440,7 @@ actual: print.model.term
                               variable = model.Name{"a"}},
                             second = model.Type{
                               variable = model.Name{"b"}}}}}}}},
-                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1492,7 +1492,7 @@ expected: print.model.term
                                         variable = model.Name{"t2"}},
                                       second = model.Type{
                                         variable = model.Name{"t1"}}}}}},
-                              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
                       body = model.Term{
                         application = model.Application{
                           function = model.Term{
@@ -1515,7 +1515,7 @@ expected: print.model.term
                             variable = model.Name{"t0"}},
                           second = model.Type{
                             variable = model.Name{"t1"}}}}}}}},
-              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{

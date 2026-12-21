@@ -195,7 +195,7 @@ actual: optionals.match⟨error.model.InvalidTermError⟩⟨string⟩
                                   variable = n})
                               map{
                                 model.Name{"k"} = model.Term{variable = model.Name{"a"}}}}}},
-                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
             body = model.Term{variable = model.Name{"a"}}}})))
   "valid"
   (λe:error.model.InvalidTermError. print.error.model.invalidTermError e)
@@ -242,7 +242,7 @@ actual: optionals.match⟨error.model.InvalidTermError⟩⟨string⟩
                                       variable = n})
                                   map{
                                     model.Name{"k"} = model.Term{variable = model.Name{"y"}}}}}},
-                        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
+                        constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
                 body = model.Term{variable = model.Name{"a"}}}}}})))
   "valid"
   (λe:error.model.InvalidTermError. print.error.model.invalidTermError e)

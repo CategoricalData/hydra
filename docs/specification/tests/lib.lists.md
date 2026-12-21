@@ -170,7 +170,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
         argument = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
-            domain = none⟨model.Type⟩,
+            domain = none⟨Type⟩,
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -213,7 +213,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
         argument = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
-            domain = none⟨model.Type⟩,
+            domain = none⟨Type⟩,
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -254,7 +254,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
         argument = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
-            domain = none⟨model.Type⟩,
+            domain = none⟨Type⟩,
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -298,7 +298,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
         argument = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
-            domain = none⟨model.Type⟩,
+            domain = none⟨Type⟩,
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -335,7 +335,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                 argument = model.Term{
                   lambda = model.Lambda{
                     parameter = model.Name{"x"},
-                    domain = none⟨model.Type⟩,
+                    domain = none⟨Type⟩,
                     body = model.Term{
                       list = [
                         model.Term{variable = model.Name{"x"}},
@@ -354,7 +354,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"y"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   list = [
                     model.Term{variable = model.Name{"y"}},
@@ -404,13 +404,13 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                 argument = model.Term{
                   lambda = model.Lambda{
                     parameter = model.Name{"_"},
-                    domain = none⟨model.Type⟩,
+                    domain = none⟨Type⟩,
                     body = model.Term{
                       list = []⟨model.Term⟩}}}}},
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"y"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   list = [model.Term{variable = model.Name{"y"}}]}}}}},
         argument = model.Term{
@@ -1103,7 +1103,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1152,7 +1152,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1194,7 +1194,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1241,7 +1241,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1515,7 +1515,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1564,7 +1564,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1611,7 +1611,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1655,7 +1655,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1697,7 +1697,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1741,7 +1741,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1784,7 +1784,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1826,7 +1826,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1868,7 +1868,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1908,11 +1908,11 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                 argument = model.Term{
                   lambda = model.Lambda{
                     parameter = model.Name{"acc"},
-                    domain = none⟨model.Type⟩,
+                    domain = none⟨Type⟩,
                     body = model.Term{
                       lambda = model.Lambda{
                         parameter = model.Name{"x"},
-                        domain = none⟨model.Type⟩,
+                        domain = none⟨Type⟩,
                         body = model.Term{
                           list = [
                             model.Term{
@@ -1971,11 +1971,11 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                 argument = model.Term{
                   lambda = model.Lambda{
                     parameter = model.Name{"acc"},
-                    domain = none⟨model.Type⟩,
+                    domain = none⟨Type⟩,
                     body = model.Term{
                       lambda = model.Lambda{
                         parameter = model.Name{"x"},
-                        domain = none⟨model.Type⟩,
+                        domain = none⟨Type⟩,
                         body = model.Term{
                           list = [
                             model.Term{
@@ -3164,7 +3164,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -3257,7 +3257,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -3332,7 +3332,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -3406,7 +3406,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -3486,7 +3486,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -3562,7 +3562,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -3636,7 +3636,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -3729,7 +3729,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -3804,7 +3804,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -4737,7 +4737,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -4794,7 +4794,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -4847,7 +4847,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -4897,7 +4897,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -4947,7 +4947,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -5680,7 +5680,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -5735,7 +5735,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -5785,7 +5785,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -5835,7 +5835,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{

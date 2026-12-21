@@ -48,13 +48,13 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.lib.lists](lib.lists.md) | 193 | 180 |
 | [hydra.core.test.lib.literals](lib.literals.md) | 205 | 205 |
 | [hydra.core.test.lib.logic](lib.logic.md) | 16 | 16 |
-| [hydra.core.test.lib.maps](lib.maps.md) | 61 | 61 |
+| [hydra.core.test.lib.maps](lib.maps.md) | 63 | 63 |
 | [hydra.core.test.lib.math](lib.math.md) | 729 | 729 |
 | [hydra.core.test.lib.optionals](lib.optionals.md) | 29 | 29 |
-| [hydra.core.test.lib.ordering](lib.ordering.md) | 108 | 96 |
+| [hydra.core.test.lib.ordering](lib.ordering.md) | 112 | 100 |
 | [hydra.core.test.lib.pairs](lib.pairs.md) | 11 | 11 |
 | [hydra.core.test.lib.regex](lib.regex.md) | 91 | 91 |
-| [hydra.core.test.lib.sets](lib.sets.md) | 37 | 37 |
+| [hydra.core.test.lib.sets](lib.sets.md) | 40 | 40 |
 | [hydra.core.test.lib.strings](lib.strings.md) | 100 | 100 |
 | [hydra.core.test.lib.system](lib.system.md) | 18 | 16 |
 | [hydra.core.test.lib.text](lib.text.md) | 7 | 7 |
@@ -67,7 +67,7 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.strip](strip.md) | 14 | 0 |
 | [hydra.core.test.substitution](substitution.md) | 47 | 0 |
 | [hydra.core.test.subterms](subterms.md) | 65 | 0 |
-| [hydra.core.test.syntax](syntax.md) | 356 | 0 |
+| [hydra.core.test.syntax](syntax.md) | 365 | 0 |
 | [hydra.core.test.testSuite](testSuite.md) | 0 | 0 |
 | [hydra.core.test.unification](unification.md) | 98 | 0 |
 | [hydra.core.test.validate.all](validate.all.md) | 0 | 0 |

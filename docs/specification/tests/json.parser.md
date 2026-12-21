@@ -37,9 +37,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "null")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -55,9 +53,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{null},
@@ -84,9 +80,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "true")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -102,9 +96,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{boolean = true},
@@ -131,9 +123,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "false")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -149,9 +139,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{boolean = false},
@@ -178,9 +166,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "0")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -196,9 +182,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{number = 0},
@@ -225,9 +209,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "42")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -243,9 +225,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{number = 42},
@@ -272,9 +252,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "-17")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -290,9 +268,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{number = -17},
@@ -319,9 +295,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "1000000")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -337,9 +311,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{number = 1000000},
@@ -366,9 +338,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "3.14")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -384,9 +354,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{number = 3.14},
@@ -413,9 +381,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "-2.5")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -431,9 +397,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{number = -2.5},
@@ -460,9 +424,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "1e3")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -478,9 +440,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{number = 1000},
@@ -507,9 +467,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "1.5e2")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -525,9 +483,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{number = 150},
@@ -554,9 +510,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "1e-2")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -572,9 +526,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{number = 0.01},
@@ -603,9 +555,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "1e-20")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -621,9 +571,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{number = 1.0e-20},
@@ -650,9 +598,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "1e20")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -668,9 +614,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{number = 100000000000000000000},
@@ -699,9 +643,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -717,9 +659,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = ""},
@@ -746,9 +686,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"hello\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -764,9 +702,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = "hello"},
@@ -793,9 +729,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"hello world\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -811,9 +745,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = "hello world"},
@@ -840,9 +772,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"say \\\"hi\\\"\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -858,9 +788,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = "say \"hi\""},
@@ -887,9 +815,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"path\\\\to\\\\file\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -905,9 +831,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = "path\\to\\file"},
@@ -934,9 +858,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"line1\\nline2\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -952,9 +874,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = "line1\nline2"},
@@ -981,9 +901,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"line1\\rline2\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -999,9 +917,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = "line1\rline2"},
@@ -1028,9 +944,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"col1\\tcol2\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1046,9 +960,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = "col1\tcol2"},
@@ -1075,9 +987,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"a\\/b\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1093,9 +1003,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = "a/b"},
@@ -1122,9 +1030,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"\\u0041A\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1140,9 +1046,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = "AA"},
@@ -1169,9 +1073,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"\\u00e9\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1187,9 +1089,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = "é"},
@@ -1216,9 +1116,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"\\u00E9\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1234,9 +1132,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = "é"},
@@ -1263,9 +1159,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"\\u0000\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1281,9 +1175,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = "\u0000"},
@@ -1310,9 +1202,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"\\ud83c\\udf89\"")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1328,9 +1218,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{string = "🎉"},
@@ -1357,9 +1245,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"\\ud83c\"")
 expected: "failure(parse error)"
 ```
@@ -1381,9 +1267,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"\\udf89\"")
 expected: "failure(parse error)"
 ```
@@ -1405,9 +1289,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "\"\\u12\"")
 expected: "failure(parse error)"
 ```
@@ -1431,9 +1313,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "[]")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1449,9 +1329,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{array = []⟨model.Value⟩},
@@ -1478,9 +1356,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "[1]")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1496,9 +1372,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{array = [model.Value{number = 1}]},
@@ -1525,9 +1399,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "[1, 2, 3]")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1543,9 +1415,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{
@@ -1573,9 +1443,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "[\"a\", \"b\"]")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1591,9 +1459,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{
@@ -1621,9 +1487,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "[1, \"two\", true, null]")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1639,9 +1503,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{
@@ -1671,9 +1533,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "{}")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1689,9 +1549,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{object = []⟨(string, model.Value)⟩},
@@ -1718,9 +1576,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "{\"name\": \"Alice\"}")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1736,9 +1592,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{
@@ -1766,9 +1620,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "{\"a\": 1, \"b\": 2}")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1784,9 +1636,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{
@@ -1814,9 +1664,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "{\"active\": true, \"count\": 42, \"name\": \"test\"}")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1832,9 +1680,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{
@@ -1867,9 +1713,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "[[1, 2], [3, 4]]")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1885,9 +1729,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{
@@ -1917,9 +1759,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "{\"items\": [1, 2]}")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1935,9 +1775,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{
@@ -1965,9 +1803,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "[{\"id\": 1}, {\"id\": 2}]")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -1983,9 +1819,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{
@@ -2015,9 +1849,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "{\"user\": {\"name\": \"Bob\"}}")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -2033,9 +1865,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{
@@ -2065,9 +1895,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "null  ")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -2083,9 +1911,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{null},
@@ -2112,9 +1938,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "[ 1 , 2 , 3 ]")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -2130,9 +1954,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{
@@ -2160,9 +1982,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "{ \"a\" : 1 }")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -2178,9 +1998,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{
@@ -2208,9 +2026,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩ parser.jsonValue "[\n  1,\n  2\n]")
 expected: cases(parsing.ParseResult){
   success = λps:parsing.ParseSuccess model.Value. strings.concat2
@@ -2226,9 +2042,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{
@@ -2258,9 +2072,7 @@ actual: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   (parsers.runParser⟨model.Value⟩
     parser.jsonValue
     (writer.printJson
@@ -2280,9 +2092,7 @@ expected: cases(parsing.ParseResult){
                   (parsing.ParseSuccess/remainder⟨model.Value⟩
                     ps)))
               ")"))),
-  failure = λpe:parsing.ParseError. strings.concat2
-        "failure("
-        (strings.concat2 "parse error" ")")}⟨model.Value⟩
+  failure = λpe:ParseError. strings.concat2 "failure(" (strings.concat2 "parse error" ")")}⟨model.Value⟩
   parsing.ParseResult{
     success = parsing.ParseSuccess{
         value = model.Value{

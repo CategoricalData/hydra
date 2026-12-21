@@ -127,7 +127,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             argument = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{

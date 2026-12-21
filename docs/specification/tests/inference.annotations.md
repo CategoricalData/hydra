@@ -46,7 +46,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #2
@@ -72,7 +72,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{literal = model.LiteralType{`string`}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #3
@@ -106,7 +106,7 @@ expected: print.model.typeScheme
       function = model.FunctionType{
         domain = model.Type{variable = model.Name{"t0"}},
         codomain = model.Type{variable = model.Name{"t0"}}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 #### Map-term annotation (conventional form)
@@ -134,7 +134,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #2
@@ -162,7 +162,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 #### Nested annotations
@@ -195,7 +195,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ##### #2
@@ -225,7 +225,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
-    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
 ```
 
 ### Errors in the body propagate

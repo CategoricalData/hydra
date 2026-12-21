@@ -1696,7 +1696,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
           model.Binding{
             name = model.Name{"foo"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 137:int32}}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{
           literal = model.Literal{
             integer = model.IntegerValue{
@@ -1708,7 +1708,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"foo"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 137:int32}}},
-          typeScheme = none⟨model.TypeScheme⟩}],
+          typeScheme = none⟨TypeScheme⟩}],
       body = model.Term{
         literal = model.Literal{
           integer = model.IntegerValue{
@@ -1730,7 +1730,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
           model.Binding{
             name = model.Name{"foo"},
             term = model.Term{variable = model.Name{"hydra.core.lib.strings.splitOn"}},
-            typeScheme = none⟨model.TypeScheme⟩}],
+            typeScheme = none⟨TypeScheme⟩}],
         body = model.Term{variable = model.Name{"foo"}}}})
 expected: print.model.term
   model.Term{
@@ -1739,7 +1739,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"foo"},
           term = model.Term{variable = model.Name{"hydra.core.lib.strings.splitOn"}},
-          typeScheme = none⟨model.TypeScheme⟩}],
+          typeScheme = none⟨TypeScheme⟩}],
       body = model.Term{variable = model.Name{"foo"}}}}
 ```
 

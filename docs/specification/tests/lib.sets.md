@@ -98,6 +98,47 @@ actual: (λxs:list int32. print.model.list⟨int32⟩ (λn:int32. literals.print
 expected: (λxs:list int32. print.model.list⟨int32⟩ (λn:int32. literals.printInt32 n) xs) [1:int32, 2:int32, 3:int32]
 ```
 
+##### astral after BMP (code point)
+
+**Provisions**: `model.Name{"hydra.core.lib.sets.toList.ordersAscending"}`
+
+```
+actual: (λxs:list string. print.model.list⟨string⟩ (λs:string. literals.printString s) xs)
+  (sets.toList⟨string⟩ set{"～", "😀"})
+expected: (λxs:list string. print.model.list⟨string⟩ (λs:string. literals.printString s) xs) ["～", "😀"]
+```
+
+##### U+10000 after U+E000 (code point)
+
+**Provisions**: `model.Name{"hydra.core.lib.sets.toList.ordersAscending"}`
+
+```
+actual: (λxs:list string. print.model.list⟨string⟩ (λs:string. literals.printString s) xs)
+  (sets.toList⟨string⟩ set{"", "𐀀"})
+expected: (λxs:list string. print.model.list⟨string⟩ (λs:string. literals.printString s) xs) ["", "𐀀"]
+```
+
+##### pairs compare structurally
+
+**Provisions**: `model.Name{"hydra.core.lib.sets.toList.ordersAscending"}`
+
+```
+actual: (λxs:list (int32, string). print.model.list⟨(int32, string)⟩
+    (λp:(int32, string). print.model.pair⟨int32⟩⟨string⟩
+        (λn:int32. literals.printInt32 n)
+        (λs:string. literals.printString s)
+        p)
+    xs)
+  (sets.toList⟨(int32, string)⟩ set{(2:int32, "b")⟨int32⟩⟨string⟩, (10:int32, "a")⟨int32⟩⟨string⟩})
+expected: (λxs:list (int32, string). print.model.list⟨(int32, string)⟩
+    (λp:(int32, string). print.model.pair⟨int32⟩⟨string⟩
+        (λn:int32. literals.printInt32 n)
+        (λs:string. literals.printString s)
+        p)
+    xs)
+  [(2:int32, "b")⟨int32⟩⟨string⟩, (10:int32, "a")⟨int32⟩⟨string⟩]
+```
+
 #### emptySetYieldsEmptyList
 
 ##### empty set

@@ -104,7 +104,7 @@ expected: "\\x y -> x + y"
 #### empty list
 
 ```
-actual: serialization.printExpr (serialization.parenthesize (serialization.bracketList serialization.inlineStyle []⟨ast.Expr⟩))
+actual: serialization.printExpr (serialization.parenthesize (serialization.bracketList serialization.inlineStyle []⟨Expr⟩))
 expected: "[]"
 ```
 

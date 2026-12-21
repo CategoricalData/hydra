@@ -75,13 +75,13 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
     model.Term{
       lambda = model.Lambda{
         parameter = model.Name{"x"},
-        domain = none⟨model.Type⟩,
+        domain = none⟨Type⟩,
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
     lambda = model.Lambda{
       parameter = model.Name{"x"},
-      domain = none⟨model.Type⟩,
+      domain = none⟨Type⟩,
       body = model.Term{
         literal = model.Literal{
           float = model.FloatValue{
@@ -98,7 +98,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
     model.Term{
       lambda = model.Lambda{
         parameter = model.Name{"x"},
-        domain = none⟨model.Type⟩,
+        domain = none⟨Type⟩,
         body = model.Term{
           literal = model.Literal{
             float = model.FloatValue{
@@ -107,7 +107,7 @@ expected: print.model.term
   model.Term{
     lambda = model.Lambda{
       parameter = model.Name{"x"},
-      domain = none⟨model.Type⟩,
+      domain = none⟨Type⟩,
       body = model.Term{
         literal = model.Literal{
           float = model.FloatValue{
@@ -136,13 +136,13 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
     model.Term{
       lambda = model.Lambda{
         parameter = model.Name{"y"},
-        domain = none⟨model.Type⟩,
+        domain = none⟨Type⟩,
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
     lambda = model.Lambda{
       parameter = model.Name{"y"},
-      domain = none⟨model.Type⟩,
+      domain = none⟨Type⟩,
       body = model.Term{
         literal = model.Literal{
           float = model.FloatValue{
@@ -160,13 +160,13 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
     model.Term{
       lambda = model.Lambda{
         parameter = model.Name{"x"},
-        domain = none⟨model.Type⟩,
+        domain = none⟨Type⟩,
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
     lambda = model.Lambda{
       parameter = model.Name{"x"},
-      domain = none⟨model.Type⟩,
+      domain = none⟨Type⟩,
       body = model.Term{
         literal = model.Literal{
           float = model.FloatValue{
@@ -443,7 +443,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             function = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"y"},
-                domain = none⟨model.Type⟩,
+                domain = none⟨Type⟩,
                 body = model.Term{
                   variable = model.Name{"y"}}}},
             argument = model.Term{
@@ -483,7 +483,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
         function = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"y"},
-            domain = none⟨model.Type⟩,
+            domain = none⟨Type⟩,
             body = model.Term{
               variable = model.Name{"y"}}}},
         argument = model.Term{variable = model.Name{"x"}}}})
@@ -499,7 +499,7 @@ expected: print.model.term
               function = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"y"},
-                  domain = none⟨model.Type⟩,
+                  domain = none⟨Type⟩,
                   body = model.Term{
                     literal = model.Literal{
                       float = model.FloatValue{
@@ -557,7 +557,7 @@ expected: print.model.term
                   function = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"_x"},
-                      domain = none⟨model.Type⟩,
+                      domain = none⟨Type⟩,
                       body = model.Term{
                         application = model.Application{
                           function = model.Term{

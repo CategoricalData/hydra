@@ -486,8 +486,8 @@ expected: print.paths.subtypeStep paths.SubtypeStep{wrapBody}
 ```
 actual: optionals.withDefault⟨string⟩
   "<<no type-side position>>"
-  (optionals.map⟨paths.SubtypePath⟩⟨string⟩
-    (λsp:paths.SubtypePath. print.paths.subtypePath sp)
+  (optionals.map⟨SubtypePath⟩⟨string⟩
+    (λsp:SubtypePath. print.paths.subtypePath sp)
     (validate.paths.eraseSubtermPath paths.SubtermPath{[paths.SubtermStep{listElement = 0:int32}]}))
 expected: "listElement"
 ```
@@ -497,8 +497,8 @@ expected: "listElement"
 ```
 actual: optionals.withDefault⟨string⟩
   "<<no type-side position>>"
-  (optionals.map⟨paths.SubtypePath⟩⟨string⟩
-    (λsp:paths.SubtypePath. print.paths.subtypePath sp)
+  (optionals.map⟨SubtypePath⟩⟨string⟩
+    (λsp:SubtypePath. print.paths.subtypePath sp)
     (validate.paths.eraseSubtermPath paths.SubtermPath{[paths.SubtermStep{setElement = 0:int32}]}))
 expected: "setElement"
 ```
@@ -508,8 +508,8 @@ expected: "setElement"
 ```
 actual: optionals.withDefault⟨string⟩
   "<<no type-side position>>"
-  (optionals.map⟨paths.SubtypePath⟩⟨string⟩
-    (λsp:paths.SubtypePath. print.paths.subtypePath sp)
+  (optionals.map⟨SubtypePath⟩⟨string⟩
+    (λsp:SubtypePath. print.paths.subtypePath sp)
     (validate.paths.eraseSubtermPath paths.SubtermPath{[paths.SubtermStep{optionalGiven}]}))
 expected: "optionalElement"
 ```
@@ -519,8 +519,8 @@ expected: "optionalElement"
 ```
 actual: optionals.withDefault⟨string⟩
   "<<no type-side position>>"
-  (optionals.map⟨paths.SubtypePath⟩⟨string⟩
-    (λsp:paths.SubtypePath. print.paths.subtypePath sp)
+  (optionals.map⟨SubtypePath⟩⟨string⟩
+    (λsp:SubtypePath. print.paths.subtypePath sp)
     (validate.paths.eraseSubtermPath paths.SubtermPath{[paths.SubtermStep{injectField = model.Name{"left"}}]}))
 expected: "unionField:left"
 ```
@@ -530,8 +530,8 @@ expected: "unionField:left"
 ```
 actual: optionals.withDefault⟨string⟩
   "<<no type-side position>>"
-  (optionals.map⟨paths.SubtypePath⟩⟨string⟩
-    (λsp:paths.SubtypePath. print.paths.subtypePath sp)
+  (optionals.map⟨SubtypePath⟩⟨string⟩
+    (λsp:SubtypePath. print.paths.subtypePath sp)
     (validate.paths.eraseSubtermPath paths.SubtermPath{[paths.SubtermStep{recordField = model.Name{"age"}}]}))
 expected: "recordField:age"
 ```
@@ -541,8 +541,8 @@ expected: "recordField:age"
 ```
 actual: optionals.withDefault⟨string⟩
   "<<no type-side position>>"
-  (optionals.map⟨paths.SubtypePath⟩⟨string⟩
-    (λsp:paths.SubtypePath. print.paths.subtypePath sp)
+  (optionals.map⟨SubtypePath⟩⟨string⟩
+    (λsp:SubtypePath. print.paths.subtypePath sp)
     (validate.paths.eraseSubtermPath
       paths.SubtermPath{[paths.SubtermStep{mapEntry = 2:int32}, paths.SubtermStep{pairFirst}]}))
 expected: "mapKeys"
@@ -553,8 +553,8 @@ expected: "mapKeys"
 ```
 actual: optionals.withDefault⟨string⟩
   "<<no type-side position>>"
-  (optionals.map⟨paths.SubtypePath⟩⟨string⟩
-    (λsp:paths.SubtypePath. print.paths.subtypePath sp)
+  (optionals.map⟨SubtypePath⟩⟨string⟩
+    (λsp:SubtypePath. print.paths.subtypePath sp)
     (validate.paths.eraseSubtermPath
       paths.SubtermPath{[paths.SubtermStep{mapEntry = 2:int32}, paths.SubtermStep{pairSecond}]}))
 expected: "mapValues"
@@ -565,8 +565,8 @@ expected: "mapValues"
 ```
 actual: optionals.withDefault⟨string⟩
   "<<no type-side position>>"
-  (optionals.map⟨paths.SubtypePath⟩⟨string⟩
-    (λsp:paths.SubtypePath. print.paths.subtypePath sp)
+  (optionals.map⟨SubtypePath⟩⟨string⟩
+    (λsp:SubtypePath. print.paths.subtypePath sp)
     (validate.paths.eraseSubtermPath
       paths.SubtermPath{[paths.SubtermStep{listElement = 0:int32}, paths.SubtermStep{recordField = model.Name{"x"}}]}))
 expected: "listElement/recordField:x"
@@ -577,8 +577,8 @@ expected: "listElement/recordField:x"
 ```
 actual: optionals.withDefault⟨string⟩
   "<<no type-side position>>"
-  (optionals.map⟨paths.SubtypePath⟩⟨string⟩
-    (λsp:paths.SubtypePath. print.paths.subtypePath sp)
+  (optionals.map⟨SubtypePath⟩⟨string⟩
+    (λsp:SubtypePath. print.paths.subtypePath sp)
     (validate.paths.eraseSubtermPath paths.SubtermPath{[paths.SubtermStep{lambdaBody}]}))
 expected: "<<no type-side position>>"
 ```
@@ -588,8 +588,8 @@ expected: "<<no type-side position>>"
 ```
 actual: optionals.withDefault⟨string⟩
   "<<no type-side position>>"
-  (optionals.map⟨paths.SubtypePath⟩⟨string⟩
-    (λsp:paths.SubtypePath. print.paths.subtypePath sp)
+  (optionals.map⟨SubtypePath⟩⟨string⟩
+    (λsp:SubtypePath. print.paths.subtypePath sp)
     (validate.paths.eraseSubtermPath paths.SubtermPath{[paths.SubtermStep{applicationFunction}]}))
 expected: "<<no type-side position>>"
 ```
@@ -599,8 +599,8 @@ expected: "<<no type-side position>>"
 ```
 actual: optionals.withDefault⟨string⟩
   "<<no type-side position>>"
-  (optionals.map⟨paths.SubtypePath⟩⟨string⟩
-    (λsp:paths.SubtypePath. print.paths.subtypePath sp)
+  (optionals.map⟨SubtypePath⟩⟨string⟩
+    (λsp:SubtypePath. print.paths.subtypePath sp)
     (validate.paths.eraseSubtermPath paths.SubtermPath{[paths.SubtermStep{mapEntry = 0:int32}]}))
 expected: "<<no type-side position>>"
 ```
@@ -617,10 +617,10 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
     graph.Graph{
       boundTerms = maps.fromList⟨model.Name⟩⟨model.Term⟩ []⟨(model.Name, model.Term)⟩,
       boundTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
-      classConstraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩,
+      classConstraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩,
       lambdaVariables = sets.empty⟨model.Name⟩,
       metadata = maps.empty⟨model.Name⟩⟨model.Term⟩,
-      primitives = maps.empty⟨model.Name⟩⟨graph.Primitive⟩,
+      primitives = maps.empty⟨model.Name⟩⟨Primitive⟩,
       schemaTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
       typeVariables = sets.empty⟨model.Name⟩}
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -649,10 +649,10 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
     graph.Graph{
       boundTerms = maps.fromList⟨model.Name⟩⟨model.Term⟩ []⟨(model.Name, model.Term)⟩,
       boundTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
-      classConstraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩,
+      classConstraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩,
       lambdaVariables = sets.empty⟨model.Name⟩,
       metadata = maps.empty⟨model.Name⟩⟨model.Term⟩,
-      primitives = maps.empty⟨model.Name⟩⟨graph.Primitive⟩,
+      primitives = maps.empty⟨model.Name⟩⟨Primitive⟩,
       schemaTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
       typeVariables = sets.empty⟨model.Name⟩}
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -678,10 +678,10 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
     graph.Graph{
       boundTerms = maps.fromList⟨model.Name⟩⟨model.Term⟩ []⟨(model.Name, model.Term)⟩,
       boundTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
-      classConstraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩,
+      classConstraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩,
       lambdaVariables = sets.empty⟨model.Name⟩,
       metadata = maps.empty⟨model.Name⟩⟨model.Term⟩,
-      primitives = maps.empty⟨model.Name⟩⟨graph.Primitive⟩,
+      primitives = maps.empty⟨model.Name⟩⟨Primitive⟩,
       schemaTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
       typeVariables = sets.empty⟨model.Name⟩}
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -710,10 +710,10 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
     graph.Graph{
       boundTerms = maps.fromList⟨model.Name⟩⟨model.Term⟩ []⟨(model.Name, model.Term)⟩,
       boundTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
-      classConstraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩,
+      classConstraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩,
       lambdaVariables = sets.empty⟨model.Name⟩,
       metadata = maps.empty⟨model.Name⟩⟨model.Term⟩,
-      primitives = maps.empty⟨model.Name⟩⟨graph.Primitive⟩,
+      primitives = maps.empty⟨model.Name⟩⟨Primitive⟩,
       schemaTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
       typeVariables = sets.empty⟨model.Name⟩}
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -752,10 +752,10 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
     graph.Graph{
       boundTerms = maps.fromList⟨model.Name⟩⟨model.Term⟩ []⟨(model.Name, model.Term)⟩,
       boundTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
-      classConstraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩,
+      classConstraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩,
       lambdaVariables = sets.empty⟨model.Name⟩,
       metadata = maps.empty⟨model.Name⟩⟨model.Term⟩,
-      primitives = maps.empty⟨model.Name⟩⟨graph.Primitive⟩,
+      primitives = maps.empty⟨model.Name⟩⟨Primitive⟩,
       schemaTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
       typeVariables = sets.empty⟨model.Name⟩}
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -798,10 +798,10 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
     graph.Graph{
       boundTerms = maps.fromList⟨model.Name⟩⟨model.Term⟩ []⟨(model.Name, model.Term)⟩,
       boundTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
-      classConstraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩,
+      classConstraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩,
       lambdaVariables = sets.empty⟨model.Name⟩,
       metadata = maps.empty⟨model.Name⟩⟨model.Term⟩,
-      primitives = maps.empty⟨model.Name⟩⟨graph.Primitive⟩,
+      primitives = maps.empty⟨model.Name⟩⟨Primitive⟩,
       schemaTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
       typeVariables = sets.empty⟨model.Name⟩}
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -846,10 +846,10 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
     graph.Graph{
       boundTerms = maps.fromList⟨model.Name⟩⟨model.Term⟩ []⟨(model.Name, model.Term)⟩,
       boundTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
-      classConstraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩,
+      classConstraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩,
       lambdaVariables = sets.empty⟨model.Name⟩,
       metadata = maps.empty⟨model.Name⟩⟨model.Term⟩,
-      primitives = maps.empty⟨model.Name⟩⟨graph.Primitive⟩,
+      primitives = maps.empty⟨model.Name⟩⟨Primitive⟩,
       schemaTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
       typeVariables = sets.empty⟨model.Name⟩}
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -893,10 +893,10 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
     graph.Graph{
       boundTerms = maps.fromList⟨model.Name⟩⟨model.Term⟩ []⟨(model.Name, model.Term)⟩,
       boundTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
-      classConstraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩,
+      classConstraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩,
       lambdaVariables = sets.empty⟨model.Name⟩,
       metadata = maps.empty⟨model.Name⟩⟨model.Term⟩,
-      primitives = maps.empty⟨model.Name⟩⟨graph.Primitive⟩,
+      primitives = maps.empty⟨model.Name⟩⟨Primitive⟩,
       schemaTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
       typeVariables = sets.empty⟨model.Name⟩}
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -923,10 +923,10 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Type⟩⟨string⟩
     graph.Graph{
       boundTerms = maps.fromList⟨model.Name⟩⟨model.Term⟩ []⟨(model.Name, model.Term)⟩,
       boundTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
-      classConstraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩,
+      classConstraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩,
       lambdaVariables = sets.empty⟨model.Name⟩,
       metadata = maps.empty⟨model.Name⟩⟨model.Term⟩,
-      primitives = maps.empty⟨model.Name⟩⟨graph.Primitive⟩,
+      primitives = maps.empty⟨model.Name⟩⟨Primitive⟩,
       schemaTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩ []⟨(model.Name, model.TypeScheme)⟩,
       typeVariables = sets.empty⟨model.Name⟩}
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -957,9 +957,9 @@ expected: print.model.type
 #### plain record, optional given
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨TermGraph⟩⟨string⟩
   (λe:hydra.core.errors.Error. errors.error e)
-  (λ_:paths.TermGraph. "ok")
+  (λ_:TermGraph. "ok")
   (subterms.graphToTermGraph
     graph.Graph{
       boundTerms = maps.fromList⟨model.Name⟩⟨model.Term⟩
@@ -987,11 +987,11 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
               model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{variable = model.Name{"example.Span"}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
-      classConstraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
+      classConstraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩,
       lambdaVariables = sets.empty⟨model.Name⟩,
       metadata = maps.empty⟨model.Name⟩⟨model.Term⟩,
-      primitives = maps.empty⟨model.Name⟩⟨graph.Primitive⟩,
+      primitives = maps.empty⟨model.Name⟩⟨Primitive⟩,
       schemaTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
           [
             (
@@ -1014,7 +1014,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                               literal = model.LiteralType{
                                 float = model.FloatType{
                                   `float64`}}}}}]}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.TimeUnit"},
               model.TypeScheme{
@@ -1023,7 +1023,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                   union = [
                     model.FieldType{name = model.Name{"millisecond"}, type = model.Type{`unit`}},
                     model.FieldType{name = model.Name{"second"}, type = model.Type{`unit`}}]},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.Duration"},
               model.TypeScheme{
@@ -1035,13 +1035,13 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                         variable = model.Name{"example.Measurement"}},
                       argument = model.Type{
                         variable = model.Name{"example.TimeUnit"}}}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.Offset"},
               model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{wrap = model.Type{variable = model.Name{"example.Duration"}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.Span"},
               model.TypeScheme{
@@ -1058,7 +1058,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                           literal = model.LiteralType{
                             float = model.FloatType{
                               `float64`}}}}}]},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
       typeVariables = sets.empty⟨model.Name⟩})
 expected: "ok"
 ```
@@ -1066,9 +1066,9 @@ expected: "ok"
 #### plain record, optional none
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨TermGraph⟩⟨string⟩
   (λe:hydra.core.errors.Error. errors.error e)
-  (λ_:paths.TermGraph. "ok")
+  (λ_:TermGraph. "ok")
   (subterms.graphToTermGraph
     graph.Graph{
       boundTerms = maps.fromList⟨model.Name⟩⟨model.Term⟩
@@ -1099,11 +1099,11 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
               model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{variable = model.Name{"example.Span"}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
-      classConstraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
+      classConstraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩,
       lambdaVariables = sets.empty⟨model.Name⟩,
       metadata = maps.empty⟨model.Name⟩⟨model.Term⟩,
-      primitives = maps.empty⟨model.Name⟩⟨graph.Primitive⟩,
+      primitives = maps.empty⟨model.Name⟩⟨Primitive⟩,
       schemaTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
           [
             (
@@ -1126,7 +1126,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                               literal = model.LiteralType{
                                 float = model.FloatType{
                                   `float64`}}}}}]}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.TimeUnit"},
               model.TypeScheme{
@@ -1135,7 +1135,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                   union = [
                     model.FieldType{name = model.Name{"millisecond"}, type = model.Type{`unit`}},
                     model.FieldType{name = model.Name{"second"}, type = model.Type{`unit`}}]},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.Duration"},
               model.TypeScheme{
@@ -1147,13 +1147,13 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                         variable = model.Name{"example.Measurement"}},
                       argument = model.Type{
                         variable = model.Name{"example.TimeUnit"}}}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.Offset"},
               model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{wrap = model.Type{variable = model.Name{"example.Duration"}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.Span"},
               model.TypeScheme{
@@ -1170,7 +1170,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                           literal = model.LiteralType{
                             float = model.FloatType{
                               `float64`}}}}}]},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
       typeVariables = sets.empty⟨model.Name⟩})
 expected: "ok"
 ```
@@ -1178,9 +1178,9 @@ expected: "ok"
 #### parametric record, optional given
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨TermGraph⟩⟨string⟩
   (λe:hydra.core.errors.Error. errors.error e)
-  (λ_:paths.TermGraph. "ok")
+  (λ_:TermGraph. "ok")
   (subterms.graphToTermGraph
     graph.Graph{
       boundTerms = maps.fromList⟨model.Name⟩⟨model.Term⟩
@@ -1226,11 +1226,11 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
               model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{variable = model.Name{"example.Offset"}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
-      classConstraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
+      classConstraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩,
       lambdaVariables = sets.empty⟨model.Name⟩,
       metadata = maps.empty⟨model.Name⟩⟨model.Term⟩,
-      primitives = maps.empty⟨model.Name⟩⟨graph.Primitive⟩,
+      primitives = maps.empty⟨model.Name⟩⟨Primitive⟩,
       schemaTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
           [
             (
@@ -1253,7 +1253,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                               literal = model.LiteralType{
                                 float = model.FloatType{
                                   `float64`}}}}}]}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.TimeUnit"},
               model.TypeScheme{
@@ -1262,7 +1262,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                   union = [
                     model.FieldType{name = model.Name{"millisecond"}, type = model.Type{`unit`}},
                     model.FieldType{name = model.Name{"second"}, type = model.Type{`unit`}}]},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.Duration"},
               model.TypeScheme{
@@ -1274,13 +1274,13 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                         variable = model.Name{"example.Measurement"}},
                       argument = model.Type{
                         variable = model.Name{"example.TimeUnit"}}}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.Offset"},
               model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{wrap = model.Type{variable = model.Name{"example.Duration"}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.Span"},
               model.TypeScheme{
@@ -1297,7 +1297,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                           literal = model.LiteralType{
                             float = model.FloatType{
                               `float64`}}}}}]},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
       typeVariables = sets.empty⟨model.Name⟩})
 expected: "ok"
 ```
@@ -1305,9 +1305,9 @@ expected: "ok"
 #### parametric record, optional none
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨string⟩
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨TermGraph⟩⟨string⟩
   (λe:hydra.core.errors.Error. errors.error e)
-  (λ_:paths.TermGraph. "ok")
+  (λ_:TermGraph. "ok")
   (subterms.graphToTermGraph
     graph.Graph{
       boundTerms = maps.fromList⟨model.Name⟩⟨model.Term⟩
@@ -1356,11 +1356,11 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
               model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{variable = model.Name{"example.Offset"}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
-      classConstraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
+      classConstraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩,
       lambdaVariables = sets.empty⟨model.Name⟩,
       metadata = maps.empty⟨model.Name⟩⟨model.Term⟩,
-      primitives = maps.empty⟨model.Name⟩⟨graph.Primitive⟩,
+      primitives = maps.empty⟨model.Name⟩⟨Primitive⟩,
       schemaTypes = maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
           [
             (
@@ -1383,7 +1383,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                               literal = model.LiteralType{
                                 float = model.FloatType{
                                   `float64`}}}}}]}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.TimeUnit"},
               model.TypeScheme{
@@ -1392,7 +1392,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                   union = [
                     model.FieldType{name = model.Name{"millisecond"}, type = model.Type{`unit`}},
                     model.FieldType{name = model.Name{"second"}, type = model.Type{`unit`}}]},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.Duration"},
               model.TypeScheme{
@@ -1404,13 +1404,13 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                         variable = model.Name{"example.Measurement"}},
                       argument = model.Type{
                         variable = model.Name{"example.TimeUnit"}}}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.Offset"},
               model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{wrap = model.Type{variable = model.Name{"example.Duration"}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
             (
               model.Name{"example.Span"},
               model.TypeScheme{
@@ -1427,7 +1427,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨paths.TermGraph⟩⟨strin
                           literal = model.LiteralType{
                             float = model.FloatType{
                               `float64`}}}}}]},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩],
       typeVariables = sets.empty⟨model.Name⟩})
 expected: "ok"
 ```

@@ -1504,7 +1504,7 @@ expected: print.model.term
 ```
 actual: print.model.termSignature
   typing.TermSignature{
-    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩}],
+    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"p"},
@@ -1540,7 +1540,7 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
   (core.parseTermSignature
     (print.model.termSignature
       typing.TermSignature{
-        typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩}],
+        typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩}],
         parameters = [
           typing.Parameter{
             name = given model.Name{"p"},
@@ -1566,7 +1566,7 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
           annotations = none⟨map model.Name model.Term⟩}}))
 expected: print.model.termSignature
   typing.TermSignature{
-    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩}],
+    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"p"},
@@ -1598,8 +1598,8 @@ expected: print.model.termSignature
 actual: print.model.termSignature
   typing.TermSignature{
     typeParameters = [
-      typing.TypeParameter{name = model.Name{"k"}, constraints = []⟨model.TypeClassConstraint⟩},
-      typing.TypeParameter{name = model.Name{"v"}, constraints = []⟨model.TypeClassConstraint⟩}],
+      typing.TypeParameter{name = model.Name{"k"}, constraints = []⟨TypeClassConstraint⟩},
+      typing.TypeParameter{name = model.Name{"v"}, constraints = []⟨TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"def"},
@@ -1645,8 +1645,8 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
     (print.model.termSignature
       typing.TermSignature{
         typeParameters = [
-          typing.TypeParameter{name = model.Name{"k"}, constraints = []⟨model.TypeClassConstraint⟩},
-          typing.TypeParameter{name = model.Name{"v"}, constraints = []⟨model.TypeClassConstraint⟩}],
+          typing.TypeParameter{name = model.Name{"k"}, constraints = []⟨TypeClassConstraint⟩},
+          typing.TypeParameter{name = model.Name{"v"}, constraints = []⟨TypeClassConstraint⟩}],
         parameters = [
           typing.Parameter{
             name = given model.Name{"def"},
@@ -1682,8 +1682,8 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
 expected: print.model.termSignature
   typing.TermSignature{
     typeParameters = [
-      typing.TypeParameter{name = model.Name{"k"}, constraints = []⟨model.TypeClassConstraint⟩},
-      typing.TypeParameter{name = model.Name{"v"}, constraints = []⟨model.TypeClassConstraint⟩}],
+      typing.TypeParameter{name = model.Name{"k"}, constraints = []⟨TypeClassConstraint⟩},
+      typing.TypeParameter{name = model.Name{"v"}, constraints = []⟨TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"def"},
@@ -1724,8 +1724,8 @@ expected: print.model.termSignature
 actual: print.model.termSignature
   typing.TermSignature{
     typeParameters = [
-      typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩},
-      typing.TypeParameter{name = model.Name{"y"}, constraints = []⟨model.TypeClassConstraint⟩}],
+      typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩},
+      typing.TypeParameter{name = model.Name{"y"}, constraints = []⟨TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"m"},
@@ -1765,8 +1765,8 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
     (print.model.termSignature
       typing.TermSignature{
         typeParameters = [
-          typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩},
-          typing.TypeParameter{name = model.Name{"y"}, constraints = []⟨model.TypeClassConstraint⟩}],
+          typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩},
+          typing.TypeParameter{name = model.Name{"y"}, constraints = []⟨TypeClassConstraint⟩}],
         parameters = [
           typing.Parameter{
             name = given model.Name{"m"},
@@ -1796,8 +1796,8 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
 expected: print.model.termSignature
   typing.TermSignature{
     typeParameters = [
-      typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩},
-      typing.TypeParameter{name = model.Name{"y"}, constraints = []⟨model.TypeClassConstraint⟩}],
+      typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩},
+      typing.TypeParameter{name = model.Name{"y"}, constraints = []⟨TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"m"},
@@ -1831,7 +1831,7 @@ expected: print.model.termSignature
 ```
 actual: print.model.termSignature
   typing.TermSignature{
-    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩}],
+    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"p"},
@@ -1861,7 +1861,7 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
   (core.parseTermSignature
     (print.model.termSignature
       typing.TermSignature{
-        typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩}],
+        typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩}],
         parameters = [
           typing.Parameter{
             name = given model.Name{"p"},
@@ -1881,7 +1881,7 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
           annotations = none⟨map model.Name model.Term⟩}}))
 expected: print.model.termSignature
   typing.TermSignature{
-    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩}],
+    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"p"},
@@ -2027,10 +2027,8 @@ actual: print.packaging.moduleDefinition
     name = packaging.ModuleName{"hydra.example.app"},
     metadata = none⟨packaging.EntityMetadata⟩,
     dependencies = [
-      packaging.ModuleDependency{
-        module = packaging.ModuleName{"hydra.core.error.file"},
-        package = none⟨packaging.PackageName⟩},
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨packaging.PackageName⟩}],
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.error.file"}, package = none⟨PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨PackageName⟩}],
     definitions = [
       packaging.Definition{
         type = packaging.TypeDefinition{
@@ -2044,7 +2042,7 @@ actual: print.packaging.moduleDefinition
                   variable = model.Name{"hydra.core.file.FilePath"}},
                 second = model.Type{
                   variable = model.Name{"hydra.core.error.file.FileError"}}}},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
 expected: "# hydra-syntax: 2\nmodule hydra.example.app\n\nimport hydra.core.error.file as error.file\nimport hydra.core.file as file\n\ntype Thing = (file.FilePath, error.file.FileError)"
 ```
 
@@ -2056,8 +2054,8 @@ actual: print.packaging.moduleDefinition
     name = packaging.ModuleName{"hydra.app"},
     metadata = none⟨packaging.EntityMetadata⟩,
     dependencies = [
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨packaging.PackageName⟩}],
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
     definitions = [
       packaging.Definition{
         type = packaging.TypeDefinition{
@@ -2067,7 +2065,7 @@ actual: print.packaging.moduleDefinition
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.a.Foo"}},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
       packaging.Definition{
         type = packaging.TypeDefinition{
           name = model.Name{"hydra.app.T2"},
@@ -2080,7 +2078,7 @@ actual: print.packaging.moduleDefinition
                   variable = model.Name{"hydra.a.Foo"}},
                 second = model.Type{
                   variable = model.Name{"hydra.b.Foo"}}}},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
 expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.a as a\nimport hydra.b as b\n\ntype T1 = a.Foo\n\ntype T2 = (a.Foo, b.Foo)"
 ```
 
@@ -2092,9 +2090,9 @@ actual: print.packaging.moduleDefinition
     name = packaging.ModuleName{"hydra.app"},
     metadata = none⟨packaging.EntityMetadata⟩,
     dependencies = [
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.aa"}, package = none⟨packaging.PackageName⟩},
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.bb"}, package = none⟨packaging.PackageName⟩},
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.cc"}, package = none⟨packaging.PackageName⟩}],
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.aa"}, package = none⟨PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.bb"}, package = none⟨PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.cc"}, package = none⟨PackageName⟩}],
     definitions = [
       packaging.Definition{
         type = packaging.TypeDefinition{
@@ -2108,7 +2106,7 @@ actual: print.packaging.moduleDefinition
                   variable = model.Name{"hydra.aa.X"}},
                 second = model.Type{
                   variable = model.Name{"hydra.bb.X"}}}},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
       packaging.Definition{
         type = packaging.TypeDefinition{
           name = model.Name{"hydra.app.D2"},
@@ -2121,7 +2119,7 @@ actual: print.packaging.moduleDefinition
                   variable = model.Name{"hydra.bb.Y"}},
                 second = model.Type{
                   variable = model.Name{"hydra.cc.Y"}}}},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
       packaging.Definition{
         type = packaging.TypeDefinition{
           name = model.Name{"hydra.app.D3"},
@@ -2130,7 +2128,7 @@ actual: print.packaging.moduleDefinition
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.aa.X"}},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
 expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.aa as aa\nimport hydra.bb as bb\nimport hydra.cc as cc\n\ntype D1 = (aa.X, bb.X)\n\ntype D2 = (bb.Y, cc.Y)\n\ntype D3 = aa.X"
 ```
 
@@ -2160,10 +2158,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
         name = packaging.ModuleName{"hydra.example.app"},
         metadata = none⟨packaging.EntityMetadata⟩,
         dependencies = [
-          packaging.ModuleDependency{
-            module = packaging.ModuleName{"hydra.core.error.file"},
-            package = none⟨packaging.PackageName⟩},
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨packaging.PackageName⟩}],
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.error.file"}, package = none⟨PackageName⟩},
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             type = packaging.TypeDefinition{
@@ -2177,7 +2173,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                       variable = model.Name{"hydra.core.file.FilePath"}},
                     second = model.Type{
                       variable = model.Name{"hydra.core.error.file.FileError"}}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
 expected: strings.concat
   [
     packaging.ModuleName/
@@ -2186,10 +2182,8 @@ expected: strings.concat
           name = packaging.ModuleName{"hydra.example.app"},
           metadata = none⟨packaging.EntityMetadata⟩,
           dependencies = [
-            packaging.ModuleDependency{
-              module = packaging.ModuleName{"hydra.core.error.file"},
-              package = none⟨packaging.PackageName⟩},
-            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨packaging.PackageName⟩}],
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.error.file"}, package = none⟨PackageName⟩},
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨PackageName⟩}],
           definitions = [
             packaging.Definition{
               type = packaging.TypeDefinition{
@@ -2203,7 +2197,7 @@ expected: strings.concat
                         variable = model.Name{"hydra.core.file.FilePath"}},
                       second = model.Type{
                         variable = model.Name{"hydra.core.error.file.FileError"}}}},
-                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}),
+                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
     "\n",
     strings.join
       "\n"
@@ -2220,10 +2214,8 @@ expected: strings.concat
             name = packaging.ModuleName{"hydra.example.app"},
             metadata = none⟨packaging.EntityMetadata⟩,
             dependencies = [
-              packaging.ModuleDependency{
-                module = packaging.ModuleName{"hydra.core.error.file"},
-                package = none⟨packaging.PackageName⟩},
-              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨packaging.PackageName⟩}],
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.error.file"}, package = none⟨PackageName⟩},
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨PackageName⟩}],
             definitions = [
               packaging.Definition{
                 type = packaging.TypeDefinition{
@@ -2237,7 +2229,7 @@ expected: strings.concat
                           variable = model.Name{"hydra.core.file.FilePath"}},
                         second = model.Type{
                           variable = model.Name{"hydra.core.error.file.FileError"}}}},
-                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))]
+                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
 ```
 
 #### collision module round-trips to an identical module (module->print->parse, #805)
@@ -2266,8 +2258,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
         name = packaging.ModuleName{"hydra.app"},
         metadata = none⟨packaging.EntityMetadata⟩,
         dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨packaging.PackageName⟩}],
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             type = packaging.TypeDefinition{
@@ -2277,7 +2269,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.a.Foo"}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
           packaging.Definition{
             type = packaging.TypeDefinition{
               name = model.Name{"hydra.app.T2"},
@@ -2290,7 +2282,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                       variable = model.Name{"hydra.a.Foo"}},
                     second = model.Type{
                       variable = model.Name{"hydra.b.Foo"}}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
 expected: strings.concat
   [
     packaging.ModuleName/
@@ -2299,8 +2291,8 @@ expected: strings.concat
           name = packaging.ModuleName{"hydra.app"},
           metadata = none⟨packaging.EntityMetadata⟩,
           dependencies = [
-            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
-            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨packaging.PackageName⟩}],
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
           definitions = [
             packaging.Definition{
               type = packaging.TypeDefinition{
@@ -2310,7 +2302,7 @@ expected: strings.concat
                   variables = []⟨model.Name⟩,
                   body = model.Type{
                     variable = model.Name{"hydra.a.Foo"}},
-                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
+                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
             packaging.Definition{
               type = packaging.TypeDefinition{
                 name = model.Name{"hydra.app.T2"},
@@ -2323,7 +2315,7 @@ expected: strings.concat
                         variable = model.Name{"hydra.a.Foo"}},
                       second = model.Type{
                         variable = model.Name{"hydra.b.Foo"}}}},
-                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}),
+                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
     "\n",
     strings.join
       "\n"
@@ -2340,8 +2332,8 @@ expected: strings.concat
             name = packaging.ModuleName{"hydra.app"},
             metadata = none⟨packaging.EntityMetadata⟩,
             dependencies = [
-              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
-              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨packaging.PackageName⟩}],
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
             definitions = [
               packaging.Definition{
                 type = packaging.TypeDefinition{
@@ -2351,7 +2343,7 @@ expected: strings.concat
                     variables = []⟨model.Name⟩,
                     body = model.Type{
                       variable = model.Name{"hydra.a.Foo"}},
-                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
+                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
               packaging.Definition{
                 type = packaging.TypeDefinition{
                   name = model.Name{"hydra.app.T2"},
@@ -2364,7 +2356,7 @@ expected: strings.concat
                           variable = model.Name{"hydra.a.Foo"}},
                         second = model.Type{
                           variable = model.Name{"hydra.b.Foo"}}}},
-                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))]
+                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
 ```
 
 #### a bare variable inside an annotation map payload resolves through the universe (#711/#837)
@@ -2401,8 +2393,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
       packaging.Module{
         name = packaging.ModuleName{"test.annPayloadUser"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"test.annPayloadDep"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"test.annPayloadDep"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -2424,8 +2415,7 @@ expected: strings.concat
         packaging.Module{
           name = packaging.ModuleName{"test.annPayloadUser"},
           metadata = none⟨packaging.EntityMetadata⟩,
-          dependencies = [
-            packaging.ModuleDependency{module = packaging.ModuleName{"test.annPayloadDep"}, package = none⟨packaging.PackageName⟩}],
+          dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"test.annPayloadDep"}, package = none⟨PackageName⟩}],
           definitions = [
             packaging.Definition{
               term = packaging.TermDefinition{
@@ -2455,8 +2445,7 @@ expected: strings.concat
           packaging.Module{
             name = packaging.ModuleName{"test.annPayloadUser"},
             metadata = none⟨packaging.EntityMetadata⟩,
-            dependencies = [
-              packaging.ModuleDependency{module = packaging.ModuleName{"test.annPayloadDep"}, package = none⟨packaging.PackageName⟩}],
+            dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"test.annPayloadDep"}, package = none⟨PackageName⟩}],
             definitions = [
               packaging.Definition{
                 term = packaging.TermDefinition{
@@ -2473,13 +2462,365 @@ expected: strings.concat
                               (model.Term{variable = model.Name{"variable"}}, model.Term{variable = model.Name{"test.annPayloadDep.Thing"}})⟨model.Term⟩⟨model.Term⟩]}}}}}]}))]
 ```
 
+#### without a collision every import and reference prints bare (#906)
+
+```
+actual: print.packaging.moduleDefinitionWith
+  (maps.fromList⟨packaging.ModuleName⟩⟨set model.Name⟩
+    [
+      (packaging.ModuleName{"hydra.a"}, sets.fromList⟨model.Name⟩ [model.Name{"hydra.a.Foo"}])⟨packaging.ModuleName⟩⟨set model.Name⟩,
+      (packaging.ModuleName{"hydra.c"}, sets.fromList⟨model.Name⟩ [model.Name{"hydra.c.Bar"}])⟨packaging.ModuleName⟩⟨set model.Name⟩])
+  packaging.Module{
+    name = packaging.ModuleName{"hydra.app"},
+    metadata = none⟨packaging.EntityMetadata⟩,
+    dependencies = [
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.c"}, package = none⟨PackageName⟩}],
+    definitions = [
+      packaging.Definition{
+        type = packaging.TypeDefinition{
+          name = model.Name{"hydra.app.T1"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          body = model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              pair = model.PairType{
+                first = model.Type{
+                  variable = model.Name{"hydra.a.Foo"}},
+                second = model.Type{
+                  variable = model.Name{"hydra.c.Bar"}}}},
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.a\nimport hydra.c\n\ntype T1 = (Foo, Bar)"
+```
+
+#### a module with no collisions round-trips through per-reference printing (#906)
+
+```
+actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
+  (λe:string. e)
+  (λmod2:packaging.Module. strings.concat
+      [
+        packaging.ModuleName/ (packaging.Module/name mod2),
+        "\n",
+        strings.join
+          "\n"
+          (lists.map⟨packaging.Definition⟩⟨string⟩
+            (λd:packaging.Definition. case packaging.Definition d {
+                type = λtd:packaging.TypeDefinition. strings.concat
+                      [model.Name/ (packaging.TypeDefinition/name td), " = ", print.model.typeScheme (packaging.TypeDefinition/body td)],
+                term = λtd:packaging.TermDefinition. strings.concat
+                      [model.Name/ (packaging.TermDefinition/name td), " = ", print.model.term (packaging.TermDefinition/body td)],
+                primitive = λpd:packaging.PrimitiveDefinition. model.Name/
+                      (packaging.PrimitiveDefinition/name pd)})
+            (packaging.Module/definitions mod2))])
+  (parse.packaging.parseModuleWith
+    (maps.fromList⟨packaging.ModuleName⟩⟨set model.Name⟩
+      [
+        (packaging.ModuleName{"hydra.a"}, sets.fromList⟨model.Name⟩ [model.Name{"hydra.a.Foo"}])⟨packaging.ModuleName⟩⟨set model.Name⟩,
+        (packaging.ModuleName{"hydra.c"}, sets.fromList⟨model.Name⟩ [model.Name{"hydra.c.Bar"}])⟨packaging.ModuleName⟩⟨set model.Name⟩])
+    sets.empty⟨model.Name⟩
+    (print.packaging.moduleDefinitionWith
+      (maps.fromList⟨packaging.ModuleName⟩⟨set model.Name⟩
+        [
+          (packaging.ModuleName{"hydra.a"}, sets.fromList⟨model.Name⟩ [model.Name{"hydra.a.Foo"}])⟨packaging.ModuleName⟩⟨set model.Name⟩,
+          (packaging.ModuleName{"hydra.c"}, sets.fromList⟨model.Name⟩ [model.Name{"hydra.c.Bar"}])⟨packaging.ModuleName⟩⟨set model.Name⟩])
+      packaging.Module{
+        name = packaging.ModuleName{"hydra.app"},
+        metadata = none⟨packaging.EntityMetadata⟩,
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.c"}, package = none⟨PackageName⟩}],
+        definitions = [
+          packaging.Definition{
+            type = packaging.TypeDefinition{
+              name = model.Name{"hydra.app.T1"},
+              metadata = none⟨packaging.EntityMetadata⟩,
+              body = model.TypeScheme{
+                variables = []⟨model.Name⟩,
+                body = model.Type{
+                  pair = model.PairType{
+                    first = model.Type{
+                      variable = model.Name{"hydra.a.Foo"}},
+                    second = model.Type{
+                      variable = model.Name{"hydra.c.Bar"}}}},
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+expected: strings.concat
+  [
+    packaging.ModuleName/
+      (packaging.Module/name
+        packaging.Module{
+          name = packaging.ModuleName{"hydra.app"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          dependencies = [
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.c"}, package = none⟨PackageName⟩}],
+          definitions = [
+            packaging.Definition{
+              type = packaging.TypeDefinition{
+                name = model.Name{"hydra.app.T1"},
+                metadata = none⟨packaging.EntityMetadata⟩,
+                body = model.TypeScheme{
+                  variables = []⟨model.Name⟩,
+                  body = model.Type{
+                    pair = model.PairType{
+                      first = model.Type{
+                        variable = model.Name{"hydra.a.Foo"}},
+                      second = model.Type{
+                        variable = model.Name{"hydra.c.Bar"}}}},
+                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
+    "\n",
+    strings.join
+      "\n"
+      (lists.map⟨packaging.Definition⟩⟨string⟩
+        (λd:packaging.Definition. case packaging.Definition d {
+            type = λtd:packaging.TypeDefinition. strings.concat
+                  [model.Name/ (packaging.TypeDefinition/name td), " = ", print.model.typeScheme (packaging.TypeDefinition/body td)],
+            term = λtd:packaging.TermDefinition. strings.concat
+                  [model.Name/ (packaging.TermDefinition/name td), " = ", print.model.term (packaging.TermDefinition/body td)],
+            primitive = λpd:packaging.PrimitiveDefinition. model.Name/
+                  (packaging.PrimitiveDefinition/name pd)})
+        (packaging.Module/definitions
+          packaging.Module{
+            name = packaging.ModuleName{"hydra.app"},
+            metadata = none⟨packaging.EntityMetadata⟩,
+            dependencies = [
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.c"}, package = none⟨PackageName⟩}],
+            definitions = [
+              packaging.Definition{
+                type = packaging.TypeDefinition{
+                  name = model.Name{"hydra.app.T1"},
+                  metadata = none⟨packaging.EntityMetadata⟩,
+                  body = model.TypeScheme{
+                    variables = []⟨model.Name⟩,
+                    body = model.Type{
+                      pair = model.PairType{
+                        first = model.Type{
+                          variable = model.Name{"hydra.a.Foo"}},
+                        second = model.Type{
+                          variable = model.Name{"hydra.c.Bar"}}}},
+                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
+```
+
+#### only the ambiguous references carry the alias prefix (#906)
+
+```
+actual: print.packaging.moduleDefinitionWith
+  (maps.fromList⟨packaging.ModuleName⟩⟨set model.Name⟩
+    [
+      (packaging.ModuleName{"hydra.a"}, sets.fromList⟨model.Name⟩ [model.Name{"hydra.a.Foo"}, model.Name{"hydra.a.Solo"}])⟨packaging.ModuleName⟩⟨set model.Name⟩,
+      (packaging.ModuleName{"hydra.b"}, sets.fromList⟨model.Name⟩ [model.Name{"hydra.b.Foo"}])⟨packaging.ModuleName⟩⟨set model.Name⟩])
+  packaging.Module{
+    name = packaging.ModuleName{"hydra.app"},
+    metadata = none⟨packaging.EntityMetadata⟩,
+    dependencies = [
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
+    definitions = [
+      packaging.Definition{
+        type = packaging.TypeDefinition{
+          name = model.Name{"hydra.app.T1"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          body = model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              variable = model.Name{"hydra.a.Foo"}},
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+      packaging.Definition{
+        type = packaging.TypeDefinition{
+          name = model.Name{"hydra.app.T2"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          body = model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              pair = model.PairType{
+                first = model.Type{
+                  variable = model.Name{"hydra.a.Foo"}},
+                second = model.Type{
+                  variable = model.Name{"hydra.b.Foo"}}}},
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+      packaging.Definition{
+        type = packaging.TypeDefinition{
+          name = model.Name{"hydra.app.T3"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          body = model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              variable = model.Name{"hydra.a.Solo"}},
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.a as a\nimport hydra.b as b\n\ntype T1 = a.Foo\n\ntype T2 = (a.Foo, b.Foo)\n\ntype T3 = Solo"
+```
+
+#### a module with colliding and unique imports round-trips through per-reference printing (#906)
+
+```
+actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
+  (λe:string. e)
+  (λmod2:packaging.Module. strings.concat
+      [
+        packaging.ModuleName/ (packaging.Module/name mod2),
+        "\n",
+        strings.join
+          "\n"
+          (lists.map⟨packaging.Definition⟩⟨string⟩
+            (λd:packaging.Definition. case packaging.Definition d {
+                type = λtd:packaging.TypeDefinition. strings.concat
+                      [model.Name/ (packaging.TypeDefinition/name td), " = ", print.model.typeScheme (packaging.TypeDefinition/body td)],
+                term = λtd:packaging.TermDefinition. strings.concat
+                      [model.Name/ (packaging.TermDefinition/name td), " = ", print.model.term (packaging.TermDefinition/body td)],
+                primitive = λpd:packaging.PrimitiveDefinition. model.Name/
+                      (packaging.PrimitiveDefinition/name pd)})
+            (packaging.Module/definitions mod2))])
+  (parse.packaging.parseModuleWith
+    (maps.fromList⟨packaging.ModuleName⟩⟨set model.Name⟩
+      [
+        (packaging.ModuleName{"hydra.a"}, sets.fromList⟨model.Name⟩ [model.Name{"hydra.a.Foo"}, model.Name{"hydra.a.Solo"}])⟨packaging.ModuleName⟩⟨set model.Name⟩,
+        (packaging.ModuleName{"hydra.b"}, sets.fromList⟨model.Name⟩ [model.Name{"hydra.b.Foo"}])⟨packaging.ModuleName⟩⟨set model.Name⟩])
+    sets.empty⟨model.Name⟩
+    (print.packaging.moduleDefinitionWith
+      (maps.fromList⟨packaging.ModuleName⟩⟨set model.Name⟩
+        [
+          (packaging.ModuleName{"hydra.a"}, sets.fromList⟨model.Name⟩ [model.Name{"hydra.a.Foo"}, model.Name{"hydra.a.Solo"}])⟨packaging.ModuleName⟩⟨set model.Name⟩,
+          (packaging.ModuleName{"hydra.b"}, sets.fromList⟨model.Name⟩ [model.Name{"hydra.b.Foo"}])⟨packaging.ModuleName⟩⟨set model.Name⟩])
+      packaging.Module{
+        name = packaging.ModuleName{"hydra.app"},
+        metadata = none⟨packaging.EntityMetadata⟩,
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
+        definitions = [
+          packaging.Definition{
+            type = packaging.TypeDefinition{
+              name = model.Name{"hydra.app.T1"},
+              metadata = none⟨packaging.EntityMetadata⟩,
+              body = model.TypeScheme{
+                variables = []⟨model.Name⟩,
+                body = model.Type{
+                  variable = model.Name{"hydra.a.Foo"}},
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+          packaging.Definition{
+            type = packaging.TypeDefinition{
+              name = model.Name{"hydra.app.T2"},
+              metadata = none⟨packaging.EntityMetadata⟩,
+              body = model.TypeScheme{
+                variables = []⟨model.Name⟩,
+                body = model.Type{
+                  pair = model.PairType{
+                    first = model.Type{
+                      variable = model.Name{"hydra.a.Foo"}},
+                    second = model.Type{
+                      variable = model.Name{"hydra.b.Foo"}}}},
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+          packaging.Definition{
+            type = packaging.TypeDefinition{
+              name = model.Name{"hydra.app.T3"},
+              metadata = none⟨packaging.EntityMetadata⟩,
+              body = model.TypeScheme{
+                variables = []⟨model.Name⟩,
+                body = model.Type{
+                  variable = model.Name{"hydra.a.Solo"}},
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+expected: strings.concat
+  [
+    packaging.ModuleName/
+      (packaging.Module/name
+        packaging.Module{
+          name = packaging.ModuleName{"hydra.app"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          dependencies = [
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
+          definitions = [
+            packaging.Definition{
+              type = packaging.TypeDefinition{
+                name = model.Name{"hydra.app.T1"},
+                metadata = none⟨packaging.EntityMetadata⟩,
+                body = model.TypeScheme{
+                  variables = []⟨model.Name⟩,
+                  body = model.Type{
+                    variable = model.Name{"hydra.a.Foo"}},
+                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+            packaging.Definition{
+              type = packaging.TypeDefinition{
+                name = model.Name{"hydra.app.T2"},
+                metadata = none⟨packaging.EntityMetadata⟩,
+                body = model.TypeScheme{
+                  variables = []⟨model.Name⟩,
+                  body = model.Type{
+                    pair = model.PairType{
+                      first = model.Type{
+                        variable = model.Name{"hydra.a.Foo"}},
+                      second = model.Type{
+                        variable = model.Name{"hydra.b.Foo"}}}},
+                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+            packaging.Definition{
+              type = packaging.TypeDefinition{
+                name = model.Name{"hydra.app.T3"},
+                metadata = none⟨packaging.EntityMetadata⟩,
+                body = model.TypeScheme{
+                  variables = []⟨model.Name⟩,
+                  body = model.Type{
+                    variable = model.Name{"hydra.a.Solo"}},
+                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
+    "\n",
+    strings.join
+      "\n"
+      (lists.map⟨packaging.Definition⟩⟨string⟩
+        (λd:packaging.Definition. case packaging.Definition d {
+            type = λtd:packaging.TypeDefinition. strings.concat
+                  [model.Name/ (packaging.TypeDefinition/name td), " = ", print.model.typeScheme (packaging.TypeDefinition/body td)],
+            term = λtd:packaging.TermDefinition. strings.concat
+                  [model.Name/ (packaging.TermDefinition/name td), " = ", print.model.term (packaging.TermDefinition/body td)],
+            primitive = λpd:packaging.PrimitiveDefinition. model.Name/
+                  (packaging.PrimitiveDefinition/name pd)})
+        (packaging.Module/definitions
+          packaging.Module{
+            name = packaging.ModuleName{"hydra.app"},
+            metadata = none⟨packaging.EntityMetadata⟩,
+            dependencies = [
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
+            definitions = [
+              packaging.Definition{
+                type = packaging.TypeDefinition{
+                  name = model.Name{"hydra.app.T1"},
+                  metadata = none⟨packaging.EntityMetadata⟩,
+                  body = model.TypeScheme{
+                    variables = []⟨model.Name⟩,
+                    body = model.Type{
+                      variable = model.Name{"hydra.a.Foo"}},
+                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+              packaging.Definition{
+                type = packaging.TypeDefinition{
+                  name = model.Name{"hydra.app.T2"},
+                  metadata = none⟨packaging.EntityMetadata⟩,
+                  body = model.TypeScheme{
+                    variables = []⟨model.Name⟩,
+                    body = model.Type{
+                      pair = model.PairType{
+                        first = model.Type{
+                          variable = model.Name{"hydra.a.Foo"}},
+                        second = model.Type{
+                          variable = model.Name{"hydra.b.Foo"}}}},
+                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+              packaging.Definition{
+                type = packaging.TypeDefinition{
+                  name = model.Name{"hydra.app.T3"},
+                  metadata = none⟨packaging.EntityMetadata⟩,
+                  body = model.TypeScheme{
+                    variables = []⟨model.Name⟩,
+                    body = model.Type{
+                      variable = model.Name{"hydra.a.Solo"}},
+                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
+```
+
 ### multi-line doc comments
 
 #### multi-line term description hoists to one '##' line per source line
 
 ```
 actual: print.packaging.termDefinition
-  maps.empty⟨packaging.ModuleName⟩⟨string⟩
+  (maps.empty⟨packaging.ModuleName⟩⟨string⟩, sets.empty⟨string⟩)⟨map packaging.ModuleName string⟩⟨set string⟩
   packaging.TermDefinition{
     name = model.Name{"unifyTypeConstraints"},
     metadata = none⟨packaging.EntityMetadata⟩,
@@ -2552,7 +2893,7 @@ expected: print.packaging.moduleDefinition
 
 ```
 actual: print.packaging.typeDefinition
-  maps.empty⟨packaging.ModuleName⟩⟨string⟩
+  (maps.empty⟨packaging.ModuleName⟩⟨string⟩, sets.empty⟨string⟩)⟨map packaging.ModuleName string⟩⟨set string⟩
   packaging.TypeDefinition{
     name = model.Name{"Config"},
     metadata = none⟨packaging.EntityMetadata⟩,
@@ -2569,7 +2910,7 @@ actual: print.packaging.typeDefinition
                   (
                     model.Term{variable = model.Name{"description"}},
                     model.Term{literal = model.Literal{string = "Configuration options.\nSee the manual."}})⟨model.Term⟩⟨model.Term⟩]}}},
-      constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}
+      constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}
 expected: "## Configuration options.\n## See the manual.\ntype Config = string"
 ```
 
@@ -2603,7 +2944,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                             (
                               model.Term{variable = model.Name{"description"}},
                               model.Term{literal = model.Literal{string = "Configuration options.\nSee the manual."}})⟨model.Term⟩⟨model.Term⟩]}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
 expected: print.packaging.moduleDefinition
   packaging.Module{
     name = packaging.ModuleName{"test.multiline.type"},
@@ -2627,7 +2968,7 @@ expected: print.packaging.moduleDefinition
                         (
                           model.Term{variable = model.Name{"description"}},
                           model.Term{literal = model.Literal{string = "Configuration options.\nSee the manual."}})⟨model.Term⟩⟨model.Term⟩]}}},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
 ```
 
 #### multi-line module description hoists to one '##' line per source line
@@ -2639,8 +2980,8 @@ actual: print.packaging.moduleDefinition
     metadata = given packaging.EntityMetadata{
         description = given "Utilities for X.\nSee the reference.",
         comments = []⟨string⟩,
-        seeAlso = []⟨packaging.EntityReference⟩,
-        lifecycle = none⟨packaging.LifecycleInfo⟩,
+        seeAlso = []⟨EntityReference⟩,
+        lifecycle = none⟨LifecycleInfo⟩,
         provisions = []⟨packaging.Provision⟩},
     dependencies = []⟨packaging.ModuleDependency⟩,
     definitions = [
@@ -2666,8 +3007,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
         metadata = given packaging.EntityMetadata{
             description = given "Utilities for X.\nSee the reference.",
             comments = []⟨string⟩,
-            seeAlso = []⟨packaging.EntityReference⟩,
-            lifecycle = none⟨packaging.LifecycleInfo⟩,
+            seeAlso = []⟨EntityReference⟩,
+            lifecycle = none⟨LifecycleInfo⟩,
             provisions = []⟨packaging.Provision⟩},
         dependencies = []⟨packaging.ModuleDependency⟩,
         definitions = [
@@ -2683,8 +3024,8 @@ expected: print.packaging.moduleDefinition
     metadata = given packaging.EntityMetadata{
         description = given "Utilities for X.\nSee the reference.",
         comments = []⟨string⟩,
-        seeAlso = []⟨packaging.EntityReference⟩,
-        lifecycle = none⟨packaging.LifecycleInfo⟩,
+        seeAlso = []⟨EntityReference⟩,
+        lifecycle = none⟨LifecycleInfo⟩,
         provisions = []⟨packaging.Provision⟩},
     dependencies = []⟨packaging.ModuleDependency⟩,
     definitions = [
@@ -2700,7 +3041,7 @@ expected: print.packaging.moduleDefinition
 
 ```
 actual: print.packaging.typeDefinition
-  maps.empty⟨packaging.ModuleName⟩⟨string⟩
+  (maps.empty⟨packaging.ModuleName⟩⟨string⟩, sets.empty⟨string⟩)⟨map packaging.ModuleName string⟩⟨set string⟩
   packaging.TypeDefinition{
     name = model.Name{"Config"},
     metadata = none⟨packaging.EntityMetadata⟩,
@@ -2717,7 +3058,7 @@ actual: print.packaging.typeDefinition
                   (
                     model.Term{variable = model.Name{"description"}},
                     model.Term{literal = model.Literal{string = "First paragraph.\n\nSecond paragraph."}})⟨model.Term⟩⟨model.Term⟩]}}},
-      constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}
+      constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}
 expected: "## First paragraph.\n##\n## Second paragraph.\ntype Config = string"
 ```
 
@@ -2751,7 +3092,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                             (
                               model.Term{variable = model.Name{"description"}},
                               model.Term{literal = model.Literal{string = "First paragraph.\n\nSecond paragraph.\nStill second."}})⟨model.Term⟩⟨model.Term⟩]}}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
 expected: print.packaging.moduleDefinition
   packaging.Module{
     name = packaging.ModuleName{"test.paragraphs.type"},
@@ -2775,7 +3116,7 @@ expected: print.packaging.moduleDefinition
                         (
                           model.Term{variable = model.Name{"description"}},
                           model.Term{literal = model.Literal{string = "First paragraph.\n\nSecond paragraph.\nStill second."}})⟨model.Term⟩⟨model.Term⟩]}}},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
 ```
 
 #### multi-paragraph term description round-trips (#878)
@@ -2842,8 +3183,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
         metadata = given packaging.EntityMetadata{
             description = given "First paragraph.\n\nSecond paragraph.",
             comments = ["A one-line comment.", "A comment,\nover two lines."],
-            seeAlso = []⟨packaging.EntityReference⟩,
-            lifecycle = none⟨packaging.LifecycleInfo⟩,
+            seeAlso = []⟨EntityReference⟩,
+            lifecycle = none⟨LifecycleInfo⟩,
             provisions = []⟨packaging.Provision⟩},
         dependencies = []⟨packaging.ModuleDependency⟩,
         definitions = [
@@ -2859,8 +3200,8 @@ expected: print.packaging.moduleDefinition
     metadata = given packaging.EntityMetadata{
         description = given "First paragraph.\n\nSecond paragraph.",
         comments = ["A one-line comment.", "A comment,\nover two lines."],
-        seeAlso = []⟨packaging.EntityReference⟩,
-        lifecycle = none⟨packaging.LifecycleInfo⟩,
+        seeAlso = []⟨EntityReference⟩,
+        lifecycle = none⟨LifecycleInfo⟩,
         provisions = []⟨packaging.Provision⟩},
     dependencies = []⟨packaging.ModuleDependency⟩,
     definitions = [
@@ -2906,7 +3247,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                                   (
                                     model.Term{variable = model.Name{"description"}},
                                     model.Term{literal = model.Literal{string = "Name, line one\n\nName, line two"}})⟨model.Term⟩⟨model.Term⟩]}}}}]},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
 expected: print.packaging.moduleDefinition
   packaging.Module{
     name = packaging.ModuleName{"test.paragraphs.field"},
@@ -2934,7 +3275,7 @@ expected: print.packaging.moduleDefinition
                               (
                                 model.Term{variable = model.Name{"description"}},
                                 model.Term{literal = model.Literal{string = "Name, line one\n\nName, line two"}})⟨model.Term⟩⟨model.Term⟩]}}}}]},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
 ```
 
 #### a hand-written multi-line field doc parses (#878)
@@ -4703,7 +5044,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
       packaging.Module{
         name = packaging.ModuleName{"demo.app"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -4830,7 +5171,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
       packaging.Module{
         name = packaging.ModuleName{"demo.app"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -4854,7 +5195,7 @@ expected: print.packaging.moduleDefinitionWith
   packaging.Module{
     name = packaging.ModuleName{"demo.app"},
     metadata = none⟨packaging.EntityMetadata⟩,
-    dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨packaging.PackageName⟩}],
+    dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨PackageName⟩}],
     definitions = [
       packaging.Definition{
         term = packaging.TermDefinition{
@@ -4939,7 +5280,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
       packaging.Module{
         name = packaging.ModuleName{"demo.app"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -4963,7 +5304,7 @@ expected: print.packaging.moduleDefinitionWith
   packaging.Module{
     name = packaging.ModuleName{"demo.app"},
     metadata = none⟨packaging.EntityMetadata⟩,
-    dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨packaging.PackageName⟩}],
+    dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨PackageName⟩}],
     definitions = [
       packaging.Definition{
         term = packaging.TermDefinition{
@@ -5290,6 +5631,39 @@ expected: "# hydra-syntax: 2\nmodule test.pann\n\nimport hydra.core.model as mod
 
 ### parseModules
 
+#### parseModules rejects a bare reference that two imports define, naming both (#906)
+
+```
+actual: eithers.either⟨string⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:string. e)
+  (λmods:list packaging.Module. strings.join
+      "\n"
+      (lists.map⟨packaging.Module⟩⟨string⟩
+        (λm:packaging.Module. strings.concat
+            [
+              packaging.ModuleName/ (packaging.Module/name m),
+              "\n",
+              strings.join
+                "\n"
+                (lists.map⟨packaging.Definition⟩⟨string⟩
+                  (λd:packaging.Definition. case packaging.Definition d {
+                      type = λtd:packaging.TypeDefinition. strings.concat
+                            [model.Name/ (packaging.TypeDefinition/name td), " = ", print.model.typeScheme (packaging.TypeDefinition/body td)],
+                      term = λtd:packaging.TermDefinition. strings.concat
+                            [model.Name/ (packaging.TermDefinition/name td), " = ", print.model.term (packaging.TermDefinition/body td)],
+                      primitive = λpd:packaging.PrimitiveDefinition. model.Name/
+                            (packaging.PrimitiveDefinition/name pd)})
+                  (packaging.Module/definitions m))])
+        (lists.drop⟨packaging.Module⟩ 2:int32 mods)))
+  (parse.packaging.parseModules
+    []⟨packaging.Module⟩
+    [
+      ("a.hydra", "module test.a\n\nterm foo = 1:int32\nterm solo = 2:int32\n")⟨string⟩⟨string⟩,
+      ("b.hydra", "module test.b\n\nterm foo = 3:int32\n")⟨string⟩⟨string⟩,
+      ("v.hydra", "module test.v\n\nimport test.a as x\nimport test.b\n\nterm t = foo\n")⟨string⟩⟨string⟩])
+expected: "v.hydra: ambiguous bare name reference: 'foo' is declared by 2 imported modules: test.a, test.b; write `a.foo` or `b.foo` (aliasing the module with `import <module> as <alias>` if it has no alias)"
+```
+
 #### parseModules resolves bare references between the caller's own files (#842)
 
 ```
@@ -5566,6 +5940,262 @@ expected: strings.concat
                           `unit`}}}}}}]}))]
 ```
 
+#### parseModules resolves a fully qualified reference to an ambiguous name (#906)
+
+```
+actual: eithers.either⟨string⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:string. e)
+  (λmods:list packaging.Module. strings.join
+      "\n"
+      (lists.map⟨packaging.Module⟩⟨string⟩
+        (λm:packaging.Module. strings.concat
+            [
+              packaging.ModuleName/ (packaging.Module/name m),
+              "\n",
+              strings.join
+                "\n"
+                (lists.map⟨packaging.Definition⟩⟨string⟩
+                  (λd:packaging.Definition. case packaging.Definition d {
+                      type = λtd:packaging.TypeDefinition. strings.concat
+                            [model.Name/ (packaging.TypeDefinition/name td), " = ", print.model.typeScheme (packaging.TypeDefinition/body td)],
+                      term = λtd:packaging.TermDefinition. strings.concat
+                            [model.Name/ (packaging.TermDefinition/name td), " = ", print.model.term (packaging.TermDefinition/body td)],
+                      primitive = λpd:packaging.PrimitiveDefinition. model.Name/
+                            (packaging.PrimitiveDefinition/name pd)})
+                  (packaging.Module/definitions m))])
+        (lists.drop⟨packaging.Module⟩ 2:int32 mods)))
+  (parse.packaging.parseModules
+    []⟨packaging.Module⟩
+    [
+      ("a.hydra", "module test.a\n\nterm foo = 1:int32\nterm solo = 2:int32\n")⟨string⟩⟨string⟩,
+      ("b.hydra", "module test.b\n\nterm foo = 3:int32\n")⟨string⟩⟨string⟩,
+      ("v.hydra", "module test.v\n\nimport test.a\nimport test.b\n\nterm t = test.b.foo\n")⟨string⟩⟨string⟩])
+expected: strings.concat
+  [
+    packaging.ModuleName/
+      (packaging.Module/name
+        packaging.Module{
+          name = packaging.ModuleName{"test.v"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          dependencies = []⟨packaging.ModuleDependency⟩,
+          definitions = [
+            packaging.Definition{
+              term = packaging.TermDefinition{
+                name = model.Name{"test.v.t"},
+                metadata = none⟨packaging.EntityMetadata⟩,
+                signature = none⟨typing.TermSignature⟩,
+                body = model.Term{variable = model.Name{"test.b.foo"}}}}]}),
+    "\n",
+    strings.join
+      "\n"
+      (lists.map⟨packaging.Definition⟩⟨string⟩
+        (λd:packaging.Definition. case packaging.Definition d {
+            type = λtd:packaging.TypeDefinition. strings.concat
+                  [model.Name/ (packaging.TypeDefinition/name td), " = ", print.model.typeScheme (packaging.TypeDefinition/body td)],
+            term = λtd:packaging.TermDefinition. strings.concat
+                  [model.Name/ (packaging.TermDefinition/name td), " = ", print.model.term (packaging.TermDefinition/body td)],
+            primitive = λpd:packaging.PrimitiveDefinition. model.Name/
+                  (packaging.PrimitiveDefinition/name pd)})
+        (packaging.Module/definitions
+          packaging.Module{
+            name = packaging.ModuleName{"test.v"},
+            metadata = none⟨packaging.EntityMetadata⟩,
+            dependencies = []⟨packaging.ModuleDependency⟩,
+            definitions = [
+              packaging.Definition{
+                term = packaging.TermDefinition{
+                  name = model.Name{"test.v.t"},
+                  metadata = none⟨packaging.EntityMetadata⟩,
+                  signature = none⟨typing.TermSignature⟩,
+                  body = model.Term{variable = model.Name{"test.b.foo"}}}}]}))]
+```
+
+#### parseModules lets a local binder shadow the module's own definition (#906)
+
+```
+actual: eithers.either⟨string⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:string. e)
+  (λmods:list packaging.Module. strings.join
+      "\n"
+      (lists.map⟨packaging.Module⟩⟨string⟩
+        (λm:packaging.Module. strings.concat
+            [
+              packaging.ModuleName/ (packaging.Module/name m),
+              "\n",
+              strings.join
+                "\n"
+                (lists.map⟨packaging.Definition⟩⟨string⟩
+                  (λd:packaging.Definition. case packaging.Definition d {
+                      type = λtd:packaging.TypeDefinition. strings.concat
+                            [model.Name/ (packaging.TypeDefinition/name td), " = ", print.model.typeScheme (packaging.TypeDefinition/body td)],
+                      term = λtd:packaging.TermDefinition. strings.concat
+                            [model.Name/ (packaging.TermDefinition/name td), " = ", print.model.term (packaging.TermDefinition/body td)],
+                      primitive = λpd:packaging.PrimitiveDefinition. model.Name/
+                            (packaging.PrimitiveDefinition/name pd)})
+                  (packaging.Module/definitions m))])
+        (lists.drop⟨packaging.Module⟩ 2:int32 mods)))
+  (parse.packaging.parseModules
+    []⟨packaging.Module⟩
+    [
+      ("a.hydra", "module test.a\n\nterm foo = 1:int32\nterm solo = 2:int32\n")⟨string⟩⟨string⟩,
+      ("b.hydra", "module test.b\n\nterm foo = 3:int32\n")⟨string⟩⟨string⟩,
+      ("v.hydra", "module test.v\n\nterm foo = 4:int32\nterm t = λfoo. foo\n")⟨string⟩⟨string⟩])
+expected: strings.concat
+  [
+    packaging.ModuleName/
+      (packaging.Module/name
+        packaging.Module{
+          name = packaging.ModuleName{"test.v"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          dependencies = []⟨packaging.ModuleDependency⟩,
+          definitions = [
+            packaging.Definition{
+              term = packaging.TermDefinition{
+                name = model.Name{"test.v.foo"},
+                metadata = none⟨packaging.EntityMetadata⟩,
+                signature = none⟨typing.TermSignature⟩,
+                body = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 4:int32}}}}},
+            packaging.Definition{
+              term = packaging.TermDefinition{
+                name = model.Name{"test.v.t"},
+                metadata = none⟨packaging.EntityMetadata⟩,
+                signature = none⟨typing.TermSignature⟩,
+                body = model.Term{
+                  lambda = model.Lambda{
+                    parameter = model.Name{"foo"},
+                    domain = none⟨model.Type⟩,
+                    body = model.Term{
+                      variable = model.Name{"foo"}}}}}}]}),
+    "\n",
+    strings.join
+      "\n"
+      (lists.map⟨packaging.Definition⟩⟨string⟩
+        (λd:packaging.Definition. case packaging.Definition d {
+            type = λtd:packaging.TypeDefinition. strings.concat
+                  [model.Name/ (packaging.TypeDefinition/name td), " = ", print.model.typeScheme (packaging.TypeDefinition/body td)],
+            term = λtd:packaging.TermDefinition. strings.concat
+                  [model.Name/ (packaging.TermDefinition/name td), " = ", print.model.term (packaging.TermDefinition/body td)],
+            primitive = λpd:packaging.PrimitiveDefinition. model.Name/
+                  (packaging.PrimitiveDefinition/name pd)})
+        (packaging.Module/definitions
+          packaging.Module{
+            name = packaging.ModuleName{"test.v"},
+            metadata = none⟨packaging.EntityMetadata⟩,
+            dependencies = []⟨packaging.ModuleDependency⟩,
+            definitions = [
+              packaging.Definition{
+                term = packaging.TermDefinition{
+                  name = model.Name{"test.v.foo"},
+                  metadata = none⟨packaging.EntityMetadata⟩,
+                  signature = none⟨typing.TermSignature⟩,
+                  body = model.Term{
+                    literal = model.Literal{
+                      integer = model.IntegerValue{
+                        int32 = 4:int32}}}}},
+              packaging.Definition{
+                term = packaging.TermDefinition{
+                  name = model.Name{"test.v.t"},
+                  metadata = none⟨packaging.EntityMetadata⟩,
+                  signature = none⟨typing.TermSignature⟩,
+                  body = model.Term{
+                    lambda = model.Lambda{
+                      parameter = model.Name{"foo"},
+                      domain = none⟨model.Type⟩,
+                      body = model.Term{
+                        variable = model.Name{"foo"}}}}}}]}))]
+```
+
+#### parseModules lets a module's own definition shadow its imports (#906)
+
+```
+actual: eithers.either⟨string⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:string. e)
+  (λmods:list packaging.Module. strings.join
+      "\n"
+      (lists.map⟨packaging.Module⟩⟨string⟩
+        (λm:packaging.Module. strings.concat
+            [
+              packaging.ModuleName/ (packaging.Module/name m),
+              "\n",
+              strings.join
+                "\n"
+                (lists.map⟨packaging.Definition⟩⟨string⟩
+                  (λd:packaging.Definition. case packaging.Definition d {
+                      type = λtd:packaging.TypeDefinition. strings.concat
+                            [model.Name/ (packaging.TypeDefinition/name td), " = ", print.model.typeScheme (packaging.TypeDefinition/body td)],
+                      term = λtd:packaging.TermDefinition. strings.concat
+                            [model.Name/ (packaging.TermDefinition/name td), " = ", print.model.term (packaging.TermDefinition/body td)],
+                      primitive = λpd:packaging.PrimitiveDefinition. model.Name/
+                            (packaging.PrimitiveDefinition/name pd)})
+                  (packaging.Module/definitions m))])
+        (lists.drop⟨packaging.Module⟩ 2:int32 mods)))
+  (parse.packaging.parseModules
+    []⟨packaging.Module⟩
+    [
+      ("a.hydra", "module test.a\n\nterm foo = 1:int32\nterm solo = 2:int32\n")⟨string⟩⟨string⟩,
+      ("b.hydra", "module test.b\n\nterm foo = 3:int32\n")⟨string⟩⟨string⟩,
+      ("v.hydra", "module test.v\n\nimport test.a\nimport test.b\n\nterm foo = 4:int32\nterm t = foo\n")⟨string⟩⟨string⟩])
+expected: strings.concat
+  [
+    packaging.ModuleName/
+      (packaging.Module/name
+        packaging.Module{
+          name = packaging.ModuleName{"test.v"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          dependencies = []⟨packaging.ModuleDependency⟩,
+          definitions = [
+            packaging.Definition{
+              term = packaging.TermDefinition{
+                name = model.Name{"test.v.foo"},
+                metadata = none⟨packaging.EntityMetadata⟩,
+                signature = none⟨typing.TermSignature⟩,
+                body = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 4:int32}}}}},
+            packaging.Definition{
+              term = packaging.TermDefinition{
+                name = model.Name{"test.v.t"},
+                metadata = none⟨packaging.EntityMetadata⟩,
+                signature = none⟨typing.TermSignature⟩,
+                body = model.Term{variable = model.Name{"test.v.foo"}}}}]}),
+    "\n",
+    strings.join
+      "\n"
+      (lists.map⟨packaging.Definition⟩⟨string⟩
+        (λd:packaging.Definition. case packaging.Definition d {
+            type = λtd:packaging.TypeDefinition. strings.concat
+                  [model.Name/ (packaging.TypeDefinition/name td), " = ", print.model.typeScheme (packaging.TypeDefinition/body td)],
+            term = λtd:packaging.TermDefinition. strings.concat
+                  [model.Name/ (packaging.TermDefinition/name td), " = ", print.model.term (packaging.TermDefinition/body td)],
+            primitive = λpd:packaging.PrimitiveDefinition. model.Name/
+                  (packaging.PrimitiveDefinition/name pd)})
+        (packaging.Module/definitions
+          packaging.Module{
+            name = packaging.ModuleName{"test.v"},
+            metadata = none⟨packaging.EntityMetadata⟩,
+            dependencies = []⟨packaging.ModuleDependency⟩,
+            definitions = [
+              packaging.Definition{
+                term = packaging.TermDefinition{
+                  name = model.Name{"test.v.foo"},
+                  metadata = none⟨packaging.EntityMetadata⟩,
+                  signature = none⟨typing.TermSignature⟩,
+                  body = model.Term{
+                    literal = model.Literal{
+                      integer = model.IntegerValue{
+                        int32 = 4:int32}}}}},
+              packaging.Definition{
+                term = packaging.TermDefinition{
+                  name = model.Name{"test.v.t"},
+                  metadata = none⟨packaging.EntityMetadata⟩,
+                  signature = none⟨typing.TermSignature⟩,
+                  body = model.Term{variable = model.Name{"test.v.foo"}}}}]}))]
+```
+
 #### parseModules leaves T{x} over a record type as a record (#887)
 
 ```
@@ -5639,6 +6269,88 @@ expected: strings.concat
                     record = model.Record{
                       typeName = model.Name{"test.u.Pt"},
                       fields = [model.Field{name = model.Name{"x"}, term = model.Term{`unit`}}]}}}}]}))]
+```
+
+#### parseModules resolves a bare reference that one import defines, aliased or not (#906)
+
+```
+actual: eithers.either⟨string⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:string. e)
+  (λmods:list packaging.Module. strings.join
+      "\n"
+      (lists.map⟨packaging.Module⟩⟨string⟩
+        (λm:packaging.Module. strings.concat
+            [
+              packaging.ModuleName/ (packaging.Module/name m),
+              "\n",
+              strings.join
+                "\n"
+                (lists.map⟨packaging.Definition⟩⟨string⟩
+                  (λd:packaging.Definition. case packaging.Definition d {
+                      type = λtd:packaging.TypeDefinition. strings.concat
+                            [model.Name/ (packaging.TypeDefinition/name td), " = ", print.model.typeScheme (packaging.TypeDefinition/body td)],
+                      term = λtd:packaging.TermDefinition. strings.concat
+                            [model.Name/ (packaging.TermDefinition/name td), " = ", print.model.term (packaging.TermDefinition/body td)],
+                      primitive = λpd:packaging.PrimitiveDefinition. model.Name/
+                            (packaging.PrimitiveDefinition/name pd)})
+                  (packaging.Module/definitions m))])
+        (lists.drop⟨packaging.Module⟩ 2:int32 mods)))
+  (parse.packaging.parseModules
+    []⟨packaging.Module⟩
+    [
+      ("a.hydra", "module test.a\n\nterm foo = 1:int32\nterm solo = 2:int32\n")⟨string⟩⟨string⟩,
+      ("b.hydra", "module test.b\n\nterm foo = 3:int32\n")⟨string⟩⟨string⟩,
+      ("v.hydra", "module test.v\n\nimport test.a as a\nimport test.b\n\nterm t = solo\nterm u = a.foo\n")⟨string⟩⟨string⟩])
+expected: strings.concat
+  [
+    packaging.ModuleName/
+      (packaging.Module/name
+        packaging.Module{
+          name = packaging.ModuleName{"test.v"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          dependencies = []⟨packaging.ModuleDependency⟩,
+          definitions = [
+            packaging.Definition{
+              term = packaging.TermDefinition{
+                name = model.Name{"test.v.t"},
+                metadata = none⟨packaging.EntityMetadata⟩,
+                signature = none⟨typing.TermSignature⟩,
+                body = model.Term{variable = model.Name{"test.a.solo"}}}},
+            packaging.Definition{
+              term = packaging.TermDefinition{
+                name = model.Name{"test.v.u"},
+                metadata = none⟨packaging.EntityMetadata⟩,
+                signature = none⟨typing.TermSignature⟩,
+                body = model.Term{variable = model.Name{"test.a.foo"}}}}]}),
+    "\n",
+    strings.join
+      "\n"
+      (lists.map⟨packaging.Definition⟩⟨string⟩
+        (λd:packaging.Definition. case packaging.Definition d {
+            type = λtd:packaging.TypeDefinition. strings.concat
+                  [model.Name/ (packaging.TypeDefinition/name td), " = ", print.model.typeScheme (packaging.TypeDefinition/body td)],
+            term = λtd:packaging.TermDefinition. strings.concat
+                  [model.Name/ (packaging.TermDefinition/name td), " = ", print.model.term (packaging.TermDefinition/body td)],
+            primitive = λpd:packaging.PrimitiveDefinition. model.Name/
+                  (packaging.PrimitiveDefinition/name pd)})
+        (packaging.Module/definitions
+          packaging.Module{
+            name = packaging.ModuleName{"test.v"},
+            metadata = none⟨packaging.EntityMetadata⟩,
+            dependencies = []⟨packaging.ModuleDependency⟩,
+            definitions = [
+              packaging.Definition{
+                term = packaging.TermDefinition{
+                  name = model.Name{"test.v.t"},
+                  metadata = none⟨packaging.EntityMetadata⟩,
+                  signature = none⟨typing.TermSignature⟩,
+                  body = model.Term{variable = model.Name{"test.a.solo"}}}},
+              packaging.Definition{
+                term = packaging.TermDefinition{
+                  name = model.Name{"test.v.u"},
+                  metadata = none⟨packaging.EntityMetadata⟩,
+                  signature = none⟨typing.TermSignature⟩,
+                  body = model.Term{variable = model.Name{"test.a.foo"}}}}]}))]
 ```
 
 #### parseModules resolves the wrapped name of T{x} through the imports and aliases (#887)
@@ -7533,7 +8245,7 @@ expected: "wrap (list int32)"
 
 ```
 actual: print.packaging.typeDefinition
-  maps.empty⟨packaging.ModuleName⟩⟨string⟩
+  (maps.empty⟨packaging.ModuleName⟩⟨string⟩, sets.empty⟨string⟩)⟨map packaging.ModuleName string⟩⟨set string⟩
   packaging.TypeDefinition{
     name = model.Name{"Pair"},
     metadata = none⟨packaging.EntityMetadata⟩,
@@ -7551,7 +8263,7 @@ actual: print.packaging.typeDefinition
                     variable = model.Name{"a"}},
                   second = model.Type{
                     variable = model.Name{"b"}}}}}}}},
-      constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}
+      constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}
 expected: "type Pair a b = (a, b)"
 ```
 
@@ -8026,7 +8738,7 @@ expected: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
 
 ```
 actual: print.packaging.termDefinition
-  maps.empty⟨packaging.ModuleName⟩⟨string⟩
+  (maps.empty⟨packaging.ModuleName⟩⟨string⟩, sets.empty⟨string⟩)⟨map packaging.ModuleName string⟩⟨set string⟩
   packaging.TermDefinition{
     name = model.Name{"capitalize"},
     metadata = none⟨packaging.EntityMetadata⟩,
@@ -8048,7 +8760,7 @@ expected: "## Capitalize the first letter of a string\nterm capitalize = mapFirs
 
 ```
 actual: print.packaging.termDefinition
-  maps.empty⟨packaging.ModuleName⟩⟨string⟩
+  (maps.empty⟨packaging.ModuleName⟩⟨string⟩, sets.empty⟨string⟩)⟨map packaging.ModuleName string⟩⟨set string⟩
   packaging.TermDefinition{
     name = model.Name{"identity"},
     metadata = none⟨packaging.EntityMetadata⟩,
@@ -8061,7 +8773,7 @@ expected: "term identity = x"
 
 ```
 actual: print.packaging.termDefinition
-  maps.empty⟨packaging.ModuleName⟩⟨string⟩
+  (maps.empty⟨packaging.ModuleName⟩⟨string⟩, sets.empty⟨string⟩)⟨map packaging.ModuleName string⟩⟨set string⟩
   packaging.TermDefinition{
     name = model.Name{"charAt"},
     metadata = none⟨packaging.EntityMetadata⟩,
@@ -8084,7 +8796,7 @@ expected: "## Get a character by index\nterm charAt = impl@{availableSince = \"0
 
 ```
 actual: print.packaging.termDefinition
-  maps.empty⟨packaging.ModuleName⟩⟨string⟩
+  (maps.empty⟨packaging.ModuleName⟩⟨string⟩, sets.empty⟨string⟩)⟨map packaging.ModuleName string⟩⟨set string⟩
   packaging.TermDefinition{
     name = model.Name{"wrapped"},
     metadata = none⟨packaging.EntityMetadata⟩,
@@ -8529,8 +9241,8 @@ actual: print.packaging.moduleDefinitionWith
     name = packaging.ModuleName{"hydra.example.ambiguous"},
     metadata = none⟨packaging.EntityMetadata⟩,
     dependencies = [
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨packaging.PackageName⟩},
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.foo"}, package = none⟨packaging.PackageName⟩}],
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.foo"}, package = none⟨PackageName⟩}],
     definitions = [
       packaging.Definition{
         type = packaging.TypeDefinition{
@@ -8540,7 +9252,7 @@ actual: print.packaging.moduleDefinitionWith
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.logic.ifElse"}},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
 expected: "# hydra-syntax: 2\nmodule hydra.example.ambiguous\n\nimport hydra.logic\n\ntype UsesIfElse = ifElse"
 ```
 
@@ -8589,8 +9301,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
         name = packaging.ModuleName{"hydra.example.ambiguous"},
         metadata = none⟨packaging.EntityMetadata⟩,
         dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨packaging.PackageName⟩},
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.foo"}, package = none⟨packaging.PackageName⟩}],
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨PackageName⟩},
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.foo"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             type = packaging.TypeDefinition{
@@ -8600,7 +9312,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.logic.ifElse"}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
 expected: strings.concat
   [
     packaging.ModuleName/
@@ -8609,8 +9321,8 @@ expected: strings.concat
           name = packaging.ModuleName{"hydra.example.ambiguous"},
           metadata = none⟨packaging.EntityMetadata⟩,
           dependencies = [
-            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨packaging.PackageName⟩},
-            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.foo"}, package = none⟨packaging.PackageName⟩}],
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨PackageName⟩},
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.foo"}, package = none⟨PackageName⟩}],
           definitions = [
             packaging.Definition{
               type = packaging.TypeDefinition{
@@ -8620,7 +9332,7 @@ expected: strings.concat
                   variables = []⟨model.Name⟩,
                   body = model.Type{
                     variable = model.Name{"hydra.logic.ifElse"}},
-                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}),
+                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
     "\n",
     strings.join
       "\n"
@@ -8637,8 +9349,8 @@ expected: strings.concat
             name = packaging.ModuleName{"hydra.example.ambiguous"},
             metadata = none⟨packaging.EntityMetadata⟩,
             dependencies = [
-              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨packaging.PackageName⟩},
-              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.foo"}, package = none⟨packaging.PackageName⟩}],
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨PackageName⟩},
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.foo"}, package = none⟨PackageName⟩}],
             definitions = [
               packaging.Definition{
                 type = packaging.TypeDefinition{
@@ -8648,7 +9360,7 @@ expected: strings.concat
                     variables = []⟨model.Name⟩,
                     body = model.Type{
                       variable = model.Name{"hydra.logic.ifElse"}},
-                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))]
+                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
 ```
 
 #### a cross-module one-field construct over a KNOWN union type name parses as an injection, not a record (#5/#837)
@@ -8677,7 +9389,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.example.crossmoduleinject"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.shapes"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.shapes"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -8732,10 +9444,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
         name = packaging.ModuleName{"hydra.example.idempotenceclash"},
         metadata = none⟨packaging.EntityMetadata⟩,
         dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.used"}, package = none⟨packaging.PackageName⟩},
-          packaging.ModuleDependency{
-            module = packaging.ModuleName{"hydra.unreferencedclash"},
-            package = none⟨packaging.PackageName⟩}],
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.used"}, package = none⟨PackageName⟩},
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.unreferencedclash"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             type = packaging.TypeDefinition{
@@ -8745,7 +9455,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.used.shared"}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
 expected: print.packaging.moduleDefinitionWith
   (maps.fromList⟨packaging.ModuleName⟩⟨set model.Name⟩
     [
@@ -8760,10 +9470,8 @@ expected: print.packaging.moduleDefinitionWith
     name = packaging.ModuleName{"hydra.example.idempotenceclash"},
     metadata = none⟨packaging.EntityMetadata⟩,
     dependencies = [
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.used"}, package = none⟨packaging.PackageName⟩},
-      packaging.ModuleDependency{
-        module = packaging.ModuleName{"hydra.unreferencedclash"},
-        package = none⟨packaging.PackageName⟩}],
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.used"}, package = none⟨PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.unreferencedclash"}, package = none⟨PackageName⟩}],
     definitions = [
       packaging.Definition{
         type = packaging.TypeDefinition{
@@ -8773,7 +9481,7 @@ expected: print.packaging.moduleDefinitionWith
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.used.shared"}},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
 ```
 
 #### an import's local name colliding with the module's OWN definition forces qualification
@@ -8788,7 +9496,7 @@ actual: print.packaging.moduleDefinitionWith
   packaging.Module{
     name = packaging.ModuleName{"hydra.example.ownclash"},
     metadata = none⟨packaging.EntityMetadata⟩,
-    dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.lib"}, package = none⟨packaging.PackageName⟩}],
+    dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.lib"}, package = none⟨PackageName⟩}],
     definitions = [
       packaging.Definition{
         type = packaging.TypeDefinition{
@@ -8799,7 +9507,7 @@ actual: print.packaging.moduleDefinitionWith
             body = model.Type{
               literal = model.LiteralType{
                 `string`}},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
       packaging.Definition{
         type = packaging.TypeDefinition{
           name = model.Name{"hydra.example.ownclash.UsesLibWidget"},
@@ -8808,7 +9516,7 @@ actual: print.packaging.moduleDefinitionWith
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.lib.Widget"}},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
 expected: "# hydra-syntax: 2\nmodule hydra.example.ownclash\n\nimport hydra.lib as lib\n\ntype Widget = string\n\ntype UsesLibWidget = lib.Widget"
 ```
 
@@ -8848,7 +9556,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.example.ownclash"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.lib"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.lib"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             type = packaging.TypeDefinition{
@@ -8859,7 +9567,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 body = model.Type{
                   literal = model.LiteralType{
                     `string`}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
           packaging.Definition{
             type = packaging.TypeDefinition{
               name = model.Name{"hydra.example.ownclash.UsesLibWidget"},
@@ -8868,7 +9576,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.lib.Widget"}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
 expected: strings.concat
   [
     packaging.ModuleName/
@@ -8876,7 +9584,7 @@ expected: strings.concat
         packaging.Module{
           name = packaging.ModuleName{"hydra.example.ownclash"},
           metadata = none⟨packaging.EntityMetadata⟩,
-          dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.lib"}, package = none⟨packaging.PackageName⟩}],
+          dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.lib"}, package = none⟨PackageName⟩}],
           definitions = [
             packaging.Definition{
               type = packaging.TypeDefinition{
@@ -8887,7 +9595,7 @@ expected: strings.concat
                   body = model.Type{
                     literal = model.LiteralType{
                       `string`}},
-                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
+                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
             packaging.Definition{
               type = packaging.TypeDefinition{
                 name = model.Name{"hydra.example.ownclash.UsesLibWidget"},
@@ -8896,7 +9604,7 @@ expected: strings.concat
                   variables = []⟨model.Name⟩,
                   body = model.Type{
                     variable = model.Name{"hydra.lib.Widget"}},
-                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}),
+                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
     "\n",
     strings.join
       "\n"
@@ -8912,7 +9620,7 @@ expected: strings.concat
           packaging.Module{
             name = packaging.ModuleName{"hydra.example.ownclash"},
             metadata = none⟨packaging.EntityMetadata⟩,
-            dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.lib"}, package = none⟨packaging.PackageName⟩}],
+            dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.lib"}, package = none⟨PackageName⟩}],
             definitions = [
               packaging.Definition{
                 type = packaging.TypeDefinition{
@@ -8923,7 +9631,7 @@ expected: strings.concat
                     body = model.Type{
                       literal = model.LiteralType{
                         `string`}},
-                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
+                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
               packaging.Definition{
                 type = packaging.TypeDefinition{
                   name = model.Name{"hydra.example.ownclash.UsesLibWidget"},
@@ -8932,7 +9640,7 @@ expected: strings.concat
                     variables = []⟨model.Name⟩,
                     body = model.Type{
                       variable = model.Name{"hydra.lib.Widget"}},
-                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))]
+                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
 ```
 
 #### a same-local-name module that is NOT imported does not block bareness (scoped collision check)
@@ -8951,7 +9659,7 @@ actual: print.packaging.moduleDefinitionWith
   packaging.Module{
     name = packaging.ModuleName{"hydra.example.unimported"},
     metadata = none⟨packaging.EntityMetadata⟩,
-    dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨packaging.PackageName⟩}],
+    dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨PackageName⟩}],
     definitions = [
       packaging.Definition{
         type = packaging.TypeDefinition{
@@ -8961,7 +9669,7 @@ actual: print.packaging.moduleDefinitionWith
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.logic.ifElse"}},
-            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
 expected: "# hydra-syntax: 2\nmodule hydra.example.unimported\n\nimport hydra.logic\n\ntype UsesIfElse = ifElse"
 ```
 
@@ -9009,7 +9717,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.example.unimported"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨packaging.PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨PackageName⟩}],
         definitions = [
           packaging.Definition{
             type = packaging.TypeDefinition{
@@ -9019,7 +9727,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.logic.ifElse"}},
-                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
 expected: strings.concat
   [
     packaging.ModuleName/
@@ -9027,7 +9735,7 @@ expected: strings.concat
         packaging.Module{
           name = packaging.ModuleName{"hydra.example.unimported"},
           metadata = none⟨packaging.EntityMetadata⟩,
-          dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨packaging.PackageName⟩}],
+          dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨PackageName⟩}],
           definitions = [
             packaging.Definition{
               type = packaging.TypeDefinition{
@@ -9037,7 +9745,7 @@ expected: strings.concat
                   variables = []⟨model.Name⟩,
                   body = model.Type{
                     variable = model.Name{"hydra.logic.ifElse"}},
-                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}),
+                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
     "\n",
     strings.join
       "\n"
@@ -9053,7 +9761,7 @@ expected: strings.concat
           packaging.Module{
             name = packaging.ModuleName{"hydra.example.unimported"},
             metadata = none⟨packaging.EntityMetadata⟩,
-            dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨packaging.PackageName⟩}],
+            dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.logic"}, package = none⟨PackageName⟩}],
             definitions = [
               packaging.Definition{
                 type = packaging.TypeDefinition{
@@ -9063,5 +9771,5 @@ expected: strings.concat
                     variables = []⟨model.Name⟩,
                     body = model.Type{
                       variable = model.Name{"hydra.logic.ifElse"}},
-                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))]
+                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
 ```
