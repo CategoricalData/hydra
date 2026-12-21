@@ -118,6 +118,7 @@ authors. (`!` additionally admits the Unicode synonym `¬`.) The printer never e
 | `<` `<=` `==` `>=` `>` | comparison operator sugar (§3; over `ordering.*`/`equality.equal`) |
 | `&&` `\|\|` `!` (`¬`) | boolean operator sugar (§3; over `logic.and`/`or`/`not`) |
 | `\|>` | pipeline operator sugar (§3; `x \|> f` = `f x`) |
+| `>>` | forward-composition operator sugar (§3; `f >> g` = `functions.compose g f`, #949) |
 
 **Typing the Unicode operators.**
 The ASCII spellings above are always accepted, but the printer writes `λ`, `Λ`, `∀`, `→`, `⟨`, and `⟩`,
@@ -268,15 +269,18 @@ Precedence, tightest to loosest:
 1. postfix: `@` annotation, `⟨T⟩` type application
 2. application: adjacency, left-associative
 3. infix/prefix operator sugar (#811, parse-only): `!`/`¬` prefix, then (tightest to loosest)
-   `*` `/`, `+` `-`, comparison (`<` `<=` `==` `>=` `>`), `&&`, `||`, `|>` — all looser than
+   `*` `/`, `+` `-`, comparison (`<` `<=` `==` `>=` `>`), `&&`, `||`, `>>`, `|>` — all looser than
    application and tighter than `→`, so `f x + g y` parses as `(f x) + (g y)`, and `a + b → c`
    parses as `(a + b) → c`. The relative order follows conventional precedence (arithmetic
    tighter than comparison, comparison tighter than boolean, pipeline loosest). `*` `/` `+` `-`
-   and `|>` are left-associative; `&&` `||` are right-associative (matching `logic.and`/`or`'s
+   `>>` and `|>` are left-associative; `&&` `||` are right-associative (matching `logic.and`/`or`'s
    short-circuit nesting). Every binary operator must be surrounded by whitespace on both sides
    (`a / b`, `a < b`, `x |> f`). Abutting `/` is reserved for projection paths (`Person/name`), and
    #857 applies the same rule to every binary operator for uniformity, so `a/b`, `a<b` and `a <b`
    are not operator expressions. Prefix `!`/`¬` abuts its operand (`!a`).
+   `f >> g` is forward composition ("`f`, then `g`") and desugars to `hydra.core.lib.functions.compose g f`, so
+   `f >> g >> h` is `compose h (compose g f)`. It binds tighter than `|>`, so `x |> f >> g` is `x |> (f >> g)`
+   (as in Elm and F#), and looser than `||`.
    The parser accepts these and desugars immediately to the
    `hydra.core.lib.*` primitive applications below; the printer emits the prefix form (parse-only,
    per §1's carve-out). Concat `++` is NOT yet included — it maps to two primitives
@@ -615,7 +619,17 @@ Notes:
     Paths therefore never collide with division: `a / b` is division (§3), and the abutting `a/b` is
     neither a path nor an operator expression.
     A space after `Meters/` is needed before an argument (`Meters/ x`), since `Meters/x` projects field `x`.
-    Chained paths (`Name/f1/f2`) are rejected for now.
+    **Chains (#949).** An *applied* path may continue through nested records: `Person/info/email x` means
+    `Info/email (Person/info x)`.
+    Each step after the first takes its record type from the schema, as the type of the previous field,
+    so a chain is resolved after parsing, when the type definitions of the module and its dependencies are known.
+    Longer chains work the same way, step by step: `A/f1/f2/f3 x` is `C/f3 (B/f2 (A/f1 x))`.
+    Every step but the last must have a named record type; a step through `optional`, `list`, `either`,
+    or any other non-record type is an error naming the step and the type found.
+    An *unapplied* chain is the forward composition of its steps, with no invented name:
+    `Person/info/email` is `functions.compose Info/email Person/info`, i.e. `Person/info >> Info/email`.
+    Like the operator sugar, chains are parse-only: the printer writes the expansion, nested projections for an
+    applied chain and `functions.compose` for an unapplied one, and never re-forms a chain.
     The printer emits `Person/firstName` and `Meters/` when the type's local name is capitalized (and, for a
     projection, the field name is bare), and the bracket forms `Person[firstName]` and `Meters[]` otherwise.
   - The whitespace rule is load-bearing: `Name{…}` / `Name[…]` (abutting) are sugar; `Name {…}` /
