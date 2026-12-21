@@ -23,6 +23,14 @@ public class Comparing {
         if (a == null) return -1;
         if (b == null) return 1;
 
+        // Strings: compare by Unicode code point rather than UTF-16 code unit
+        // (native String.compareTo), which misorders an astral character (code
+        // point > 0xFFFF, a surrogate pair) relative to a BMP private-use
+        // character (U+E000-FFFF, a single unit).
+        if (a instanceof String && b instanceof String) {
+            return compareStringsByCodePoint((String) a, (String) b);
+        }
+
         // Decimals: numeric value first, then scale as tiebreak (docs/specification/
         // ordering-and-equality.md: 1.1 < 1.10, distinct unequal values).
         // BigDecimal.compareTo ignores scale, so it cannot be used alone here.
@@ -45,24 +53,27 @@ public class Comparing {
             return compareSets((Set<?>) a, (Set<?>) b);
         }
 
-        // Strings: compare by Unicode code point rather than UTF-16 code unit
-        // (native String.compareTo), which misorders an astral character (code
-        // point > 0xFFFF, a surrogate pair) relative to a BMP private-use
-        // character (U+E000-FFFF, a single unit).
-        if (a instanceof String && b instanceof String) {
-            return compareStringsByCodePoint((String) a, (String) b);
-        }
-
         // Default: use Comparable
         return ((Comparable<Object>) a).compareTo(b);
     }
 
     /**
      * Compares two strings by Unicode code point rather than UTF-16 code unit.
+     * The two orders differ only when the first differing chars are a surrogate (D800-DFFF) against a
+     * char in E000-FFFF (an astral character against a BMP one). So this finds the first differing char
+     * and runs the code point loop only when a surrogate sits there (no allocation, no per-step decoding).
      */
     public static int compareStringsByCodePoint(String a, String b) {
-        int i = 0, j = 0;
         int lenA = a.length(), lenB = b.length();
+        int n = Math.min(lenA, lenB);
+        int i = 0;
+        while (i < n && a.charAt(i) == b.charAt(i)) i++;
+        if (i == n) return Integer.compare(lenA, lenB);
+        char x = a.charAt(i), y = b.charAt(i);
+        if (!Character.isSurrogate(x) && !Character.isSurrogate(y)) return Integer.compare(x, y);
+        // Surrogate involved: compare by code point, from the start of the pair that the mismatch is in.
+        if (i > 0 && Character.isHighSurrogate(a.charAt(i - 1))) i--;
+        int j = i;
         while (i < lenA && j < lenB) {
             int cpA = a.codePointAt(i);
             int cpB = b.codePointAt(j);

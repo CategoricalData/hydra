@@ -60,6 +60,6 @@ public class Gte extends PrimitiveFunction {
      */
     @SuppressWarnings("unchecked")
     public static <A> Boolean apply(A left, A right) {
-        return ((Comparable) left).compareTo(right) >= 0;
+        return hydra.core.overlay.java.util.Comparing.compare(left, right) >= 0;
     }
 }

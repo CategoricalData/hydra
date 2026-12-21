@@ -58,6 +58,6 @@ public class Min extends PrimitiveFunction {
      */
     @SuppressWarnings("unchecked")
     public static <A> A apply(A left, A right) {
-        return ((Comparable) left).compareTo(right) <= 0 ? left : right;
+        return hydra.core.overlay.java.util.Comparing.compare(left, right) <= 0 ? left : right;
     }
 }

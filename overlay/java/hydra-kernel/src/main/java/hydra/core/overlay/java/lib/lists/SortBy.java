@@ -9,7 +9,6 @@ import hydra.core.graph.Graph;
 import hydra.core.overlay.java.tools.PrimitiveFunction;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.function.Function;
 
@@ -79,7 +78,7 @@ public class SortBy extends PrimitiveFunction {
     @SuppressWarnings("unchecked")
     public static <X, Y> List<X> apply(Function<X, Y> f, List<X> lst) {
         ArrayList<X> scratch = new ArrayList<>(lst);
-        scratch.sort(Comparator.comparing(x -> (Comparable) f.apply(x)));
+        scratch.sort((x, y) -> hydra.core.overlay.java.util.Comparing.compare(f.apply(x), f.apply(y)));
         return ConsList.fromList(scratch);
     }
 }

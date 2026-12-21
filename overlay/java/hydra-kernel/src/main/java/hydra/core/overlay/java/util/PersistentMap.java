@@ -145,7 +145,7 @@ public abstract class PersistentMap<K, V> implements Map<K, V>, Iterable<Map.Ent
         PersistentMap<K, V> node = this;
         while (node instanceof Node) {
             Node<K, V> n = (Node<K, V>) node;
-            int cmp = ((Comparable<K>) key).compareTo(n.key);
+            int cmp = hydra.core.overlay.java.util.Comparing.compare(key, n.key);
             if (cmp < 0) {
                 node = n.left;
             } else if (cmp > 0) {
@@ -187,7 +187,7 @@ public abstract class PersistentMap<K, V> implements Map<K, V>, Iterable<Map.Ent
             return new Node<>(RED, empty(), key, value, empty(), 1);
         }
         Node<K, V> n = (Node<K, V>) tree;
-        int cmp = ((Comparable<K>) key).compareTo(n.key);
+        int cmp = hydra.core.overlay.java.util.Comparing.compare(key, n.key);
         if (cmp < 0) {
             return balance(n.color, ins(n.left, key, value), n.key, n.value, n.right);
         } else if (cmp > 0) {
@@ -223,7 +223,7 @@ public abstract class PersistentMap<K, V> implements Map<K, V>, Iterable<Map.Ent
             return tree;
         }
         Node<K, V> n = (Node<K, V>) tree;
-        int cmp = ((Comparable<K>) key).compareTo(n.key);
+        int cmp = hydra.core.overlay.java.util.Comparing.compare(key, n.key);
         if (cmp < 0) {
             PersistentMap<K, V> newLeft = del(n.left, key);
             if (newLeft == n.left) {
@@ -682,9 +682,9 @@ public abstract class PersistentMap<K, V> implements Map<K, V>, Iterable<Map.Ent
         while (it1.hasNext() && it2.hasNext()) {
             Map.Entry<K, V> e1 = it1.next();
             Map.Entry e2 = (Map.Entry) it2.next();
-            int cmp = ((Comparable) e1.getKey()).compareTo(e2.getKey());
+            int cmp = hydra.core.overlay.java.util.Comparing.compare(e1.getKey(), e2.getKey());
             if (cmp != 0) return cmp;
-            cmp = ((Comparable) e1.getValue()).compareTo(e2.getValue());
+            cmp = hydra.core.overlay.java.util.Comparing.compare(e1.getValue(), e2.getValue());
             if (cmp != 0) return cmp;
         }
         return Integer.compare(this.size(), other.size());

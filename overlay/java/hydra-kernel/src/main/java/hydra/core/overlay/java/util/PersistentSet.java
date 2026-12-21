@@ -399,7 +399,7 @@ public class PersistentSet<T> implements Set<T>, Serializable, Comparable<Persis
         Iterator<T> it1 = this.iterator();
         Iterator it2 = other.iterator();
         while (it1.hasNext() && it2.hasNext()) {
-            int cmp = ((Comparable) it1.next()).compareTo(it2.next());
+            int cmp = hydra.core.overlay.java.util.Comparing.compare(it1.next(), it2.next());
             if (cmp != 0) return cmp;
         }
         return Integer.compare(this.size(), other.size());

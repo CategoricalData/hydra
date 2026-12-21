@@ -52,7 +52,7 @@ public class Sort extends PrimitiveFunction {
     @SuppressWarnings("unchecked")
     public static <X> List<X> apply(List<X> lst) {
         ArrayList<X> scratch = new ArrayList<>(lst);
-        scratch.sort((a, b) -> ((Comparable) a).compareTo(b));
+        scratch.sort((a, b) -> hydra.core.overlay.java.util.Comparing.compare(a, b));
         return ConsList.fromList(scratch);
     }
 }
