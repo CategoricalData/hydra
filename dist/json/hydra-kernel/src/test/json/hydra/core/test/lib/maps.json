@@ -3763,6 +3763,168 @@
                                                         "term": {
                                                           "list": [
                                                             {
+                                                              "wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.lib.maps.keys.returnsKeysInOrder"}}}}]}}]}},
+                                                {
+                                                  "record": {
+                                                    "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                                    "fields": [
+                                                      {"name": "name", "term": {"literal": {"string": "astral key after BMP key (code point)"}}},
+                                                      {
+                                                        "name": "case",
+                                                        "term": {
+                                                          "inject": {
+                                                            "typeName": "hydra.core.testing.TestCase",
+                                                            "field": {
+                                                              "name": "universal",
+                                                              "term": {
+                                                                "record": {
+                                                                  "typeName": "hydra.core.testing.UniversalTestCase",
+                                                                  "fields": [
+                                                                    {
+                                                                      "name": "actual",
+                                                                      "term": {
+                                                                        "lambda": {
+                                                                          "parameter": "_",
+                                                                          "domain": "unit",
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "lambda": {
+                                                                                  "parameter": "xs",
+                                                                                  "domain": {"list": {"literal": "string"}},
+                                                                                  "body": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"literal": "string"}}},
+                                                                                          "argument": {
+                                                                                            "lambda": {
+                                                                                              "parameter": "s",
+                                                                                              "domain": {"literal": "string"},
+                                                                                              "body": {"application": {"function": {"variable": "hydra.core.lib.literals.printString"}, "argument": {"variable": "s"}}}}}}},
+                                                                                      "argument": {"variable": "xs"}}}}},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "typeApplication": {
+                                                                                      "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.keys"}, "type": {"literal": "string"}}},
+                                                                                      "type": {"literal": {"integer": "int32"}}}},
+                                                                                  "argument": {
+                                                                                    "map": [
+                                                                                      {"key": {"literal": {"string": "～"}}, "value": {"literal": {"integer": {"int32": 2}}}},
+                                                                                      {"key": {"literal": {"string": "😀"}}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}}}}}},
+                                                                    {
+                                                                      "name": "expected",
+                                                                      "term": {
+                                                                        "lambda": {
+                                                                          "parameter": "_",
+                                                                          "domain": "unit",
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "lambda": {
+                                                                                  "parameter": "xs",
+                                                                                  "domain": {"list": {"literal": "string"}},
+                                                                                  "body": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"literal": "string"}}},
+                                                                                          "argument": {
+                                                                                            "lambda": {
+                                                                                              "parameter": "s",
+                                                                                              "domain": {"literal": "string"},
+                                                                                              "body": {"application": {"function": {"variable": "hydra.core.lib.literals.printString"}, "argument": {"variable": "s"}}}}}}},
+                                                                                      "argument": {"variable": "xs"}}}}},
+                                                                              "argument": {"list": [{"literal": {"string": "～"}}, {"literal": {"string": "😀"}}]}}}}}}]}}}}}},
+                                                      {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                                      {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                                      {
+                                                        "name": "provisions",
+                                                        "term": {
+                                                          "list": [
+                                                            {
+                                                              "wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.lib.maps.keys.returnsKeysInOrder"}}}}]}}]}},
+                                                {
+                                                  "record": {
+                                                    "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                                    "fields": [
+                                                      {"name": "name", "term": {"literal": {"string": "U+10000 key after U+E000 key (code point)"}}},
+                                                      {
+                                                        "name": "case",
+                                                        "term": {
+                                                          "inject": {
+                                                            "typeName": "hydra.core.testing.TestCase",
+                                                            "field": {
+                                                              "name": "universal",
+                                                              "term": {
+                                                                "record": {
+                                                                  "typeName": "hydra.core.testing.UniversalTestCase",
+                                                                  "fields": [
+                                                                    {
+                                                                      "name": "actual",
+                                                                      "term": {
+                                                                        "lambda": {
+                                                                          "parameter": "_",
+                                                                          "domain": "unit",
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "lambda": {
+                                                                                  "parameter": "xs",
+                                                                                  "domain": {"list": {"literal": "string"}},
+                                                                                  "body": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"literal": "string"}}},
+                                                                                          "argument": {
+                                                                                            "lambda": {
+                                                                                              "parameter": "s",
+                                                                                              "domain": {"literal": "string"},
+                                                                                              "body": {"application": {"function": {"variable": "hydra.core.lib.literals.printString"}, "argument": {"variable": "s"}}}}}}},
+                                                                                      "argument": {"variable": "xs"}}}}},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "typeApplication": {
+                                                                                      "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.keys"}, "type": {"literal": "string"}}},
+                                                                                      "type": {"literal": {"integer": "int32"}}}},
+                                                                                  "argument": {
+                                                                                    "map": [
+                                                                                      {"key": {"literal": {"string": ""}}, "value": {"literal": {"integer": {"int32": 2}}}},
+                                                                                      {"key": {"literal": {"string": "𐀀"}}, "value": {"literal": {"integer": {"int32": 1}}}}]}}}}}}}},
+                                                                    {
+                                                                      "name": "expected",
+                                                                      "term": {
+                                                                        "lambda": {
+                                                                          "parameter": "_",
+                                                                          "domain": "unit",
+                                                                          "body": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "lambda": {
+                                                                                  "parameter": "xs",
+                                                                                  "domain": {"list": {"literal": "string"}},
+                                                                                  "body": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {"typeApplication": {"body": {"variable": "hydra.core.print.model.list"}, "type": {"literal": "string"}}},
+                                                                                          "argument": {
+                                                                                            "lambda": {
+                                                                                              "parameter": "s",
+                                                                                              "domain": {"literal": "string"},
+                                                                                              "body": {"application": {"function": {"variable": "hydra.core.lib.literals.printString"}, "argument": {"variable": "s"}}}}}}},
+                                                                                      "argument": {"variable": "xs"}}}}},
+                                                                              "argument": {"list": [{"literal": {"string": ""}}, {"literal": {"string": "𐀀"}}]}}}}}}]}}}}}},
+                                                      {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                                      {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                                      {
+                                                        "name": "provisions",
+                                                        "term": {
+                                                          "list": [
+                                                            {
                                                               "wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.lib.maps.keys.returnsKeysInOrder"}}}}]}}]}}]}}]}},
                                     {
                                       "record": {
