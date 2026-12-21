@@ -120,7 +120,9 @@ orderingGtStrings :: TypedTerm TestGroup
 orderingGtStrings = subgroup "strictGreaterThan" [
   test "greater (lexicographic)" "zebra" "apple" true,
   test "equal (string)" "hello" "hello" false,
-  test "less (string)" "apple" "banana" false]
+  test "less (string)" "apple" "banana" false,
+  -- Code point order (#981): U+FF5E (BMP) < U+1F600 (astral), though UTF-16 code units order them the other way
+  test "astral after BMP (code point)" "\128512" "\65374" true]
   where
     test name x y result = primCaseWithProvisions name ["strictGreaterThan"] DefOrdering.gt [string x, string y] result
 
@@ -179,7 +181,10 @@ orderingLtStrings :: TypedTerm TestGroup
 orderingLtStrings = subgroup "strictLessThan" [
   test "less (lexicographic)" "apple" "banana" true,
   test "equal (string)" "hello" "hello" false,
-  test "greater (string)" "zebra" "apple" false]
+  test "greater (string)" "zebra" "apple" false,
+  -- Code point order (#981): U+FF5E (BMP) < U+1F600 (astral), though UTF-16 code units order them the other way
+  test "BMP before astral (code point)" "\65374" "\128512" true,
+  test "U+E000 before U+10000 (code point)" "\57344" "\65536" true]
   where
     test name x y result = primCaseWithProvisions name ["strictLessThan"] DefOrdering.lt [string x, string y] result
 
@@ -230,7 +235,9 @@ orderingMaxStrings :: TypedTerm TestGroup
 orderingMaxStrings = subgroup "returnsLargerOperand" [
   test "first greater (string)" "zebra" "apple" "zebra",
   test "second greater (string)" "apple" "zebra" "zebra",
-  test "equal (string)" "hello" "hello" "hello"]
+  test "equal (string)" "hello" "hello" "hello",
+  -- Code point order (#981): U+FF5E (BMP) < U+1F600 (astral), though UTF-16 code units order them the other way
+  test "astral larger than BMP (code point)" "\65374" "\128512" "\128512"]
   where
     test name x y result = primCaseWithProvisions name ["returnsLargerOperand"] DefOrdering.max [string x, string y] (string result)
 

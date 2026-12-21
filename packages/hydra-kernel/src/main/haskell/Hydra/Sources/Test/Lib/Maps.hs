@@ -49,6 +49,10 @@ module_ = Module {
 pMap :: [(Int, String)] -> TypedTerm (M.Map Int String)
 pMap pairs = Phantoms.map $ M.fromList $ fmap (\(k, v) -> (Phantoms.int32 k, Phantoms.string v)) pairs
 
+-- String-keyed map with int values, for the code point ordering tests (#981)
+pStringKeyMap :: [(String, Int)] -> TypedTerm (M.Map String Int)
+pStringKeyMap pairs = Phantoms.map $ M.fromList $ fmap (\(k, v) -> (Phantoms.string k, Phantoms.int32 v)) pairs
+
 pPairList :: [(Int, String)] -> TypedTerm [(Int, String)]
 pPairList pairs = Phantoms.list $ fmap (\(k, v) -> Phantoms.pair (Phantoms.int32 k) (Phantoms.string v)) pairs
 
@@ -246,13 +250,19 @@ mapsKeys :: TypedTerm TestGroup
 mapsKeys = supergroup "keys" [
   subgroup "returnsKeysInOrder" [
     test "get all keys" "returnsKeysInOrder" [(1, "a"), (2, "b"), (3, "c")] [1, 2, 3],
-    test "unsorted keys" "returnsKeysInOrder" [(3, "c"), (1, "a"), (2, "b")] [1, 2, 3]],
+    test "unsorted keys" "returnsKeysInOrder" [(3, "c"), (1, "a"), (2, "b")] [1, 2, 3],
+    -- Strings order by code point, not UTF-16 code unit (#981): U+FF5E < U+1F600 and U+E000 < U+10000
+    testStrings "astral key after BMP key (code point)" [("\128512", 1), ("\65374", 2)] ["\65374", "\128512"],
+    testStrings "U+10000 key after U+E000 key (code point)" [("\65536", 1), ("\57344", 2)] ["\57344", "\65536"]],
   subgroup "emptyInput" [
     test "empty map" "emptyInput" [] []]]
   where
     test name segment m result = evalPairWithProvisions name [segment] DefMaps.keys showIntList
       (Maps.keys (pMap m))
       (Phantoms.list $ Phantoms.int32 <$> result)
+    testStrings name m result = evalPairWithProvisions name ["returnsKeysInOrder"] DefMaps.keys showStringList
+      (Maps.keys (pStringKeyMap m))
+      (Phantoms.list $ Phantoms.string <$> result)
 
 mapsLookup :: TypedTerm TestGroup
 mapsLookup = supergroup "lookup" [

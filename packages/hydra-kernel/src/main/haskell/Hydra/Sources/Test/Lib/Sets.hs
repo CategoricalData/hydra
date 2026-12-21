@@ -44,6 +44,13 @@ module_ = Module {
 pIntSet :: [Int] -> TypedTerm (S.Set Int)
 pIntSet xs = Phantoms.set (Phantoms.int32 <$> xs)
 
+-- Phantom-typed helpers for string sets and (int, string) pair sets (#981)
+pStringSet :: [String] -> TypedTerm (S.Set String)
+pStringSet xs = Phantoms.set (Phantoms.string <$> xs)
+
+pPairSet :: [(Int, String)] -> TypedTerm (S.Set (Int, String))
+pPairSet ps = Phantoms.set ((\(n, s) -> Phantoms.pair (Phantoms.int32 n) (Phantoms.string s)) <$> ps)
+
 showBool :: TypedTerm (Bool -> String)
 showBool = Phantoms.lambda "b" $ Literals.printBoolean (Phantoms.var "b")
 
@@ -52,6 +59,15 @@ showInt32 = Phantoms.lambda "n" $ Literals.printInt32 (Phantoms.var "n")
 
 showIntList :: TypedTerm ([Int] -> String)
 showIntList = Phantoms.lambda "xs" $ PrintCore.list_ @@ showInt32 @@ Phantoms.var "xs"
+
+showPairList :: TypedTerm ([(Int, String)] -> String)
+showPairList = Phantoms.lambda "xs" $ PrintCore.list_ @@ (Phantoms.lambda "p" $ PrintCore.pair_ @@ showInt32 @@ showString' @@ Phantoms.var "p") @@ Phantoms.var "xs"
+
+showString' :: TypedTerm (String -> String)
+showString' = Phantoms.lambda "s" $ Literals.printString (Phantoms.var "s")
+
+showStringList :: TypedTerm ([String] -> String)
+showStringList = Phantoms.lambda "xs" $ PrintCore.list_ @@ showString' @@ Phantoms.var "xs"
 
 showIntSet :: TypedTerm (S.Set Int -> String)
 showIntSet = Phantoms.lambda "s" $ PrintCore.set_ @@ showInt32 @@ Phantoms.var "s"
@@ -199,13 +215,24 @@ setsToList :: TypedTerm TestGroup
 setsToList = supergroup "toList" [
   subgroup "ordersAscending" [
     test "convert to list" "ordersAscending" [1, 2, 3] [1, 2, 3],
-    test "unsorted input" "ordersAscending" [3, 1, 2] [1, 2, 3]],
+    test "unsorted input" "ordersAscending" [3, 1, 2] [1, 2, 3],
+    -- Strings order by code point, not UTF-16 code unit (#981): U+FF5E < U+1F600 and U+E000 < U+10000
+    testStrings "astral after BMP (code point)" ["\128512", "\65374"] ["\65374", "\128512"],
+    testStrings "U+10000 after U+E000 (code point)" ["\65536", "\57344"] ["\57344", "\65536"],
+    -- Structural order: compare components, not a canonical string ("n:10" < "n:2") (#981)
+    testPairs "pairs compare structurally" [(10, "a"), (2, "b")] [(2, "b"), (10, "a")]],
   subgroup "emptySetYieldsEmptyList" [
     test "empty set" "emptySetYieldsEmptyList" [] []]]
   where
     test name segment input expected = evalPairWithProvisions name [segment] DefSets.toList showIntList
       (Sets.toList (pIntSet input))
       (Phantoms.list $ Phantoms.int32 <$> expected)
+    testStrings name input expected = evalPairWithProvisions name ["ordersAscending"] DefSets.toList showStringList
+      (Sets.toList (pStringSet input))
+      (Phantoms.list $ Phantoms.string <$> expected)
+    testPairs name input expected = evalPairWithProvisions name ["ordersAscending"] DefSets.toList showPairList
+      (Sets.toList (pPairSet input))
+      (Phantoms.list $ (\(n, s) -> Phantoms.pair (Phantoms.int32 n) (Phantoms.string s)) <$> expected)
 
 setsUnion :: TypedTerm TestGroup
 setsUnion = supergroup "union" [

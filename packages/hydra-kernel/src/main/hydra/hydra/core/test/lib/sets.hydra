@@ -114,6 +114,47 @@ term allTests =
                     expected = λ_. (λxs. `list` (λn. printInt32 n) xs)
                           [1:int32, 2:int32, 3:int32]}},
                 tags = [],
+                provisions = [Name{"hydra.core.lib.sets.toList.ordersAscending"}]},
+              TestCaseWithMetadata{
+                name = "astral after BMP (code point)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ_. (λxs. `list` (λs. printString s) xs)
+                          (sets.toList set{"～", "😀"}),
+                    expected = λ_. (λxs. `list` (λs. printString s) xs)
+                          ["～", "😀"]}},
+                tags = [],
+                provisions = [Name{"hydra.core.lib.sets.toList.ordersAscending"}]},
+              TestCaseWithMetadata{
+                name = "U+10000 after U+E000 (code point)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ_. (λxs. `list` (λs. printString s) xs)
+                          (sets.toList set{"", "𐀀"}),
+                    expected = λ_. (λxs. `list` (λs. printString s) xs)
+                          ["", "𐀀"]}},
+                tags = [],
+                provisions = [Name{"hydra.core.lib.sets.toList.ordersAscending"}]},
+              TestCaseWithMetadata{
+                name = "pairs compare structurally",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ_. (λxs. `list`
+                            (λp. pair
+                                (λn. printInt32 n)
+                                (λs. printString s)
+                                p)
+                            xs)
+                          (sets.toList
+                            set{(2:int32, "b"), (10:int32, "a")}),
+                    expected = λ_. (λxs. `list`
+                            (λp. pair
+                                (λn. printInt32 n)
+                                (λs. printString s)
+                                p)
+                            xs)
+                          [(2:int32, "b"), (10:int32, "a")]}},
+                tags = [],
                 provisions = [Name{"hydra.core.lib.sets.toList.ordersAscending"}]}]},
           TestGroup{
             name = "emptySetYieldsEmptyList",
