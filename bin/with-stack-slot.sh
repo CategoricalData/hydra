@@ -757,7 +757,10 @@ if [ -r "$MEMINFO" ] && [ "${HYDRA_STACK_SLOT_GUARD:-1}" != 0 ]; then
   # guard_pick <pause|kill|resume>: the wrapper pid whose build should act now (empty if none). pause: the
   # lowest-ranked unpaused build, but only while no build is paused; kill: the lowest-ranked paused build;
   # resume: the highest-ranked paused build. pause and kill consider only builds holding at least FLOOR_MB.
-  # Records of dead builds are removed.
+  # pause also needs at least one OTHER unpaused build: pausing frees no memory, it only lets another build finish
+  # and release its own, so pausing the only running build waits forever (#901: CI's single inference-cost guard
+  # was paused at 2 GB available and never resumed, in batch 52 and again on 1dcdd3a67e). Records of dead builds
+  # are removed.
   guard_pick() {
     local f pid line
     for f in "$RUNDIR"/[ABC].*; do
@@ -774,6 +777,7 @@ if [ -r "$MEMINFO" ] && [ "${HYDRA_STACK_SLOT_GUARD:-1}" != 0 ]; then
         for (i = 1; i <= NF; i++) { k = $i; sub(/=.*/, "", k); x = $i; sub(/^[^=]*=/, "", x); v[k] = x }
         r = v["rank"] + 0; s = v["start"]; m = v["rss"] + 0; p = v["paused"] + 0; id = v["pid"]
         if (p == 1) anypaused = 1
+        if (p != 1 && m >= floor) unpaused++
         if (mode == "resume") {
           if (p != 1) next
           if (best == "" || r < br || (r == br && s < bs)) { best = id; br = r; bs = s }
@@ -784,7 +788,7 @@ if [ -r "$MEMINFO" ] && [ "${HYDRA_STACK_SLOT_GUARD:-1}" != 0 ]; then
           if (best == "" || r > br || (r == br && s > bs)) { best = id; br = r; bs = s }
         }
       }
-      END { if (mode == "pause" && anypaused) best = ""; print best }'
+      END { if (mode == "pause" && (anypaused || unpaused < 2)) best = ""; print best }'
   }
   (
     me="$BASHPID"; paused=0
