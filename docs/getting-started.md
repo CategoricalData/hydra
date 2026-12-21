@@ -368,6 +368,26 @@ instructions per dialect.
 
 ---
 
+## Comparing strings the Hydra way
+
+Hydra orders strings by Unicode code point
+([ordering and equality](specification/ordering-and-equality.md)), and that order decides how sets and maps
+iterate and print.
+Several host languages order strings differently by default: Java, Scala, TypeScript and the JVM Lisps compare
+UTF-16 code units, which disagrees with code point order for a character above U+FFFF against one in U+E000-FFFF
+(for example U+1F600 against U+FF5E).
+Python compares by code point natively.
+
+If your own code must agree with Hydra's order, do not use the host's native string comparison or sorted collections
+(`String.compareTo`, `TreeMap<String, ...>`, `Collections.sort`, JavaScript `<`, `sort()`).
+Use Hydra's own comparison instead:
+
+- **Java:** `hydra.core.overlay.java.util.Comparing.compare(a, b)`, or `compareStringsByCodePoint` for strings;
+  `PersistentMap` and `PersistentSet` already order by it.
+- **Scala:** `hydra.core.overlay.scala.lib.ordering.compare` (or `lt`, `gt`, ...).
+- **Python:** native `<` and `sorted` already agree.
+- **TypeScript, Lisp dialects:** no public comparator is documented yet (tracked in the #981 follow-ups).
+
 ## What's in `hydra.*`?
 
 A handful of module names you'll touch most often as a library user:
