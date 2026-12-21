@@ -1800,6 +1800,19 @@ operatorSugarGroup = define "operatorSugarGroup" $
       "x |> f" (appT (refT "f") (refT "x")),
     termParseTest "pipeline chain: x |> f |> g -> g (f x)"
       "x |> f |> g" (appT (refT "g") (appT (refT "f") (refT "x"))),
+    -- composition: 'f >> g' = functions.compose g f; left-associative; tighter than '|>'
+    termParseTest "compose: f >> g -> functions.compose g f"
+      "f >> g" (op2 "hydra.core.lib.functions.compose" (refT "g") (refT "f")),
+    termParseTest "compose chain: f >> g >> h -> compose h (compose g f)"
+      "f >> g >> h"
+      (op2 "hydra.core.lib.functions.compose" (refT "h") (op2 "hydra.core.lib.functions.compose" (refT "g") (refT "f"))),
+    termParseTest "compose binds tighter than pipeline: x |> f >> g -> compose g f x"
+      "x |> f >> g"
+      (appT (op2 "hydra.core.lib.functions.compose" (refT "g") (refT "f")) (refT "x")),
+    termParseTest "compose looser than or: a || b >> c"
+      "a || b >> c"
+      (op2 "hydra.core.lib.functions.compose" (refT "c") (op2 "hydra.core.lib.logic.or" (refT "a") (refT "b"))),
+    termRejectTest "unspaced compose: f>>g is not composition (#857)" "f>>g",
     -- binary operators require surrounding whitespace (#857): abutting '/' is reserved for projection
     -- ('Person/name'), and the same rule applies to every binary operator for uniformity
     termRejectTest "unspaced div: a/b is not division (#857)" "a/b",
@@ -1999,6 +2012,65 @@ parseModulesLastText sources = Eithers.either
       (Lists.drop (Phantoms.int32 (fromIntegral (length sources - 1))) (Phantoms.var "mods"))))
   (ParsePackaging.parseModules @@ (Phantoms.list ([] :: [TypedTerm Module])) @@
     (Phantoms.list [Phantoms.pair (Phantoms.string p) (Phantoms.string t) | (p, t) <- sources]))
+
+-- | Projection chains (#949). The schema: Person.info : Info, Info.owner : Owner, Info.email : string.
+chainSchema :: (String, String)
+chainSchema = ("u.hydra", "module test.u\n\ntype Person = record{info: Info, tags: list string, maybe: optional Info}\n\ntype Info = record{email: string, owner: Owner}\n\ntype Owner = record{name: string}\n")
+
+chainProj :: String -> String -> TypedTerm Term
+chainProj tname fld = Core.termProject (Core.projection (nm tname) (nm fld))
+
+chainSource :: String -> String -> [(String, String)]
+chainSource imports body = [chainSchema, ("v.hydra", "module test.v\n\n" ++ imports ++ "term mk = " ++ body ++ "\n")]
+
+chainTwoStepExpected :: TypedTerm Term
+chainTwoStepExpected = lamT "p" (appT (chainProj "test.u.Info" "email") (appT (chainProj "test.u.Person" "info") (varT "p")))
+
+-- | 'Person/info/email p' is 'Info/email (Person/info p)': the second step's type comes from the type of 'Person.info'.
+parseModulesChainTwoStepTest :: TypedTerm TestCaseWithMetadata
+parseModulesChainTwoStepTest = universalCase "parseModules desugars an applied two-step projection chain (#949)"
+  (parseModulesLastText (chainSource "import test.u\n\n" "\955p. Person/info/email p"))
+  (moduleFingerprint (termsOnlyModule "test.v" [("mk", chainTwoStepExpected)]))
+
+-- | Three steps: each step takes its type from the previous field.
+parseModulesChainThreeStepTest :: TypedTerm TestCaseWithMetadata
+parseModulesChainThreeStepTest = universalCase "parseModules desugars an applied three-step projection chain (#949)"
+  (parseModulesLastText (chainSource "import test.u\n\n" "\955p. Person/info/owner/name p"))
+  (moduleFingerprint (termsOnlyModule "test.v"
+    [("mk", lamT "p" (appT (chainProj "test.u.Owner" "name")
+      (appT (chainProj "test.u.Info" "owner") (appT (chainProj "test.u.Person" "info") (varT "p")))))]))
+
+-- | A chain through an imported, aliased type.
+parseModulesChainAliasedTest :: TypedTerm TestCaseWithMetadata
+parseModulesChainAliasedTest = universalCase "parseModules desugars a projection chain through an imported type (#949)"
+  (parseModulesLastText (chainSource "import test.u as u\n\n" "\955p. u.Person/info/email p"))
+  (moduleFingerprint (termsOnlyModule "test.v" [("mk", chainTwoStepExpected)]))
+
+-- | The unapplied chain is the forward composition of its steps: 'functions.compose Info/email Person/info'.
+parseModulesChainUnappliedTest :: TypedTerm TestCaseWithMetadata
+parseModulesChainUnappliedTest = universalCase "parseModules desugars an unapplied projection chain to functions.compose (#949)"
+  (parseModulesLastText (chainSource "import test.u\n\n" "Person/info/email"))
+  (moduleFingerprint (termsOnlyModule "test.v"
+    [("mk", appT (appT (varT "hydra.core.lib.functions.compose") (chainProj "test.u.Info" "email"))
+      (chainProj "test.u.Person" "info"))]))
+
+-- | A step through a list type is an error naming the step and the type found.
+parseModulesChainErrorListTest :: TypedTerm TestCaseWithMetadata
+parseModulesChainErrorListTest = universalCase "parseModules rejects a projection chain through a list (#949)"
+  (parseModulesLastText (chainSource "import test.u\n\n" "\955p. Person/tags/x p"))
+  (Phantoms.string "v.hydra: test.v.mk: projection chain step test.u.Person/tags has list type; a chain steps only through record types")
+
+-- | A step through an optional type is an error naming the step and the type found.
+parseModulesChainErrorOptionalTest :: TypedTerm TestCaseWithMetadata
+parseModulesChainErrorOptionalTest = universalCase "parseModules rejects a projection chain through an optional (#949)"
+  (parseModulesLastText (chainSource "import test.u\n\n" "\955p. Person/maybe/email p"))
+  (Phantoms.string "v.hydra: test.v.mk: projection chain step test.u.Person/maybe has optional type; a chain steps only through record types")
+
+-- | A chain whose first field does not exist is an error naming the type and the field.
+parseModulesChainErrorUnknownFieldTest :: TypedTerm TestCaseWithMetadata
+parseModulesChainErrorUnknownFieldTest = universalCase "parseModules rejects a projection chain whose step names a missing field (#949)"
+  (parseModulesLastText (chainSource "import test.u\n\n" "\955p. Person/nope/email p"))
+  (Phantoms.string "v.hydra: test.v.mk: projection chain: type test.u.Person has no field nope")
 
 -- | 'Age{x}' over a wrapper type declared in another of the caller's files, with 'x' a local variable, becomes a
 -- wrap term over that variable (#887); the lone name parses as a one-field record, and the loader corrects it.
@@ -2202,6 +2274,13 @@ parseModulesGroup = define "parseModulesGroup" $
     parseModulesCrossFileTest,
     parseModulesDuplicateNameTest,
     parseModulesDependencyClashTest,
+    parseModulesChainAliasedTest,
+    parseModulesChainErrorListTest,
+    parseModulesChainErrorOptionalTest,
+    parseModulesChainErrorUnknownFieldTest,
+    parseModulesChainThreeStepTest,
+    parseModulesChainTwoStepTest,
+    parseModulesChainUnappliedTest,
     parseModulesDocumentedUnionTest,
     parseModulesFullyQualifiedTest,
     parseModulesLocalShadowsOwnTest,
