@@ -69,6 +69,21 @@ term attachPrimitiveSignatureDocs = λdocs, sig.
     parameters = newParams,
     result = newResult}
 
+## The type of a record field, looked up by type name and field name in the type env; fails when the type is unknown, not a record, or lacks the field (#949)
+term chainFieldType = λenv, tname, fname. optionals.match
+    (maps.lookup tname env)
+    (left (strings.concat ["projection chain: unknown type ", Name/ tname]))
+    (λbody. optionals.match
+        (recordFieldTypesOf body)
+        (left (strings.concat
+          ["projection chain: ", Name/ tname, " is a ", typeKindName body, " type, not a record type"]))
+        (λfts. optionals.match
+            (lists.head
+              (lists.filter (λft. equal (Name/ (FieldType/name ft)) fname) fts))
+            (left (strings.concat
+              ["projection chain: type ", Name/ tname, " has no field ", fname]))
+            (λft. right (FieldType/type ft))))
+
 ## Apply the cross-module record->injection correction to a definition's term bodies (#5/#837)
 term correctCrossModuleInjectionsInDefinition = λunionNames, def.
   let correct := correctCrossModuleInjectionsInTerm
@@ -216,6 +231,120 @@ term definitionParser = λmodName. parsers.choice
       parsers.try (typeDefinitionParser modName),
       parsers.try (termDefinitionParser modName),
       primitiveDefinitionParser modName]
+
+## Desugar the chain 'A/f1/f2/...' to single-step projections, taking each later step's type name from the previous field's type per the type env; wrapFirst and combine build the applied or unapplied form (#949)
+term desugarProjectionChain = λenv, tname, fields, wrapFirst, combine.
+  let f1 := optionals.withDefault
+      ""
+      (lists.head fields) in
+  let step := λstate, g.
+      let curType := first (second state) in
+      let prev := second (second state) in
+      eithers.bind
+        (chainFieldType env curType prev)
+        (λftype. case Type (deannotateType
+            (deannotateTypeParameters ftype)) {
+            variable n = right (combine (first state) Term{project = Projection{typeName = n, fieldName = wrap(Name){g}}}, (n, g)),
+            _ = left (strings.concat
+                [
+                  "projection chain step ",
+                  Name/ curType,
+                  "/",
+                  prev,
+                  " has ",
+                  typeKindName ftype,
+                  " type; a chain steps only through record types"])}) in
+  eithers.map
+    (λfinal. first final)
+    (eithers.foldList
+      step
+      (wrapFirst Term{project = Projection{typeName = tname, fieldName = wrap(Name){f1}}}, (tname, f1))
+      (lists.drop 1:int32 fields))
+
+## Desugar projection chains in a definition's term bodies, per the type env (#949)
+term desugarProjectionChainsInDefinition = λenv, def.
+  let desugar := λdname, t. eithers.bimap
+        (λe. strings.concat [Name/ dname, ": ", e])
+        (λx. x)
+        (desugarProjectionChainsInTerm env t)
+  in case Definition def {
+    type _ = right def,
+    term td = eithers.map
+        (λbody. Definition{
+            term = TermDefinition{
+              name = TermDefinition/name td,
+              metadata = TermDefinition/metadata td,
+              signature = TermDefinition/signature td,
+              body = body}})
+        (desugar
+          (TermDefinition/name td)
+          (TermDefinition/body td)),
+    primitive pd = eithers.map
+        (λimpl. Definition{
+            primitive = PrimitiveDefinition{
+              name = PrimitiveDefinition/name pd,
+              metadata = PrimitiveDefinition/metadata pd,
+              signature = PrimitiveDefinition/signature pd,
+              isPure = PrimitiveDefinition/isPure pd,
+              isTotal = PrimitiveDefinition/isTotal pd,
+              defaultImplementation = impl}})
+        (eithers.mapOptional
+          (desugar (PrimitiveDefinition/name pd))
+          (PrimitiveDefinition/defaultImplementation pd))}
+
+## Desugar projection chains in every definition of a module, per the type env (#949)
+term desugarProjectionChainsInModule = λenv, mod. eithers.map
+    (λdefs. Module{
+        name = Module/name mod,
+        metadata = Module/metadata mod,
+        dependencies = Module/dependencies mod,
+        definitions = defs})
+    (eithers.mapList
+      (desugarProjectionChainsInDefinition env)
+      (Module/definitions mod))
+
+## Desugar projection chains in a term: applied to nested projections, unapplied to functions.compose (#949)
+term desugarProjectionChainsInTerm = λenv, t0.
+  let segsOf := λp. strings.splitOn "/" (Name/ (Projection/fieldName p)) in
+  let isChain := λp. not (equal (lists.length (segsOf p)) 1:int32) in
+  let rewrite := λrecurse, t. case Term t {
+        application a = case Term (deannotateTerm (Application/function a)) {
+            project p = ifElse
+                (isChain p)
+                (eithers.bind
+                  (recurse (Application/argument a))
+                  (λarg. desugarProjectionChain
+                      env
+                      (Projection/typeName p)
+                      (segsOf p)
+                      (λproj. Term{
+                          application = Application{
+                            function = proj,
+                            argument = arg}})
+                      (λacc, proj. Term{
+                          application = Application{
+                            function = proj,
+                            argument = acc}})))
+                (recurse t),
+            _ = recurse t},
+        project p = ifElse
+            (isChain p)
+            (desugarProjectionChain
+              env
+              (Projection/typeName p)
+              (segsOf p)
+              (λproj. proj)
+              (λacc, proj. Term{
+                  application = Application{
+                    function = Term{
+                      application = Application{
+                        function = Term{
+                          variable = Name{"hydra.core.lib.functions.compose"}},
+                        argument = proj}},
+                    argument = acc}}))
+            (recurse t),
+        _ = recurse t} in
+  rewriteTermM rewrite t0
 
 ## Parse an optional leading '##' doc-comment block into an EntityMetadata, the inverse of entityMetadataDoc
 term docCommentBlock = λmodName. parsers.bind
@@ -1189,11 +1318,13 @@ term parseModuleWithTypes = λuniverse, typeEnv, input.
           (maps.toList typeEnv))) in
   eithers.bind
     (parseModuleWithNames universe unionNames wrapperNames input)
-    (λm. fillOptionalFieldsInModule
-        (maps.union
-          (typeEnvFromDefinitions (Module/definitions m))
-          typeEnv)
-        m)
+    (λm0.
+      let env := maps.union
+          (typeEnvFromDefinitions (Module/definitions m0))
+          typeEnv
+      in eithers.bind
+        (desugarProjectionChainsInModule env m0)
+        (λm. fillOptionalFieldsInModule env m))
 
 ## Parse several '.hydra' sources (path, text) that may reference each other and the given dependency modules (#842)
 term parseModules = λdepModules, sources.
@@ -2277,6 +2408,24 @@ term typeEnvFromDefinitions = λdefs. maps.fromList
 
 ## Map every type definition across a list of modules to its scheme body (#877)
 term typeEnvOf = λmods. typeEnvFromDefinitions (lists.concat (lists.map (λmod. Module/definitions mod) mods))
+
+## Name the outermost constructor of a type, for error messages (#949)
+term typeKindName = λtyp. case Type (deannotateType (deannotateTypeParameters typ)) {
+    application _ = "application",
+    effect _ = "effect",
+    either _ = "either",
+    function _ = "function",
+    list _ = "list",
+    literal _ = "literal",
+    map _ = "map",
+    optional _ = "optional",
+    pair _ = "pair",
+    record _ = "record",
+    set _ = "set",
+    union _ = "union",
+    variable _ = "variable",
+    wrap _ = "wrapper",
+    _ = "unrecognized"}
 
 ## Build the flat set of fully-qualified union type names across a list of modules (#842)
 term unionTypeNamesOf = λmods. sets.fromList

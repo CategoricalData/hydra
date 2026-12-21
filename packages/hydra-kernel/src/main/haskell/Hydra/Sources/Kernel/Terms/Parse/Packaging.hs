@@ -100,6 +100,7 @@ module_ = Module {
      toDefinition attachLeadingComment,
      toDefinition attachLeadingTypeComment,
      toDefinition attachPrimitiveSignatureDocs,
+     toDefinition chainFieldType,
      toDefinition correctCrossModuleInjectionsInDefinition,
      toDefinition correctCrossModuleInjectionsInTerm,
      toDefinition correctInjectionsInDefinition,
@@ -107,6 +108,10 @@ module_ = Module {
      toDefinition correctWrapperTermsInDefinition,
      toDefinition correctWrapperTermsInTerm,
      toDefinition definitionParser,
+     toDefinition desugarProjectionChain,
+     toDefinition desugarProjectionChainsInDefinition,
+     toDefinition desugarProjectionChainsInModule,
+     toDefinition desugarProjectionChainsInTerm,
      toDefinition docCommentBlock,
      toDefinition dottedIdentifier,
      toDefinition expandAliasedName,
@@ -161,6 +166,7 @@ module_ = Module {
      toDefinition typeDefinitionParser,
      toDefinition typeEnvFromDefinitions,
      toDefinition typeEnvOf,
+     toDefinition typeKindName,
      toDefinition unionTypeNamesOf,
      toDefinition universeEntryOf,
      toDefinition universeNamesOf,
@@ -456,6 +462,104 @@ docCommentLinesToMetadata = "modName" ~> "lns" ~>
     nothing
     (just $ Packaging.lifecycleInfo (Lists.head (var "avail" :: TypedTerm [Version])) (Lists.head (var "depr" :: TypedTerm [Version]))) $
   Packaging.entityMetadata (var "mdesc") (var "comments") (var "seeAlso") (var "mlifecycle") (var "provisions")
+
+-- | Desugar the chain 'A/f1/f2/...' (fields given as a list) to single-step projections, taking each later
+-- step's type name from the previous field's type per the type env (#949). 'wrapFirst' turns the first
+-- projection into the initial term and 'combine' folds each later projection onto the accumulated term, so
+-- the applied chain (nested projections) and the unapplied chain (functions.compose) share the resolution.
+desugarProjectionChain :: TypedTermDefinition (M.Map Name Type -> Name -> [String] -> (Term -> Term) -> (Term -> Term -> Term) -> Either String Term)
+desugarProjectionChain = define "desugarProjectionChain" $
+  doc "Desugar the chain 'A/f1/f2/...' to single-step projections, taking each later step's type name from the previous field's type per the type env; wrapFirst and combine build the applied or unapplied form (#949)" $
+  "env" ~> "tname" ~> "fields" ~> "wrapFirst" ~> "combine" ~>
+  "f1" <~ Optionals.withDefault (string "") (Lists.head $ var "fields") $
+  "step" <~ ("state" ~> "g" ~>
+    "curType" <~ Pairs.first (Pairs.second $ var "state") $
+    "prev" <~ Pairs.second (Pairs.second $ var "state") $
+    Eithers.bind (chainFieldType @@ var "env" @@ var "curType" @@ var "prev")
+      ("ftype" ~> match _Type (Strip.deannotateType @@ (Strip.deannotateTypeParameters @@ var "ftype"))
+        (Just $ left (Strings.concat (list [
+          string "projection chain step ", Core.unName (var "curType"), string "/", var "prev", string " has ",
+          typeKindName @@ var "ftype", string " type; a chain steps only through record types"]))) [
+        _Type_variable>>: "n" ~> right (pair
+          (var "combine" @@ Pairs.first (var "state")
+            @@ Core.termProject (Core.projection (var "n") (Core.name $ var "g")))
+          (pair (var "n") (var "g")))])) $
+  Eithers.map ("final" ~> Pairs.first $ var "final")
+    (Eithers.foldList (var "step")
+      (pair
+        (var "wrapFirst" @@ Core.termProject (Core.projection (var "tname") (Core.name $ var "f1")))
+        (pair (var "tname") (var "f1")))
+      (Lists.drop (int32 1) (var "fields")))
+
+-- | Desugar projection chains in a definition's term-bearing bodies (term body + primitive
+-- default implementation), per the given type env (#949). An error names the definition.
+desugarProjectionChainsInDefinition :: TypedTermDefinition (M.Map Name Type -> Definition -> Either String Definition)
+desugarProjectionChainsInDefinition = define "desugarProjectionChainsInDefinition" $
+  doc "Desugar projection chains in a definition's term bodies, per the type env (#949)" $
+  "env" ~> "def" ~>
+  "desugar" <~ ("dname" ~> "t" ~> Eithers.bimap
+    ("e" ~> Strings.concat (list [Core.unName (var "dname"), string ": ", var "e"]))
+    ("x" ~> var "x")
+    (desugarProjectionChainsInTerm @@ (var "env" :: TypedTerm (M.Map Name Type)) @@ var "t")) $
+  match _Definition (var "def") Nothing [
+    _Definition_type>>: constant $ right (var "def"),
+    _Definition_term>>: "td" ~> Eithers.map
+      ("body" ~> Packaging.definitionTerm (Packaging.termDefinition
+        (Packaging.termDefinitionName $ var "td") (Packaging.termDefinitionMetadata $ var "td")
+        (Packaging.termDefinitionSignature $ var "td")
+        (var "body")))
+      (var "desugar" @@ (Packaging.termDefinitionName $ var "td") @@ (Packaging.termDefinitionBody $ var "td")),
+    _Definition_primitive>>: "pd" ~> Eithers.map
+      ("impl" ~> Packaging.definitionPrimitive (Packaging.primitiveDefinition
+        (Packaging.primitiveDefinitionName $ var "pd") (Packaging.primitiveDefinitionMetadata $ var "pd")
+        (Packaging.primitiveDefinitionSignature $ var "pd")
+        (Packaging.primitiveDefinitionIsPure $ var "pd") (Packaging.primitiveDefinitionIsTotal $ var "pd")
+        (var "impl")))
+      (Eithers.mapOptional (var "desugar" @@ (Packaging.primitiveDefinitionName $ var "pd")) (Packaging.primitiveDefinitionDefaultImplementation $ var "pd"))]
+
+-- | Desugar projection chains in every definition of a module, per the given type env (#949).
+desugarProjectionChainsInModule :: TypedTermDefinition (M.Map Name Type -> Module -> Either String Module)
+desugarProjectionChainsInModule = define "desugarProjectionChainsInModule" $
+  doc "Desugar projection chains in every definition of a module, per the type env (#949)" $
+  "env" ~> "mod" ~>
+  Eithers.map
+    ("defs" ~> Packaging.module_ (Packaging.moduleName $ var "mod") (Packaging.moduleMetadata $ var "mod")
+      (Packaging.moduleDependencies $ var "mod") (var "defs"))
+    (Eithers.mapList (desugarProjectionChainsInDefinition @@ (var "env" :: TypedTerm (M.Map Name Type))) (Packaging.moduleDefinitions $ var "mod"))
+
+-- | Desugar projection chains in a term (#949): 'A/f1/f2' parses to a provisional projection whose field name
+-- is the path 'f1/f2'. Applied to an argument it becomes nested single-step projections; with no argument it
+-- becomes the forward composition 'functions.compose B/f2 A/f1', which needs no invented binder.
+desugarProjectionChainsInTerm :: TypedTermDefinition (M.Map Name Type -> Term -> Either String Term)
+desugarProjectionChainsInTerm = define "desugarProjectionChainsInTerm" $
+  doc "Desugar projection chains in a term: applied to nested projections, unapplied to functions.compose (#949)" $
+  "env" ~> "t0" ~>
+  "segsOf" <~ ("p" ~> Strings.splitOn (string "/") (Core.unName (Core.projectionFieldName $ var "p"))) $
+  "isChain" <~ ("p" ~> Logic.not (Equality.equal (Lists.length (var "segsOf" @@ var "p")) (int32 1))) $
+  "rewrite" <~ ("recurse" ~> "t" ~>
+    match _Term (var "t")
+      (Just $ var "recurse" @@ var "t") [
+      _Term_application>>: "a" ~>
+        match _Term (Strip.deannotateTerm @@ (Core.applicationFunction $ var "a"))
+          (Just $ var "recurse" @@ var "t") [
+          _Term_project>>: "p" ~> Logic.ifElse (var "isChain" @@ var "p")
+            (Eithers.bind (var "recurse" @@ (Core.applicationArgument $ var "a"))
+              ("arg" ~> desugarProjectionChain @@ (var "env" :: TypedTerm (M.Map Name Type))
+                @@ (Core.projectionTypeName $ var "p") @@ (var "segsOf" @@ var "p")
+                @@ ("proj" ~> Core.termApplication (Core.application (var "proj") (var "arg")))
+                @@ ("acc" ~> "proj" ~> Core.termApplication (Core.application (var "proj") (var "acc")))))
+            (var "recurse" @@ var "t")],
+      _Term_project>>: "p" ~> Logic.ifElse (var "isChain" @@ var "p")
+        (desugarProjectionChain @@ (var "env" :: TypedTerm (M.Map Name Type))
+          @@ (Core.projectionTypeName $ var "p") @@ (var "segsOf" @@ var "p")
+          @@ ("proj" ~> var "proj")
+          @@ ("acc" ~> "proj" ~> Core.termApplication (Core.application
+            (Core.termApplication (Core.application
+              (Core.termVariable (Core.name $ string "hydra.core.lib.functions.compose"))
+              (var "proj")))
+            (var "acc"))))
+        (var "recurse" @@ var "t")]) $
+  Rewriting.rewriteTermM @@ var "rewrite" @@ var "t0"
 
 -- | Parse an optional leading doc-comment block (per 'docCommentLines') into an 'EntityMetadata'
 -- (per 'docCommentLinesToMetadata'), or 'Nothing' (having consumed nothing) when no '##' line is
@@ -1249,10 +1353,10 @@ parseModuleWithTypes = define "parseModuleWithTypes" $
     (Lists.filter ("p" ~> isUnionType @@ Pairs.second (var "p")) (Maps.toList (var "typeEnv" :: TypedTerm (M.Map Name Type))))) $
   "wrapperNames" <~ Sets.fromList (Lists.map ("p" ~> Pairs.first (var "p"))
     (Lists.filter ("p" ~> isWrapperType @@ Pairs.second (var "p")) (Maps.toList (var "typeEnv" :: TypedTerm (M.Map Name Type))))) $
-  "m" <<~ parseModuleWithNames @@ var "universe" @@ var "unionNames" @@ var "wrapperNames" @@ var "input" $
-  fillOptionalFieldsInModule
-    @@ Maps.union (typeEnvFromDefinitions @@ (Packaging.moduleDefinitions $ var "m")) (var "typeEnv" :: TypedTerm (M.Map Name Type))
-    @@ var "m"
+  "m0" <<~ parseModuleWithNames @@ var "universe" @@ var "unionNames" @@ var "wrapperNames" @@ var "input" $
+  "env" <~ Maps.union (typeEnvFromDefinitions @@ (Packaging.moduleDefinitions $ var "m0")) (var "typeEnv" :: TypedTerm (M.Map Name Type)) $
+  "m" <<~ desugarProjectionChainsInModule @@ var "env" @@ var "m0" $
+  fillOptionalFieldsInModule @@ var "env" @@ var "m"
 
 -- | True iff a type, once stripped of its 'forall' quantifiers and annotations, is a union type
 -- (#809). Used to decide whether a one-field record-style construct over this type name is actually
@@ -1296,6 +1400,26 @@ universeNamesOf :: TypedTermDefinition ([Module] -> M.Map ModuleName (S.Set Name
 universeNamesOf = define "universeNamesOf" $
   doc "Build a universe map (module name -> its declared local names) from a list of modules (#842)" $
   "mods" ~> Maps.fromList (Lists.map (asTerm universeEntryOf) (var "mods"))
+
+-- | Name the outermost constructor of a type (after stripping foralls/annotations), for error messages (#949).
+typeKindName :: TypedTermDefinition (Type -> String)
+typeKindName = define "typeKindName" $
+  doc "Name the outermost constructor of a type, for error messages (#949)" $
+  "typ" ~> match _Type (Strip.deannotateType @@ (Strip.deannotateTypeParameters @@ var "typ")) (Just $ string "unrecognized") [
+    _Type_application>>: constant $ string "application",
+    _Type_effect>>: constant $ string "effect",
+    _Type_either>>: constant $ string "either",
+    _Type_function>>: constant $ string "function",
+    _Type_list>>: constant $ string "list",
+    _Type_literal>>: constant $ string "literal",
+    _Type_map>>: constant $ string "map",
+    _Type_optional>>: constant $ string "optional",
+    _Type_pair>>: constant $ string "pair",
+    _Type_record>>: constant $ string "record",
+    _Type_set>>: constant $ string "set",
+    _Type_union>>: constant $ string "union",
+    _Type_variable>>: constant $ string "variable",
+    _Type_wrap>>: constant $ string "wrapper"]
 
 -- | Build the flat, fully-qualified union-type-name set ('parseModuleWith'/'parseModules''s
 -- second argument) from a list of modules: every type definition across every given module whose
@@ -1611,6 +1735,22 @@ correctCrossModuleInjectionsInTerm = define "correctCrossModuleInjectionsInTerm"
             ("f" ~> var "recurse" @@ (Core.termInject (Core.injection (var "tname") (var "f")))))
           (var "recurse" @@ var "term")]) $
   Rewriting.rewriteTerm @@ var "rewrite" @@ var "t0"
+
+-- | The type of a record field, looked up by type name and field name in the type env (#949); fails
+-- when the type is unknown, not a record, or lacks the field.
+chainFieldType :: TypedTermDefinition (M.Map Name Type -> Name -> String -> Either String Type)
+chainFieldType = define "chainFieldType" $
+  doc "The type of a record field, looked up by type name and field name in the type env; fails when the type is unknown, not a record, or lacks the field (#949)" $
+  "env" ~> "tname" ~> "fname" ~>
+  Optionals.match (Maps.lookup (var "tname") (var "env" :: TypedTerm (M.Map Name Type)))
+    (left (Strings.concat (list [string "projection chain: unknown type ", Core.unName (var "tname")])))
+    ("body" ~> Optionals.match (recordFieldTypesOf @@ var "body")
+      (left (Strings.concat (list [string "projection chain: ", Core.unName (var "tname"), string " is a ",
+        typeKindName @@ var "body", string " type, not a record type"])))
+      ("fts" ~> Optionals.match
+        (Lists.head (Lists.filter ("ft" ~> Equality.equal (Core.unName (Core.fieldTypeName $ var "ft")) (var "fname")) (var "fts")))
+        (left (Strings.concat (list [string "projection chain: type ", Core.unName (var "tname"), string " has no field ", var "fname"])))
+        ("ft" ~> right (Core.fieldTypeType $ var "ft"))))
 
 -- | Apply 'correctCrossModuleInjectionsInTerm' to a definition's term-bearing bodies, mirroring
 -- 'correctInjectionsInDefinition' (#5/#837).

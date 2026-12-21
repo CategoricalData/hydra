@@ -107,6 +107,7 @@ module_ = Module {
      toDefinition caseTerm,
      toDefinition caseTermField,
      toDefinition comparisonLevel,
+     toDefinition composeLevel,
      toDefinition constraint,
      toDefinition decimalDigits,
      toDefinition doClause,
@@ -1298,7 +1299,8 @@ bracketEliminate = define "bracketEliminate" $
   where
     -- #857 R13: 'Name/field', every token abutting, or 'Name/' (postfix slash) for unwrap, so 'Length/ x' needs
     -- its space ('Length/x' projects field x). A chained path 'Name/f1/f2' needs each later step's type name from
-    -- the schema; until that resolution pass exists, a chain is rejected with a clear error.
+    -- the schema, so it parses to a provisional projection whose field name is the whole path 'f1/f2'; the
+    -- post-resolution pass in parse/packaging desugars it (#949).
     -- The path applies only when the name's local part is capitalized, i.e. names a type (#857 D2): default
     -- validation forbids capitalized variable names, so 'a/b' is left to the division operator.
     slashPath = Logic.ifElse (startsUpper (Optionals.withDefault (string "")
@@ -1312,12 +1314,12 @@ bracketEliminate = define "bracketEliminate" $
     startsUpper str = Optionals.match (Lists.head (Strings.toList str)) false ("c" ~> Chars.isUpper (var "c"))
     slashField =
       P.bind @@ rawFieldName @@ ("fname" ~>
-        P.bind @@ (P.optional @@ (P.char @@ int32 47)) @@ ("more" ~>
-          Optionals.match (var "more")
-            (P.bind @@ P.markTokenEnd @@ (constant $
-              P.bind @@ whitespace @@ (constant $
-                P.pure @@ Core.termProject (Core.projection (var "tname") (var "fname")))))
-            (constant $ P.fail @@ string "chained projection paths (Name/f1/f2) are not supported yet (#857 R13)")))
+        P.bind @@ (P.many @@ (P.try @@ (P.bind @@ (P.char @@ int32 47) @@ (constant $ rawFieldName)))) @@ ("more" ~>
+          P.bind @@ P.markTokenEnd @@ (constant $
+            P.bind @@ whitespace @@ (constant $
+              P.pure @@ Core.termProject (Core.projection (var "tname")
+                (Core.name (Strings.join (string "/")
+                  (Lists.map ("n" ~> Core.unName (var "n")) (Lists.cons (var "fname") (var "more"))))))))))
 
 -- | Parse a braced '{' ... '}' construct that is either a set or a map (syntax.md #3: "nonempty
 -- braces are a map exactly when entries contain a top-level '='"), with one token of lookahead
@@ -1643,14 +1645,28 @@ pipelineLevel = define "pipelineLevel" $
   doc "Parse '|>' (left-assoc): 'x |> f' = 'f x' (reversed application)" $
   -- P.lazy for load-order safety on strict Lisp targets (see unaryNotLevel note).
   P.lazy @@ (constant $
-    P.bind @@ (asTerm orLevel) @@ ("t0" ~>
+    P.bind @@ (asTerm composeLevel) @@ ("t0" ~>
       P.map @@ ("rest" ~> Lists.foldl (asTerm applyRev) (var "t0") (var "rest")) @@
         (P.many @@ pipeRhs)))
   where
-    pipeRhs = P.bind @@ binaryOp "|>" @@ (constant $ asTerm orLevel)
+    pipeRhs = P.bind @@ binaryOp "|>" @@ (constant $ asTerm composeLevel)
     applyRev = "x" ~> "f" ~>
       Positions.annotateApplicationSpan @@ var "f" @@ var "x"
         @@ Core.termApplication (Core.application (var "f") (var "x"))
+
+-- | Composition band: '>>' (left-assoc), forward composition (#949): 'f >> g' ("f, then g") desugars to
+-- 'functions.compose g f', and 'f >> g >> h' to 'compose h (compose g f)'. It binds tighter than the
+-- pipeline, so 'x |> f >> g' is 'x |> (f >> g)', and looser than '||'. Next-tighter: or.
+composeLevel :: TypedTermDefinition (Parser Term)
+composeLevel = define "composeLevel" $
+  doc "Parse '>>' (left-assoc): 'f >> g' = 'functions.compose g f' (forward composition)" $
+  P.lazy @@ (constant $
+    P.bind @@ (asTerm orLevel) @@ ("t0" ~>
+      P.map @@ ("rest" ~> Lists.foldl (asTerm composeApply) (var "t0") (var "rest")) @@
+        (P.many @@ composeRhs)))
+  where
+    composeRhs = P.bind @@ binaryOp ">>" @@ (constant $ asTerm orLevel)
+    composeApply = "f" ~> "g" ~> opApply2 @@ string "hydra.core.lib.functions.compose" @@ var "g" @@ var "f"
 
 -- | Parse a term (the full grammar, top-level entry point): the loosest operator band (pipeline),
 -- which chains down through the operator precedence bands to application and the atoms. (Pre-#811
