@@ -223,7 +223,7 @@
 #                                                                   ^ source.hydra
 #                                                                    ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                                                    ^^ source.hydra
->        (lists.filter (λnm. not (equal nm (Module/name mod))) (maps.keys aliases)) in
+>        (lists.filter (λnm. not (equal nm (Module/name mod))) (maps.keys (pairs.first aliases))) in
 #^^^^^^^^^ source.hydra
 #         ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                     ^^ source.hydra
@@ -244,10 +244,12 @@
 #                                                       ^^^ source.hydra variable.other.hydra
 #                                                          ^^^^^ source.hydra
 #                                                               ^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                                                                        ^ source.hydra
-#                                                                         ^^^^^^^ source.hydra variable.other.hydra
-#                                                                                ^^^ source.hydra
-#                                                                                   ^^ source.hydra keyword.control.hydra
+#                                                                        ^^ source.hydra
+#                                                                          ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                                     ^ source.hydra
+#                                                                                      ^^^^^^^ source.hydra variable.other.hydra
+#                                                                                             ^^^^ source.hydra
+#                                                                                                 ^^ source.hydra keyword.control.hydra
 >    let importStrs := lists.map (importDecl aliases) usedDeps in
 #^^^^ source.hydra
 #    ^^^ source.hydra keyword.control.hydra

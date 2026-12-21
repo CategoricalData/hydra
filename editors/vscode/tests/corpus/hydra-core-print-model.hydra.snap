@@ -204,7 +204,7 @@
 >## Print a binding as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term binding = bindingAliased maps.empty
+>term binding = bindingAliased (maps.empty, sets.empty)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^ source.hydra entity.name.function.hydra
@@ -212,8 +212,11 @@
 #             ^ source.hydra keyword.operator.equals.hydra
 #              ^ source.hydra
 #               ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                             ^ source.hydra
-#                              ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                             ^^ source.hydra
+#                               ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                         ^^ source.hydra
+#                                           ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                     ^^ source.hydra
 >
 >## Print a binding as a string, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
@@ -5521,7 +5524,7 @@
 >## Print a let expression as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term let = letAliased maps.empty
+>term let = letAliased (maps.empty, sets.empty)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^ source.hydra entity.name.function.hydra
@@ -5529,8 +5532,11 @@
 #         ^ source.hydra keyword.operator.equals.hydra
 #          ^ source.hydra
 #           ^^^^^^^^^^ source.hydra variable.other.hydra
-#                     ^ source.hydra
-#                      ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                     ^^ source.hydra
+#                       ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                 ^^ source.hydra
+#                                   ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                             ^^ source.hydra
 >
 >## Print a let expression as a string, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
@@ -9162,14 +9168,16 @@
 >    optionals.match
 #^^^^ source.hydra
 #    ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->      (maps.lookup modName aliases)
+>      (maps.lookup modName (first aliases))
 #^^^^^^^ source.hydra
 #       ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^ source.hydra variable.other.hydra
-#                          ^ source.hydra
-#                           ^^^^^^^ source.hydra variable.other.hydra
-#                                  ^^ source.hydra
+#                          ^^ source.hydra
+#                            ^^^^^ source.hydra variable.other.hydra
+#                                 ^ source.hydra
+#                                  ^^^^^^^ source.hydra variable.other.hydra
+#                                         ^^^ source.hydra
 >      (printName n)
 #^^^^^^^ source.hydra
 #       ^^^^^^^^^ source.hydra variable.other.hydra
@@ -9183,12 +9191,24 @@
 #             ^ source.hydra punctuation.separator.binder.hydra
 #              ^ source.hydra
 #               ^^^^^^ source.hydra variable.other.hydra
->          (strings.isEmpty alias)
+>          (or (strings.isEmpty alias) (not (sets.member localName (second aliases))))
 #^^^^^^^^^^^ source.hydra
-#           ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                          ^ source.hydra
-#                           ^^^^^ source.hydra variable.other.hydra
-#                                ^^ source.hydra
+#           ^^ source.hydra variable.other.hydra
+#             ^^ source.hydra
+#               ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                              ^ source.hydra
+#                               ^^^^^ source.hydra variable.other.hydra
+#                                    ^^^ source.hydra
+#                                       ^^^ source.hydra variable.other.hydra
+#                                          ^^ source.hydra
+#                                            ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                       ^ source.hydra
+#                                                        ^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                 ^^ source.hydra
+#                                                                   ^^^^^^ source.hydra variable.other.hydra
+#                                                                         ^ source.hydra
+#                                                                          ^^^^^^^ source.hydra variable.other.hydra
+#                                                                                 ^^^^^ source.hydra
 >          (printName wrap(Name){localName})
 #^^^^^^^^^^^ source.hydra
 #           ^^^^^^^^^ source.hydra variable.other.hydra
@@ -10080,7 +10100,7 @@
 >## Print a term as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term term = termAliased maps.empty
+>term term = termAliased (maps.empty, sets.empty)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^ source.hydra entity.name.function.hydra
@@ -10088,8 +10108,11 @@
 #          ^ source.hydra keyword.operator.equals.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                       ^^ source.hydra
+#                         ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                   ^^ source.hydra
+#                                     ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                               ^^ source.hydra
 >
 >## Print a term as a string, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
@@ -12903,7 +12926,7 @@
 >## Print a term signature as a string, preserving each parameter's lazy marking
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term termSignature = termSignatureAliased maps.empty
+>term termSignature = termSignatureAliased (maps.empty, sets.empty)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
@@ -12911,8 +12934,11 @@
 #                   ^ source.hydra keyword.operator.equals.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                         ^ source.hydra
-#                                          ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                         ^^ source.hydra
+#                                           ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                     ^^ source.hydra
+#                                                       ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                                 ^^ source.hydra
 >
 >## Print a term signature as a string (preserving lazy markings), shortening nominal references via the given alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
@@ -13515,7 +13541,7 @@
 >## Print a type as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term type = typeAliased maps.empty
+>term type = typeAliased (maps.empty, sets.empty)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^ source.hydra entity.name.function.hydra
@@ -13523,8 +13549,11 @@
 #          ^ source.hydra keyword.operator.equals.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra variable.other.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                       ^^ source.hydra
+#                         ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                   ^^ source.hydra
+#                                     ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                               ^^ source.hydra
 >
 >## Print a type as a string, shortening nominal references via the given import-alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra
@@ -14768,7 +14797,7 @@
 >## Print a type scheme as a string
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->term typeScheme = typeSchemeAliased maps.empty
+>term typeScheme = typeSchemeAliased (maps.empty, sets.empty)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^^^ source.hydra entity.name.function.hydra
@@ -14776,8 +14805,11 @@
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
 #                  ^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                   ^ source.hydra
-#                                    ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                   ^^ source.hydra
+#                                     ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                               ^^ source.hydra
+#                                                 ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                           ^^ source.hydra
 >
 >## Print a type scheme as a string, shortening nominal references in its body via the given alias map (#803)
 #^^ source.hydra comment.block.documentation.hydra

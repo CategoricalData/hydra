@@ -1637,14 +1637,16 @@
 #                  ^^ source.hydra keyword.operator.assignment.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->      (maps.lookup depMod aliases)
+>      (maps.lookup depMod (first aliases))
 #^^^^^^^ source.hydra
 #       ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                  ^ source.hydra
 #                   ^^^^^^ source.hydra variable.other.hydra
-#                         ^ source.hydra
-#                          ^^^^^^^ source.hydra variable.other.hydra
-#                                 ^^ source.hydra
+#                         ^^ source.hydra
+#                           ^^^^^ source.hydra variable.other.hydra
+#                                ^ source.hydra
+#                                 ^^^^^^^ source.hydra variable.other.hydra
+#                                        ^^^ source.hydra
 >      ""
 #^^^^^^ source.hydra
 #      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
@@ -2021,19 +2023,45 @@
 #                                   ^^^^ source.hydra variable.other.hydra
 #                                       ^^ source.hydra
 #                                         ^^ source.hydra keyword.control.hydra
->  let isSafeBare := λd. optionals.match
+>  let unsafeLocalsOf := λd.
 #^^ source.hydra
 #  ^^^ source.hydra keyword.control.hydra
 #     ^ source.hydra
-#      ^^^^^^^^^^ source.hydra variable.other.hydra
-#                ^ source.hydra
-#                 ^^ source.hydra keyword.operator.assignment.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra storage.type.function.lambda.hydra
-#                     ^ source.hydra variable.parameter.hydra
-#                      ^ source.hydra punctuation.separator.binder.hydra
+#      ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                    ^ source.hydra
+#                     ^^ source.hydra keyword.operator.assignment.hydra
 #                       ^ source.hydra
-#                        ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                        ^ source.hydra storage.type.function.lambda.hydra
+#                         ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra punctuation.separator.binder.hydra
+>      let referencedLocalNames := maps.keys
+#^^^^^^ source.hydra
+#      ^^^ source.hydra keyword.control.hydra
+#         ^ source.hydra
+#          ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                              ^ source.hydra
+#                               ^^ source.hydra keyword.operator.assignment.hydra
+#                                 ^ source.hydra
+#                                  ^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>          (optionals.withDefault
+#^^^^^^^^^^^ source.hydra
+#           ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>            maps.empty
+#^^^^^^^^^^^^ source.hydra
+#            ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>            (maps.lookup d namesByMod))
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                        ^ source.hydra
+#                         ^ source.hydra variable.other.hydra
+#                          ^ source.hydra
+#                           ^^^^^^^^^^ source.hydra variable.other.hydra
+#                                     ^^^ source.hydra
+>      in optionals.match
+#^^^^^^ source.hydra
+#      ^^ source.hydra keyword.control.hydra
+#        ^ source.hydra
+#         ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >        (maps.lookup d universe)
 #^^^^^^^^^ source.hydra
 #         ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -2042,9 +2070,9 @@
 #                      ^ source.hydra
 #                       ^^^^^^^^ source.hydra variable.other.hydra
 #                               ^^ source.hydra
->        false
+>        referencedLocalNames
 #^^^^^^^^ source.hydra
-#        ^^^^^ source.hydra constant.language.boolean.hydra
+#        ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 >        (λdeclaredNames.
 #^^^^^^^^^ source.hydra
 #         ^ source.hydra storage.type.function.lambda.hydra
@@ -2065,30 +2093,6 @@
 #                                                         ^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                                      ^ source.hydra
 #                                                                       ^^ source.hydra keyword.control.hydra
->          let referencedLocalNames := maps.keys
-#^^^^^^^^^^ source.hydra
-#          ^^^ source.hydra keyword.control.hydra
-#             ^ source.hydra
-#              ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                  ^ source.hydra
-#                                   ^^ source.hydra keyword.operator.assignment.hydra
-#                                     ^ source.hydra
-#                                      ^^^^^^^^^ source.hydra variable.other.qualified.hydra
->              (optionals.withDefault
-#^^^^^^^^^^^^^^^ source.hydra
-#               ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                maps.empty
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->                (maps.lookup d namesByMod)) in
-#^^^^^^^^^^^^^^^^^ source.hydra
-#                 ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                            ^ source.hydra
-#                             ^ source.hydra variable.other.hydra
-#                              ^ source.hydra
-#                               ^^^^^^^^^^ source.hydra variable.other.hydra
-#                                         ^^^ source.hydra
-#                                            ^^ source.hydra keyword.control.hydra
 >          let otherLocalNames := otherLocalNamesExcluding d in
 #^^^^^^^^^^ source.hydra
 #          ^^^ source.hydra keyword.control.hydra
@@ -2151,20 +2155,56 @@
 #                                         ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                            ^^^^^ source.hydra
 #                                                                 ^^ source.hydra keyword.control.hydra
->          lists.isEmpty
+>          lists.filter
 #^^^^^^^^^^ source.hydra
-#          ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->            (lists.filter
-#^^^^^^^^^^^^^ source.hydra
-#             ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->              isUnsafe
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^ source.hydra variable.other.hydra
->              referencedLocalNames)) in
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                  ^^^ source.hydra
-#                                     ^^ source.hydra keyword.control.hydra
+#          ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>            isUnsafe
+#^^^^^^^^^^^^ source.hydra
+#            ^^^^^^^^ source.hydra variable.other.hydra
+>            referencedLocalNames) in
+#^^^^^^^^^^^^ source.hydra
+#            ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                ^^ source.hydra
+#                                  ^^ source.hydra keyword.control.hydra
+>  let isSafeBare := λd. lists.isEmpty (unsafeLocalsOf d) in
+#^^ source.hydra
+#  ^^^ source.hydra keyword.control.hydra
+#     ^ source.hydra
+#      ^^^^^^^^^^ source.hydra variable.other.hydra
+#                ^ source.hydra
+#                 ^^ source.hydra keyword.operator.assignment.hydra
+#                   ^ source.hydra
+#                    ^ source.hydra storage.type.function.lambda.hydra
+#                     ^ source.hydra variable.parameter.hydra
+#                      ^ source.hydra punctuation.separator.binder.hydra
+#                       ^ source.hydra
+#                        ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                     ^^ source.hydra
+#                                       ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                     ^ source.hydra
+#                                                      ^ source.hydra variable.other.hydra
+#                                                       ^^ source.hydra
+#                                                         ^^ source.hydra keyword.control.hydra
+>  let needsPrefix := sets.fromList
+#^^ source.hydra
+#  ^^^ source.hydra keyword.control.hydra
+#     ^ source.hydra
+#      ^^^^^^^^^^^ source.hydra variable.other.hydra
+#                 ^ source.hydra
+#                  ^^ source.hydra keyword.operator.assignment.hydra
+#                    ^ source.hydra
+#                     ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>      (lists.concat (lists.map unsafeLocalsOf nssAsList)) in
+#^^^^^^^ source.hydra
+#       ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                   ^^ source.hydra
+#                     ^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                              ^ source.hydra
+#                               ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                             ^ source.hydra
+#                                              ^^^^^^^^^ source.hydra variable.other.hydra
+#                                                       ^^^ source.hydra
+#                                                          ^^ source.hydra keyword.control.hydra
 >  let bareList := lists.filter isSafeBare nssAsList in
 #^^ source.hydra
 #  ^^^ source.hydra keyword.control.hydra
@@ -2451,16 +2491,19 @@
 #                                             ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                           ^ source.hydra
 #                                                            ^^ source.hydra keyword.control.hydra
->  maps.insert ownNs "" otherAliases
-#^^ source.hydra
-#  ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#             ^ source.hydra
-#              ^^^^^ source.hydra variable.other.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
-#                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
-#                      ^ source.hydra
-#                       ^^^^^^^^^^^^ source.hydra variable.other.hydra
+>  (maps.insert ownNs "" otherAliases, needsPrefix)
+#^^^ source.hydra
+#   ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#              ^ source.hydra
+#               ^^^^^ source.hydra variable.other.hydra
+#                    ^ source.hydra
+#                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                       ^ source.hydra
+#                        ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                    ^^ source.hydra
+#                                      ^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                 ^^ source.hydra
 >
 >## Print a module as a string; context-free, so every real dependency stays aliased with a printed import line
 #^^ source.hydra comment.block.documentation.hydra
@@ -2648,13 +2691,15 @@
 #                           ^ source.hydra
 #                            ^^^^^ source.hydra variable.other.hydra
 #                                 ^^^ source.hydra
->        (maps.keys aliases)) in
+>        (maps.keys (first aliases))) in
 #^^^^^^^^^ source.hydra
 #         ^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                  ^ source.hydra
-#                   ^^^^^^^ source.hydra variable.other.hydra
-#                          ^^^ source.hydra
-#                             ^^ source.hydra keyword.control.hydra
+#                  ^^ source.hydra
+#                    ^^^^^ source.hydra variable.other.hydra
+#                         ^ source.hydra
+#                          ^^^^^^^ source.hydra variable.other.hydra
+#                                 ^^^^ source.hydra
+#                                     ^^ source.hydra keyword.control.hydra
 >  let importStrs := lists.map (importDecl aliases) usedDeps in
 #^^ source.hydra
 #  ^^^ source.hydra keyword.control.hydra

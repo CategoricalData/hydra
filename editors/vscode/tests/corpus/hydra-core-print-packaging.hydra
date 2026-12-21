@@ -184,7 +184,7 @@ term importDecl = λaliases, d.
   let depMod := ModuleDependency/module d in
   let modNameStr := moduleNameString depMod in
   let aliasSuffix := optionals.match
-      (maps.lookup depMod aliases)
+      (maps.lookup depMod (first aliases))
       ""
       (λalias. ifElse
           (strings.isEmpty alias)
@@ -230,15 +230,16 @@ term moduleAliasesWith = λuniverse, mod.
   let allBinderLocalNames := sets.map
       localNameOf
       (allBinderNamesInDefinitions defs) in
-  let isSafeBare := λd. optionals.match
+  let unsafeLocalsOf := λd.
+      let referencedLocalNames := maps.keys
+          (optionals.withDefault
+            maps.empty
+            (maps.lookup d namesByMod))
+      in optionals.match
         (maps.lookup d universe)
-        false
+        referencedLocalNames
         (λdeclaredNames.
           let declaredLocalNames := sets.map localNameOf declaredNames in
-          let referencedLocalNames := maps.keys
-              (optionals.withDefault
-                maps.empty
-                (maps.lookup d namesByMod)) in
           let otherLocalNames := otherLocalNamesExcluding d in
           let isUnsafe := λlocal. not
                 (and
@@ -247,10 +248,12 @@ term moduleAliasesWith = λuniverse, mod.
                     (not (sets.member local otherLocalNames))
                     (not
                       (sets.member local allBinderLocalNames)))) in
-          lists.isEmpty
-            (lists.filter
-              isUnsafe
-              referencedLocalNames)) in
+          lists.filter
+            isUnsafe
+            referencedLocalNames) in
+  let isSafeBare := λd. lists.isEmpty (unsafeLocalsOf d) in
+  let needsPrefix := sets.fromList
+      (lists.concat (lists.map unsafeLocalsOf nssAsList)) in
   let bareList := lists.filter isSafeBare nssAsList in
   let aliasedList := lists.filter (λnm. not (isSafeBare nm)) nssAsList in
   let segmentsOf := λnm. strings.splitOn "." (ModuleName/ nm) in
@@ -276,7 +279,7 @@ term moduleAliasesWith = λuniverse, mod.
               (optionals.withDefault 1:int32 (maps.lookup nm finalState))))
         aliasedList) in
   let otherAliases := maps.union bareAliases aliasedAliases in
-  maps.insert ownNs "" otherAliases
+  (maps.insert ownNs "" otherAliases, needsPrefix)
 
 ## Print a module as a string; context-free, so every real dependency stays aliased with a printed import line
 term moduleDefinition = λmod. moduleDefinitionWith maps.empty mod
@@ -300,7 +303,7 @@ term moduleDefinitionWith = λuniverse, mod.
           declaredByModule)
       (lists.filter
         (λnm. not (equal nm ownNs))
-        (maps.keys aliases)) in
+        (maps.keys (first aliases))) in
   let importStrs := lists.map (importDecl aliases) usedDeps in
   let defStrs := lists.map (definition aliases) (Module/definitions mod) in
   let sections := ifElse

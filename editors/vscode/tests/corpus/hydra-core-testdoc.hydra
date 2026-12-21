@@ -29,7 +29,7 @@ term generateTestDoc =
         (lists.map (λd. (ModuleDependency/module d, d)) (Module/dependencies mod)) in
     let usedDeps := lists.map
         (λnm. maps.findWithDefault ModuleDependency{module = nm} nm declaredByModule)
-        (lists.filter (λnm. not (equal nm (Module/name mod))) (maps.keys aliases)) in
+        (lists.filter (λnm. not (equal nm (Module/name mod))) (maps.keys (pairs.first aliases))) in
     let importStrs := lists.map (importDecl aliases) usedDeps in
     let sourcePath := strings.concat
         ["packages/hydra-kernel/src/main/hydra/", strings.join "/" (strings.splitOn "." modName), ".hydra"] in

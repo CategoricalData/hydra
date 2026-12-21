@@ -1365,6 +1365,35 @@ term allTests =
                             literal = Literal{
                               boolean = false}}}},
                 tags = [],
+                provisions = [Name{"hydra.core.lib.ordering.gt.strictGreaterThan"}]},
+              TestCaseWithMetadata{
+                name = "astral after BMP (code point)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  application = Application{
+                                    function = Term{
+                                      variable = Name{"hydra.core.lib.ordering.gt"}},
+                                    argument = Term{
+                                      literal = Literal{
+                                        string = "😀"}}}},
+                                argument = Term{
+                                  literal = Literal{
+                                    string = "～"}}}}),
+                    expected = λ_. `term`
+                          Term{
+                            literal = Literal{
+                              boolean = true}}}},
+                tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.gt.strictGreaterThan"}]}]}],
         cases = []},
       TestGroup{
@@ -2063,6 +2092,64 @@ term allTests =
                             literal = Literal{
                               boolean = false}}}},
                 tags = [],
+                provisions = [Name{"hydra.core.lib.ordering.lt.strictLessThan"}]},
+              TestCaseWithMetadata{
+                name = "BMP before astral (code point)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  application = Application{
+                                    function = Term{
+                                      variable = Name{"hydra.core.lib.ordering.lt"}},
+                                    argument = Term{
+                                      literal = Literal{
+                                        string = "～"}}}},
+                                argument = Term{
+                                  literal = Literal{
+                                    string = "😀"}}}}),
+                    expected = λ_. `term`
+                          Term{
+                            literal = Literal{
+                              boolean = true}}}},
+                tags = [],
+                provisions = [Name{"hydra.core.lib.ordering.lt.strictLessThan"}]},
+              TestCaseWithMetadata{
+                name = "U+E000 before U+10000 (code point)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  application = Application{
+                                    function = Term{
+                                      variable = Name{"hydra.core.lib.ordering.lt"}},
+                                    argument = Term{
+                                      literal = Literal{
+                                        string = ""}}}},
+                                argument = Term{
+                                  literal = Literal{
+                                    string = "𐀀"}}}}),
+                    expected = λ_. `term`
+                          Term{
+                            literal = Literal{
+                              boolean = true}}}},
+                tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.lt.strictLessThan"}]}]}],
         cases = []},
       TestGroup{
@@ -2666,6 +2753,35 @@ term allTests =
                           Term{
                             literal = Literal{
                               string = "hello"}}}},
+                tags = [],
+                provisions = [Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}]},
+              TestCaseWithMetadata{
+                name = "astral larger than BMP (code point)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ_. eithers.either
+                          (λe. "<<eval error>>")
+                          (λt. `term` t)
+                          (reduceTerm
+                            testContext
+                            testGraph
+                            true
+                            Term{
+                              application = Application{
+                                function = Term{
+                                  application = Application{
+                                    function = Term{
+                                      variable = Name{"hydra.core.lib.ordering.max"}},
+                                    argument = Term{
+                                      literal = Literal{
+                                        string = "～"}}}},
+                                argument = Term{
+                                  literal = Literal{
+                                    string = "😀"}}}}),
+                    expected = λ_. `term`
+                          Term{
+                            literal = Literal{
+                              string = "😀"}}}},
                 tags = [],
                 provisions = [Name{"hydra.core.lib.ordering.max.returnsLargerOperand"}]}]},
           TestGroup{

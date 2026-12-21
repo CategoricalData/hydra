@@ -690,6 +690,28 @@ term allTests =
                     expected = λ_. (λxs. model.list (λn. printInt32 n) xs)
                           [1:int32, 2:int32, 3:int32]}},
                 tags = [],
+                provisions = [Name{"hydra.core.lib.maps.keys.returnsKeysInOrder"}]},
+              TestCaseWithMetadata{
+                name = "astral key after BMP key (code point)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ_. (λxs. model.list (λs. printString s) xs)
+                          (maps.keys
+                            map{"～" = 2:int32, "😀" = 1:int32}),
+                    expected = λ_. (λxs. model.list (λs. printString s) xs)
+                          ["～", "😀"]}},
+                tags = [],
+                provisions = [Name{"hydra.core.lib.maps.keys.returnsKeysInOrder"}]},
+              TestCaseWithMetadata{
+                name = "U+10000 key after U+E000 key (code point)",
+                case = TestCase{
+                  universal = UniversalTestCase{
+                    actual = λ_. (λxs. model.list (λs. printString s) xs)
+                          (maps.keys
+                            map{"" = 2:int32, "𐀀" = 1:int32}),
+                    expected = λ_. (λxs. model.list (λs. printString s) xs)
+                          ["", "𐀀"]}},
+                tags = [],
                 provisions = [Name{"hydra.core.lib.maps.keys.returnsKeysInOrder"}]}]},
           TestGroup{
             name = "emptyInput",
