@@ -28,6 +28,7 @@ import qualified Hydra.Sources.Kernel.Types.Modal       as Modal
 import qualified Hydra.Sources.Kernel.Types.Query       as Query
 import qualified Hydra.Sources.Kernel.Types.Regex       as Regex
 import qualified Hydra.Sources.Kernel.Types.Relational  as Relational
+import qualified Hydra.Sources.Kernel.Types.Syntax      as Syntax
 import qualified Hydra.Sources.Kernel.Types.System      as System
 import qualified Hydra.Sources.Kernel.Types.Tabular     as Tabular
 import qualified Hydra.Sources.Kernel.Types.Testing     as Testing
@@ -64,6 +65,7 @@ kernelTypesModules = fmap alignDependencies [
   Query.module_,
   Regex.module_,
   Relational.module_,
+  Syntax.module_,
   System.module_,
   Tabular.module_,
   Testing.module_,

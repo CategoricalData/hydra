@@ -7,6 +7,7 @@
   "textualSources": "all",
   "hydraAuthored": [
     "hydra.core.query",
+    "hydra.core.syntax",
     "hydra.core.test.query",
     "hydra.core.testdoc"
   ],

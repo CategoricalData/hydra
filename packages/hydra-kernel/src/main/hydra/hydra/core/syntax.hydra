@@ -1,0 +1,158 @@
+# hydra-syntax: 2
+## A model of parsed .hydra text, before name resolution: modules, imports, doc blocks and comments as the author wrote them. Not to be confused with hydra.core.ast, the generic serialization AST which printers target.
+module hydra.core.syntax
+
+import hydra.core.model
+import hydra.core.packaging
+import hydra.core.parsing
+import hydra.core.typing
+
+## A '#' line comment, kept verbatim
+type Comment = record{
+
+  ## The comment text, without the leading '#' and one following space
+  text: string,
+
+  ## Where the comment was written, if parsed from text
+  span: optional SourceSpan}
+
+## The kind-specific part of a source definition. Names are local: the module name has not yet been applied
+type Declaration = union{
+
+  ## A type declaration: 'type Name params = scheme'
+  type: TypeDeclaration,
+
+  ## A term declaration: 'term name [: signature] = body'
+  term: TermDeclaration,
+
+  ## A primitive declaration: '[impure] [partial] primitive name signature [= body]'
+  primitive: PrimitiveDeclaration}
+
+## A '##' doc-comment block in written order, uninterpreted
+type DocBlock = record{
+
+  ## The sections, separated in the source by a bare '##' line
+  sections: list DocSection}
+
+## One section of a doc block
+type DocSection = union{
+
+  ## Free prose lines, without the '## ' prefix
+  prose: list string,
+
+  ## '@key' lines (@comment, @seeAlso, @param, @return, ...) as written, one string per line, without the '## ' prefix
+  keys: list string}
+
+## Text that failed to parse, skipped up to the next top-level keyword
+type ErrorItem = record{
+
+  ## The diagnostic message
+  message: string}
+
+## An 'import' line as written
+type ImportDecl = record{
+
+  ## The imported module
+  module: ModuleName,
+
+  ## The local alias from 'import X as a', if any (may be dotted)
+  alias: optional string,
+
+  ## The 'from' package qualifier, if any
+  package: optional PackageName}
+
+## A top-level item of a module body
+type Item = union{
+
+  ## A definition
+  definition: SourceDefinition,
+
+  ## A free-standing comment between definitions (set off by blank lines, so attached to no definition)
+  comment: Comment,
+
+  ## Unparseable text, kept for partial parses and editor tooling
+  error: ErrorItem}
+
+## A syntax node together with where it was written and the comments attached to it
+type Located a = record{
+
+  ## The node itself
+  value: a,
+
+  ## Where the node was written, if parsed from text
+  span: optional SourceSpan,
+
+  ## The comments directly above the node (no blank line between), in written order. For a definition item with a doc block, the comments between the doc block and the declaration keyword; the doc block's own Located carries those above it
+  comments: list Comment}
+
+## A primitive declaration. The body and signature are core terms and types with names as written
+type PrimitiveDeclaration = record{
+
+  ## The primitive's local name
+  name: string,
+
+  ## Whether the primitive is pure
+  isPure: boolean,
+
+  ## Whether the primitive is total
+  isTotal: boolean,
+
+  ## The primitive's signature
+  signature: TermSignature,
+
+  ## The default implementation, if any
+  defaultImplementation: optional Term}
+
+## A definition as written. Bodies are core terms and types with names verbatim: aliases are not yet expanded and bare names not yet resolved
+type SourceDefinition = record{
+
+  ## The definition's leading doc block
+  doc: optional (Located DocBlock),
+
+  ## The declaration itself
+  declaration: Declaration}
+
+## A parsed module, as written
+type SourceModule = record{
+
+  ## Comments above the module's doc block, including the '# hydra-syntax: 2' marker
+  leadingComments: list Comment,
+
+  ## The module's doc block
+  doc: optional (Located DocBlock),
+
+  ## The module name
+  name: Located ModuleName,
+
+  ## The imports, in written order
+  imports: list (Located ImportDecl),
+
+  ## The body items, in written order
+  items: list (Located Item),
+
+  ## Where the module was written, if parsed from text
+  span: optional SourceSpan}
+
+## A term declaration
+type TermDeclaration = record{
+
+  ## The term's local name
+  name: string,
+
+  ## The declared signature, if any
+  signature: optional TermSignature,
+
+  ## The body
+  body: Term}
+
+## A type declaration. 'type Pair a b = T' keeps its parameters here, apart from any forall in the body
+type TypeDeclaration = record{
+
+  ## The type's local name
+  name: string,
+
+  ## The parameters written between the name and '='
+  parameters: list string,
+
+  ## The type scheme
+  body: TypeScheme}
