@@ -99,14 +99,11 @@ packageTextualModuleNames pkgDir inUniverse = do
 hydraFilePath :: FilePath -> ModuleName -> FilePath
 hydraFilePath pkgDir ns = pkgDir </> "src/main/hydra" </> CodeGeneration.moduleNameToPath ns ++ ".hydra"
 
--- | Safe-write guard (#842): true iff an existing '.hydra' file at 'outPath' has any 'comment'
--- annotation anywhere in its definitions, once parsed comment-aware (via 'parseModuleRaw', which
--- keeps them) -- compared against the SAME module stripped (via 'stripCommentsInDefinition').
--- A file that does not exist, or fails to parse, or genuinely has no comments, is reported as
--- having none (this guard's job is to catch a REAL comment that plain DSL-print would silently
--- drop, not to validate the file otherwise -- a parse failure here is a pre-existing problem the
--- normal round-trip check below will catch on its own). Lives at this CLI boundary, not inside
--- the DSL, per the #842 design spec.
+-- | Safe-write guard (#842, #888): true iff an existing '.hydra' file at 'outPath' contains an
+-- ordinary '#' comment (one that is neither a '##' doc line nor the '# hydra-syntax:' marker),
+-- which the parser discards and a plain DSL-print would therefore silently drop. Detected by a
+-- line scan that skips string literals and backticked names; a file that does not exist has none.
+-- To be replaced by the surface-AST reader ('Located' comments), which sees them exactly.
 existingFileHasComments :: FilePath -> IO Bool
 existingFileHasComments path = do
   exists <- doesFileExist path
@@ -114,14 +111,21 @@ existingFileHasComments path = do
     then return False
     else do
       text <- readFile path
-      case ParsePackaging.parseModuleRaw text of
-        Left _ -> return False
-        Right m ->
-          -- Compare rendered forms, not with (/=): a float NaN literal is never equal to itself, so a
-          -- comment-free module holding one (test.lib.math, test.lib.equality, test.json.roundtrip)
-          -- would otherwise always look commented (#857).
-          let stripped = [ParsePackaging.stripCommentsInDefinition d | d <- moduleDefinitions m]
-          in return (show stripped /= show (moduleDefinitions m))
+      return (any lineHasHashComment (Prelude.lines text))
+  where
+    lineHasHashComment l = case dropWhile (== ' ') l of
+      '#':'#':_ -> False
+      '#':' ':rest | "hydra-syntax:" `L.isPrefixOf` rest -> False
+      cs -> scan Nothing cs
+    scan _ [] = False
+    scan Nothing ('"':cs) = scan (Just '"') cs
+    scan Nothing ('`':cs) = scan (Just '`') cs
+    scan Nothing ('#':'#':_) = False
+    scan Nothing ('#':_) = True
+    scan Nothing (_:cs) = scan Nothing cs
+    scan (Just q) ('\\':_:cs) = scan (Just q) cs
+    scan (Just q) (c:cs) | c == q = scan Nothing cs
+    scan (Just q) (_:cs) = scan (Just q) cs
 
 -- | What a run does (#906). Further printer options (for example an operator-form switch) belong here, next to
 -- 'fullFields', so that one reformat applies all of them and no second tool is needed.
@@ -159,8 +163,7 @@ countOperators text = sum [ length (L.filter (L.isPrefixOf op) (L.tails text)) |
 -- | Print one module, round-trip check it, and write it only if the check passes AND (#842) the
 -- existing file on disk (if any) carries no '#' comment that this plain DSL-print would silently
 -- drop -- see 'existingFileHasComments'. A file with real comments is left untouched and
--- reported; re-printing it requires 'reformatModule' (not yet wired into any CLI tool here),
--- never this one. By default the module is printed compactly, leaving out none-valued fields of
+-- reported; re-printing it must go through a comment-preserving tool, never this one. By default the module is printed compactly, leaving out none-valued fields of
 -- known record types (#877); with 'fullFields', every field is printed. Either way, the parsed-back
 -- module must reprint to the same text, and must also print in full form to the same text as the
 -- original (so the parser filled back exactly the fields the compact form left out).
@@ -170,7 +173,7 @@ printModule opts universe typeEnv outPath m = do
   hasComments <- if optCheck opts then return False else existingFileHasComments outPath
   if hasComments
     then do
-      flushPut $ "  ✗ " ++ unModuleName (moduleName m) ++ " (existing file has '#' comments; refusing to overwrite via plain print -- use reformatModule, #842)"
+      flushPut $ "  ✗ " ++ unModuleName (moduleName m) ++ " (existing file has '#' comments; refusing to overwrite via plain print, #842/#888)"
       return (False, (0, 0))
     else do
       let printWith = if fullFields

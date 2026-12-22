@@ -510,57 +510,54 @@ termDocCommentGroup = define "termDocCommentGroup" $
     moduleRoundtripTest "term description plus another annotation key round-trips (whole module)"
       (moduleWithTermDescriptionAndOtherAnn "test.descplusann.term" "Get a character by index" "0.17.6")])
 
--- | Run 'PrintPackaging.reformatModule' on raw '.hydra' text and show the result: the error
--- string on 'Left', or the re-printed text on 'Right' (#842). The ONE supported way to test
--- comment preservation -- unlike 'moduleRoundtripTest', which goes through the plain
--- 'parseModule'/'module'' pair that deliberately strips every 'comment' annotation (so testing
--- against THAT pair would prove the opposite of what this feature claims).
-reformatModuleText :: String -> TypedTerm String
-reformatModuleText input = Eithers.either
+-- | Re-print raw '.hydra' text through the plain 'parseModule'/'module'' pair and show the result:
+-- the error string on 'Left', or the re-printed text on 'Right'.
+reprintModuleText :: String -> TypedTerm String
+reprintModuleText input = Eithers.either
   (Phantoms.lambda "e" $ Phantoms.var "e")
-  (Phantoms.lambda "s" $ Phantoms.var "s")
-  (PrintPackaging.reformatModule @@ Phantoms.string input)
+  (Phantoms.lambda "m" $ PrintPackaging.module' @@ Phantoms.var "m")
+  (ParsePackaging.parseModule @@ Phantoms.string input)
 
--- | A fixpoint case: feed already-canonically-formatted '.hydra' text (comments included)
--- through 'reformatModule' once, and expect byte-identical output back. This is the shape every
--- real '.hydra' file with hand-added comments must satisfy once this feature lands -- re-running
--- the comment-aware reformatter on an already-reformatted file must be a no-op.
-reformatModuleFixpointTest :: String -> String -> TypedTerm TestCaseWithMetadata
-reformatModuleFixpointTest testName input = universalCase testName
-  (reformatModuleText input) (Phantoms.string input)
+-- | A discard case (#888): ordinary '#' comments are whitespace, so text with comments re-prints
+-- exactly as the same text without them.
+commentDiscardTest :: String -> String -> String -> TypedTerm TestCaseWithMetadata
+commentDiscardTest testName commented plain = universalCase testName
+  (reprintModuleText commented) (reprintModuleText plain)
 
--- | Comment preservation (#842, card 83): a '#' comment immediately before a term/type/
--- primitive-default-implementation's body, or before a let/lambda/case body, survives a
--- 'reformatModule' round trip as the SAME leading '# ...' line -- unlike the plain
--- 'parseModule'/'module'' path (every other test group in this file), which deliberately strips
--- it via 'Positions.stripComments' so the #711/#837 dist/json byte-identity guarantee holds by
--- construction. v1 scope (Josh/staging-approved, see the plan doc): term/type/primitive
--- definitions' body position, plus let/case/lambda bodies. NOT in scope for v1: trailing/
--- inline same-line comments, comments inside a signature, every subterm position.
+-- | Comment discarding (#888, supersedes #842's comment preservation): a '#' comment is discarded
+-- by the parser wherever it appears, so it never reaches the Module or the printed text. A retained
+-- comment is written '## @comment ...'.
 commentPreservationGroup :: TypedTermDefinition TestGroup
 commentPreservationGroup = define "commentPreservationGroup" $
-  doc "'reformatModule': '#' comments survive a comment-aware print/parse round trip (#842)" $
-  Testing.testGroup (string "comment preservation") nothing (list ([] :: [TypedTerm TestGroup])) (list [
-    reformatModuleFixpointTest "a '#' comment before a term definition's body round-trips"
-      "# hydra-syntax: 2\nmodule test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\"",
+  doc "'#' comments are whitespace: discarded by the parser, never part of a definition, term or type (#888)" $
+  Testing.testGroup (string "comment discarding") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    commentDiscardTest "a '#' comment before a term definition's body is discarded"
+      "# hydra-syntax: 2\nmodule test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\""
+      "# hydra-syntax: 2\nmodule test.comment.term\n\nterm greeting =\n  \"Hello\"",
 
-    reformatModuleFixpointTest "a '#' comment before a type definition's body round-trips"
-      "# hydra-syntax: 2\nmodule test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32",
+    commentDiscardTest "a '#' comment before a type definition's body is discarded"
+      "# hydra-syntax: 2\nmodule test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32"
+      "# hydra-syntax: 2\nmodule test.comment.type\n\ntype Age =\n  int32",
 
-    reformatModuleFixpointTest "a '#' comment before a let body round-trips"
-      "# hydra-syntax: 2\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x",
+    commentDiscardTest "a '#' comment before a let body is discarded"
+      "# hydra-syntax: 2\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x"
+      "# hydra-syntax: 2\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    x",
 
-    reformatModuleFixpointTest "a '#' comment before a lambda body round-trips"
-      "# hydra-syntax: 2\nmodule test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x",
+    commentDiscardTest "a '#' comment before a lambda body is discarded"
+      "# hydra-syntax: 2\nmodule test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x"
+      "# hydra-syntax: 2\nmodule test.comment.lambda\n\nterm double = λx.\n  x",
 
-    reformatModuleFixpointTest "a '#' comment before a case alternative's body round-trips"
-      "# hydra-syntax: 2\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}",
+    commentDiscardTest "a '#' comment before a case alternative's body is discarded"
+      "# hydra-syntax: 2\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}"
+      "# hydra-syntax: 2\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    \"yes\",\n  false = \"no\"}",
 
-    reformatModuleFixpointTest "a '##' doc comment and a leading '#' body comment coexist"
-      "# hydra-syntax: 2\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\"",
+    commentDiscardTest "a '#' comment between list elements is discarded"
+      "# hydra-syntax: 2\nmodule test.comment.list\n\nterm xs = [1, # one\n  2]"
+      "# hydra-syntax: 2\nmodule test.comment.list\n\nterm xs = [1, 2]",
 
-    reformatModuleFixpointTest "a definition with no '#' comment round-trips unchanged"
-      "# hydra-syntax: 2\nmodule test.comment.none\n\nterm identity = λx. x"])
+    commentDiscardTest "a '##' doc comment is kept while a '#' body comment is discarded"
+      "# hydra-syntax: 2\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\""
+      "# hydra-syntax: 2\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  \"Hello\""])
 
 -- | Build a bare (no pre-existing metadata) TypeDefinition for the given type scheme body, for
 -- exercising 'PrintPackaging.typeDefinition's description-hoisting directly (#711).

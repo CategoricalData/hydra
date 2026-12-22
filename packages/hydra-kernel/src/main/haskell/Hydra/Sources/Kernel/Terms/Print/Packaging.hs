@@ -14,7 +14,6 @@ import qualified Hydra.Core.Overlay.Haskell.Dsl.Meta.Core         as Core
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Meta.Graph        as Graph
 import qualified Hydra.Core.Dsl.Json.Model         as Json
 import qualified Hydra.Core.Dsl.Lib.Chars    as Chars
-import qualified Hydra.Core.Dsl.Lib.Eithers  as Eithers
 import qualified Hydra.Core.Dsl.Lib.Equality as Equality
 import qualified Hydra.Core.Dsl.Lib.Lists    as Lists
 import qualified Hydra.Core.Dsl.Lib.Literals as Literals
@@ -55,7 +54,6 @@ import qualified Data.Set                    as S
 import qualified Data.Maybe                  as Y
 
 import qualified Hydra.Sources.Kernel.Terms.Analysis as Analysis
-import qualified Hydra.Sources.Kernel.Terms.Parse.Packaging as ParsePackaging
 import qualified Hydra.Sources.Kernel.Terms.Print.Core as PrintCore
 import qualified Hydra.Sources.Kernel.Terms.Names as Names
 import qualified Hydra.Sources.Kernel.Terms.Positions as Positions
@@ -81,7 +79,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Analysis.ns, ParsePackaging.ns, Positions.ns, PrintCore.ns, Names.ns, Rewriting.ns, Serialization.ns, Strip.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> ([Analysis.ns, Positions.ns, PrintCore.ns, Names.ns, Rewriting.ns, Serialization.ns, Strip.ns] L.++ kernelTypesModuleNames),
             moduleMetadata = Bootstrap.descriptionMetadata (Just "String representations of hydra.core.packaging types")}
   where
    definitions = [
@@ -102,7 +100,6 @@ module_ = Module {
      toDefinition omitNoneFieldsInTerm,
      toDefinition primitiveDefinitionDoc,
      toDefinition primitiveSignatureDocLines,
-     toDefinition reformatModule,
      toDefinition termDefinition,
      toDefinition typeDefinition,
      toDefinition withDefinitionDoc]
@@ -879,18 +876,3 @@ module' = define "moduleDefinition" $
   doc "Print a module as a string; context-free, so every real dependency stays aliased with a printed import line" $
   "mod" ~> moduleDefinitionWith @@ (Maps.empty :: TypedTerm (M.Map ModuleName (S.Set Name))) @@ var "mod"
 
--- | Parse comment-aware, print as usual: the ONE supported way to re-print a '.hydra' file that
--- may already contain '#' comments without losing them (#842). Unlike every other parse/print
--- pair in this module, this does NOT call 'Positions.stripComments' anywhere in its path --
--- 'Parse/Packaging.hs's 'parseModuleRaw' keeps every captured comment, and plain 'module''
--- re-emits each one as a nested, leading '# ...' line (via 'PrintCore.termExprAtPrecBudget's/
--- 'typeDefinition''s own 'comment'-annotation handling, #842) exactly as it does every other
--- annotation -- there is no separate comment-aware printer to call. The round-trip bar for this
--- feature (#842) is specifically through THIS function, never through plain
--- 'ParsePackaging.parseModule'/'module'' on its own (which strips comments during PARSING, before
--- 'module'' ever sees one).
-reformatModule :: TypedTermDefinition (String -> Either String String)
-reformatModule = define "reformatModule" $
-  doc "Parse a '.hydra' file comment-aware and re-print it, preserving any '#' comments (#842)" $
-  "input" ~>
-  Eithers.map (asTerm module') (ParsePackaging.parseModuleRaw @@ var "input")

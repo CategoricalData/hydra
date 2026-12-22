@@ -124,7 +124,7 @@ annotateSpan = define "annotateSpan" $
 -- another annotation key already on the same node (e.g. a term with both a '##' description and
 -- a preceding '#' comment -- #711's established single-flat-map convention). Comments are
 -- surface trivia exempt from the round-trip contract, same as spans: removed by default via
--- 'stripComments'; only 'reformatModule''s comment-aware print path keeps them (#842 follow-on).
+-- 'stripComments'; the parser discards ordinary '#' comments (#888).
 annotateComment :: TypedTermDefinition (String -> Term -> Term)
 annotateComment = define "annotateComment" $
   doc "Attach a '#' comment's text to a term via the reserved 'comment' key, merged into its existing annotation map" $
@@ -304,7 +304,7 @@ spanToTerm = define "spanToTerm" $
 -- annotation keys on the same node, unlike the span key, which is always alone -- see
 -- 'annotateComment'). Applied wherever 'stripSpans' already runs (the plain, non-comment-aware
 -- parse/print path), so a 'comment' annotation never reaches 'dist/json' -- #711/#842's flip
--- byte-identity requirement: only 'reformatModule''s comment-aware path is exempt.
+-- byte-identity requirement: no comment-aware path remains (#888).
 stripComments :: TypedTermDefinition (Term -> Term)
 stripComments = define "stripComments" $
   doc "Remove the 'comment' annotation key from a term and its subterms, wherever present (#842)" $

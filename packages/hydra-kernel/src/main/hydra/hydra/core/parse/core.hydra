@@ -213,12 +213,6 @@ term atomicTerm =
       parsers.try bracketEliminate,
       parsers.map (λn. Term{variable = n}) name]
 
-## Attach a captured '#' comment block to a term as a 'comment' annotation, if non-empty (#842)
-term attachLeadingTermComment = λcmts, t. ifElse
-    (lists.isEmpty cmts)
-    t
-    (annotateComment (strings.join "\n" cmts) (stripSpans t))
-
 ## Parse a backtick-name escape sequence: the string escapes plus an escaped backtick
 term backtickEscapedChar =
   parsers.alt
@@ -448,9 +442,9 @@ term caseSugarField =
       parsers.bind
         (termKeyword "_")
         (λ_. parsers.bind
-            (termKeywordCapturingComments "=")
-            (λcmts. parsers.map
-                (λbody0. Field{name = Name{"_"}, term = attachLeadingTermComment cmts body0})
+            (termKeyword "=")
+            (λ_. parsers.map
+                (λbody. Field{name = Name{"_"}, term = body})
                 (parsers.lazy (λ_. `term`)))),
       parsers.bind
         (parsers.map
@@ -466,10 +460,9 @@ term caseSugarField =
         (λvname. parsers.bind
             (parsers.optional binderName)
             (λmbinder. parsers.bind
-                (termKeywordCapturingComments "=")
-                (λcmts. parsers.map
-                    (λbody0.
-                      let body := attachLeadingTermComment cmts body0 in
+                (termKeyword "=")
+                (λ_. parsers.map
+                    (λbody.
                       let handler := match
                           mbinder
                           body
@@ -1083,27 +1076,10 @@ term lambdaTerm =
                 (λv. parsers.map (λmt. (v, mt)) (parsers.optional (parsers.bind (lexeme (parsers.char 58:int32)) (λ_. `type`)))))
               (lexeme (parsers.char 44:int32)))
             (λbinders. parsers.bind
-                (parsers.bind
-                  (parsers.char 46:int32)
-                  (λ_. parsers.map
-                      (λentries. givens entries)
-                      (parsers.many
-                        (parsers.alt
-                          (parsers.map (λ_. none) (parsers.satisfy (λc. isSpace c)))
-                          (parsers.try
-                            (parsers.bind
-                              (parsers.char 35:int32)
-                              (λ_. parsers.bind
-                                  (parsers.alt parsers.eof (parsers.map (λ_. unit) (parsers.satisfy (λc. not (equal c 35:int32)))))
-                                  (λ_. parsers.bind
-                                      (parsers.optional (parsers.char 32:int32))
-                                      (λ_. parsers.map
-                                          (λcs. given (strings.fromList cs))
-                                          (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))))))))))
-                (λcmts. parsers.map
-                    (λbody0.
-                      let body := attachLeadingTermComment cmts body0
-                      in lists.foldl
+                (lexeme (parsers.char 46:int32))
+                (λ_. parsers.map
+                    (λbody.
+                      lists.foldl
                         (λt, b. Term{lambda = Lambda{parameter = first b, domain = second b, body = t}})
                         body
                         (lists.reverse binders))
@@ -1182,9 +1158,9 @@ term letTerm =
           parsers.bind
             (sepEndBy1 binding (termKeyword ","))
             (λbs. parsers.bind
-                (termKeywordCapturingComments "in")
-                (λcmts. parsers.map
-                    (λbody0. let body := attachLeadingTermComment cmts body0 in Term{let = Let{bindings = bs, body = body}})
+                (termKeyword "in")
+                (λ_. parsers.map
+                    (λbody. Term{let = Let{bindings = bs, body = body}})
                     (parsers.lazy (λ_. `term`))))])
 
 ## Parse a token followed by optional trailing whitespace/comments, recording where the token itself ended so that source spans exclude the trailing trivia
@@ -2097,62 +2073,6 @@ term termKeyword = λkw. lexeme
                 mc
                 (parsers.pure s)
                 (λ_. parsers.fail (strings.concat2 "keyword not at a word boundary: " kw))))))
-
-## Parse a specific keyword (same word-boundary rule as termKeyword), then capture any '#' comment(s) immediately following it (#842)
-term termKeywordCapturingComments = λkw. parsers.bind
-    (parsers.string kw)
-    (λ_.
-      let kwIsWordShaped := match
-          (lists.last (strings.toList kw))
-          false
-          bareNameSegmentChar
-      in ifElse
-        (not kwIsWordShaped)
-        (parsers.map
-          (λentries. givens entries)
-          (parsers.many
-            (parsers.alt
-              (parsers.map (λ_. none) (parsers.satisfy (λc. isSpace c)))
-              (parsers.try
-                (parsers.bind
-                  (parsers.char 35:int32)
-                  (λ_. parsers.bind
-                      (parsers.alt
-                        parsers.eof
-                        (parsers.map
-                          (λ_. unit)
-                          (parsers.satisfy (λc. not (equal c 35:int32)))))
-                      (λ_. parsers.bind
-                          (parsers.optional (parsers.char 32:int32))
-                          (λ_. parsers.map
-                              (λcs. given (strings.fromList cs))
-                              (parsers.many (parsers.satisfy (λc. not (equal c 10:int32))))))))))))
-        (parsers.bind
-          (parsers.optional (parsers.satisfy bareNameSegmentChar))
-          (λmc. match
-              mc
-              (parsers.map
-                (λentries. givens entries)
-                (parsers.many
-                  (parsers.alt
-                    (parsers.map (λ_. none) (parsers.satisfy (λc. isSpace c)))
-                    (parsers.try
-                      (parsers.bind
-                        (parsers.char 35:int32)
-                        (λ_. parsers.bind
-                            (parsers.alt
-                              parsers.eof
-                              (parsers.map
-                                (λ_. unit)
-                                (parsers.satisfy (λc. not (equal c 35:int32)))))
-                            (λ_. parsers.bind
-                                (parsers.optional (parsers.char 32:int32))
-                                (λ_. parsers.map
-                                    (λcs. given (strings.fromList cs))
-                                    (parsers.many
-                                      (parsers.satisfy (λc. not (equal c 10:int32))))))))))))
-              (λ_. parsers.fail
-                  (strings.concat2 "keyword not at a word boundary: " kw)))))
 
 ## Parse a term signature: either '∀' [binderName (',' binderName)*] '.' [constraints '⇒'] arrow chain, or (when there are no type variables) a bare arrow chain with no '∀.' header at all
 term termSignature =

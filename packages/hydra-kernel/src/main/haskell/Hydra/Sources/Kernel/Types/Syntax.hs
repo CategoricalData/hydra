@@ -15,4 +15,4 @@ module_ = Module {
             moduleName = ns,
             moduleDefinitions = [],
             moduleDependencies = [],
-            moduleMetadata = Bootstrap.descriptionMetadata (Just "A model of parsed .hydra text, before name resolution")}
+            moduleMetadata = Bootstrap.descriptionMetadata (Just "A model of parsed .hydra text, before name resolution: modules, imports, doc blocks and comments as the author wrote them. Not to be confused with hydra.core.ast, the generic serialization AST which printers target.")}
