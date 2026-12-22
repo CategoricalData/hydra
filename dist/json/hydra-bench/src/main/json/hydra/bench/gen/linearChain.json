@@ -1,0 +1,468 @@
+{
+  "name": "hydra.bench.gen.linearChain",
+  "metadata": {
+    "description": "Generator for the hydra.bench.linearChain workload: walker0 through walker(n-1), each recursing into its predecessor (#958)",
+    "comments": [],
+    "seeAlso": [],
+    "provisions": []},
+  "dependencies": [
+    {"module": "hydra.core.lib.lists"},
+    {"module": "hydra.core.lib.literals"},
+    {"module": "hydra.core.lib.math"},
+    {"module": "hydra.core.lib.equality"},
+    {"module": "hydra.core.lib.logic"},
+    {"module": "hydra.core.lib.ordering"},
+    {"module": "hydra.core.lib.strings"},
+    {"module": "hydra.core.model"},
+    {"module": "hydra.core.packaging"},
+    {"module": "hydra.bench.gen.terms"}],
+  "definitions": [
+    {
+      "term": {
+        "name": "hydra.bench.gen.linearChain.linearChain",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": {"integer": "int32"}}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.packaging.Module"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "n",
+                "domain": {"literal": {"integer": "int32"}},
+                "body": {
+                  "record": {
+                    "typeName": "hydra.core.packaging.Module",
+                    "fields": [
+                      {
+                        "name": "name",
+                        "term": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "hydra.bench.linearChain"}}}}},
+                      {
+                        "name": "metadata",
+                        "term": {
+                          "optional": {
+                            "record": {
+                              "typeName": "hydra.core.packaging.EntityMetadata",
+                              "fields": [
+                                {
+                                  "name": "description",
+                                  "term": {
+                                    "optional": {
+                                      "literal": {
+                                        "string": "Linear-chain inference benchmark. walkerK matches on _Term variants and recurses to walker(K-1) — depth-N type-resolution stress test."}}}},
+                                {"name": "comments", "term": {"typeApplication": {"body": {"list": []}, "type": {"literal": "string"}}}},
+                                {
+                                  "name": "seeAlso",
+                                  "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.EntityReference"}}}},
+                                {
+                                  "name": "lifecycle",
+                                  "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.packaging.LifecycleInfo"}}}},
+                                {
+                                  "name": "provisions",
+                                  "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.Provision"}}}}]}}}},
+                      {
+                        "name": "dependencies",
+                        "term": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "typeApplication": {
+                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"literal": "string"}}},
+                                    "type": {"variable": "hydra.core.packaging.ModuleDependency"}}},
+                                "argument": {"variable": "hydra.bench.gen.terms.dependency"}}},
+                            "argument": {
+                              "list": [
+                                {"literal": {"string": "hydra.core.lib.optionals"}},
+                                {"literal": {"string": "hydra.core.model"}},
+                                {"literal": {"string": "hydra.core.strip"}}]}}}},
+                      {
+                        "name": "definitions",
+                        "term": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "typeApplication": {
+                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"literal": {"integer": "int32"}}}},
+                                    "type": {"variable": "hydra.core.packaging.Definition"}}},
+                                "argument": {"variable": "hydra.bench.gen.linearChain.walker"}}},
+                            "argument": {
+                              "application": {
+                                "function": {
+                                  "application": {"function": {"variable": "hydra.core.lib.math.range"}, "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                "argument": {"variable": "n"}}}}}}]}}}},
+            "annotation": {
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The module containing walkers 0 through n-1 "}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.linearChain.linearChain800",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.packaging.Module"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "application": {
+                "function": {"variable": "hydra.bench.gen.linearChain.linearChain"},
+                "argument": {"literal": {"integer": {"int32": 800}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "The 800-walker instance consumed by the inference benchmarks"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.linearChain.walker",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": {"integer": "int32"}}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.packaging.Definition"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "k",
+                "domain": {"literal": {"integer": "int32"}},
+                "body": {
+                  "application": {
+                    "function": {
+                      "application": {
+                        "function": {
+                          "application": {
+                            "function": {"variable": "hydra.bench.gen.terms.termDefinition"},
+                            "argument": {"application": {"function": {"variable": "hydra.bench.gen.linearChain.walkerName"}, "argument": {"variable": "k"}}}}},
+                        "argument": {
+                          "application": {
+                            "function": {"variable": "hydra.core.lib.strings.concat"},
+                            "argument": {
+                              "list": [
+                                {"literal": {"string": "Term walker level "}},
+                                {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "k"}}},
+                                {"literal": {"string": "; recurses to walker"}},
+                                {
+                                  "application": {
+                                    "function": {"variable": "hydra.core.lib.literals.printInt32"},
+                                    "argument": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.ordering.max"}, "type": {"literal": {"integer": "int32"}}}},
+                                            "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.sub"}, "type": {"literal": {"integer": "int32"}}}},
+                                                "argument": {"variable": "k"}}},
+                                            "argument": {"literal": {"integer": {"int32": 1}}}}}}}}},
+                                {"literal": {"string": "."}}]}}}}},
+                    "argument": {
+                      "application": {
+                        "function": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {
+                                      "application": {
+                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"literal": {"integer": "int32"}}}},
+                                        "argument": {"variable": "k"}}},
+                                    "argument": {"literal": {"integer": {"int32": 0}}}}}}},
+                            "argument": {
+                              "application": {
+                                "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.lam"}, "argument": {"literal": {"string": "t"}}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {"variable": "hydra.bench.gen.terms.some"},
+                                    "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "t"}}}}}}}}}},
+                        "argument": {"application": {"function": {"variable": "hydra.bench.gen.linearChain.walkerBody"}, "argument": {"variable": "k"}}}}}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Walker k as a definition"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.linearChain.walkerBody",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": {"integer": "int32"}}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "k",
+                "domain": {"literal": {"integer": "int32"}},
+                "body": {
+                  "let": {
+                    "bindings": [
+                      {
+                        "name": "prev",
+                        "term": {
+                          "application": {
+                            "function": {"variable": "hydra.bench.gen.linearChain.walkerRef"},
+                            "argument": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.ordering.max"}, "type": {"literal": {"integer": "int32"}}}},
+                                    "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {
+                                      "application": {
+                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.sub"}, "type": {"literal": {"integer": "int32"}}}},
+                                        "argument": {"variable": "k"}}},
+                                    "argument": {"literal": {"integer": {"int32": 1}}}}}}}}},
+                        "typeScheme": {"variables": [], "body": {"variable": "hydra.core.model.Term"}, "constraints": []}}],
+                    "body": {
+                      "application": {
+                        "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.lam"}, "argument": {"literal": {"string": "t"}}}},
+                        "argument": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "application": {"function": {"variable": "hydra.bench.gen.terms.letIn"}, "argument": {"literal": {"string": "stripped"}}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {
+                                      "application": {
+                                        "function": {"variable": "hydra.bench.gen.terms.app"},
+                                        "argument": {
+                                          "application": {
+                                            "function": {"variable": "hydra.bench.gen.terms.ref"},
+                                            "argument": {"literal": {"string": "hydra.core.strip.deannotateTerm"}}}}}},
+                                    "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "t"}}}}}}}},
+                            "argument": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {"variable": "hydra.bench.gen.terms.app"},
+                                    "argument": {
+                                      "inject": {
+                                        "typeName": "hydra.core.model.Term",
+                                        "field": {
+                                          "name": "cases",
+                                          "term": {
+                                            "record": {
+                                              "typeName": "hydra.core.model.CaseStatement",
+                                              "fields": [
+                                                {
+                                                  "name": "typeName",
+                                                  "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "hydra.core.model.Term"}}}}},
+                                                {
+                                                  "name": "default",
+                                                  "term": {
+                                                    "optional": {
+                                                      "application": {
+                                                        "function": {"variable": "hydra.bench.gen.terms.some"},
+                                                        "argument": {
+                                                          "application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "stripped"}}}}}}}},
+                                                {
+                                                  "name": "cases",
+                                                  "term": {
+                                                    "list": [
+                                                      {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {"function": {"variable": "hydra.bench.gen.terms.alt"}, "argument": {"literal": {"string": "application"}}}},
+                                                          "argument": {
+                                                            "application": {
+                                                              "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.lam"}, "argument": {"literal": {"string": "app"}}}},
+                                                              "argument": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.letIn"}, "argument": {"literal": {"string": "fun"}}}},
+                                                                      "argument": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {"variable": "hydra.bench.gen.terms.app"},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {"variable": "hydra.bench.gen.terms.proj"},
+                                                                                      "argument": {"literal": {"string": "hydra.core.model.Application"}}}},
+                                                                                  "argument": {"literal": {"string": "function"}}}}}},
+                                                                          "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "app"}}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.letIn"}, "argument": {"literal": {"string": "arg"}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {"variable": "hydra.bench.gen.terms.app"},
+                                                                                  "argument": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {"variable": "hydra.bench.gen.terms.proj"},
+                                                                                          "argument": {"literal": {"string": "hydra.core.model.Application"}}}},
+                                                                                      "argument": {"literal": {"string": "argument"}}}}}},
+                                                                              "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "app"}}}}}}}},
+                                                                      "argument": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {"variable": "hydra.bench.gen.terms.optionalMatch"},
+                                                                                  "argument": {
+                                                                                    "application": {
+                                                                                      "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.app"}, "argument": {"variable": "prev"}}},
+                                                                                      "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "fun"}}}}}}}},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.app"}, "argument": {"variable": "prev"}}},
+                                                                                  "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "arg"}}}}}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.lam"}, "argument": {"literal": {"string": "_"}}}},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.app"}, "argument": {"variable": "prev"}}},
+                                                                                  "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "fun"}}}}}}}}}}}}}}}}}},
+                                                      {
+                                                        "application": {
+                                                          "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.alt"}, "argument": {"literal": {"string": "lambda"}}}},
+                                                          "argument": {
+                                                            "application": {
+                                                              "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.lam"}, "argument": {"literal": {"string": "lam"}}}},
+                                                              "argument": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.letIn"}, "argument": {"literal": {"string": "body"}}}},
+                                                                      "argument": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {"variable": "hydra.bench.gen.terms.app"},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {"function": {"variable": "hydra.bench.gen.terms.proj"}, "argument": {"literal": {"string": "hydra.core.model.Lambda"}}}},
+                                                                                  "argument": {"literal": {"string": "body"}}}}}},
+                                                                          "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "lam"}}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.app"}, "argument": {"variable": "prev"}}},
+                                                                      "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "body"}}}}}}}}}}}},
+                                                      {
+                                                        "application": {
+                                                          "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.alt"}, "argument": {"literal": {"string": "let"}}}},
+                                                          "argument": {
+                                                            "application": {
+                                                              "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.lam"}, "argument": {"literal": {"string": "le"}}}},
+                                                              "argument": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.letIn"}, "argument": {"literal": {"string": "body"}}}},
+                                                                      "argument": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {"variable": "hydra.bench.gen.terms.app"},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {"function": {"variable": "hydra.bench.gen.terms.proj"}, "argument": {"literal": {"string": "hydra.core.model.Let"}}}},
+                                                                                  "argument": {"literal": {"string": "body"}}}}}},
+                                                                          "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "le"}}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {"variable": "hydra.bench.gen.terms.optionalMatch"},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.app"}, "argument": {"variable": "prev"}}},
+                                                                                  "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "body"}}}}}}}},
+                                                                          "argument": {"variable": "hydra.bench.gen.terms.nothing"}}},
+                                                                      "argument": {
+                                                                        "application": {
+                                                                          "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.lam"}, "argument": {"literal": {"string": "inner"}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.app"}, "argument": {"variable": "prev"}}},
+                                                                              "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "inner"}}}}}}}}}}}}}}}},
+                                                      {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {"function": {"variable": "hydra.bench.gen.terms.alt"}, "argument": {"literal": {"string": "variable"}}}},
+                                                          "argument": {
+                                                            "application": {
+                                                              "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.lam"}, "argument": {"literal": {"string": "_"}}}},
+                                                              "argument": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.bench.gen.terms.some"},
+                                                                  "argument": {
+                                                                    "application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "stripped"}}}}}}}}}},
+                                                      {
+                                                        "application": {
+                                                          "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.alt"}, "argument": {"literal": {"string": "literal"}}}},
+                                                          "argument": {
+                                                            "application": {
+                                                              "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.lam"}, "argument": {"literal": {"string": "_"}}}},
+                                                              "argument": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.bench.gen.terms.some"},
+                                                                  "argument": {
+                                                                    "application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "stripped"}}}}}}}}}}]}}]}}}}}}},
+                                "argument": {
+                                  "application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "stripped"}}}}}}}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {
+                      "string": "The body of walker k: the identity wrapped in a present optional for k = 0; otherwise a case on the variants of Term,\nrecursing into walker (k-1)"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.linearChain.walkerName",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": {"integer": "int32"}}, "isLazy": false}],
+          "result": {"type": {"literal": "string"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "k",
+                "domain": {"literal": {"integer": "int32"}},
+                "body": {
+                  "application": {
+                    "function": {
+                      "application": {
+                        "function": {"variable": "hydra.core.lib.strings.concat2"},
+                        "argument": {"literal": {"string": "hydra.bench.linearChain.walker"}}}},
+                    "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "k"}}}}}}},
+            "annotation": {
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The fully qualified name of walker k"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.linearChain.walkerRef",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": {"integer": "int32"}}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "k",
+                "domain": {"literal": {"integer": "int32"}},
+                "body": {
+                  "application": {
+                    "function": {"variable": "hydra.bench.gen.terms.ref"},
+                    "argument": {"application": {"function": {"variable": "hydra.bench.gen.linearChain.walkerName"}, "argument": {"variable": "k"}}}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A reference to walker k"}}}]}}}}}]}

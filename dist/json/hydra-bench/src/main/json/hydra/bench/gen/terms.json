@@ -1,0 +1,527 @@
+{
+  "name": "hydra.bench.gen.terms",
+  "metadata": {
+    "description": "Term-building helpers shared by the hydra-bench generators (#958); each helper returns the Term encoding of the expression it names",
+    "comments": [],
+    "seeAlso": [],
+    "provisions": []},
+  "dependencies": [
+    {"module": "hydra.core.lib.lists"},
+    {"module": "hydra.core.lib.maps"},
+    {"module": "hydra.core.lib.strings"},
+    {"module": "hydra.core.model"},
+    {"module": "hydra.core.packaging"}],
+  "definitions": [
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.alt",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"literal": "string"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.CaseAlternative"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "variant",
+                "domain": {"literal": "string"},
+                "body": {
+                  "lambda": {
+                    "parameter": "handler",
+                    "domain": {"variable": "hydra.core.model.Term"},
+                    "body": {
+                      "record": {
+                        "typeName": "hydra.core.model.CaseAlternative",
+                        "fields": [
+                          {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"variable": "variant"}}}},
+                          {"name": "handler", "term": {"variable": "handler"}}]}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "A union-elimination alternative: the variant name and its handler"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.app",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "f",
+                "domain": {"variable": "hydra.core.model.Term"},
+                "body": {
+                  "lambda": {
+                    "parameter": "x",
+                    "domain": {"variable": "hydra.core.model.Term"},
+                    "body": {
+                      "inject": {
+                        "typeName": "hydra.core.model.Term",
+                        "field": {
+                          "name": "application",
+                          "term": {
+                            "record": {
+                              "typeName": "hydra.core.model.Application",
+                              "fields": [{"name": "function", "term": {"variable": "f"}}, {"name": "argument", "term": {"variable": "x"}}]}}}}}}}}},
+            "annotation": {
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Apply a function term to an argument term"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.app2",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false},
+            {"name": "arg2", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "f",
+                "domain": {"variable": "hydra.core.model.Term"},
+                "body": {
+                  "lambda": {
+                    "parameter": "x",
+                    "domain": {"variable": "hydra.core.model.Term"},
+                    "body": {
+                      "lambda": {
+                        "parameter": "y",
+                        "domain": {"variable": "hydra.core.model.Term"},
+                        "body": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {"variable": "hydra.bench.gen.terms.app"},
+                                "argument": {
+                                  "application": {
+                                    "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.app"}, "argument": {"variable": "f"}}},
+                                    "argument": {"variable": "x"}}}}},
+                            "argument": {"variable": "y"}}}}}}}}},
+            "annotation": {
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Apply a function term to two argument terms"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.app3",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false},
+            {"name": "arg2", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false},
+            {"name": "arg3", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "f",
+                "domain": {"variable": "hydra.core.model.Term"},
+                "body": {
+                  "lambda": {
+                    "parameter": "x",
+                    "domain": {"variable": "hydra.core.model.Term"},
+                    "body": {
+                      "lambda": {
+                        "parameter": "y",
+                        "domain": {"variable": "hydra.core.model.Term"},
+                        "body": {
+                          "lambda": {
+                            "parameter": "z",
+                            "domain": {"variable": "hydra.core.model.Term"},
+                            "body": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {"variable": "hydra.bench.gen.terms.app"},
+                                    "argument": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.app2"}, "argument": {"variable": "f"}}},
+                                            "argument": {"variable": "x"}}},
+                                        "argument": {"variable": "y"}}}}},
+                                "argument": {"variable": "z"}}}}}}}}}}},
+            "annotation": {
+              "map": [
+                {"key": {"variable": "description"}, "value": {"literal": {"string": "Apply a function term to three argument terms"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.dependency",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": "string"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.packaging.ModuleDependency"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "n",
+                "domain": {"literal": "string"},
+                "body": {
+                  "record": {
+                    "typeName": "hydra.core.packaging.ModuleDependency",
+                    "fields": [
+                      {"name": "module", "term": {"wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"variable": "n"}}}},
+                      {
+                        "name": "package",
+                        "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.packaging.PackageName"}}}}]}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "A module dependency on the module with the given name"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.lam",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"literal": "string"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "p",
+                "domain": {"literal": "string"},
+                "body": {
+                  "lambda": {
+                    "parameter": "body",
+                    "domain": {"variable": "hydra.core.model.Term"},
+                    "body": {
+                      "inject": {
+                        "typeName": "hydra.core.model.Term",
+                        "field": {
+                          "name": "lambda",
+                          "term": {
+                            "record": {
+                              "typeName": "hydra.core.model.Lambda",
+                              "fields": [
+                                {"name": "parameter", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"variable": "p"}}}},
+                                {
+                                  "name": "domain",
+                                  "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.model.Type"}}}},
+                                {"name": "body", "term": {"variable": "body"}}]}}}}}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A lambda abstraction"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.letIn",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"literal": "string"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false},
+            {"name": "arg2", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "n",
+                "domain": {"literal": "string"},
+                "body": {
+                  "lambda": {
+                    "parameter": "rhs",
+                    "domain": {"variable": "hydra.core.model.Term"},
+                    "body": {
+                      "lambda": {
+                        "parameter": "body",
+                        "domain": {"variable": "hydra.core.model.Term"},
+                        "body": {
+                          "inject": {
+                            "typeName": "hydra.core.model.Term",
+                            "field": {
+                              "name": "let",
+                              "term": {
+                                "record": {
+                                  "typeName": "hydra.core.model.Let",
+                                  "fields": [
+                                    {
+                                      "name": "bindings",
+                                      "term": {
+                                        "list": [
+                                          {
+                                            "record": {
+                                              "typeName": "hydra.core.model.Binding",
+                                              "fields": [
+                                                {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"variable": "n"}}}},
+                                                {"name": "term", "term": {"variable": "rhs"}},
+                                                {
+                                                  "name": "typeScheme",
+                                                  "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.model.TypeScheme"}}}}]}}]}},
+                                    {"name": "body", "term": {"variable": "body"}}]}}}}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "A let-binding of a single variable, with the given right-hand side and body"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.nothing",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "inject": {
+                "typeName": "hydra.core.model.Term",
+                "field": {
+                  "name": "optional",
+                  "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.model.Term"}}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The empty optional value, as a Term"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.optionalBind",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "m",
+                "domain": {"variable": "hydra.core.model.Term"},
+                "body": {
+                  "lambda": {
+                    "parameter": "f",
+                    "domain": {"variable": "hydra.core.model.Term"},
+                    "body": {
+                      "application": {
+                        "function": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {"variable": "hydra.bench.gen.terms.app2"},
+                                "argument": {
+                                  "application": {
+                                    "function": {"variable": "hydra.bench.gen.terms.ref"},
+                                    "argument": {"literal": {"string": "hydra.core.lib.optionals.bind"}}}}}},
+                            "argument": {"variable": "m"}}},
+                        "argument": {"variable": "f"}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Reference to hydra.core.lib.optionals.bind, applied to its two arguments"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.optionalMatch",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false},
+            {"name": "arg2", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "m",
+                "domain": {"variable": "hydra.core.model.Term"},
+                "body": {
+                  "lambda": {
+                    "parameter": "dflt",
+                    "domain": {"variable": "hydra.core.model.Term"},
+                    "body": {
+                      "lambda": {
+                        "parameter": "f",
+                        "domain": {"variable": "hydra.core.model.Term"},
+                        "body": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {
+                                      "application": {
+                                        "function": {"variable": "hydra.bench.gen.terms.app3"},
+                                        "argument": {
+                                          "application": {
+                                            "function": {"variable": "hydra.bench.gen.terms.ref"},
+                                            "argument": {"literal": {"string": "hydra.core.lib.optionals.match"}}}}}},
+                                    "argument": {"variable": "m"}}},
+                                "argument": {"variable": "dflt"}}},
+                            "argument": {"variable": "f"}}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Reference to hydra.core.lib.optionals.match, applied to its three arguments"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.proj",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"literal": "string"}, "isLazy": false},
+            {"name": "arg1", "type": {"literal": "string"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "typeName",
+                "domain": {"literal": "string"},
+                "body": {
+                  "lambda": {
+                    "parameter": "fieldName",
+                    "domain": {"literal": "string"},
+                    "body": {
+                      "inject": {
+                        "typeName": "hydra.core.model.Term",
+                        "field": {
+                          "name": "project",
+                          "term": {
+                            "record": {
+                              "typeName": "hydra.core.model.Projection",
+                              "fields": [
+                                {"name": "typeName", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"variable": "typeName"}}}},
+                                {"name": "fieldName", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"variable": "fieldName"}}}}]}}}}}}}}},
+            "annotation": {
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A record projection, as a function term"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.ref",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": "string"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "n",
+                "domain": {"literal": "string"},
+                "body": {
+                  "inject": {
+                    "typeName": "hydra.core.model.Term",
+                    "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"variable": "n"}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "A reference to a (fully qualified) definition, primitive or local variable"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.some",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "x",
+                "domain": {"variable": "hydra.core.model.Term"},
+                "body": {
+                  "inject": {"typeName": "hydra.core.model.Term", "field": {"name": "optional", "term": {"optional": {"variable": "x"}}}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "An optional value which is present"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.terms.termDefinition",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"literal": "string"}, "isLazy": false},
+            {"name": "arg1", "type": {"literal": "string"}, "isLazy": false},
+            {"name": "arg2", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.packaging.Definition"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "name",
+                "domain": {"literal": "string"},
+                "body": {
+                  "lambda": {
+                    "parameter": "description",
+                    "domain": {"literal": "string"},
+                    "body": {
+                      "lambda": {
+                        "parameter": "body",
+                        "domain": {"variable": "hydra.core.model.Term"},
+                        "body": {
+                          "inject": {
+                            "typeName": "hydra.core.packaging.Definition",
+                            "field": {
+                              "name": "term",
+                              "term": {
+                                "record": {
+                                  "typeName": "hydra.core.packaging.TermDefinition",
+                                  "fields": [
+                                    {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"variable": "name"}}}},
+                                    {
+                                      "name": "metadata",
+                                      "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.packaging.EntityMetadata"}}}},
+                                    {
+                                      "name": "signature",
+                                      "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.typing.TermSignature"}}}},
+                                    {
+                                      "name": "body",
+                                      "term": {
+                                        "inject": {
+                                          "typeName": "hydra.core.model.Term",
+                                          "field": {
+                                            "name": "annotated",
+                                            "term": {
+                                              "record": {
+                                                "typeName": "hydra.core.model.AnnotatedTerm",
+                                                "fields": [
+                                                  {"name": "body", "term": {"variable": "body"}},
+                                                  {
+                                                    "name": "annotation",
+                                                    "term": {
+                                                      "inject": {
+                                                        "typeName": "hydra.core.model.Term",
+                                                        "field": {
+                                                          "name": "map",
+                                                          "term": {
+                                                            "application": {
+                                                              "function": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.maps.fromList"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                  "type": {"variable": "hydra.core.model.Term"}}},
+                                                              "argument": {
+                                                                "list": [
+                                                                  {
+                                                                    "typeApplication": {
+                                                                      "body": {
+                                                                        "typeApplication": {
+                                                                          "body": {
+                                                                            "pair": {
+                                                                              "first": {
+                                                                                "inject": {
+                                                                                  "typeName": "hydra.core.model.Term",
+                                                                                  "field": {
+                                                                                    "name": "variable",
+                                                                                    "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "description"}}}}}}},
+                                                                              "second": {
+                                                                                "inject": {
+                                                                                  "typeName": "hydra.core.model.Term",
+                                                                                  "field": {
+                                                                                    "name": "literal",
+                                                                                    "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"variable": "description"}}}}}}}}},
+                                                                          "type": {"variable": "hydra.core.model.Term"}}},
+                                                                      "type": {"variable": "hydra.core.model.Term"}}}]}}}}}}}]}}}}}}]}}}}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {
+                      "string": "A term definition with the given name, description and body. As for documented definitions elsewhere, the description is a \"description\" annotation on the body."}}}]}}}}}]}

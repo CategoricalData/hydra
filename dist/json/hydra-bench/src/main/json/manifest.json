@@ -1,6 +1,15 @@
 {
-  "dslModules": [],
-  "mainModules": ["hydra.bench.fanOut", "hydra.bench.linearChain", "hydra.bench.polymorphicChain"],
+  "mainDslModules": [],
+  "mainEncodingModules": [],
+  "mainModules": [
+    "hydra.bench.fanOut",
+    "hydra.bench.gen.fanOut",
+    "hydra.bench.gen.linearChain",
+    "hydra.bench.gen.polymorphicChain",
+    "hydra.bench.gen.terms",
+    "hydra.bench.linearChain",
+    "hydra.bench.polymorphicChain"],
   "manifestFormatVersion": 1,
+  "moduleFormatVersion": 1,
   "package": "hydra-bench",
   "testModules": []}

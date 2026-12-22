@@ -1,0 +1,294 @@
+{
+  "name": "hydra.bench.gen.polymorphicChain",
+  "metadata": {
+    "description": "Generator for the hydra.bench.polymorphicChain workload: polyWalker0 through polyWalker(n-1), each polymorphic in the optional's element type (#958)",
+    "comments": [],
+    "seeAlso": [],
+    "provisions": []},
+  "dependencies": [
+    {"module": "hydra.core.lib.equality"},
+    {"module": "hydra.core.lib.lists"},
+    {"module": "hydra.core.lib.literals"},
+    {"module": "hydra.core.lib.logic"},
+    {"module": "hydra.core.lib.math"},
+    {"module": "hydra.core.lib.ordering"},
+    {"module": "hydra.core.lib.strings"},
+    {"module": "hydra.core.model"},
+    {"module": "hydra.core.packaging"},
+    {"module": "hydra.bench.gen.terms"}],
+  "definitions": [
+    {
+      "term": {
+        "name": "hydra.bench.gen.polymorphicChain.polymorphicChain",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": {"integer": "int32"}}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.packaging.Module"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "n",
+                "domain": {"literal": {"integer": "int32"}},
+                "body": {
+                  "record": {
+                    "typeName": "hydra.core.packaging.Module",
+                    "fields": [
+                      {
+                        "name": "name",
+                        "term": {
+                          "wrap": {"typeName": "hydra.core.packaging.ModuleName", "body": {"literal": {"string": "hydra.bench.polymorphicChain"}}}}},
+                      {
+                        "name": "metadata",
+                        "term": {
+                          "optional": {
+                            "record": {
+                              "typeName": "hydra.core.packaging.EntityMetadata",
+                              "fields": [
+                                {
+                                  "name": "description",
+                                  "term": {
+                                    "optional": {
+                                      "literal": {
+                                        "string": "Polymorphic-chain inference benchmark. polyWalker_K :: Maybe a -> Maybe a; chains via Optionals.bind, instantiating forall a at each cross-def call site."}}}},
+                                {"name": "comments", "term": {"typeApplication": {"body": {"list": []}, "type": {"literal": "string"}}}},
+                                {
+                                  "name": "seeAlso",
+                                  "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.EntityReference"}}}},
+                                {
+                                  "name": "lifecycle",
+                                  "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.packaging.LifecycleInfo"}}}},
+                                {
+                                  "name": "provisions",
+                                  "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.packaging.Provision"}}}}]}}}},
+                      {
+                        "name": "dependencies",
+                        "term": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "typeApplication": {
+                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"literal": "string"}}},
+                                    "type": {"variable": "hydra.core.packaging.ModuleDependency"}}},
+                                "argument": {"variable": "hydra.bench.gen.terms.dependency"}}},
+                            "argument": {"list": [{"literal": {"string": "hydra.core.lib.optionals"}}]}}}},
+                      {
+                        "name": "definitions",
+                        "term": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "typeApplication": {
+                                    "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"literal": {"integer": "int32"}}}},
+                                    "type": {"variable": "hydra.core.packaging.Definition"}}},
+                                "argument": {"variable": "hydra.bench.gen.polymorphicChain.walker"}}},
+                            "argument": {
+                              "application": {
+                                "function": {
+                                  "application": {"function": {"variable": "hydra.core.lib.math.range"}, "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                "argument": {"variable": "n"}}}}}}]}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "The module containing polyWalkers 0 through n-1"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.polymorphicChain.polymorphicChain400",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.packaging.Module"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "application": {
+                "function": {"variable": "hydra.bench.gen.polymorphicChain.polymorphicChain"},
+                "argument": {"literal": {"integer": {"int32": 400}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "The 400-walker instance consumed by the inference benchmarks"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.polymorphicChain.walker",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": {"integer": "int32"}}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.packaging.Definition"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "k",
+                "domain": {"literal": {"integer": "int32"}},
+                "body": {
+                  "application": {
+                    "function": {
+                      "application": {
+                        "function": {
+                          "application": {
+                            "function": {"variable": "hydra.bench.gen.terms.termDefinition"},
+                            "argument": {
+                              "application": {"function": {"variable": "hydra.bench.gen.polymorphicChain.walkerName"}, "argument": {"variable": "k"}}}}},
+                        "argument": {
+                          "application": {
+                            "function": {"variable": "hydra.core.lib.strings.concat"},
+                            "argument": {
+                              "list": [
+                                {"literal": {"string": "Polymorphic walker level "}},
+                                {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "k"}}},
+                                {"literal": {"string": "; recurses to polyWalker"}},
+                                {
+                                  "application": {
+                                    "function": {"variable": "hydra.core.lib.literals.printInt32"},
+                                    "argument": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.ordering.max"}, "type": {"literal": {"integer": "int32"}}}},
+                                            "argument": {"literal": {"integer": {"int32": 0}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.sub"}, "type": {"literal": {"integer": "int32"}}}},
+                                                "argument": {"variable": "k"}}},
+                                            "argument": {"literal": {"integer": {"int32": 1}}}}}}}}},
+                                {"literal": {"string": "."}}]}}}}},
+                    "argument": {
+                      "application": {
+                        "function": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {
+                                      "application": {
+                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"literal": {"integer": "int32"}}}},
+                                        "argument": {"variable": "k"}}},
+                                    "argument": {"literal": {"integer": {"int32": 0}}}}}}},
+                            "argument": {
+                              "application": {
+                                "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.lam"}, "argument": {"literal": {"string": "m"}}}},
+                                "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "m"}}}}}}}},
+                        "argument": {
+                          "application": {"function": {"variable": "hydra.bench.gen.polymorphicChain.walkerBody"}, "argument": {"variable": "k"}}}}}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "polyWalker k as a definition"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.polymorphicChain.walkerBody",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": {"integer": "int32"}}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "k",
+                "domain": {"literal": {"integer": "int32"}},
+                "body": {
+                  "application": {
+                    "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.lam"}, "argument": {"literal": {"string": "m"}}}},
+                    "argument": {
+                      "application": {
+                        "function": {
+                          "application": {
+                            "function": {
+                              "application": {"function": {"variable": "hydra.bench.gen.terms.letIn"}, "argument": {"literal": {"string": "stepped"}}}},
+                            "argument": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {"variable": "hydra.bench.gen.terms.optionalBind"},
+                                    "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "m"}}}}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.lam"}, "argument": {"literal": {"string": "v"}}}},
+                                    "argument": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {"variable": "hydra.bench.gen.terms.app"},
+                                            "argument": {
+                                              "application": {
+                                                "function": {"variable": "hydra.bench.gen.polymorphicChain.walkerRef"},
+                                                "argument": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.math.sub"}, "type": {"literal": {"integer": "int32"}}}},
+                                                        "argument": {"variable": "k"}}},
+                                                    "argument": {"literal": {"integer": {"int32": 1}}}}}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {"variable": "hydra.bench.gen.terms.some"},
+                                            "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "v"}}}}}}}}}}}}}},
+                        "argument": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {"variable": "hydra.bench.gen.terms.optionalMatch"},
+                                    "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "stepped"}}}}}},
+                                "argument": {"variable": "hydra.bench.gen.terms.nothing"}}},
+                            "argument": {
+                              "application": {
+                                "function": {"application": {"function": {"variable": "hydra.bench.gen.terms.lam"}, "argument": {"literal": {"string": "w"}}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {"variable": "hydra.bench.gen.terms.some"},
+                                    "argument": {"application": {"function": {"variable": "hydra.bench.gen.terms.ref"}, "argument": {"literal": {"string": "w"}}}}}}}}}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {
+                      "string": "The body of polyWalker k: the identity for k = 0; otherwise a bind through the optional into polyWalker (k-1), followed by a match"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.polymorphicChain.walkerName",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": {"integer": "int32"}}, "isLazy": false}],
+          "result": {"type": {"literal": "string"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "k",
+                "domain": {"literal": {"integer": "int32"}},
+                "body": {
+                  "application": {
+                    "function": {
+                      "application": {
+                        "function": {"variable": "hydra.core.lib.strings.concat2"},
+                        "argument": {"literal": {"string": "hydra.bench.polymorphicChain.polyWalker"}}}},
+                    "argument": {"application": {"function": {"variable": "hydra.core.lib.literals.printInt32"}, "argument": {"variable": "k"}}}}}}},
+            "annotation": {
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The fully qualified name of polyWalker k"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.bench.gen.polymorphicChain.walkerRef",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": {"integer": "int32"}}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "k",
+                "domain": {"literal": {"integer": "int32"}},
+                "body": {
+                  "application": {
+                    "function": {"variable": "hydra.bench.gen.terms.ref"},
+                    "argument": {
+                      "application": {"function": {"variable": "hydra.bench.gen.polymorphicChain.walkerName"}, "argument": {"variable": "k"}}}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A reference to polyWalker k"}}}]}}}}}]}
