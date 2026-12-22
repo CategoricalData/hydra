@@ -1,0 +1,79 @@
+# hydra-syntax: 2
+## Host-neutral Merkle closure hashing of modules, for change detection (#958; shared with #672 and #711)
+module hydra.build.merkle
+
+import hydra.core.codegen
+import hydra.core.dependencies
+import hydra.core.errors
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.hashing
+import hydra.core.lib.lists as lists
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.lib.text
+import hydra.core.model
+import hydra.core.names
+import hydra.core.packaging
+import hydra.core.sorting
+
+## The input hash of a constructed module: a hash over the Merkle hashes of its roots (the generator's module and the evaluator's modules, whose Merkle hashes already fold in their whole closures) and the selfHash of each dependency package. Fails if a root has no Merkle hash.
+term constructedModuleInputHash = λmerkle, roots, dependencyHashes.
+  eithers.map
+    (λrootParts. hashString (strings.join "\n" (lists.concat2 rootParts (lists.sort dependencyHashes))))
+    (eithers.mapList
+      (λroot. optionals.match
+        (maps.lookup root merkle)
+        (left Error{other = wrap(OtherError){strings.concat2 "no Merkle hash for module " (ModuleName/ root)}})
+        (λh. right (strings.concat [ModuleName/ root, "=", h])))
+      (lists.sort roots))
+
+## The hash of a module's content: the SHA-256 of its canonical JSON text, computed in memory. The schema map comes from the caller's graph.
+term fullModuleHash = λschemaMap, m. eithers.map hashString (moduleToJson schemaMap m)
+
+## The lowercase hexadecimal SHA-256 of the UTF-8 encoding of a string
+term hashString = λs. sha256Hex (encodeUtf8 s)
+
+## Merkle hashes of the given modules: merkle(X) is the hash of X's own hash together with the Merkle hashes of the modules X depends on, so that a change anywhere in X's closure changes it. A mutually recursive group shares one value. The own-hash function is a parameter, so that a caller may hash full bodies (fullModuleHash) or interfaces only.
+term merkleHashes = λown, mods. merkleHashesWith maps.empty own mods
+
+## Like merkleHashes, with precomputed hashes seeded for modules outside the list (for example the modules of dependency packages). A dependency which is neither in the list nor in the seed is ignored. The result covers the listed modules only.
+term merkleHashesWith = λseed, own, mods.
+  let edges := moduleReferenceEdges mods in
+  let names := sets.fromList (lists.map (λm. Module/name m) mods) in
+  let neighbors := λn. maps.findWithDefault sets.empty n edges in
+  let step := λownMap, acc, scc.
+      let members := lists.sort scc in
+      let inScc := sets.fromList members in
+      let external := lists.sort (sets.toList (sets.difference (sets.unions (lists.map neighbors members)) inScc)) in
+      let ownPart := lists.map (λn. strings.concat [ModuleName/ n, "=", maps.findWithDefault "" n ownMap]) members in
+      let depPart := optionals.givens (lists.map
+          (λn. optionals.map (λh. strings.concat [ModuleName/ n, "=", h]) (maps.lookup n acc))
+          external) in
+      let h := hashString (strings.join "\n" (lists.concat2 ownPart depPart)) in
+      lists.foldl (λacc2, n. maps.insert n h acc2) acc members in
+  eithers.map
+    (λownPairs.
+      let ownMap := maps.fromList ownPairs in
+      let components := topologicalSortComponents (lists.map
+          (λn. (n, lists.filter (λd. sets.member d names) (sets.toList (neighbors n))))
+          (sets.toList names)) in
+      let all := lists.foldl (step ownMap) seed components in
+      maps.fromList (optionals.givens (lists.map
+        (λn. optionals.map (λh. (n, h)) (maps.lookup n all))
+        (sets.toList names))))
+    (eithers.mapList (λm. eithers.map (λh. (Module/name m, h)) (own m)) mods)
+
+## For each module, the modules it depends on: its declared dependencies together with the modules which its term definitions actually reference, excluding itself. Declared dependencies alone are not sound, because a reference need not be declared.
+term moduleReferenceEdges = λmods. maps.fromList (lists.map
+  (λm.
+    let self := Module/name m in
+    let declared := lists.map (λd. ModuleDependency/module d) (Module/dependencies m) in
+    let referenced := optionals.givens (lists.concat (lists.map
+        (λdef. case Definition def {
+          term td = lists.map moduleNameOf (sets.toList (termDependencyNames true true true (TermDefinition/body td))),
+          _ = []})
+        (Module/definitions m))) in
+    (self, sets.delete self (sets.fromList (lists.concat2 declared referenced))))
+  mods)

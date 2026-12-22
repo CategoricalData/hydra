@@ -51,6 +51,7 @@ import qualified Data.Map                    as M
 import qualified Data.Set                    as S
 import qualified Data.Maybe                  as Y
 
+import qualified Hydra.Sources.Kernel.Terms.Reduction as Reduction
 import qualified Hydra.Sources.Kernel.Terms.Strip as Strip
 import qualified Hydra.Sources.Kernel.Terms.Generation as Generation
 
@@ -74,14 +75,18 @@ module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
             moduleDependencies = Bootstrap.unqualifiedDep <$> [
-              ModuleName "hydra.core.codegen", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic",
+              ModuleName "hydra.core.codegen", ModuleName "hydra.core.decode.packaging", ModuleName "hydra.core.errors",
+              ModuleName "hydra.core.lib.eithers", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.logic",
               ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering",
               ModuleName "hydra.core.lib.pairs", ModuleName "hydra.core.lib.strings",
-              ModuleName "hydra.core.packaging", ModuleName "hydra.core.strip"],
+              ModuleName "hydra.core.model", ModuleName "hydra.core.packaging", ModuleName "hydra.core.reduction",
+              ModuleName "hydra.core.strip"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Pure module-list utilities shared by the code-generation drivers")}
   where
    definitions = [
      toDefinition dedupPreservingOrder,
+     toDefinition evaluateConstructedModule,
+     toDefinition evaluateConstructedModules,
      toDefinition filterKernelModules,
      toDefinition filterTypeModules,
      toDefinition isLibModule,
@@ -99,6 +104,33 @@ dedupPreservingOrder :: TypedTermDefinition ([String] -> [String])
 dedupPreservingOrder = define "dedupPreservingOrder" $
   doc "Deduplicate a list of strings, preserving first-occurrence order" $
   "xs" ~> Lists.distinct (var "xs")
+
+-- | Evaluate one constructed-module definition (#958): reduce the named term definition, which has type
+-- Module or list Module, and decode the result.
+evaluateConstructedModule :: TypedTermDefinition (InferenceContext -> Graph -> Name -> Prelude.Either Error [Module])
+evaluateConstructedModule = define "evaluateConstructedModule" $
+  doc "Evaluate one constructed-module definition (#958): reduce the named term definition, which has type Module or list Module, and decode the result" $
+  "cx" ~> "graph" ~> "name" ~>
+  Eithers.bind (Reduction.reduceTerm @@ var "cx" @@ var "graph" @@ true @@ Core.termVariable (var "name")) (
+    "reduced" ~>
+    "decodeOne" <~ ("term" ~> Eithers.bimap
+      ("decErr" ~> Error.errorDecoding $ var "decErr")
+      ("mod" ~> var "mod")
+      (decoderFor _Module @@ var "graph" @@ var "term")) $
+    match _Term (Strip.deannotateTerm @@ var "reduced")
+      (Just $ Eithers.map ("m" ~> Lists.singleton (var "m")) (var "decodeOne" @@ var "reduced")) [
+      _Term_list>>: "items" ~> Eithers.mapList (var "decodeOne") (var "items")])
+
+-- | Evaluate the constructed-module definitions a package lists, in a graph built from the universe modules,
+-- and collect the modules they produce.
+evaluateConstructedModules :: TypedTermDefinition (InferenceContext -> Graph -> [Module] -> [Name] -> Prelude.Either Error [Module])
+evaluateConstructedModules = define "evaluateConstructedModules" $
+  doc "Evaluate the constructed-module definitions a package lists, in a graph built from the universe modules, and collect the modules they produce" $
+  "cx" ~> "bsGraph" ~> "universeModules" ~> "names" ~>
+  "graph" <~ Generation.modulesToGraph @@ var "bsGraph" @@ var "universeModules" @@ var "universeModules" $
+  Eithers.map
+    ("modss" ~> Lists.concat $ var "modss")
+    (Eithers.mapList ("n" ~> evaluateConstructedModule @@ var "cx" @@ var "graph" @@ var "n") (var "names"))
 
 -- | Keep only non-kernel modules: those whose name does NOT start with "hydra."
 -- and does NOT start with "hydra.core.json.yaml.".

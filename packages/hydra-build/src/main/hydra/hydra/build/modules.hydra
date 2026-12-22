@@ -3,17 +3,42 @@
 module hydra.build.modules
 
 import hydra.core.codegen
+import hydra.core.decode.packaging as decode.packaging
+import hydra.core.errors
+import hydra.core.lib.eithers as eithers
 import hydra.core.lib.lists as lists
 import hydra.core.lib.logic
 import hydra.core.lib.optionals
 import hydra.core.lib.ordering
 import hydra.core.lib.pairs
 import hydra.core.lib.strings as strings
+import hydra.core.model
 import hydra.core.packaging
+import hydra.core.reduction
 import hydra.core.strip
 
 ## Deduplicate a list of strings, preserving first-occurrence order
 term dedupPreservingOrder = λxs. lists.distinct xs
+
+## Evaluate one constructed-module definition (#958): reduce the named term definition, which has type Module or list Module, and decode the result
+term evaluateConstructedModule = λcx, graph, name.
+  eithers.bind
+    (reduceTerm cx graph true Term{variable = name})
+    (λreduced.
+      let decodeOne := λ`term`. eithers.bimap
+          (λdecErr. Error{decoding = decErr})
+          (λmod. mod)
+          (decode.packaging.module graph `term`) in
+      case Term (deannotateTerm reduced) {
+        list items = eithers.mapList decodeOne items,
+        _ = eithers.map (λm. lists.singleton m) (decodeOne reduced)})
+
+## Evaluate the constructed-module definitions a package lists, in a graph built from the universe modules, and collect the modules they produce
+term evaluateConstructedModules = λcx, bsGraph, universeModules, names.
+  let graph := modulesToGraph bsGraph universeModules universeModules in
+  eithers.map
+    (λmodss. lists.concat modss)
+    (eithers.mapList (λn. evaluateConstructedModule cx graph n) names)
 
 ## Keep only modules outside the hydra.* and hydra.core.json.yaml.* namespaces
 term filterKernelModules = λmods.

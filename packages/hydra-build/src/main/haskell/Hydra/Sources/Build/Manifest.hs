@@ -40,6 +40,7 @@ import qualified Hydra.Sources.Build.Format as BuildFormat
 import qualified Hydra.Sources.Build.LangExpansion as BuildLangExpansion
 import qualified Hydra.Sources.Build.Libraries as BuildLibraries
 import qualified Hydra.Sources.Build.Manifests as BuildManifests
+import qualified Hydra.Sources.Build.Merkle as BuildMerkle
 import qualified Hydra.Sources.Build.Modules as BuildModules
 import qualified Hydra.Sources.Build.Packaging as BuildPackaging
 import qualified Hydra.Sources.Build.Profiles as BuildProfiles
@@ -68,6 +69,7 @@ mainModules = [
   BuildLangExpansion.module_,
   BuildLibraries.module_,
   BuildManifests.module_,
+  BuildMerkle.module_,
   BuildModules.module_,
   BuildPackaging.module_,
   BuildProfiles.module_,

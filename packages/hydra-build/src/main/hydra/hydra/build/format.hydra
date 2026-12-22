@@ -2,6 +2,7 @@
 ## Type-level specifications of the JSON formats used by Hydra's build system: the repository descriptor (hydra.json), per-package descriptors (package.json), per-source-set input and output digests (digest.json), generated-source manifests (manifest.json), per-package module membership and generation profiles, and per-package validation configuration. Each on-disk file is the canonical JSON encoding of the corresponding type. Overlay build configuration (overlay/<lang>/<pkg>/build.json) is specified separately, by hydra.java.gradle and hydra.python.pyproject. See https://github.com/CategoricalData/hydra/issues/512
 module hydra.build.format
 
+import hydra.core.model
 import hydra.core.packaging
 
 ## Configuration for the definition-name-convention check
@@ -279,6 +280,9 @@ type PackageDescriptor = record{
 
   ## Module-name prefixes which stay DSL-sourced even when textualSources selects them
   textualSourcesExclude: optional (list string),
+
+  ## Term definitions of type Module (or list Module) which the build evaluates to produce this package's constructed modules, which a program builds rather than a human authors (#958). When absent, none are.
+  constructedModules: optional (list Name),
 
   ## How the package's source modules are determined
   modules: optional ModuleSource,

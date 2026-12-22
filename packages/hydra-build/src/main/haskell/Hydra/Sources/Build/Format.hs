@@ -12,6 +12,7 @@ import           Hydra.Core.Overlay.Haskell.Dsl.Annotations
 import           Hydra.Core.Overlay.Haskell.Bootstrap
 import           Hydra.Core.Overlay.Haskell.Dsl.Types                 ((>:))
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Types                 as T
+import qualified Hydra.Sources.Kernel.Types.Core as Core
 import qualified Hydra.Sources.Kernel.Types.Packaging as Packaging
 import qualified Data.List                       as L
 import qualified Data.Map                        as M
@@ -29,7 +30,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = (DefinitionType <$> definitions),
-            moduleDependencies = unqualifiedDep <$> [Packaging.ns],
+            moduleDependencies = unqualifiedDep <$> [Core.ns, Packaging.ns],
             moduleMetadata = descriptionMetadata (Just ("Type-level specifications of the JSON formats used by Hydra's build system:"
               ++ " the repository descriptor (hydra.json), per-package descriptors (package.json),"
               ++ " per-source-set input and output digests (digest.json), generated-source manifests (manifest.json),"
@@ -423,6 +424,9 @@ packageDescriptor = define "PackageDescriptor" $
     "textualSourcesExclude">:
       doc "Module-name prefixes which stay DSL-sourced even when textualSources selects them" $
       T.optional (T.list T.string),
+    "constructedModules">:
+      doc "Term definitions of type Module (or list Module) which the build evaluates to produce this package's constructed modules, which a program builds rather than a human authors (#958). When absent, none are." $
+      T.optional (T.list Core.name),
     "modules">:
       doc "How the package's source modules are determined" $
       T.optional moduleSource,

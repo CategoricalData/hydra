@@ -326,6 +326,23 @@ its source-DSL modules can resolve fully-qualified DSL accessors):
    exec edits don't otherwise invalidate Phase 1 (see "Phase 1 cache
    doesn't hash `src/exec`" below).
 
+### Constructed and derived modules
+
+A *constructed* module is one a program builds, rather than one a human authors.
+The general concept has two cases, which differ in what the program takes as input and in whether the result carries its types:
+
+- A *derived* module is a constructed module whose input is a source type module (see below).
+  The synthesizer supplies its final types, so inference never runs on it.
+- A package may also declare *constructed* modules whose input is only a program, with no source module
+  (`constructedModules` in `package.json`, #958; hydra-bench's walker modules are the first use).
+  Each entry names an ordinary `.hydra` term definition of type `Module` (or `list Module`), such as `linearChain800 = linearChain 800`,
+  and the build evaluates it with the kernel reducer; parameters live in the program and are type-checked normally.
+  Its definitions carry no signatures, so **the no-re-inference invariant below does not apply to them**: they go through
+  inference like authored modules, and `Hydra.Generation.isDerivedModule` does not recognize them (it matches only the dsl, encode and decode namespaces).
+
+A derived family could in future be declared as a generator taking the source module as an argument; nothing in the
+`constructedModules` model prevents that, but the existing synthesizer machinery is unchanged.
+
 ### Derived modules carry their types — never re-infer them
 
 A *derived* module is one the synthesizer produces from a source type module, rather than one a
