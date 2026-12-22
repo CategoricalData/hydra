@@ -8,6 +8,10 @@
 # writing, so a printer/parser mismatch is reported, not silently written.
 #
 # Usage:
+#   bin/print-hydra-sources.sh --from-hydra [--check]  -- print from the .hydra sources, not the DSL twins (a .hydra -> .hydra
+#                                                        reformat with the current printer, #906); --check writes nothing and
+#                                                        lists the files that are not a parse-then-print fixpoint. The
+#                                                        definition guard below is skipped: there is no twin to lose code to.
 #   bin/print-hydra-sources.sh                      -- every module declared textually sourced
 #                                                        (every package.json's "textualSources"
 #                                                        field, honoring "textualSourcesExclude"; since
@@ -45,6 +49,16 @@ ARGS=()
 for a in "$@"; do
   if [ "$a" = "--force" ]; then FORCE=(--force); else ARGS+=("$a"); fi
 done
+
+FROM_HYDRA=0
+for a in "${ARGS[@]}"; do [ "$a" = "--from-hydra" ] && FROM_HYDRA=1; done
+if [ "$FROM_HYDRA" = 1 ]; then
+  echo "Building print-hydra-sources executable..."
+  stack build hydra:print-hydra-sources
+  echo ""
+  echo "Running print-hydra-sources (from the .hydra sources)..."
+  exec stack exec print-hydra-sources -- "${ARGS[@]}"
+fi
 
 SNAP="$(mktemp -d "${TMPDIR:-/tmp}/print-hydra-snapshot.XXXXXX")"
 GUARDED=0

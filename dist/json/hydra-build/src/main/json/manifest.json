@@ -18,6 +18,7 @@
     "hydra.build.format",
     "hydra.build.langexpansion",
     "hydra.build.libraries",
+    "hydra.build.load",
     "hydra.build.manifests",
     "hydra.build.merkle",
     "hydra.build.modules",
