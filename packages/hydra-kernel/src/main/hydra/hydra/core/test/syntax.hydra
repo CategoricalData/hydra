@@ -6761,6 +6761,37 @@ term syntaxRevisionGroup =
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
+        name = "#971: a backtick in a variable prints escaped",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. model.term Term{variable = Name{"a`b"}},
+            expected = λ_. "`a\\`b`"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "#971: an escaped backtick parses",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "`a\\`b`"),
+            expected = λ_. model.term Term{variable = Name{"a`b"}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "#971: a backtick, a backslash and a control character round-trip",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm
+                    (model.term Term{variable = Name{"a`b\\c\n"}})),
+            expected = λ_. model.term Term{variable = Name{"a`b\\c\n"}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
         name = "R2: lambda",
         case = TestCase{
           universal = UniversalTestCase{

@@ -2559,6 +2559,11 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
     termRoundtripTest "#897: a variable starting with '\955' round-trips" (varT "\955x"),
     termRoundtripTest "#897: a variable starting with '\923' round-trips" (varT "\923t"),
 
+    -- #971: a backtick inside a backticked name prints as an escape that the parser reads back
+    termPrintTest "#971: a backtick in a variable prints escaped" (varT "a`b") "`a\\`b`",
+    termParseTest "#971: an escaped backtick parses" "`a\\`b`" (varT "a`b"),
+    termRoundtripTest "#971: a backtick, a backslash and a control character round-trip" (varT "a`b\\c\n"),
+
     -- R2: a space after the binder dot
     termPrintTest "R2: lambda" (lamT "x" (appT (varT "f") (varT "x"))) "λx. f x",
     termPrintTest "R2: type lambda"

@@ -141,8 +141,9 @@ each segment beginning with a letter other than `λ` or `Λ`
 Outside binder heads, bare dotted names are read greedily as qualified names
 (`hydra.core.model.Term` is one name).
 
-A name may also be written in *backticked* form — `` ` `` … `` ` `` — using the string escape
-set of §2.5 for its content.
+A name may also be written in *backticked* form — `` ` `` … `` ` `` — using the escape set of §2.5
+for its content, plus `` \` `` for a backtick.
+The printer escapes a backtick and a backslash, but not `"`; the parser accepts every §2.5 escape.
 The backticked form admits any name, including names that cannot be written bare.
 
 **The general escaping rule: the natural structural reading always wins,

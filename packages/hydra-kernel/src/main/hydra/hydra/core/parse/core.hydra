@@ -219,6 +219,12 @@ term attachLeadingTermComment = λcmts, t. ifElse
     t
     (annotateComment (strings.join "\n" cmts) (stripSpans t))
 
+## Parse a backtick-name escape sequence: the string escapes plus an escaped backtick
+term backtickEscapedChar =
+  parsers.alt
+    (parsers.try (parsers.bind (parsers.char 92:int32) (λ_. parsers.map (λ_. 96:int32) (parsers.char 96:int32))))
+    escapedChar
+
 ## Parse a backtick-escaped name, applying the string-escape rules to its content
 term backtickedName =
   lexeme
@@ -227,7 +233,7 @@ term backtickedName =
       (λ_. parsers.bind
           (parsers.many
             (parsers.alt
-              (parsers.try escapedChar)
+              (parsers.try backtickEscapedChar)
               (parsers.satisfy (λc. and (not (equal c 96:int32)) (not (equal c 92:int32))))))
           (λcs. parsers.bind (parsers.char 96:int32) (λ_. parsers.pure (strings.fromList cs)))))
 
@@ -1905,7 +1911,7 @@ term rawName =
         (λ_. parsers.bind
             (parsers.many
               (parsers.alt
-                (parsers.try escapedChar)
+                (parsers.try backtickEscapedChar)
                 (parsers.satisfy (λc. and (not (equal c 96:int32)) (not (equal c 92:int32))))))
             (λcs. parsers.bind (parsers.char 96:int32) (λ_. parsers.pure (strings.fromList cs))))))
 

@@ -92,6 +92,7 @@ module_ = Module {
      toDefinition annotSuffix,
      toDefinition atomicTerm,
      toDefinition attachLeadingTermComment,
+     toDefinition backtickEscapedChar,
      toDefinition backtickedName,
      toDefinition bareNameSegmentChar,
      toDefinition binderName,
@@ -383,6 +384,16 @@ escapedChar = define "escapedChar" $
       P.map @@ (constant $ int32 9)  @@ (P.char @@ int32 116),   -- 't' -> tab
       P.bind @@ (P.char @@ int32 117) @@ (constant escapeHex4)]  -- 'u' -> \\uXXXX
 
+-- | Parse a backtick-name escape sequence after the backslash: the string escapes, plus the backtick
+-- itself (which the printer emits as a backslash-backtick). String literals do not accept it.
+backtickEscapedChar :: TypedTermDefinition (Parser Int)
+backtickEscapedChar = define "backtickEscapedChar" $
+  doc "Parse a backtick-name escape sequence: the string escapes plus an escaped backtick" $
+  P.alt
+    @@ (P.try @@ (P.bind @@ (P.char @@ int32 92) @@ (constant $    -- '\\'
+          P.map @@ (constant $ int32 96) @@ (P.char @@ int32 96))))    -- '`'
+    @@ asTerm escapedChar
+
 -- | Parse the content of a backtick-escaped name (between the backticks), per syntax.md #2.5's
 -- string-escape rules (shared with 'stringLit' via 'escapedChar') applied to the backtick
 -- delimiter in place of the double-quote delimiter.
@@ -396,7 +407,7 @@ backtickedName = define "backtickedName" $
           P.pure @@ (Strings.fromList $ var "cs")))))
   where
     backtickChar = P.alt
-      @@ (P.try @@ (asTerm escapedChar))
+      @@ (P.try @@ (asTerm backtickEscapedChar))
       @@ (P.satisfy @@ ("c" ~> Logic.and
             (Logic.not (Equality.equal (var "c") (int32 96)))     -- not '`'
             (Logic.not (Equality.equal (var "c") (int32 92)))))   -- not '\\'
@@ -447,7 +458,7 @@ rawName = define "rawName" $
           P.bind @@ (P.char @@ int32 96) @@ (constant $
             P.pure @@ (Strings.fromList $ var "cs"))))
     backtickChar = P.alt
-      @@ (P.try @@ (asTerm escapedChar))
+      @@ (P.try @@ (asTerm backtickEscapedChar))
       @@ (P.satisfy @@ ("c" ~> Logic.and
             (Logic.not (Equality.equal (var "c") (int32 96)))
             (Logic.not (Equality.equal (var "c") (int32 92)))))
