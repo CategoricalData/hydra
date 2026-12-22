@@ -365,13 +365,22 @@ The scope is a property of the package, in its `package.json`:
 
 So the whole kernel, including `hydra.core.lib.*`, is `.hydra`-sourced.
 
-**`hydra-bench` is a deliberate, permanent exception** (#711): it stays Haskell-DSL-authored and is excluded by
-name from `print-hydra-sources`' DSL universe. Three of its modules (`FanOut`, `LinearChain`, `PolymorphicChain`)
-generate hundreds of definitions each (400-800) from a Haskell list comprehension over an integer range, by
-design, to produce benchmark workloads of a chosen size; `.hydra`'s static text has no loop or generator
-construct, so there is no way to express these modules textually without hand-writing hundreds of near-identical
-definitions. `hydra-bench` is opt-in (excluded from the default sync scope) and not on any critical path, so this
-is not a gap to close, just a case the textual-sources model does not cover.
+**Constructed modules (#958).** A package may declare modules which a program builds rather than a human writes, in the
+`"constructedModules"` field of its `package.json`: a list of names of term definitions of type `Module` (or `list Module`).
+`hydra-bench` is the first use. Its three workload modules (`hydra.bench.linearChain`, `hydra.bench.fanOut` and
+`hydra.bench.polymorphicChain`, 800, 400 and 400 definitions) are each one template instantiated at every index,
+which static text cannot express without hundreds of near-identical definitions.
+Their generators are ordinary `.hydra` modules (`hydra.bench.gen.*`: a template, `walker : int32 -> Definition`, and
+`linearChain : int32 -> Module`) and the package lists the instances, such as `hydra.bench.gen.linearChain.linearChain800`.
+The JSON step evaluates each listed definition with the kernel reducer on the untyped parsed modules, decodes the result
+as `Module`(s), and adds them to the package's main modules; from there they go through inference, `dist/json` and every
+target like any other module. The module's own name is authoritative, and a result that is not a module, or that
+collides with a parsed module, fails the build.
+Because only the kernel's evaluator is involved, the step runs on any host: the Java driver (`bin/update-json.sh`) does it today,
+with no GHC, and `hydra.build.modules.evaluateConstructedModules` is the host-neutral definition the other drivers will call.
+See [Constructed and derived modules](recipes/code-generation.md#constructed-and-derived-modules) for how they relate to the
+synthesized dsl, encode and decode modules, and for why the no-re-inference invariant does not apply to them.
+`hydra-bench` is opt-in (excluded from the default sync scope) and not on any critical path; regenerate it with `bin/sync-bench.sh`.
 Every package with textual sources logs a line such as
 `textual sources: hydra-kernel: <N> modules from .hydra (0 excluded) under ../../packages`,
 and a package that declares textual sources but substitutes no module fails the sync.

@@ -454,8 +454,8 @@ batch_assembler_for() {
 # hydra-ext don't silently ship without build files on a full sync-all.sh run.
 #
 # hydra-bench is excluded from this loop (not just from $BATCH_EMIT_PACKAGES): its
-# JSON is deliberately opt-in (--include-bench, driven only by bin/sync-bench.sh —
-# see Main.hs's "hydra-bench is opt-in" comment and CLAUDE.md's /sync-bench entry),
+# JSON is deliberately opt-in (regenerated only by bin/sync-bench.sh, #958 —
+# see CLAUDE.md's /sync-bench entry),
 # so dist/json/hydra-bench/build/main/digest.json never exists on an ordinary sync
 # and assemble_refresh_digest has no input digest to read. This is by design, not a
 # gap: bin/sync-bench.sh is the sanctioned path to regenerate hydra-bench.

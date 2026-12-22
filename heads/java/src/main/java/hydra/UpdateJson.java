@@ -134,7 +134,8 @@ public class UpdateJson {
         List<Module> parseUniverse = depModules.stream()
             .filter(m -> !depEncodingModules.contains(m.name.value))
             .collect(Collectors.toList());
-        List<Module> parsed = parseSources(pkgDir.resolve("src/main/hydra"), parseUniverse);
+        List<Module> parsed = new ArrayList<>(parseSources(pkgDir.resolve("src/main/hydra"), parseUniverse));
+        parsed.addAll(constructedModules(descriptor, depModules, parsed, pkg));
         Map<String, Module> byNs = new LinkedHashMap<>();
         for (Module m : parsed) {
             byNs.put(m.name.value, m);
@@ -345,6 +346,48 @@ public class UpdateJson {
         return right(hydra.core.parse.Packaging.parseModules(depModules, sources), root.toString());
     }
 
+    /**
+     * The package's constructed modules (#958): each name in {@code constructedModules} is a term definition of type
+     * Module or list Module; evaluate it with the kernel reducer on the untyped parsed modules and decode the result.
+     * The module's own name is authoritative, but it must not collide with a parsed module's.
+     *
+     * <p>This is the same logic as {@code hydra.build.modules.evaluateConstructedModules}, in Java, because the
+     * published host this driver runs on predates that function. It is replaced by a call to it (from
+     * {@code hydra.build.updatejson.updatePackage}, #672) once the host contains it.</p>
+     */
+    private static List<Module> constructedModules(Map<String, Object> descriptor, List<Module> depModules,
+            List<Module> parsed, String pkg) {
+        Object names = descriptor.get("constructedModules");
+        if (names == null) {
+            return new ArrayList<>();
+        }
+        require(names instanceof List, pkg + ": package.json constructedModules must be a list of definition names");
+        List<Module> universe = new ArrayList<>(depModules);
+        universe.addAll(parsed);
+        Graph graph = Codegen.modulesToGraph(withDeclaredPrimitiveSignatures(Generation.bootstrapGraph(), universe),
+            universe, universe);
+        Set<String> taken = new HashSet<>();
+        for (Module m : parsed) {
+            taken.add(m.name.value);
+        }
+        List<Module> out = new ArrayList<>();
+        for (Object n : (List<?>) names) {
+            require(n instanceof String, pkg + ": package.json constructedModules entries must be strings");
+            String what = pkg + ": constructed module definition " + n;
+            Term reduced = hydra.core.Strip.deannotateTerm(right(hydra.core.Reduction.reduceTerm(
+                new InferenceContext(0, new ArrayList<>()), graph, true, new Term.Variable(new Name((String) n))),
+                what));
+            List<Term> items = reduced instanceof Term.List ? ((Term.List) reduced).value : List.of(reduced);
+            for (Term t : items) {
+                Module m = right(hydra.core.decode.Packaging.module(graph, t), what + " is not a Module or list Module");
+                require(taken.add(m.name.value), what + ": module " + m.name.value + " is already defined");
+                out.add(m);
+            }
+        }
+        log(pkg + ": evaluated " + out.size() + " constructed modules");
+        return out;
+    }
+
     /** Replace each host primitive's signature with its parsed declaration; every declared primitive must exist. */
     private static Graph withDeclaredPrimitiveSignatures(Graph bootstrap, List<Module> parsed) {
         Map<Name, Primitive> primitives = new LinkedHashMap<>(bootstrap.primitives);
@@ -464,7 +507,10 @@ public class UpdateJson {
         try (Stream<Path> dirs = Files.list(Paths.get(hydraRoot, "packages"))) {
             for (Path dir : dirs.collect(Collectors.toList())) {
                 Path pj = dir.resolve("package.json");
-                if (Files.exists(pj) && "all".equals(PackageJson.read(pj).get("textualSources"))) {
+                // hydra-bench is opt-in (bin/sync-bench.sh, or --package hydra-bench): its stress workloads take
+                // about 20 minutes to infer, so the default set, and the CI reproducibility check over it, leave it out.
+                if (Files.exists(pj) && "all".equals(PackageJson.read(pj).get("textualSources"))
+                        && !dir.getFileName().toString().equals("hydra-bench")) {
                     textual.add(dir.getFileName().toString());
                 }
             }

@@ -98,7 +98,6 @@ library:
     - ../../packages/hydra-typescript/src/main/haskell
     - ../../packages/hydra-kernel/src/main/haskell
     - ../../packages/hydra-lisp/src/main/haskell
-    - ../../packages/hydra-bench/src/main/haskell
     - ../../packages/hydra-ext/src/main/haskell
     - ../../packages/hydra-go/src/main/haskell
     - ../../packages/hydra-pg/src/main/haskell

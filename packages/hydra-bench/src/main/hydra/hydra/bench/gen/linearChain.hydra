@@ -1,0 +1,65 @@
+# hydra-syntax: 2
+## Generator for the hydra.bench.linearChain workload: walker0 through walker(n-1), each recursing into its predecessor (#958)
+module hydra.bench.gen.linearChain
+
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals as literals
+import hydra.core.lib.math as math
+import hydra.core.lib.equality as equality
+import hydra.core.lib.logic as logic
+import hydra.core.lib.ordering as ordering
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.packaging
+import hydra.bench.gen.terms
+
+## The module containing walkers 0 through n-1 
+term linearChain = λn. Module{
+  name = ModuleName{"hydra.bench.linearChain"},
+  metadata = given EntityMetadata{
+    description = given "Linear-chain inference benchmark. walkerK matches on _Term variants and recurses to walker(K-1) — depth-N type-resolution stress test.",
+    comments = [],
+    seeAlso = [],
+    provisions = []},
+  dependencies = lists.map dependency ["hydra.core.lib.optionals", "hydra.core.model", "hydra.core.strip"],
+  definitions = lists.map walker (math.range 0:int32 n)}
+
+## The 800-walker instance consumed by the inference benchmarks
+term linearChain800 = linearChain 800:int32
+
+## Walker k as a definition
+term walker = λk. termDefinition
+  (walkerName k)
+  (strings.concat ["Term walker level ", literals.printInt32 k, "; recurses to walker",
+    literals.printInt32 (ordering.max 0:int32 (math.sub k 1:int32)), "."])
+  (logic.ifElse (equality.equal k 0:int32) (lam "t" (some (ref "t"))) (walkerBody k))
+
+## The body of walker k: the identity wrapped in a present optional for k = 0; otherwise a case on the variants of Term,
+## recursing into walker (k-1)
+term walkerBody = λk.
+  let prev := walkerRef (ordering.max 0:int32 (math.sub k 1:int32)) in
+  lam "t" (letIn "stripped" (app (ref "hydra.core.strip.deannotateTerm") (ref "t"))
+    (app
+      (Term{cases = CaseStatement{
+        typeName = Name{"hydra.core.model.Term"},
+        default = given (some (ref "stripped")),
+        cases = [
+          alt "application" (lam "app"
+            (letIn "fun" (app (proj "hydra.core.model.Application" "function") (ref "app"))
+            (letIn "arg" (app (proj "hydra.core.model.Application" "argument") (ref "app"))
+              (optionalMatch (app prev (ref "fun")) (app prev (ref "arg")) (lam "_" (app prev (ref "fun"))))))),
+          alt "lambda" (lam "lam"
+            (letIn "body" (app (proj "hydra.core.model.Lambda" "body") (ref "lam"))
+              (app prev (ref "body")))),
+          alt "let" (lam "le"
+            (letIn "body" (app (proj "hydra.core.model.Let" "body") (ref "le"))
+              (optionalMatch (app prev (ref "body")) nothing (lam "inner" (app prev (ref "inner")))))),
+          alt "variable" (lam "_" (some (ref "stripped"))),
+          alt "literal" (lam "_" (some (ref "stripped")))]}})
+      (ref "stripped")))
+
+## The fully qualified name of walker k
+term walkerName = λk. strings.concat2 "hydra.bench.linearChain.walker" (literals.printInt32 k)
+
+## A reference to walker k
+term walkerRef = λk. ref (walkerName k)

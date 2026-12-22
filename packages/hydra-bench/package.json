@@ -6,9 +6,23 @@
   "targetLanguages": ["haskell", "java", "python"],
   "dependencies": ["hydra-kernel"],
   "publishable": false,
+  "textualSources": "all",
+  "constructedModules": [
+    "hydra.bench.gen.fanOut.fanOut400",
+    "hydra.bench.gen.linearChain.linearChain800",
+    "hydra.bench.gen.polymorphicChain.polymorphicChain400"
+  ],
   "modules": {
     "list": {
-      "main": ["hydra.bench.fanOut", "hydra.bench.linearChain", "hydra.bench.polymorphicChain"],
+      "main": [
+        "hydra.bench.fanOut",
+        "hydra.bench.gen.fanOut",
+        "hydra.bench.gen.linearChain",
+        "hydra.bench.gen.polymorphicChain",
+        "hydra.bench.gen.terms",
+        "hydra.bench.linearChain",
+        "hydra.bench.polymorphicChain"
+      ],
       "test": []
     }
   }

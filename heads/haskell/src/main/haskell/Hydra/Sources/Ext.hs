@@ -32,7 +32,6 @@ import Hydra.Kernel
 import Hydra.Sources.All
 import Hydra.Sources.Test.All (testModules)
 
-import qualified Hydra.Sources.Bench.Manifest as BenchManifest
 import qualified Hydra.Sources.Build.Manifest as BuildManifest
 import qualified Hydra.Sources.Rocq.Manifest as RocqManifest
 import qualified Hydra.Sources.Ext.Manifest as ExtManifest
@@ -76,9 +75,6 @@ import qualified Data.List as L
 -- ----------------------------------------------------------------------
 -- Per-package unions (thin aliases over each package's manifest)
 -- ----------------------------------------------------------------------
-
-hydraBenchModules :: [Module]
-hydraBenchModules = BenchManifest.mainModules
 
 -- | hydra-build: the build system promoted into Hydra (#546/#416). The first
 -- non-kernel package with non-empty testModules — hydraBuildTestModules is
@@ -172,7 +168,6 @@ profiledPackages :: [(String, [Module])]
 profiledPackages =
   [ ("hydra-kernel", kernelPackageModules)
   , ("hydra-haskell", haskellModules)
-  , ("hydra-bench", hydraBenchModules)
   , ("hydra-build", hydraBuildModules)
   , ("hydra-rocq", hydraRocqModules)
   , ("hydra-ext", hydraExtPackageModules)
@@ -212,7 +207,6 @@ extRoutingInput :: [(String, [ModuleName])]
 extRoutingInput =
   [ ("hydra-kernel",     map moduleName (kernelModules ++ otherModules ++ dslSourceModules ++ testModules))
   , ("hydra-haskell",    map moduleName haskellModules)
-  , ("hydra-bench",      map moduleName hydraBenchModules)
   -- hydra-build carries BOTH its main and test module names so hydra.core.test.build.*
   -- routes to hydra-build's test tree (it is the first non-kernel package with
   -- non-empty testModules; the kernel row above likewise folds in testModules).

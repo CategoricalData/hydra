@@ -20,6 +20,20 @@ the actual measurement.
 - **`hydra.bench.fanOut`** — branchy DAG with many fan-out points. Stresses
   graph-shape codegen and dependency resolution.
 
+## How it is built
+
+The package has no hand-written workload modules. Each workload is **constructed** (#958): `src/main/hydra/hydra/bench/gen/*.hydra`
+define a template and a generator per series (`linearChain`, `fanOut`, `polymorphicChain`) plus a fixed-size instance
+(`linearChain800`, `fanOut400`, `polymorphicChain400`), and `package.json` lists those instances under `constructedModules`.
+The JSON step evaluates them into the `hydra.bench.*` modules. To change a workload's size or shape, edit the generator
+or its instance and run `bin/sync-bench.sh`. Bench runners still take prefixes of the generated definitions.
+See [docs/build-system.md](../../docs/build-system.md#textual-sources-for-hydra-kernel-837) for the model.
+
+`hydra-bench` is **opt-in** for JSON regeneration. `bin/update-json.sh` leaves it out of its default set of textual packages,
+so the CI check that `.hydra`-sourced packages' `dist/json` reproduces from their sources does not cover it: inferring the
+stress-shaped workloads takes about 20 minutes. Regenerate it with `bin/sync-bench.sh` or `bin/update-json.sh --package hydra-bench`,
+and commit the resulting `dist/json/hydra-bench` with the generator change.
+
 ## Workflow
 
 ```bash

@@ -18,10 +18,9 @@
 module Main where
 
 import Hydra.Kernel
-import Hydra.Generation (showError)
+import Hydra.Generation (showError, loadModulesFromJson)
 import qualified Hydra.Core.Codegen as CodeGeneration
 import qualified Hydra.Sources.All as All
-import qualified Hydra.Sources.Ext as Ext
 import Hydra.Core.Overlay.Haskell.Bootstrap (bootstrapGraph, unqualifiedDep)
 
 import qualified Data.List               as L
@@ -129,10 +128,11 @@ main = do
     let (sizes, benchNs, mOut) = parseArgs args
     let host = "haskell"
 
-    -- Universe: kernel mainModules + the hydra-bench package (linked at build time).
-    -- hydra-bench is a separate package whose modules are not part of the standard
-    -- sync pipeline; running this exec is the canonical way to exercise them.
-    let universe = All.mainModules ++ Ext.hydraBenchModules
+    -- Universe: kernel mainModules + the requested hydra-bench module, read from dist/json/hydra-bench
+    -- (#958: hydra-bench is a package of constructed modules with no Haskell DSL source, so there is nothing to link).
+    -- bin/sync-bench.sh writes that JSON; running this exec is the canonical way to exercise it.
+    benchMods <- loadModulesFromJson "../../dist/json/hydra-bench/src/main/json" All.mainModules [benchNs]
+    let universe = All.mainModules ++ benchMods
     hPrintf IO.stderr "Universe: %d modules\n" (length universe)
 
     -- Find the bench module.

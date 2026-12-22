@@ -1,0 +1,47 @@
+# hydra-syntax: 2
+## Generator for the hydra.bench.polymorphicChain workload: polyWalker0 through polyWalker(n-1), each polymorphic in the optional's element type (#958)
+module hydra.bench.gen.polymorphicChain
+
+import hydra.core.lib.equality as equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals as literals
+import hydra.core.lib.logic as logic
+import hydra.core.lib.math as math
+import hydra.core.lib.ordering as ordering
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.packaging
+import hydra.bench.gen.terms
+
+## The module containing polyWalkers 0 through n-1
+term polymorphicChain = λn. Module{
+  name = ModuleName{"hydra.bench.polymorphicChain"},
+  metadata = given EntityMetadata{
+    description = given "Polymorphic-chain inference benchmark. polyWalker_K :: Maybe a -> Maybe a; chains via Optionals.bind, instantiating forall a at each cross-def call site.",
+    comments = [],
+    seeAlso = [],
+    provisions = []},
+  dependencies = lists.map dependency ["hydra.core.lib.optionals"],
+  definitions = lists.map walker (math.range 0:int32 n)}
+
+## The 400-walker instance consumed by the inference benchmarks
+term polymorphicChain400 = polymorphicChain 400:int32
+
+## polyWalker k as a definition
+term walker = λk. termDefinition
+  (walkerName k)
+  (strings.concat ["Polymorphic walker level ", literals.printInt32 k, "; recurses to polyWalker",
+    literals.printInt32 (ordering.max 0:int32 (math.sub k 1:int32)), "."])
+  (logic.ifElse (equality.equal k 0:int32) (lam "m" (ref "m")) (walkerBody k))
+
+## The body of polyWalker k: the identity for k = 0; otherwise a bind through the optional into polyWalker (k-1), followed by a match
+term walkerBody = λk. lam "m"
+  (letIn "stepped"
+    (optionalBind (ref "m") (lam "v" (app (walkerRef (math.sub k 1:int32)) (some (ref "v")))))
+    (optionalMatch (ref "stepped") nothing (lam "w" (some (ref "w")))))
+
+## The fully qualified name of polyWalker k
+term walkerName = λk. strings.concat2 "hydra.bench.polymorphicChain.polyWalker" (literals.printInt32 k)
+
+## A reference to polyWalker k
+term walkerRef = λk. ref (walkerName k)

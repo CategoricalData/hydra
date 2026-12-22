@@ -94,11 +94,11 @@ an artificially sublinear exponent.
 
 ### Series
 
-Each series lives under `packages/hydra-bench/src/main/haskell/Hydra/Sources/Bench/`
-and is registered in `Hydra.Sources.Bench.Manifest`. To extend the
-maximum N supported by a series, edit its source file's `numWalkers`
-constant and re-run `/sync-bench` (`bin/sync-bench.sh`) to regenerate the
-JSON. `hydra-bench` is opt-in and is not touched by the default sync. All
+Each series is generated (#958): its generator and fixed-size instance live under
+`packages/hydra-bench/src/main/hydra/hydra/bench/gen/`, and `package.json` lists the instance under `constructedModules`.
+To extend the maximum N supported by a series, change the size in its instance
+(for example `linearChain800 = linearChain 800`) and re-run `/sync-bench` (`bin/sync-bench.sh`) to regenerate the
+JSON (about 20 minutes of inference on the Java host). `hydra-bench` is opt-in and is not touched by the default sync. All
 hosts read the same benchmark JSON, so a single sync propagates the new size.
 
 | Series             | Shape                                                         |

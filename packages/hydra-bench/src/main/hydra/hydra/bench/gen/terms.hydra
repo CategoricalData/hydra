@@ -1,0 +1,57 @@
+# hydra-syntax: 2
+## Term-building helpers shared by the hydra-bench generators (#958); each helper returns the Term encoding of the expression it names
+module hydra.bench.gen.terms
+
+import hydra.core.lib.lists as lists
+import hydra.core.lib.maps as maps
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.packaging
+
+## A union-elimination alternative: the variant name and its handler
+term alt = λvariant, handler. CaseAlternative{name = Name{variant}, handler = handler}
+
+## Apply a function term to an argument term
+term app = λf, x. Term{application = Application{function = f, argument = x}}
+
+## Apply a function term to two argument terms
+term app2 = λf, x, y. app (app f x) y
+
+## Apply a function term to three argument terms
+term app3 = λf, x, y, z. app (app2 f x y) z
+
+## A module dependency on the module with the given name
+term dependency = λn. ModuleDependency{module = ModuleName{n}}
+
+## A lambda abstraction
+term lam = λp, body. Term{lambda = Lambda{parameter = Name{p}, body = body}}
+
+## A let-binding of a single variable, with the given right-hand side and body
+term letIn = λn, rhs, body. Term{let = Let{bindings = [Binding{name = Name{n}, term = rhs}], body = body}}
+
+## The empty optional value, as a Term
+term nothing = Term{optional = none}
+
+## Reference to hydra.core.lib.optionals.bind, applied to its two arguments
+term optionalBind = λm, f. app2 (ref "hydra.core.lib.optionals.bind") m f
+
+## Reference to hydra.core.lib.optionals.match, applied to its three arguments
+term optionalMatch = λm, dflt, f. app3 (ref "hydra.core.lib.optionals.match") m dflt f
+
+## A record projection, as a function term
+term proj = λtypeName, fieldName. Term{project = Projection{typeName = Name{typeName}, fieldName = Name{fieldName}}}
+
+## A reference to a (fully qualified) definition, primitive or local variable
+term ref = λn. Term{variable = Name{n}}
+
+## An optional value which is present
+term some = λx. Term{optional = given x}
+
+## A term definition with the given name, description and body. As for documented definitions elsewhere, the description is a "description" annotation on the body.
+term termDefinition = λname, description, body. Definition{term = TermDefinition{
+  name = Name{name},
+  body = Term{annotated = AnnotatedTerm{
+    body = body,
+    annotation = Term{map = maps.fromList [(
+      Term{variable = Name{"description"}},
+      Term{literal = Literal{string = description}})]}}}}}

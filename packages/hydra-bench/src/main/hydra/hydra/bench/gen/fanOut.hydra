@@ -1,0 +1,82 @@
+# hydra-syntax: 2
+## Generator for the hydra.bench.fanOut workload: fanWalker0 through fanWalker(n-1), each branching to three predecessors (#958)
+module hydra.bench.gen.fanOut
+
+import hydra.core.lib.equality as equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals as literals
+import hydra.core.lib.logic as logic
+import hydra.core.lib.math as math
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering as ordering
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.packaging
+import hydra.bench.gen.terms
+
+## The module containing fanWalkers 0 through n-1
+term fanOut = λn. Module{
+  name = ModuleName{"hydra.bench.fanOut"},
+  metadata = given EntityMetadata{
+    description = given "Fan-out inference benchmark. Each fanWalker_K branches to three smaller fanWalkers via _Term match — closer to real codegen DAG shape than LinearChain.",
+    comments = [],
+    seeAlso = [],
+    provisions = []},
+  dependencies = lists.map dependency ["hydra.core.lib.optionals", "hydra.core.model", "hydra.core.strip"],
+  definitions = lists.map walker (math.range 0:int32 n)}
+
+## The 400-walker instance consumed by the inference benchmarks
+term fanOut400 = fanOut 400:int32
+
+## The index of the predecessor of k reached by stepping back max(1, k / d) levels, clamped to [0, k-1]
+term predecessor = λk, d. ordering.max 0:int32 (math.sub k (ordering.max 1:int32 (optionals.withDefault 1:int32 (math.div k d))))
+
+## The first predecessor of a level-k fanWalker
+term predecessor1 = λk. ordering.max 0:int32 (math.sub k 1:int32)
+
+## The second predecessor of a level-k fanWalker
+term predecessor2 = λk. predecessor k 2:int32
+
+## The third predecessor of a level-k fanWalker
+term predecessor3 = λk. predecessor k 3:int32
+
+## fanWalker k as a definition
+term walker = λk. termDefinition
+  (strings.concat2 "hydra.bench.fanOut.fanWalker" (literals.printInt32 k))
+  (strings.concat ["Fan-out walker level ", literals.printInt32 k,
+    "; branches to fanWalker", literals.printInt32 (predecessor1 k),
+    ", fanWalker", literals.printInt32 (predecessor2 k),
+    ", fanWalker", literals.printInt32 (predecessor3 k), "."])
+  (logic.ifElse (equality.equal k 0:int32) (lam "t" (some (ref "t"))) (walkerBody k))
+
+## The body of fanWalker k: the identity wrapped in a present optional for k = 0; otherwise a case on Term, each branch
+## recursing on a different predecessor
+term walkerBody = λk.
+  let p1 := walkerRef (predecessor1 k) in
+  let p2 := walkerRef (predecessor2 k) in
+  let p3 := walkerRef (predecessor3 k) in
+  lam "t" (letIn "stripped" (app (ref "hydra.core.strip.deannotateTerm") (ref "t"))
+    (app
+      (Term{cases = CaseStatement{
+        typeName = Name{"hydra.core.model.Term"},
+        default = given (some (ref "stripped")),
+        cases = [
+          alt "application" (lam "app"
+            (letIn "fun" (app (proj "hydra.core.model.Application" "function") (ref "app"))
+            (letIn "arg" (app (proj "hydra.core.model.Application" "argument") (ref "app"))
+              (optionalMatch (app p1 (ref "fun")) (app p1 (ref "arg")) (lam "_" (app p1 (ref "fun"))))))),
+          alt "lambda" (lam "lam"
+            (letIn "body" (app (proj "hydra.core.model.Lambda" "body") (ref "lam"))
+              (app p2 (ref "body")))),
+          alt "let" (lam "le"
+            (letIn "body" (app (proj "hydra.core.model.Let" "body") (ref "le"))
+              (optionalMatch (app p3 (ref "body")) nothing (lam "inner" (app p3 (ref "inner")))))),
+          alt "variable" (lam "_" (some (ref "stripped"))),
+          alt "literal" (lam "_" (some (ref "stripped")))]}})
+      (ref "stripped")))
+
+## The fully qualified name of fanWalker k
+term walkerName = λk. strings.concat2 "hydra.bench.fanOut.fanWalker" (literals.printInt32 k)
+
+## A reference to fanWalker k
+term walkerRef = λk. ref (walkerName k)

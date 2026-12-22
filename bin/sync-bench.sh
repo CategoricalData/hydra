@@ -59,14 +59,12 @@ fi
 
 echo "=== sync-bench: regenerating hydra-bench for hosts: $HOSTS ==="
 
-# Phase 1a: regenerate dist/json/ with --include-bench so the hydra-bench
-# package's JSON and manifest are written.
+# Phase 1: regenerate the hydra-bench package's dist/json from its .hydra sources (#958). The package has no Haskell DSL
+# sources: its generators are .hydra modules which the Java driver evaluates into the hydra.bench.* workload modules,
+# on the published host and with no Haskell build.
 echo ""
-echo "--- Phase 1: DSL → JSON + per-package manifests (with --include-bench) ---"
-(cd "$HYDRA_HASKELL_DIR" && \
-    stack build hydra:exe:update-json-main hydra:exe:update-json-manifest && \
-    stack exec update-json-main -- --include-bench && \
-    stack exec update-json-manifest -- --include-bench)
+echo "--- Phase 1: .hydra generators → JSON + manifest (Java driver) ---"
+"$HYDRA_ROOT/bin/update-json.sh" --package hydra-bench
 
 # Phase 2: per-host assemble-distribution.sh for hydra-bench.
 IFS=',' read -ra HOST_ARR <<< "$HOSTS"

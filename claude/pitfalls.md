@@ -47,9 +47,9 @@ package. Every coder package is non-baseline: `hydra-java`, `hydra-python`,
 `hydra-scala`, `hydra-lisp`, `hydra-go`, `hydra-pg`, `hydra-rdf`, `hydra-rocq`,
 `hydra-typescript`, `hydra-wasm`, `hydra-ext`, `hydra-bench`.
 
-Note that `hydra-bench` is also opt-in for the JSON regen — it requires
-`--include-bench` on `update-json-main` and `update-json-manifest` (set by
-`bin/sync-bench.sh`). The default `bin/sync.sh` does not regenerate it.
+Note that `hydra-bench` is also opt-in for the JSON regen: `bin/sync-bench.sh` (or
+`bin/update-json.sh --package hydra-bench`) regenerates it with the Java driver from its constructed-module
+generators (#958; there is no `--include-bench` any more). The default `bin/sync.sh` and `bin/update-json.sh` do not regenerate it.
 
 A common surprise: editing a Lisp-coder DSL source under
 `packages/hydra-lisp/src/main/haskell/Hydra/Sources/Lisp/Coder.hs` and running

@@ -33,7 +33,6 @@ import Hydra.PackageProfiles (derivedSources, derivedSourcesDsl, encodingSources
 import Hydra.TextualSources (substituteTextualSources)
 import Hydra.Sources.Ext (
   mainModules, dslSourceModules, kernelModules, haskellModules, jsonModules, otherModules,
-  hydraBenchModules,
   hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
   hydraPythonModules, hydraScalaModules, hydraLispModules,
   hydraPgModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
@@ -156,12 +155,6 @@ main :: IO ()
 main = do
   distRoot <- parseDistRoot defaultDistJsonRoot
   includeJavaPython <- parseIncludeJavaPython
-  includeBench <- parseIncludeBench
-
-  -- hydra-bench is opt-in: --include-bench must be passed by bin/sync-bench.sh
-  -- to add the synthetic inference workloads to the universe. Default sync
-  -- (bin/sync.sh) omits them so they don't balloon every host's codegen step.
-  let extraBench = if includeBench then hydraBenchModules else []
 
   -- #346/#370/#505: hydra-jvm, hydra-java, and hydra-python have NO Haskell DSL
   -- sources, so their modules are absent from the compiled universe. But other
@@ -173,7 +166,6 @@ main = do
   let baseUniverseDsl = dedupByNamespace $ L.concat
         [ mainModules
         , dslSourceModules
-        , extraBench
         , hydraRocqModules
         , hydraGoModules
         , hydraJvmModules
@@ -546,9 +538,3 @@ parseIncludeJavaPython = do
   args <- getArgs
   return $ "--include-java-python" `elem` args
 
--- | --include-bench appends the hydra-bench package's modules to the universe.
--- Off by default. Set by bin/sync-bench.sh, never by the default sync pipeline.
-parseIncludeBench :: IO Bool
-parseIncludeBench = do
-  args <- getArgs
-  return $ "--include-bench" `elem` args
