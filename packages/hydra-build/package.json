@@ -16,7 +16,7 @@
   ],
   "dependencies": ["hydra-kernel"],
   "textualSources": "all",
-  "hydraAuthored": ["hydra.build.merkle"],
+  "hydraAuthored": ["hydra.build.load", "hydra.build.merkle"],
   "modules": {
     "list": {
       "main": [
@@ -28,6 +28,7 @@
         "hydra.build.format",
         "hydra.build.langexpansion",
         "hydra.build.libraries",
+        "hydra.build.load",
         "hydra.build.manifests",
         "hydra.build.merkle",
         "hydra.build.modules",

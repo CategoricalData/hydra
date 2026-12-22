@@ -39,6 +39,7 @@ import qualified Hydra.Sources.Build.CompareReportLogic as BuildCompareReportLog
 import qualified Hydra.Sources.Build.Format as BuildFormat
 import qualified Hydra.Sources.Build.LangExpansion as BuildLangExpansion
 import qualified Hydra.Sources.Build.Libraries as BuildLibraries
+import qualified Hydra.Sources.Build.Load as BuildLoad
 import qualified Hydra.Sources.Build.Manifests as BuildManifests
 import qualified Hydra.Sources.Build.Merkle as BuildMerkle
 import qualified Hydra.Sources.Build.Modules as BuildModules
@@ -68,6 +69,7 @@ mainModules = [
   BuildFormat.module_,
   BuildLangExpansion.module_,
   BuildLibraries.module_,
+  BuildLoad.module_,
   BuildManifests.module_,
   BuildMerkle.module_,
   BuildModules.module_,

@@ -1,0 +1,55 @@
+# hydra-syntax: 2
+## Host-neutral loading and printing of a package's '.hydra' sources: hosts read and write files, these functions do the rest (#711, #977)
+module hydra.build.load
+
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs as pairs
+import hydra.core.lib.strings as strings
+import hydra.core.packaging
+import hydra.core.parse.packaging
+import hydra.core.print.packaging
+
+## The module name a '.hydra' file path (relative to a package's src/main/hydra) must declare: separators become dots, the extension is dropped
+term expectedModuleName = λpath.
+  strings.join "." (strings.splitOn "/" (optionals.withDefault path (lists.head (strings.splitOn ".hydra" path))))
+
+## Parse every (relative path, text) source of a package in one call against the given universe modules, which must already be filtered to what the sources may depend on. Fails on a parse error, a duplicate module name, a clash with a universe module, or a module whose declared name does not match its path; every error is prefixed with the offending path
+term loadPackage = λuniverseMods, sources.
+  eithers.bind
+    (parseModules universeMods sources)
+    (λloaded.
+      optionals.match
+        (lists.head
+          (optionals.givens
+            (lists.map
+              (λpm. let path := pairs.first (pairs.first pm) in
+                  let declared := ModuleName/ (Module/name (pairs.second pm)) in
+                  ifElse
+                    (equal declared (expectedModuleName path))
+                    none
+                    (given (strings.concat [path, ": declares module ", declared, ", expected ", expectedModuleName path])))
+              (lists.zip sources loaded))))
+        (right loaded)
+        (λerr. left err))
+
+## Print a module as '.hydra' text against the given universe modules, checking that the text parses back to the same module and reprints identically, in compact and full-field form. Fails with a message otherwise, so a printed file is always a fixpoint
+term printModule = λuniverseMods, mod.
+  let universe := universeNamesOf universeMods in
+  let typeEnv := typeEnvOf universeMods in
+  let printed := moduleDefinitionWithTypes universe typeEnv mod in
+  eithers.bind
+    (eithers.bimap
+      (λe. strings.concat [ModuleName/ (Module/name mod), ": parse-back failed: ", e])
+      (λm. m)
+      (parseModuleWithTypes universe typeEnv printed))
+    (λparsed.
+      ifElse
+        (and
+          (equal printed (moduleDefinitionWithTypes universe typeEnv parsed))
+          (equal (moduleDefinitionWith universe parsed) (moduleDefinitionWith universe mod)))
+        (right printed)
+        (left (strings.concat [ModuleName/ (Module/name mod), ": print does not reach a fixpoint (round-trip mismatch)"])))
