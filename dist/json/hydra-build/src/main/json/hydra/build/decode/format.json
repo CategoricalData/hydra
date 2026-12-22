@@ -7,6 +7,7 @@
     {"module": "hydra.core.rewriting"},
     {"module": "hydra.build.format"},
     {"module": "hydra.core.util"},
+    {"module": "hydra.core.decode.model"},
     {"module": "hydra.core.decode.packaging"}],
   "definitions": [
     {
@@ -7757,7 +7758,7 @@
                                                                                                                                                   "typeApplication": {
                                                                                                                                                     "body": {
                                                                                                                                                       "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.DecodingError"}}},
-                                                                                                                                                    "type": {"optional": {"variable": "hydra.build.format.ModuleSource"}}}},
+                                                                                                                                                    "type": {"optional": {"list": {"variable": "hydra.core.model.Name"}}}}},
                                                                                                                                                 "type": {"variable": "hydra.build.format.PackageDescriptor"}}},
                                                                                                                                             "argument": {
                                                                                                                                               "application": {
@@ -7774,19 +7775,23 @@
                                                                                                                                                                     "body": {
                                                                                                                                                                       "typeApplication": {"body": {"variable": "hydra.core.extract.model.requireField"}, "type": {"variable": "hydra.core.graph.Graph"}}},
                                                                                                                                                                     "type": {"variable": "hydra.core.model.Term"}}},
-                                                                                                                                                                "type": {"optional": {"variable": "hydra.build.format.ModuleSource"}}}},
-                                                                                                                                                            "argument": {"literal": {"string": "modules"}}}},
+                                                                                                                                                                "type": {"optional": {"list": {"variable": "hydra.core.model.Name"}}}}},
+                                                                                                                                                            "argument": {"literal": {"string": "constructedModules"}}}},
                                                                                                                                                         "argument": {
                                                                                                                                                           "application": {
                                                                                                                                                             "function": {
-                                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.extract.model.decodeMaybe"}, "type": {"variable": "hydra.build.format.ModuleSource"}}},
-                                                                                                                                                            "argument": {"variable": "hydra.build.decode.format.moduleSource"}}}}},
+                                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.extract.model.decodeMaybe"}, "type": {"list": {"variable": "hydra.core.model.Name"}}}},
+                                                                                                                                                            "argument": {
+                                                                                                                                                              "application": {
+                                                                                                                                                                "function": {
+                                                                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.extract.model.decodeList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                                                                "argument": {"variable": "hydra.core.decode.model.name"}}}}}}},
                                                                                                                                                     "argument": {"variable": "fieldMap"}}},
                                                                                                                                                 "argument": {"variable": "cx"}}}}},
                                                                                                                                         "argument": {
                                                                                                                                           "lambda": {
-                                                                                                                                            "parameter": "field_modules",
-                                                                                                                                            "domain": {"optional": {"variable": "hydra.build.format.ModuleSource"}},
+                                                                                                                                            "parameter": "field_constructedModules",
+                                                                                                                                            "domain": {"optional": {"list": {"variable": "hydra.core.model.Name"}}},
                                                                                                                                             "body": {
                                                                                                                                               "application": {
                                                                                                                                                 "function": {
@@ -7797,7 +7802,7 @@
                                                                                                                                                           "typeApplication": {
                                                                                                                                                             "body": {
                                                                                                                                                               "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.DecodingError"}}},
-                                                                                                                                                            "type": {"optional": {"variable": "hydra.build.format.GenerationProfile"}}}},
+                                                                                                                                                            "type": {"optional": {"variable": "hydra.build.format.ModuleSource"}}}},
                                                                                                                                                         "type": {"variable": "hydra.build.format.PackageDescriptor"}}},
                                                                                                                                                     "argument": {
                                                                                                                                                       "application": {
@@ -7814,21 +7819,19 @@
                                                                                                                                                                             "body": {
                                                                                                                                                                               "typeApplication": {"body": {"variable": "hydra.core.extract.model.requireField"}, "type": {"variable": "hydra.core.graph.Graph"}}},
                                                                                                                                                                             "type": {"variable": "hydra.core.model.Term"}}},
-                                                                                                                                                                        "type": {"optional": {"variable": "hydra.build.format.GenerationProfile"}}}},
-                                                                                                                                                                    "argument": {"literal": {"string": "generation"}}}},
+                                                                                                                                                                        "type": {"optional": {"variable": "hydra.build.format.ModuleSource"}}}},
+                                                                                                                                                                    "argument": {"literal": {"string": "modules"}}}},
                                                                                                                                                                 "argument": {
                                                                                                                                                                   "application": {
                                                                                                                                                                     "function": {
-                                                                                                                                                                      "typeApplication": {
-                                                                                                                                                                        "body": {"variable": "hydra.core.extract.model.decodeMaybe"},
-                                                                                                                                                                        "type": {"variable": "hydra.build.format.GenerationProfile"}}},
-                                                                                                                                                                    "argument": {"variable": "hydra.build.decode.format.generationProfile"}}}}},
+                                                                                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.extract.model.decodeMaybe"}, "type": {"variable": "hydra.build.format.ModuleSource"}}},
+                                                                                                                                                                    "argument": {"variable": "hydra.build.decode.format.moduleSource"}}}}},
                                                                                                                                                             "argument": {"variable": "fieldMap"}}},
                                                                                                                                                         "argument": {"variable": "cx"}}}}},
                                                                                                                                                 "argument": {
                                                                                                                                                   "lambda": {
-                                                                                                                                                    "parameter": "field_generation",
-                                                                                                                                                    "domain": {"optional": {"variable": "hydra.build.format.GenerationProfile"}},
+                                                                                                                                                    "parameter": "field_modules",
+                                                                                                                                                    "domain": {"optional": {"variable": "hydra.build.format.ModuleSource"}},
                                                                                                                                                     "body": {
                                                                                                                                                       "application": {
                                                                                                                                                         "function": {
@@ -7839,7 +7842,7 @@
                                                                                                                                                                   "typeApplication": {
                                                                                                                                                                     "body": {
                                                                                                                                                                       "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.DecodingError"}}},
-                                                                                                                                                                    "type": {"optional": {"variable": "hydra.build.format.PackageValidationConfiguration"}}}},
+                                                                                                                                                                    "type": {"optional": {"variable": "hydra.build.format.GenerationProfile"}}}},
                                                                                                                                                                 "type": {"variable": "hydra.build.format.PackageDescriptor"}}},
                                                                                                                                                             "argument": {
                                                                                                                                                               "application": {
@@ -7856,46 +7859,89 @@
                                                                                                                                                                                     "body": {
                                                                                                                                                                                       "typeApplication": {"body": {"variable": "hydra.core.extract.model.requireField"}, "type": {"variable": "hydra.core.graph.Graph"}}},
                                                                                                                                                                                     "type": {"variable": "hydra.core.model.Term"}}},
-                                                                                                                                                                                "type": {"optional": {"variable": "hydra.build.format.PackageValidationConfiguration"}}}},
-                                                                                                                                                                            "argument": {"literal": {"string": "validation"}}}},
+                                                                                                                                                                                "type": {"optional": {"variable": "hydra.build.format.GenerationProfile"}}}},
+                                                                                                                                                                            "argument": {"literal": {"string": "generation"}}}},
                                                                                                                                                                         "argument": {
                                                                                                                                                                           "application": {
                                                                                                                                                                             "function": {
                                                                                                                                                                               "typeApplication": {
                                                                                                                                                                                 "body": {"variable": "hydra.core.extract.model.decodeMaybe"},
-                                                                                                                                                                                "type": {"variable": "hydra.build.format.PackageValidationConfiguration"}}},
-                                                                                                                                                                            "argument": {"variable": "hydra.build.decode.format.packageValidationConfiguration"}}}}},
+                                                                                                                                                                                "type": {"variable": "hydra.build.format.GenerationProfile"}}},
+                                                                                                                                                                            "argument": {"variable": "hydra.build.decode.format.generationProfile"}}}}},
                                                                                                                                                                     "argument": {"variable": "fieldMap"}}},
                                                                                                                                                                 "argument": {"variable": "cx"}}}}},
                                                                                                                                                         "argument": {
                                                                                                                                                           "lambda": {
-                                                                                                                                                            "parameter": "field_validation",
-                                                                                                                                                            "domain": {"optional": {"variable": "hydra.build.format.PackageValidationConfiguration"}},
+                                                                                                                                                            "parameter": "field_generation",
+                                                                                                                                                            "domain": {"optional": {"variable": "hydra.build.format.GenerationProfile"}},
                                                                                                                                                             "body": {
-                                                                                                                                                              "typeApplication": {
-                                                                                                                                                                "body": {
-                                                                                                                                                                  "typeApplication": {
+                                                                                                                                                              "application": {
+                                                                                                                                                                "function": {
+                                                                                                                                                                  "application": {
+                                                                                                                                                                    "function": {
+                                                                                                                                                                      "typeApplication": {
+                                                                                                                                                                        "body": {
+                                                                                                                                                                          "typeApplication": {
+                                                                                                                                                                            "body": {
+                                                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.DecodingError"}}},
+                                                                                                                                                                            "type": {"optional": {"variable": "hydra.build.format.PackageValidationConfiguration"}}}},
+                                                                                                                                                                        "type": {"variable": "hydra.build.format.PackageDescriptor"}}},
+                                                                                                                                                                    "argument": {
+                                                                                                                                                                      "application": {
+                                                                                                                                                                        "function": {
+                                                                                                                                                                          "application": {
+                                                                                                                                                                            "function": {
+                                                                                                                                                                              "application": {
+                                                                                                                                                                                "function": {
+                                                                                                                                                                                  "application": {
+                                                                                                                                                                                    "function": {
+                                                                                                                                                                                      "typeApplication": {
+                                                                                                                                                                                        "body": {
+                                                                                                                                                                                          "typeApplication": {
+                                                                                                                                                                                            "body": {
+                                                                                                                                                                                              "typeApplication": {"body": {"variable": "hydra.core.extract.model.requireField"}, "type": {"variable": "hydra.core.graph.Graph"}}},
+                                                                                                                                                                                            "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                                                                                                        "type": {"optional": {"variable": "hydra.build.format.PackageValidationConfiguration"}}}},
+                                                                                                                                                                                    "argument": {"literal": {"string": "validation"}}}},
+                                                                                                                                                                                "argument": {
+                                                                                                                                                                                  "application": {
+                                                                                                                                                                                    "function": {
+                                                                                                                                                                                      "typeApplication": {
+                                                                                                                                                                                        "body": {"variable": "hydra.core.extract.model.decodeMaybe"},
+                                                                                                                                                                                        "type": {"variable": "hydra.build.format.PackageValidationConfiguration"}}},
+                                                                                                                                                                                    "argument": {"variable": "hydra.build.decode.format.packageValidationConfiguration"}}}}},
+                                                                                                                                                                            "argument": {"variable": "fieldMap"}}},
+                                                                                                                                                                        "argument": {"variable": "cx"}}}}},
+                                                                                                                                                                "argument": {
+                                                                                                                                                                  "lambda": {
+                                                                                                                                                                    "parameter": "field_validation",
+                                                                                                                                                                    "domain": {"optional": {"variable": "hydra.build.format.PackageValidationConfiguration"}},
                                                                                                                                                                     "body": {
-                                                                                                                                                                      "either": {
-                                                                                                                                                                        "right": {
-                                                                                                                                                                          "record": {
-                                                                                                                                                                            "typeName": "hydra.build.format.PackageDescriptor",
-                                                                                                                                                                            "fields": [
-                                                                                                                                                                              {"name": "packageFormatVersion", "term": {"variable": "field_packageFormatVersion"}},
-                                                                                                                                                                              {"name": "name", "term": {"variable": "field_name"}},
-                                                                                                                                                                              {"name": "description", "term": {"variable": "field_description"}},
-                                                                                                                                                                              {"name": "sourceLanguage", "term": {"variable": "field_sourceLanguage"}},
-                                                                                                                                                                              {"name": "targetLanguages", "term": {"variable": "field_targetLanguages"}},
-                                                                                                                                                                              {"name": "registries", "term": {"variable": "field_registries"}},
-                                                                                                                                                                              {"name": "dependencies", "term": {"variable": "field_dependencies"}},
-                                                                                                                                                                              {"name": "publishable", "term": {"variable": "field_publishable"}},
-                                                                                                                                                                              {"name": "textualSources", "term": {"variable": "field_textualSources"}},
-                                                                                                                                                                              {"name": "textualSourcesExclude", "term": {"variable": "field_textualSourcesExclude"}},
-                                                                                                                                                                              {"name": "modules", "term": {"variable": "field_modules"}},
-                                                                                                                                                                              {"name": "generation", "term": {"variable": "field_generation"}},
-                                                                                                                                                                              {"name": "validation", "term": {"variable": "field_validation"}}]}}}},
-                                                                                                                                                                    "type": {"variable": "hydra.core.errors.DecodingError"}}},
-                                                                                                                                                                "type": {"variable": "hydra.build.format.PackageDescriptor"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}]}},
+                                                                                                                                                                      "typeApplication": {
+                                                                                                                                                                        "body": {
+                                                                                                                                                                          "typeApplication": {
+                                                                                                                                                                            "body": {
+                                                                                                                                                                              "either": {
+                                                                                                                                                                                "right": {
+                                                                                                                                                                                  "record": {
+                                                                                                                                                                                    "typeName": "hydra.build.format.PackageDescriptor",
+                                                                                                                                                                                    "fields": [
+                                                                                                                                                                                      {"name": "packageFormatVersion", "term": {"variable": "field_packageFormatVersion"}},
+                                                                                                                                                                                      {"name": "name", "term": {"variable": "field_name"}},
+                                                                                                                                                                                      {"name": "description", "term": {"variable": "field_description"}},
+                                                                                                                                                                                      {"name": "sourceLanguage", "term": {"variable": "field_sourceLanguage"}},
+                                                                                                                                                                                      {"name": "targetLanguages", "term": {"variable": "field_targetLanguages"}},
+                                                                                                                                                                                      {"name": "registries", "term": {"variable": "field_registries"}},
+                                                                                                                                                                                      {"name": "dependencies", "term": {"variable": "field_dependencies"}},
+                                                                                                                                                                                      {"name": "publishable", "term": {"variable": "field_publishable"}},
+                                                                                                                                                                                      {"name": "textualSources", "term": {"variable": "field_textualSources"}},
+                                                                                                                                                                                      {"name": "textualSourcesExclude", "term": {"variable": "field_textualSourcesExclude"}},
+                                                                                                                                                                                      {"name": "constructedModules", "term": {"variable": "field_constructedModules"}},
+                                                                                                                                                                                      {"name": "modules", "term": {"variable": "field_modules"}},
+                                                                                                                                                                                      {"name": "generation", "term": {"variable": "field_generation"}},
+                                                                                                                                                                                      {"name": "validation", "term": {"variable": "field_validation"}}]}}}},
+                                                                                                                                                                            "type": {"variable": "hydra.core.errors.DecodingError"}}},
+                                                                                                                                                                        "type": {"variable": "hydra.build.format.PackageDescriptor"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}]}},
                                     "argument": {"variable": "stripped"}}}}}}},
                         "argument": {
                           "application": {

@@ -7,13 +7,18 @@
     "provisions": []},
   "dependencies": [
     {"module": "hydra.core.codegen"},
+    {"module": "hydra.core.decode.packaging"},
+    {"module": "hydra.core.errors"},
+    {"module": "hydra.core.lib.eithers"},
     {"module": "hydra.core.lib.lists"},
     {"module": "hydra.core.lib.logic"},
     {"module": "hydra.core.lib.optionals"},
     {"module": "hydra.core.lib.ordering"},
     {"module": "hydra.core.lib.pairs"},
     {"module": "hydra.core.lib.strings"},
+    {"module": "hydra.core.model"},
     {"module": "hydra.core.packaging"},
+    {"module": "hydra.core.reduction"},
     {"module": "hydra.core.strip"}],
   "definitions": [
     {
@@ -41,6 +46,267 @@
                     {
                       "key": {"variable": "description"},
                       "value": {"literal": {"string": "Deduplicate a list of strings, preserving first-occurrence order"}}}]}}}}}}},
+    {
+      "term": {
+        "name": "hydra.build.modules.evaluateConstructedModule",
+        "signature": {
+          "typeParameters": [{"name": "t0", "constraints": []}],
+          "parameters": [
+            {"name": "arg0", "type": {"variable": "t0"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.graph.Graph"}, "isLazy": false},
+            {"name": "arg2", "type": {"variable": "hydra.core.model.Name"}, "isLazy": false}],
+          "result": {
+            "type": {
+              "either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"list": {"variable": "hydra.core.packaging.Module"}}}}}},
+        "body": {
+          "typeLambda": {
+            "parameter": "t0",
+            "body": {
+              "annotated": {
+                "body": {
+                  "lambda": {
+                    "parameter": "cx",
+                    "domain": {"variable": "t0"},
+                    "body": {
+                      "lambda": {
+                        "parameter": "graph",
+                        "domain": {"variable": "hydra.core.graph.Graph"},
+                        "body": {
+                          "lambda": {
+                            "parameter": "name",
+                            "domain": {"variable": "hydra.core.model.Name"},
+                            "body": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "typeApplication": {
+                                            "body": {
+                                              "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"variable": "hydra.core.errors.Error"}}},
+                                            "type": {"variable": "hydra.core.model.Term"}}},
+                                        "type": {"list": {"variable": "hydra.core.packaging.Module"}}}},
+                                    "argument": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {
+                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.reduction.reduceTerm"}, "type": {"variable": "t0"}}},
+                                                    "argument": {"variable": "cx"}}},
+                                                "argument": {"variable": "graph"}}},
+                                            "argument": {"literal": {"boolean": true}}}},
+                                        "argument": {"inject": {"typeName": "hydra.core.model.Term", "field": {"name": "variable", "term": {"variable": "name"}}}}}}}},
+                                "argument": {
+                                  "lambda": {
+                                    "parameter": "reduced",
+                                    "domain": {"variable": "hydra.core.model.Term"},
+                                    "body": {
+                                      "let": {
+                                        "bindings": [
+                                          {
+                                            "name": "decodeOne",
+                                            "term": {
+                                              "lambda": {
+                                                "parameter": "term",
+                                                "domain": {"variable": "hydra.core.model.Term"},
+                                                "body": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {
+                                                          "application": {
+                                                            "function": {
+                                                              "typeApplication": {
+                                                                "body": {
+                                                                  "typeApplication": {
+                                                                    "body": {
+                                                                      "typeApplication": {
+                                                                        "body": {
+                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bimap"}, "type": {"variable": "hydra.core.errors.DecodingError"}}},
+                                                                        "type": {"variable": "hydra.core.packaging.Module"}}},
+                                                                    "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                "type": {"variable": "hydra.core.packaging.Module"}}},
+                                                            "argument": {
+                                                              "lambda": {
+                                                                "parameter": "decErr",
+                                                                "domain": {"variable": "hydra.core.errors.DecodingError"},
+                                                                "body": {"inject": {"typeName": "hydra.core.errors.Error", "field": {"name": "decoding", "term": {"variable": "decErr"}}}}}}}},
+                                                        "argument": {"lambda": {"parameter": "mod", "domain": {"variable": "hydra.core.packaging.Module"}, "body": {"variable": "mod"}}}}},
+                                                    "argument": {
+                                                      "application": {
+                                                        "function": {"application": {"function": {"variable": "hydra.core.decode.packaging.module"}, "argument": {"variable": "graph"}}},
+                                                        "argument": {"variable": "term"}}}}}}},
+                                            "typeScheme": {
+                                              "variables": [],
+                                              "body": {
+                                                "function": {
+                                                  "domain": {"variable": "hydra.core.model.Term"},
+                                                  "codomain": {"either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"variable": "hydra.core.packaging.Module"}}}}},
+                                              "constraints": []}}],
+                                        "body": {
+                                          "application": {
+                                            "function": {
+                                              "cases": {
+                                                "typeName": "hydra.core.model.Term",
+                                                "default": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {
+                                                          "typeApplication": {
+                                                            "body": {
+                                                              "typeApplication": {
+                                                                "body": {
+                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.map"}, "type": {"variable": "hydra.core.packaging.Module"}}},
+                                                                "type": {"list": {"variable": "hydra.core.packaging.Module"}}}},
+                                                            "type": {"variable": "hydra.core.errors.Error"}}},
+                                                        "argument": {
+                                                          "lambda": {
+                                                            "parameter": "m",
+                                                            "domain": {"variable": "hydra.core.packaging.Module"},
+                                                            "body": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.singleton"}, "type": {"variable": "hydra.core.packaging.Module"}}},
+                                                                "argument": {"variable": "m"}}}}}}},
+                                                    "argument": {"application": {"function": {"variable": "decodeOne"}, "argument": {"variable": "reduced"}}}}},
+                                                "cases": [
+                                                  {
+                                                    "name": "list",
+                                                    "handler": {
+                                                      "lambda": {
+                                                        "parameter": "items",
+                                                        "domain": {"list": {"variable": "hydra.core.model.Term"}},
+                                                        "body": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "typeApplication": {
+                                                                    "body": {
+                                                                      "typeApplication": {
+                                                                        "body": {
+                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.mapList"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                        "type": {"variable": "hydra.core.packaging.Module"}}},
+                                                                    "type": {"variable": "hydra.core.errors.Error"}}},
+                                                                "argument": {"variable": "decodeOne"}}},
+                                                            "argument": {"variable": "items"}}}}}}]}},
+                                            "argument": {"application": {"function": {"variable": "hydra.core.strip.deannotateTerm"}, "argument": {"variable": "reduced"}}}}}}}}}}}}}}}}},
+                "annotation": {
+                  "map": [
+                    {
+                      "key": {"variable": "description"},
+                      "value": {
+                        "literal": {
+                          "string": "Evaluate one constructed-module definition (#958): reduce the named term definition, which has type Module or list Module, and decode the result"}}}]}}}}}}},
+    {
+      "term": {
+        "name": "hydra.build.modules.evaluateConstructedModules",
+        "signature": {
+          "typeParameters": [{"name": "t0", "constraints": []}],
+          "parameters": [
+            {"name": "arg0", "type": {"variable": "t0"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.graph.Graph"}, "isLazy": false},
+            {"name": "arg2", "type": {"list": {"variable": "hydra.core.packaging.Module"}}, "isLazy": false},
+            {"name": "arg3", "type": {"list": {"variable": "hydra.core.model.Name"}}, "isLazy": false}],
+          "result": {
+            "type": {
+              "either": {"left": {"variable": "hydra.core.errors.Error"}, "right": {"list": {"variable": "hydra.core.packaging.Module"}}}}}},
+        "body": {
+          "typeLambda": {
+            "parameter": "t0",
+            "body": {
+              "annotated": {
+                "body": {
+                  "lambda": {
+                    "parameter": "cx",
+                    "domain": {"variable": "t0"},
+                    "body": {
+                      "lambda": {
+                        "parameter": "bsGraph",
+                        "domain": {"variable": "hydra.core.graph.Graph"},
+                        "body": {
+                          "lambda": {
+                            "parameter": "universeModules",
+                            "domain": {"list": {"variable": "hydra.core.packaging.Module"}},
+                            "body": {
+                              "lambda": {
+                                "parameter": "names",
+                                "domain": {"list": {"variable": "hydra.core.model.Name"}},
+                                "body": {
+                                  "let": {
+                                    "bindings": [
+                                      {
+                                        "name": "graph",
+                                        "term": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {"application": {"function": {"variable": "hydra.core.codegen.modulesToGraph"}, "argument": {"variable": "bsGraph"}}},
+                                                "argument": {"variable": "universeModules"}}},
+                                            "argument": {"variable": "universeModules"}}},
+                                        "typeScheme": {"variables": [], "body": {"variable": "hydra.core.graph.Graph"}, "constraints": []}}],
+                                    "body": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {
+                                                "body": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {"variable": "hydra.core.lib.eithers.map"},
+                                                        "type": {"list": {"list": {"variable": "hydra.core.packaging.Module"}}}}},
+                                                    "type": {"list": {"variable": "hydra.core.packaging.Module"}}}},
+                                                "type": {"variable": "hydra.core.errors.Error"}}},
+                                            "argument": {
+                                              "lambda": {
+                                                "parameter": "modss",
+                                                "domain": {"list": {"list": {"variable": "hydra.core.packaging.Module"}}},
+                                                "body": {
+                                                  "application": {
+                                                    "function": {
+                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat"}, "type": {"variable": "hydra.core.packaging.Module"}}},
+                                                    "argument": {"variable": "modss"}}}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.eithers.mapList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                        "type": {"list": {"variable": "hydra.core.packaging.Module"}}}},
+                                                    "type": {"variable": "hydra.core.errors.Error"}}},
+                                                "argument": {
+                                                  "lambda": {
+                                                    "parameter": "n",
+                                                    "domain": {"variable": "hydra.core.model.Name"},
+                                                    "body": {
+                                                      "application": {
+                                                        "function": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {"typeApplication": {"body": {"variable": "hydra.build.modules.evaluateConstructedModule"}, "type": {"variable": "t0"}}},
+                                                                "argument": {"variable": "cx"}}},
+                                                            "argument": {"variable": "graph"}}},
+                                                        "argument": {"variable": "n"}}}}}}},
+                                            "argument": {"variable": "names"}}}}}}}}}}}}}}},
+                "annotation": {
+                  "map": [
+                    {
+                      "key": {"variable": "description"},
+                      "value": {
+                        "literal": {
+                          "string": "Evaluate the constructed-module definitions a package lists, in a graph built from the universe modules, and collect the modules they produce"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.build.modules.filterKernelModules",

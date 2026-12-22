@@ -5,7 +5,7 @@
     "comments": [],
     "seeAlso": [],
     "provisions": []},
-  "dependencies": [{"module": "hydra.core.packaging"}],
+  "dependencies": [{"module": "hydra.core.model"}, {"module": "hydra.core.packaging"}],
   "definitions": [
     {
       "type": {
@@ -989,6 +989,18 @@
                             {
                               "key": {"variable": "description"},
                               "value": {"literal": {"string": "Module-name prefixes which stay DSL-sourced even when textualSources selects them"}}}]}}}},
+                  {
+                    "name": "constructedModules",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"variable": "hydra.core.model.Name"}}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {
+                                  "string": "Term definitions of type Module (or list Module) which the build evaluates to produce this package's constructed modules, which a program builds rather than a human authors (#958). When absent, none are."}}}]}}}},
                   {
                     "name": "modules",
                     "type": {
