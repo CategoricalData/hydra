@@ -118,6 +118,8 @@ module_ = Module {
      toDefinition (map_ :: TypedTermDefinition ((Int -> String) -> (v -> String) -> M.Map Int v -> String)),
      toDefinition mapTermExpr,
      toDefinition omitNoneFieldsWhenSchemaFree,
+     toDefinition operatorExpr,
+     toDefinition operatorTable,
      toDefinition optional_,
      toDefinition pair_,
      toDefinition peelCommentForExpr,
@@ -1360,6 +1362,66 @@ omitNoneFieldsWhenSchemaFree = define "omitNoneFieldsWhenSchemaFree" $
   doc "Whether schema-free term printing leaves out record fields whose value is a bare none (#877)" $
   false
 
+operatorExpr :: TypedTermDefinition (Int -> PrintAliases -> Int -> Int -> [Term] -> Maybe Expr)
+operatorExpr = define "operatorExpr" $
+  doc "Print a saturated call of a sugared primitive (math.add/sub/mul/divide, the comparisons, logic.and/or/not) in operator form (#711), or none for anything else; levels, tightest to loosest: ! 7, * / 6, + - 5, comparisons 4, && 3, || 2 (|> is not printed: it parses to a plain application)" $
+  "budget" ~> "aliases" ~> "ctx" ~> "minOp" ~> "terms" ~>
+  Optionals.bind (Lists.head $ var "terms") ("h" ~>
+    match _Term (var "h") (Just nothing) [
+      _Term_variable>>: "n" ~>
+        Optionals.match (Maps.lookup (Core.unName $ var "n") (asTerm operatorTable))
+          (Logic.ifElse
+            (Logic.and
+              (Equality.equal (Core.unName $ var "n") (string "hydra.core.lib.logic.not"))
+              (Equality.equal (Lists.length $ var "terms") (int32 2)))
+            (Optionals.bind (Lists.head $ Lists.drop (int32 1) (var "terms")) ("x" ~>
+              just (
+                "e" <~ (Serialization.prefix @@ string "!" @@
+                  (termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precPostfix @@ var "x")) $
+                parenthesizeIfNeededExpr precApp (var "ctx") (var "e"))))
+            nothing)
+          ("info" ~>
+            "opSym" <~ Pairs.first (var "info" :: TypedTerm (String, (Int, Int))) $
+            "level" <~ Pairs.first (Pairs.second (var "info" :: TypedTerm (String, (Int, Int)))) $
+            "assoc" <~ Pairs.second (Pairs.second (var "info" :: TypedTerm (String, (Int, Int)))) $
+            Logic.ifElse (Equality.equal (Lists.length $ var "terms") (int32 3))
+              (Optionals.bind (Lists.head $ Lists.drop (int32 1) (var "terms")) ("a" ~>
+                Optionals.bind (Lists.head $ Lists.drop (int32 2) (var "terms")) ("b" ~>
+                  "leftMin" <~ Logic.ifElse (Equality.equal (var "assoc") (int32 0))
+                    (var "level") (Math.add (var "level") (int32 1)) $
+                  "rightMin" <~ Logic.ifElse (Equality.equal (var "assoc") (int32 1))
+                    (var "level") (Math.add (var "level") (int32 1)) $
+                  "e" <~ (Serialization.ifx @@ (Ast.op
+                      (Serialization.sym @@ var "opSym")
+                      (Ast.padding Ast.wsSpace Ast.wsSpace)
+                      (Ast.precedence $ var "level")
+                      Ast.associativityNone)
+                    @@ (termExprAtPrecBudget @@ var "budget" @@ var "aliases"
+                      @@ Math.add (int32 2) (Math.mul (int32 10) (var "leftMin")) @@ var "a")
+                    @@ (termExprAtPrecBudget @@ var "budget" @@ var "aliases"
+                      @@ Math.add (int32 2) (Math.mul (int32 10) (var "rightMin")) @@ var "b")) $
+                  just (Logic.ifElse
+                    (Logic.or (Ordering.lt (int32 2) (var "ctx")) (Ordering.lt (var "level") (var "minOp")))
+                    (Serialization.parens @@ var "e")
+                    (var "e")))))
+              nothing)])
+
+operatorTable :: TypedTermDefinition (M.Map String (String, (Int, Int)))
+operatorTable = define "operatorTable" $
+  doc "The sugared binary primitives: name to (symbol, (level, associativity)), with associativity 0 = left, 1 = right, 2 = none" $
+  Maps.fromList $ list [
+    pair (string "hydra.core.lib.equality.equal") (pair (string "==") (pair (int32 4) (int32 2))),
+    pair (string "hydra.core.lib.logic.and") (pair (string "&&") (pair (int32 3) (int32 1))),
+    pair (string "hydra.core.lib.logic.or") (pair (string "||") (pair (int32 2) (int32 1))),
+    pair (string "hydra.core.lib.math.add") (pair (string "+") (pair (int32 5) (int32 0))),
+    pair (string "hydra.core.lib.math.divide") (pair (string "/") (pair (int32 6) (int32 0))),
+    pair (string "hydra.core.lib.math.mul") (pair (string "*") (pair (int32 6) (int32 0))),
+    pair (string "hydra.core.lib.math.sub") (pair (string "-") (pair (int32 5) (int32 0))),
+    pair (string "hydra.core.lib.ordering.gt") (pair (string ">") (pair (int32 4) (int32 2))),
+    pair (string "hydra.core.lib.ordering.gte") (pair (string ">=") (pair (int32 4) (int32 2))),
+    pair (string "hydra.core.lib.ordering.lt") (pair (string "<") (pair (int32 4) (int32 2))),
+    pair (string "hydra.core.lib.ordering.lte") (pair (string "<=") (pair (int32 4) (int32 2)))]
+
 optional_ :: TypedTermDefinition ((a -> String) -> Maybe a -> String)
 optional_ = define "optional" $
   doc "Print an optional value using a given function to print the element" $
@@ -1506,8 +1568,10 @@ termExprAtPrec = define "termExprAtPrec" $
 -- 'sugarFieldsExprAliased'/'caseStatementExprAliased' (field/branch lists).
 termExprAtPrecBudget :: TypedTermDefinition (Int -> PrintAliases -> Int -> Term -> Expr)
 termExprAtPrecBudget = define "termExprAtPrecBudget" $
-  doc "Print a term as a line-layout expression at a given minimum context precedence and available-width budget, adding minimal parentheses" $
-  "budget" ~> "aliases" ~> "ctx" ~> "t" ~>
+  doc "Print a term as a line-layout expression at a given context and available-width budget, adding minimal parentheses; the context is base + 10 * minOp, where minOp is the tightest operator level that must be parenthesized (0 = none, see operatorExpr)" $
+  "budget" ~> "aliases" ~> "ctxEnc" ~> "t" ~>
+  "ctx" <~ Optionals.withDefault (int32 0) (Math.mod (var "ctxEnc") (int32 10)) $
+  "minOp" <~ Optionals.withDefault (int32 0) (Math.div (var "ctxEnc") (int32 10)) $
   "gatherTerms" <~ ("prev" ~> "app" ~>
     "lhs" <~ Core.applicationFunction (var "app") $
     "rhs" <~ Core.applicationArgument (var "app") $
@@ -1548,7 +1612,7 @@ termExprAtPrecBudget = define "termExprAtPrecBudget" $
           -- called at: from the caller's viewpoint, "annotated term with a comment peeled off"
           -- prints exactly as the body would have on its own (plus the leading comment line), so
           -- it must still be parenthesized wherever the body alone would have needed it.
-          "bodyExpr" <~ termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ var "ctx" @@ var "remainingBody" $
+          "bodyExpr" <~ termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ var "ctxEnc" @@ var "remainingBody" $
           -- A plain break (no extra indent): the comment line and the body line end up at
           -- WHATEVER indent level the surrounding context (e.g. termDefinition's own block-form
           -- wrapper) already applies to this whole construct -- adding another indent level HERE
@@ -1571,6 +1635,7 @@ termExprAtPrecBudget = define "termExprAtPrecBudget" $
     -- reads worse than a few extra columns on an otherwise-short line.
     _Term_application>>: "app" ~>
       "terms" <~ var "gatherTerms" @@ (list ([] :: [TypedTerm Term])) @@ var "app" $
+      Optionals.match (operatorExpr @@ var "budget" @@ var "aliases" @@ var "ctx" @@ var "minOp" @@ var "terms") (
       "printArg" <~ ("e" ~> termExprAtPrecBudget @@ var "budget" @@ var "aliases" @@ int32 precPostfix @@ var "e") $
       -- #857 R3: 'cases(T){...} x' prints as 'case T x {...}', followed by any further arguments.
       "caseHead" <~ Optionals.match (Lists.head $ var "terms") nothing ("h" ~>
@@ -1592,7 +1657,7 @@ termExprAtPrecBudget = define "termExprAtPrecBudget" $
                   (Serialization.sym @@ string "")
                   (Ast.padding Ast.wsNone (Ast.wsBreakAndIndent $ asTerm Serialization.doubleSpace))
                   (Ast.precedence $ int32 0)
-                  Ast.associativityNone) @@ var "headExpr" @@ (Serialization.newlineSep @@ var "argExprs"))),
+                  Ast.associativityNone) @@ var "headExpr" @@ (Serialization.newlineSep @@ var "argExprs")))) ("e" ~> var "e"),
     _Term_cases>>: "cs" ~> caseStatementExprAliased @@ var "budget" @@ var "aliases" @@ var "cs",
     -- #857 R5: 'left x', 'right x' and 'given x' are keyword applications, with the argument at postfix precedence.
     _Term_either>>: "e" ~> Eithers.either

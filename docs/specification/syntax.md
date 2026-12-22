@@ -100,10 +100,11 @@ except for the bare `typeScheme` header described under the quantifier.
   body as `forall a. …`.
 
 The **term-level infix/prefix operator sugar**
-(§3; arithmetic, comparison, boolean, pipeline — a parse-only abbreviation over
+(§3; arithmetic, comparison, boolean, pipeline — an abbreviation over
 `hydra.core.lib.*` primitive applications) uses conventional ASCII tokens, since those operators
 have no established Unicode spelling and an ASCII-free arithmetic/logic notation would be hostile to
-authors. (`!` additionally admits the Unicode synonym `¬`.) The printer never emits operator sugar.
+authors. (`!` additionally admits the Unicode synonym `¬`.) The printer emits the arithmetic, comparison and boolean
+operators, but never the pipeline `|>` (it parses to a plain application, so a printed application cannot be told from a pipeline).
 
 | Token | Role |
 |---|---|
@@ -282,8 +283,11 @@ Precedence, tightest to loosest:
    `f >> g >> h` is `compose h (compose g f)`. It binds tighter than `|>`, so `x |> f >> g` is `x |> (f >> g)`
    (as in Elm and F#), and looser than `||`.
    The parser accepts these and desugars immediately to the
-   `hydra.core.lib.*` primitive applications below; the printer emits the prefix form (parse-only,
-   per §1's carve-out). Concat `++` is NOT yet included — it maps to two primitives
+   `hydra.core.lib.*` primitive applications below. The printer emits the operator form for exactly the saturated
+   calls of `math.add`/`sub`/`mul`/`divide`, `equality.equal`, `ordering.lt`/`lte`/`gt`/`gte` and
+   `logic.and`/`or`/`not` (parenthesizing by the precedence above: left-associative operands, right-associative `&&`/`||`,
+   comparison operands one level tighter), and the prefix form for any partial or over-applied call; `|>` is never printed
+   (it desugars to a plain application). Concat `++` is NOT yet included — it maps to two primitives
    (`strings.concat2`/`lists.concat2`) and needs type-directed resolution; tracked as a follow-up.
 4. `→`: right-associative
 5. binder bodies (`λ`, `Λ`, `let`, `forall`, `∀`): extend maximally to the right
@@ -426,8 +430,8 @@ pattern       ::= '(' name ',' name ')'              -- pair destructuring
                                                      -- which double as the bound variable names
 
 -- Infix/prefix operator sugar (SUGAR, #811, parse-only): the parser desugars each operator
--- immediately to the primitive-application form shown, and the printer emits only that prefix
--- form (§1 round-trip carve-out: see the Notes below). Precedence/associativity are in this
+-- immediately to the primitive-application form shown, and the printer re-emits the operator form for
+-- saturated calls of exactly these primitives (but never '|>', which is a plain application). Precedence/associativity are in this
 -- section's table above. Each binary operator token must be surrounded by whitespace (#857; an
 -- abutting '/' belongs to projection, and an abutting '.<' to type application). '-' as binary minus desugars to
 -- math.sub. '&&'/'||' desugar to logic.and/or, which are lazy in their second operand (#802) — the
@@ -669,8 +673,9 @@ Notes:
   destructuring in `lambdaTerm`/`letTerm` (Wave 3) have LANDED, alongside the monadic `do`-block
   (Wave 1). All are **parse-only**: the parser desugars each immediately to the existing
   primitive-application / `let` / `λ` forms shown above, with no new `Term` AST node, and
-  the printer does not re-emit the sugared spelling — a scoped carve-out of §1's round-trip contract
-  (parallel to the `ModuleDependency` alias carve-out, §6.4): the grammar describes what the parser
+  the printer re-emits the operator spelling for saturated calls of the sugared primitives (never `|>`), but not the
+  `do`, destructuring or `case` sugars — a scoped carve-out of §1's round-trip contract
+  (parallel to the `ModuleDependency` alias carve-out, §6.4) for those: the grammar describes what the parser
   accepts, not a new printed canonical form.
   Still DEFERRED to #811 follow-ups (intentionally omitted from this grammar): the concat operator
   (`++`, which maps to `strings.concat2` OR `lists.concat2` and needs a monoid-like typeclass to
