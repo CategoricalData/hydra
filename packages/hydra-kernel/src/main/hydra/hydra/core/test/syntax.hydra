@@ -42,6 +42,7 @@ term allTests =
       moduleAliasGroup,
       multiLineDocCommentGroup,
       nominalSugarGroup,
+      operatorPrintGroup,
       operatorSugarGroup,
       optionalFieldOmissionGroup,
       parameterAnnotationGroup,
@@ -3687,6 +3688,652 @@ term nominalSugarGroup =
                             variable = Name{"f"}},
                           argument = Term{
                             variable = Name{"y"}}}}}}}},
+        tags = [],
+        provisions = []}]}
+
+## Printing of operator sugar (#711): saturated calls of the sugared primitives print infix with minimal parentheses; everything else stays prefix
+term operatorPrintGroup =
+  TestGroup{
+    name = "operator printing",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "print: add prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a + b"),
+            expected = λ_. "a + b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: sub prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a - b"),
+            expected = λ_. "a - b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: mul prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a * b"),
+            expected = λ_. "a * b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: divide prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a / b"),
+            expected = λ_. "a / b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: equal prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a == b"),
+            expected = λ_. "a == b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: lt prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a < b"),
+            expected = λ_. "a < b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: lte prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a <= b"),
+            expected = λ_. "a <= b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: gt prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a > b"),
+            expected = λ_. "a > b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: gte prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a >= b"),
+            expected = λ_. "a >= b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: and prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a && b"),
+            expected = λ_. "a && b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: or prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a || b"),
+            expected = λ_. "a || b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: not prints prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "!a"),
+            expected = λ_. "!a"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: sub of a negative literal",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a - -1:int32"),
+            expected = λ_. "a - -1:int32"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: sub from a negative literal",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "-1:int32 - a"),
+            expected = λ_. "-1:int32 - a"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: left-associative sub: no parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a - b - c"),
+            expected = λ_. "a - b - c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: right-nested sub keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a - (b - c)"),
+            expected = λ_. "a - (b - c)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: mul binds tighter than add",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a + b * c"),
+            expected = λ_. "a + b * c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: add under mul keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(a + b) * c"),
+            expected = λ_. "(a + b) * c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: comparison of arithmetic",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a + b < c * d"),
+            expected = λ_. "a + b < c * d"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: comparison operand of a comparison keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(a < b) == c"),
+            expected = λ_. "(a < b) == c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: not over a comparison keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "!(a < b)"),
+            expected = λ_. "!(a < b)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: not over an application keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "!(f x)"),
+            expected = λ_. "!(f x)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: and binds tighter than or (left)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a && b || c"),
+            expected = λ_. "a && b || c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: and binds tighter than or (right)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a || b && c"),
+            expected = λ_. "a || b && c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: or under and keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(a || b) && c"),
+            expected = λ_. "(a || b) && c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: and is right-associative: no parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a && b && c"),
+            expected = λ_. "a && b && c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: left-nested and keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(a && b) && c"),
+            expected = λ_. "(a && b) && c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: or is right-associative: no parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a || b || c"),
+            expected = λ_. "a || b || c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: left-nested or keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(a || b) || c"),
+            expected = λ_. "(a || b) || c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: applications as operands",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "f x + g y"),
+            expected = λ_. "f x + g y"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: operator as an argument keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "f (a + b)"),
+            expected = λ_. "f (a + b)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: an operator applied to an extra argument stays prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(a + b) c"),
+            expected = λ_. "hydra.core.lib.math.add a b c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: operator in a list",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "[a + b, c]"),
+            expected = λ_. "[a + b, c]"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: partially applied add stays prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "hydra.core.lib.math.add a"),
+            expected = λ_. "hydra.core.lib.math.add a"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: over-applied add stays prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "hydra.core.lib.math.add a b c"),
+            expected = λ_. "hydra.core.lib.math.add a b c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: unapplied lt stays prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "hydra.core.lib.ordering.lt"),
+            expected = λ_. "hydra.core.lib.ordering.lt"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: over-applied not stays prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "hydra.core.lib.logic.not a b"),
+            expected = λ_. "hydra.core.lib.logic.not a b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: partially applied and stays prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "hydra.core.lib.logic.and a"),
+            expected = λ_. "hydra.core.lib.logic.and a"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: add",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a + b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a + b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: sub",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a - b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a - b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: mul",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a * b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a * b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: divide",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a / b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a / b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: equal",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a == b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a == b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: lt",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a < b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a < b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: lte",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a <= b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a <= b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: gt",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a > b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a > b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: gte",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a >= b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a >= b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: and",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a && b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a && b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: or",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a || b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a || b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: not",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "!a"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "!a")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: a nested mixed expression",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "!(a + b < c * d) && (e || f) && g - -1:int32 >= h / i"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "!(a + b < c * d) && (e || f) && g - -1:int32 >= h / i")}},
         tags = [],
         provisions = []}]}
 

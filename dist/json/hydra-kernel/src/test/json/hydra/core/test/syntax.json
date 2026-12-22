@@ -21761,7 +21761,7 @@
                           "record": {
                             "typeName": "hydra.core.testing.TestCaseWithMetadata",
                             "fields": [
-                              {"name": "name", "term": {"literal": {"string": "print: operator as a function keeps parens"}}},
+                              {"name": "name", "term": {"literal": {"string": "print: an operator applied to an extra argument stays prefix"}}},
                               {
                                 "name": "case",
                                 "term": {
@@ -21802,7 +21802,7 @@
                                                         "application": {"function": {"variable": "hydra.core.parse.core.parseTerm"}, "argument": {"literal": {"string": "(a + b) c"}}}}}}}}},
                                             {
                                               "name": "expected",
-                                              "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "(a + b) c"}}}}}]}}}}}},
+                                              "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "hydra.core.lib.math.add a b c"}}}}}]}}}}}},
                               {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                               {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                               {

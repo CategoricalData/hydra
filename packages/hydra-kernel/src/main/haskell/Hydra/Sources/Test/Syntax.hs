@@ -63,6 +63,7 @@ module_ = Module {
       Phantoms.toDefinition moduleAliasGroup,
       Phantoms.toDefinition multiLineDocCommentGroup,
       Phantoms.toDefinition nominalSugarGroup,
+      Phantoms.toDefinition operatorPrintGroup,
       Phantoms.toDefinition operatorSugarGroup,
       Phantoms.toDefinition optionalFieldOmissionGroup,
       Phantoms.toDefinition parameterAnnotationGroup,
@@ -89,7 +90,7 @@ allTests = define "allTests" $
                  lazyParameterRoundtripGroup,
                  mapSetLiteralGroup, missingImportAliasGroup, moduleAliasGroup, multiLineDocCommentGroup,
                  nominalSugarGroup,
-                 operatorSugarGroup, optionalFieldOmissionGroup, parameterAnnotationGroup, parseModulesGroup,
+                 operatorPrintGroup, operatorSugarGroup, optionalFieldOmissionGroup, parameterAnnotationGroup, parseModulesGroup,
                  primitiveProvisionGroup, primitiveSignatureSyntaxGroup, sourceSpanGroup, sourcePositionGroup,
                  syntaxRevisionGroup, termDocCommentGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
 
@@ -1728,6 +1729,138 @@ doSugarGroup = define "doSugarGroup" $
       "do effect { eff, r }" doEffectSeqExpected,
     termParseTest "do list: single result clause (no bind)"
       "do list { r }" doListSingleExpected])
+
+-- | Print a parsed term and compare with the expected text (#711 operator printing).
+termPrintStringTest :: String -> String -> String -> TypedTerm TestCaseWithMetadata
+termPrintStringTest testName input expectedStr = universalCase testName actual (Phantoms.string expectedStr)
+  where
+    actual = Eithers.either
+      (Phantoms.lambda "e" $ Phantoms.var "e")
+      (Phantoms.lambda "t2" $ PrintCore.term @@ Phantoms.var "t2")
+      (ParseCore.parseTerm @@ Phantoms.string input)
+
+-- | Print, re-parse and print again: the second print must equal the first (#711 operator printing).
+termPrintFixpointTest :: String -> String -> TypedTerm TestCaseWithMetadata
+termPrintFixpointTest testName input = universalCase testName actual expected
+  where
+    actual = Eithers.either
+      (Phantoms.lambda "e" $ Phantoms.var "e")
+      (Phantoms.lambda "t2" $ Eithers.either
+        (Phantoms.lambda "e2" $ Phantoms.var "e2")
+        (Phantoms.lambda "t3" $ PrintCore.term @@ Phantoms.var "t3")
+        (ParseCore.parseTerm @@ (PrintCore.term @@ Phantoms.var "t2")))
+      (ParseCore.parseTerm @@ Phantoms.string input)
+    expected = Eithers.either
+      (Phantoms.lambda "e" $ Phantoms.var "e")
+      (Phantoms.lambda "t2" $ PrintCore.term @@ Phantoms.var "t2")
+      (ParseCore.parseTerm @@ Phantoms.string input)
+
+operatorPrintGroup :: TypedTermDefinition TestGroup
+operatorPrintGroup = define "operatorPrintGroup" $
+  doc "Printing of operator sugar (#711): saturated calls of the sugared primitives print infix with minimal parentheses; everything else stays prefix" $
+  Testing.testGroup (string "operator printing") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    termPrintStringTest "print: add prints infix"
+      "a + b" "a + b",
+    termPrintStringTest "print: sub prints infix"
+      "a - b" "a - b",
+    termPrintStringTest "print: mul prints infix"
+      "a * b" "a * b",
+    termPrintStringTest "print: divide prints infix"
+      "a / b" "a / b",
+    termPrintStringTest "print: equal prints infix"
+      "a == b" "a == b",
+    termPrintStringTest "print: lt prints infix"
+      "a < b" "a < b",
+    termPrintStringTest "print: lte prints infix"
+      "a <= b" "a <= b",
+    termPrintStringTest "print: gt prints infix"
+      "a > b" "a > b",
+    termPrintStringTest "print: gte prints infix"
+      "a >= b" "a >= b",
+    termPrintStringTest "print: and prints infix"
+      "a && b" "a && b",
+    termPrintStringTest "print: or prints infix"
+      "a || b" "a || b",
+    termPrintStringTest "print: not prints prefix"
+      "!a" "!a",
+    termPrintStringTest "print: sub of a negative literal"
+      "a - -1:int32" "a - -1:int32",
+    termPrintStringTest "print: sub from a negative literal"
+      "-1:int32 - a" "-1:int32 - a",
+    termPrintStringTest "print: left-associative sub: no parens"
+      "a - b - c" "a - b - c",
+    termPrintStringTest "print: right-nested sub keeps parens"
+      "a - (b - c)" "a - (b - c)",
+    termPrintStringTest "print: mul binds tighter than add"
+      "a + b * c" "a + b * c",
+    termPrintStringTest "print: add under mul keeps parens"
+      "(a + b) * c" "(a + b) * c",
+    termPrintStringTest "print: comparison of arithmetic"
+      "a + b < c * d" "a + b < c * d",
+    termPrintStringTest "print: comparison operand of a comparison keeps parens"
+      "(a < b) == c" "(a < b) == c",
+    termPrintStringTest "print: not over a comparison keeps parens"
+      "!(a < b)" "!(a < b)",
+    termPrintStringTest "print: not over an application keeps parens"
+      "!(f x)" "!(f x)",
+    termPrintStringTest "print: and binds tighter than or (left)"
+      "a && b || c" "a && b || c",
+    termPrintStringTest "print: and binds tighter than or (right)"
+      "a || b && c" "a || b && c",
+    termPrintStringTest "print: or under and keeps parens"
+      "(a || b) && c" "(a || b) && c",
+    termPrintStringTest "print: and is right-associative: no parens"
+      "a && b && c" "a && b && c",
+    termPrintStringTest "print: left-nested and keeps parens"
+      "(a && b) && c" "(a && b) && c",
+    termPrintStringTest "print: or is right-associative: no parens"
+      "a || b || c" "a || b || c",
+    termPrintStringTest "print: left-nested or keeps parens"
+      "(a || b) || c" "(a || b) || c",
+    termPrintStringTest "print: applications as operands"
+      "f x + g y" "f x + g y",
+    termPrintStringTest "print: operator as an argument keeps parens"
+      "f (a + b)" "f (a + b)",
+    termPrintStringTest "print: an operator applied to an extra argument stays prefix"
+      "(a + b) c" "hydra.core.lib.math.add a b c",
+    termPrintStringTest "print: operator in a list"
+      "[a + b, c]" "[a + b, c]",
+    termPrintStringTest "print: partially applied add stays prefix"
+      "hydra.core.lib.math.add a" "hydra.core.lib.math.add a",
+    termPrintStringTest "print: over-applied add stays prefix"
+      "hydra.core.lib.math.add a b c" "hydra.core.lib.math.add a b c",
+    termPrintStringTest "print: unapplied lt stays prefix"
+      "hydra.core.lib.ordering.lt" "hydra.core.lib.ordering.lt",
+    termPrintStringTest "print: over-applied not stays prefix"
+      "hydra.core.lib.logic.not a b" "hydra.core.lib.logic.not a b",
+    termPrintStringTest "print: partially applied and stays prefix"
+      "hydra.core.lib.logic.and a" "hydra.core.lib.logic.and a",
+    termPrintFixpointTest "print-parse-print: add"
+      "a + b",
+    termPrintFixpointTest "print-parse-print: sub"
+      "a - b",
+    termPrintFixpointTest "print-parse-print: mul"
+      "a * b",
+    termPrintFixpointTest "print-parse-print: divide"
+      "a / b",
+    termPrintFixpointTest "print-parse-print: equal"
+      "a == b",
+    termPrintFixpointTest "print-parse-print: lt"
+      "a < b",
+    termPrintFixpointTest "print-parse-print: lte"
+      "a <= b",
+    termPrintFixpointTest "print-parse-print: gt"
+      "a > b",
+    termPrintFixpointTest "print-parse-print: gte"
+      "a >= b",
+    termPrintFixpointTest "print-parse-print: and"
+      "a && b",
+    termPrintFixpointTest "print-parse-print: or"
+      "a || b",
+    termPrintFixpointTest "print-parse-print: not"
+      "!a",
+    termPrintFixpointTest "print-parse-print: a nested mixed expression"
+      "!(a + b < c * d) && (e || f) && g - -1:int32 >= h / i"])
 
 -- #811 Wave 2 operator-sugar fixtures ------------------------------------------------------------
 -- All parse-only: each test asserts parse(sugar) desugars to the explicit primitive-application
