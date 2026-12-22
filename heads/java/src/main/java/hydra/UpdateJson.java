@@ -212,9 +212,8 @@ public class UpdateJson {
         typedAll.addAll(inferredTests);
         written.addAll(writeModules(testOut, typedAll, inferredTests));
         if (pkg.equals("hydra-build")) {
-            // update-json-main lists hydraBuildTestModules in its main universe, so the Haskell pipeline also writes
-            // these modules under main/json (identical bytes; readers use test/json).
-            written.addAll(writeModules(mainOut, typedAll, inferredTests));
+            // Test modules go under test/json only: the Haskell pipeline's orphan prune (#405) removes any main/json
+            // copy, because the manifest lists them as testModules.
             written.addAll(writeBuildDataFiles(mainOut, sourceUniverse));
         }
 
