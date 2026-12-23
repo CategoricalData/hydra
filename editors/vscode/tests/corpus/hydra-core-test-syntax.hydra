@@ -4164,6 +4164,121 @@ term operatorSugarGroup =
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
+        name = "compose: f >> g -> functions.compose g f",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "f >> g"),
+            expected = λ_. model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.functions.compose"}},
+                          argument = Term{
+                            variable = Name{"g"}}}},
+                      argument = Term{
+                        variable = Name{"f"}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "compose chain: f >> g >> h -> compose h (compose g f)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "f >> g >> h"),
+            expected = λ_. model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.functions.compose"}},
+                          argument = Term{
+                            variable = Name{"h"}}}},
+                      argument = Term{
+                        application = Application{
+                          function = Term{
+                            application = Application{
+                              function = Term{
+                                variable = Name{"hydra.core.lib.functions.compose"}},
+                              argument = Term{
+                                variable = Name{"g"}}}},
+                          argument = Term{
+                            variable = Name{"f"}}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "compose binds tighter than pipeline: x |> f >> g -> compose g f x",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "x |> f >> g"),
+            expected = λ_. model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            application = Application{
+                              function = Term{
+                                variable = Name{"hydra.core.lib.functions.compose"}},
+                              argument = Term{
+                                variable = Name{"g"}}}},
+                          argument = Term{
+                            variable = Name{"f"}}}},
+                      argument = Term{
+                        variable = Name{"x"}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "compose looser than or: a || b >> c",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a || b >> c"),
+            expected = λ_. model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        application = Application{
+                          function = Term{
+                            variable = Name{"hydra.core.lib.functions.compose"}},
+                          argument = Term{
+                            variable = Name{"c"}}}},
+                      argument = Term{
+                        application = Application{
+                          function = Term{
+                            application = Application{
+                              function = Term{
+                                variable = Name{"hydra.core.lib.logic.or"}},
+                              argument = Term{
+                                variable = Name{"a"}}}},
+                          argument = Term{
+                            variable = Name{"b"}}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "unspaced compose: f>>g is not composition (#857)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. "no parse")
+                  (λt2. model.term t2)
+                  (parseTerm "f>>g"),
+            expected = λ_. "no parse"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
         name = "unspaced div: a/b is not division (#857)",
         case = TestCase{
           universal = UniversalTestCase{
@@ -5419,6 +5534,476 @@ term parseModulesGroup =
                     [Module{name = ModuleName{"test.dep"}, dependencies = [], definitions = []}]
                     [("a.hydra", "module test.dep\n\nterm x = 1\n")]),
             expected = λ_. "a.hydra: duplicate module name across inputs (or clashing with a dependency module): test.dep"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parseModules desugars a projection chain through an imported type (#949)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        (lists.drop 1:int32 mods)))
+                  (parseModules
+                    []
+                    [
+                      (
+                        "u.hydra",
+                        "module test.u\n\ntype Person = record{info: Info, tags: list string, maybe: optional Info}\n\ntype Info = record{email: string, owner: Owner}\n\ntype Owner = record{name: string}\n"),
+                      ("v.hydra", "module test.v\n\nimport test.u as u\n\nterm mk = λp. u.Person/info/email p\n")]),
+            expected = λ_. strings.concat
+                  [
+                    ModuleName/
+                      (Module/name
+                        Module{
+                          name = ModuleName{"test.v"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"test.v.mk"},
+                                body = Term{
+                                  lambda = Lambda{
+                                    parameter = Name{"p"},
+                                    body = Term{
+                                      application = Application{
+                                        function = Term{
+                                          project = Projection{
+                                            typeName = Name{"test.u.Info"},
+                                            fieldName = Name{"email"}}},
+                                        argument = Term{
+                                          application = Application{
+                                            function = Term{
+                                              project = Projection{
+                                                typeName = Name{"test.u.Person"},
+                                                fieldName = Name{"info"}}},
+                                            argument = Term{
+                                              variable = Name{"p"}}}}}}}}}}]}),
+                    "\n",
+                    strings.join
+                      "\n"
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                            term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                            primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                        (Module/definitions
+                          Module{
+                            name = ModuleName{"test.v"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"test.v.mk"},
+                                  body = Term{
+                                    lambda = Lambda{
+                                      parameter = Name{"p"},
+                                      body = Term{
+                                        application = Application{
+                                          function = Term{
+                                            project = Projection{
+                                              typeName = Name{"test.u.Info"},
+                                              fieldName = Name{"email"}}},
+                                          argument = Term{
+                                            application = Application{
+                                              function = Term{
+                                                project = Projection{
+                                                  typeName = Name{"test.u.Person"},
+                                                  fieldName = Name{"info"}}},
+                                              argument = Term{
+                                                variable = Name{"p"}}}}}}}}}}]}))]}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parseModules rejects a projection chain through a list (#949)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        (lists.drop 1:int32 mods)))
+                  (parseModules
+                    []
+                    [
+                      (
+                        "u.hydra",
+                        "module test.u\n\ntype Person = record{info: Info, tags: list string, maybe: optional Info}\n\ntype Info = record{email: string, owner: Owner}\n\ntype Owner = record{name: string}\n"),
+                      ("v.hydra", "module test.v\n\nimport test.u\n\nterm mk = λp. Person/tags/x p\n")]),
+            expected = λ_. "v.hydra: test.v.mk: projection chain step test.u.Person/tags has list type; a chain steps only through record types"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parseModules rejects a projection chain through an optional (#949)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        (lists.drop 1:int32 mods)))
+                  (parseModules
+                    []
+                    [
+                      (
+                        "u.hydra",
+                        "module test.u\n\ntype Person = record{info: Info, tags: list string, maybe: optional Info}\n\ntype Info = record{email: string, owner: Owner}\n\ntype Owner = record{name: string}\n"),
+                      ("v.hydra", "module test.v\n\nimport test.u\n\nterm mk = λp. Person/maybe/email p\n")]),
+            expected = λ_. "v.hydra: test.v.mk: projection chain step test.u.Person/maybe has optional type; a chain steps only through record types"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parseModules rejects a projection chain whose step names a missing field (#949)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        (lists.drop 1:int32 mods)))
+                  (parseModules
+                    []
+                    [
+                      (
+                        "u.hydra",
+                        "module test.u\n\ntype Person = record{info: Info, tags: list string, maybe: optional Info}\n\ntype Info = record{email: string, owner: Owner}\n\ntype Owner = record{name: string}\n"),
+                      ("v.hydra", "module test.v\n\nimport test.u\n\nterm mk = λp. Person/nope/email p\n")]),
+            expected = λ_. "v.hydra: test.v.mk: projection chain: type test.u.Person has no field nope"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parseModules desugars an applied three-step projection chain (#949)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        (lists.drop 1:int32 mods)))
+                  (parseModules
+                    []
+                    [
+                      (
+                        "u.hydra",
+                        "module test.u\n\ntype Person = record{info: Info, tags: list string, maybe: optional Info}\n\ntype Info = record{email: string, owner: Owner}\n\ntype Owner = record{name: string}\n"),
+                      ("v.hydra", "module test.v\n\nimport test.u\n\nterm mk = λp. Person/info/owner/name p\n")]),
+            expected = λ_. strings.concat
+                  [
+                    ModuleName/
+                      (Module/name
+                        Module{
+                          name = ModuleName{"test.v"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"test.v.mk"},
+                                body = Term{
+                                  lambda = Lambda{
+                                    parameter = Name{"p"},
+                                    body = Term{
+                                      application = Application{
+                                        function = Term{
+                                          project = Projection{
+                                            typeName = Name{"test.u.Owner"},
+                                            fieldName = Name{"name"}}},
+                                        argument = Term{
+                                          application = Application{
+                                            function = Term{
+                                              project = Projection{
+                                                typeName = Name{"test.u.Info"},
+                                                fieldName = Name{"owner"}}},
+                                            argument = Term{
+                                              application = Application{
+                                                function = Term{
+                                                  project = Projection{
+                                                    typeName = Name{"test.u.Person"},
+                                                    fieldName = Name{"info"}}},
+                                                argument = Term{
+                                                  variable = Name{"p"}}}}}}}}}}}}]}),
+                    "\n",
+                    strings.join
+                      "\n"
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                            term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                            primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                        (Module/definitions
+                          Module{
+                            name = ModuleName{"test.v"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"test.v.mk"},
+                                  body = Term{
+                                    lambda = Lambda{
+                                      parameter = Name{"p"},
+                                      body = Term{
+                                        application = Application{
+                                          function = Term{
+                                            project = Projection{
+                                              typeName = Name{"test.u.Owner"},
+                                              fieldName = Name{"name"}}},
+                                          argument = Term{
+                                            application = Application{
+                                              function = Term{
+                                                project = Projection{
+                                                  typeName = Name{"test.u.Info"},
+                                                  fieldName = Name{"owner"}}},
+                                              argument = Term{
+                                                application = Application{
+                                                  function = Term{
+                                                    project = Projection{
+                                                      typeName = Name{"test.u.Person"},
+                                                      fieldName = Name{"info"}}},
+                                                  argument = Term{
+                                                    variable = Name{"p"}}}}}}}}}}}}]}))]}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parseModules desugars an applied two-step projection chain (#949)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        (lists.drop 1:int32 mods)))
+                  (parseModules
+                    []
+                    [
+                      (
+                        "u.hydra",
+                        "module test.u\n\ntype Person = record{info: Info, tags: list string, maybe: optional Info}\n\ntype Info = record{email: string, owner: Owner}\n\ntype Owner = record{name: string}\n"),
+                      ("v.hydra", "module test.v\n\nimport test.u\n\nterm mk = λp. Person/info/email p\n")]),
+            expected = λ_. strings.concat
+                  [
+                    ModuleName/
+                      (Module/name
+                        Module{
+                          name = ModuleName{"test.v"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"test.v.mk"},
+                                body = Term{
+                                  lambda = Lambda{
+                                    parameter = Name{"p"},
+                                    body = Term{
+                                      application = Application{
+                                        function = Term{
+                                          project = Projection{
+                                            typeName = Name{"test.u.Info"},
+                                            fieldName = Name{"email"}}},
+                                        argument = Term{
+                                          application = Application{
+                                            function = Term{
+                                              project = Projection{
+                                                typeName = Name{"test.u.Person"},
+                                                fieldName = Name{"info"}}},
+                                            argument = Term{
+                                              variable = Name{"p"}}}}}}}}}}]}),
+                    "\n",
+                    strings.join
+                      "\n"
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                            term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                            primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                        (Module/definitions
+                          Module{
+                            name = ModuleName{"test.v"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"test.v.mk"},
+                                  body = Term{
+                                    lambda = Lambda{
+                                      parameter = Name{"p"},
+                                      body = Term{
+                                        application = Application{
+                                          function = Term{
+                                            project = Projection{
+                                              typeName = Name{"test.u.Info"},
+                                              fieldName = Name{"email"}}},
+                                          argument = Term{
+                                            application = Application{
+                                              function = Term{
+                                                project = Projection{
+                                                  typeName = Name{"test.u.Person"},
+                                                  fieldName = Name{"info"}}},
+                                              argument = Term{
+                                                variable = Name{"p"}}}}}}}}}}]}))]}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parseModules desugars an unapplied projection chain to functions.compose (#949)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        (lists.drop 1:int32 mods)))
+                  (parseModules
+                    []
+                    [
+                      (
+                        "u.hydra",
+                        "module test.u\n\ntype Person = record{info: Info, tags: list string, maybe: optional Info}\n\ntype Info = record{email: string, owner: Owner}\n\ntype Owner = record{name: string}\n"),
+                      ("v.hydra", "module test.v\n\nimport test.u\n\nterm mk = Person/info/email\n")]),
+            expected = λ_. strings.concat
+                  [
+                    ModuleName/
+                      (Module/name
+                        Module{
+                          name = ModuleName{"test.v"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"test.v.mk"},
+                                body = Term{
+                                  application = Application{
+                                    function = Term{
+                                      application = Application{
+                                        function = Term{
+                                          variable = Name{"hydra.core.lib.functions.compose"}},
+                                        argument = Term{
+                                          project = Projection{
+                                            typeName = Name{"test.u.Info"},
+                                            fieldName = Name{"email"}}}}},
+                                    argument = Term{
+                                      project = Projection{
+                                        typeName = Name{"test.u.Person"},
+                                        fieldName = Name{"info"}}}}}}}]}),
+                    "\n",
+                    strings.join
+                      "\n"
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                            term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                            primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                        (Module/definitions
+                          Module{
+                            name = ModuleName{"test.v"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"test.v.mk"},
+                                  body = Term{
+                                    application = Application{
+                                      function = Term{
+                                        application = Application{
+                                          function = Term{
+                                            variable = Name{"hydra.core.lib.functions.compose"}},
+                                          argument = Term{
+                                            project = Projection{
+                                              typeName = Name{"test.u.Info"},
+                                              fieldName = Name{"email"}}}}},
+                                      argument = Term{
+                                        project = Projection{
+                                          typeName = Name{"test.u.Person"},
+                                          fieldName = Name{"info"}}}}}}}]}))]}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -6758,6 +7343,37 @@ term syntaxRevisionGroup =
                   (parseTerm
                     (model.term Term{variable = Name{"Λt"}})),
             expected = λ_. model.term Term{variable = Name{"Λt"}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "#971: a backtick in a variable prints escaped",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. model.term Term{variable = Name{"a`b"}},
+            expected = λ_. "`a\\`b`"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "#971: an escaped backtick parses",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "`a\\`b`"),
+            expected = λ_. model.term Term{variable = Name{"a`b"}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "#971: a backtick, a backslash and a control character round-trip",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm
+                    (model.term Term{variable = Name{"a`b\\c\n"}})),
+            expected = λ_. model.term Term{variable = Name{"a`b\\c\n"}}}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{

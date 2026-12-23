@@ -219,6 +219,12 @@ term attachLeadingTermComment = λcmts, t. ifElse
     t
     (annotateComment (strings.join "\n" cmts) (stripSpans t))
 
+## Parse a backtick-name escape sequence: the string escapes plus an escaped backtick
+term backtickEscapedChar =
+  parsers.alt
+    (parsers.try (parsers.bind (parsers.char 92:int32) (λ_. parsers.map (λ_. 96:int32) (parsers.char 96:int32))))
+    escapedChar
+
 ## Parse a backtick-escaped name, applying the string-escape rules to its content
 term backtickedName =
   lexeme
@@ -227,7 +233,7 @@ term backtickedName =
       (λ_. parsers.bind
           (parsers.many
             (parsers.alt
-              (parsers.try escapedChar)
+              (parsers.try backtickEscapedChar)
               (parsers.satisfy (λc. and (not (equal c 96:int32)) (not (equal c 92:int32))))))
           (λcs. parsers.bind (parsers.char 96:int32) (λ_. parsers.pure (strings.fromList cs)))))
 
@@ -385,15 +391,30 @@ term bracketEliminate =
                         (parsers.map (λcs. strings.fromList cs) (parsers.some (parsers.satisfy bareNameSegmentChar)))
                         (parsers.char 46:int32))))
                   (λfname. parsers.bind
-                      (parsers.optional (parsers.char 47:int32))
-                      (λmore. match
-                          more
+                      (parsers.many
+                        (parsers.try
                           (parsers.bind
-                            parsers.markTokenEnd
-                            (λ_. parsers.bind
-                                whitespace
-                                (λ_. parsers.pure Term{project = Projection{typeName = tname, fieldName = fname}})))
-                          (λ_. parsers.fail "chained projection paths (Name/f1/f2) are not supported yet (#857 R13)"))))
+                            (parsers.char 47:int32)
+                            (λ_. parsers.map
+                                (λs. wrap(Name){s})
+                                (parsers.map
+                                  (λsegs. strings.join "." segs)
+                                  (parsers.sepBy1
+                                    (parsers.map (λcs. strings.fromList cs) (parsers.some (parsers.satisfy bareNameSegmentChar)))
+                                    (parsers.char 46:int32)))))))
+                      (λmore. parsers.bind
+                          parsers.markTokenEnd
+                          (λ_. parsers.bind
+                              whitespace
+                              (λ_. parsers.pure
+                                  Term{
+                                    project = Projection{
+                                      typeName = tname,
+                                      fieldName = Name{strings.join
+                                        "/"
+                                        (lists.map
+                                          (λn. Name/ n)
+                                          (lists.cons fname more))}}})))))
                 (parsers.bind
                   parsers.markTokenEnd
                   (λ_. parsers.bind whitespace (λ_. parsers.pure Term{unwrap = tname})))))
@@ -653,6 +674,55 @@ term comparisonLevel =
                                   (λ_. parsers.pure s)))))
                       (λ_. parsers.pure "hydra.core.lib.ordering.gt")])
                 (λprim. parsers.map (λb. (prim, b)) additiveLevel)))))
+
+## Parse '>>' (left-assoc): 'f >> g' = 'functions.compose g f' (forward composition)
+term composeLevel =
+  parsers.lazy
+    (λ_. parsers.bind
+        orLevel
+        (λt0. parsers.map
+            (λrest. lists.foldl
+                (λf, g. (λprim, a, b.
+                    let f1 := annotateApplicationSpan
+                        Term{variable = wrap(Name){prim}}
+                        a
+                        Term{
+                          application = Application{
+                            function = Term{
+                              variable = wrap(Name){prim}},
+                            argument = a}}
+                    in annotateApplicationSpan
+                      f1
+                      b
+                      Term{application = Application{function = f1, argument = b}})
+                    "hydra.core.lib.functions.compose"
+                    g
+                    f)
+                t0
+                rest)
+            (parsers.many
+              (parsers.bind
+                (parsers.try
+                  (parsers.bind
+                    Parser{λinput. ifElse
+                        (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
+                        ParseResult{success = ParseSuccess{value, remainder = input}}
+                        ParseResult{
+                          failure = ParseError{
+                            message = "binary operator must be surrounded by whitespace",
+                            remainder = input}}}
+                    (λ_. parsers.bind
+                        (termKeyword ">>")
+                        (λs. parsers.bind
+                            Parser{λinput. ifElse
+                                (gt (ParseInput/offset input) (ParseInput/tokenEnd input))
+                                ParseResult{success = ParseSuccess{value, remainder = input}}
+                                ParseResult{
+                                  failure = ParseError{
+                                    message = "binary operator must be surrounded by whitespace",
+                                    remainder = input}}}
+                            (λ_. parsers.pure s)))))
+                (λ_. orLevel)))))
 
 ## Parse a type-class constraint: className typeVariable
 term constraint = parsers.bind name (λcls. parsers.map (λv. (cls, v)) name)
@@ -1452,7 +1522,7 @@ term parseTypeWithSpans = λinput. case ParseResult (parsers.runParser (parsers.
 term pipelineLevel =
   parsers.lazy
     (λ_. parsers.bind
-        orLevel
+        composeLevel
         (λt0. parsers.map
             (λrest. lists.foldl
                 (λx, f. annotateApplicationSpan f x Term{application = Application{function = f, argument = x}})
@@ -1480,7 +1550,7 @@ term pipelineLevel =
                                     message = "binary operator must be surrounded by whitespace",
                                     remainder = input}}}
                             (λ_. parsers.pure s)))))
-                (λ_. orLevel)))))
+                (λ_. composeLevel)))))
 
 ## Parse an atomic term followed by zero or more postfix '@annotation'/'⟨type⟩' suffixes, left-chaining
 term postfixTerm =
@@ -1905,7 +1975,7 @@ term rawName =
         (λ_. parsers.bind
             (parsers.many
               (parsers.alt
-                (parsers.try escapedChar)
+                (parsers.try backtickEscapedChar)
                 (parsers.satisfy (λc. and (not (equal c 96:int32)) (not (equal c 92:int32))))))
             (λcs. parsers.bind (parsers.char 96:int32) (λ_. parsers.pure (strings.fromList cs))))))
 
