@@ -402,6 +402,7 @@
 (load-test-file "generation.lisp")
 (load-test-file "names.lisp")
 (load-test-file "ordering.lisp")
+(load-test-file "query.lisp")
 (load-test-file "reduction.lisp")
 (load-test-file "rewriting.lisp")
 (load-test-file "serialization.lisp")

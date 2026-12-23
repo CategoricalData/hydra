@@ -177,7 +177,11 @@ term substs =
     (λpairsList. TermSubst{maps.fromList (lists.map (λp. (Name{pairs.first p}, pairs.second p)) pairsList)})
     answers
 
-## A graph over the given elements, with the Person and Concert schema types
+## A graph over the given elements, with the Person and Concert schema types. The schema map is built with
+## maps.fromList rather than a map literal to work around two coder bugs found by these tests (follow-ups of #867):
+## the Lisp serde's mapLiteralToExpr quotes map literals for Common Lisp and Emacs Lisp, leaving the references to
+## concertType and personType unevaluated, and the TypeScript coder emits record-valued definitions as unannotated
+## consts, which tsc --strict rejects as map values.
 term testGraph = λelements. Graph{
     boundTerms = maps.fromList elements,
     boundTypes = map{},
@@ -185,7 +189,7 @@ term testGraph = λelements. Graph{
     lambdaVariables = set{},
     metadata = map{},
     primitives = map{},
-    schemaTypes = map{Name{"Concert"} = concertType, Name{"Person"} = personType},
+    schemaTypes = maps.fromList [(Name{"Concert"}, concertType), (Name{"Person"}, personType)],
     typeVariables = set{}}
 
 ## The element added in the second test case
