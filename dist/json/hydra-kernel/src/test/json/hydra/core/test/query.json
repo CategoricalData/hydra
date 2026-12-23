@@ -1716,13 +1716,34 @@
                       {
                         "name": "schemaTypes",
                         "term": {
-                          "map": [
-                            {
-                              "key": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "Concert"}}}},
-                              "value": {"variable": "hydra.core.test.query.concertType"}},
-                            {
-                              "key": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "Person"}}}},
-                              "value": {"variable": "hydra.core.test.query.personType"}}]}},
+                          "application": {
+                            "function": {
+                              "typeApplication": {
+                                "body": {
+                                  "typeApplication": {"body": {"variable": "hydra.core.lib.maps.fromList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                "type": {"variable": "hydra.core.model.TypeScheme"}}},
+                            "argument": {
+                              "list": [
+                                {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "pair": {
+                                            "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "Concert"}}}},
+                                            "second": {"variable": "hydra.core.test.query.concertType"}}},
+                                        "type": {"variable": "hydra.core.model.Name"}}},
+                                    "type": {"variable": "hydra.core.model.TypeScheme"}}},
+                                {
+                                  "typeApplication": {
+                                    "body": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "pair": {
+                                            "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "Person"}}}},
+                                            "second": {"variable": "hydra.core.test.query.personType"}}},
+                                        "type": {"variable": "hydra.core.model.Name"}}},
+                                    "type": {"variable": "hydra.core.model.TypeScheme"}}}]}}}},
                       {
                         "name": "typeVariables",
                         "term": {"typeApplication": {"body": {"set": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}}},
@@ -1730,7 +1751,9 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "A graph over the given elements, with the Person and Concert schema types"}}}]}}}}},
+                  "value": {
+                    "literal": {
+                      "string": "A graph over the given elements, with the Person and Concert schema types. The schema map is built with\nmaps.fromList rather than a map literal to work around two coder bugs found by these tests (follow-ups of #867):\nthe Lisp serde's mapLiteralToExpr quotes map literals for Common Lisp and Emacs Lisp, leaving the references to\nconcertType and personType unevaluated, and the TypeScript coder emits record-valued definitions as unannotated\nconsts, which tsc --strict rejects as map values."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.test.query.trillian",
