@@ -262,9 +262,14 @@ main = do
           ("hydra" : _pkgroot : category : _rest) -> category == "encode" || category == "decode"
           _ -> False
       isDerived m = isNativeDslWrapper m || isDerivedEncodeDecode m
+      -- hydra-build's test modules sit in the universe so inference can resolve them, but their JSON belongs
+      -- under src/test/json, which update-json-test writes; writing them here as well leaves stray
+      -- src/main/json copies that a narrower sync prunes (#711).
+      buildTestNames = S.fromList (map Kernel.moduleName hydraBuildTestModules)
+      isBuildTest m = S.member (Kernel.moduleName m) buildTestNames
       writeUniverse
-        | includeJavaPython = filter (not . isDerived) universe
-        | otherwise         = filter (\m -> not (isNativeOwned m) && not (isDerived m)) universe
+        | includeJavaPython = filter (\m -> not (isDerived m) && not (isBuildTest m)) universe
+        | otherwise         = filter (\m -> not (isNativeOwned m) && not (isDerived m) && not (isBuildTest m)) universe
       excluded = length universe - length writeUniverse
 
   -- Undeclared cross-module dependency check (#574). Runs over the
