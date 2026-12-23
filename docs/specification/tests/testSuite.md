@@ -42,6 +42,7 @@ import hydra.core.test.lib.system as system
 import hydra.core.test.lib.text as text
 import hydra.core.test.names as names
 import hydra.core.test.ordering as ordering
+import hydra.core.test.query as query
 import hydra.core.test.reduction as reduction
 import hydra.core.test.rewriting as rewriting
 import hydra.core.test.serialization as serialization
@@ -127,6 +128,8 @@ import hydra.core.testing as testing
 ### [hydra.core.test.names](names.md)
 
 ### [hydra.core.test.ordering](ordering.md)
+
+### [hydra.core.test.query](query.md)
 
 ### [hydra.core.test.reduction](reduction.md)
 

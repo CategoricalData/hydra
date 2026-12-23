@@ -60,6 +60,7 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.lib.text](lib.text.md) | 7 | 7 |
 | [hydra.core.test.names](names.md) | 4 | 0 |
 | [hydra.core.test.ordering](ordering.md) | 41 | 0 |
+| [hydra.core.test.query](query.md) | 5 | 0 |
 | [hydra.core.test.reduction](reduction.md) | 79 | 0 |
 | [hydra.core.test.rewriting](rewriting.md) | 73 | 0 |
 | [hydra.core.test.serialization](serialization.md) | 12 | 0 |
@@ -108,6 +109,7 @@ Test modules with cases, none of which confirms a provision. These are spec gaps
 - [hydra.core.test.json.yaml](json.yaml.md)
 - [hydra.core.test.names](names.md)
 - [hydra.core.test.ordering](ordering.md)
+- [hydra.core.test.query](query.md)
 - [hydra.core.test.reduction](reduction.md)
 - [hydra.core.test.rewriting](rewriting.md)
 - [hydra.core.test.serialization](serialization.md)
