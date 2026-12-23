@@ -67,7 +67,7 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.strip](strip.md) | 14 | 0 |
 | [hydra.core.test.substitution](substitution.md) | 47 | 0 |
 | [hydra.core.test.subterms](subterms.md) | 65 | 0 |
-| [hydra.core.test.syntax](syntax.md) | 365 | 0 |
+| [hydra.core.test.syntax](syntax.md) | 380 | 0 |
 | [hydra.core.test.testSuite](testSuite.md) | 0 | 0 |
 | [hydra.core.test.unification](unification.md) | 98 | 0 |
 | [hydra.core.test.validate.all](validate.all.md) | 0 | 0 |
