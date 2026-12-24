@@ -94,6 +94,7 @@ module_ = Module {
      toDefinition nominalTypeKindMismatchError,
      toDefinition nonComparableMapKeyTypeError,
      toDefinition nonComparableSetElementTypeError,
+     toDefinition nonTotalRecursionError,
      toDefinition redundantWrapUnwrapError,
      toDefinition selfApplicationError,
      toDefinition singleVariantUnionError,
@@ -249,6 +250,7 @@ invalidTermError = define "invalidTermError" $
       _InvalidTermError_missingRecordFields>>: missingRecordFieldsError,
       _InvalidTermError_nestedTermAnnotation>>: nestedTermAnnotationError,
       _InvalidTermError_nominalTypeKindMismatch>>: nominalTypeKindMismatchError,
+      _InvalidTermError_nonTotalRecursion>>: nonTotalRecursionError,
       _InvalidTermError_redundantWrapUnwrap>>: redundantWrapUnwrapError,
       _InvalidTermError_selfApplication>>: selfApplicationError,
       _InvalidTermError_termVariableShadowing>>: termVariableShadowingError,
@@ -366,6 +368,19 @@ nonComparableSetElementTypeError = define "nonComparableSetElementTypeError" $
   "e" ~> Strings.concat $ list [
     string "set element type is not comparable (it contains a function or effect type): ",
     PrintCore.type_ @@ (project _NonComparableSetElementTypeError _NonComparableSetElementTypeError_elementType @@ var "e")]
+
+nonTotalRecursionError :: TypedTermDefinition (NonTotalRecursionError -> String)
+nonTotalRecursionError = define "nonTotalRecursionError" $
+  doc "Print a non-total recursion error as a string" $
+  "e" ~> Strings.concat $ list [
+    string "recursive definition ",
+    Core.unName $ project _NonTotalRecursionError _NonTotalRecursionError_member @@ var "e",
+    string " (in ",
+    Core.unName $ project _NonTotalRecursionError _NonTotalRecursionError_definition @@ var "e",
+    string ") is neither structural nor bounded by a decreasing fuel parameter; recursive group: ",
+    Strings.join (string ", ") $
+      Lists.map ("n" ~> Core.unName (var "n")) $
+        project _NonTotalRecursionError _NonTotalRecursionError_group @@ var "e"]
 
 redundantWrapUnwrapError :: TypedTermDefinition (RedundantWrapUnwrapError -> String)
 redundantWrapUnwrapError = define "redundantWrapUnwrapError" $

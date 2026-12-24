@@ -53,6 +53,7 @@ module_ = Module {
       nominalTypeKindMismatchError,
       nonComparableMapKeyTypeError,
       nonComparableSetElementTypeError,
+      nonTotalRecursionError,
       redundantWrapUnwrapError,
       selfApplicationError,
       singleVariantUnionError,
@@ -335,6 +336,9 @@ invalidTermError = define "InvalidTermError" $
     "nominalTypeKindMismatch">:
       doc "A nominal type reference resolving to a type of the wrong kind (e.g. a record term naming a union type)" $
       nominalTypeKindMismatchError,
+    "nonTotalRecursion">:
+      doc "A recursive group of term definitions that is neither structurally recursive nor bounded by a decreasing fuel parameter" $
+      nonTotalRecursionError,
     "redundantWrapUnwrap">:
       doc "A no-op unwrap-of-wrap round-trip (optional)" $
       redundantWrapUnwrapError,
@@ -592,6 +596,21 @@ nonComparableSetElementTypeError = define "NonComparableSetElementTypeError" $
     "elementType">:
       doc "The non-comparable element type" $
       Core.type_]
+
+-- NonTotalRecursionError
+nonTotalRecursionError :: TypeDefinition
+nonTotalRecursionError = define "NonTotalRecursionError" $
+  doc "A recursive group of term definitions (a strongly connected component of the reference graph, including let-bound recursion) in which some member has no argument position at which every recursive call is either on a strict subterm or on a guarded fuel decrement" $
+  T.record [
+    "definition">:
+      doc "The name of the enclosing term definition" $
+      Core.name,
+    "member">:
+      doc "The member of the recursive group that has no decreasing argument position" $
+      Core.name,
+    "group">:
+      doc "The names of all members of the recursive group" $
+      T.list Core.name]
 
 -- Y13. InvalidForallParameterNameError (optional)
 -- T14. RedundantWrapUnwrapError (optional)
