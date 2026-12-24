@@ -32,7 +32,7 @@ import hydra.core.typing as typing
 ## textual syntax
 
 - [annotation round-trips](syntax/annotation-round-trips.md)
-- [comment preservation](syntax/comment-preservation.md)
+- [comment discarding](syntax/comment-discarding.md)
 - [fixture corpus round-trips](syntax/fixture-corpus-round-trips.md)
 - [destructuring sugar](syntax/destructuring-sugar.md)
 - [monadic do sugar](syntax/monadic-do-sugar.md)

@@ -308,6 +308,7 @@
     "hydra.core.strip",
     "hydra.core.substitution",
     "hydra.core.subterms",
+    "hydra.core.syntax",
     "hydra.core.system",
     "hydra.core.tabular",
     "hydra.core.templates",

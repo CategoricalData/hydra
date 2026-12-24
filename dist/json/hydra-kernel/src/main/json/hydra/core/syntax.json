@@ -1,0 +1,490 @@
+{
+  "name": "hydra.core.syntax",
+  "metadata": {
+    "description": "A model of parsed .hydra text, before name resolution: modules, imports, doc blocks and comments as the author wrote them. Not to be confused with hydra.core.ast, the generic serialization AST which printers target.",
+    "comments": [],
+    "seeAlso": [],
+    "provisions": []},
+  "dependencies": [
+    {"module": "hydra.core.model"},
+    {"module": "hydra.core.packaging"},
+    {"module": "hydra.core.parsing"},
+    {"module": "hydra.core.typing"}],
+  "definitions": [
+    {
+      "type": {
+        "name": "hydra.core.syntax.Comment",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "text",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The comment text, without the leading '#' and one following space"}}}]}}}},
+                  {
+                    "name": "span",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.core.parsing.SourceSpan"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Where the comment was written, if parsed from text"}}}]}}}}]},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A '#' line comment, kept verbatim"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.syntax.Declaration",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {
+                    "name": "type",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.syntax.TypeDeclaration"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "A type declaration: 'type Name params = scheme'"}}}]}}}},
+                  {
+                    "name": "term",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.syntax.TermDeclaration"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "A term declaration: 'term name [: signature] = body'"}}}]}}}},
+                  {
+                    "name": "primitive",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.syntax.PrimitiveDeclaration"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "A primitive declaration: '[impure] [partial] primitive name signature [= body]'"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {"string": "The kind-specific part of a source definition. Names are local: the module name has not yet been applied"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.syntax.DocBlock",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "sections",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.core.syntax.DocSection"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The sections, separated in the source by a bare '##' line"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "A '##' doc-comment block in written order, uninterpreted"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.syntax.DocSection",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {
+                    "name": "prose",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"literal": "string"}},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Free prose lines, without the '## ' prefix"}}}]}}}},
+                  {
+                    "name": "keys",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"literal": "string"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {
+                                  "string": "'@key' lines (@comment, @seeAlso, @param, @return, ...) as written, one string per line, without the '## ' prefix"}}}]}}}}]},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "One section of a doc block"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.syntax.ErrorItem",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "message",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The diagnostic message"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "Text that failed to parse, skipped up to the next top-level keyword"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.syntax.ImportDecl",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "module",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.packaging.ModuleName"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The imported module"}}}]}}}},
+                  {
+                    "name": "alias",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "string"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The local alias from 'import X as a', if any (may be dotted)"}}}]}}}},
+                  {
+                    "name": "package",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.core.packaging.PackageName"}},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The 'from' package qualifier, if any"}}}]}}}}]},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "An 'import' line as written"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.syntax.Item",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {
+                    "name": "definition",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.syntax.SourceDefinition"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A definition"}}}]}}}},
+                  {
+                    "name": "comment",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.syntax.Comment"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {"string": "A free-standing comment between definitions (set off by blank lines, so attached to no definition)"}}}]}}}},
+                  {
+                    "name": "error",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.syntax.ErrorItem"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Unparseable text, kept for partial parses and editor tooling"}}}]}}}}]},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A top-level item of a module body"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.syntax.Located",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "forall": {
+                  "parameter": "a",
+                  "body": {
+                    "record": [
+                      {
+                        "name": "value",
+                        "type": {
+                          "annotated": {
+                            "body": {"variable": "a"},
+                            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The node itself"}}}]}}}},
+                      {
+                        "name": "span",
+                        "type": {
+                          "annotated": {
+                            "body": {"optional": {"variable": "hydra.core.parsing.SourceSpan"}},
+                            "annotation": {
+                              "map": [
+                                {
+                                  "key": {"variable": "description"},
+                                  "value": {"literal": {"string": "Where the node was written, if parsed from text"}}}]}}}},
+                      {
+                        "name": "comments",
+                        "type": {
+                          "annotated": {
+                            "body": {"list": {"variable": "hydra.core.syntax.Comment"}},
+                            "annotation": {
+                              "map": [
+                                {
+                                  "key": {"variable": "description"},
+                                  "value": {
+                                    "literal": {
+                                      "string": "The comments directly above the node (no blank line between), in written order. For a definition item with a doc block, the comments between the doc block and the declaration keyword; the doc block's own Located carries those above it"}}}]}}}}]}}},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "A syntax node together with where it was written and the comments attached to it"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.syntax.PrimitiveDeclaration",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The primitive's local name"}}}]}}}},
+                  {
+                    "name": "isPure",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "boolean"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Whether the primitive is pure"}}}]}}}},
+                  {
+                    "name": "isTotal",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "boolean"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Whether the primitive is total"}}}]}}}},
+                  {
+                    "name": "signature",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.typing.TermSignature"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The primitive's signature"}}}]}}}},
+                  {
+                    "name": "defaultImplementation",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.core.model.Term"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The default implementation, if any"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {"string": "A primitive declaration. The body and signature are core terms and types with names as written"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.syntax.SourceDefinition",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "doc",
+                    "type": {
+                      "annotated": {
+                        "body": {
+                          "optional": {
+                            "application": {"function": {"variable": "hydra.core.syntax.Located"}, "argument": {"variable": "hydra.core.syntax.DocBlock"}}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The definition's leading doc block"}}}]}}}},
+                  {
+                    "name": "declaration",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.syntax.Declaration"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The declaration itself"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "A definition as written. Bodies are core terms and types with names verbatim: aliases are not yet expanded and bare names not yet resolved"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.syntax.SourceModule",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "leadingComments",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.core.syntax.Comment"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Comments above the module's doc block, including the '# hydra-syntax: 2' marker"}}}]}}}},
+                  {
+                    "name": "doc",
+                    "type": {
+                      "annotated": {
+                        "body": {
+                          "optional": {
+                            "application": {"function": {"variable": "hydra.core.syntax.Located"}, "argument": {"variable": "hydra.core.syntax.DocBlock"}}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The module's doc block"}}}]}}}},
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {
+                          "application": {"function": {"variable": "hydra.core.syntax.Located"}, "argument": {"variable": "hydra.core.packaging.ModuleName"}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The module name"}}}]}}}},
+                  {
+                    "name": "imports",
+                    "type": {
+                      "annotated": {
+                        "body": {
+                          "list": {
+                            "application": {"function": {"variable": "hydra.core.syntax.Located"}, "argument": {"variable": "hydra.core.syntax.ImportDecl"}}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The imports, in written order"}}}]}}}},
+                  {
+                    "name": "items",
+                    "type": {
+                      "annotated": {
+                        "body": {
+                          "list": {
+                            "application": {"function": {"variable": "hydra.core.syntax.Located"}, "argument": {"variable": "hydra.core.syntax.Item"}}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The body items, in written order"}}}]}}}},
+                  {
+                    "name": "span",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.core.parsing.SourceSpan"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Where the module was written, if parsed from text"}}}]}}}}]},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A parsed module, as written"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.syntax.TermDeclaration",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The term's local name"}}}]}}}},
+                  {
+                    "name": "signature",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.core.typing.TermSignature"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The declared signature, if any"}}}]}}}},
+                  {
+                    "name": "body",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.Term"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The body"}}}]}}}}]},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A term declaration"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.core.syntax.TypeDeclaration",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The type's local name"}}}]}}}},
+                  {
+                    "name": "parameters",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"literal": "string"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The parameters written between the name and '='"}}}]}}}},
+                  {
+                    "name": "body",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.core.model.TypeScheme"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The type scheme"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {"string": "A type declaration. 'type Pair a b = T' keeps its parameters here, apart from any forall in the body"}}}]}}},
+          "constraints": []}}}]}
