@@ -10,7 +10,8 @@
 #            dist/json/<NAME>/ subtree is flipped/compared.
 # --flip  temporarily sets "textualSources": "all" in packages/<NAME>/package.json for the run (restored on
 #         exit); without it the package.json flag decides.
-# --dsl   the OTHER direction of the dual-edit check: temporarily removes the "textualSources" fields so Phase 1
+# --dsl   the OTHER direction of the dual-edit check: temporarily removes the "textualSources" fields (keeping only the
+#         hydraAuthored modules, which have no twin) so Phase 1
 #         regenerates from the Haskell DSL modules, and diffs that against the committed dist/json (which came from
 #         the .hydra sources). A difference means the DSL copy has drifted from its .hydra file. Code that exists
 #         only in .hydra (no DSL twin; new kernel code is .hydra-only) is NOT a difference: it is listed as
@@ -121,7 +122,14 @@ if [ "$DSL" = 1 ]; then
 import json, sys
 p = sys.argv[1]
 d = json.load(open(p))
-d.pop("textualSources", None); d.pop("textualSourcesExclude", None)
+d.pop("textualSourcesExclude", None)
+# hydraAuthored modules have no DSL twin (only an empty registration stub), so even in this run they are read from their
+# .hydra files: a twin that references one of their definitions (e.g. an aggregating test suite) must still resolve.
+authored = d.get("hydraAuthored", [])
+if authored:
+    d["textualSources"] = {"only": authored}
+else:
+    d.pop("textualSources", None)
 open(p, "w").write(json.dumps(d, indent=2) + "\n")
 PY
 fi
