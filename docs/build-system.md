@@ -466,6 +466,32 @@ A cold seed builds `dist/haskell` from the committed `dist/json`
 uses a symbol missing from it fails to compile in CI's cold jobs and the land chain's cold step, even when a warm
 worktree builds.
 
+### Totality exemptions (#908)
+
+`update-json-main` checks the totality rule (`hydra.core.validate.totality`) over every package
+before it generates anything.
+A recursive group of term definitions must be structural or bounded by a decreasing fuel parameter,
+or its definition must be listed in the package's `packages/<package>/totality-exemptions.txt`
+(one definition name per line, `#` for comments).
+The lists are transitional and ratchet-only: the build fails if a definition violates the rule and is not listed,
+and also if a listed definition that exists in the package no longer violates it.
+Delete a definition's line in the commit that fixes it.
+
+To print the current census instead of checking it, set `HYDRA_TOTALITY_REPORT=<file>`:
+
+```sh
+cd heads/haskell && HYDRA_TOTALITY_REPORT=/tmp/totality.tsv stack exec update-json-main
+```
+
+The check runs before the export, so the census file appears within minutes,
+and the run can be stopped once it is written.
+It writes one `<package><TAB><definition>` line per violating definition, without failing.
+The check uses the *previously generated* checker: after you change `hydra.core.validate.totality`,
+the census reflects the new rule only after a sync that regenerates `dist/haskell`.
+`verify-hydra-sources --dsl` sees only the Haskell DSL sources, so exemptions that name `.hydra`-only definitions
+are ignored there.
+A profile can switch the rule off with `withoutTotalityChecks` (see the wiki's Validation page).
+
 ## Package modules and generation profiles
 
 The descriptor fields (`modules`, `generation` and its families, filter patterns, the selection rule
