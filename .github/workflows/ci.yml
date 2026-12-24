@@ -175,6 +175,7 @@ jobs:
         with:
           path: |
             ~/.sbt
+            ~/.cache/sbt
             ~/.cache/coursier
           key: sbt-${{ hashFiles('packages/hydra-scala/build.sbt', 'packages/hydra-scala/project/build.properties') }}
           restore-keys: sbt-
@@ -367,6 +368,7 @@ jobs:
         with:
           path: |
             ~/.sbt
+            ~/.cache/sbt
             ~/.cache/coursier
           key: sbt-${{ hashFiles('packages/hydra-scala/build.sbt', 'packages/hydra-scala/project/build.properties') }}
           restore-keys: sbt-
@@ -1021,6 +1023,7 @@ jobs:
         with:
           path: |
             ~/.sbt
+            ~/.cache/sbt
             ~/.cache/coursier
           key: sbt-${{ hashFiles('packages/hydra-scala/build.sbt', 'packages/hydra-scala/project/build.properties') }}
           restore-keys: sbt-

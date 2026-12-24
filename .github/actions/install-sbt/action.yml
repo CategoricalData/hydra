@@ -42,3 +42,26 @@ runs:
           | sudo tee /etc/apt/sources.list.d/sbt.list
         sudo apt-get update
         sudo apt-get install -y sbt
+
+        # Prefetch the sbt launcher jar the sbt script would otherwise download on first use. That download fetches
+        # the jar and its .sha1 once with no retry, and a flaky .sha1 fetch from Maven Central fails the whole job
+        # ("failed to download launcher jar ... (shasum mismatch)"). The script skips the download when the jar exists.
+        v=$(sbt --script-version | tail -1)
+        dir="$HOME/.cache/sbt/boot/sbt-launch/$v"
+        jar="$dir/sbt-launch-$v.jar"
+        url="https://repo1.maven.org/maven2/org/scala-sbt/sbt-launch/$v/sbt-launch-$v.jar"
+        mkdir -p "$dir"
+        for attempt in 1 2 3 4 5; do
+          [ -f "$jar" ] && break
+          if curl -sSfL --retry 3 --max-time 120 "$url" -o "$jar.temp" \
+             && curl -sSfL --retry 3 --max-time 30 "$url.sha1" -o "$jar.sha1" \
+             && echo "$(head -c 40 "$jar.sha1")  $jar.temp" | sha1sum -c - >/dev/null; then
+            mv "$jar.temp" "$jar"
+            echo "Prefetched sbt launcher $v"
+          else
+            echo "sbt launcher prefetch attempt $attempt failed; retrying..."
+            rm -f "$jar.temp" "$jar.sha1"
+            sleep $((attempt * 15))
+          fi
+        done
+        test -f "$jar"
