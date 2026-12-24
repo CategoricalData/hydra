@@ -44,6 +44,7 @@ import qualified Hydra.Kernel as Kernel
 import qualified Hydra.Core.Model as Core
 import qualified Hydra.Core.Validate.Packaging as ValidatePackaging
 import qualified Hydra.Core.Validate.Model as ValidateCore
+import qualified Hydra.Core.Validate.Totality as ValidateTotality
 import qualified Hydra.Core.Print.Error.Packaging as PrintErrorPackaging
 import qualified Hydra.Core.Print.Error.Model as PrintErrorCore
 import qualified Hydra.Core.Packaging as Packaging
@@ -57,7 +58,7 @@ import qualified Data.List.Split as LS
 import qualified Data.Map as M
 import qualified Data.Set as S
 import qualified System.Directory as DD
-import System.Environment (getArgs)
+import System.Environment (getArgs, lookupEnv)
 import System.Exit (exitFailure)
 import qualified System.FilePath as FP
 import System.IO (hFlush, stdout)
@@ -353,6 +354,7 @@ main = do
   reportAndExitOnFailure "pre-inference (core)" $
     validatePackagesSemantic ValidateCore.kernelDefaultCoreProfile False
       kernelExemptTypeNames kernelExemptTermNames semanticPkgs
+  checkTotalityRule semanticPkgs
 
   putStrLn $ "Generating " ++ show (length writeUniverse) ++ " modules to JSON, routed per package..."
   when (excluded > 0) $
@@ -498,6 +500,59 @@ checkUndeclaredDependenciesOrExit mods = do
 
 -- | Report a 'ValidationFindings' result; exit failure if it is non-empty.
 -- 'label' identifies the pass (e.g. "pre-inference (packaging)") in output.
+-- | The totality rule (#908), checked per package against its transitional exemption file.
+checkTotalityRule :: [Packaging.Package] -> IO ()
+checkTotalityRule = checkRatchetRule "totality" "totality-exemptions.txt" "HYDRA_TOTALITY_REPORT" violationsOf definedIn
+  where
+    termDefsOf pkg =
+      [ td
+      | m <- Packaging.packageModules pkg
+      , Packaging.DefinitionTerm td <- Packaging.moduleDefinitions m ]
+    definedIn pkg = S.fromList [ Core.unName (Packaging.termDefinitionName td) | td <- termDefsOf pkg ]
+    violationsOf pkg = S.fromList
+      [ Core.unName d
+      | (d, _) <- ValidateTotality.checkTotality ValidateCore.kernelDefaultCoreProfile S.empty
+          [ (Packaging.termDefinitionName td, Packaging.termDefinitionBody td) | td <- termDefsOf pkg ] ]
+
+-- | A rule with ratchet-only per-package exemptions (#908, shared with #967). For each package, 'violationsOf' gives
+-- the names of the definitions that violate the rule and 'definedIn' the names of all definitions it checks;
+-- packages/<package>/<exemptionFile> lists the exempt ones (one name per line, '#' comments).
+-- A violating definition that is not listed fails the run, and so does a listed definition that is defined in the package
+-- and no longer violates. A listed name that is not defined in the package at all is not a failure: a validation run that
+-- sees only the Haskell DSL sources (verify-hydra-sources --dsl) does not see the definitions that exist only in .hydra.
+-- If the environment variable 'reportEnv' names a file, the run is in report mode instead: it writes the census
+-- (package, tab, definition) to that file and never fails.
+checkRatchetRule :: String -> FilePath -> String -> (Packaging.Package -> S.Set String) -> (Packaging.Package -> S.Set String) -> [Packaging.Package] -> IO ()
+checkRatchetRule label exemptionFile reportEnv violationsOf definedIn pkgs = do
+  report <- lookupEnv reportEnv
+  perPkg <- CM.forM pkgs $ \pkg -> do
+    let pname = Packaging.unPackageName (Packaging.packageName pkg)
+        path = "../../packages/" ++ pname ++ "/" ++ exemptionFile
+    present <- DD.doesFileExist path
+    exempt <- if present
+      then (S.fromList . filter (\l -> not (null l) && take 1 l /= "#") . map (L.dropWhileEnd (== ' ')) . lines)
+             <$> readFile path
+      else return S.empty
+    return (pname, violationsOf pkg, definedIn pkg, exempt)
+  case report of
+    Just path -> do
+      writeFile path $ unlines
+        [ pname ++ "\t" ++ d | (pname, violating, _, _) <- perPkg, d <- S.toList violating ]
+      putStrLn $ "  " ++ label ++ " census written to " ++ path
+    Nothing -> do
+      let fresh = [ (pname, d) | (pname, violating, _, exempt) <- perPkg, d <- S.toList (S.difference violating exempt) ]
+          stale = [ (pname, d) | (pname, violating, defined, exempt) <- perPkg
+                               , d <- S.toList (S.difference (S.intersection exempt defined) violating) ]
+      if null fresh && null stale
+        then putStrLn $ "  Validation (" ++ label ++ "): all definitions pass or are exempt."
+        else do
+          mapM_ (\(pname, d) -> putStrLn $ "  [" ++ label ++ "] " ++ pname ++ ": " ++ d
+                   ++ " violates the rule and is not exempt") fresh
+          mapM_ (\(pname, d) -> putStrLn $ "  [" ++ label ++ "] " ++ pname ++ ": " ++ d
+                   ++ " is exempt but no longer violates; remove it from " ++ exemptionFile) stale
+          putStrLn $ "=== FAILED: " ++ label ++ " validation ==="
+          exitFailure
+
 reportAndExitOnFailure :: String -> ValidationFindings -> IO ()
 reportAndExitOnFailure label findings = do
   hFlush stdout
