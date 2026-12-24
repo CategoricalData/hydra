@@ -8,10 +8,13 @@ Names in the cases below are printed using these imports:
 
 ```
 import hydra.core.lib.eithers as eithers
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
 import hydra.core.model as model
 import hydra.core.print.model as print.model
 import hydra.core.reduction as reduction
 import hydra.core.test.testGraph as testGraph
+import hydra.core.test.utils as utils
 import hydra.core.testing as testing
 ```
 
@@ -26,28 +29,25 @@ import hydra.core.testing as testing
 **Provisions**: `model.Name{"hydra.core.lib.lists.apply.sequentialComposition"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.apply"}},
-            argument = model.Term{
-              list = [
-                model.Term{variable = model.Name{"hydra.core.lib.strings.toUpper"}},
-                model.Term{variable = model.Name{"hydra.core.lib.strings.toLower"}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.apply"
+      [
+        model.Term{
+          list = [
+            model.Term{variable = model.Name{"hydra.core.lib.strings.toUpper"}},
+            model.Term{variable = model.Name{"hydra.core.lib.strings.toLower"}}]},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{string = "One"}},
             model.Term{literal = model.Literal{string = "Two"}},
-            model.Term{literal = model.Literal{string = "Three"}}]}}})
+            model.Term{literal = model.Literal{string = "Three"}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -66,23 +66,17 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.apply.identityCases"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.apply"}},
-            argument = model.Term{
-              list = [model.Term{variable = model.Name{"hydra.core.lib.strings.toUpper"}}]}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.apply"
+      [model.Term{list = [model.Term{variable = model.Name{"hydra.core.lib.strings.toUpper"}}]}, model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ##### single function
@@ -90,23 +84,18 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.apply.identityCases"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.apply"}},
-            argument = model.Term{
-              list = [model.Term{variable = model.Name{"hydra.core.lib.strings.toUpper"}}]}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "hello"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.apply"
+      [
+        model.Term{list = [model.Term{variable = model.Name{"hydra.core.lib.strings.toUpper"}}]},
+        model.Term{list = [model.Term{literal = model.Literal{string = "hello"}}]}]))
 expected: print.model.term model.Term{list = [model.Term{literal = model.Literal{string = "HELLO"}}]}
 ```
 
@@ -115,25 +104,21 @@ expected: print.model.term model.Term{list = [model.Term{literal = model.Literal
 **Provisions**: `model.Name{"hydra.core.lib.lists.apply.identityCases"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.apply"}},
-            argument = model.Term{
-              list = [
-                model.Term{variable = model.Name{"hydra.core.lib.strings.toUpper"}},
-                model.Term{variable = model.Name{"hydra.core.lib.strings.toLower"}}]}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "Test"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.apply"
+      [
+        model.Term{
+          list = [
+            model.Term{variable = model.Name{"hydra.core.lib.strings.toUpper"}},
+            model.Term{variable = model.Name{"hydra.core.lib.strings.toLower"}}]},
+        model.Term{list = [model.Term{literal = model.Literal{string = "Test"}}]}]))
 expected: print.model.term
   model.Term{
     list = [model.Term{literal = model.Literal{string = "TEST"}}, model.Term{literal = model.Literal{string = "test"}}]}
@@ -148,29 +133,26 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.bind.flatMapsOverElements"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.bind"}},
-            argument = model.Term{
-              list = [
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.bind"
+      [
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]},
+        model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
-            domain = none⟨Type⟩,
+            domain = none,
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -180,7 +162,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     function = model.Term{
                       variable = model.Name{"hydra.core.lib.math.negate"}},
                     argument = model.Term{
-                      variable = model.Name{"x"}}}}}}}}}})
+                      variable = model.Name{"x"}}}}}}}}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -195,25 +177,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.bind.flatMapsOverElements"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.bind"}},
-            argument = model.Term{
-              list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.bind"
+      [
+        model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]},
+        model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
-            domain = none⟨Type⟩,
+            domain = none,
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -223,7 +201,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     function = model.Term{
                       variable = model.Name{"hydra.core.lib.math.negate"}},
                     argument = model.Term{
-                      variable = model.Name{"x"}}}}}}}}}})
+                      variable = model.Name{"x"}}}}}}}}]))
 expected: print.model.term
   model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = -5:int32}}}]}
 ```
@@ -233,28 +211,25 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.bind.flatMapsOverElements"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.bind"}},
-            argument = model.Term{
-              list = [
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.bind"
+      [
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
+        model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
-            domain = none⟨Type⟩,
+            domain = none,
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -264,7 +239,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     function = model.Term{
                       variable = model.Name{"hydra.core.lib.math.negate"}},
                     argument = model.Term{
-                      variable = model.Name{"x"}}}}}}}}}})
+                      variable = model.Name{"x"}}}}}}}}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -280,25 +255,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.bind.emptyInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.bind"}},
-            argument = model.Term{
-              list = []⟨model.Term⟩}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.bind"
+      [
+        model.Term{list = []},
+        model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"x"},
-            domain = none⟨Type⟩,
+            domain = none,
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -308,8 +279,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     function = model.Term{
                       variable = model.Name{"hydra.core.lib.math.negate"}},
                     argument = model.Term{
-                      variable = model.Name{"x"}}}}}}}}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+                      variable = model.Name{"x"}}}}}}}}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ### compose
@@ -317,63 +288,55 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 #### composes two list-returning functions
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.compose"}},
-                argument = model.Term{
-                  lambda = model.Lambda{
-                    parameter = model.Name{"x"},
-                    domain = none⟨Type⟩,
-                    body = model.Term{
-                      list = [
-                        model.Term{variable = model.Name{"x"}},
-                        model.Term{
-                          application = model.Application{
-                            function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.mul"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
-                            argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 10:int32}}}}}]}}}}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"y"},
-                domain = none⟨Type⟩,
-                body = model.Term{
-                  list = [
-                    model.Term{variable = model.Name{"y"}},
-                    model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.compose"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              list = [
+                model.Term{variable = model.Name{"x"}},
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
                       application = model.Application{
                         function = model.Term{
-                          application = model.Application{
-                            function = model.Term{
-                              variable = model.Name{"hydra.core.lib.math.add"}},
-                            argument = model.Term{
-                              variable = model.Name{"y"}}}},
+                          variable = model.Name{"hydra.core.lib.math.mul"}},
                         argument = model.Term{
-                          literal = model.Literal{
-                            integer = model.IntegerValue{
-                              int32 = 1:int32}}}}}]}}}}},
-        argument = model.Term{
-          literal = model.Literal{
-            integer = model.IntegerValue{
-              int32 = 3:int32}}}}})
+                          variable = model.Name{"x"}}}},
+                    argument = model.Term{
+                      literal = model.Literal{
+                        integer = model.IntegerValue{
+                          int32 = 10:int32}}}}}]}}},
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"y"},
+            domain = none,
+            body = model.Term{
+              list = [
+                model.Term{variable = model.Name{"y"}},
+                model.Term{
+                  application = model.Application{
+                    function = model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          variable = model.Name{"hydra.core.lib.math.add"}},
+                        argument = model.Term{
+                          variable = model.Name{"y"}}}},
+                    argument = model.Term{
+                      literal = model.Literal{
+                        integer = model.IntegerValue{
+                          int32 = 1:int32}}}}}]}}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -386,38 +349,24 @@ expected: print.model.term
 #### first arrow returns an empty list
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.compose"}},
-                argument = model.Term{
-                  lambda = model.Lambda{
-                    parameter = model.Name{"_"},
-                    domain = none⟨Type⟩,
-                    body = model.Term{
-                      list = []⟨model.Term⟩}}}}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"y"},
-                domain = none⟨Type⟩,
-                body = model.Term{
-                  list = [model.Term{variable = model.Name{"y"}}]}}}}},
-        argument = model.Term{
-          literal = model.Literal{
-            integer = model.IntegerValue{
-              int32 = 0:int32}}}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.compose"
+      [
+        model.Term{lambda = model.Lambda{parameter = model.Name{"_"}, domain = none, body = model.Term{list = []}}},
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"y"},
+            domain = none,
+            body = model.Term{list = [model.Term{variable = model.Name{"y"}}]}}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ### concat
@@ -429,17 +378,17 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.concat.flattensPreservingOrder"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.concat"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.concat"
+      [
+        model.Term{
           list = [
             model.Term{
               list = [
@@ -454,7 +403,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               list = [
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}},
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 7:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 8:int32}}}]}]}}})
+                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 8:int32}}}]}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -473,25 +422,25 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.concat.flattensPreservingOrder"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.concat"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.concat"
+      [
+        model.Term{
           list = [
-            model.Term{list = []⟨model.Term⟩},
+            model.Term{list = []},
             model.Term{
               list = [
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
-            model.Term{list = []⟨model.Term⟩},
-            model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]}}})
+            model.Term{list = []},
+            model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -505,23 +454,23 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.concat.flattensPreservingOrder"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.concat"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.concat"
+      [
+        model.Term{
           list = [
             model.Term{
               list = [
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]}}})
+                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -537,19 +486,17 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.concat.emptyInputs"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.concat"}},
-        argument = model.Term{
-          list = [model.Term{list = []⟨model.Term⟩}, model.Term{list = []⟨model.Term⟩}, model.Term{list = []⟨model.Term⟩}]}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.concat"
+      [model.Term{list = [model.Term{list = []}, model.Term{list = []}, model.Term{list = []}]}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ##### empty list of lists
@@ -557,18 +504,15 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.concat.emptyInputs"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.concat"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.concat" [model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ### concat2
@@ -580,27 +524,24 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.concat2.appendsPreservingOrder"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.concat2"}},
-            argument = model.Term{
-              list = [
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.concat2"
+      [
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -615,23 +556,18 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.concat2.appendsPreservingOrder"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.concat2"}},
-            argument = model.Term{
-              list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.concat2"
+      [
+        model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]},
+        model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -644,23 +580,20 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.concat2.appendsPreservingOrder"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.concat2"}},
-            argument = model.Term{
-              list = [model.Term{literal = model.Literal{string = "a"}}, model.Term{literal = model.Literal{string = "b"}}]}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "c"}}, model.Term{literal = model.Literal{string = "d"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.concat2"
+      [
+        model.Term{
+          list = [model.Term{literal = model.Literal{string = "a"}}, model.Term{literal = model.Literal{string = "b"}}]},
+        model.Term{
+          list = [model.Term{literal = model.Literal{string = "c"}}, model.Term{literal = model.Literal{string = "d"}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -677,25 +610,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.concat2.identityOnEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.concat2"}},
-            argument = model.Term{
-              list = []⟨model.Term⟩}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.concat2"
+      [
+        model.Term{list = []},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -708,24 +637,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.concat2.identityOnEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.concat2"}},
-            argument = model.Term{
-              list = [
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
+    (utils.primApply
+      "hydra.core.lib.lists.concat2"
+      [
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
+        model.Term{list = []}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -738,23 +664,15 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.concat2.identityOnEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.concat2"}},
-            argument = model.Term{
-              list = []⟨model.Term⟩}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.concat2" [model.Term{list = []}, model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ### prependsElement
@@ -764,27 +682,21 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.cons.prependsElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.cons"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 1:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.cons"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -798,24 +710,16 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.cons.prependsElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.cons"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 1:int32}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
+    (utils.primApply
+      "hydra.core.lib.lists.cons"
+      [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}, model.Term{list = []}]))
 expected: print.model.term
   model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}
 ```
@@ -825,27 +729,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.cons.prependsElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.cons"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = -1:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.cons"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = -1:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -859,24 +757,18 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.cons.prependsElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.cons"}},
-            argument = model.Term{
-              literal = model.Literal{
-                string = "hello"}}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "world"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.cons"
+      [
+        model.Term{literal = model.Literal{string = "hello"}},
+        model.Term{list = [model.Term{literal = model.Literal{string = "world"}}]}]))
 expected: print.model.term
   model.Term{
     list = [model.Term{literal = model.Literal{string = "hello"}}, model.Term{literal = model.Literal{string = "world"}}]}
@@ -891,30 +783,24 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.drop.dropsFromFront"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.drop"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 2:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.drop"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -928,29 +814,23 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.drop.dropsFromFront"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.drop"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 3:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.drop"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ##### drop more than length
@@ -958,28 +838,22 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.drop.dropsFromFront"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.drop"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 5:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.drop"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ##### drop from empty list
@@ -987,25 +861,17 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.drop.dropsFromFront"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.drop"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 3:int32}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.drop"
+      [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}, model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 #### nonPositiveIsIdentity
@@ -1015,28 +881,22 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.drop.nonPositiveIsIdentity"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.drop"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 0:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.drop"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -1050,28 +910,22 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.drop.nonPositiveIsIdentity"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.drop"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = -1:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.drop"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = -1:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -1087,42 +941,39 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.dropWhile.dropsLeadingMatches"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.dropWhile"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.dropWhile"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.lt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.lt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 3:int32}}}}}}}}},
-        argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 3:int32}}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -1136,41 +987,38 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.dropWhile.dropsLeadingMatches"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.dropWhile"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.dropWhile"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.lt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.lt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 10:int32}}}}}}}}},
-        argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 10:int32}}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 #### drop no elements
@@ -1178,40 +1026,37 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.dropWhile.dropsLeadingMatches"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.dropWhile"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.dropWhile"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.lt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.lt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 0:int32}}}}}}}}},
-        argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 0:int32}}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -1225,37 +1070,34 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.dropWhile.dropsLeadingMatches"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.dropWhile"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.dropWhile"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.lt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.lt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 5:int32}}}}}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 5:int32}}}}}}},
+        model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ### elem
@@ -1267,28 +1109,22 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.member.testsSetMembership"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.member"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 2:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.member"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
 ```
 
@@ -1297,25 +1133,18 @@ expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
 **Provisions**: `model.Name{"hydra.core.lib.lists.member.testsSetMembership"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.member"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 1:int32}}}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.member"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+        model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
 ```
 
@@ -1324,29 +1153,23 @@ expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
 **Provisions**: `model.Name{"hydra.core.lib.lists.member.testsSetMembership"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.member"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 2:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.member"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
 ```
 
@@ -1355,27 +1178,22 @@ expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
 **Provisions**: `model.Name{"hydra.core.lib.lists.member.testsSetMembership"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.member"}},
-            argument = model.Term{
-              literal = model.Literal{
-                string = "hello"}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.member"
+      [
+        model.Term{literal = model.Literal{string = "hello"}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{string = "world"}},
             model.Term{literal = model.Literal{string = "hello"}},
-            model.Term{literal = model.Literal{string = "test"}}]}}})
+            model.Term{literal = model.Literal{string = "test"}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
 ```
 
@@ -1386,28 +1204,22 @@ expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
 **Provisions**: `model.Name{"hydra.core.lib.lists.member.falseWhenAbsentOrEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.member"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 4:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.member"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 ```
 
@@ -1416,24 +1228,16 @@ expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 **Provisions**: `model.Name{"hydra.core.lib.lists.member.falseWhenAbsentOrEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.member"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 1:int32}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
+    (utils.primApply
+      "hydra.core.lib.lists.member"
+      [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}, model.Term{list = []}]))
 expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 ```
 
@@ -1442,25 +1246,18 @@ expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 **Provisions**: `model.Name{"hydra.core.lib.lists.member.falseWhenAbsentOrEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.member"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 2:int32}}}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.member"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+        model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 ```
 
@@ -1469,24 +1266,19 @@ expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 **Provisions**: `model.Name{"hydra.core.lib.lists.member.falseWhenAbsentOrEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.member"}},
-            argument = model.Term{
-              literal = model.Literal{
-                string = "missing"}}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "world"}}, model.Term{literal = model.Literal{string = "hello"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.member"
+      [
+        model.Term{literal = model.Literal{string = "missing"}},
+        model.Term{
+          list = [model.Term{literal = model.Literal{string = "world"}}, model.Term{literal = model.Literal{string = "hello"}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 ```
 
@@ -1499,42 +1291,39 @@ expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 **Provisions**: `model.Name{"hydra.core.lib.lists.filter.keepsMatchingElements"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.filter"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.filter"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.gt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.gt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 0:int32}}}}}}}}},
-        argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 0:int32}}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = -1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = -3:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -1548,40 +1337,37 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.filter.keepsMatchingElements"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.filter"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.filter"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.lt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.lt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 10:int32}}}}}}}}},
-        argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 10:int32}}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -1595,41 +1381,38 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.filter.keepsMatchingElements"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.filter"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.filter"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.gt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.gt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 10:int32}}}}}}}}},
-        argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 10:int32}}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 #### emptyInput
@@ -1639,37 +1422,34 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.filter.emptyInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.filter"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.filter"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.gt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.gt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 0:int32}}}}}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 0:int32}}}}}}},
+        model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ### find
@@ -1681,41 +1461,38 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.find.returnsFirstMatch"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.find"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.find"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.gt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.gt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 3:int32}}}}}}}}},
-        argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 3:int32}}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}]))
 expected: print.model.term
   model.Term{optional = given model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}}
 ```
@@ -1725,40 +1502,37 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.find.returnsFirstMatch"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.find"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.find"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.gt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.gt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 0:int32}}}}}}}}},
-        argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 0:int32}}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{optional = given model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}}
 ```
@@ -1768,37 +1542,33 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.find.returnsFirstMatch"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.find"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.find"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.equality.equal"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.equality.equal"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 42:int32}}}}}}}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}}})
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 42:int32}}}}}}},
+        model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}]))
 expected: print.model.term
   model.Term{optional = given model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}}
 ```
@@ -1810,41 +1580,38 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.find.noneWhenNoMatchOrEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.find"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.find"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.gt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.gt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 10:int32}}}}}}}}},
-        argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 10:int32}}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
-expected: print.model.term model.Term{optional = none⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
+expected: print.model.term model.Term{optional = none}
 ```
 
 ##### find in empty list
@@ -1852,37 +1619,34 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.find.noneWhenNoMatchOrEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.find"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.find"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.gt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.gt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 0:int32}}}}}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{optional = none⟨model.Term⟩}
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 0:int32}}}}}}},
+        model.Term{list = []}]))
+expected: print.model.term model.Term{optional = none}
 ```
 
 ### foldList
@@ -1890,57 +1654,49 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 #### branches the accumulator at each element
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.foldList"}},
-                argument = model.Term{
-                  lambda = model.Lambda{
-                    parameter = model.Name{"acc"},
-                    domain = none⟨Type⟩,
-                    body = model.Term{
-                      lambda = model.Lambda{
-                        parameter = model.Name{"x"},
-                        domain = none⟨Type⟩,
-                        body = model.Term{
-                          list = [
-                            model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  application = model.Application{
-                                    function = model.Term{
-                                      variable = model.Name{"hydra.core.lib.math.add"}},
-                                    argument = model.Term{
-                                      variable = model.Name{"acc"}}}},
-                                argument = model.Term{variable = model.Name{"x"}}}},
-                            model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  application = model.Application{
-                                    function = model.Term{
-                                      variable = model.Name{"hydra.core.lib.math.sub"}},
-                                    argument = model.Term{
-                                      variable = model.Name{"acc"}}}},
-                                argument = model.Term{variable = model.Name{"x"}}}}]}}}}}}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 0:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.foldList"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"acc"},
+            domain = none,
+            body = model.Term{
+              lambda = model.Lambda{
+                parameter = model.Name{"x"},
+                domain = none,
+                body = model.Term{
+                  list = [
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          application = model.Application{
+                            function = model.Term{
+                              variable = model.Name{"hydra.core.lib.math.add"}},
+                            argument = model.Term{
+                              variable = model.Name{"acc"}}}},
+                        argument = model.Term{variable = model.Name{"x"}}}},
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          application = model.Application{
+                            function = model.Term{
+                              variable = model.Name{"hydra.core.lib.math.sub"}},
+                            argument = model.Term{
+                              variable = model.Name{"acc"}}}},
+                        argument = model.Term{variable = model.Name{"x"}}}}]}}}}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -1953,54 +1709,46 @@ expected: print.model.term
 #### empty list yields the singleton initial accumulator
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.foldList"}},
-                argument = model.Term{
-                  lambda = model.Lambda{
-                    parameter = model.Name{"acc"},
-                    domain = none⟨Type⟩,
-                    body = model.Term{
-                      lambda = model.Lambda{
-                        parameter = model.Name{"x"},
-                        domain = none⟨Type⟩,
-                        body = model.Term{
-                          list = [
-                            model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  application = model.Application{
-                                    function = model.Term{
-                                      variable = model.Name{"hydra.core.lib.math.add"}},
-                                    argument = model.Term{
-                                      variable = model.Name{"acc"}}}},
-                                argument = model.Term{variable = model.Name{"x"}}}},
-                            model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  application = model.Application{
-                                    function = model.Term{
-                                      variable = model.Name{"hydra.core.lib.math.sub"}},
-                                    argument = model.Term{
-                                      variable = model.Name{"acc"}}}},
-                                argument = model.Term{variable = model.Name{"x"}}}}]}}}}}}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 10:int32}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
+    (utils.primApply
+      "hydra.core.lib.lists.foldList"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"acc"},
+            domain = none,
+            body = model.Term{
+              lambda = model.Lambda{
+                parameter = model.Name{"x"},
+                domain = none,
+                body = model.Term{
+                  list = [
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          application = model.Application{
+                            function = model.Term{
+                              variable = model.Name{"hydra.core.lib.math.add"}},
+                            argument = model.Term{
+                              variable = model.Name{"acc"}}}},
+                        argument = model.Term{variable = model.Name{"x"}}}},
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
+                          application = model.Application{
+                            function = model.Term{
+                              variable = model.Name{"hydra.core.lib.math.sub"}},
+                            argument = model.Term{
+                              variable = model.Name{"acc"}}}},
+                        argument = model.Term{variable = model.Name{"x"}}}}]}}}}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}},
+        model.Term{list = []}]))
 expected: print.model.term
   model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}}]}
 ```
@@ -2014,33 +1762,24 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.foldl.appliesLeftAssociatively"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.foldl"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.add"}}}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 0:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.foldl"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.add"}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}}
 ```
 
@@ -2049,32 +1788,23 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.foldl.appliesLeftAssociatively"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.foldl"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.mul"}}}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 1:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.foldl"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.mul"}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 24:int32}}}
 ```
 
@@ -2083,29 +1813,19 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.foldl.appliesLeftAssociatively"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.foldl"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.add"}}}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 10:int32}}}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.foldl"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.add"}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}},
+        model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 15:int32}}}
 ```
 
@@ -2114,32 +1834,23 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.foldl.appliesLeftAssociatively"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.foldl"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.sub"}}}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 10:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.foldl"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.sub"}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}
 ```
 
@@ -2150,28 +1861,19 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.foldl.emptyListReturnsAccumulator"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.foldl"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.add"}}}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 5:int32}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
+    (utils.primApply
+      "hydra.core.lib.lists.foldl"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.add"}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}},
+        model.Term{list = []}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}
 ```
 
@@ -2184,32 +1886,23 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.foldr.appliesRightAssociatively"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.foldr"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.sub"}}}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 0:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.foldr"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.sub"}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}
 ```
 
@@ -2218,29 +1911,19 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.foldr.appliesRightAssociatively"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.foldr"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.add"}}}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 10:int32}}}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.foldr"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.add"}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}},
+        model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 15:int32}}}
 ```
 
@@ -2249,33 +1932,24 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.foldr.appliesRightAssociatively"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.foldr"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.add"}}}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 0:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.foldr"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.add"}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}}
 ```
 
@@ -2284,32 +1958,23 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.foldr.appliesRightAssociatively"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.foldr"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.sub"}}}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 10:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.foldr"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.sub"}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = -8:int32}}}
 ```
 
@@ -2320,28 +1985,19 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.foldr.emptyListReturnsAccumulator"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.foldr"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.add"}}}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 5:int32}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
+    (utils.primApply
+      "hydra.core.lib.lists.foldr"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.add"}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}},
+        model.Term{list = []}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}
 ```
 
@@ -2354,17 +2010,17 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.group.groupsConsecutiveDuplicates"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.group"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.group"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
@@ -2372,7 +2028,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -2394,21 +2050,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.group.groupsConsecutiveDuplicates"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.group"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.group"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -2422,21 +2078,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.group.groupsConsecutiveDuplicates"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.group"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.group"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -2452,18 +2108,16 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.group.groupsConsecutiveDuplicates"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.group"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.group"
+      [model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]}
@@ -2476,18 +2130,15 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.group.emptyInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.group"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.group" [model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ### intercalate
@@ -2499,24 +2150,21 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.join.insertsSeparatorBetweenLists"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.join"}},
-            argument = model.Term{
-              list = [
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.join"
+      [
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}]},
+        model.Term{
           list = [
             model.Term{
               list = [
@@ -2531,7 +2179,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               list = [
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}},
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 7:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 8:int32}}}]}]}}})
+                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 8:int32}}}]}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -2554,22 +2202,18 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.join.insertsSeparatorBetweenLists"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.join"}},
-            argument = model.Term{
-              list = []⟨model.Term⟩}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.join"
+      [
+        model.Term{list = []},
+        model.Term{
           list = [
             model.Term{
               list = [
@@ -2578,7 +2222,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             model.Term{
               list = [
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}]}}})
+                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -2593,26 +2237,22 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.join.insertsSeparatorBetweenLists"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.join"}},
-            argument = model.Term{
-              list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 99:int32}}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.join"
+      [
+        model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 99:int32}}}]},
+        model.Term{
           list = [
             model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]},
             model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
-            model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]}}})
+            model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -2628,28 +2268,24 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.join.insertsSeparatorBetweenLists"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.join"}},
-            argument = model.Term{
-              list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.join"
+      [
+        model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}]},
+        model.Term{
           list = [
             model.Term{
               list = [
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]}}})
+                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -2663,26 +2299,22 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.join.insertsSeparatorBetweenLists"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.join"}},
-            argument = model.Term{
-              list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.join"
+      [
+        model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}]},
+        model.Term{
           list = [
-            model.Term{list = []⟨model.Term⟩},
+            model.Term{list = []},
             model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]},
-            model.Term{list = []⟨model.Term⟩}]}}})
+            model.Term{list = []}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -2698,23 +2330,19 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.join.emptyListOfLists"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.join"}},
-            argument = model.Term{
-              list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}]}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.join"
+      [
+        model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}]},
+        model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ### intersperse
@@ -2726,27 +2354,22 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.intersperse.insertsElementBetweenItems"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.intersperse"}},
-            argument = model.Term{
-              literal = model.Literal{
-                string = "and"}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.intersperse"
+      [
+        model.Term{literal = model.Literal{string = "and"}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{string = "one"}},
             model.Term{literal = model.Literal{string = "two"}},
-            model.Term{literal = model.Literal{string = "three"}}]}}})
+            model.Term{literal = model.Literal{string = "three"}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -2762,24 +2385,19 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.intersperse.insertsElementBetweenItems"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.intersperse"}},
-            argument = model.Term{
-              literal = model.Literal{
-                string = "+"}}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "a"}}, model.Term{literal = model.Literal{string = "b"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.intersperse"
+      [
+        model.Term{literal = model.Literal{string = "+"}},
+        model.Term{
+          list = [model.Term{literal = model.Literal{string = "a"}}, model.Term{literal = model.Literal{string = "b"}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -2793,28 +2411,22 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.intersperse.insertsElementBetweenItems"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.intersperse"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 0:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.intersperse"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -2832,24 +2444,18 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.intersperse.noInsertionBelowTwoElements"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.intersperse"}},
-            argument = model.Term{
-              literal = model.Literal{
-                string = "x"}}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "only"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.intersperse"
+      [
+        model.Term{literal = model.Literal{string = "x"}},
+        model.Term{list = [model.Term{literal = model.Literal{string = "only"}}]}]))
 expected: print.model.term model.Term{list = [model.Term{literal = model.Literal{string = "only"}}]}
 ```
 
@@ -2858,24 +2464,17 @@ expected: print.model.term model.Term{list = [model.Term{literal = model.Literal
 **Provisions**: `model.Name{"hydra.core.lib.lists.intersperse.noInsertionBelowTwoElements"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.intersperse"}},
-            argument = model.Term{
-              literal = model.Literal{
-                string = "x"}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.intersperse"
+      [model.Term{literal = model.Literal{string = "x"}}, model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ### countsElements
@@ -2885,21 +2484,21 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.length.countsElements"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.length"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.length"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}
 ```
 
@@ -2908,17 +2507,14 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.length.countsElements"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.length"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
+    (utils.primApply "hydra.core.lib.lists.length" [model.Term{list = []}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}
 ```
 
@@ -2927,18 +2523,16 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.length.countsElements"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.length"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.length"
+      [model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}
 ```
 
@@ -2947,17 +2541,17 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.length.countsElements"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.length"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.length"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
@@ -2968,7 +2562,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 7:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 8:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 9:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}}
 ```
 
@@ -2977,21 +2571,21 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.length.countsElements"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.length"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.length"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{string = "a"}},
             model.Term{literal = model.Literal{string = "b"}},
-            model.Term{literal = model.Literal{string = "c"}}]}}})
+            model.Term{literal = model.Literal{string = "c"}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}
 ```
 
@@ -3004,23 +2598,19 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.lists.map.appliesFunctionElementwise"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.map"}},
-            argument = model.Term{
-              variable = model.Name{"hydra.core.lib.strings.toUpper"}}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "one"}}, model.Term{literal = model.Literal{string = "two"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.map"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.strings.toUpper"}},
+        model.Term{
+          list = [model.Term{literal = model.Literal{string = "one"}}, model.Term{literal = model.Literal{string = "two"}}]}]))
 expected: print.model.term
   model.Term{
     list = [model.Term{literal = model.Literal{string = "ONE"}}, model.Term{literal = model.Literal{string = "TWO"}}]}
@@ -3031,23 +2621,18 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.map.appliesFunctionElementwise"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.map"}},
-            argument = model.Term{
-              variable = model.Name{"hydra.core.lib.strings.toUpper"}}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "hello"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.map"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.strings.toUpper"}},
+        model.Term{list = [model.Term{literal = model.Literal{string = "hello"}}]}]))
 expected: print.model.term model.Term{list = [model.Term{literal = model.Literal{string = "HELLO"}}]}
 ```
 
@@ -3056,26 +2641,22 @@ expected: print.model.term model.Term{list = [model.Term{literal = model.Literal
 **Provisions**: `model.Name{"hydra.core.lib.lists.map.appliesFunctionElementwise"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.map"}},
-            argument = model.Term{
-              variable = model.Name{"hydra.core.lib.math.negate"}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.map"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.negate"}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -3091,23 +2672,17 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.map.identityAndEmptyCases"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.map"}},
-            argument = model.Term{
-              variable = model.Name{"hydra.core.lib.strings.toUpper"}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.map"
+      [model.Term{variable = model.Name{"hydra.core.lib.strings.toUpper"}}, model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ##### identity function
@@ -3115,26 +2690,22 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.map.identityAndEmptyCases"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.map"}},
-            argument = model.Term{
-              variable = model.Name{"hydra.core.lib.functions.identity"}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.map"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.functions.identity"}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -3148,75 +2719,72 @@ expected: print.model.term
 #### two elements, two choices each
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.mapList"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.mapList"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
                       application = model.Application{
                         function = model.Term{
-                          application = model.Application{
-                            function = model.Term{
-                              variable = model.Name{"hydra.core.lib.logic.ifElse"}},
-                            argument = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  application = model.Application{
-                                    function = model.Term{
-                                      variable = model.Name{"hydra.core.lib.equality.equal"}},
-                                    argument = model.Term{
-                                      variable = model.Name{"x"}}}},
-                                argument = model.Term{
-                                  literal = model.Literal{
-                                    integer = model.IntegerValue{
-                                      int32 = 0:int32}}}}}}},
+                          variable = model.Name{"hydra.core.lib.logic.ifElse"}},
                         argument = model.Term{
-                          list = []⟨model.Term⟩}}},
+                          application = model.Application{
+                            function = model.Term{
+                              application = model.Application{
+                                function = model.Term{
+                                  variable = model.Name{"hydra.core.lib.equality.equal"}},
+                                argument = model.Term{
+                                  variable = model.Name{"x"}}}},
+                            argument = model.Term{
+                              literal = model.Literal{
+                                integer = model.IntegerValue{
+                                  int32 = 0:int32}}}}}}},
                     argument = model.Term{
-                      list = [
-                        model.Term{
+                      list = []}}},
+                argument = model.Term{
+                  list = [
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 10:int32}}}}},
-                        model.Term{
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 10:int32}}}}},
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 11:int32}}}}}]}}}}}}},
-        argument = model.Term{
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 11:int32}}}}}]}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -3241,148 +2809,142 @@ expected: print.model.term
 #### an element with no choices yields no combinations
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.mapList"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.mapList"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
                       application = model.Application{
                         function = model.Term{
-                          application = model.Application{
-                            function = model.Term{
-                              variable = model.Name{"hydra.core.lib.logic.ifElse"}},
-                            argument = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  application = model.Application{
-                                    function = model.Term{
-                                      variable = model.Name{"hydra.core.lib.equality.equal"}},
-                                    argument = model.Term{
-                                      variable = model.Name{"x"}}}},
-                                argument = model.Term{
-                                  literal = model.Literal{
-                                    integer = model.IntegerValue{
-                                      int32 = 0:int32}}}}}}},
+                          variable = model.Name{"hydra.core.lib.logic.ifElse"}},
                         argument = model.Term{
-                          list = []⟨model.Term⟩}}},
+                          application = model.Application{
+                            function = model.Term{
+                              application = model.Application{
+                                function = model.Term{
+                                  variable = model.Name{"hydra.core.lib.equality.equal"}},
+                                argument = model.Term{
+                                  variable = model.Name{"x"}}}},
+                            argument = model.Term{
+                              literal = model.Literal{
+                                integer = model.IntegerValue{
+                                  int32 = 0:int32}}}}}}},
                     argument = model.Term{
-                      list = [
-                        model.Term{
+                      list = []}}},
+                argument = model.Term{
+                  list = [
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 10:int32}}}}},
-                        model.Term{
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 10:int32}}}}},
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 11:int32}}}}}]}}}}}}},
-        argument = model.Term{
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 11:int32}}}}}]}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}]}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}]}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 #### empty input yields the single empty combination
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.mapList"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.mapList"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
                       application = model.Application{
                         function = model.Term{
-                          application = model.Application{
-                            function = model.Term{
-                              variable = model.Name{"hydra.core.lib.logic.ifElse"}},
-                            argument = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  application = model.Application{
-                                    function = model.Term{
-                                      variable = model.Name{"hydra.core.lib.equality.equal"}},
-                                    argument = model.Term{
-                                      variable = model.Name{"x"}}}},
-                                argument = model.Term{
-                                  literal = model.Literal{
-                                    integer = model.IntegerValue{
-                                      int32 = 0:int32}}}}}}},
+                          variable = model.Name{"hydra.core.lib.logic.ifElse"}},
                         argument = model.Term{
-                          list = []⟨model.Term⟩}}},
+                          application = model.Application{
+                            function = model.Term{
+                              application = model.Application{
+                                function = model.Term{
+                                  variable = model.Name{"hydra.core.lib.equality.equal"}},
+                                argument = model.Term{
+                                  variable = model.Name{"x"}}}},
+                            argument = model.Term{
+                              literal = model.Literal{
+                                integer = model.IntegerValue{
+                                  int32 = 0:int32}}}}}}},
                     argument = model.Term{
-                      list = [
-                        model.Term{
+                      list = []}}},
+                argument = model.Term{
+                  list = [
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 10:int32}}}}},
-                        model.Term{
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 10:int32}}}}},
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 11:int32}}}}}]}}}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = [model.Term{list = []⟨model.Term⟩}]}
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 11:int32}}}}}]}}}}},
+        model.Term{list = []}]))
+expected: print.model.term model.Term{list = [model.Term{list = []}]}
 ```
 
 ### mapOptional
@@ -3390,76 +2952,69 @@ expected: print.model.term model.Term{list = [model.Term{list = []⟨model.Term�
 #### present value with choices
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.mapOptional"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.mapOptional"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
                       application = model.Application{
                         function = model.Term{
-                          application = model.Application{
-                            function = model.Term{
-                              variable = model.Name{"hydra.core.lib.logic.ifElse"}},
-                            argument = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  application = model.Application{
-                                    function = model.Term{
-                                      variable = model.Name{"hydra.core.lib.equality.equal"}},
-                                    argument = model.Term{
-                                      variable = model.Name{"x"}}}},
-                                argument = model.Term{
-                                  literal = model.Literal{
-                                    integer = model.IntegerValue{
-                                      int32 = 0:int32}}}}}}},
+                          variable = model.Name{"hydra.core.lib.logic.ifElse"}},
                         argument = model.Term{
-                          list = []⟨model.Term⟩}}},
+                          application = model.Application{
+                            function = model.Term{
+                              application = model.Application{
+                                function = model.Term{
+                                  variable = model.Name{"hydra.core.lib.equality.equal"}},
+                                argument = model.Term{
+                                  variable = model.Name{"x"}}}},
+                            argument = model.Term{
+                              literal = model.Literal{
+                                integer = model.IntegerValue{
+                                  int32 = 0:int32}}}}}}},
                     argument = model.Term{
-                      list = [
-                        model.Term{
+                      list = []}}},
+                argument = model.Term{
+                  list = [
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 30:int32}}}}},
-                        model.Term{
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 30:int32}}}}},
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 31:int32}}}}}]}}}}}}},
-        argument = model.Term{
-          optional = given model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 3:int32}}}}}})
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 31:int32}}}}}]}}}}},
+        model.Term{optional = given model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -3470,149 +3025,139 @@ expected: print.model.term
 #### present value with no choices
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.mapOptional"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.mapOptional"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
                       application = model.Application{
                         function = model.Term{
-                          application = model.Application{
-                            function = model.Term{
-                              variable = model.Name{"hydra.core.lib.logic.ifElse"}},
-                            argument = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  application = model.Application{
-                                    function = model.Term{
-                                      variable = model.Name{"hydra.core.lib.equality.equal"}},
-                                    argument = model.Term{
-                                      variable = model.Name{"x"}}}},
-                                argument = model.Term{
-                                  literal = model.Literal{
-                                    integer = model.IntegerValue{
-                                      int32 = 0:int32}}}}}}},
+                          variable = model.Name{"hydra.core.lib.logic.ifElse"}},
                         argument = model.Term{
-                          list = []⟨model.Term⟩}}},
+                          application = model.Application{
+                            function = model.Term{
+                              application = model.Application{
+                                function = model.Term{
+                                  variable = model.Name{"hydra.core.lib.equality.equal"}},
+                                argument = model.Term{
+                                  variable = model.Name{"x"}}}},
+                            argument = model.Term{
+                              literal = model.Literal{
+                                integer = model.IntegerValue{
+                                  int32 = 0:int32}}}}}}},
                     argument = model.Term{
-                      list = [
-                        model.Term{
+                      list = []}}},
+                argument = model.Term{
+                  list = [
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 30:int32}}}}},
-                        model.Term{
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 30:int32}}}}},
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 31:int32}}}}}]}}}}}}},
-        argument = model.Term{
-          optional = given model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 0:int32}}}}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 31:int32}}}}}]}}}}},
+        model.Term{optional = given model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 #### none yields a single-element list containing none
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.mapOptional"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.mapOptional"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
                       application = model.Application{
                         function = model.Term{
-                          application = model.Application{
-                            function = model.Term{
-                              variable = model.Name{"hydra.core.lib.logic.ifElse"}},
-                            argument = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  application = model.Application{
-                                    function = model.Term{
-                                      variable = model.Name{"hydra.core.lib.equality.equal"}},
-                                    argument = model.Term{
-                                      variable = model.Name{"x"}}}},
-                                argument = model.Term{
-                                  literal = model.Literal{
-                                    integer = model.IntegerValue{
-                                      int32 = 0:int32}}}}}}},
+                          variable = model.Name{"hydra.core.lib.logic.ifElse"}},
                         argument = model.Term{
-                          list = []⟨model.Term⟩}}},
+                          application = model.Application{
+                            function = model.Term{
+                              application = model.Application{
+                                function = model.Term{
+                                  variable = model.Name{"hydra.core.lib.equality.equal"}},
+                                argument = model.Term{
+                                  variable = model.Name{"x"}}}},
+                            argument = model.Term{
+                              literal = model.Literal{
+                                integer = model.IntegerValue{
+                                  int32 = 0:int32}}}}}}},
                     argument = model.Term{
-                      list = [
-                        model.Term{
+                      list = []}}},
+                argument = model.Term{
+                  list = [
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 30:int32}}}}},
-                        model.Term{
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 30:int32}}}}},
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 31:int32}}}}}]}}}}}}},
-        argument = model.Term{optional = none⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = [model.Term{optional = none⟨model.Term⟩}]}
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 31:int32}}}}}]}}}}},
+        model.Term{optional = none}]))
+expected: print.model.term model.Term{list = [model.Term{optional = none}]}
 ```
 
 ### mapSet
@@ -3620,75 +3165,72 @@ expected: print.model.term model.Term{list = [model.Term{optional = none⟨model
 #### two elements, two choices each
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.mapSet"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.mapSet"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
                       application = model.Application{
                         function = model.Term{
-                          application = model.Application{
-                            function = model.Term{
-                              variable = model.Name{"hydra.core.lib.logic.ifElse"}},
-                            argument = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  application = model.Application{
-                                    function = model.Term{
-                                      variable = model.Name{"hydra.core.lib.equality.equal"}},
-                                    argument = model.Term{
-                                      variable = model.Name{"x"}}}},
-                                argument = model.Term{
-                                  literal = model.Literal{
-                                    integer = model.IntegerValue{
-                                      int32 = 0:int32}}}}}}},
+                          variable = model.Name{"hydra.core.lib.logic.ifElse"}},
                         argument = model.Term{
-                          list = []⟨model.Term⟩}}},
+                          application = model.Application{
+                            function = model.Term{
+                              application = model.Application{
+                                function = model.Term{
+                                  variable = model.Name{"hydra.core.lib.equality.equal"}},
+                                argument = model.Term{
+                                  variable = model.Name{"x"}}}},
+                            argument = model.Term{
+                              literal = model.Literal{
+                                integer = model.IntegerValue{
+                                  int32 = 0:int32}}}}}}},
                     argument = model.Term{
-                      list = [
-                        model.Term{
+                      list = []}}},
+                argument = model.Term{
+                  list = [
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 11:int32}}}}},
-                        model.Term{
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 11:int32}}}}},
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 21:int32}}}}}]}}}}}}},
-        argument = model.Term{
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 21:int32}}}}}]}}}}},
+        model.Term{
           set = set{
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}}}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}}}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -3713,148 +3255,142 @@ expected: print.model.term
 #### an element with no choices yields no combinations
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.mapSet"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.mapSet"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
                       application = model.Application{
                         function = model.Term{
-                          application = model.Application{
-                            function = model.Term{
-                              variable = model.Name{"hydra.core.lib.logic.ifElse"}},
-                            argument = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  application = model.Application{
-                                    function = model.Term{
-                                      variable = model.Name{"hydra.core.lib.equality.equal"}},
-                                    argument = model.Term{
-                                      variable = model.Name{"x"}}}},
-                                argument = model.Term{
-                                  literal = model.Literal{
-                                    integer = model.IntegerValue{
-                                      int32 = 0:int32}}}}}}},
+                          variable = model.Name{"hydra.core.lib.logic.ifElse"}},
                         argument = model.Term{
-                          list = []⟨model.Term⟩}}},
+                          application = model.Application{
+                            function = model.Term{
+                              application = model.Application{
+                                function = model.Term{
+                                  variable = model.Name{"hydra.core.lib.equality.equal"}},
+                                argument = model.Term{
+                                  variable = model.Name{"x"}}}},
+                            argument = model.Term{
+                              literal = model.Literal{
+                                integer = model.IntegerValue{
+                                  int32 = 0:int32}}}}}}},
                     argument = model.Term{
-                      list = [
-                        model.Term{
+                      list = []}}},
+                argument = model.Term{
+                  list = [
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 11:int32}}}}},
-                        model.Term{
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 11:int32}}}}},
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 21:int32}}}}}]}}}}}}},
-        argument = model.Term{
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 21:int32}}}}}]}}}}},
+        model.Term{
           set = set{
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}}}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}}}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 #### empty input yields the single empty combination
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.mapSet"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.mapSet"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
                       application = model.Application{
                         function = model.Term{
-                          application = model.Application{
-                            function = model.Term{
-                              variable = model.Name{"hydra.core.lib.logic.ifElse"}},
-                            argument = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  application = model.Application{
-                                    function = model.Term{
-                                      variable = model.Name{"hydra.core.lib.equality.equal"}},
-                                    argument = model.Term{
-                                      variable = model.Name{"x"}}}},
-                                argument = model.Term{
-                                  literal = model.Literal{
-                                    integer = model.IntegerValue{
-                                      int32 = 0:int32}}}}}}},
+                          variable = model.Name{"hydra.core.lib.logic.ifElse"}},
                         argument = model.Term{
-                          list = []⟨model.Term⟩}}},
+                          application = model.Application{
+                            function = model.Term{
+                              application = model.Application{
+                                function = model.Term{
+                                  variable = model.Name{"hydra.core.lib.equality.equal"}},
+                                argument = model.Term{
+                                  variable = model.Name{"x"}}}},
+                            argument = model.Term{
+                              literal = model.Literal{
+                                integer = model.IntegerValue{
+                                  int32 = 0:int32}}}}}}},
                     argument = model.Term{
-                      list = [
-                        model.Term{
+                      list = []}}},
+                argument = model.Term{
+                  list = [
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 11:int32}}}}},
-                        model.Term{
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 11:int32}}}}},
+                    model.Term{
+                      application = model.Application{
+                        function = model.Term{
                           application = model.Application{
                             function = model.Term{
-                              application = model.Application{
-                                function = model.Term{
-                                  variable = model.Name{"hydra.core.lib.math.add"}},
-                                argument = model.Term{
-                                  variable = model.Name{"x"}}}},
+                              variable = model.Name{"hydra.core.lib.math.add"}},
                             argument = model.Term{
-                              literal = model.Literal{
-                                integer = model.IntegerValue{
-                                  int32 = 21:int32}}}}}]}}}}}}},
-        argument = model.Term{set = set{}⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = [model.Term{set = set{}⟨model.Term⟩}]}
+                              variable = model.Name{"x"}}}},
+                        argument = model.Term{
+                          literal = model.Literal{
+                            integer = model.IntegerValue{
+                              int32 = 21:int32}}}}}]}}}}},
+        model.Term{set = set{}}]))
+expected: print.model.term model.Term{list = [model.Term{set = set{}}]}
 ```
 
 ### maybeAt
@@ -3866,28 +3402,22 @@ expected: print.model.term model.Term{list = [model.Term{set = set{}⟨model.Ter
 **Provisions**: `model.Name{"hydra.core.lib.lists.at.returnsElementAtIndex"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.at"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 1:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.at"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 20:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 30:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 30:int32}}}]}]))
 expected: print.model.term
   model.Term{optional = given model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 20:int32}}}}
 ```
@@ -3897,28 +3427,22 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.at.returnsElementAtIndex"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.at"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 0:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.at"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 20:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 30:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 30:int32}}}]}]))
 expected: print.model.term
   model.Term{optional = given model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}}}
 ```
@@ -3928,28 +3452,22 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.at.returnsElementAtIndex"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.at"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 2:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.at"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 20:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 30:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 30:int32}}}]}]))
 expected: print.model.term
   model.Term{optional = given model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 30:int32}}}}
 ```
@@ -3961,29 +3479,23 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.at.noneWhenOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.at"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 5:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.at"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 20:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 30:int32}}}]}}})
-expected: print.model.term model.Term{optional = none⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 30:int32}}}]}]))
+expected: print.model.term model.Term{optional = none}
 ```
 
 ##### negative index
@@ -3991,29 +3503,23 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.at.noneWhenOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.at"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = -1:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.at"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = -1:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 20:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 30:int32}}}]}}})
-expected: print.model.term model.Term{optional = none⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 30:int32}}}]}]))
+expected: print.model.term model.Term{optional = none}
 ```
 
 ##### empty list
@@ -4021,25 +3527,17 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.at.noneWhenOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.at"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 0:int32}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{optional = none⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.at"
+      [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}, model.Term{list = []}]))
+expected: print.model.term model.Term{optional = none}
 ```
 
 ### maybeHead
@@ -4051,21 +3549,21 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.head.returnsFirstElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.head"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.head"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{optional = given model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}}
 ```
@@ -4075,18 +3573,16 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.head.returnsFirstElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.head"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.head"
+      [model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}]))
 expected: print.model.term
   model.Term{optional = given model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}}
 ```
@@ -4096,18 +3592,18 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.head.returnsFirstElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.head"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "hello"}}, model.Term{literal = model.Literal{string = "world"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.head"
+      [
+        model.Term{
+          list = [model.Term{literal = model.Literal{string = "hello"}}, model.Term{literal = model.Literal{string = "world"}}]}]))
 expected: print.model.term model.Term{optional = given model.Term{literal = model.Literal{string = "hello"}}}
 ```
 
@@ -4118,18 +3614,15 @@ expected: print.model.term model.Term{optional = given model.Term{literal = mode
 **Provisions**: `model.Name{"hydra.core.lib.lists.head.noneWhenEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.head"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{optional = none⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.head" [model.Term{list = []}]))
+expected: print.model.term model.Term{optional = none}
 ```
 
 ##### empty string list
@@ -4137,18 +3630,15 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.head.noneWhenEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.head"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{optional = none⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.head" [model.Term{list = []}]))
+expected: print.model.term model.Term{optional = none}
 ```
 
 ### maybeInit
@@ -4160,21 +3650,21 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.init.returnsAllButLast"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.init"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.init"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     optional = given model.Term{
@@ -4188,19 +3678,17 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.init.returnsAllButLast"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.init"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}}})
-expected: print.model.term model.Term{optional = given model.Term{list = []⟨model.Term⟩}}
+    (utils.primApply
+      "hydra.core.lib.lists.init"
+      [model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}]))
+expected: print.model.term model.Term{optional = given model.Term{list = []}}
 ```
 
 ##### string list
@@ -4208,21 +3696,21 @@ expected: print.model.term model.Term{optional = given model.Term{list = []⟨mo
 **Provisions**: `model.Name{"hydra.core.lib.lists.init.returnsAllButLast"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.init"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.init"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{string = "a"}},
             model.Term{literal = model.Literal{string = "b"}},
-            model.Term{literal = model.Literal{string = "c"}}]}}})
+            model.Term{literal = model.Literal{string = "c"}}]}]))
 expected: print.model.term
   model.Term{
     optional = given model.Term{
@@ -4236,18 +3724,15 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.init.noneWhenEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.init"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{optional = none⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.init" [model.Term{list = []}]))
+expected: print.model.term model.Term{optional = none}
 ```
 
 ### maybeLast
@@ -4259,21 +3744,21 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.last.returnsLastElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.last"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.last"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{optional = given model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}}
 ```
@@ -4283,18 +3768,16 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.last.returnsLastElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.last"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.last"
+      [model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}]))
 expected: print.model.term
   model.Term{optional = given model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}}
 ```
@@ -4304,18 +3787,18 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.last.returnsLastElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.last"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "hello"}}, model.Term{literal = model.Literal{string = "world"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.last"
+      [
+        model.Term{
+          list = [model.Term{literal = model.Literal{string = "hello"}}, model.Term{literal = model.Literal{string = "world"}}]}]))
 expected: print.model.term model.Term{optional = given model.Term{literal = model.Literal{string = "world"}}}
 ```
 
@@ -4326,18 +3809,15 @@ expected: print.model.term model.Term{optional = given model.Term{literal = mode
 **Provisions**: `model.Name{"hydra.core.lib.lists.last.noneWhenEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.last"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{optional = none⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.last" [model.Term{list = []}]))
+expected: print.model.term model.Term{optional = none}
 ```
 
 ### maybeTail
@@ -4349,21 +3829,21 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.tail.returnsAllButFirst"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.tail"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.tail"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     optional = given model.Term{
@@ -4377,19 +3857,17 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.tail.returnsAllButFirst"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.tail"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}}})
-expected: print.model.term model.Term{optional = given model.Term{list = []⟨model.Term⟩}}
+    (utils.primApply
+      "hydra.core.lib.lists.tail"
+      [model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}]))
+expected: print.model.term model.Term{optional = given model.Term{list = []}}
 ```
 
 ##### string list
@@ -4397,21 +3875,21 @@ expected: print.model.term model.Term{optional = given model.Term{list = []⟨mo
 **Provisions**: `model.Name{"hydra.core.lib.lists.tail.returnsAllButFirst"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.tail"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.tail"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{string = "a"}},
             model.Term{literal = model.Literal{string = "b"}},
-            model.Term{literal = model.Literal{string = "c"}}]}}})
+            model.Term{literal = model.Literal{string = "c"}}]}]))
 expected: print.model.term
   model.Term{
     optional = given model.Term{
@@ -4425,18 +3903,15 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.tail.noneWhenEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.tail"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{optional = none⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.tail" [model.Term{list = []}]))
+expected: print.model.term model.Term{optional = none}
 ```
 
 ### nub
@@ -4448,25 +3923,24 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.distinct.removesDuplicatesPreservingFirstOccurrence"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.distinct"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.distinct"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -4481,22 +3955,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.distinct.removesDuplicatesPreservingFirstOccurrence"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.distinct"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.distinct"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -4510,22 +3983,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.distinct.removesDuplicatesPreservingFirstOccurrence"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.distinct"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.distinct"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]))
 expected: print.model.term
   model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}
 ```
@@ -4535,19 +4007,16 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.distinct.removesDuplicatesPreservingFirstOccurrence"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.distinct"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.distinct"
+      [model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]))
 expected: print.model.term
   model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}
 ```
@@ -4557,23 +4026,22 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.distinct.removesDuplicatesPreservingFirstOccurrence"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.distinct"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.distinct"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{string = "a"}},
             model.Term{literal = model.Literal{string = "b"}},
             model.Term{literal = model.Literal{string = "a"}},
-            model.Term{literal = model.Literal{string = "c"}}]}}})
+            model.Term{literal = model.Literal{string = "c"}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -4589,19 +4057,15 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.distinct.emptyInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.distinct"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.distinct" [model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ### testsZeroLength
@@ -4611,18 +4075,14 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.isEmpty.testsZeroLength"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.isEmpty"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
+    (utils.primApply "hydra.core.lib.lists.isEmpty" [model.Term{list = []}]))
 expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
 ```
 
@@ -4631,19 +4091,16 @@ expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
 **Provisions**: `model.Name{"hydra.core.lib.lists.isEmpty.testsZeroLength"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.isEmpty"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.isEmpty"
+      [model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 ```
 
@@ -4652,22 +4109,21 @@ expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 **Provisions**: `model.Name{"hydra.core.lib.lists.isEmpty.testsZeroLength"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.isEmpty"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.isEmpty"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 ```
 
@@ -4676,18 +4132,14 @@ expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 **Provisions**: `model.Name{"hydra.core.lib.lists.isEmpty.testsZeroLength"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.isEmpty"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
+    (utils.primApply "hydra.core.lib.lists.isEmpty" [model.Term{list = []}]))
 expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
 ```
 
@@ -4696,19 +4148,16 @@ expected: print.model.term model.Term{literal = model.Literal{boolean = true}}
 **Provisions**: `model.Name{"hydra.core.lib.lists.isEmpty.testsZeroLength"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.isEmpty"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "a"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.isEmpty"
+      [model.Term{list = [model.Term{literal = model.Literal{string = "a"}}]}]))
 expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 ```
 
@@ -4721,43 +4170,40 @@ expected: print.model.term model.Term{literal = model.Literal{boolean = false}}
 **Provisions**: `model.Name{"hydra.core.lib.lists.partition.splitsBySatisfaction"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.partition"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.partition"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.gt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.gt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 3:int32}}}}}}}}},
-        argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 3:int32}}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}}]}]))
 expected: print.model.term
   model.Term{
     pair = (
@@ -4770,7 +4216,7 @@ expected: print.model.term
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]})⟨model.Term⟩⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]})}
 ```
 
 ##### partition even numbers
@@ -4778,37 +4224,34 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.partition.splitsBySatisfaction"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.partition"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
-                  application = model.Application{
-                    function = model.Term{
-                      variable = model.Name{"hydra.core.lib.math.even"}},
-                    argument = model.Term{
-                      variable = model.Name{"x"}}}}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.partition"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
+                  variable = model.Name{"hydra.core.lib.math.even"}},
+                argument = model.Term{
+                  variable = model.Name{"x"}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}}]}]))
 expected: print.model.term
   model.Term{
     pair = (
@@ -4821,7 +4264,7 @@ expected: print.model.term
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]})⟨model.Term⟩⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]})}
 ```
 
 #### boundaryCases
@@ -4831,40 +4274,37 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.partition.boundaryCases"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.partition"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.partition"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.lt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.lt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 10:int32}}}}}}}}},
-        argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 10:int32}}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     pair = (
@@ -4873,7 +4313,7 @@ expected: print.model.term
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]},
-        model.Term{list = []⟨model.Term⟩})⟨model.Term⟩⟨model.Term⟩}
+        model.Term{list = []})}
 ```
 
 ##### partition no elements
@@ -4881,49 +4321,46 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.partition.boundaryCases"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.partition"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.partition"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.gt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.gt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 10:int32}}}}}}}}},
-        argument = model.Term{
-          list = [
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
-expected: print.model.term
-  model.Term{
-    pair = (
-        model.Term{list = []⟨model.Term⟩},
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 10:int32}}}}}}},
         model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]})⟨model.Term⟩⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
+expected: print.model.term
+  model.Term{
+    pair = (
+        model.Term{list = []},
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]})}
 ```
 
 ##### empty list
@@ -4931,38 +4368,34 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.partition.boundaryCases"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.partition"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.partition"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.lt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.lt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 5:int32}}}}}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term
-  model.Term{pair = (model.Term{list = []⟨model.Term⟩}, model.Term{list = []⟨model.Term⟩})⟨model.Term⟩⟨model.Term⟩}
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 5:int32}}}}}}},
+        model.Term{list = []}]))
+expected: print.model.term model.Term{pair = (model.Term{list = []}, model.Term{list = []})}
 ```
 
 ### repeatsValueNTimes
@@ -4972,27 +4405,18 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.replicate.repeatsValueNTimes"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.replicate"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 3:int32}}}}},
-        argument = model.Term{
-          literal = model.Literal{
-            integer = model.IntegerValue{
-              int32 = 42:int32}}}}})
+    (utils.primApply
+      "hydra.core.lib.lists.replicate"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5006,28 +4430,19 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.replicate.repeatsValueNTimes"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.replicate"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 0:int32}}}}},
-        argument = model.Term{
-          literal = model.Literal{
-            integer = model.IntegerValue{
-              int32 = 1:int32}}}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.replicate"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 #### replicate once
@@ -5035,27 +4450,18 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.replicate.repeatsValueNTimes"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.replicate"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 1:int32}}}}},
-        argument = model.Term{
-          literal = model.Literal{
-            integer = model.IntegerValue{
-              int32 = 99:int32}}}}})
+    (utils.primApply
+      "hydra.core.lib.lists.replicate"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 99:int32}}}]))
 expected: print.model.term
   model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 99:int32}}}]}
 ```
@@ -5065,24 +4471,18 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.replicate.repeatsValueNTimes"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.replicate"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 2:int32}}}}},
-        argument = model.Term{literal = model.Literal{string = "hello"}}}})
+    (utils.primApply
+      "hydra.core.lib.lists.replicate"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+        model.Term{literal = model.Literal{string = "hello"}}]))
 expected: print.model.term
   model.Term{
     list = [model.Term{literal = model.Literal{string = "hello"}}, model.Term{literal = model.Literal{string = "hello"}}]}
@@ -5095,23 +4495,22 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.reverse.reversesElementOrder"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.reverse"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.reverse"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5126,19 +4525,16 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.reverse.reversesElementOrder"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.reverse"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.reverse"
+      [model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]))
 expected: print.model.term
   model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}
 ```
@@ -5148,19 +4544,15 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.reverse.reversesElementOrder"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.reverse"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.reverse" [model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 #### two elements
@@ -5168,21 +4560,20 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.reverse.reversesElementOrder"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.reverse"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.reverse"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5195,22 +4586,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.reverse.reversesElementOrder"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.reverse"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.reverse"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{string = "a"}},
             model.Term{literal = model.Literal{string = "b"}},
-            model.Term{literal = model.Literal{string = "c"}}]}}})
+            model.Term{literal = model.Literal{string = "c"}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5226,21 +4616,16 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.singleton.wrapsOneElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.singleton"}},
-        argument = model.Term{
-          literal = model.Literal{
-            integer = model.IntegerValue{
-              int32 = 42:int32}}}}})
+    (utils.primApply
+      "hydra.core.lib.lists.singleton"
+      [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]))
 expected: print.model.term
   model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}
 ```
@@ -5250,21 +4635,16 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.singleton.wrapsOneElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.singleton"}},
-        argument = model.Term{
-          literal = model.Literal{
-            integer = model.IntegerValue{
-              int32 = -1:int32}}}}})
+    (utils.primApply
+      "hydra.core.lib.lists.singleton"
+      [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = -1:int32}}}]))
 expected: print.model.term
   model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = -1:int32}}}]}
 ```
@@ -5274,21 +4654,16 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.singleton.wrapsOneElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.singleton"}},
-        argument = model.Term{
-          literal = model.Literal{
-            integer = model.IntegerValue{
-              int32 = 0:int32}}}}})
+    (utils.primApply
+      "hydra.core.lib.lists.singleton"
+      [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}]))
 expected: print.model.term
   model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}]}
 ```
@@ -5298,18 +4673,14 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.singleton.wrapsOneElement"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.singleton"}},
-        argument = model.Term{literal = model.Literal{string = "hello"}}}})
+    (utils.primApply "hydra.core.lib.lists.singleton" [model.Term{literal = model.Literal{string = "hello"}}]))
 expected: print.model.term model.Term{list = [model.Term{literal = model.Literal{string = "hello"}}]}
 ```
 
@@ -5320,23 +4691,23 @@ expected: print.model.term model.Term{list = [model.Term{literal = model.Literal
 **Provisions**: `model.Name{"hydra.core.lib.lists.sort.ordersAscending"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.sort"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.sort"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5352,21 +4723,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.sort.ordersAscending"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.sort"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.sort"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5380,21 +4751,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.sort.ordersAscending"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.sort"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.sort"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5408,18 +4779,16 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.sort.ordersAscending"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.sort"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.sort"
+      [model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]))
 expected: print.model.term
   model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}
 ```
@@ -5429,18 +4798,15 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.sort.ordersAscending"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.sort"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.sort" [model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 #### duplicates
@@ -5448,23 +4814,23 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.sort.ordersAscending"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.sort"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.sort"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5480,21 +4846,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.sort.ordersAscending"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.sort"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.sort"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{string = "zebra"}},
             model.Term{literal = model.Literal{string = "apple"}},
-            model.Term{literal = model.Literal{string = "banana"}}]}}})
+            model.Term{literal = model.Literal{string = "banana"}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5512,26 +4878,22 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.sortBy.ordersByKeyFunction"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.sortBy"}},
-            argument = model.Term{
-              variable = model.Name{"hydra.core.lib.strings.length"}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.sortBy"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.strings.length"}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{string = "hello"}},
             model.Term{literal = model.Literal{string = "hi"}},
-            model.Term{literal = model.Literal{string = "world"}}]}}})
+            model.Term{literal = model.Literal{string = "world"}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5545,26 +4907,22 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.sortBy.ordersByKeyFunction"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.sortBy"}},
-            argument = model.Term{
-              variable = model.Name{"hydra.core.lib.math.negate"}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.sortBy"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.negate"}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5578,26 +4936,22 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.sortBy.ordersByKeyFunction"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.sortBy"}},
-            argument = model.Term{
-              variable = model.Name{"hydra.core.lib.math.abs"}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.sortBy"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.abs"}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = -1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = -3:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5613,23 +4967,17 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.sortBy.boundaryInputs"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.sortBy"}},
-            argument = model.Term{
-              variable = model.Name{"hydra.core.lib.strings.length"}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.sortBy"
+      [model.Term{variable = model.Name{"hydra.core.lib.strings.length"}}, model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ##### single string element
@@ -5637,23 +4985,18 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.sortBy.boundaryInputs"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.sortBy"}},
-            argument = model.Term{
-              variable = model.Name{"hydra.core.lib.strings.length"}}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "test"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.sortBy"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.strings.length"}},
+        model.Term{list = [model.Term{literal = model.Literal{string = "test"}}]}]))
 expected: print.model.term model.Term{list = [model.Term{literal = model.Literal{string = "test"}}]}
 ```
 
@@ -5664,42 +5007,39 @@ expected: print.model.term model.Term{list = [model.Term{literal = model.Literal
 **Provisions**: `model.Name{"hydra.core.lib.lists.span.splitsAtFirstNonMatch"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.span"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.span"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.lt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.lt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 3:int32}}}}}}}}},
-        argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 3:int32}}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}]))
 expected: print.model.term
   model.Term{
     pair = (
@@ -5711,7 +5051,7 @@ expected: print.model.term
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]})⟨model.Term⟩⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]})}
 ```
 
 #### span all elements
@@ -5719,40 +5059,37 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.span.splitsAtFirstNonMatch"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.span"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.span"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.lt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.lt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 10:int32}}}}}}}}},
-        argument = model.Term{
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 10:int32}}}}}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     pair = (
@@ -5761,7 +5098,7 @@ expected: print.model.term
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]},
-        model.Term{list = []⟨model.Term⟩})⟨model.Term⟩⟨model.Term⟩}
+        model.Term{list = []})}
 ```
 
 #### span no elements
@@ -5769,49 +5106,46 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.span.splitsAtFirstNonMatch"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.span"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.span"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.gt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.gt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 10:int32}}}}}}}}},
-        argument = model.Term{
-          list = [
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
-expected: print.model.term
-  model.Term{
-    pair = (
-        model.Term{list = []⟨model.Term⟩},
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 10:int32}}}}}}},
         model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]})⟨model.Term⟩⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
+expected: print.model.term
+  model.Term{
+    pair = (
+        model.Term{list = []},
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]})}
 ```
 
 #### empty list
@@ -5819,38 +5153,34 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.span.splitsAtFirstNonMatch"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.span"}},
-            argument = model.Term{
-              lambda = model.Lambda{
-                parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
-                body = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.span"
+      [
+        model.Term{
+          lambda = model.Lambda{
+            parameter = model.Name{"x"},
+            domain = none,
+            body = model.Term{
+              application = model.Application{
+                function = model.Term{
                   application = model.Application{
                     function = model.Term{
-                      application = model.Application{
-                        function = model.Term{
-                          variable = model.Name{"hydra.core.lib.ordering.lt"}},
-                        argument = model.Term{
-                          variable = model.Name{"x"}}}},
+                      variable = model.Name{"hydra.core.lib.ordering.lt"}},
                     argument = model.Term{
-                      literal = model.Literal{
-                        integer = model.IntegerValue{
-                          int32 = 5:int32}}}}}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term
-  model.Term{pair = (model.Term{list = []⟨model.Term⟩}, model.Term{list = []⟨model.Term⟩})⟨model.Term⟩⟨model.Term⟩}
+                      variable = model.Name{"x"}}}},
+                argument = model.Term{
+                  literal = model.Literal{
+                    integer = model.IntegerValue{
+                      int32 = 5:int32}}}}}}},
+        model.Term{list = []}]))
+expected: print.model.term model.Term{pair = (model.Term{list = []}, model.Term{list = []})}
 ```
 
 ### take
@@ -5862,30 +5192,24 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.take.takesFromFront"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.take"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 2:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.take"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5898,28 +5222,22 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.take.takesFromFront"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.take"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 3:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.take"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5933,27 +5251,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.take.takesFromFront"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.take"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 5:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.take"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -5966,25 +5278,17 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.take.takesFromFront"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.take"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 3:int32}}}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.take"
+      [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}, model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 #### nonPositiveIsEmpty
@@ -5994,29 +5298,23 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.take.nonPositiveIsEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.take"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = 0:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.take"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ##### take negative amount
@@ -6024,29 +5322,23 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.take.nonPositiveIsEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.take"}},
-            argument = model.Term{
-              literal = model.Literal{
-                integer = model.IntegerValue{
-                  int32 = -1:int32}}}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.take"
+      [
+        model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = -1:int32}}},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ### swapsRowsAndColumns
@@ -6056,18 +5348,17 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.transpose.swapsRowsAndColumns"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.transpose"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.transpose"
+      [
+        model.Term{
           list = [
             model.Term{
               list = [
@@ -6078,7 +5369,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               list = [
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}},
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}}]}]}}})
+                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}}]}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -6101,19 +5392,15 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.transpose.swapsRowsAndColumns"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.transpose"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.transpose" [model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 #### single row
@@ -6121,24 +5408,23 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.transpose.swapsRowsAndColumns"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.transpose"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.transpose"
+      [
+        model.Term{
           list = [
             model.Term{
               list = [
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]}}})
+                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -6152,22 +5438,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.transpose.swapsRowsAndColumns"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.transpose"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.transpose"
+      [
+        model.Term{
           list = [
             model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]},
             model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
-            model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]}}})
+            model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -6183,18 +5468,17 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.transpose.swapsRowsAndColumns"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          variable = model.Name{"hydra.core.lib.lists.transpose"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.transpose"
+      [
+        model.Term{
           list = [
             model.Term{
               list = [
@@ -6205,7 +5489,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               list = [
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}},
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}}]}]}}})
+                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}}]}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -6230,21 +5514,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.uncons.splitsHeadAndTail"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.uncons"}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.uncons"
+      [
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
 expected: print.model.term
   model.Term{
     optional = given model.Term{
@@ -6253,7 +5537,7 @@ expected: print.model.term
             model.Term{
               list = [
                 model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]})⟨model.Term⟩⟨model.Term⟩}}
+                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]})}}
 ```
 
 ##### single element
@@ -6261,24 +5545,20 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.uncons.splitsHeadAndTail"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.uncons"}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.uncons"
+      [model.Term{list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}]}]))
 expected: print.model.term
   model.Term{
     optional = given model.Term{
-        pair = (
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}},
-            model.Term{list = []⟨model.Term⟩})⟨model.Term⟩⟨model.Term⟩}}
+        pair = (model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}}, model.Term{list = []})}}
 ```
 
 #### noneWhenEmpty
@@ -6288,18 +5568,15 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.uncons.noneWhenEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{variable = model.Name{"hydra.core.lib.lists.uncons"}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{optional = none⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.uncons" [model.Term{list = []}]))
+expected: print.model.term model.Term{optional = none}
 ```
 
 ### zip
@@ -6311,44 +5588,41 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.zip.pairsElementwise"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.zip"}},
-            argument = model.Term{
-              list = [
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.zip"
+      [
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{string = "a"}},
             model.Term{literal = model.Literal{string = "b"}},
-            model.Term{literal = model.Literal{string = "c"}}]}}})
+            model.Term{literal = model.Literal{string = "c"}}]}]))
 expected: print.model.term
   model.Term{
     list = [
       model.Term{
         pair = (
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{string = "a"}})⟨model.Term⟩⟨model.Term⟩},
+            model.Term{literal = model.Literal{string = "a"}})},
       model.Term{
         pair = (
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{string = "b"}})⟨model.Term⟩⟨model.Term⟩},
+            model.Term{literal = model.Literal{string = "b"}})},
       model.Term{
         pair = (
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
-            model.Term{literal = model.Literal{string = "c"}})⟨model.Term⟩⟨model.Term⟩}]}
+            model.Term{literal = model.Literal{string = "c"}})}]}
 ```
 
 ##### first list shorter
@@ -6356,39 +5630,36 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.zip.pairsElementwise"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.zip"}},
-            argument = model.Term{
-              list = [
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.zip"
+      [
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{string = "a"}},
             model.Term{literal = model.Literal{string = "b"}},
-            model.Term{literal = model.Literal{string = "c"}}]}}})
+            model.Term{literal = model.Literal{string = "c"}}]}]))
 expected: print.model.term
   model.Term{
     list = [
       model.Term{
         pair = (
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{string = "a"}})⟨model.Term⟩⟨model.Term⟩},
+            model.Term{literal = model.Literal{string = "a"}})},
       model.Term{
         pair = (
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{string = "b"}})⟨model.Term⟩⟨model.Term⟩}]}
+            model.Term{literal = model.Literal{string = "b"}})}]}
 ```
 
 ##### second list shorter
@@ -6396,37 +5667,34 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.zip.pairsElementwise"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.zip"}},
-            argument = model.Term{
-              list = [
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "a"}}, model.Term{literal = model.Literal{string = "b"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.zip"
+      [
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]},
+        model.Term{
+          list = [model.Term{literal = model.Literal{string = "a"}}, model.Term{literal = model.Literal{string = "b"}}]}]))
 expected: print.model.term
   model.Term{
     list = [
       model.Term{
         pair = (
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            model.Term{literal = model.Literal{string = "a"}})⟨model.Term⟩⟨model.Term⟩},
+            model.Term{literal = model.Literal{string = "a"}})},
       model.Term{
         pair = (
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{string = "b"}})⟨model.Term⟩⟨model.Term⟩}]}
+            model.Term{literal = model.Literal{string = "b"}})}]}
 ```
 
 #### emptyWhenEitherEmpty
@@ -6436,24 +5704,20 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.zip.emptyWhenEitherEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.zip"}},
-            argument = model.Term{
-              list = []⟨model.Term⟩}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "a"}}, model.Term{literal = model.Literal{string = "b"}}]}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.zip"
+      [
+        model.Term{list = []},
+        model.Term{
+          list = [model.Term{literal = model.Literal{string = "a"}}, model.Term{literal = model.Literal{string = "b"}}]}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ##### empty second list
@@ -6461,25 +5725,22 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.zip.emptyWhenEitherEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.zip"}},
-            argument = model.Term{
-              list = [
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.zip"
+      [
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
+        model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ##### both empty lists
@@ -6487,23 +5748,15 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.zip.emptyWhenEitherEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.lists.zip"}},
-            argument = model.Term{
-              list = []⟨model.Term⟩}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply "hydra.core.lib.lists.zip" [model.Term{list = []}, model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ### zipWith
@@ -6515,33 +5768,27 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.zipWith.combinesElementwiseByFunction"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.zipWith"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.add"}}}},
-            argument = model.Term{
-              list = [
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.zipWith"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.add"}},
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -6555,32 +5802,26 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.zipWith.combinesElementwiseByFunction"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.zipWith"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.add"}}}},
-            argument = model.Term{
-              list = [
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.zipWith"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.add"}},
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 6:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -6593,32 +5834,26 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.zipWith.combinesElementwiseByFunction"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.zipWith"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.add"}}}},
-            argument = model.Term{
-              list = [
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.zipWith"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.add"}},
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}}})
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 5:int32}}}]}]))
 expected: print.model.term
   model.Term{
     list = [
@@ -6631,27 +5866,21 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.zipWith.combinesElementwiseByFunction"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.zipWith"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.strings.concat2"}}}},
-            argument = model.Term{
-              list = [model.Term{literal = model.Literal{string = "a"}}, model.Term{literal = model.Literal{string = "b"}}]}}},
-        argument = model.Term{
-          list = [model.Term{literal = model.Literal{string = "1"}}, model.Term{literal = model.Literal{string = "2"}}]}}})
+    (utils.primApply
+      "hydra.core.lib.lists.zipWith"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.strings.concat2"}},
+        model.Term{
+          list = [model.Term{literal = model.Literal{string = "a"}}, model.Term{literal = model.Literal{string = "b"}}]},
+        model.Term{
+          list = [model.Term{literal = model.Literal{string = "1"}}, model.Term{literal = model.Literal{string = "2"}}]}]))
 expected: print.model.term
   model.Term{
     list = [model.Term{literal = model.Literal{string = "a1"}}, model.Term{literal = model.Literal{string = "b2"}}]}
@@ -6664,31 +5893,24 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.lists.zipWith.emptyWhenEitherEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.zipWith"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.add"}}}},
-            argument = model.Term{
-              list = []⟨model.Term⟩}}},
-        argument = model.Term{
+    (utils.primApply
+      "hydra.core.lib.lists.zipWith"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.add"}},
+        model.Term{list = []},
+        model.Term{
           list = [
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
             model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}]))
+expected: print.model.term model.Term{list = []}
 ```
 
 ##### empty second list
@@ -6696,28 +5918,22 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.lists.zipWith.emptyWhenEitherEmpty"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+actual: eithers.either
+  (λe. "<<eval error>>")
+  (λt. print.model.term t)
+  (reduction.reduceTerm
     testGraph.testContext
     testGraph.testGraph
     true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              application = model.Application{
-                function = model.Term{
-                  variable = model.Name{"hydra.core.lib.lists.zipWith"}},
-                argument = model.Term{
-                  variable = model.Name{"hydra.core.lib.math.add"}}}},
-            argument = model.Term{
-              list = [
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]}}},
-        argument = model.Term{list = []⟨model.Term⟩}}})
-expected: print.model.term model.Term{list = []⟨model.Term⟩}
+    (utils.primApply
+      "hydra.core.lib.lists.zipWith"
+      [
+        model.Term{variable = model.Name{"hydra.core.lib.math.add"}},
+        model.Term{
+          list = [
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]},
+        model.Term{list = []}]))
+expected: print.model.term model.Term{list = []}
 ```
