@@ -92,6 +92,7 @@ import qualified Hydra.Sources.Kernel.Terms.Validate.Core  as ValidateCore
 import qualified Hydra.Sources.Kernel.Terms.Variables       as Variables
 import qualified Hydra.Sources.Kernel.Terms.Validate.Packaging as ValidatePackaging
 import qualified Hydra.Sources.Kernel.Terms.Validate.Paths  as ValidatePaths
+import qualified Hydra.Sources.Kernel.Terms.Validate.Totality as ValidateTotality
 
 
 kernelTermsModules :: [Module]
@@ -186,6 +187,7 @@ kernelPrimaryTermsModules = [
   ValidateCore.module_,
   ValidatePackaging.module_,
   ValidatePaths.module_,
+  ValidateTotality.module_,
   Variables.module_]
 
 -- | The primitive-defining hydra.lib.* modules (a subset of kernelTermsModules).

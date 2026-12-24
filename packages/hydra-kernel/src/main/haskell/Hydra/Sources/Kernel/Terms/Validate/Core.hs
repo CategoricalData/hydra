@@ -1148,6 +1148,7 @@ kernelDefaultCoreProfile = define "kernelDefaultCoreProfile" $
           , _InvalidTermError_missingRecordFields
           , _InvalidTermError_nestedTermAnnotation
           , _InvalidTermError_nominalTypeKindMismatch
+          , _InvalidTermError_nonTotalRecursion
           , _InvalidTermError_redundantWrapUnwrap
           , _InvalidTermError_selfApplication
           , _InvalidTermError_termVariableShadowing

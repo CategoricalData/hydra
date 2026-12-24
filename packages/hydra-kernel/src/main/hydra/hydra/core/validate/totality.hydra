@@ -1,0 +1,474 @@
+# hydra-syntax: 2
+## The totality rule: recursive term definitions must be structural or bounded by a decreasing fuel parameter
+module hydra.core.validate.totality
+
+import hydra.core.analysis
+import hydra.core.error.model
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.math
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.ordering
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.model
+import hydra.core.rewriting
+import hydra.core.sorting
+import hydra.core.strip
+import hydra.core.validate.model
+import hydra.core.validation
+import hydra.core.variables
+
+## The totality rule: every recursive group of term definitions must be structural or bounded by a decreasing fuel parameter.
+##
+## A recursive group is a strongly connected component of the reference graph among the given definitions
+## (or among the bindings of one let term) which contains a cycle.
+## It is accepted iff every member has an argument position at which every recursive call to that member either
+## (1) passes a strict subterm of a parameter of the caller (structural recursion), or
+## (2) passes `sub n 1` for a parameter n of the caller, from within the else-branch of a guard `ifElse (lte n 0) ...`
+##     (the fuel idiom; `lt n 1`, and `gt n 0` / `gte n 1` with the branches swapped, are equivalent guards).
+## Anything the analysis does not recognize is a violation.
+##
+## Guidance for writing total code (the checker sees only the recursion shape, not what a base case returns):
+## 1. Prefer structural recursion: recurse on a strict subterm, on the tail of a list parameter, or on a shrinking collection.
+## 2. A bound that is unreachable by counting is allowed in place of fuel plus Either (Josh, 2026-12-19), under three conditions:
+##    (a) the bound (e.g. a list of rounds, one element per vertex plus slack) is built inside the function from its own input,
+##        never supplied by an outside caller, which could pass too small a bound and silently truncate the result;
+##        use an internal worker and keep the public signature;
+##    (b) the base case returns an ordinary value of the result type (e.g. the current state), with a comment giving the
+##        counting argument for why it cannot be reached on valid input;
+##    (c) the slack in the bound is justified in that same comment.
+## 3. Where no bound can be derived from the input, use the fuel idiom with an Either Error result: the exhausted branch returns an error.
+## There is no blessed default or "unreachable" value beyond case 2.
+## The analysis is conservative but approximate: the measure is tracked per variable, not per parameter,
+## so a mutual group whose calls permute decreasing positions is not distinguished from a genuinely decreasing one.
+## The rule cannot detect silent value defaults; reviews must catch those.
+##
+## Check the given definitions (name, body) against the totality rule, returning the violations as (enclosing definition, error) pairs if the profile enables the rule. Definitions in the exempt set are skipped (the transitional exemptions of #908)
+term checkTotality = λp, exempt, defs. ifElse
+  (enabled p Name{"hydra.core.error.model.InvalidTermError.nonTotalRecursion"})
+  (totalityViolations exempt defs)
+  []
+
+## Collect the recursive calls to members of the group within a term. Each call is reported as the name of the callee together with the argument positions at which the call is decreasing. The params are the parameters of the enclosing definition, small the variables known to be strictly smaller than some parameter, and guarded the parameters known to be positive
+term collectCalls = λgroup, params, small, guarded, t.
+  let dflt := lists.concat
+      (lists.map (λc. collectCalls group params small guarded c) (subterms t)) in
+  case Term t {
+    annotated at = collectCalls group params small guarded (AnnotatedTerm/body at),
+    cases cs = lists.concat
+      [
+        lists.concat
+          (lists.map
+            (λalt.
+              let h := deannotateAndDetypeTerm (CaseAlternative/handler alt) in
+              case Term h {
+                lambda l = collectCalls
+                    group
+                    params
+                    (sets.insert (Lambda/parameter l) small)
+                    guarded
+                    (Lambda/body l),
+                _ = collectCalls group params small guarded h})
+            (CaseStatement/cases cs)),
+        optionals.match
+          (CaseStatement/default cs)
+          []
+          (λd. collectCalls group params small guarded d)],
+    application app =
+      let spined := applicationSpine app in
+      let hd := deannotateAndDetypeTerm (first spined) in
+      let args := second spined in
+      let argCalls := λsm, gd. lists.concat
+          (lists.map (λa. collectCalls group params sm gd a) args) in
+      case Term hd {
+        cases cs =
+          let scrutLeq := optionals.match
+              (lists.head args)
+              false
+              (λs. gte (measure params small s) 1:int32) in
+          lists.concat
+            [
+              lists.concat
+                (lists.map
+                  (λalt.
+                    let h := deannotateAndDetypeTerm (CaseAlternative/handler alt) in
+                    case Term h {
+                      lambda l = collectCalls
+                          group
+                          params
+                          (ifElse scrutLeq (sets.insert (Lambda/parameter l) small) small)
+                          guarded
+                          (Lambda/body l),
+                      variable w = ifElse (sets.member w group)
+                          [(w, ifElse scrutLeq [0:int32] [])]
+                          [],
+                      application ap =
+                        let sp := applicationSpine ap in
+                        case Term (deannotateAndDetypeTerm (first sp)) {
+                          variable w = ifElse (sets.member w group)
+                              (lists.cons
+                                (w, ifElse
+                                  scrutLeq
+                                  (lists.cons
+                                    (lists.length (second sp))
+                                    (okPositions params small guarded 0:int32 (second sp)))
+                                  (okPositions params small guarded 0:int32 (second sp)))
+                                (lists.concat
+                                  (lists.map
+                                    (λb. collectCalls group params small guarded b)
+                                    (second sp))))
+                              (collectCalls group params small guarded h),
+                          _ = collectCalls group params small guarded h},
+                      _ = collectCalls group params small guarded h})
+                  (CaseStatement/cases cs)),
+              optionals.match
+                (CaseStatement/default cs)
+                []
+                (λd. collectCalls group params small guarded d),
+              argCalls small guarded],
+        variable v = ifElse (sets.member v group)
+            (lists.cons
+              (v, okPositions params small guarded 0:int32 args)
+              (argCalls small guarded))
+            (ifElse (equal v Name{"hydra.core.lib.logic.ifElse"})
+              (optionals.match
+                (optionals.bind (lists.head args) (λc. guardClassification params c))
+                (argCalls small guarded)
+                (λg.
+                  let guardedSmall := sets.insert (first g) guarded in
+                  lists.concat
+                    [
+                      optionals.match
+                        (lists.head args)
+                        []
+                        (λc. collectCalls group params small guarded c),
+                      optionals.match
+                        (lists.at 1:int32 args)
+                        []
+                        (λa. collectCalls group params small (ifElse (second g) guarded guardedSmall) a),
+                      optionals.match
+                        (lists.at 2:int32 args)
+                        []
+                        (λb. collectCalls group params small (ifElse (second g) guardedSmall guarded) b)]))
+              (ifElse (sets.member v higherOrderFunctions)
+                (let strictArg := optionals.match
+                    (ifElse (sets.member v collectionFirstFunctions) (lists.head args) (lists.last args))
+                    false
+                    (λa. gte (measure params small a) 1:int32) in
+                  lists.concat
+                    (lists.map
+                      (λa.
+                        let lp := lambdaParams a in
+                        case Term (deannotateAndDetypeTerm a) {
+                          lambda _ = collectCalls
+                              group
+                              params
+                              (optionals.match
+                                (lists.last (first lp))
+                                small
+                                (λx. ifElse strictArg (sets.insert x small) small))
+                              guarded
+                              (second lp),
+                          variable w = ifElse (sets.member w group)
+                              [(w, ifElse strictArg [0:int32] [])]
+                              [],
+                          application ap =
+                            let sp := applicationSpine ap in
+                            case Term (deannotateAndDetypeTerm (first sp)) {
+                              variable w = ifElse (sets.member w group)
+                                  (lists.cons
+                                    (w, ifElse
+                                      strictArg
+                                      (lists.cons
+                                        (lists.length (second sp))
+                                        (okPositions params small guarded 0:int32 (second sp)))
+                                      (okPositions params small guarded 0:int32 (second sp)))
+                                    (lists.concat
+                                      (lists.map
+                                        (λb. collectCalls group params small guarded b)
+                                        (second sp))))
+                                  (collectCalls group params small guarded a),
+                              _ = collectCalls group params small guarded a},
+                          _ = collectCalls group params small guarded a})
+                      args))
+                (argCalls small guarded))),
+        lambda l = lists.concat2
+            (collectCalls
+              group
+              params
+              (optionals.match
+                (lists.head args)
+                small
+                (λa. ifElse
+                  (gte (measure params small a) 2:int32)
+                  (sets.insert (Lambda/parameter l) small)
+                  small))
+              guarded
+              (Lambda/body l))
+            (argCalls small guarded),
+        _ = lists.concat2 (collectCalls group params small guarded hd) (argCalls small guarded)},
+    lambda l = collectCalls group params small guarded (Lambda/body l),
+    let lt =
+      let newSmall := lists.foldl
+          (λacc, b. ifElse
+              (gte (measure params acc (Binding/term b)) 2:int32)
+              (sets.insert (Binding/name b) acc)
+              acc)
+          small
+          (Let/bindings lt) in
+      lists.concat
+        (lists.cons
+          (collectCalls group params newSmall guarded (Let/body lt))
+          (lists.map (λb. collectCalls group params newSmall guarded (Binding/term b)) (Let/bindings lt))),
+    variable v = ifElse (sets.member v group) [(v, [])] [],
+    _ = dflt}
+
+## Higher-order library functions whose collection argument comes first (for the others it comes last)
+term collectionFirstFunctions = sets.fromList
+  [
+    Name{"hydra.core.lib.eithers.bind"},
+    Name{"hydra.core.lib.lists.bind"},
+    Name{"hydra.core.lib.optionals.bind"},
+    Name{"hydra.core.lib.optionals.match"}]
+
+## Check whether a term is `sub n 1` for a parameter n that is known to be positive at this point
+term fuelDecrement = λguarded, t.
+  case Term (deannotateAndDetypeTerm t) {
+    application app =
+      let spined := applicationSpine app in
+      case Term (deannotateAndDetypeTerm (first spined)) {
+        variable v = and
+            (equal v Name{"hydra.core.lib.math.sub"})
+            (optionals.match
+              (lists.at 0:int32 (second spined))
+              false
+              (λx. optionals.match
+                (lists.at 1:int32 (second spined))
+                false
+                (λy. and
+                  (case Term (deannotateAndDetypeTerm x) {
+                    variable n = sets.member n guarded,
+                    _ = false})
+                  (equal (intLiteral y) (given 1:int32))))),
+        _ = false},
+    _ = false}
+
+## Check one recursive group, given the name of the enclosing definition and the members (name, body). Reports each member that has no argument position at which every recursive call to it is decreasing
+term groupViolations = λexempt, def, members.
+  let names := lists.map first members in
+  let group := sets.fromList names in
+  let calls := lists.concat
+      (lists.map
+        (λm.
+          let lp := lambdaParams (second m) in
+          collectCalls group (sets.fromList (first lp)) sets.empty sets.empty (second lp))
+        members) in
+  ifElse (sets.member def exempt) [] (lists.concat
+    (lists.map
+      (λn.
+        let positions := lists.map
+            second
+            (lists.filter (λc. equal (first c) n) calls) in
+        let common := optionals.match
+            (lists.uncons positions)
+            sets.empty
+            (λuc. lists.foldl
+              (λacc, ps. sets.intersection acc (sets.fromList ps))
+              (sets.fromList (first uc))
+              (second uc)) in
+        ifElse
+          (sets.isEmpty common)
+          [
+            (def, InvalidTermError{
+              nonTotalRecursion = NonTotalRecursionError{
+                definition = def,
+                member = n,
+                group = names}})]
+          [])
+      names))
+
+## Recognize a fuel guard `lte n 0`, `lt n 1`, `gt n 0` or `gte n 1` on a variable n which is one of the parameters. Yields n, and whether the then-branch is the exhausted one
+term guardClassification = λparams, c.
+  case Term (deannotateAndDetypeTerm c) {
+    application app =
+      let spined := applicationSpine app in
+      let args := second spined in
+      let subject := optionals.bind
+          (lists.at 0:int32 args)
+          (λx. case Term (deannotateAndDetypeTerm x) {
+            variable n = ifElse (sets.member n params) (given n) none,
+            _ = none}) in
+      let bound := optionals.bind
+          (lists.at 1:int32 args)
+          (λy. intLiteral y) in
+      case Term (deannotateAndDetypeTerm (first spined)) {
+        variable v = optionals.bind
+            subject
+            (λn. optionals.bind
+              bound
+              (λk.
+                ifElse
+                  (and (equal v Name{"hydra.core.lib.ordering.lte"}) (equal k 0:int32))
+                  (given (n, true))
+                  (ifElse
+                    (and (equal v Name{"hydra.core.lib.ordering.lt"}) (equal k 1:int32))
+                    (given (n, true))
+                    (ifElse
+                      (and (equal v Name{"hydra.core.lib.ordering.gt"}) (equal k 0:int32))
+                      (given (n, false))
+                      (ifElse
+                        (and (equal v Name{"hydra.core.lib.ordering.gte"}) (equal k 1:int32))
+                        (given (n, false))
+                        none))))),
+        _ = none},
+    _ = none}
+
+## Library functions whose function arguments are applied to elements of their collection arguments
+term higherOrderFunctions = sets.fromList
+  [
+    Name{"hydra.core.lib.eithers.bimap"},
+    Name{"hydra.core.lib.eithers.bind"},
+    Name{"hydra.core.lib.eithers.either"},
+    Name{"hydra.core.lib.eithers.map"},
+    Name{"hydra.core.lib.eithers.mapList"},
+    Name{"hydra.core.lib.lists.bind"},
+    Name{"hydra.core.lib.lists.filter"},
+    Name{"hydra.core.lib.lists.find"},
+    Name{"hydra.core.lib.lists.foldl"},
+    Name{"hydra.core.lib.lists.foldr"},
+    Name{"hydra.core.lib.lists.map"},
+    Name{"hydra.core.lib.maps.bimap"},
+    Name{"hydra.core.lib.maps.filter"},
+    Name{"hydra.core.lib.maps.map"},
+    Name{"hydra.core.lib.optionals.bind"},
+    Name{"hydra.core.lib.optionals.map"},
+    Name{"hydra.core.lib.optionals.mapOptional"},
+    Name{"hydra.core.lib.optionals.match"},
+    Name{"hydra.core.lib.pairs.bimap"},
+    Name{"hydra.core.lib.sets.map"}]
+
+## The value of an integer literal term, if the term is an int32 literal
+term intLiteral = λt.
+  case Term (deannotateAndDetypeTerm t) {
+    literal lit = case Literal lit {
+      integer iv = case IntegerValue iv {
+        int32 n = given n,
+        _ = none},
+      _ = none},
+    _ = none}
+
+## Peel the leading lambdas off a term, returning the parameter names and the body
+term lambdaParams = λt.
+  case Term (deannotateAndDetypeTerm t) {
+    lambda l =
+      let inner := lambdaParams (Lambda/body l) in
+      (lists.cons (Lambda/parameter l) (first inner), second inner),
+    _ = ([], t)}
+
+## Classify a term relative to the parameters of the enclosing definition: 2 if it is strictly smaller than a parameter (or than a variable already known to be), 1 if it is a parameter or at most as large as one, 0 otherwise
+term measure = λparams, small, t.
+  case Term t {
+    annotated at = measure params small (AnnotatedTerm/body at),
+    application app =
+      let f := deannotateAndDetypeTerm (Application/function app) in
+      let m := measure params small (Application/argument app) in
+      case Term f {
+        project _ = ifElse (gte m 1:int32) 2:int32 0:int32,
+        unwrap _ = ifElse (gte m 1:int32) 2:int32 0:int32,
+        variable fn = ifElse (sets.member fn strictFunctions)
+            (ifElse (gte m 1:int32) 2:int32 0:int32)
+            (ifElse (sets.member fn weakFunctions) m 0:int32),
+        _ = 0:int32},
+    typeApplication ta = measure params small (TypeApplicationTerm/body ta),
+    variable v = ifElse
+        (sets.member v small)
+        2:int32
+        (ifElse (sets.member v params) 1:int32 0:int32),
+    _ = 0:int32}
+
+## Find the binding groups of every let term within a term
+term nestedLets = λt.
+  lists.concat2
+    (case Term t {
+      let lt = [Let/bindings lt],
+      _ = []})
+    (lists.concat (lists.map (λc. nestedLets c) (subterms t)))
+
+## Check whether a call argument is decreasing: strictly smaller than a parameter, or a fuel decrement
+term okArg = λparams, small, guarded, a. or
+  (gte (measure params small a) 2:int32)
+  (fuelDecrement guarded a)
+
+## The argument positions at which the given arguments are decreasing, counting from the given position
+term okPositions = λparams, small, guarded, i, args.
+  optionals.match
+    (lists.uncons args)
+    []
+    (λuc.
+      let rest := okPositions params small guarded (add i 1:int32) (second uc) in
+      ifElse (okArg params small guarded (first uc)) (lists.cons i rest) rest)
+
+## Find the recursive groups among the given definitions (name, body): the strongly connected components of the reference graph which contain a cycle
+term recursiveGroups = λdefs.
+  let nameSet := sets.fromList (lists.map first defs) in
+  let adj := λd. sets.toList (sets.intersection (freeVariablesInTerm (second d)) nameSet) in
+  let isCycle := λcomp. ifElse
+      (gt (lists.length comp) 1:int32)
+      true
+      (optionals.match
+        (lists.head comp)
+        false
+        (λd. lists.member (first d) (adj d))) in
+  lists.filter isCycle (topologicalSortNodes first adj defs)
+
+## Functions whose result is strictly smaller than their argument
+term strictFunctions = sets.fromList
+  [
+    Name{"hydra.core.lib.lists.head"},
+    Name{"hydra.core.lib.lists.tail"},
+    Name{"hydra.core.lib.lists.uncons"},
+    Name{"hydra.core.lib.pairs.first"},
+    Name{"hydra.core.lib.pairs.second"},
+    Name{"hydra.core.rewriting.subterms"},
+    Name{"hydra.core.rewriting.subtypes"},
+    Name{"hydra.core.variables.applicationSpine"}]
+
+## All violations of the totality rule among the given definitions (name, body), including let-bound recursion within them, as (enclosing definition, error) pairs. Definitions in the exempt set are skipped
+term totalityViolations = λexempt, defs. lists.concat
+  (lists.concat2
+    (lists.map
+      (λg. optionals.match
+        (lists.head g)
+        []
+        (λm. groupViolations exempt (first m) g))
+      (recursiveGroups defs))
+    (lists.map
+      (λd. lists.concat
+        (lists.map
+          (λbindings. lists.concat
+            (lists.map
+              (λg. groupViolations exempt (first d) g)
+              (recursiveGroups (lists.map (λb. (Binding/name b, Binding/term b)) bindings))))
+          (nestedLets (second d))))
+      defs))
+
+## Functions whose result is at most as large as their argument
+term weakFunctions = sets.fromList
+  [
+    Name{"hydra.core.strip.deannotateAndDetypeTerm"},
+    Name{"hydra.core.strip.deannotateTerm"},
+    Name{"hydra.core.strip.deannotateType"},
+    Name{"hydra.core.strip.stripTypeLambdas"},
+    Name{"hydra.core.validate.totality.lambdaParams"}]
+
+## A copy of the given profile with the totality rule disabled, whether it was classified as an error or a warning. Use this to opt out of the rule in your own validation profile
+term withoutTotalityChecks = λp.
+  let rule := Name{"hydra.core.error.model.InvalidTermError.nonTotalRecursion"} in
+  ValidationProfile{
+    errorRules = sets.delete rule (ValidationProfile/errorRules p),
+    warningRules = sets.delete rule (ValidationProfile/warningRules p),
+    maxErrors = ValidationProfile/maxErrors p,
+    maxWarnings = ValidationProfile/maxWarnings p}
