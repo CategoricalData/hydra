@@ -16,7 +16,7 @@
   ],
   "dependencies": ["hydra-kernel"],
   "textualSources": "all",
-  "hydraAuthored": ["hydra.build.load", "hydra.build.merkle"],
+  "hydraAuthored": ["hydra.build.load", "hydra.build.merkle", "hydra.build.updatejson"],
   "modules": {
     "list": {
       "main": [
@@ -39,6 +39,7 @@
         "hydra.build.registry",
         "hydra.build.routing",
         "hydra.build.syncmatrix",
+        "hydra.build.updatejson",
         "hydra.build.versionconsistency",
         "hydra.build.walk"
       ],

@@ -103,9 +103,79 @@ public class UpdateJson {
             packages = textualPackages(hydraRoot);
         }
         for (String pkg : packages) {
-            updatePackage(hydraRoot, distJsonRoot, pkg);
+            if (!updatePackageWithKernel(hydraRoot, distJsonRoot, pkg)) {
+                updatePackage(hydraRoot, distJsonRoot, pkg);
+            }
         }
         log("done");
+    }
+
+    /**
+     * Regenerate a package's dist/json with the host-neutral hydra.build.updatejson.updatePackage (#672 C0a): this
+     * driver only reads the inputs and writes the result. Returns false, so that the Java pipeline below runs instead,
+     * when the host predates that function (the published 0.18.2 host does), or when HYDRA_UPDATE_JSON_DRIVER=java.
+     * HYDRA_UPDATE_JSON_DRIVER=kernel fails instead of falling back.
+     */
+    @SuppressWarnings("unchecked")
+    private static boolean updatePackageWithKernel(String hydraRoot, String distJsonRoot, String pkg) throws Exception {
+        String driver = System.getenv().getOrDefault("HYDRA_UPDATE_JSON_DRIVER", "auto");
+        require(List.of("auto", "kernel", "java").contains(driver),
+            "HYDRA_UPDATE_JSON_DRIVER must be auto, kernel or java, not " + driver);
+        if (driver.equals("java")) {
+            return false;
+        }
+        java.lang.reflect.Method updatePackage;
+        try {
+            updatePackage = Class.forName("hydra.build.Updatejson").getMethod("updatePackage",
+                Graph.class, String.class, List.class, List.class, List.class, List.class);
+        } catch (ClassNotFoundException | NoSuchMethodException e) {
+            require(!driver.equals("kernel"), pkg + ": HYDRA_UPDATE_JSON_DRIVER=kernel, but this host has no "
+                + "hydra.build.Updatejson.updatePackage");
+            return false;
+        }
+        Path pkgDir = Paths.get(hydraRoot, "packages", pkg);
+        Path outRoot = Paths.get(distJsonRoot, pkg);
+        String descriptor = new String(Files.readAllBytes(pkgDir.resolve("package.json")), StandardCharsets.UTF_8);
+        List<Module> depModules = new ArrayList<>();
+        List<String> depManifests = new ArrayList<>();
+        for (String dep : dependencyClosure(hydraRoot, pkg)) {
+            Path depJson = Paths.get(distJsonRoot, dep, "src", "main", "json");
+            depModules.addAll(loadMainModules(depJson));
+            depManifests.add(new String(Files.readAllBytes(depJson.resolve("manifest.json")), StandardCharsets.UTF_8));
+        }
+        log(pkg + ": loaded " + depModules.size() + " dependency modules; running hydra.build.updatejson.updatePackage");
+        Path sourceRoot = pkgDir.resolve("src/main/hydra");
+        List<Pair<String, String>> sources = new ArrayList<>();
+        try (Stream<Path> walk = Files.walk(sourceRoot)) {
+            for (Path p : walk.filter(f -> f.toString().endsWith(".hydra")).sorted().collect(Collectors.toList())) {
+                sources.add(new Pair<>(sourceRoot.relativize(p).toString(),
+                    new String(Files.readAllBytes(p), StandardCharsets.UTF_8)));
+            }
+        }
+        List<String> existing = new ArrayList<>();
+        for (String set : List.of("src/main/json", "src/test/json")) {
+            Path root = outRoot.resolve(set);
+            if (Files.isDirectory(root)) {
+                try (Stream<Path> walk = Files.walk(root)) {
+                    for (Path p : walk.filter(f -> f.toString().endsWith(".json")).sorted().collect(Collectors.toList())) {
+                        existing.add(outRoot.relativize(p).toString());
+                    }
+                }
+            }
+        }
+        Either<?, Pair<List<Pair<String, String>>, List<String>>> result =
+            (Either<?, Pair<List<Pair<String, String>>, List<String>>>) updatePackage.invoke(null,
+                Generation.bootstrapGraph(), descriptor, depModules, depManifests, sources, existing);
+        Pair<List<Pair<String, String>>, List<String>> update = right(result, pkg);
+        for (Pair<String, String> w : update.first) {
+            writeIfChanged(outRoot.resolve(w.first), w.second);
+        }
+        for (String d : update.second) {
+            Files.delete(outRoot.resolve(d));
+            System.err.println("  pruned orphan JSON: " + outRoot.resolve(d));
+        }
+        log(pkg + ": wrote " + update.first.size() + " files under " + outRoot);
+        return true;
     }
 
     private static void updatePackage(String hydraRoot, String distJsonRoot, String pkg) throws Exception {

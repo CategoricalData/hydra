@@ -50,6 +50,7 @@ import qualified Hydra.Sources.Build.Reconcile as BuildReconcile
 import qualified Hydra.Sources.Build.Registry as BuildRegistry
 import qualified Hydra.Sources.Build.Routing as BuildRouting
 import qualified Hydra.Sources.Build.SyncMatrix as BuildSyncMatrix
+import qualified Hydra.Sources.Build.Updatejson as BuildUpdatejson
 import qualified Hydra.Sources.Build.VersionConsistency as BuildVersionConsistency
 import qualified Hydra.Sources.Build.Walk as BuildWalk
 import qualified Hydra.Sources.Build.Test.Libraries as TestBuildLibraries
@@ -80,6 +81,7 @@ mainModules = [
   BuildRegistry.module_,
   BuildRouting.module_,
   BuildSyncMatrix.module_,
+  BuildUpdatejson.module_,
   BuildVersionConsistency.module_,
   BuildWalk.module_]
 

@@ -1,0 +1,471 @@
+# hydra-syntax: 2
+## Host-neutral regeneration of a .hydra-sourced package's dist/json (#672)
+module hydra.build.updatejson
+
+import hydra.build.format
+import hydra.build.manifests
+import hydra.build.modules
+import hydra.build.profiles
+import hydra.core.codegen as codegen
+import hydra.core.decoding as decoding
+import hydra.core.dsls as dsls
+import hydra.core.encoding as encoding
+import hydra.core.errors
+import hydra.core.graph
+import hydra.core.inference
+import hydra.core.json.model
+import hydra.core.json.parser as json.parser
+import hydra.core.json.writer as json.writer
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.literals
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.packaging
+import hydra.core.parse.packaging as parse.packaging
+import hydra.core.parsing
+import hydra.core.reduction
+import hydra.core.scoping
+import hydra.core.strip
+import hydra.core.typing
+
+## Fail unless a package descriptor's generation object names only the dsl, encode and decode families
+term checkGenerationFamilies = λwhat, desc. optionals.match
+  (jsonField "generation" desc)
+  (right true)
+  (λgen. case Value gen {
+    object fields = optionals.match
+        (lists.head (lists.filter
+          (λf. not (lists.member (first f) ["dsl", "encode", "decode"]))
+          fields))
+        (right true)
+        (λf. left (otherError (strings.concat
+          [what, ".generation: unknown family ", first f, " (expected dsl, encode, decode)"]))),
+    _ = left (otherError (strings.concat [what, ".generation: expected an object"]))})
+
+## Fail unless a package descriptor declares "textualSources": "all"
+term checkTextualSources = λwhat, desc.
+  let err := left (otherError (strings.concat [what, ": package.json does not declare \"textualSources\": \"all\""])) in
+  optionals.match
+    (jsonField "textualSources" desc)
+    err
+    (λv. case Value v {
+      string s = ifElse (equal s "all") (right true) err,
+      _ = err})
+
+## The definition names a package descriptor lists under constructedModules (#958); none when the field is absent
+term constructedModuleNames = λwhat, desc. optionals.match
+  (jsonField "constructedModules" desc)
+  (right [])
+  (λv. eithers.map
+    (λns. lists.map (λn. wrap(Name){n}) ns)
+    (stringListValue (strings.concat [what, ".constructedModules"]) v))
+
+## The modules a package's constructed-module definitions produce (#958), evaluated in a graph of the dependency modules and the parsed sources, with the declared primitive signatures
+term constructedModules = λcx, bootstrap, depModules, parsed, names. optionals.match
+  (lists.head names)
+  (right [])
+  (λ_.
+    let universe := lists.concat2 depModules parsed in
+    eithers.bind
+      (withDeclaredPrimitiveSignatures bootstrap universe)
+      (λg. evaluateConstructedModules cx g universe names))
+
+## The data files a package writes beside its modules, as (file name, [(field, term name)]) pairs: hydra-build's string lists for the shell scripts, as Hydra.ManifestGeneration writes them
+term dataFileSpecs = λpkg. ifElse
+  (equal pkg "hydra-build")
+  [
+    ("languages.json", [
+      ("all", "hydra.build.registry.allLanguageNames"),
+      ("lisp", "hydra.build.registry.lispDialectNames"),
+      ("testMatrix", "hydra.build.registry.testMatrixNames"),
+      ("benchHosts", "hydra.build.registry.benchHostNames"),
+      ("inferenceBench", "hydra.build.registry.inferenceBenchHostNames"),
+      ("benchDefault", "hydra.build.registry.benchDefaultNames")]),
+    ("expected-libraries.json", [("expectedLibraries", "hydra.build.libraries.expectedLibraries")]),
+    ("coder-baseline.json", [("coderBaseline", "hydra.build.publishsets.coderBaselinePackages")])]
+  []
+
+## A package's data files as (path, text) pairs, each a JSON object of string lists evaluated from the named terms. The universe is the parsed (untyped) sources: the reducer does not evaluate through the type applications inference adds.
+term dataFiles = λcx, bootstrap, pkg, universe.
+  let specs := dataFileSpecs pkg in
+  optionals.match
+    (lists.head specs)
+    (right [])
+    (λ_.
+      let graph := codegen.modulesToGraph bootstrap universe universe in
+      let field := λspec. eithers.bind
+          (reduceTerm cx graph true Term{variable = wrap(Name){second spec}})
+          (λv. case Term (deannotateTerm v) {
+            list items = eithers.map
+                (λss. (first spec, Value{array = lists.map (λs. Value{string = s}) ss}))
+                (eithers.mapList (λt. termString (second spec) t) items),
+            _ = left (otherError (strings.concat [second spec, ": expected a list"]))}) in
+      eithers.mapList
+        (λfile. eithers.map
+          (λfields. (
+            strings.concat ["src/main/json/", first file],
+            strings.concat [json.writer.printJson Value{object = fields}, "\n"]))
+          (eithers.mapList field (second file)))
+        specs)
+
+## The module names which occur more than once in a list, sorted
+term duplicateModuleNames = λnames. optionals.givens (lists.map
+  (λg. lists.head g)
+  (lists.filter
+    (λg. not (lists.isEmpty (lists.drop 1:int32 g)))
+    (lists.group (lists.sort names))))
+
+## A fresh inference context
+term emptyInferenceContext = InferenceContext{freshTypeVariableCount = 0:int32, trace = []}
+
+## The names of the encoder and decoder modules synthesized for a package, from the mainEncodingModules list of its manifest.json text
+term encodingModuleNames = λwhat, manifestText. eithers.bind
+  (parseJsonText what manifestText)
+  (λv. optionals.match
+    (jsonField "mainEncodingModules" v)
+    (left (otherError (strings.concat [what, ": expected a mainEncodingModules list"])))
+    (λl. eithers.map
+      (λns. lists.concat (lists.map
+        (λn. [encoding.encodeModuleName wrap(ModuleName){n}, decoding.decodeModuleName wrap(ModuleName){n}])
+        ns))
+      (stringListValue (strings.concat [what, ".mainEncodingModules"]) l)))
+
+## The sorted main modules which one generation family (dsl, encode or decode) of a package descriptor selects; an absent family selects nothing
+term familyModuleNames = λwhat, desc, fam, mainNames, typeNames. optionals.match
+  (jsonField "generation" desc)
+  (right [])
+  (λgen. optionals.match
+    (jsonField fam gen)
+    (right [])
+    (λsel. eithers.bind
+      (familySelectionValue (strings.concat [what, ".generation.", fam]) sel)
+      (λfs. selectFamilyModules fs mainNames typeNames)))
+
+## Read a family selection from its package.json object: "select" (none, types or all), and optional "include" and "exclude" pattern lists
+term familySelectionValue = λwhat, v.
+  let selector := optionals.match
+      (jsonField "select" v)
+      none
+      (λs. case Value s {
+        string str = ifElse
+            (equal str "none")
+            (given ModuleSelector{`none`})
+            (ifElse
+              (equal str "types")
+              (given ModuleSelector{types})
+              (ifElse (equal str "all") (given ModuleSelector{all}) none)),
+        _ = none}) in
+  optionals.match
+    selector
+    (left (otherError (strings.concat [what, ": \"select\" must be one of none, types, all"])))
+    (λsel. eithers.bind
+      (optionalStringList what "include" v)
+      (λinc. eithers.map
+        (λexc. FamilySelection{select = sel, include = inc, exclude = exc})
+        (optionalStringList what "exclude" v)))
+
+## Infer the targets' term definitions against a universe, as Hydra.Generation.inferModulesGivenSchemes does: the term bindings of the targets, and the untyped term bindings of the other modules in their closure, are inferred; primitive default implementations are not
+term inferTermsOnly = λcx, bootstrap, universe, targets.
+  let graph := codegen.modulesToGraph bootstrap universe universe in
+  let byName := maps.fromList (lists.map (λm. (Module/name m, m)) universe) in
+  let targetNames := sets.fromList (lists.map (λm. Module/name m) targets) in
+  let tagged := lists.concat (lists.map
+      (λm. optionals.givens (lists.map
+        (λd. case Definition d {
+          term td = given (
+              sets.member (Module/name m) targetNames,
+              Binding{
+                name = TermDefinition/name td,
+                term = TermDefinition/body td,
+                typeScheme = optionals.map (λs. termSignatureToTypeScheme s) (TermDefinition/signature td)}),
+          _ = none})
+        (Module/definitions m)))
+      (codegen.moduleDepsTransitive byName targets)) in
+  let inferable := λp. or (first p) (optionals.isNone (Binding/typeScheme (second p))) in
+  let toInfer := lists.map (λp. second p) (lists.filter inferable tagged) in
+  let untouched := lists.map (λp. second p) (lists.filter (λp. not (inferable p)) tagged) in
+  eithers.map
+    (λresult.
+      let inferred := lists.concat2 (second (first result)) untouched
+      in lists.map (λm. codegen.refreshModule inferred m) targets)
+    (inferGraphTypes cx toInfer graph)
+
+## The value of a field of a JSON object, if the value is an object with that field
+term jsonField = λkey, v. case Value v {
+  object fields = maps.lookup key (maps.fromList fields),
+  _ = none}
+
+## The (path, text) files of modules encoded against the schema of a universe plus the modules themselves, under a source-set directory
+term moduleFiles = λbootstrap, dir, universe, mods.
+  let graph := codegen.modulesToGraph bootstrap universe (lists.concat2 universe mods) in
+  let schema := codegen.buildSchemaMap graph in
+  eithers.mapList
+    (λm. eithers.map
+      (λjson. (
+        strings.concat [dir, codegen.moduleNameToPath (Module/name m), ".json"],
+        strings.concat [json, "\n"]))
+      (codegen.moduleToJson schema m))
+    mods
+
+## Read a module filter from its package.json object: optional "include" and "exclude" pattern lists
+term moduleFilterValue = λwhat, v. eithers.bind
+  (optionalStringList what "include" v)
+  (λinc. eithers.map
+    (λexc. ModuleFilter{include = inc, exclude = exc})
+    (optionalStringList what "exclude" v))
+
+## The module names a field of a JSON object lists; none when the field is absent
+term moduleNamesField = λwhat, key, v. optionals.match
+  (jsonField key v)
+  (right [])
+  (λl. eithers.map
+    (λns. lists.map (λn. wrap(ModuleName){n}) ns)
+    (stringListValue (strings.concat [what, ".", key]) l))
+
+## Read a module source from its package.json object, which has exactly one of "scan" or "list"
+term moduleSourceValue = λwhat, v.
+  let err := left (otherError (strings.concat [what, ": expected exactly one of 'scan' or 'list'"])) in
+  case Value v {
+    object fields = optionals.match
+        (ifElse (equal (lists.length fields) 1:int32) (lists.head fields) none)
+        err
+        (λf. ifElse
+          (equal (first f) "scan")
+          (eithers.map
+            (λt. ModuleSource{scan = ModuleScan{test = t}})
+            (optionals.match
+              (jsonField "test" (second f))
+              (right none)
+              (λt. eithers.map (λflt. given flt) (moduleFilterValue (strings.concat [what, ".scan.test"]) t))))
+          (ifElse
+            (equal (first f) "list")
+            (eithers.bind
+              (moduleNamesField (strings.concat [what, ".list"]) "main" (second f))
+              (λmainNames. eithers.map
+                (λtestNames. ModuleSource{list = ModuleLists{main = mainNames, test = testNames}})
+                (moduleNamesField (strings.concat [what, ".list"]) "test" (second f))))
+            err)),
+    _ = err}
+
+## The modules of a list which have at least one definition
+term nonEmptyModules = λmods. lists.filter (λm. not (lists.isEmpty (Module/definitions m))) mods
+
+## Read an optional list of strings from a field of a JSON object; none when the field is absent
+term optionalStringList = λwhat, key, v. optionals.match
+  (jsonField key v)
+  (right none)
+  (λl. eithers.map (λss. given ss) (stringListValue (strings.concat [what, ".", key]) l))
+
+## An error with a message
+term otherError = λmsg. Error{other = wrap(OtherError){msg}}
+
+## Parse a JSON document, failing with a message which names it
+term parseJsonText = λwhat, text. case ParseResult (json.parser.parseJson text) {
+  success s = right (ParseSuccess/value s),
+  failure e = left (otherError (strings.concat [what, ": invalid JSON: ", ParseError/message e]))}
+
+## A package's modules: its .hydra sources, parsed against its dependencies' modules without their synthesized encoders and decoders (as in the Haskell pipeline, whose universe holds no derived modules; otherwise a bare `type` in a module importing hydra.core.print.model and hydra.core.decode.model is ambiguous), followed by the modules its constructed-module definitions produce. Module names must be distinct.
+term parsePackageModules = λcx, bootstrap, what, desc, depModules, derivedNames, sources.
+  let parseUniverse := lists.filter (λm. not (sets.member (Module/name m) derivedNames)) depModules in
+  eithers.bind
+    (eithers.bimap
+      (λe. otherError (strings.concat [what, ": ", e]))
+      (λms. ms)
+      (parse.packaging.parseModules parseUniverse (lists.sortBy (λs. first s) sources)))
+    (λparsed. eithers.bind
+      (constructedModuleNames what desc)
+      (λnames. eithers.bind
+        (constructedModules cx bootstrap depModules parsed names)
+        (λbuilt.
+          let allModules := lists.concat2 parsed built in
+          let dups := duplicateModuleNames (lists.map (λm. Module/name m) allModules) in
+          ifElse
+            (lists.isEmpty dups)
+            (right allModules)
+            (left (otherError (strings.concat [
+              what,
+              ": more than one module is named ",
+              strings.join ", " (lists.map (λn. ModuleName/ n) dups)]))))))
+
+## The modules of a name-keyed map which a list of names selects, failing on a name which is not a main module
+term selectModules = λwhat, field, byName, names. eithers.mapList
+  (λn. optionals.match
+    (maps.lookup n byName)
+    (left (otherError (strings.concat [what, ": package.json ", field, " selects ", ModuleName/ n, ", which is not a main module"])))
+    (λm. right m))
+  names
+
+## Read a list of strings from a JSON value
+term stringListValue = λwhat, v. case Value v {
+  array items = eithers.mapList
+      (λi. case Value i {
+        string s = right s,
+        _ = left (otherError (strings.concat [what, ": expected a list of strings"]))})
+      items,
+  _ = left (otherError (strings.concat [what, ": expected a list"]))}
+
+## The string a term denotes: a string literal, perhaps annotated or wrapped
+term termString = λwhat, t.
+  let stripped := deannotateTerm t in
+  let unwrapped := case Term stripped {
+      wrap wt = deannotateTerm (WrappedTerm/body wt),
+      _ = stripped} in
+  let bad := left (otherError (strings.concat [what, ": expected a list of strings"])) in
+  case Term unwrapped {
+    literal lit = case Literal lit {
+        string s = right s,
+        _ = bad},
+    _ = bad}
+
+## The test modules among a package's modules, per its descriptor's module source: those modules.scan.test selects, or modules.list.test, in which case modules.list.main and modules.list.test together must name exactly the package's modules
+term testModuleNames = λwhat, desc, names.
+  let context := strings.concat [what, ": package.json modules"] in
+  optionals.match
+    (jsonField "modules" desc)
+    (left (otherError (strings.concat [context, ": expected exactly one of 'scan' or 'list'"])))
+    (λsrc. eithers.bind
+      (moduleSourceValue context src)
+      (λms. case ModuleSource ms {
+        scan s = right (second (partitionScannedModules s names)),
+        list l =
+          let declared := lists.sort (lists.distinct (lists.concat2 (ModuleLists/main l) (ModuleLists/test l))) in
+          let found := lists.sort (lists.distinct names) in
+          ifElse
+            (equal declared found)
+            (right (lists.sort (ModuleLists/test l)))
+            (left (otherError (strings.concat [context, ".list: main and test must name exactly the .hydra modules"])))}))
+
+## Regenerate a .hydra-sourced package's dist/json: parse, constructed modules, encoder, decoder and DSL synthesis, terms-only inference, encoding and the manifest, so that each host's driver only lists and reads the files and writes the result. package.json and the dependency manifests are read as JSON text, field by field, because hydra-build's own generated decoders do not exist yet when hydra-build itself is parsed. Arguments: the host's bootstrap graph (its primitives), the package's package.json text, its dependency packages' modules (as read from their dist/json, already inferred) and their manifest.json texts, its .hydra sources as (path under src/main/hydra, text) pairs, and the .json files which exist now under its src/main/json and src/test/json, as paths relative to dist/json/<pkg>. The result is the files to write, as (path relative to dist/json/<pkg>, text) pairs, and the existing files to delete. Equal inputs give equal results on every host.
+term updatePackage = λbootstrap, descriptorText, depModules, depManifestTexts, sources, existing.
+  let cx := emptyInferenceContext in
+  eithers.bind (parseJsonText "package.json" descriptorText) (λdesc.
+  let pkg := optionals.match
+      (jsonField "name" desc)
+      "package.json"
+      (λn. case Value n {string s = s, _ = "package.json"}) in
+  eithers.bind (checkTextualSources pkg desc) (λ_.
+  eithers.bind (checkGenerationFamilies pkg desc) (λ_.
+  eithers.bind
+    (eithers.mapList (λt. encodingModuleNames (strings.concat [pkg, ": a dependency manifest"]) t) depManifestTexts)
+    (λderivedNamess.
+  eithers.bind
+    (parsePackageModules cx bootstrap pkg desc depModules (sets.fromList (lists.concat derivedNamess)) sources)
+    (λparsed.
+  eithers.bind (testModuleNames pkg desc (lists.map (λm. Module/name m) parsed)) (λtestNames.
+  let testSet := sets.fromList testNames in
+  let mainSources := lists.filter (λm. not (sets.member (Module/name m) testSet)) parsed in
+  let testSources := lists.filter (λm. sets.member (Module/name m) testSet) parsed in
+  let mainNames := lists.map (λm. Module/name m) mainSources in
+  let typeNames := typeDefiningModuleNames mainSources in
+  eithers.bind (familyModuleNames pkg desc "dsl" mainNames typeNames) (λdslNames.
+  eithers.bind (familyModuleNames pkg desc "encode" mainNames typeNames) (λencodeNames.
+  eithers.bind (familyModuleNames pkg desc "decode" mainNames typeNames) (λdecodeNames.
+  eithers.bind
+    (ifElse
+      (equal encodeNames decodeNames)
+      (right true)
+      (left (otherError (strings.concat [pkg,
+        ": package.json generation.encode and generation.decode select different modules, which manifest.json cannot record"]))))
+    (λ_.
+  let byName := maps.fromList (lists.map (λm. (Module/name m, m)) parsed) in
+  eithers.bind (withDeclaredPrimitiveSignatures bootstrap (lists.concat2 depModules parsed)) (λtyping.
+  let sourceUniverse := lists.concat2 depModules mainSources in
+  eithers.bind (selectModules pkg "generation.encode" byName encodeNames) (λencodingSources.
+  eithers.bind (selectModules pkg "generation.decode" byName decodeNames) (λdecodingSources.
+  eithers.bind
+    (codegen.generateCoderModules (λc, g, m. encoding.encodeModule c g m) bootstrap sourceUniverse encodingSources cx)
+    (λencoders.
+  eithers.bind
+    (codegen.generateCoderModules (λc, g, m. decoding.decodeModule c g m) bootstrap sourceUniverse decodingSources cx)
+    (λdecoders.
+  let derived := nonEmptyModules (lists.concat2 encoders decoders) in
+  eithers.bind (inferTermsOnly cx typing (lists.concat2 sourceUniverse derived) mainSources) (λinferredMain.
+  let inferredByName := maps.fromList (lists.map (λm. (Module/name m, m)) inferredMain) in
+  let typedMain := lists.concat [depModules, inferredMain, derived] in
+  eithers.bind (selectModules pkg "generation.dsl" inferredByName dslNames) (λdslSources.
+  eithers.bind
+    (codegen.generateCoderModules (λc, g, m. dsls.dslModule c g m) bootstrap typedMain dslSources cx)
+    (λdslModules0.
+  let dslModules := nonEmptyModules dslModules0 in
+  eithers.bind (inferTermsOnly cx typing (lists.concat2 typedMain testSources) testSources) (λinferredTests.
+  eithers.bind (moduleFiles bootstrap "src/main/json/" typedMain inferredMain) (λmainFiles.
+  eithers.bind (moduleFiles bootstrap "src/main/json/" typedMain (lists.concat2 derived dslModules)) (λderivedFiles.
+  eithers.bind
+    (moduleFiles bootstrap "src/test/json/" (lists.concat2 typedMain inferredTests) inferredTests)
+    (λtestFiles.
+  eithers.bind (dataFiles cx bootstrap pkg sourceUniverse) (λdataFs.
+  let manifest := (
+      "src/main/json/manifest.json",
+      strings.concat [
+        json.writer.printJson (withModuleFormatVersion (packageManifestJson
+          pkg
+          (lists.concat2 inferredMain derived)
+          dslSources
+          encodingSources
+          inferredTests)),
+        "\n"]) in
+  let writes := lists.concat [mainFiles, derivedFiles, testFiles, dataFs, [manifest]] in
+  let written := sets.fromList (lists.map (λw. first w) writes) in
+  right (writes, lists.filter (λp. not (sets.member p written)) existing))))))))))))))))))))))))
+
+## Replace each host primitive's signature with its declaration in the given modules; every declared primitive must have a host implementation
+term withDeclaredPrimitiveSignatures = λbootstrap, mods.
+  let declared := lists.concat (lists.map
+      (λm. optionals.givens (lists.map
+        (λd. case Definition d {
+          primitive pd = given pd,
+          _ = none})
+        (Module/definitions m)))
+      mods) in
+  let declare := λacc, pd. eithers.bind acc (λprims.
+      optionals.match
+        (maps.lookup (PrimitiveDefinition/name pd) prims)
+        (left (otherError (strings.concat [
+          "declared primitive ",
+          Name/ (PrimitiveDefinition/name pd),
+          " has no implementation in the host registry"])))
+        (λp.
+          let hostDef := Primitive/definition p in
+          right (maps.insert
+            (PrimitiveDefinition/name pd)
+            Primitive{
+              definition = PrimitiveDefinition{
+                name = PrimitiveDefinition/name hostDef,
+                metadata = PrimitiveDefinition/metadata hostDef,
+                signature = PrimitiveDefinition/signature pd,
+                isPure = PrimitiveDefinition/isPure hostDef,
+                isTotal = PrimitiveDefinition/isTotal hostDef,
+                defaultImplementation = PrimitiveDefinition/defaultImplementation hostDef},
+              implementation = Primitive/implementation p}
+            prims))) in
+  eithers.map
+    (λprims. Graph{
+      boundTerms = Graph/boundTerms bootstrap,
+      boundTypes = Graph/boundTypes bootstrap,
+      classConstraints = Graph/classConstraints bootstrap,
+      lambdaVariables = Graph/lambdaVariables bootstrap,
+      metadata = Graph/metadata bootstrap,
+      primitives = prims,
+      schemaTypes = Graph/schemaTypes bootstrap,
+      typeVariables = Graph/typeVariables bootstrap})
+    (lists.foldl declare (right (Graph/primitives bootstrap)) declared)
+
+## Add "moduleFormatVersion": 1 after manifestFormatVersion when a manifest lacks it, as the Haskell manifest writer (Hydra.Generation.writePerPackageManifestsJson) emits it and hydra.build.manifests does not yet
+term withModuleFormatVersion = λmanifest. case Value manifest {
+  object fields = ifElse
+      (lists.isEmpty (lists.filter (λf. equal (first f) "moduleFormatVersion") fields))
+      Value{object = lists.concat (lists.map
+        (λf. ifElse
+          (equal (first f) "manifestFormatVersion")
+          [f, ("moduleFormatVersion", Value{number = bigintToDecimal 1:bigint})]
+          [f])
+        fields)}
+      manifest,
+  _ = manifest}
