@@ -1,0 +1,206 @@
+# hydra-syntax: 2
+## Test cases for the totality rule: accepted and rejected recursive definitions
+module hydra.core.test.validate.totality
+
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.sets as sets
+import hydra.core.model
+import hydra.core.testing
+import hydra.core.validate.totality
+
+## Recursive definitions which the rule accepts
+term acceptedTests =
+  TestGroup{
+    name = "accepted",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "structural: recursion on a record accessor of the parameter",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. verdict
+              [(Name{"f"}, lam "x" (app (var "f") (app projectChild (var "x"))))],
+            expected = λ_. "total"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "structural: recursion on a variable bound by a case branch",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. verdict
+              [
+                (Name{"f"}, lam
+                  "x"
+                  (app
+                    (casesOn "node" (lam "y" (app (var "f") (var "y"))))
+                    (var "x")))],
+            expected = λ_. "total"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "structural: recursion through a list of children",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. verdict
+              [
+                (Name{"f"}, lam
+                  "x"
+                  (app
+                    (app (var "hydra.core.lib.lists.map") (var "f"))
+                    (app projectChild (var "x"))))],
+            expected = λ_. "total"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "structural: mutual recursion, each call on a strict subterm",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. verdict
+              [
+                (Name{"f"}, lam "x" (app (var "g") (app projectChild (var "x")))),
+                (Name{"g"}, lam "y" (app (var "f") (app projectChild (var "y"))))],
+            expected = λ_. "total"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "fuel: the decrement sits in the else-branch of a guard on the parameter",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. verdict
+              [(Name{"f"}, lam "n" (fuelGuarded (app (var "f") (fuelDecrement "n"))))],
+            expected = λ_. "total"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "no recursion at all",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. verdict
+              [(Name{"f"}, lam "x" (var "x"))],
+            expected = λ_. "total"}},
+        tags = [],
+        provisions = []}]}
+
+## All totality tests
+term allTests =
+  TestGroup{
+    name = "totality",
+    subgroups = [acceptedTests, rejectedTests],
+    cases = []}
+
+## Build an application term
+term app = λf, x. Term{application = Application{function = f, argument = x}}
+
+## A case statement on the type t.T with one branch, whose handler is the given term
+term casesOn = λvariant, handler.
+  Term{
+    cases = CaseStatement{
+      typeName = Name{"T"},
+      default = none,
+      cases = [CaseAlternative{name = Name{variant}, handler = handler}]}}
+
+## The term `sub n 1`
+term fuelDecrement = λn.
+  app (app (var "hydra.core.lib.math.sub") (var n)) (lit 1:int32)
+
+## The body `ifElse (lte n 0) 0 <else>` on the parameter n, with the given term as the else-branch
+term fuelGuarded = λalt.
+  app
+    (app
+      (app
+        (var "hydra.core.lib.logic.ifElse")
+        (app (app (var "hydra.core.lib.ordering.lte") (var "n")) (lit 0:int32)))
+      (lit 0:int32))
+    alt
+
+## Build a lambda term
+term lam = λx, body. Term{lambda = Lambda{parameter = Name{x}, domain = none, body = body}}
+
+## Build an int32 literal term
+term lit = λn. Term{literal = Literal{integer = IntegerValue{int32 = n}}}
+
+## The projection of the child field of the type t.T
+term projectChild = Term{project = Projection{typeName = Name{"T"}, fieldName = Name{"child"}}}
+
+## Recursive definitions which the rule rejects
+term rejectedTests =
+  TestGroup{
+    name = "rejected",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "self-recursion on the unchanged parameter",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. verdict
+              [(Name{"f"}, lam "x" (app (var "f") (var "x")))],
+            expected = λ_. "non-total"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "fuel without a guard",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. verdict
+              [(Name{"f"}, lam "n" (app (var "f") (fuelDecrement "n")))],
+            expected = λ_. "non-total"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "fuel decremented in the exhausted branch",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. verdict
+              [
+                (Name{"f"}, lam
+                  "n"
+                  (app
+                    (app
+                      (app
+                        (var "hydra.core.lib.logic.ifElse")
+                        (app (app (var "hydra.core.lib.ordering.lte") (var "n")) (lit 0:int32)))
+                      (app (var "f") (fuelDecrement "n")))
+                    (lit 0:int32)))],
+            expected = λ_. "non-total"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "mutual recursion that never shrinks",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. verdict
+              [
+                (Name{"f"}, lam "x" (app (var "g") (var "x"))),
+                (Name{"g"}, lam "y" (app (var "f") (var "y")))],
+            expected = λ_. "non-total"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "let-bound recursion on an unchanged argument",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. verdict
+              [
+                (Name{"f"}, lam
+                  "x"
+                  Term{
+                    let = Let{
+                      bindings = [
+                        Binding{
+                          name = Name{"go"},
+                          term = lam "y" (app (var "go") (var "y")),
+                          typeScheme = none}],
+                      body = app (var "go") (var "x")}})],
+            expected = λ_. "non-total"}},
+        tags = [],
+        provisions = []}]}
+
+## Build a variable term
+term var = λn. Term{variable = Name{n}}
+
+## The verdict of the totality rule on the given definitions (name, body): total if there are no violations
+term verdict = λdefs. ifElse
+  (lists.isEmpty (totalityViolations sets.empty defs))
+  "total"
+  "non-total"
