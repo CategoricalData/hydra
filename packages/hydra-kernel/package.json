@@ -10,6 +10,7 @@
     "hydra.core.query",
     "hydra.core.syntax",
     "hydra.core.test.query",
+    "hydra.core.test.utils",
     "hydra.core.testdoc",
     "hydra.core.test.validate.totality",
     "hydra.core.validate.totality"
