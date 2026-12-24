@@ -29,6 +29,7 @@
     "hydra.build.registry",
     "hydra.build.routing",
     "hydra.build.syncmatrix",
+    "hydra.build.updatejson",
     "hydra.build.versionconsistency",
     "hydra.build.walk"],
   "manifestFormatVersion": 1,
