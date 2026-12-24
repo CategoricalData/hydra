@@ -110,6 +110,8 @@ operators, but never the pipeline `|>` (it parses to a plain application, so a p
 |---|---|
 | `@` | annotation marker |
 | `/` | abutting projection path (`Person/name`) and postfix unwrap (`Meters/`); see §3 |
+| `&` | name literal (§3); a single `&` is never an infix operator (only `&&` is, #811) |
+| `$` | unquote, inside a quote only (§3) |
 | `:=` | let bindings |
 | `=` | fields and map entries |
 | `:` | type ascription (lambda domains, literal suffixes, type fields) |
@@ -235,7 +237,7 @@ To use one as a name, write it backticked, except in a field position (below).
 _ as bigint binary boolean case cases class decimal do effect either false
 float32 float64 forall from given impure in import inject instance int8 int16
 int32 int64 kind left let list map module none optional partial primitive
-project record right set string term true type uint8 uint16 uint32 uint64
+project quote record right set string term true type uint8 uint16 uint32 uint64
 union unit unwrap void where with wrap
 NaN Infinity
 ```
@@ -303,6 +305,8 @@ term          ::= annotatedTerm | applicationTerm | caseTerm | doTerm | eitherTe
                 | setTerm | typeApplicationTerm | typeLambdaTerm | unitTerm
                 | unwrapTerm | variableTerm | wrapTerm
                 | '(' term ')'
+                | nameLiteralTerm -- SUGAR (#847)
+                | quoteTerm       -- SUGAR (#847), inside quotes also unquote
                 | operatorTerm   -- SUGAR (#811, parse-only): infix/prefix operator + pipeline
 
 annotatedTerm ::= term annot
@@ -398,6 +402,17 @@ binderName    ::= segment | '`' nameChars '`' | '_'
                                                -- bare names in binder heads are
                                                -- single dot-free segments (§2.4);
                                                -- '_' is the wildcard binder
+                | '$' (segment | '(' term ')') -- unquote, inside a quote only (#847)
+
+nameLiteralTerm ::= '&' name                   -- SUGAR (#847): a Name value, resolved
+                                               -- against the module scope like a bare
+                                               -- reference; no whitespace after '&'
+                  | '&' stringLit              -- the string taken verbatim as a Name
+quoteTerm     ::= 'quote' 'term' term          -- SUGAR (#847): the Term encoding of term
+                | 'quote' 'type' type          -- the Type encoding of type; each argument
+                                               -- at postfix precedence, as for 'left'
+unquote       ::= '$' name | '$' '(' term ')'  -- inside a quote only; in term, type, or
+                                               -- binder position (see the notes below)
 
 binding       ::= name [':' '(' typeScheme ')'] ':=' term
                 | pattern ':=' term             -- SUGAR, RESERVED (#811): destructuring
@@ -683,6 +698,45 @@ Notes:
   untagged `do { … }` resolved by a `Monad` typeclass; and untyped record destructuring
   `let {a,b} := e` (no type name) — the last three all need the type-aware layer the context-free
   parser lacks.
+- **Name literals (#847).** `&name` denotes the `Name` value of a declaration, the same node as
+  `Name{"…"}` (`wrap(hydra.core.model.Name){"…"}`).
+  Inside a module, `name` is resolved like a bare reference (§6.4):
+  aliases are expanded, an unqualified name is looked up in the module's own definitions and then in
+  the unique import declaring it (none or several is an error), and a qualified name passes through.
+  Local binders never capture a name literal, since it names a declaration rather than a variable.
+  A name literal adds no import dependency.
+  Outside a module (e.g. a standalone term), there is no scope, so `name` is taken as written.
+  `&"…"` takes the string verbatim and is needed only for names with no declaration, such as local
+  binder or field names.
+  A single `&` is reserved as a prefix: it is never an infix operator, because adjacency application
+  would make `f &x` and `f & x` ambiguous.
+  The printer does not yet emit name literals; when it does, it will choose the shortest spelling that
+  resolves back to the same name.
+- **Quotation (#847).** `quote term t` denotes the `Term` encoding of the term `t`, and
+  `quote type T` the `Type` encoding of the type `T`: exactly the explicit
+  `hydra.core.model.Term{…}` / `Type{…}` construction tree, with no new AST node.
+  The argument is at postfix precedence, as for `left`: an atom or braced construct needs no
+  parentheses (`quote term x`, `quote term Person{name = $n}`, `quote type T`), while an application
+  or operator expression does (`quote term (f x)`, `quote type (list $t)`).
+  So `quote term f x` is `(quote term f) x`.
+  A lambda, `case` or `let` is an atom whose body extends maximally to the right, so it may follow
+  `quote term` bare (`quote term λt. f t`), as it may follow `left`.
+  Inside a quote, `$x` / `$(e)` unquotes a meta-level value, any number of times.
+  What the unquote must supply is decided by its position: a `Term` in term position, a `Type` in type
+  position (including type applications and lambda domains inside a term quote), and a `Name` in a
+  binder position (`λ$n.body`).
+  Quotes may appear again inside an unquote (`quote term (f $(quote term g))`); a quote directly inside
+  a quote is not supported.
+  Names inside a quote are object-level syntax and are taken verbatim, without scope resolution.
+  A projection chain (`T/f1/f2`) cannot be quoted, because chains are resolved after parsing and a quote is
+  encoded during parsing; write each step as its own projection.
+  A chain inside an unquote is an ordinary meta-level chain.
+  Quotation is unhygienic.
+  There is no list splice: a list of encoded terms goes through an explicit constructor,
+  e.g. `$(hydra.core.model.Term{list = …})`.
+  An unquote outside any quote is an error.
+  Let-binding and field names cannot yet be unquoted.
+  The printer does not yet emit quotes.
 
 ## 4. Canonical form
 
