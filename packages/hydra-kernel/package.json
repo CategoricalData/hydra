@@ -11,6 +11,7 @@
     "hydra.core.syntax",
     "hydra.core.test.lib.lists",
     "hydra.core.test.query",
+    "hydra.core.test.testSuite",
     "hydra.core.test.utils",
     "hydra.core.testdoc",
     "hydra.core.test.validate.totality",

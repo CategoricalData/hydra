@@ -1,4 +1,6 @@
--- | Complete test suite combining all Hydra test groups
+-- | Registration placeholder for the .hydra-only module hydra.core.test.testSuite (#952; see hydraAuthored in the package
+-- descriptor). The test suite itself is defined in packages/hydra-kernel/src/main/hydra/hydra/core/test/testSuite.hydra;
+-- this module only registers it, and lists the test modules (testSuiteModules) that the Haskell universe contains.
 
 module Hydra.Sources.Test.TestSuite where
 
@@ -92,76 +94,10 @@ ns = ModuleName "hydra.core.test.testSuite"
 module_ :: Module
 module_ = Module {
             moduleName = ns,
-            moduleDefinitions = definitions,
-            moduleDependencies = unqualifiedDep <$> (namespaces ++ kernelTypesModuleNames),
+            moduleDefinitions = [],
+            moduleDependencies = [],
             moduleMetadata = descriptionMetadata (Just ("Hydra's common test suite, which is designed to run identically in each Hydra implementation;"
       <> " the criterion for a true Hydra implementation is that all test cases pass."))}
-  where
-    definitions = [Phantoms.toDefinition allTests]
-    namespaces = fst <$> testPairs
-
-allTests :: TypedTermDefinition TestGroup
-allTests = definitionInModule module_ "allTests" $
-    doc "The group of all common tests" $
-    Testing.testGroup (string "common") nothing (list subgroups) (list ([] :: [TypedTerm TestCaseWithMetadata]))
-  where
-    subgroups = snd <$> testPairs
-
-libPairs :: [(ModuleName, TypedTermDefinition TestGroup)]
-libPairs = [
-  (Chars.ns, Chars.allTests),
-  (Effects.ns, Effects.allTests),
-  (Eithers.ns, Eithers.allTests),
-  (Equality.ns, Equality.allTests),
-  (Files.ns, Files.allTests),
-  (Functions.ns, Functions.allTests),
-  (Hashing.ns, Hashing.allTests),
-  (Lists.ns, Lists.allTests),
-  (Literals.ns, Literals.allTests),
-  (Logic.ns, Logic.allTests),
-  (Maps.ns, Maps.allTests),
-  (Math.ns, Math.allTests),
-  (Optionals.ns, Optionals.allTests),
-  (LibOrdering.ns, LibOrdering.allTests),
-  (Pairs.ns, Pairs.allTests),
-  (Regex.ns, Regex.allTests),
-  (Sets.ns, Sets.allTests),
-  (Strings.ns, Strings.allTests),
-  (System.ns, System.allTests),
-  (Text.ns, Text.allTests)]
-
-otherPairs :: [(ModuleName, TypedTermDefinition TestGroup)]
-otherPairs = [
-  (Annotations.ns, Annotations.allTests),
-  (CheckingAll.ns, CheckingAll.allTests),
-  (Dependencies.ns, Dependencies.allTests),
-  (Differentiation.ns, Differentiation.allTests),
-  (EtaExpansion.ns, EtaExpansion.allTests),
-  (Formatting.ns, Formatting.allTests),
-  (Generation.ns, Generation.allTests),
-  (HoistingAll.ns, HoistingAll.allTests),
-  (InferenceAll.ns, InferenceAll.allTests),
-  (JsonParser.ns, JsonParser.allTests),
-  (JsonRoundtrip.ns, JsonRoundtrip.allTests),
-  (JsonWriter.ns, JsonWriter.allTests),
-  (JsonYaml.ns, JsonYaml.allTests),
-  (Names.ns, Names.allTests),
-  (Ordering.ns, Ordering.allTests),
-  (Query.ns, Query.allTests),
-  (Reduction.ns, Reduction.allTests),
-  (Rewriting.ns, Rewriting.allTests),
-  (Serialization.ns, Serialization.allTests),
-  (Sorting.ns, Sorting.allTests),
-  (Strip.ns, Strip.allTests),
-  (Subterms.ns, Subterms.allTests),
-  (Substitution.ns, Substitution.allTests),
-  (Syntax.ns, Syntax.allTests),
-  (Unification.ns, Unification.allTests),
-  (ValidateAll.ns, ValidateAll.allTests),
-  (Variables.ns, Variables.allTests)]
-
-testPairs :: [(ModuleName, TypedTermDefinition TestGroup)]
-testPairs = libPairs ++ otherPairs
 
 -- | All test suite modules (the actual Module values)
 testSuiteModules :: [Module]
