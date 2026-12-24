@@ -7121,6 +7121,10 @@
                             {
                               "wrap": {
                                 "typeName": "hydra.core.model.Name",
+                                "body": {"literal": {"string": "hydra.core.error.model.InvalidTermError.nonTotalRecursion"}}}},
+                            {
+                              "wrap": {
+                                "typeName": "hydra.core.model.Name",
                                 "body": {"literal": {"string": "hydra.core.error.model.InvalidTermError.redundantWrapUnwrap"}}}},
                             {
                               "wrap": {

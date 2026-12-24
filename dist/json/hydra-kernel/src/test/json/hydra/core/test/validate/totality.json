@@ -1,0 +1,1172 @@
+{
+  "name": "hydra.core.test.validate.totality",
+  "metadata": {
+    "description": "Test cases for the totality rule: accepted and rejected recursive definitions",
+    "comments": [],
+    "seeAlso": [],
+    "provisions": []},
+  "dependencies": [
+    {"module": "hydra.core.lib.lists"},
+    {"module": "hydra.core.lib.logic"},
+    {"module": "hydra.core.lib.sets"},
+    {"module": "hydra.core.model"},
+    {"module": "hydra.core.testing"},
+    {"module": "hydra.core.validate.totality"}],
+  "definitions": [
+    {
+      "term": {
+        "name": "hydra.core.test.validate.totality.acceptedTests",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.testing.TestGroup"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "record": {
+                "typeName": "hydra.core.testing.TestGroup",
+                "fields": [
+                  {"name": "name", "term": {"literal": {"string": "accepted"}}},
+                  {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                  {
+                    "name": "subgroups",
+                    "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                  {
+                    "name": "cases",
+                    "term": {
+                      "list": [
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "structural: recursion on a record accessor of the parameter"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.core.test.validate.totality.verdict"},
+                                                      "argument": {
+                                                        "list": [
+                                                          {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "pair": {
+                                                                      "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}},
+                                                                      "second": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "x"}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                  "argument": {
+                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "f"}}}}}},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                      "argument": {"variable": "hydra.core.test.validate.totality.projectChild"}}},
+                                                                                  "argument": {
+                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "x"}}}}}}}}}}}},
+                                                                  "type": {"variable": "hydra.core.model.Name"}}},
+                                                              "type": {"variable": "hydra.core.model.Term"}}}]}}}}}},
+                                            {"name": "expected", "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "total"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "structural: recursion on a variable bound by a case branch"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.core.test.validate.totality.verdict"},
+                                                      "argument": {
+                                                        "list": [
+                                                          {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "pair": {
+                                                                      "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}},
+                                                                      "second": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "x"}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                  "argument": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {"function": {"variable": "hydra.core.test.validate.totality.casesOn"}, "argument": {"literal": {"string": "node"}}}},
+                                                                                      "argument": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "y"}}}},
+                                                                                          "argument": {
+                                                                                            "application": {
+                                                                                              "function": {
+                                                                                                "application": {
+                                                                                                  "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                                  "argument": {
+                                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "f"}}}}}},
+                                                                                              "argument": {
+                                                                                                "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "y"}}}}}}}}}}}},
+                                                                              "argument": {
+                                                                                "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "x"}}}}}}}}}},
+                                                                  "type": {"variable": "hydra.core.model.Name"}}},
+                                                              "type": {"variable": "hydra.core.model.Term"}}}]}}}}}},
+                                            {"name": "expected", "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "total"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "structural: recursion through a list of children"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.core.test.validate.totality.verdict"},
+                                                      "argument": {
+                                                        "list": [
+                                                          {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "pair": {
+                                                                      "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}},
+                                                                      "second": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "x"}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                  "argument": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                          "argument": {
+                                                                                            "application": {
+                                                                                              "function": {"variable": "hydra.core.test.validate.totality.var"},
+                                                                                              "argument": {"literal": {"string": "hydra.core.lib.lists.map"}}}}}},
+                                                                                      "argument": {
+                                                                                        "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "f"}}}}}}}},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                      "argument": {"variable": "hydra.core.test.validate.totality.projectChild"}}},
+                                                                                  "argument": {
+                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "x"}}}}}}}}}}}},
+                                                                  "type": {"variable": "hydra.core.model.Name"}}},
+                                                              "type": {"variable": "hydra.core.model.Term"}}}]}}}}}},
+                                            {"name": "expected", "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "total"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "structural: mutual recursion, each call on a strict subterm"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.core.test.validate.totality.verdict"},
+                                                      "argument": {
+                                                        "list": [
+                                                          {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "pair": {
+                                                                      "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}},
+                                                                      "second": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "x"}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                  "argument": {
+                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "g"}}}}}},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                      "argument": {"variable": "hydra.core.test.validate.totality.projectChild"}}},
+                                                                                  "argument": {
+                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "x"}}}}}}}}}}}},
+                                                                  "type": {"variable": "hydra.core.model.Name"}}},
+                                                              "type": {"variable": "hydra.core.model.Term"}}},
+                                                          {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "pair": {
+                                                                      "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "g"}}}},
+                                                                      "second": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "y"}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                  "argument": {
+                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "f"}}}}}},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                      "argument": {"variable": "hydra.core.test.validate.totality.projectChild"}}},
+                                                                                  "argument": {
+                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "y"}}}}}}}}}}}},
+                                                                  "type": {"variable": "hydra.core.model.Name"}}},
+                                                              "type": {"variable": "hydra.core.model.Term"}}}]}}}}}},
+                                            {"name": "expected", "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "total"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {
+                                "name": "name",
+                                "term": {"literal": {"string": "fuel: the decrement sits in the else-branch of a guard on the parameter"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.core.test.validate.totality.verdict"},
+                                                      "argument": {
+                                                        "list": [
+                                                          {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "pair": {
+                                                                      "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}},
+                                                                      "second": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "n"}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {"variable": "hydra.core.test.validate.totality.fuelGuarded"},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                      "argument": {
+                                                                                        "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "f"}}}}}},
+                                                                                  "argument": {
+                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.fuelDecrement"}, "argument": {"literal": {"string": "n"}}}}}}}}}}}},
+                                                                  "type": {"variable": "hydra.core.model.Name"}}},
+                                                              "type": {"variable": "hydra.core.model.Term"}}}]}}}}}},
+                                            {"name": "expected", "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "total"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "no recursion at all"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.core.test.validate.totality.verdict"},
+                                                      "argument": {
+                                                        "list": [
+                                                          {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "pair": {
+                                                                      "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}},
+                                                                      "second": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "x"}}}},
+                                                                          "argument": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "x"}}}}}}}},
+                                                                  "type": {"variable": "hydra.core.model.Name"}}},
+                                                              "type": {"variable": "hydra.core.model.Term"}}}]}}}}}},
+                                            {"name": "expected", "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "total"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}},
+            "annotation": {
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Recursive definitions which the rule accepts"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.validate.totality.allTests",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.testing.TestGroup"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "record": {
+                "typeName": "hydra.core.testing.TestGroup",
+                "fields": [
+                  {"name": "name", "term": {"literal": {"string": "totality"}}},
+                  {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                  {
+                    "name": "subgroups",
+                    "term": {
+                      "list": [
+                        {"variable": "hydra.core.test.validate.totality.acceptedTests"},
+                        {"variable": "hydra.core.test.validate.totality.rejectedTests"}]}},
+                  {
+                    "name": "cases",
+                    "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestCaseWithMetadata"}}}}]}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "All totality tests"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.validate.totality.app",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "f",
+                "domain": {"variable": "hydra.core.model.Term"},
+                "body": {
+                  "lambda": {
+                    "parameter": "x",
+                    "domain": {"variable": "hydra.core.model.Term"},
+                    "body": {
+                      "inject": {
+                        "typeName": "hydra.core.model.Term",
+                        "field": {
+                          "name": "application",
+                          "term": {
+                            "record": {
+                              "typeName": "hydra.core.model.Application",
+                              "fields": [{"name": "function", "term": {"variable": "f"}}, {"name": "argument", "term": {"variable": "x"}}]}}}}}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Build an application term"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.validate.totality.casesOn",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"literal": "string"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "variant",
+                "domain": {"literal": "string"},
+                "body": {
+                  "lambda": {
+                    "parameter": "handler",
+                    "domain": {"variable": "hydra.core.model.Term"},
+                    "body": {
+                      "inject": {
+                        "typeName": "hydra.core.model.Term",
+                        "field": {
+                          "name": "cases",
+                          "term": {
+                            "record": {
+                              "typeName": "hydra.core.model.CaseStatement",
+                              "fields": [
+                                {"name": "typeName", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "T"}}}}},
+                                {
+                                  "name": "default",
+                                  "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.model.Term"}}}},
+                                {
+                                  "name": "cases",
+                                  "term": {
+                                    "list": [
+                                      {
+                                        "record": {
+                                          "typeName": "hydra.core.model.CaseAlternative",
+                                          "fields": [
+                                            {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"variable": "variant"}}}},
+                                            {"name": "handler", "term": {"variable": "handler"}}]}}]}}]}}}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "A case statement on the type t.T with one branch, whose handler is the given term"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.validate.totality.fuelDecrement",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": "string"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "n",
+                "domain": {"literal": "string"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "application": {
+                        "function": {"variable": "hydra.core.test.validate.totality.app"},
+                        "argument": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                "argument": {
+                                  "application": {
+                                    "function": {"variable": "hydra.core.test.validate.totality.var"},
+                                    "argument": {"literal": {"string": "hydra.core.lib.math.sub"}}}}}},
+                            "argument": {"application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"variable": "n"}}}}}}},
+                    "argument": {
+                      "application": {"function": {"variable": "hydra.core.test.validate.totality.lit"}, "argument": {"literal": {"integer": {"int32": 1}}}}}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The term `sub n 1`"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.validate.totality.fuelGuarded",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "alt",
+                "domain": {"variable": "hydra.core.model.Term"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "application": {
+                        "function": {"variable": "hydra.core.test.validate.totality.app"},
+                        "argument": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                "argument": {
+                                  "application": {
+                                    "function": {
+                                      "application": {
+                                        "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                        "argument": {
+                                          "application": {
+                                            "function": {"variable": "hydra.core.test.validate.totality.var"},
+                                            "argument": {"literal": {"string": "hydra.core.lib.logic.ifElse"}}}}}},
+                                    "argument": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                            "argument": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {
+                                                    "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                    "argument": {
+                                                      "application": {
+                                                        "function": {"variable": "hydra.core.test.validate.totality.var"},
+                                                        "argument": {"literal": {"string": "hydra.core.lib.ordering.lte"}}}}}},
+                                                "argument": {
+                                                  "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "n"}}}}}}}},
+                                        "argument": {
+                                          "application": {"function": {"variable": "hydra.core.test.validate.totality.lit"}, "argument": {"literal": {"integer": {"int32": 0}}}}}}}}}}},
+                            "argument": {
+                              "application": {"function": {"variable": "hydra.core.test.validate.totality.lit"}, "argument": {"literal": {"integer": {"int32": 0}}}}}}}}},
+                    "argument": {"variable": "alt"}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {"string": "The body `ifElse (lte n 0) 0 <else>` on the parameter n, with the given term as the else-branch"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.validate.totality.lam",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"literal": "string"}, "isLazy": false},
+            {"name": "arg1", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "x",
+                "domain": {"literal": "string"},
+                "body": {
+                  "lambda": {
+                    "parameter": "body",
+                    "domain": {"variable": "hydra.core.model.Term"},
+                    "body": {
+                      "inject": {
+                        "typeName": "hydra.core.model.Term",
+                        "field": {
+                          "name": "lambda",
+                          "term": {
+                            "record": {
+                              "typeName": "hydra.core.model.Lambda",
+                              "fields": [
+                                {"name": "parameter", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"variable": "x"}}}},
+                                {
+                                  "name": "domain",
+                                  "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.model.Type"}}}},
+                                {"name": "body", "term": {"variable": "body"}}]}}}}}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Build a lambda term"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.validate.totality.lit",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": {"integer": "int32"}}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "n",
+                "domain": {"literal": {"integer": "int32"}},
+                "body": {
+                  "inject": {
+                    "typeName": "hydra.core.model.Term",
+                    "field": {
+                      "name": "literal",
+                      "term": {
+                        "inject": {
+                          "typeName": "hydra.core.model.Literal",
+                          "field": {
+                            "name": "integer",
+                            "term": {"inject": {"typeName": "hydra.core.model.IntegerValue", "field": {"name": "int32", "term": {"variable": "n"}}}}}}}}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Build an int32 literal term"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.validate.totality.projectChild",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "inject": {
+                "typeName": "hydra.core.model.Term",
+                "field": {
+                  "name": "project",
+                  "term": {
+                    "record": {
+                      "typeName": "hydra.core.model.Projection",
+                      "fields": [
+                        {"name": "typeName", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "T"}}}}},
+                        {"name": "fieldName", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "child"}}}}}]}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "The projection of the child field of the type t.T"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.validate.totality.rejectedTests",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.testing.TestGroup"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "record": {
+                "typeName": "hydra.core.testing.TestGroup",
+                "fields": [
+                  {"name": "name", "term": {"literal": {"string": "rejected"}}},
+                  {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                  {
+                    "name": "subgroups",
+                    "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                  {
+                    "name": "cases",
+                    "term": {
+                      "list": [
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "self-recursion on the unchanged parameter"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.core.test.validate.totality.verdict"},
+                                                      "argument": {
+                                                        "list": [
+                                                          {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "pair": {
+                                                                      "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}},
+                                                                      "second": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "x"}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                  "argument": {
+                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "f"}}}}}},
+                                                                              "argument": {
+                                                                                "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "x"}}}}}}}}}},
+                                                                  "type": {"variable": "hydra.core.model.Name"}}},
+                                                              "type": {"variable": "hydra.core.model.Term"}}}]}}}}}},
+                                            {
+                                              "name": "expected",
+                                              "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "non-total"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "fuel without a guard"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.core.test.validate.totality.verdict"},
+                                                      "argument": {
+                                                        "list": [
+                                                          {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "pair": {
+                                                                      "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}},
+                                                                      "second": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "n"}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                  "argument": {
+                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "f"}}}}}},
+                                                                              "argument": {
+                                                                                "application": {"function": {"variable": "hydra.core.test.validate.totality.fuelDecrement"}, "argument": {"literal": {"string": "n"}}}}}}}}}},
+                                                                  "type": {"variable": "hydra.core.model.Name"}}},
+                                                              "type": {"variable": "hydra.core.model.Term"}}}]}}}}}},
+                                            {
+                                              "name": "expected",
+                                              "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "non-total"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "fuel decremented in the exhausted branch"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.core.test.validate.totality.verdict"},
+                                                      "argument": {
+                                                        "list": [
+                                                          {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "pair": {
+                                                                      "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}},
+                                                                      "second": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "n"}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                  "argument": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                          "argument": {
+                                                                                            "application": {
+                                                                                              "function": {
+                                                                                                "application": {
+                                                                                                  "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                                  "argument": {
+                                                                                                    "application": {
+                                                                                                      "function": {"variable": "hydra.core.test.validate.totality.var"},
+                                                                                                      "argument": {"literal": {"string": "hydra.core.lib.logic.ifElse"}}}}}},
+                                                                                              "argument": {
+                                                                                                "application": {
+                                                                                                  "function": {
+                                                                                                    "application": {
+                                                                                                      "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                                      "argument": {
+                                                                                                        "application": {
+                                                                                                          "function": {
+                                                                                                            "application": {
+                                                                                                              "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                                              "argument": {
+                                                                                                                "application": {
+                                                                                                                  "function": {"variable": "hydra.core.test.validate.totality.var"},
+                                                                                                                  "argument": {"literal": {"string": "hydra.core.lib.ordering.lte"}}}}}},
+                                                                                                          "argument": {
+                                                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "n"}}}}}}}},
+                                                                                                  "argument": {
+                                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.lit"}, "argument": {"literal": {"integer": {"int32": 0}}}}}}}}}}},
+                                                                                      "argument": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {
+                                                                                              "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                              "argument": {
+                                                                                                "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "f"}}}}}},
+                                                                                          "argument": {
+                                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.fuelDecrement"}, "argument": {"literal": {"string": "n"}}}}}}}}}},
+                                                                              "argument": {
+                                                                                "application": {"function": {"variable": "hydra.core.test.validate.totality.lit"}, "argument": {"literal": {"integer": {"int32": 0}}}}}}}}}}},
+                                                                  "type": {"variable": "hydra.core.model.Name"}}},
+                                                              "type": {"variable": "hydra.core.model.Term"}}}]}}}}}},
+                                            {
+                                              "name": "expected",
+                                              "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "non-total"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "mutual recursion that never shrinks"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.core.test.validate.totality.verdict"},
+                                                      "argument": {
+                                                        "list": [
+                                                          {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "pair": {
+                                                                      "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}},
+                                                                      "second": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "x"}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                  "argument": {
+                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "g"}}}}}},
+                                                                              "argument": {
+                                                                                "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "x"}}}}}}}}}},
+                                                                  "type": {"variable": "hydra.core.model.Name"}}},
+                                                              "type": {"variable": "hydra.core.model.Term"}}},
+                                                          {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "pair": {
+                                                                      "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "g"}}}},
+                                                                      "second": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "y"}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                  "argument": {
+                                                                                    "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "f"}}}}}},
+                                                                              "argument": {
+                                                                                "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "y"}}}}}}}}}},
+                                                                  "type": {"variable": "hydra.core.model.Name"}}},
+                                                              "type": {"variable": "hydra.core.model.Term"}}}]}}}}}},
+                                            {
+                                              "name": "expected",
+                                              "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "non-total"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "let-bound recursion on an unchanged argument"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.core.test.validate.totality.verdict"},
+                                                      "argument": {
+                                                        "list": [
+                                                          {
+                                                            "typeApplication": {
+                                                              "body": {
+                                                                "typeApplication": {
+                                                                  "body": {
+                                                                    "pair": {
+                                                                      "first": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "f"}}}},
+                                                                      "second": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "x"}}}},
+                                                                          "argument": {
+                                                                            "inject": {
+                                                                              "typeName": "hydra.core.model.Term",
+                                                                              "field": {
+                                                                                "name": "let",
+                                                                                "term": {
+                                                                                  "record": {
+                                                                                    "typeName": "hydra.core.model.Let",
+                                                                                    "fields": [
+                                                                                      {
+                                                                                        "name": "bindings",
+                                                                                        "term": {
+                                                                                          "list": [
+                                                                                            {
+                                                                                              "record": {
+                                                                                                "typeName": "hydra.core.model.Binding",
+                                                                                                "fields": [
+                                                                                                  {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "go"}}}}},
+                                                                                                  {
+                                                                                                    "name": "term",
+                                                                                                    "term": {
+                                                                                                      "application": {
+                                                                                                        "function": {
+                                                                                                          "application": {"function": {"variable": "hydra.core.test.validate.totality.lam"}, "argument": {"literal": {"string": "y"}}}},
+                                                                                                        "argument": {
+                                                                                                          "application": {
+                                                                                                            "function": {
+                                                                                                              "application": {
+                                                                                                                "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                                                "argument": {
+                                                                                                                  "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "go"}}}}}},
+                                                                                                            "argument": {
+                                                                                                              "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "y"}}}}}}}}},
+                                                                                                  {
+                                                                                                    "name": "typeScheme",
+                                                                                                    "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.core.model.TypeScheme"}}}}]}}]}},
+                                                                                      {
+                                                                                        "name": "body",
+                                                                                        "term": {
+                                                                                          "application": {
+                                                                                            "function": {
+                                                                                              "application": {
+                                                                                                "function": {"variable": "hydra.core.test.validate.totality.app"},
+                                                                                                "argument": {
+                                                                                                  "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "go"}}}}}},
+                                                                                            "argument": {
+                                                                                              "application": {"function": {"variable": "hydra.core.test.validate.totality.var"}, "argument": {"literal": {"string": "x"}}}}}}}]}}}}}}}}},
+                                                                  "type": {"variable": "hydra.core.model.Name"}}},
+                                                              "type": {"variable": "hydra.core.model.Term"}}}]}}}}}},
+                                            {
+                                              "name": "expected",
+                                              "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "non-total"}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}},
+            "annotation": {
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Recursive definitions which the rule rejects"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.validate.totality.var",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": "string"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.core.model.Term"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "n",
+                "domain": {"literal": "string"},
+                "body": {
+                  "inject": {
+                    "typeName": "hydra.core.model.Term",
+                    "field": {"name": "variable", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"variable": "n"}}}}}}}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Build a variable term"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.core.test.validate.totality.verdict",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {
+              "name": "arg0",
+              "type": {"list": {"pair": {"first": {"variable": "hydra.core.model.Name"}, "second": {"variable": "hydra.core.model.Term"}}}},
+              "isLazy": false}],
+          "result": {"type": {"literal": "string"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "defs",
+                "domain": {"list": {"pair": {"first": {"variable": "hydra.core.model.Name"}, "second": {"variable": "hydra.core.model.Term"}}}},
+                "body": {
+                  "application": {
+                    "function": {
+                      "application": {
+                        "function": {
+                          "application": {
+                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                            "argument": {
+                              "application": {
+                                "function": {
+                                  "typeApplication": {
+                                    "body": {"variable": "hydra.core.lib.lists.isEmpty"},
+                                    "type": {
+                                      "pair": {"first": {"variable": "hydra.core.model.Name"}, "second": {"variable": "hydra.core.error.model.InvalidTermError"}}}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {
+                                      "application": {
+                                        "function": {"variable": "hydra.core.validate.totality.totalityViolations"},
+                                        "argument": {"typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.core.model.Name"}}}}},
+                                    "argument": {"variable": "defs"}}}}}}},
+                        "argument": {"literal": {"string": "total"}}}},
+                    "argument": {"literal": {"string": "non-total"}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {"string": "The verdict of the totality rule on the given definitions (name, body): total if there are no violations"}}}]}}}}}]}

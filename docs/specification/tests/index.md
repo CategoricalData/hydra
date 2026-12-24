@@ -73,6 +73,7 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.validate.all](validate.all.md) | 0 | 0 |
 | [hydra.core.test.validate.model](validate.model.md) | 35 | 0 |
 | [hydra.core.test.validate.packaging](validate.packaging.md) | 76 | 0 |
+| [hydra.core.test.validate.totality](validate.totality.md) | 11 | 0 |
 | [hydra.core.test.variables](variables.md) | 63 | 0 |
 
 ## Modules without a provision
@@ -118,4 +119,5 @@ Test modules with cases, none of which confirms a provision. These are spec gaps
 - [hydra.core.test.unification](unification.md)
 - [hydra.core.test.validate.model](validate.model.md)
 - [hydra.core.test.validate.packaging](validate.packaging.md)
+- [hydra.core.test.validate.totality](validate.totality.md)
 - [hydra.core.test.variables](variables.md)
