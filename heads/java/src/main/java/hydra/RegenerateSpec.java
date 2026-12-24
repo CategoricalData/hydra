@@ -172,8 +172,9 @@ public class RegenerateSpec {
                 System.err.println("Skipped (no allTests): " + tns.value);
                 continue;
             }
-            documentedTestMods.add(testMods.get(0));
-            Document testDoc = orFail(hydra.core.Testdoc.generateTestDoc(testMods.get(0)), tns.value);
+            Module testMod = withReducedAllTests(universe, testMods.get(0));
+            documentedTestMods.add(testMod);
+            Document testDoc = orFail(hydra.core.Testdoc.generateTestDoc(testMod), tns.value);
             String suffix = tns.value.replaceFirst("^hydra\\.core\\.test\\.", "");
             for (Map.Entry<String, String> part : renderTestPage(suffix, testDoc).entrySet()) {
                 java.nio.file.Path outPath = Paths.get(worktreeRoot, "docs", "specification", "tests", part.getKey());
@@ -363,6 +364,100 @@ public class RegenerateSpec {
                     + ((hydra.core.overlay.java.util.Either.Left<String, R>) result).value);
         }
         return ((hydra.core.overlay.java.util.Either.Right<String, R>) result).value;
+    }
+
+    /**
+     * A test module whose allTests group is built by helper functions (rather than written out as a TestGroup record)
+     * is evaluated first, so that it renders like a literal one: the kernel reducer, over the kernel universe plus the
+     * module itself (with annotations and types stripped), expands the helpers, and a bottom-up pass reduces what the
+     * reducer leaves unreduced inside injections and records. Lambdas are not entered, so the case thunks stay as
+     * written, and test fixtures (testGraph, testContext, ...) are not in the graph, so references to them stay
+     * symbolic. A module whose allTests is already a record is returned unchanged (#952).
+     */
+    private static Module withReducedAllTests(List<Module> universe, Module mod) {
+        String allTests = mod.name.value + ".allTests";
+        hydra.core.packaging.TermDefinition target = null;
+        for (hydra.core.packaging.Definition d : mod.definitions) {
+            if (d instanceof hydra.core.packaging.Definition.Term
+                    && ((hydra.core.packaging.Definition.Term) d).value.name.value.equals(allTests)) {
+                target = ((hydra.core.packaging.Definition.Term) d).value;
+            }
+        }
+        if (target == null || isRecordTerm(target.body)) {
+            return mod;
+        }
+        List<Module> stripped = new ArrayList<>();
+        for (Module m : universe) {
+            stripped.add(withStrippedBodies(m));
+        }
+        Module strippedMod = withStrippedBodies(mod);
+        List<Module> combined = new ArrayList<>(stripped);
+        combined.add(strippedMod);
+        final hydra.core.graph.Graph graph = hydra.core.Codegen.modulesToGraph(Generation.bootstrapGraph(), stripped, combined);
+        final hydra.core.typing.InferenceContext cx = new hydra.core.typing.InferenceContext(0, new ArrayList<>());
+        hydra.core.model.Term start = reduceOrFail(cx, graph, new hydra.core.model.Term.Variable(new Name(allTests)), allTests);
+        java.util.function.Function<java.util.function.Function<hydra.core.model.Term, hydra.core.model.Term>,
+                java.util.function.Function<hydra.core.model.Term, hydra.core.model.Term>> pass = recurse -> t -> {
+            if (t instanceof hydra.core.model.Term.Lambda) {
+                return t;
+            }
+            hydra.core.model.Term r = recurse.apply(t);
+            if (r instanceof hydra.core.model.Term.Application || r instanceof hydra.core.model.Term.Variable) {
+                hydra.core.overlay.java.util.Either<hydra.core.errors.Error_, hydra.core.model.Term> e =
+                        hydra.core.Reduction.reduceTerm(cx, graph, true, r);
+                if (e instanceof hydra.core.overlay.java.util.Either.Right) {
+                    return ((hydra.core.overlay.java.util.Either.Right<hydra.core.errors.Error_, hydra.core.model.Term>) e).value;
+                }
+            }
+            return r;
+        };
+        hydra.core.model.Term body = hydra.core.Rewriting.rewriteTerm(pass, start);
+        List<hydra.core.packaging.Definition> defs = new ArrayList<>();
+        for (hydra.core.packaging.Definition d : mod.definitions) {
+            if (d instanceof hydra.core.packaging.Definition.Term
+                    && ((hydra.core.packaging.Definition.Term) d).value.name.value.equals(allTests)) {
+                hydra.core.packaging.TermDefinition td = ((hydra.core.packaging.Definition.Term) d).value;
+                defs.add(new hydra.core.packaging.Definition.Term(
+                        new hydra.core.packaging.TermDefinition(td.name, td.metadata, td.signature, body)));
+            } else {
+                defs.add(d);
+            }
+        }
+        return new Module(mod.name, mod.metadata, mod.dependencies, defs);
+    }
+
+    private static hydra.core.model.Term reduceOrFail(hydra.core.typing.InferenceContext cx, hydra.core.graph.Graph graph,
+            hydra.core.model.Term t, String what) {
+        hydra.core.overlay.java.util.Either<hydra.core.errors.Error_, hydra.core.model.Term> e =
+                hydra.core.Reduction.reduceTerm(cx, graph, true, t);
+        if (e instanceof hydra.core.overlay.java.util.Either.Left) {
+            throw new IllegalStateException("Cannot evaluate " + what + ": "
+                    + ((hydra.core.overlay.java.util.Either.Left<hydra.core.errors.Error_, hydra.core.model.Term>) e).value);
+        }
+        return ((hydra.core.overlay.java.util.Either.Right<hydra.core.errors.Error_, hydra.core.model.Term>) e).value;
+    }
+
+    /** The module with the annotations and type information removed from every term definition body. */
+    private static Module withStrippedBodies(Module mod) {
+        List<hydra.core.packaging.Definition> defs = new ArrayList<>();
+        for (hydra.core.packaging.Definition d : mod.definitions) {
+            if (d instanceof hydra.core.packaging.Definition.Term) {
+                hydra.core.packaging.TermDefinition td = ((hydra.core.packaging.Definition.Term) d).value;
+                defs.add(new hydra.core.packaging.Definition.Term(new hydra.core.packaging.TermDefinition(
+                        td.name, td.metadata, td.signature,
+                        hydra.core.Strip.removeTermAnnotations(hydra.core.Strip.removeTypesFromTerm(td.body)))));
+            } else {
+                defs.add(d);
+            }
+        }
+        return new Module(mod.name, mod.metadata, mod.dependencies, defs);
+    }
+
+    private static boolean isRecordTerm(hydra.core.model.Term t) {
+        while (t instanceof hydra.core.model.Term.Annotated) {
+            t = ((hydra.core.model.Term.Annotated) t).value.body;
+        }
+        return t instanceof hydra.core.model.Term.Record;
     }
 
     private static boolean hasAllTests(Module mod) {
