@@ -801,6 +801,7 @@ reservedWords = Sets.fromList $ list [
   string "in", string "import", string "inject", string "instance", string "int8", string "int16",
   string "int32", string "int64", string "kind", string "left", string "let", string "list", string "map",
   string "module", string "none", string "optional", string "partial", string "primitive", string "project",
+  string "quote",
   string "record", string "right", string "set", string "string", string "term", string "true", string "type",
   string "uint8", string "uint16", string "uint32", string "uint64", string "union", string "unit",
   string "unwrap", string "void", string "where", string "with", string "wrap", string "NaN", string "Infinity"]

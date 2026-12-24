@@ -82,7 +82,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> ([P.ns, Positions.ns, PrintCore.ns, Rewriting.ns] L.++ kernelTypesModuleNames),
+            moduleDependencies = Bootstrap.unqualifiedDep <$> ([ModuleName "hydra.core.encode.model", P.ns, Positions.ns, PrintCore.ns, Rewriting.ns] L.++ kernelTypesModuleNames),
             moduleMetadata = Bootstrap.descriptionMetadata (Just
               "Parsers for hydra.core.model types, per docs/specification/syntax.md. The counterpart to hydra.core.print.model.")}
   where
@@ -105,6 +105,8 @@ module_ = Module {
      toDefinition caseSugarTerm,
      toDefinition caseTerm,
      toDefinition caseTermField,
+     toDefinition checkNoQuotedChains,
+     toDefinition checkNoStrayUnquotes,
      toDefinition comparisonLevel,
      toDefinition composeLevel,
      toDefinition constraint,
@@ -116,6 +118,8 @@ module_ = Module {
      toDefinition escapeHexDigit,
      toDefinition escapeHexDigitValue,
      toDefinition escapedChar,
+     toDefinition expandUnquotes,
+     toDefinition finalizeNameLiterals,
      toDefinition floatSuffix,
      toDefinition followedBy,
      toDefinition injectTerm,
@@ -128,6 +132,9 @@ module_ = Module {
      toDefinition literalTypeLit,
      toDefinition multiplicativeLevel,
      toDefinition name,
+     toDefinition nameLiteral,
+     toDefinition nameLiteralMarker,
+     toDefinition nameLiteralTerm,
      toDefinition numericLit,
      toDefinition optionalTerm,
      toDefinition orLevel,
@@ -144,9 +151,11 @@ module_ = Module {
      toDefinition postfixType,
      toDefinition primitiveSignature,
      toDefinition projectTerm,
+     toDefinition quoteTerm,
      toDefinition rawName,
      toDefinition recordPattern,
      toDefinition recordTerm,
+     toDefinition reparseUnquote,
      toDefinition sepEndBy,
      toDefinition sepEndBy1,
      toDefinition signedDigits,
@@ -169,6 +178,8 @@ module_ = Module {
      toDefinition typeKeyword,
      toDefinition typeScheme,
      toDefinition unaryNotLevel,
+     toDefinition unquote,
+     toDefinition unquoteMarkerOf,
      toDefinition unsignedDigits,
      toDefinition unwrapTerm,
      toDefinition whitespace,
@@ -391,6 +402,31 @@ name = define "name" $
     segment = P.map @@ ("cs" ~> Strings.fromList (var "cs")) @@
       (P.some @@ (P.satisfy @@ (asTerm bareNameSegmentChar)))
 
+-- | Parse a name literal (#847): '&' immediately followed by either a string literal, denoting that
+-- string verbatim as a Name ('&"cx"'), or a name ('&Term', '&model.Term', '&hydra.core.model.Term'),
+-- which is resolved against the module's scope like a bare reference. Since resolution happens in a
+-- later module-level pass ('hydra.core.parse.packaging'), the resolved form is parsed to a transient
+-- marker -- a wrap whose type name is 'nameLiteralMarker' around the name as a variable -- which that
+-- pass (or 'finalizeNameLiterals', outside a module) replaces with the final 'Name' value.
+nameLiteral :: TypedTermDefinition (Parser Term)
+nameLiteral = define "nameLiteral" $
+  doc "Parse a name literal: '&' followed by a string literal (verbatim) or a name (resolved against the module's scope) (#847)" $
+  P.bind @@ (P.char @@ int32 38) @@ (constant $    -- '&'
+    P.alt
+      @@ (P.map @@ ("s" ~> nameLiteralTerm @@ var "s") @@ (asTerm stringLit))
+      @@ (P.map @@ ("n" ~> Core.termWrap (Core.wrappedTerm (asTerm nameLiteralMarker) (Core.termVariable (var "n"))))
+            @@ (asTerm name)))
+
+nameLiteralMarker :: TypedTermDefinition Name
+nameLiteralMarker = define "nameLiteralMarker" $
+  doc "The reserved type name marking an unresolved name literal between parsing and name resolution (#847)" $
+  Core.name (string "&")
+
+nameLiteralTerm :: TypedTermDefinition (String -> Term)
+nameLiteralTerm = define "nameLiteralTerm" $
+  doc "The term denoting a name literal: the given string wrapped as a hydra.core.model.Name (#847)" $
+  "s" ~> Core.termWrap (Core.wrappedTerm (Core.nameLift _Name) (Core.termLiteral (Core.literalString (var "s"))))
+
 -- | Parse a name WITHOUT consuming trailing whitespace (unlike 'name', which is a 'lexeme' and so
 -- eats the gap after the name). The nominal-sugar atoms ('braceConstruct'/'bracketEliminate', #809)
 -- rely on this: the sugar is a type name IMMEDIATELY abutting '{' or '[', so the opening delimiter
@@ -427,11 +463,13 @@ rawName = define "rawName" $
 -- | Parse a name in a binder head (syntax.md #2.4 case 3): here a dot is structural (it
 -- terminates the binder head), so a bare binder name must be a single dot-free segment --
 -- UNLIKE 'name' above, which reads dotted names greedily. A reserved word is rejected in bare
--- form here too, for the same reason as 'name'.
+-- form here too, for the same reason as 'name'. Inside a quote, a binder name may be an unquote
+-- ('λ$n.' / 'λ$(e).'), supplying the Name from the meta level (#847).
 binderName :: TypedTermDefinition (Parser Name)
 binderName = define "binderName" $
   doc "Parse a binder-head name: a single dot-free bare segment, a backtick-escaped name, or the bare wildcard '_' (#857)" $
-  P.map @@ ("s" ~> Core.name (var "s")) @@ (P.alt @@ bareSegment @@ (P.alt @@ backtickedName @@ wildcard))
+  "plain" <~ P.map @@ ("s" ~> Core.name (var "s")) @@ (P.alt @@ bareSegment @@ (P.alt @@ backtickedName @@ wildcard)) $
+  P.alt @@ (unquote @@ var "plain") @@ var "plain"
   where
     -- #857 R1: a bare '_' binder is the wildcard; it reads as the name '_', as `_` always did.
     wildcard = P.map @@ (constant $ string "_") @@ (termKeyword @@ string "_")
@@ -513,6 +551,202 @@ integerSuffix = define "integerSuffix" $
         Optionals.match (parse_ (var "digits"))
           (P.fail @@ (Strings.concat $ list [string "invalid ", string kw, string " literal: ", var "digits"]))
           ("v" ~> P.pure @@ wrapIv (var "v")))
+
+-- | Replace each unresolved name-literal marker (see 'nameLiteral') with the name taken verbatim.
+-- Used by the standalone term parsers, which have no module scope to resolve against.
+finalizeNameLiterals :: TypedTermDefinition (Term -> Term)
+finalizeNameLiterals = define "finalizeNameLiterals" $
+  doc "Replace each unresolved name-literal marker with the name taken verbatim, outside any module scope (#847)" $
+  "t0" ~>
+  "rewrite" <~ ("recurse" ~> "term" ~>
+    match _Term (var "term")
+      (Just $ var "recurse" @@ var "term") [
+      _Term_wrap>>: "w" ~>
+        Logic.ifElse (Equality.equal (Core.unName $ Core.wrappedTermTypeName $ var "w") (Core.unName $ asTerm nameLiteralMarker))
+          (match _Term (Core.wrappedTermBody $ var "w")
+            (Just $ var "recurse" @@ var "term") [
+            _Term_variable>>: "v" ~> nameLiteralTerm @@ (Core.unName $ var "v")])
+          (var "recurse" @@ var "term")]) $
+  Rewriting.rewriteTerm @@ var "rewrite" @@ var "t0"
+
+----------------------------------------------------------------------------------------------
+-- Quotation (#847)
+--
+-- 'quote term t' denotes the Term encoding of the term t, and 'quote type T' the Type encoding
+-- of the type T: exactly the explicit 'hydra.core.model.Term{...}' / 'Type{...}' construction
+-- tree, so quotation is pure parse-time sugar with no AST node of its own. Inside a quote,
+-- '$x' / '$(e)' unquotes a meta-level value; what it must supply (a Term, a Type, or a Name) is
+-- decided by its position. Names inside a quote are taken verbatim (no scope resolution).
+--
+-- Mechanics: an unquote parses to a marker name '$<offset>:<source>' carrying its own source
+-- text. The quoted body is parsed by the ordinary grammar (so the marker sits wherever a term
+-- variable, type variable, or binder name can), then encoded, and 'expandUnquotes' replaces each
+-- encoded marker with the meta term re-parsed from its source. Quotes may appear again inside an
+-- unquote; the re-parse expands them. The quote keywords are confined to 'quoteTerm'.
+
+-- | Reject a projection chain ('T/f1/f2') inside a term quote. The quote is encoded at parse time, before
+-- the module pass that desugars chains (#949) runs, so a quoted chain would otherwise survive as a single
+-- projection whose field name is the whole path.
+checkNoQuotedChains :: TypedTermDefinition (Term -> Either String Term)
+checkNoQuotedChains = define "checkNoQuotedChains" $
+  doc "Reject a projection chain ('T/f1/f2') inside a term quote, which is encoded before chains are desugared (#847, #949)" $
+  "t0" ~>
+  "check" <~ ("recurse" ~> "term" ~>
+    match _Term (var "term")
+      (Just $ var "recurse" @@ var "term") [
+      _Term_project>>: "p" ~>
+        Logic.ifElse
+          (Equality.equal (Lists.length (Strings.splitOn (string "/") (Core.unName $ Core.projectionFieldName $ var "p"))) (int32 1))
+          (var "recurse" @@ var "term")
+          (left (Strings.concat (list [
+            string "a projection chain cannot be quoted (",
+            Core.unName $ Core.projectionTypeName $ var "p",
+            string "/",
+            Core.unName $ Core.projectionFieldName $ var "p",
+            string "), so write each step as its own projection"])))]) $
+  Rewriting.rewriteTermM @@ var "check" @@ var "t0"
+
+-- | Reject an unquote outside any quote: a term variable or lambda parameter still holding an
+-- unquote marker after parsing (inside a quote, 'expandUnquotes' has already replaced every marker).
+checkNoStrayUnquotes :: TypedTermDefinition (Term -> Either String Term)
+checkNoStrayUnquotes = define "checkNoStrayUnquotes" $
+  doc "Reject an unquote ('$x' / '$(e)') appearing outside any quote (#847)" $
+  "t0" ~>
+  "isMarker" <~ ("n" ~> Equality.equal (Lists.head (Strings.toList $ Core.unName $ var "n")) (just $ int32 36)) $    -- '$'
+  "stray" <~ ("n" ~> left (Strings.concat2 (string "unquote outside a quote: $")
+    (Strings.join (string ":") (Lists.drop (int32 1) (Strings.splitOn (string ":") (Core.unName $ var "n")))))) $
+  "check" <~ ("recurse" ~> "term" ~>
+    match _Term (var "term")
+      (Just $ var "recurse" @@ var "term") [
+      _Term_variable>>: "v" ~>
+        Logic.ifElse (var "isMarker" @@ var "v") (var "stray" @@ var "v") (var "recurse" @@ var "term"),
+      _Term_lambda>>: "l" ~>
+        Logic.ifElse (var "isMarker" @@ (Core.lambdaParameter $ var "l"))
+          (var "stray" @@ (Core.lambdaParameter $ var "l"))
+          (var "recurse" @@ var "term")]) $
+  Rewriting.rewriteTermM @@ var "check" @@ var "t0"
+
+-- | Replace each encoded unquote marker in the encoding of a quoted term or type with the meta term
+-- it stands for. A marker in term or type position is an encoded variable ('Term{variable = ...}' /
+-- 'Type{variable = ...}'), and is replaced as a whole; any other marker is an encoded Name in a
+-- name position (e.g. a binder), and is replaced by itself.
+expandUnquotes :: TypedTermDefinition (Term -> Either String Term)
+expandUnquotes = define "expandUnquotes" $
+  doc "Replace each encoded unquote marker in a quoted term's encoding with the meta term it stands for (#847)" $
+  "t0" ~>
+  "rewrite" <~ ("recurse" ~> "term" ~>
+    match _Term (var "term")
+      (Just $ var "recurse" @@ var "term") [
+      _Term_inject>>: "inj" ~>
+        "tname" <~ Core.injectionTypeName (var "inj") $
+        "fld" <~ Core.injectionField (var "inj") $
+        Logic.ifElse (Logic.and
+            (Logic.or (Equality.equal (var "tname") (Core.nameLift _Term))
+                      (Equality.equal (var "tname") (Core.nameLift _Type)))
+            (Equality.equal (Core.fieldName $ var "fld") (Core.nameLift _Term_variable)))
+          (Optionals.match (unquoteMarkerOf @@ (Core.fieldTerm $ var "fld"))
+            (var "recurse" @@ var "term")
+            ("m" ~> reparseUnquote @@ var "m"))
+          (var "recurse" @@ var "term"),
+      _Term_wrap>>: "w" ~>
+        Optionals.match (unquoteMarkerOf @@ var "term")
+          (var "recurse" @@ var "term")
+          ("m" ~> reparseUnquote @@ var "m")]) $
+  Rewriting.rewriteTermM @@ var "rewrite" @@ var "t0"
+
+-- | Parse a quote: 'quote' 'term' X (the Term encoding of the term X) or 'quote' 'type' X (the Type
+-- encoding of the type X). Like the argument of 'left'/'given' (#857), X is a postfix-level term or type
+-- ('quote term x', 'quote term Person{name = $n}', 'quote term λt. f t', 'quote type T'), or a
+-- parenthesized one ('quote term (f x)', 'quote type (list $t)'). The quoted body is stripped of source spans (and a term
+-- body of '#' comments) before encoding, so that neither leaks into the encoded data. This is the only
+-- place the quote keywords appear.
+quoteTerm :: TypedTermDefinition (Parser Term)
+quoteTerm = define "quoteTerm" $
+  doc "Parse a quote: 'quote term X' (a Term encoding) or 'quote type X' (a Type encoding), X at postfix level or parenthesized (#847)" $
+  P.bind @@ (P.try @@ (termKeyword @@ string "quote")) @@ (constant $
+    P.choice @@ list [
+      P.bind @@ (P.try @@ (termKeyword @@ string "type")) @@ (constant $
+        P.bind @@ (P.lazy @@ (constant $ asTerm postfixType)) @@ ("typ" ~>
+          finish @@ (encoderFor _Type @@ (Positions.stripTypeSpans @@ var "typ")))),
+      P.bind @@ (P.try @@ (termKeyword @@ string "term")) @@ (constant $
+        P.bind @@ keywordTermArg @@ ("t" ~>
+          Eithers.either
+            ("e" ~> P.fail @@ var "e")
+            ("b" ~> finish @@ (encoderFor _Term @@ var "b"))
+            (checkNoQuotedChains @@ (finalizeNameLiterals @@ (Positions.stripComments @@ (Positions.stripSpans @@ var "t")))))),
+      P.fail @@ string "expected 'term' or 'type' after 'quote'"])
+  where
+    finish = "encoded" ~> Eithers.either
+      ("e" ~> P.fail @@ var "e")
+      ("t" ~> P.pure @@ var "t")
+      (expandUnquotes @@ var "encoded")
+
+-- | Re-parse the meta term an unquote marker ('$<offset>:<source>', see 'unquote') stands for, at its
+-- original offset so that its source spans are correct.
+reparseUnquote :: TypedTermDefinition (String -> Either String Term)
+reparseUnquote = define "reparseUnquote" $
+  doc "Re-parse the meta term an unquote marker stands for, at its original source offset (#847)" $
+  "marker" ~>
+  "parts" <~ Strings.splitOn (string ":") (Strings.fromList (Lists.drop (int32 1) (Strings.toList $ var "marker"))) $
+  "src" <~ Strings.join (string ":") (Lists.drop (int32 1) (var "parts")) $
+  Optionals.match (Optionals.bind (Lists.head $ var "parts") ("o" ~> Literals.parseInt32 (var "o")))
+    (left (Strings.concat2 (string "malformed unquote marker: ") (var "marker")))
+    ("offset" ~>
+      match _ParseResult (unwrap _Parser @@ asTerm term @@
+          Parsing.parseInput (var "offset") (var "offset") (Strings.toList $ var "src")) Nothing [
+        _ParseResult_success>>: "s" ~>
+          Logic.ifElse (Lists.isEmpty (Parsing.parseInputCodepoints $ Parsing.parseSuccessRemainder $ var "s"))
+            (right (Parsing.parseSuccessValue $ var "s"))
+            (left (Strings.concat2 (string "trailing input in unquote: ") (var "src"))),
+        _ParseResult_failure>>: "e" ~>
+          left (Strings.concat (list [string "unquote: ", Parsing.parseErrorMessage $ var "e", string ": ", var "src"]))])
+
+-- | Parse an unquote: '$' followed by a parenthesized term or by a name read with the given parser.
+-- Yields the marker name '$<offset>:<source>', where offset is the position just after the '$' and
+-- source is the text of the meta term (excluding trailing whitespace and comments); see
+-- 'expandUnquotes'. Unquotes are only meaningful inside a quote.
+unquote :: TypedTermDefinition (Parser Name -> Parser Name)
+unquote = define "unquote" $
+  doc "Parse an unquote '$x' / '$(e)', yielding a marker name carrying the meta term's offset and source text (#847)" $
+  "nameP" ~>
+  P.bind @@ (P.char @@ int32 36) @@ (constant $    -- '$'
+    Parsing.parser ("input" ~>
+      "start" <~ Parsing.parseInputOffset (var "input") $
+      match _ParseResult (unwrap _Parser @@ (P.alt @@ parenTerm @@ (P.map @@ (constant unit) @@ var "nameP")) @@ var "input") Nothing [
+        _ParseResult_success>>: "s" ~>
+          "rest" <~ Parsing.parseSuccessRemainder (var "s") $
+          "end" <~ Ordering.max (var "start") (Parsing.parseInputTokenEnd $ var "rest") $
+          "src" <~ Strings.fromList (Lists.take (Math.sub (var "end") (var "start")) (Parsing.parseInputCodepoints $ var "input")) $
+          Parsing.parseResultSuccess (Parsing.parseSuccess
+            (Core.name (Strings.concat (list [string "$", Literals.printInt32 (var "start"), string ":", var "src"])))
+            (var "rest")),
+        _ParseResult_failure>>: "e" ~> Parsing.parseResultFailure (var "e")]))
+  where
+    parenTerm =
+      P.bind @@ (termKeyword @@ string "(") @@ (constant $
+        P.bind @@ (P.lazy @@ (constant $ asTerm term)) @@ (constant $
+          P.bind @@ (termKeyword @@ string ")") @@ (constant $
+            P.pure @@ unit)))
+
+-- | If the given term is an encoded Name ('Name{"..."}') holding an unquote marker, return the marker.
+unquoteMarkerOf :: TypedTermDefinition (Term -> Maybe String)
+unquoteMarkerOf = define "unquoteMarkerOf" $
+  doc "Return the unquote marker held by an encoded Name, if any (#847)" $
+  "t" ~>
+  match _Term (var "t")
+    (Just nothing) [
+    _Term_wrap>>: "w" ~>
+      Logic.ifElse (Equality.equal (Core.wrappedTermTypeName $ var "w") (Core.nameLift _Name))
+        (match _Term (Core.wrappedTermBody $ var "w")
+          (Just nothing) [
+          _Term_literal>>: "lit" ~>
+            match _Literal (var "lit")
+              (Just nothing) [
+              _Literal_string>>: "s" ~>
+                Logic.ifElse (Equality.equal (Lists.head (Strings.toList $ var "s")) (just $ int32 36))    -- '$'
+                  (just $ var "s")
+                  nothing]])
+        nothing]
 
 -- | Parse the ':' width-suffix of a float literal and build its FloatValue. Mirrors
 -- 'integerSuffix' but for the two float widths; the digit string here may also be the bare
@@ -1317,6 +1551,9 @@ atomicTerm = define "atomicTerm" $
     P.try @@ (P.map @@ ("l" ~> Core.termLiteral (var "l")) @@ (asTerm literalLit)),
     P.try @@ mapLiteral,
     P.try @@ setLiteral,
+    P.try @@ (asTerm nameLiteral),
+    asTerm quoteTerm,
+    P.map @@ ("n" ~> Core.termVariable (var "n")) @@ (unquote @@ asTerm name),
     asTerm braceContent,
     P.try @@ (asTerm optionalTerm),
     P.try @@ (asTerm projectTerm),
@@ -1613,7 +1850,7 @@ parseTermWithSpans = define "parseTermWithSpans" $
     _ParseResult_success>>: "s" ~>
       "remainder" <~ Parsing.parseSuccessRemainder (var "s") $
       Logic.ifElse (Lists.isEmpty (Parsing.parseInputCodepoints $ var "remainder"))
-        (right (Parsing.parseSuccessValue (var "s")))
+        (Eithers.map (asTerm finalizeNameLiterals) (checkNoStrayUnquotes @@ (Parsing.parseSuccessValue (var "s"))))
         (left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ var "remainder") @@ string "trailing input after term")),
     _ParseResult_failure>>: "e" ~> left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ Parsing.parseErrorRemainder $ var "e") @@ (Parsing.parseErrorMessage $ var "e"))]
 
@@ -1632,7 +1869,7 @@ parseTerm = define "parseTerm" $
     _ParseResult_success>>: "s" ~>
       "remainder" <~ Parsing.parseSuccessRemainder (var "s") $
       Logic.ifElse (Lists.isEmpty (Parsing.parseInputCodepoints $ var "remainder"))
-        (right (Positions.stripComments @@ (Positions.stripSpans @@ (Parsing.parseSuccessValue $ var "s"))))
+        (Eithers.map (asTerm finalizeNameLiterals) (checkNoStrayUnquotes @@ (Positions.stripComments @@ (Positions.stripSpans @@ (Parsing.parseSuccessValue $ var "s")))))
         (left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ var "remainder") @@ string "trailing input after term")),
     _ParseResult_failure>>: "e" ~> left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ Parsing.parseErrorRemainder $ var "e") @@ (Parsing.parseErrorMessage $ var "e"))]
 
@@ -1720,6 +1957,7 @@ typeAtomWith = define "typeAtomWith" $
     P.bind @@ (typeKeyword @@ string "void") @@ (constant $ P.pure @@ Core.typeVoid),
     wrapT,
     parenOrPairType,
+    P.map @@ ("n" ~> Core.typeVariable (var "n")) @@ (unquote @@ asTerm name),
     P.map @@ ("n" ~> Core.typeVariable (var "n")) @@ (asTerm name)]))
   where
     -- #857: each type constructor keyword takes its arguments either in angle brackets (the old form,

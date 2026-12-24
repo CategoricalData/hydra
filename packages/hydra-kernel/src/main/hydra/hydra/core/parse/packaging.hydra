@@ -2086,14 +2086,23 @@ term resolveNameRefsInTermWith = λmodName, ownNames, universe, bound, `term`.
         (eithers.map
           (λx. Term{variable = x})
           (resolveN v)),
-    wrap wt = eithers.bind
-        (resolveN (WrappedTerm/typeName wt))
-        (λtn. eithers.map
-            (λb. Term{
-                wrap = WrappedTerm{
-                  typeName = tn,
-                  body = b}})
-            (recurse bound (WrappedTerm/body wt)))}
+    wrap wt = ifElse
+        (equal
+          (WrappedTerm/typeName wt)
+          nameLiteralMarker)
+        (case Term (WrappedTerm/body wt) {
+          variable v = eithers.map
+              (λq. nameLiteralTerm (Name/ q))
+              (resolveN v),
+          _ = left "malformed name literal"})
+        (eithers.bind
+          (resolveN (WrappedTerm/typeName wt))
+          (λtn. eithers.map
+              (λb. Term{
+                  wrap = WrappedTerm{
+                    typeName = tn,
+                    body = b}})
+              (recurse bound (WrappedTerm/body wt))))}
 
 ## Recursively resolve bare name references inside a type against the printer's universe, tracking bound type variables
 term resolveNameRefsInTypeWith = λmodName, ownNames, universe, bound, typ.

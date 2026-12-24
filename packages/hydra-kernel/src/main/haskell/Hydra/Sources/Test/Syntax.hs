@@ -62,6 +62,7 @@ module_ = Module {
       Phantoms.toDefinition missingImportAliasGroup,
       Phantoms.toDefinition moduleAliasGroup,
       Phantoms.toDefinition multiLineDocCommentGroup,
+      Phantoms.toDefinition nameLiteralGroup,
       Phantoms.toDefinition nominalSugarGroup,
       Phantoms.toDefinition operatorPrintGroup,
       Phantoms.toDefinition operatorSugarGroup,
@@ -70,6 +71,7 @@ module_ = Module {
       Phantoms.toDefinition parseModulesGroup,
       Phantoms.toDefinition primitiveProvisionGroup,
       Phantoms.toDefinition primitiveSignatureSyntaxGroup,
+      Phantoms.toDefinition quotationGroup,
       Phantoms.toDefinition sourcePositionGroup,
       Phantoms.toDefinition sourceSpanGroup,
       Phantoms.toDefinition syntaxRevisionGroup,
@@ -88,10 +90,10 @@ allTests = define "allTests" $
     subgroups = [annotationRoundtripGroup, commentPreservationGroup, corpusRoundtripGroup, destructuringSugarGroup,
                  doSugarGroup, forallMultiBinderGroup, keywordPrefixedVariableGroup, lambdaMultiBinderGroup,
                  lazyParameterRoundtripGroup,
-                 mapSetLiteralGroup, missingImportAliasGroup, moduleAliasGroup, multiLineDocCommentGroup,
+                 mapSetLiteralGroup, missingImportAliasGroup, moduleAliasGroup, multiLineDocCommentGroup, nameLiteralGroup,
                  nominalSugarGroup,
                  operatorPrintGroup, operatorSugarGroup, optionalFieldOmissionGroup, parameterAnnotationGroup, parseModulesGroup,
-                 primitiveProvisionGroup, primitiveSignatureSyntaxGroup, sourceSpanGroup, sourcePositionGroup,
+                 primitiveProvisionGroup, primitiveSignatureSyntaxGroup, quotationGroup, sourceSpanGroup, sourcePositionGroup,
                  syntaxRevisionGroup, termDocCommentGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
 
 -- | Print a term signature, then parse the printed text back, and show the round-tripped
@@ -1582,6 +1584,143 @@ projectTermVal = Core.termProject (Core.projection (nm "example.Person") (nm "fi
 -- unwrap Meters[]
 unwrapTermVal :: TypedTerm Term
 unwrapTermVal = Core.termUnwrap (nm "example.Meters")
+
+-- A name literal's expected parse: the wrapped string 'Name{"s"}' (#847).
+nameLitT :: String -> TypedTerm Term
+nameLitT s = Core.termWrap (Core.wrappedTerm (nm "hydra.core.model.Name") (strT s))
+
+nameLiteralGroup :: TypedTermDefinition TestGroup
+nameLiteralGroup = define "nameLiteralGroup" $
+  doc "Name literal sugar (#847): &name is a Name, resolved against the module scope; &\"s\" is verbatim" $
+  Testing.testGroup (string "name literals") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    termParseTest "qualified name literal"
+      "&hydra.core.model.Term" (nameLitT "hydra.core.model.Term"),
+    termParseTest "unqualified name literal outside a module is taken verbatim (nothing to resolve against)"
+      "&cx" (nameLitT "cx"),
+    termParseTest "string-literal name literal is always verbatim"
+      "&\"weird name\"" (nameLitT "weird name"),
+    termParseTest "backticked name literal admits any name"
+      "&`weird name`" (nameLitT "weird name"),
+    termParseTest "backticked name literal admits a reserved word"
+      "&`type`" (nameLitT "type"),
+    termParseTest "name literal as a function argument"
+      "f &x" (appT (Core.termVariable (nm "f")) (nameLitT "x")),
+    termParseTest "name literal as a record field value"
+      "hydra.core.model.Type{variable = &hydra.core.graph.Graph}"
+      (Core.termRecord (Core.record (nm "hydra.core.model.Type")
+        (Phantoms.list [fld "variable" (nameLitT "hydra.core.graph.Graph")]))),
+    nameLiteralOwnDefinitionTest,
+    nameLiteralImportTest,
+    nameLiteralIgnoresBindersTest,
+    nameLiteralVerbatimInModuleTest,
+    nameLiteralUnresolvedTest])
+
+-- | In a module, an unqualified '&name' resolves to the module's own definition, like a bare reference (#847)
+nameLiteralOwnDefinitionTest :: TypedTerm TestCaseWithMetadata
+nameLiteralOwnDefinitionTest = universalCase "name literal resolves to the module's own definition"
+  (parseModulesResultText [] [
+    ("a.hydra", "module test.a\n\nterm base = 1:int32\nterm n = &base\n")])
+  (moduleFingerprint (termsOnlyModule "test.a" [("base", i32T 1), ("n", nameLitT "test.a.base")]))
+
+-- | An unqualified '&name' declared by an import resolves to that import's qualified name (#847)
+nameLiteralImportTest :: TypedTerm TestCaseWithMetadata
+nameLiteralImportTest = universalCase "name literal resolves through an import"
+  (parseModulesResultText [] [
+    ("a.hydra", "module test.a\n\nimport test.b\n\nterm n = &helper\n"),
+    ("b.hydra", "module test.b\n\nterm helper = 1:int32\n")])
+  (Strings.concat $ list [
+    moduleFingerprint (termsOnlyModule "test.a" [("n", nameLitT "test.b.helper")]),
+    string "\n",
+    moduleFingerprint (termsOnlyModule "test.b" [("helper", i32T 1)])])
+
+-- | A name literal names a declaration, so a local binder of the same name does not capture it (#847)
+nameLiteralIgnoresBindersTest :: TypedTerm TestCaseWithMetadata
+nameLiteralIgnoresBindersTest = universalCase "name literal is not captured by a local binder"
+  (parseModulesResultText [] [
+    ("a.hydra", "module test.a\n\nterm base = 1:int32\nterm n = λbase. &base\n")])
+  (moduleFingerprint (termsOnlyModule "test.a" [
+    ("base", i32T 1),
+    ("n", Core.termLambda (Core.lambda (nm "base") nothing (nameLitT "test.a.base")))]))
+
+-- | The string form '&"s"' is verbatim even inside a module (#847)
+nameLiteralVerbatimInModuleTest :: TypedTerm TestCaseWithMetadata
+nameLiteralVerbatimInModuleTest = universalCase "string-literal name literal is verbatim inside a module"
+  (parseModulesResultText [] [
+    ("a.hydra", "module test.a\n\nterm base = 1:int32\nterm n = &\"base\"\n")])
+  (moduleFingerprint (termsOnlyModule "test.a" [("base", i32T 1), ("n", nameLitT "base")]))
+
+-- | An unqualified '&name' that nothing declares is a hard error, like a bare reference (#847)
+nameLiteralUnresolvedTest :: TypedTerm TestCaseWithMetadata
+nameLiteralUnresolvedTest = universalCase "unresolvable name literal is an error"
+  (parseModulesResultText [] [
+    ("a.hydra", "module test.a\n\nterm n = &nope\n")])
+  (string "a.hydra: unresolved bare name reference: 'nope' is not a local binder, not one of the module's own definitions, and not declared by any module in scope")
+
+-- Builders for the encoded (quoted) form of terms and types (#847).
+encInj :: String -> String -> TypedTerm Term -> TypedTerm Term
+encInj tname fname t = Core.termInject (Core.injection (nm tname) (fld fname t))
+
+encRec :: String -> [TypedTerm Field] -> TypedTerm Term
+encRec tname flds = Core.termRecord (Core.record (nm tname) (Phantoms.list flds))
+
+encVar :: String -> TypedTerm Term
+encVar v = encInj "hydra.core.model.Term" "variable" (nameLitT v)
+
+encApp :: TypedTerm Term -> TypedTerm Term -> TypedTerm Term
+encApp f a = encInj "hydra.core.model.Term" "application"
+  (encRec "hydra.core.model.Application" [fld "function" f, fld "argument" a])
+
+encLam :: TypedTerm Term -> TypedTerm Term -> TypedTerm Term
+encLam v body = encInj "hydra.core.model.Term" "lambda"
+  (encRec "hydra.core.model.Lambda" [fld "parameter" v, fld "domain" (Core.termOptional nothing), fld "body" body])
+
+quotationGroup :: TypedTermDefinition TestGroup
+quotationGroup = define "quotationGroup" $
+  doc "Quotation sugar (#847): 'quote term t' / 'quote type T' denote the Term/Type encoding, with '$x' / '$(e)' unquotes" $
+  Testing.testGroup (string "quotation") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    termParseTest "quoted variable"
+      "quote term x" (encVar "x"),
+    termParseTest "quoted names are verbatim"
+      "quote term hydra.core.model.Term" (encVar "hydra.core.model.Term"),
+    termParseTest "quoted application"
+      "quote term (f x)" (encApp (encVar "f") (encVar "x")),
+    termParseTest "a quote takes a postfix-level argument, like 'left'"
+      "quote term f x" (appT (encVar "f") (varT "x")),
+    termParseTest "unquoted name in term position"
+      "quote term (f $x)" (encApp (encVar "f") (varT "x")),
+    termParseTest "unquoted parenthesized term in term position"
+      "quote term (f $(g y))" (encApp (encVar "f") (appT (varT "g") (varT "y"))),
+    termParseTest "unquotes in binder (Name) and body (Term) positions"
+      "quote term (λ$n.$b)" (encLam (varT "n") (varT "b")),
+    termParseTest "a lambda may follow 'quote term' without parentheses"
+      "quote term λ$n.f $b" (encLam (varT "n") (encApp (encVar "f") (varT "b"))),
+    termParseTest "unquote in type position inside a term quote"
+      "quote term f⟨$t⟩" (encInj "hydra.core.model.Term" "typeApplication"
+        (encRec "hydra.core.model.TypeApplicationTerm" [fld "body" (encVar "f"), fld "type" (varT "t")])),
+    termParseTest "quoted record, with no parentheses"
+      "quote term Person{name = $n}" (encInj "hydra.core.model.Term" "record"
+        (encRec "hydra.core.model.Record" [fld "typeName" (nameLitT "Person"),
+          fld "fields" (Core.termList $ Phantoms.list [encRec "hydra.core.model.Field" [fld "name" (nameLitT "name"), fld "term" (varT "n")]])])),
+    termParseTest "quote inside an unquote"
+      "quote term (f $(quote term g))" (encApp (encVar "f") (encVar "g")),
+    termParseTest "quoted type"
+      "quote type hydra.core.model.Term" (encInj "hydra.core.model.Type" "variable" (nameLitT "hydra.core.model.Term")),
+    termParseTest "unquote in a quoted type"
+      "quote type (list $t)" (encInj "hydra.core.model.Type" "list" (varT "t")),
+    termParseTest "a name merely starting with 'quote' is a variable"
+      "quoted" (varT "quoted"),
+    universalCase "an unquote outside any quote is an error"
+      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "t" $ PrintCore.term @@ Phantoms.var "t")
+        (ParseCore.parseTerm @@ Phantoms.string "f $(g x)"))
+      (string "unquote outside a quote: $(g x)"),
+    -- The failure is reported as 'line:col: message'; keep only the message (it has no ': ' of its own).
+    universalCase "a projection chain inside a quote is an error"
+      (Eithers.either
+        (Phantoms.lambda "e" $ Optionals.withDefault (Phantoms.string "")
+          (Lists.last (Strings.splitOn (Phantoms.string ": ") (Phantoms.var "e"))))
+        (Phantoms.lambda "t" $ PrintCore.term @@ Phantoms.var "t")
+        (ParseCore.parseTerm @@ Phantoms.string "quote term T/f1/f2"))
+      (string "a projection chain cannot be quoted (T/f1/f2), so write each step as its own projection")])
 
 nominalSugarGroup :: TypedTermDefinition TestGroup
 nominalSugarGroup = define "nominalSugarGroup" $

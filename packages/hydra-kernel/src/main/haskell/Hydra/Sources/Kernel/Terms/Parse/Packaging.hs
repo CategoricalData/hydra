@@ -1099,11 +1099,19 @@ resolveNameRefsInTermWith = define "resolveNameRefsInTermWith" $
       Logic.ifElse (Sets.member (Core.unName $ var "v") (var "bound" :: TypedTerm (S.Set String)))
         (right (Core.termVariable (var "v")))
         (Eithers.map (reify Core.termVariable) (var "resolveN" @@ var "v")),
+    -- A name literal marker (#847): resolve the name like a bare reference, but ignoring binder
+    -- scope (a name literal names a declaration, never a local variable).
     _Term_wrap>>: "wt" ~>
-      "tn" <<~ var "resolveN" @@ (Core.wrappedTermTypeName $ var "wt") $
-      Eithers.map
-        ("b" ~> Core.termWrap $ Core.wrappedTerm (var "tn") (var "b"))
-        (var "recurse" @@ var "bound" @@ (Core.wrappedTermBody $ var "wt"))]
+      Logic.ifElse (Equality.equal (Core.wrappedTermTypeName $ var "wt") (asTerm ParseCore.nameLiteralMarker))
+        (match _Term (Core.wrappedTermBody $ var "wt")
+          (Just $ left (string "malformed name literal")) [
+          _Term_variable>>: "v" ~> Eithers.map
+            ("q" ~> ParseCore.nameLiteralTerm @@ (Core.unName $ var "q"))
+            (var "resolveN" @@ var "v")])
+        ("tn" <<~ var "resolveN" @@ (Core.wrappedTermTypeName $ var "wt") $
+          Eithers.map
+            ("b" ~> Core.termWrap $ Core.wrappedTerm (var "tn") (var "b"))
+            (var "recurse" @@ var "bound" @@ (Core.wrappedTermBody $ var "wt")))]
 
 -- | Expand every aliased name reference inside a term signature's parameter and result types,
 -- per the given alias table. Operates directly on TermSignature (not via a TypeScheme bridge),

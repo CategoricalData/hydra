@@ -580,8 +580,8 @@ term statementToExpr = λstmt. case Statement stmt {
 
 ## Convert a string literal to an AST expression
 term stringLiteralToExpr = λs.
-  let value := StringLiteral/value s, singleQuote := StringLiteral/singleQuote s, quote := ifElse singleQuote "'" "\"", escaped := escapeString value singleQuote
-  in serialization.cst (strings.concat [quote, escaped, quote])
+  let value := StringLiteral/value s, singleQuote := StringLiteral/singleQuote s, `quote` := ifElse singleQuote "'" "\"", escaped := escapeString value singleQuote
+  in serialization.cst (strings.concat [`quote`, escaped, `quote`])
 
 ## Convert a switch case to an AST expression
 term switchCaseToExpr = λc.

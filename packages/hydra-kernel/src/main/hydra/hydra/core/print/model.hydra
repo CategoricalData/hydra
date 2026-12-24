@@ -494,6 +494,7 @@ term isReservedWord = λs. sets.member
         "partial",
         "primitive",
         "project",
+        "quote",
         "record",
         "right",
         "set",
