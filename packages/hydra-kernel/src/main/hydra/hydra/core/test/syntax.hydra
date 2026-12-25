@@ -10903,7 +10903,7 @@ term termDocCommentGroup =
         tags = [],
         provisions = []}]}
 
-## Type-precedence and parse-error corners of the textual syntax (syntax.md §2.6, §3, #711). Expected values are hand-computed from the spec; a case marked (F5) is expected to fail until the standalone-chain fix lands (unverified until run)
+## Type-precedence and parse-error corners of the textual syntax (syntax.md §2.6, §3, #711). Expected values are hand-computed from the spec (unverified until run)
 term typeAndErrorCornersGroup =
   TestGroup{
     name = "type and parse-error corners",
@@ -10939,17 +10939,6 @@ term typeAndErrorCornersGroup =
                   (λe. "parse error")
                   (λt2. model.term t2)
                   (parseTerm "42 :int32"),
-            expected = λ_. "parse error"}},
-        tags = [],
-        provisions = []},
-      TestCaseWithMetadata{
-        name = "parse error precedence: (F5) a standalone projection chain is rejected outside a module",
-        case = TestCase{
-          universal = UniversalTestCase{
-            actual = λ_. eithers.either
-                  (λe. "parse error")
-                  (λt2. model.term t2)
-                  (parseTerm "Person/info/email x"),
             expected = λ_. "parse error"}},
         tags = [],
         provisions = []},

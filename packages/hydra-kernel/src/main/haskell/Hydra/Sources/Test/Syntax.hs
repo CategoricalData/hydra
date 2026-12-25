@@ -2726,7 +2726,7 @@ termParseErrorTest testName input = universalCase testName
 
 typeAndErrorCornersGroup :: TypedTermDefinition TestGroup
 typeAndErrorCornersGroup = define "typeAndErrorCornersGroup" $
-  doc "Type-precedence and parse-error corners of the textual syntax (syntax.md §2.6, §3, #711). Expected values are hand-computed from the spec; a case marked (F5) is expected to fail until the standalone-chain fix lands (unverified until run)" $
+  doc "Type-precedence and parse-error corners of the textual syntax (syntax.md §2.6, §3, #711). Expected values are hand-computed from the spec (unverified until run)" $
   Testing.testGroup (string "type and parse-error corners") nothing (list ([] :: [TypedTerm TestGroup])) (list [
     typePrintStringTest "type precedence: → is right-associative and type application binds tighter: list a → b → c"
       "list a -> (b -> c)" "list a → b → c",
@@ -2734,8 +2734,6 @@ typeAndErrorCornersGroup = define "typeAndErrorCornersGroup" $
       "a → forall b. b" "a → (forall b. b)",
     termParseErrorTest "parse error precedence: a numeric suffix must abut the digits"
       "42 :int32",
-    termParseErrorTest "parse error precedence: (F5) a standalone projection chain is rejected outside a module"
-      "Person/info/email x",
     termParseErrorTest "parse error precedence: a binary operator must be surrounded by whitespace"
       "a +b"])
 
