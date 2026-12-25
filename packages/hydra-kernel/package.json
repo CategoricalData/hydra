@@ -56,7 +56,7 @@
         "hydra.core.test.utils",
         "hydra.core.variables"
       ],
-      "exclude": ["hydra.core.lib.hashing"]
+      "exclude": ["hydra.core.lib.hashing", "hydra.core.syntax"]
     },
     "encode": {
       "select": "types",
@@ -65,7 +65,8 @@
         "hydra.core.json.*",
         "hydra.core.test.transform",
         "hydra.core.test.utils"
-      ]
+      ],
+      "exclude": ["hydra.core.syntax"]
     },
     "decode": {
       "select": "types",
@@ -74,7 +75,8 @@
         "hydra.core.json.*",
         "hydra.core.test.transform",
         "hydra.core.test.utils"
-      ]
+      ],
+      "exclude": ["hydra.core.syntax"]
     }
   }
 }
