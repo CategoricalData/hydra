@@ -748,6 +748,10 @@ and confirmed by the cross-host formatting tests.
 
 - Canonical output is minimally parenthesized under the precedence table of §3.
   Parenthesization beyond the minimum is grammatically valid input but is not canonical.
+  The printer keeps three further parentheses that the grammar does not require, for readability, and they are
+  canonical: the operand of `!` when it is an application (`!(f x)`, `!(!a)`); an annotated or applied argument
+  of `left`, `right` and `given` (`given (x@{tag = "x"})`, `left (f⟨T⟩)`); and a `forall` in the codomain of a
+  function type (`a → (forall b. b)`).
 - **[HYDRA-SYN-CANONICAL-KEYWORD-APPLICATION]** Keyword constructors apply by juxtaposition (#857 R5, R8):
   `left x`, `right x`, `given x`, and in types `list T`, `map K V`, `wrap T`, with a compound argument
   parenthesized. An annotated argument is parenthesized too, `wrap ((list T)@{k = v})`, an exception to minimal
