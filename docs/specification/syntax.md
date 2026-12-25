@@ -594,6 +594,9 @@ Notes:
   since a `TermSignature`'s parameters (unlike a bare `type`'s function-arrow chain) can each
   carry a laziness flag. Example: `term ifElse : ∀t. boolean → lazy t → lazy t → t = ...`.
   Constraints print as a trailing `where` clause: `term sort : ∀a. list a → list a where ordering a = ...`.
+  A scheme or signature must quantify every variable it constrains: a `where` clause naming an unbound variable is
+  rejected by the parser, and the printer writes no `where` clause for a scheme with no variables, so a
+  hand-built scheme with constraints but no variables does not round-trip (such a value is malformed).
   A `primitive` definition may also name its parameters (`primitiveSig`, §6.1).
 - **Parameter and result annotations (#857).** A `positionAnnotation` at the very end of a parameter's or the
   result's type annotates that parameter or result (`Parameter.annotations`, `Result.annotations`), not the type.
