@@ -44,6 +44,8 @@ hydra.core.encoding.encoderFullResultType
 hydra.core.encoding.encoderFullResultTypeNamed
 hydra.core.formatting.wrapLine
 hydra.core.inference.bindUnboundTypeVariables
+hydra.core.inference.expandTransparentAliasesInTerm
+hydra.core.inference.expandTransparentAliasesInType
 hydra.core.inference.inferMany
 hydra.core.json.decode.compileDecoder
 hydra.core.json.decode.fromJson
