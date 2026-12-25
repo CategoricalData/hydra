@@ -3694,6 +3694,7 @@
                             {"literal": {"string": "partial"}},
                             {"literal": {"string": "primitive"}},
                             {"literal": {"string": "project"}},
+                            {"literal": {"string": "quote"}},
                             {"literal": {"string": "record"}},
                             {"literal": {"string": "right"}},
                             {"literal": {"string": "set"}},
