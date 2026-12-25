@@ -46,6 +46,7 @@ import hydra.core.typing as typing
 - [multi-line doc comments](syntax/multi-line-doc-comments.md)
 - [name literals](syntax/name-literals.md)
 - [nominal sugar](syntax/nominal-sugar.md)
+- [operator printing](syntax/operator-printing.md)
 - [operator sugar](syntax/operator-sugar.md)
 - [optional field omission](syntax/optional-field-omission.md)
 - [parameter and result annotations](syntax/parameter-and-result-annotations.md)

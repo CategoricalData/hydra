@@ -158,13 +158,12 @@ actual: effects.map⟨either error.system.SystemError system.ProcessResult⟩⟨
   (λr:either error.system.SystemError system.ProcessResult. eithers.either⟨error.system.SystemError⟩⟨system.ProcessResult⟩⟨string⟩
       (λ`_e`:error.system.SystemError. "ERR")
       (λr:system.ProcessResult. literals.printBoolean
-          (logic.not
-            (strings.isEmpty
-              (eithers.either⟨string⟩⟨string⟩⟨string⟩
-                (λ`_e`:string. "<decode error>")
-                (λs:string. s)
-                (text.decodeUtf8
-                  (system.ProcessResult/stderr r))))))
+          (!(strings.isEmpty
+            (eithers.either⟨string⟩⟨string⟩⟨string⟩
+              (λ`_e`:string. "<decode error>")
+              (λs:string. s)
+              (text.decodeUtf8
+                (system.ProcessResult/stderr r))))))
       r)
   (lib.system.execute
     system.Command{
@@ -325,9 +324,7 @@ expected: "true"
 ```
 actual: effects.map⟨time.Timespec⟩⟨string⟩
   (λt:time.Timespec. literals.printBoolean
-      (logic.and
-        (ordering.gte⟨uint32⟩ (time.Timespec/nanoseconds t) 0:uint32)
-        (ordering.lt⟨uint32⟩ (time.Timespec/nanoseconds t) 1000000000:uint32)))
+      (ordering.gte⟨uint32⟩ (time.Timespec/nanoseconds t) 0:uint32 && ordering.lt⟨uint32⟩ (time.Timespec/nanoseconds t) 1000000000:uint32))
   lib.system.getTime
 expected: "true"
 ```
@@ -350,17 +347,13 @@ actual: effects.bind⟨time.Timespec⟩⟨string⟩
           environment = none⟨map system.EnvironmentVariable string⟩})
       (λ`_r`:either error.system.SystemError system.ProcessResult. effects.map⟨time.Timespec⟩⟨string⟩
           (λt2:time.Timespec. literals.printBoolean
-              (logic.or
-                (ordering.gt⟨int64⟩
-                  (time.Timespec/seconds t2)
-                  (time.Timespec/seconds t1))
-                (logic.and
-                  (equality.equal⟨int64⟩
-                    (time.Timespec/seconds t2)
-                    (time.Timespec/seconds t1))
-                  (ordering.gt⟨uint32⟩
-                    (time.Timespec/nanoseconds t2)
-                    (time.Timespec/nanoseconds t1)))))
+              (ordering.gt⟨int64⟩
+                (time.Timespec/seconds t2)
+                (time.Timespec/seconds t1) || equality.equal⟨int64⟩
+                (time.Timespec/seconds t2)
+                (time.Timespec/seconds t1) && ordering.gt⟨uint32⟩
+                (time.Timespec/nanoseconds t2)
+                (time.Timespec/nanoseconds t1)))
           lib.system.getTime))
 expected: "true"
 ```
@@ -376,7 +369,7 @@ actual: effects.map⟨either error.system.SystemError file.FilePath⟩⟨string�
   (λr:either error.system.SystemError file.FilePath. eithers.either⟨error.system.SystemError⟩⟨file.FilePath⟩⟨string⟩
       (λ`_e`:error.system.SystemError. "ERR")
       (λp:file.FilePath. literals.printBoolean
-          (logic.not (strings.isEmpty (file.FilePath/ p))))
+          (!(strings.isEmpty (file.FilePath/ p))))
       r)
   lib.system.getWorkingDirectory
 expected: "true"
