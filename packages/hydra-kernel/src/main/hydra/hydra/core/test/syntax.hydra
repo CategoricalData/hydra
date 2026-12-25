@@ -56,6 +56,7 @@ term allTests =
       sourcePositionGroup,
       syntaxRevisionGroup,
       termDocCommentGroup,
+      typeAndErrorCornersGroup,
       typeSourceSpanGroup,
       unqualifiedNamesGroup],
     cases = []}
@@ -10899,6 +10900,68 @@ term termDocCommentGroup =
                                     [
                                       (Term{variable = Name{"description"}}, Term{literal = Literal{string = "Get a character by index"}}),
                                       (Term{variable = Name{"availableSince"}}, Term{literal = Literal{string = "0.17.6"}})]}}}}}]}}},
+        tags = [],
+        provisions = []}]}
+
+## Type-precedence and parse-error corners of the textual syntax (syntax.md §2.6, §3, #711). Expected values are hand-computed from the spec; a case marked (F5) is expected to fail until the standalone-chain fix lands (unverified until run)
+term typeAndErrorCornersGroup =
+  TestGroup{
+    name = "type and parse-error corners",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "type precedence: → is right-associative and type application binds tighter: list a → b → c",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.type t2)
+                  (parseType "list a -> (b -> c)"),
+            expected = λ_. "list a → b → c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "type precedence: a forall inside a function codomain parses without parentheses (binder body extends right)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.type t2)
+                  (parseType "a → forall b. b"),
+            expected = λ_. "a → (forall b. b)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parse error precedence: a numeric suffix must abut the digits",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. "parse error")
+                  (λt2. model.term t2)
+                  (parseTerm "42 :int32"),
+            expected = λ_. "parse error"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parse error precedence: (F5) a standalone projection chain is rejected outside a module",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. "parse error")
+                  (λt2. model.term t2)
+                  (parseTerm "Person/info/email x"),
+            expected = λ_. "parse error"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parse error precedence: a binary operator must be surrounded by whitespace",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. "parse error")
+                  (λt2. model.term t2)
+                  (parseTerm "a +b"),
+            expected = λ_. "parse error"}},
         tags = [],
         provisions = []}]}
 

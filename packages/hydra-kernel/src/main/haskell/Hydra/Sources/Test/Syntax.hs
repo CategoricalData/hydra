@@ -77,6 +77,7 @@ module_ = Module {
       Phantoms.toDefinition sourceSpanGroup,
       Phantoms.toDefinition syntaxRevisionGroup,
       Phantoms.toDefinition termDocCommentGroup,
+      Phantoms.toDefinition typeAndErrorCornersGroup,
       Phantoms.toDefinition typeSourceSpanGroup,
       Phantoms.toDefinition unqualifiedNamesGroup]
 
@@ -95,6 +96,7 @@ allTests = define "allTests" $
                  nominalSugarGroup,
                  operatorPrintGroup, operatorSugarGroup, optionalFieldOmissionGroup, parameterAnnotationGroup, parseModulesGroup,
                  precedenceGroup, primitiveProvisionGroup, primitiveSignatureSyntaxGroup, quotationGroup, sourceSpanGroup, sourcePositionGroup,
+                 syntaxRevisionGroup, termDocCommentGroup, typeAndErrorCornersGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
 
 -- | Print a term signature, then parse the printed text back, and show the round-tripped
 -- signature. Compares against the original signature's own printed form, so the test both
@@ -2703,6 +2705,39 @@ plainTermParseHasNoSpansInTypesTest testName input = universalCase testName
     (Phantoms.lambda "e" $ Phantoms.var "e")
     (Phantoms.lambda "t" $ PrintCore.term @@ (Positions.stripSpans @@ Phantoms.var "t"))
     (ParseCore.parseTerm @@ string input))
+
+-- | Parse a type and print it back, or show the parse error.
+typePrintStringTest :: String -> String -> String -> TypedTerm TestCaseWithMetadata
+typePrintStringTest testName input expectedStr = universalCase testName
+  (Eithers.either
+    (Phantoms.lambda "e" $ Phantoms.var "e")
+    (Phantoms.lambda "t2" $ PrintCore.type_ @@ Phantoms.var "t2")
+    (ParseCore.parseType @@ Phantoms.string input))
+  (Phantoms.string expectedStr)
+
+-- | A term that must not parse: the actual value is "parse error" whatever the message.
+termParseErrorTest :: String -> String -> TypedTerm TestCaseWithMetadata
+termParseErrorTest testName input = universalCase testName
+  (Eithers.either
+    (Phantoms.lambda "e" $ Phantoms.string "parse error")
+    (Phantoms.lambda "t2" $ PrintCore.term @@ Phantoms.var "t2")
+    (ParseCore.parseTerm @@ Phantoms.string input))
+  (Phantoms.string "parse error")
+
+typeAndErrorCornersGroup :: TypedTermDefinition TestGroup
+typeAndErrorCornersGroup = define "typeAndErrorCornersGroup" $
+  doc "Type-precedence and parse-error corners of the textual syntax (syntax.md §2.6, §3, #711). Expected values are hand-computed from the spec; a case marked (F5) is expected to fail until the standalone-chain fix lands (unverified until run)" $
+  Testing.testGroup (string "type and parse-error corners") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    typePrintStringTest "type precedence: → is right-associative and type application binds tighter: list a → b → c"
+      "list a -> (b -> c)" "list a → b → c",
+    typePrintStringTest "type precedence: a forall inside a function codomain parses without parentheses (binder body extends right)"
+      "a → forall b. b" "a → (forall b. b)",
+    termParseErrorTest "parse error precedence: a numeric suffix must abut the digits"
+      "42 :int32",
+    termParseErrorTest "parse error precedence: (F5) a standalone projection chain is rejected outside a module"
+      "Person/info/email x",
+    termParseErrorTest "parse error precedence: a binary operator must be surrounded by whitespace"
+      "a +b"])
 
 typeSourceSpanGroup :: TypedTermDefinition TestGroup
 typeSourceSpanGroup = define "typeSourceSpanGroup" $
