@@ -7,7 +7,7 @@ Reformatting with the new version alone does not work across such a change: the 
 the old text (newly reserved words, a doc-comment paragraph that changed meaning).
 [`hydra-migrate`](../../overlay/python/hydra-build/src/main/python/hydra/build/overlay/python/migrate/README.md)
 does the conversion through module JSON, with the old version reading the old text.
-Its README covers the commands, the available migrations and their limitations; this recipe covers when and how to
+Its README covers the commands, the available migrations (0.18.1 to 0.18.2, 0.18.2 to 0.19.0) and their limitations; this recipe covers when and how to
 apply it in a Hydra checkout.
 
 ## Prerequisites
