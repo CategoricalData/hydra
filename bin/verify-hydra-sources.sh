@@ -126,8 +126,15 @@ d.pop("textualSourcesExclude", None)
 # hydraAuthored modules have no DSL twin (only an empty registration stub), so even in this run they are read from their
 # .hydra files: a twin that references one of their definitions (e.g. an aggregating test suite) must still resolve.
 authored = d.get("hydraAuthored", [])
-if authored:
-    d["textualSources"] = {"only": authored}
+# update-json-main loads only the main universe and rejects a textualSources entry it does not contain, so this main
+# pass lists only the authored MAIN modules; authored test modules are added back before update-json-test (below).
+import os
+manifest = os.path.join(os.path.dirname(p), "..", "..", "dist", "json", os.path.basename(os.path.dirname(p)),
+                        "src", "main", "json", "manifest.json")
+tests = set(json.load(open(manifest)).get("testModules", [])) if os.path.isfile(manifest) else set()
+main_authored = [m for m in authored if m not in tests]
+if main_authored:
+    d["textualSources"] = {"only": main_authored}
 else:
     d.pop("textualSources", None)
 open(p, "w").write(json.dumps(d, indent=2) + "\n")
@@ -195,6 +202,18 @@ else
 fi
 
 echo "verify-hydra-sources: regenerating TEST modules from .hydra (heap cap $HEAP) ..."
+if [ "$DSL" = 1 ]; then
+  # The test pass sees the test universe, so it gets every authored module (main and test), as #958 intended.
+  python3 - "$PKG_JSON" <<'PY'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p))
+authored = d.get("hydraAuthored", [])
+if authored:
+    d["textualSources"] = {"only": authored}
+open(p, "w").write(json.dumps(d, indent=2) + "\n")
+PY
+fi
 (cd "$ROOT/heads/haskell" && stack exec update-json-test -- --dist-root "$SCRATCH/json" +RTS -M"$HEAP" -RTS) || { echo "verify-hydra-sources: update-json-test FAILED" >&2; exit 4; }
 STRAY=$(find "$ROOT/dist" "$ROOT/heads/haskell/.stack-work" -newer "$MARK" -type f 2>/dev/null | head -5 || true)
 if [ -n "$STRAY" ]; then
