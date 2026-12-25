@@ -1755,8 +1755,10 @@ importsToText = def "importsToText" $
     -- imports of main modules stopped getting the extra `../../main/typescript/`
     -- hop, producing broken relative paths two levels too shallow).
     "currentIsTest" <~ Logic.and
-      (Ordering.gt (Lists.length (var "currentSegs")) (int32 1))
-      (Equality.equal (Optionals.withDefault (string "") (Lists.at (int32 1) (var "currentSegs"))) (string "test")) $
+      (Logic.and
+        (Ordering.gt (Lists.length (var "currentSegs")) (int32 1))
+        (Equality.equal (Optionals.withDefault (string "") (Lists.at (int32 1) (var "currentSegs"))) (string "test")))
+      (Logic.not (Equality.equal (Strings.join (string ".") (var "currentSegs")) (string "core.test.utils"))) $
     "baseUpPrefix" <~ Logic.ifElse
       (Equality.equal (var "currentDepth") (int32 1))
       (string "./")
@@ -1770,8 +1772,10 @@ importsToText = def "importsToText" $
         -- See currentIsTest above: post-#729, "test" is the SECOND segment
         -- (`Lists.at 1`), not the first.
         "targetIsTest" <~ Logic.and
-          (Ordering.gt (Lists.length (var "targetSegs")) (int32 1))
-          (Equality.equal (Optionals.withDefault (string "") (Lists.at (int32 1) (var "targetSegs"))) (string "test")) $
+          (Logic.and
+            (Ordering.gt (Lists.length (var "targetSegs")) (int32 1))
+            (Equality.equal (Optionals.withDefault (string "") (Lists.at (int32 1) (var "targetSegs"))) (string "test")))
+          (Logic.not (Equality.equal (Strings.join (string ".") (var "targetSegs")) (string "core.test.utils"))) $
         -- #501/#507/#729: the TS lib runtime impls (hydra.core.lib.*) ship under the renamed
         -- overlay namespace at hydra/core/overlay/typescript/lib/, not hydra/core/lib/ (which holds
         -- only the generated PrimitiveDefinition def-modules). A generated reference to

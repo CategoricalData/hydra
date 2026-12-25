@@ -1103,14 +1103,19 @@ term importsToText = λoverlaySubs, `kind`, currentNs, names.
         (ModuleName/ currentNs)) in
   let currentDepth := lists.length currentSegs in
   let currentIsTest := and
-      (ordering.gt
-        (lists.length currentSegs)
-        1:int32)
-      (equal
-        (optionals.withDefault
-          ""
-          (lists.at 1:int32 currentSegs))
-        "test") in
+      (and
+        (ordering.gt
+          (lists.length currentSegs)
+          1:int32)
+        (equal
+          (optionals.withDefault
+            ""
+            (lists.at 1:int32 currentSegs))
+          "test"))
+      (not
+        (equal
+          (strings.join "." currentSegs)
+          "core.test.utils")) in
   let baseUpPrefix := ifElse
       (equal currentDepth 1:int32)
       "./"
@@ -1126,14 +1131,19 @@ term importsToText = λoverlaySubs, `kind`, currentNs, names.
             1:int32
             (strings.splitOn "." (ModuleName/ ns)) in
         let targetIsTest := and
-            (ordering.gt
-              (lists.length targetSegs)
-              1:int32)
-            (equal
-              (optionals.withDefault
-                ""
-                (lists.at 1:int32 targetSegs))
-              "test") in
+            (and
+              (ordering.gt
+                (lists.length targetSegs)
+                1:int32)
+              (equal
+                (optionals.withDefault
+                  ""
+                  (lists.at 1:int32 targetSegs))
+                "test"))
+            (not
+              (equal
+                (strings.join "." targetSegs)
+                "core.test.utils")) in
         let targetSub := optionals.withDefault
             ""
             (lists.at 2:int32 targetSegs) in
