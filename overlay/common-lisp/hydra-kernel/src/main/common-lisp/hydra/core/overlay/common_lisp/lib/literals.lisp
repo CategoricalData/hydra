@@ -313,14 +313,72 @@
       ((string= s "false") (list :given nil))
       (t (list :none)))))
 
+;; Parse decimal floating-point text with a strict lexer: an optional minus sign, integer digits, an optional
+;; fraction and an optional exponent. Returns a rational (NIL on malformed text), or :ZERO-NEG for negative zero.
+;; Exponents that cannot affect a binary64 or binary32 result are clamped before any power of ten is formed.
+(defun hydra-lex-float-text (s)
+  (let* ((len (length s))
+         (i 0)
+         (neg nil))
+    (when (and (< i len) (char= (char s i) #\-))
+      (setf neg t)
+      (incf i))
+    (flet ((scan-digits ()
+             (let ((start i))
+               (loop while (and (< i len) (char<= #\0 (char s i) #\9)) do (incf i))
+               (when (= i start) (return-from hydra-lex-float-text nil))
+               (subseq s start i))))
+      (let* ((int-digits (scan-digits))
+             (frac-digits "")
+             (exp-value 0))
+        (when (and (< i len) (char= (char s i) #\.))
+          (incf i)
+          (setf frac-digits (scan-digits)))
+        (when (and (< i len) (member (char s i) '(#\e #\E)))
+          (incf i)
+          (let ((exp-neg nil))
+            (when (and (< i len) (member (char s i) '(#\+ #\-)))
+              (setf exp-neg (char= (char s i) #\-))
+              (incf i))
+            (let ((v (parse-integer (scan-digits))))
+              (setf exp-value (if exp-neg (- v) v)))))
+        (unless (= i len) (return-from hydra-lex-float-text nil))
+        (let* ((coefficient (parse-integer (concatenate 'string int-digits frac-digits)))
+               (scale (- exp-value (length frac-digits))))
+          (cond
+            ((zerop coefficient) (if neg :zero-neg 0))
+            (t
+             (let ((magnitude (+ (integer-length coefficient) (* 3.33 scale))))
+               (cond
+                 ((> magnitude 2000) (if neg :overflow-neg :overflow))
+                 ((< magnitude -2000) (if neg :zero-neg 0))
+                 (t (let ((r (* coefficient (expt 10 scale))))
+                      (if neg (- r) r))))))))))))
+
+;; Convert the result of hydra-lex-float-text to a double holding a value of the given float format.
+(defun hydra-float-from-lexed (lexed single)
+  (flet ((to-format (r)
+           (handler-case
+               (if single (float (float r 1.0f0) 1.0d0) (float r 1.0d0))
+             (floating-point-overflow () (if (minusp r) +hydra-neg-inf+ +hydra-pos-inf+))
+             (error () (if (minusp r) +hydra-neg-inf+ +hydra-pos-inf+)))))
+    (case lexed
+      (:zero-neg -0.0d0)
+      (:overflow +hydra-pos-inf+)
+      (:overflow-neg +hydra-neg-inf+)
+      (t (if (zerop lexed) 0.0d0 (to-format lexed))))))
+
+;; Lex, then convert, returning a Maybe.
+(defun hydra-parse-float-maybe (s single)
+  (let ((lexed (and (stringp s) (hydra-lex-float-text s))))
+    (if lexed
+        (list :given (hydra-float-from-lexed lexed single))
+        (list :none))))
+
 ;; read_float :: String -> Maybe Double
 ;; Parse a string to a float (Double).
 (defvar hydra_overlay_common_lisp_lib_literals_read_float
-  (lambda (s)
-    (let ((n (ignore-errors (read-from-string s))))
-      (if (and n (numberp n))
-          (list :given (float n 1.0d0))
-          (list :none)))))
+  (lambda (s) (hydra-parse-float-maybe s nil)))
 
 ;; parse_float32 :: String -> Maybe Float
 ;; Parse a string to a float32 (Float). Handles NaN/Infinity sentinels.
@@ -330,10 +388,7 @@
       ((string= s "NaN") (list :given +hydra-nan+))
       ((string= s "Infinity") (list :given +hydra-pos-inf+))
       ((string= s "-Infinity") (list :given +hydra-neg-inf+))
-      (t (let ((n (ignore-errors (read-from-string s))))
-           (if (and n (numberp n))
-               (list :given (float (float n 1.0f0) 1.0d0))
-               (list :none)))))))
+      (t (hydra-parse-float-maybe s t)))))
 
 ;; parse_float64 :: String -> Maybe Float64
 ;; Parse a string to a float64 (Double). Handles NaN/Infinity sentinels.
@@ -343,9 +398,7 @@
       ((string= s "NaN") (list :given +hydra-nan+))
       ((string= s "Infinity") (list :given +hydra-pos-inf+))
       ((string= s "-Infinity") (list :given +hydra-neg-inf+))
-      (t (handler-case (let ((*read-default-float-format* 'double-float))
-                         (list :given (coerce (read-from-string s) 'double-float)))
-           (error () (list :none)))))))
+      (t (hydra-parse-float-maybe s nil)))))
 
 ;; read_int :: String -> Maybe Int
 ;; Parse a string to an int.

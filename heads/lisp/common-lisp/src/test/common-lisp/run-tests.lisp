@@ -302,6 +302,7 @@
 (load-test-file "test_types.lisp")
 (load-test-file "test_terms.lisp")
 (load (hydra-head-path "src/test/common-lisp/hydra/annotation_bindings.lisp"))
+(load (hydra-head-path "src/test/common-lisp/hydra/host_literals.lisp"))
 ;; Load the hand-written test_env.lisp BEFORE test_graph.lisp.
 ;; The kernel filters hydra.core.test.testEnv from generated output (per the
 ;; testSkipEmit set in each host bootstrap), so we provide
@@ -438,7 +439,7 @@
 (defvar *total-ms* (* 1000.0 (/ (- (get-internal-real-time) *test-t0*) internal-time-units-per-second)))
 
 (let* ((pass (first *results*))
-       (fail (second *results*))
+       (fail (+ (second *results*) *host-literal-failures*))
        (skip (third *results*))
        (benchmark (fourth *results*)))
   (format t "~%========================================~%")
