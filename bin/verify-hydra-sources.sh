@@ -126,13 +126,15 @@ d.pop("textualSourcesExclude", None)
 # hydraAuthored modules have no DSL twin (only an empty registration stub), so even in this run they are read from their
 # .hydra files: a twin that references one of their definitions (e.g. an aggregating test suite) must still resolve.
 authored = d.get("hydraAuthored", [])
-# update-json-main loads only the main universe and rejects a textualSources entry it does not contain, so this main
-# pass lists only the authored MAIN modules; authored test modules are added back before update-json-test (below).
+# update-json-main loads only the main universe and rejects a textualSources entry it does not contain. That universe
+# holds every module except the kernel's own test modules: the kernel manifest's testModules, all under hydra.core.test
+# (hydra.core.test.utils is a main module). So this main pass leaves out exactly those, and they are added back before
+# update-json-test (below). Other packages' test modules, such as hydra.build.test.merkle, are in the main universe.
 import os
-manifest = os.path.join(os.path.dirname(p), "..", "..", "dist", "json", os.path.basename(os.path.dirname(p)),
-                        "src", "main", "json", "manifest.json")
-tests = set(json.load(open(manifest)).get("testModules", [])) if os.path.isfile(manifest) else set()
-main_authored = [m for m in authored if m not in tests]
+manifest = os.path.join(os.path.dirname(p), "..", "..", "dist", "json", "hydra-kernel", "src", "main", "json",
+                        "manifest.json")
+kernel_tests = set(json.load(open(manifest)).get("testModules", [])) if os.path.isfile(manifest) else set()
+main_authored = [m for m in authored if not (m in kernel_tests and m.startswith("hydra.core.test."))]
 if main_authored:
     d["textualSources"] = {"only": main_authored}
 else:
