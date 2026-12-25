@@ -901,7 +901,7 @@ checkUndefinedTypeVariablesInType = define "checkUndefinedTypeVariablesInType" $
 -- The scheme's own bound variables are excluded before checking.
 checkUndefinedTypeVariablesInTypeScheme :: TypedTermDefinition (SubtermPath -> Graph -> TypeScheme -> (Name -> Maybe InvalidTermError) -> Maybe InvalidTermError)
 checkUndefinedTypeVariablesInTypeScheme = define "checkUndefinedTypeVariablesInTypeScheme" $
-  doc "Check a type scheme for type variables not bound by the scheme or the current scope" $
+  doc "Check a type scheme for type variables not bound by the scheme or the current scope, and for constraints on a variable the scheme does not quantify" $
   "path" ~> "cx" ~> "ts" ~> "mkError" ~>
   "freeVars" <~ Variables.freeVariablesInTypeScheme @@ var "ts" $
   -- See checkUndefinedTypeVariablesInType's comment: nominal type references
@@ -909,7 +909,10 @@ checkUndefinedTypeVariablesInTypeScheme = define "checkUndefinedTypeVariablesInT
   "resolvedNames" <~ (Sets.union
     (Graph.graphTypeVariables $ var "cx")
     (Sets.fromList $ Maps.keys $ Graph.graphSchemaTypes $ var "cx") :: TypedTerm (S.Set Name)) $
-  "undefined" <~ (Sets.difference (var "freeVars") (var "resolvedNames") :: TypedTerm (S.Set Name)) $
+  "unquantified" <~ (Sets.difference
+    (Sets.fromList (Maps.keys (Core.typeSchemeConstraints (var "ts") :: TypedTerm (M.Map Name TypeVariableConstraints))))
+    (Sets.fromList (Core.typeSchemeVariables (var "ts"))) :: TypedTerm (S.Set Name)) $
+  "undefined" <~ (Sets.union (Sets.difference (var "freeVars") (var "resolvedNames")) (var "unquantified") :: TypedTerm (S.Set Name)) $
   Optionals.match (Lists.head $ Sets.toList (var "undefined" :: TypedTerm (S.Set Name))) noError ("firstUndefined" ~> var "mkError" @@ var "firstUndefined")
 
 -- ============================================================================
