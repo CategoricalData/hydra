@@ -1,0 +1,8 @@
+# hydra-syntax: 2
+## A definition named like a word 0.19.0 reserves.
+module test.migrate.quote
+
+## Doc.
+term quote = 1:int32
+
+term other = quote

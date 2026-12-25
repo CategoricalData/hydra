@@ -1,0 +1,9 @@
+# hydra-syntax: 2
+## Kernel references are printed per reference in 0.19.0.
+module test.migrate.refs
+
+import hydra.core.lib.lists
+import hydra.core.lib.math
+
+## Doc.
+term total = hydra.core.lib.lists.foldl hydra.core.lib.math.add 0:int32 [1:int32, 2:int32]

@@ -39,6 +39,31 @@ Limitations:
 - Formatting follows the target's canonical printer, so whitespace and layout change.
 - Files that are already 0.18.2 are reported as errors (they are not valid 0.18.1).
 
+## 0.18.2 to 0.19.0
+
+Migration: `module-json-unchanged`. No kernel type that module JSON uses changed shape between the tags
+(the kernel type definitions of every `dist/json` module were diffed), so the JSON step is the identity and the
+chain exists to route through the two parsers.
+The source-text changes are handled by the 0.19.0 parser and printer:
+
+- `quote` is reserved: a definition or variable named `quote` is printed backticked.
+- References are printed per reference (`lists.foldl`, with `import ... as lists`) instead of fully qualified.
+- Operators print infix; the printed form of a module differs from 0.18.2's.
+- Full-line `#` comments are carried by the tool (0.19.0's own parsers discard them); trailing `# note` comments
+  are dropped with a warning, as in 0.18.1 to 0.18.2.
+
+Not migrated mechanically, because they change the meaning of code that calls the kernel rather than the shape of
+the module: a `.hydra` module that calls a kernel function whose signature changed in 0.19.0 must be edited by hand.
+These are the functions that now return `either Error ...` (`lexical.resolveTerm`, `lexical.dereferenceSchemaType`,
+`dependencies.replaceTypedefs`, the `checking.*EffectivelyEqual` family, `adapt.adapt*Type`,
+`differentiation.differentiateTerm`/`differentiateFunction`/`differentiateBinary`/`gradient`), the printer functions
+that take `PrintAliases` instead of a module-alias map, and the encoders that take a domain `Type`
+(`encoding.encodeTypeNamed`, `encodeRecordTypeNamed`, `encodeWrappedTypeNamed`).
+Definitions removed in 0.19.0 (the comment-preserving parser and `reformatModule`) have no replacement.
+The totality rule (#908) is a validation change: recursive definitions it rejects need a rewrite or an exemption.
+
+Fixtures: `fixtures/0.18.2-to-0.19.0/`.
+
 ## Validation on the 0.18.1 kernel
 
 All 197 `.hydra` modules of the `0.18.1` tag (`packages/`, tests included) migrate to 0.18.2, and each migrated text

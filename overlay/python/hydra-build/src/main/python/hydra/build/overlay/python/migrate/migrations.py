@@ -72,10 +72,19 @@ def same_module(migrated, reparsed):
     return all(x in da for x in db) and {**a, "dependencies": None} == {**b, "dependencies": None}
 
 
+def unchanged(v):
+    """0.18.2 -> 0.19.0: no kernel type that module JSON uses changed shape (checked by diffing the kernel type
+    definitions between the tags), so module JSON is already in the 0.19.0 shape. The hop is registered so the chain
+    exists; the breaking changes of this pair are in kernel function signatures and syntax, which the target's
+    parser and printer handle (see the migrate README)."""
+    return v
+
+
 # (from, to, change, function), in chain order
 MIGRATIONS = [
     ("0.18.1", "0.18.2", "type-scheme-variables-to-forall", type_scheme_variables_to_forall),
     ("0.18.1", "0.18.2", "strip-source-spans", strip_source_spans),
+    ("0.18.2", "0.19.0", "module-json-unchanged", unchanged),
 ]
 
 
