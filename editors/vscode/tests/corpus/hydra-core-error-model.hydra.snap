@@ -778,6 +778,18 @@
 #                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
 #                                                       ^^ source.hydra
 >
+>  ## A recursive group of term definitions that is neither structurally recursive nor bounded by a decreasing fuel parameter
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  nonTotalRecursion: NonTotalRecursionError,
+#^^ source.hydra
+#  ^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                   ^ source.hydra punctuation.separator.type.hydra
+#                    ^ source.hydra
+#                     ^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                                           ^^ source.hydra
+>
 >  ## A no-op unwrap-of-wrap round-trip (optional)
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
@@ -1536,6 +1548,57 @@
 #              ^ source.hydra
 #               ^^^^ source.hydra entity.name.type.hydra
 #                   ^^ source.hydra
+>
+>## A recursive group of term definitions (a strongly connected component of the reference graph, including let-bound recursion) in which some member has no argument position at which every recursive call is either on a strict subterm or on a guarded fuel decrement
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type NonTotalRecursionError = record{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
+#                           ^ source.hydra
+#                            ^ source.hydra keyword.operator.equals.hydra
+#                             ^ source.hydra
+#                              ^^^^^^ source.hydra support.type.hydra
+#                                    ^^ source.hydra
+>
+>  ## The name of the enclosing term definition
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  definition: Name,
+#^^ source.hydra
+#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^ source.hydra punctuation.separator.type.hydra
+#             ^ source.hydra
+#              ^^^^ source.hydra entity.name.type.hydra
+#                  ^^ source.hydra
+>
+>  ## The member of the recursive group that has no decreasing argument position
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  member: Name,
+#^^ source.hydra
+#  ^^^^^^ source.hydra variable.other.member.hydra
+#        ^ source.hydra punctuation.separator.type.hydra
+#         ^ source.hydra
+#          ^^^^ source.hydra entity.name.type.hydra
+#              ^^ source.hydra
+>
+>  ## The names of all members of the recursive group
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  group: list Name}
+#^^ source.hydra
+#  ^^^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra punctuation.separator.type.hydra
+#        ^ source.hydra
+#         ^^^^ source.hydra support.type.hydra
+#             ^ source.hydra
+#              ^^^^ source.hydra entity.name.type.hydra
+#                  ^^ source.hydra
 >
 >## An unwrap elimination applied to a wrap term of the same type, forming a no-op round-trip (optional)
 #^^ source.hydra comment.block.documentation.hydra

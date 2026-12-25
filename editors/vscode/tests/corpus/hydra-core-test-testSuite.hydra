@@ -37,6 +37,7 @@ import hydra.core.test.lib.system as system
 import hydra.core.test.lib.text as text
 import hydra.core.test.names as names
 import hydra.core.test.ordering as ordering
+import hydra.core.test.query as query
 import hydra.core.test.reduction as reduction
 import hydra.core.test.rewriting as rewriting
 import hydra.core.test.serialization as serialization
@@ -90,6 +91,7 @@ term allTests =
       yaml.allTests,
       names.allTests,
       ordering.allTests,
+      query.allTests,
       reduction.allTests,
       rewriting.allTests,
       serialization.allTests,

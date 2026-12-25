@@ -4,13 +4,18 @@ module hydra.core.test.utils
 
 import hydra.core.inference
 import hydra.core.lexical
-import hydra.core.lib.eithers
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.lists as lists
+import hydra.core.lib.strings as strings
+import hydra.core.model
 import hydra.core.print.errors
+import hydra.core.print.model
+import hydra.core.reduction
 import hydra.core.testing
 import hydra.core.typing
 
 ## Run type inference on a single term
-term inferTerm = λg, `term`. bimap
+term inferTerm = λg, `term`. eithers.bimap
     (λe. error e)
     (λx. InferenceResult/term x)
     (inferInGraphContext emptyInferenceContext g `term`)
@@ -18,7 +23,7 @@ term inferTerm = λg, `term`. bimap
 ## Run type inference on the terms in a test case
 term inferTestCase = λg, tcm.
   let `name_` := TestCaseWithMetadata/name tcm, tcase := TestCaseWithMetadata/case tcm, desc := TestCaseWithMetadata/description tcm, `tags_` := TestCaseWithMetadata/tags tcm, `provisions_` := TestCaseWithMetadata/provisions tcm
-  in `map`
+  in eithers.map
     (λinferredCase. TestCaseWithMetadata{
         name = `name_`,
         case = inferredCase,
@@ -30,12 +35,51 @@ term inferTestCase = λg, tcm.
 ## Run type inference on all terms in a TestGroup to ensure lambdas have domain types
 term inferTestGroupTerms = λg, tg.
   let `name_` := TestGroup/name tg, desc := TestGroup/description tg, subgroups := TestGroup/subgroups tg, `cases_` := TestGroup/cases tg
-  in bind
-    (mapList (λsg. inferTestGroupTerms g sg) subgroups)
-    (λinferredSubgroups. `map`
+  in eithers.bind
+    (eithers.mapList (λsg. inferTestGroupTerms g sg) subgroups)
+    (λinferredSubgroups. eithers.map
         (λinferredCases. TestGroup{
             name = `name_`,
             description = desc,
             subgroups = inferredSubgroups,
             cases = inferredCases})
-        (mapList (λtc. inferTestCase g tc) `cases_`))
+        (eithers.mapList (λtc. inferTestCase g tc) `cases_`))
+## A term-level int32 literal
+term int32Term = λn. Term{literal = Literal{integer = IntegerValue{int32 = n}}}
+
+## A term-level list of int32 literals
+term intList = λxs. Term{list = lists.map int32Term xs}
+
+## A term-level list of lists of int32 literals
+term intListList = λxss. Term{list = lists.map intList xss}
+
+## The application of a primitive (given by its fully qualified name) to a list of argument terms
+term primApply = λprim, args. lists.foldl
+    (λf, a. Term{application = Application{function = f, argument = a}})
+    Term{variable = Name{prim}}
+    args
+
+## A test case which reduces the application of a primitive to arguments in the given context and graph, and compares the shown result with the shown expected term
+term primCaseIn = λctx, g, cname, prim, args, output. primCaseWithProvisionsIn ctx g cname [] prim args output
+
+## As primCaseIn, but citing the provisions (given by local segment, composed against the primitive's own name) that the case confirms
+term primCaseWithProvisionsIn = λctx, g, cname, localSegments, prim, args, output. TestCaseWithMetadata{
+    name = cname,
+    case = TestCase{
+      universal = UniversalTestCase{
+        actual = λ_. eithers.either
+              (λe. "<<eval error>>")
+              (λt. `term` t)
+              (reduceTerm ctx g true (primApply prim args)),
+        expected = λ_. `term` output}},
+    tags = [],
+    provisions = lists.map (λs. Name{strings.concat [prim, ".", s]}) localSegments}
+
+## A term-level list of string literals
+term stringList = λxs. Term{list = lists.map (λx. Term{literal = Literal{string = x}}) xs}
+
+## A test group containing only test cases
+term subgroup = λgname, gcases. TestGroup{name = gname, subgroups = [], cases = gcases}
+
+## A test group containing only subgroups
+term supergroup = λgname, gsubs. TestGroup{name = gname, subgroups = gsubs, cases = []}

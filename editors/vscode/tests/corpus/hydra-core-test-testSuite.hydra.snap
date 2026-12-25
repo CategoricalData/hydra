@@ -293,6 +293,14 @@
 #                                ^^ source.hydra keyword.control.import.hydra
 #                                  ^ source.hydra
 #                                   ^^^^^^^^ source.hydra entity.name.namespace.hydra
+>import hydra.core.test.query as query
+#^^^^^^ source.hydra keyword.control.import.hydra
+#      ^ source.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.namespace.hydra
+#                            ^ source.hydra
+#                             ^^ source.hydra keyword.control.import.hydra
+#                               ^ source.hydra
+#                                ^^^^^ source.hydra entity.name.namespace.hydra
 >import hydra.core.test.reduction as reduction
 #^^^^^^ source.hydra keyword.control.import.hydra
 #      ^ source.hydra
@@ -556,6 +564,10 @@
 #^^^^^^ source.hydra
 #      ^^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                       ^^ source.hydra
+>      query.allTests,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                    ^^ source.hydra
 >      reduction.allTests,
 #^^^^^^ source.hydra
 #      ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra

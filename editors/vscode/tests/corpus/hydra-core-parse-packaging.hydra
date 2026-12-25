@@ -28,18 +28,6 @@ import hydra.core.strip
 import hydra.core.typing
 import hydra.core.util
 
-## Attach a captured '#' comment block to a term as a 'comment' annotation, if non-empty (#842)
-term attachLeadingComment = λcmts, t. ifElse (lists.isEmpty cmts) t (annotateComment (strings.join "\n" cmts) t)
-
-## Attach a captured '#' comment block to a type as a 'comment' annotation, if non-empty (#842)
-term attachLeadingTypeComment = λcmts, t. ifElse
-    (lists.isEmpty cmts)
-    t
-    (setTypeAnnotation
-      keyComment
-      (given Term{literal = Literal{string = strings.join "\n" cmts}})
-      t)
-
 ## Attach '@param'/'@return' descriptions onto an already-parsed TermSignature's parameters/result (#837)
 term attachPrimitiveSignatureDocs = λdocs, sig.
   let paramDescs := first docs in
@@ -911,27 +899,6 @@ term isWrapperType = λtyp. case Type (deannotateType (deannotateTypeParameters 
 ## Parse a specific keyword, followed by optional trailing whitespace
 term keyword = λkw. token (parsers.string kw)
 
-## Parse a keyword bare, then capture any '#' comment(s) immediately following it (#842)
-term keywordCapturingComments = λkw. parsers.bind
-    (parsers.string kw)
-    (λ_. parsers.map
-        (λentries. optionals.givens entries)
-        (parsers.many
-          (parsers.alt
-            (parsers.map (λ_. none) (parsers.satisfy (λc. isSpace c)))
-            (parsers.try
-              (parsers.bind
-                (parsers.char 35:int32)
-                (λ_. parsers.bind
-                    (parsers.alt
-                      parsers.eof
-                      (parsers.map (λ_. unit) (parsers.satisfy (λc. not (equal c 35:int32)))))
-                    (λ_. parsers.bind
-                        (parsers.optional (parsers.char 32:int32))
-                        (λ_. parsers.map
-                            (λcs. given (strings.fromList cs))
-                            (parsers.many (parsers.satisfy (λc. not (equal c 10:int32))))))))))))
-
 ## The imported modules a dotted name's prefix may have been meant to alias (#884): those whose trailing segments equal the prefix, provided the prefix is not itself a module in scope and the full name is declared by none
 term missingAliasCandidates = λmodName, universe, n.
   let prefixSegs := optionals.withDefault
@@ -1205,16 +1172,7 @@ term moduleParser =
                 (parsers.many (definitionParser modName)))))
 
 ## Parse a complete module from a string, requiring the parse to consume all input
-term parseModule = λinput. eithers.map
-    (λm. Module{
-        name = Module/name m,
-        metadata = Module/metadata m,
-        dependencies = Module/dependencies m,
-        definitions = lists.map stripCommentsInDefinition (Module/definitions m)})
-    (parseModuleRaw input)
-
-## Parse a complete module from a string, keeping any 'comment' annotations the definition parsers attached (#842)
-term parseModuleRaw = λinput. case ParseResult (parsers.runParser (parsers.bind whitespace (λ_. moduleParser)) input) {
+term parseModule = λinput. case ParseResult (parsers.runParser (parsers.bind whitespace (λ_. moduleParser)) input) {
     success s = let remainder := ParseSuccess/remainder s
       in ifElse
         (lists.isEmpty (ParseInput/codepoints remainder))
@@ -1631,12 +1589,10 @@ term primitiveDefinitionParser = λmodName. parsers.bind
                               defaultImplementation = mimpl}})
                         (parsers.optional
                           (parsers.bind
-                            (keywordCapturingComments "=")
-                            (λcmts. token
+                            (keyword "=")
+                            (λ_. token
                                 (parsers.map
-                                  (λt0. attachLeadingComment
-                                      cmts
-                                      (stripSpans t0))
+                                  stripSpans
                                   core.term)))))))))
 
 ## Extract '@param'/'@return' key lines from a doc-comment block's raw lines (#837)
@@ -2130,14 +2086,23 @@ term resolveNameRefsInTermWith = λmodName, ownNames, universe, bound, `term`.
         (eithers.map
           (λx. Term{variable = x})
           (resolveN v)),
-    wrap wt = eithers.bind
-        (resolveN (WrappedTerm/typeName wt))
-        (λtn. eithers.map
-            (λb. Term{
-                wrap = WrappedTerm{
-                  typeName = tn,
-                  body = b}})
-            (recurse bound (WrappedTerm/body wt)))}
+    wrap wt = ifElse
+        (equal
+          (WrappedTerm/typeName wt)
+          nameLiteralMarker)
+        (case Term (WrappedTerm/body wt) {
+          variable v = eithers.map
+              (λq. nameLiteralTerm (Name/ q))
+              (resolveN v),
+          _ = left "malformed name literal"})
+        (eithers.bind
+          (resolveN (WrappedTerm/typeName wt))
+          (λtn. eithers.map
+              (λb. Term{
+                  wrap = WrappedTerm{
+                    typeName = tn,
+                    body = b}})
+              (recurse bound (WrappedTerm/body wt))))}
 
 ## Recursively resolve bare name references inside a type against the printer's universe, tracking bound type variables
 term resolveNameRefsInTypeWith = λmodName, ownNames, universe, bound, typ.
@@ -2267,56 +2232,6 @@ term resolveNameRefsInTypeWith = λmodName, ownNames, universe, bound, typ.
         (λx. Type{wrap = x})
         (recurse bound wt)}
 
-## Remove every 'comment' annotation from a definition's term/type bodies (#842)
-term stripCommentsInDefinition = λdef. case Definition def {
-    type tyd = Definition{
-      type = TypeDefinition{
-        name = TypeDefinition/name tyd,
-        metadata = TypeDefinition/metadata tyd,
-        body = let sch := TypeDefinition/body tyd
-          in TypeScheme{
-            variables = TypeScheme/variables sch,
-            body = stripCommentsInType
-                (TypeScheme/body sch),
-            constraints = TypeScheme/constraints sch}}},
-    term td = Definition{
-      term = TermDefinition{
-        name = TermDefinition/name td,
-        metadata = TermDefinition/metadata td,
-        signature = TermDefinition/signature td,
-        body = stripComments (TermDefinition/body td)}},
-    primitive pd = Definition{
-      primitive = PrimitiveDefinition{
-        name = PrimitiveDefinition/name pd,
-        metadata = PrimitiveDefinition/metadata pd,
-        signature = PrimitiveDefinition/signature pd,
-        isPure = PrimitiveDefinition/isPure pd,
-        isTotal = PrimitiveDefinition/isTotal pd,
-        defaultImplementation = optionals.map
-            stripComments
-            (PrimitiveDefinition/defaultImplementation
-              pd)}}}
-
-## Remove the 'comment' annotation key from a type's own annotation payloads, wherever present (#842)
-term stripCommentsInType = λtyp.
-  let remove := λrecurse, typ.
-      let rewritten := recurse typ
-      in case Type rewritten {
-        annotated at = case Term (AnnotatedType/annotation at) {
-            map _ = let anns := getAnnotationMap
-                  (AnnotatedType/annotation at) in
-              let stripped := maps.delete keyComment anns in
-              ifElse
-                (maps.isEmpty stripped)
-                (AnnotatedType/body at)
-                Type{
-                  annotated = AnnotatedType{
-                    body = AnnotatedType/body at,
-                    annotation = wrapAnnotationMap stripped}},
-            _ = rewritten},
-        _ = rewritten}
-  in rewriteType remove typ
-
 ## Remove every span annotation from a type's own annotation payloads
 term stripSpansInType = λtyp.
   let remove := λrecurse, typ.
@@ -2340,10 +2255,9 @@ term termDefinitionParser = λmodName. parsers.bind
                 (parsers.optional
                   (parsers.bind (keyword ":") (λ_. core.termSignature)))
                 (λmsig. parsers.bind
-                    (keywordCapturingComments "=")
-                    (λcmts. parsers.map
-                        (λt0.
-                          let t := attachLeadingComment cmts t0 in
+                    (keyword "=")
+                    (λ_. parsers.map
+                        (λt.
                           let reattached := reattachTermDescriptionToBody mmeta t in
                           Definition{
                             term = TermDefinition{
@@ -2366,8 +2280,8 @@ term typeDefinitionParser = λmodName. parsers.bind
             (λlocal. parsers.bind
                 (parsers.many core.binderName)
                 (λparams. parsers.bind
-                    (keywordCapturingComments "=")
-                    (λcmts. parsers.map
+                    (keyword "=")
+                    (λ_. parsers.map
                         (λts0.
                           let wrapForalls := λvs, body. lists.foldl
                                 (λt, v. Type{
@@ -2384,8 +2298,7 @@ term typeDefinitionParser = λmodName. parsers.bind
                                   (TypeScheme/variables ts0)
                                   (TypeScheme/body ts0)),
                             constraints = TypeScheme/constraints ts0} in
-                          let body0 := stripSpansInType (TypeScheme/body ts) in
-                          let body := attachLeadingTypeComment cmts body0 in
+                          let body := stripSpansInType (TypeScheme/body ts) in
                           let reattached := reattachTypeDescriptionToBody mmeta body in
                           Definition{
                             type = TypeDefinition{

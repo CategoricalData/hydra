@@ -1,3 +1,14 @@
+># hydra-syntax: 2
+#^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.definition.comment.hydra
+# ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#  ^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra keyword.other.directive.hydra
+#              ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra punctuation.separator.key-value.hydra
+#               ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra
+#                ^ source.hydra comment.line.number-sign.hydra meta.directive.syntax-version.hydra constant.numeric.integer.hydra
+># Authored in .hydra; do not reprint from the DSL (#867). The Haskell DSL twin (Types/Query.hs) lacks the
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
+># Fragment type, so print-hydra-sources would delete it.
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.line.number-sign.hydra
 >## A model for language-agnostic graph pattern queries
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
@@ -95,31 +106,73 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  out: optional<Name>,
+>  out: optional Name,
 #^^ source.hydra
 #  ^^^ source.hydra variable.other.member.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^^^^^ source.hydra support.type.hydra
-#               ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#               ^ source.hydra
 #                ^^^^ source.hydra entity.name.type.hydra
-#                    ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                     ^^ source.hydra
+#                    ^^ source.hydra
 >
 >  ## The field representing the in-projection of the edge. Defaults to 'in'.
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  in: optional<Name>}
+>  in: optional Name}
 #^^ source.hydra
 #  ^^ source.hydra variable.other.member.hydra
 #    ^ source.hydra punctuation.separator.type.hydra
 #     ^ source.hydra
 #      ^^^^^^^^ source.hydra support.type.hydra
-#              ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#              ^ source.hydra
 #               ^^^^ source.hydra entity.name.type.hydra
-#                   ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                    ^^ source.hydra
+#                   ^^ source.hydra
+>
+>## A graph pattern given as a set of bindings, some of whose free variables are nulls (unknowns) rather than references
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>## to graph elements. A binding's name may itself be a null, when the identity of the matching element is unknown.
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>type Fragment = record{
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^^^^ source.hydra entity.name.type.hydra
+#             ^ source.hydra
+#              ^ source.hydra keyword.operator.equals.hydra
+#               ^ source.hydra
+#                ^^^^^^ source.hydra support.type.hydra
+#                      ^^ source.hydra
+>
+>  ## The bindings of the fragment
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  bindings: list Binding,
+#^^ source.hydra
+#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#          ^ source.hydra punctuation.separator.type.hydra
+#           ^ source.hydra
+#            ^^^^ source.hydra support.type.hydra
+#                ^ source.hydra
+#                 ^^^^^^^ source.hydra entity.name.type.hydra
+#                        ^^ source.hydra
+>
+>  ## The names which are unknowns, including binding names whose element identity is unknown
+#^^ source.hydra
+#  ^^ source.hydra comment.block.documentation.hydra
+#    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>  nulls: set Name}
+#^^ source.hydra
+#  ^^^^^ source.hydra variable.other.member.hydra
+#       ^ source.hydra punctuation.separator.type.hydra
+#        ^ source.hydra
+#         ^^^ source.hydra support.type.hydra
+#            ^ source.hydra
+#             ^^^^ source.hydra entity.name.type.hydra
+#                 ^^ source.hydra
 >
 >## A query pattern which matches within a designated component subgraph
 #^^ source.hydra comment.block.documentation.hydra
@@ -150,16 +203,15 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  patterns: list<Pattern>}
+>  patterns: list Pattern}
 #^^ source.hydra
 #  ^^^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
-#                ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                ^ source.hydra
 #                 ^^^^^^^ source.hydra entity.name.type.hydra
-#                        ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                         ^^ source.hydra
+#                        ^^ source.hydra
 >
 >## A node in a query expression; it may be a term, a variable, or a wildcard
 #^^ source.hydra comment.block.documentation.hydra
@@ -337,31 +389,29 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  conjunction: list<Pattern>,
+>  conjunction: list Pattern,
 #^^ source.hydra
 #  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra support.type.hydra
-#                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                   ^ source.hydra
 #                    ^^^^^^^ source.hydra entity.name.type.hydra
-#                           ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                            ^^ source.hydra
+#                           ^^ source.hydra
 >
 >  ## The disjunction (inclusive 'or') of several other patterns
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  disjunction: list<Pattern>,
+>  disjunction: list Pattern,
 #^^ source.hydra
 #  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra support.type.hydra
-#                   ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                   ^ source.hydra
 #                    ^^^^^^^ source.hydra entity.name.type.hydra
-#                           ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                            ^^ source.hydra
+#                           ^^ source.hydra
 >
 >  ## A pattern which matches within a named subgraph
 #^^ source.hydra
@@ -429,31 +479,29 @@
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  variables: list<Variable>,
+>  variables: list Variable,
 #^^ source.hydra
 #  ^^^^^^^^^ source.hydra variable.other.member.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^ source.hydra support.type.hydra
-#                 ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                 ^ source.hydra
 #                  ^^^^^^^^ source.hydra entity.name.type.hydra
-#                          ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                           ^^ source.hydra
+#                          ^^ source.hydra
 >
 >  ## The patterns to be matched
 #^^ source.hydra
 #  ^^ source.hydra comment.block.documentation.hydra
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->  patterns: list<Pattern>}
+>  patterns: list Pattern}
 #^^ source.hydra
 #  ^^^^^^^^ source.hydra variable.other.member.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
-#                ^ source.hydra punctuation.definition.typeargs.begin.hydra
+#                ^ source.hydra
 #                 ^^^^^^^ source.hydra entity.name.type.hydra
-#                        ^ source.hydra punctuation.definition.typeargs.end.hydra
-#                         ^^ source.hydra
+#                        ^^ source.hydra
 >
 >## A range from min to max, inclusive
 #^^ source.hydra comment.block.documentation.hydra
@@ -727,7 +775,7 @@
 >## A query variable
 #^^ source.hydra comment.block.documentation.hydra
 #  ^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
->type Variable = wrap(string)
+>type Variable = wrap string
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
 #     ^^^^^^^^ source.hydra entity.name.type.hydra
@@ -737,4 +785,4 @@
 #                ^^^^ source.hydra support.type.hydra
 #                    ^ source.hydra
 #                     ^^^^^^ source.hydra support.type.hydra
-#                           ^^ source.hydra
+>

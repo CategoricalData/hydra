@@ -3,7 +3,6 @@
 module hydra.core.print.packaging
 
 import hydra.core.analysis
-import hydra.core.lib.eithers as eithers
 import hydra.core.lib.equality
 import hydra.core.lib.lists as lists
 import hydra.core.lib.logic
@@ -17,7 +16,6 @@ import hydra.core.lib.strings as strings
 import hydra.core.model
 import hydra.core.names
 import hydra.core.packaging
-import hydra.core.parse.packaging
 import hydra.core.print.model
 import hydra.core.rewriting
 import hydra.core.serialization
@@ -443,9 +441,6 @@ term primitiveSignatureDocLines = λsig.
       (λd. strings.concat ["@return ", d])
       (Result/description (TermSignature/result sig)) in
   lists.concat2 paramLines (optionals.toList returnLine)
-
-## Parse a '.hydra' file comment-aware and re-print it, preserving any '#' comments (#842)
-term reformatModule = λinput. eithers.map moduleDefinition (parseModuleRaw input)
 
 ## Print a term definition as a string, shortening nominal references via the given import-alias map (#803)
 term termDefinition = λaliases, td.

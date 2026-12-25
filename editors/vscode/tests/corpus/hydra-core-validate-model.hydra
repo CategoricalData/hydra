@@ -930,6 +930,7 @@ term kernelDefaultCoreProfile =
           Name{"hydra.core.error.model.InvalidTermError.missingRecordFields"},
           Name{"hydra.core.error.model.InvalidTermError.nestedTermAnnotation"},
           Name{"hydra.core.error.model.InvalidTermError.nominalTypeKindMismatch"},
+          Name{"hydra.core.error.model.InvalidTermError.nonTotalRecursion"},
           Name{"hydra.core.error.model.InvalidTermError.redundantWrapUnwrap"},
           Name{"hydra.core.error.model.InvalidTermError.selfApplication"},
           Name{"hydra.core.error.model.InvalidTermError.termVariableShadowing"},

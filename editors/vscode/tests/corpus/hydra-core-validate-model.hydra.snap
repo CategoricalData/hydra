@@ -7453,6 +7453,15 @@
 #                                                                               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                                ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                                 ^^ source.hydra
+>          Name{"hydra.core.error.model.InvalidTermError.nonTotalRecursion"},
+#^^^^^^^^^^ source.hydra
+#          ^^^^ source.hydra entity.name.type.nominal.hydra
+#              ^ source.hydra punctuation.definition.fields.begin.hydra
+#               ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                         ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                          ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                                           ^^ source.hydra
 >          Name{"hydra.core.error.model.InvalidTermError.redundantWrapUnwrap"},
 #^^^^^^^^^^ source.hydra
 #          ^^^^ source.hydra entity.name.type.nominal.hydra

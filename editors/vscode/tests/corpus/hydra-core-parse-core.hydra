@@ -2,6 +2,7 @@
 ## Parsers for hydra.core.model types, per docs/specification/syntax.md. The counterpart to hydra.core.print.model.
 module hydra.core.parse.core
 
+import hydra.core.encode.model as model
 import hydra.core.lib.chars
 import hydra.core.lib.eithers as eithers
 import hydra.core.lib.equality
@@ -10,7 +11,7 @@ import hydra.core.lib.literals
 import hydra.core.lib.logic
 import hydra.core.lib.maps as maps
 import hydra.core.lib.math
-import hydra.core.lib.optionals
+import hydra.core.lib.optionals as optionals
 import hydra.core.lib.ordering
 import hydra.core.lib.pairs
 import hydra.core.lib.sets as sets
@@ -20,6 +21,7 @@ import hydra.core.parsers as parsers
 import hydra.core.parsing
 import hydra.core.positions
 import hydra.core.print.model
+import hydra.core.rewriting
 import hydra.core.typing
 
 ## Parse '+' '-' (left-assoc) over math.add / math.sub
@@ -148,18 +150,18 @@ term annot = parsers.bind (lexeme (parsers.char 64:int32)) (λ_. atomicTerm)
 
 ## Parse a tightest-level term: any construct other than application, annotation, or type application
 term atomicTerm =
-  parsers.choice
+  choice
     [
-      parsers.try caseTerm,
-      parsers.try caseSugarTerm,
-      parsers.try doTerm,
-      parsers.try eitherTerm,
-      parsers.try injectTerm,
+      try caseTerm,
+      try caseSugarTerm,
+      try doTerm,
+      try eitherTerm,
+      try injectTerm,
       lambdaTerm,
-      parsers.try letTerm,
+      try letTerm,
       listTerm,
-      parsers.try (parsers.map (λl. Term{literal = l}) literalLit),
-      parsers.try
+      try (parsers.map (λl. Term{literal = l}) literalLit),
+      try
         (parsers.bind
           (termKeyword "map")
           (λ_. parsers.bind
@@ -167,57 +169,51 @@ term atomicTerm =
               (λ_. parsers.bind
                   (sepEndBy
                     (parsers.bind
-                      (parsers.lazy (λ_. `term`))
-                      (λk. parsers.bind (termKeyword "=") (λ_. parsers.map (λv. (k, v)) (parsers.lazy (λ_. `term`)))))
+                      (lazy (λ_. `term`))
+                      (λk. parsers.bind (termKeyword "=") (λ_. parsers.map (λv. (k, v)) (lazy (λ_. `term`)))))
                     (termKeyword ","))
-                  (λentries. parsers.bind (termKeyword "}") (λ_. parsers.pure Term{map = maps.fromList entries}))))),
-      parsers.try
+                  (λentries. parsers.bind (termKeyword "}") (λ_. pure Term{map = maps.fromList entries}))))),
+      try
         (parsers.bind
           (termKeyword "set")
           (λ_. parsers.bind
               (termKeyword "{")
               (λ_. parsers.bind
-                  (sepEndBy (parsers.lazy (λ_. `term`)) (termKeyword ","))
-                  (λels. parsers.bind (termKeyword "}") (λ_. parsers.pure Term{set = sets.fromList els}))))),
+                  (sepEndBy (lazy (λ_. `term`)) (termKeyword ","))
+                  (λels. parsers.bind (termKeyword "}") (λ_. pure Term{set = sets.fromList els}))))),
+      try nameLiteral,
+      quoteTerm,
+      parsers.map (λn. Term{variable = n}) (unquote name),
       braceContent,
-      parsers.try optionalTerm,
-      parsers.try projectTerm,
-      parsers.try recordTerm,
+      try optionalTerm,
+      try projectTerm,
+      try recordTerm,
       parsers.bind
-        (lexeme (parsers.alt (parsers.map (λ_. "/\\") (parsers.char 923:int32)) (parsers.string "/\\")))
+        (lexeme (alt (parsers.map (λ_. "/\\") (char 923:int32)) (`string` "/\\")))
         (λ_. parsers.bind
-            (sepEndBy1 binderName (lexeme (parsers.char 44:int32)))
+            (sepEndBy1 binderName (lexeme (char 44:int32)))
             (λvs. parsers.bind
-                (lexeme (parsers.char 46:int32))
+                (lexeme (char 46:int32))
                 (λ_. parsers.map
-                    (λbody. lists.foldl
-                        (λt, v. Term{typeLambda = TypeLambda{parameter = v, body = t}})
-                        body
-                        (lists.reverse vs))
-                    (parsers.lazy (λ_. `term`))))),
-      parsers.try (parsers.bind (termKeyword "unit") (λ_. parsers.pure Term{`unit`})),
-      parsers.try unwrapTerm,
-      parsers.try wrapTerm,
+                    (λbody. foldl (λt, v. Term{typeLambda = TypeLambda{parameter = v, body = t}}) body (reverse vs))
+                    (lazy (λ_. `term`))))),
+      try (parsers.bind (termKeyword "unit") (λ_. pure Term{`unit`})),
+      try unwrapTerm,
+      try wrapTerm,
       parsers.bind
         (termKeyword "(")
         (λ_. parsers.bind
-            (parsers.lazy (λ_. `term`))
-            (λt1. parsers.alt
+            (lazy (λ_. `term`))
+            (λt1. alt
                 (parsers.bind
                   (termKeyword ",")
                   (λ_. parsers.bind
-                      (parsers.lazy (λ_. `term`))
-                      (λt2. parsers.bind (termKeyword ")") (λ_. parsers.pure Term{pair = (t1, t2)}))))
-                (parsers.bind (termKeyword ")") (λ_. parsers.pure t1)))),
-      parsers.try braceConstruct,
-      parsers.try bracketEliminate,
+                      (lazy (λ_. `term`))
+                      (λt2. parsers.bind (termKeyword ")") (λ_. pure Term{pair = (t1, t2)}))))
+                (parsers.bind (termKeyword ")") (λ_. pure t1)))),
+      try braceConstruct,
+      try bracketEliminate,
       parsers.map (λn. Term{variable = n}) name]
-
-## Attach a captured '#' comment block to a term as a 'comment' annotation, if non-empty (#842)
-term attachLeadingTermComment = λcmts, t. ifElse
-    (lists.isEmpty cmts)
-    t
-    (annotateComment (strings.join "\n" cmts) (stripSpans t))
 
 ## Parse a backtick-name escape sequence: the string escapes plus an escaped backtick
 term backtickEscapedChar =
@@ -241,15 +237,18 @@ term backtickedName =
 term bareNameSegmentChar = λc. isAlphaNum c
 
 ## Parse a binder-head name: a single dot-free bare segment, a backtick-escaped name, or the bare wildcard '_' (#857)
-term binderName =
-  parsers.map
+term binderName = let plain := parsers.map
     (λs. wrap(Name){s})
-    (parsers.alt
+    (alt
       (lexeme
         (parsers.bind
-          (parsers.map (λcs. strings.fromList cs) (parsers.some (parsers.satisfy bareNameSegmentChar)))
-          (λs. ifElse (isReservedWord s) (parsers.fail (strings.concat2 "reserved word used bare: " s)) (parsers.pure s))))
-      (parsers.alt backtickedName (parsers.map (λ_. "_") (termKeyword "_"))))
+          (parsers.map (λcs. strings.fromList cs) (some (satisfy bareNameSegmentChar)))
+          (λs. ifElse
+              (isReservedWord s)
+              (fail (strings.concat2 "reserved word used bare: " s))
+              (pure s))))
+      (alt backtickedName (parsers.map (λ_. "_") (termKeyword "_"))))
+in alt (unquote plain) plain
 
 ## Parse a binding: name [':' '(' typeScheme ')'] ':=' term
 term binding =
@@ -448,9 +447,9 @@ term caseSugarField =
       parsers.bind
         (termKeyword "_")
         (λ_. parsers.bind
-            (termKeywordCapturingComments "=")
-            (λcmts. parsers.map
-                (λbody0. Field{name = Name{"_"}, term = attachLeadingTermComment cmts body0})
+            (termKeyword "=")
+            (λ_. parsers.map
+                (λbody. Field{name = Name{"_"}, term = body})
                 (parsers.lazy (λ_. `term`)))),
       parsers.bind
         (parsers.map
@@ -466,10 +465,9 @@ term caseSugarField =
         (λvname. parsers.bind
             (parsers.optional binderName)
             (λmbinder. parsers.bind
-                (termKeywordCapturingComments "=")
-                (λcmts. parsers.map
-                    (λbody0.
-                      let body := attachLeadingTermComment cmts body0 in
+                (termKeyword "=")
+                (λ_. parsers.map
+                    (λbody.
                       let handler := match
                           mbinder
                           body
@@ -533,6 +531,39 @@ term caseTerm =
 
 ## Parse a raw cases field: '_' '=' term (default handler), or 'name [binder] = term' as in applied case (#822, #857)
 term caseTermField = caseSugarField
+
+## Reject a projection chain ('T/f1/f2') inside a term quote, which is encoded before chains are desugared (#847, #949)
+term checkNoQuotedChains = λt0.
+  let check := λrecurse, `term`. case Term `term` {
+        project p = ifElse
+            (equal (lists.length (strings.splitOn "/" (Name/ (Projection/fieldName p)))) 1:int32)
+            (recurse `term`)
+            (left (strings.concat [
+              "a projection chain cannot be quoted (",
+              Name/ (Projection/typeName p),
+              "/",
+              Name/ (Projection/fieldName p),
+              "), so write each step as its own projection"])),
+        _ = recurse `term`} in
+  rewriteTermM check t0
+
+## Reject an unquote ('$x' / '$(e)') appearing outside any quote (#847)
+term checkNoStrayUnquotes = λt0.
+  let isMarker := λn. equal (head (strings.toList (Name/ n))) (given 36:int32) in
+  let stray := λn. left (strings.concat2
+        "unquote outside a quote: $"
+        (strings.join ":" (drop 1:int32 (splitOn ":" (Name/ n))))) in
+  let check := λrecurse, `term`. case Term `term` {
+        variable v = ifElse
+            (isMarker v)
+            (stray v)
+            (recurse `term`),
+        lambda l = ifElse
+            (isMarker (Lambda/parameter l))
+            (stray (Lambda/parameter l))
+            (recurse `term`),
+        _ = recurse `term`} in
+  rewriteTermM check t0
 
 ## Parse '< <= == >= >' over ordering.* / equality.equal
 term comparisonLevel =
@@ -876,6 +907,43 @@ term escapedChar =
               (parsers.fail "lone low surrogate in escape sequence")
               (parsers.pure u1))))
 
+## Replace each encoded unquote marker in a quoted term's encoding with the meta term it stands for (#847)
+term expandUnquotes = λt0.
+  let rewrite := λrecurse, `term`. case Term `term` {
+        inject inj = let tname := Injection/typeName inj in
+          let fld := Injection/field inj in
+          ifElse
+            (and
+              (or
+                (equal tname Name{"hydra.core.model.Term"})
+                (equal tname Name{"hydra.core.model.Type"}))
+              (equal (Field/name fld) Name{"variable"}))
+            (match
+              (unquoteMarkerOf (Field/term fld))
+              (recurse `term`)
+              (λm. reparseUnquote m))
+            (recurse `term`),
+        wrap w = match
+            (unquoteMarkerOf `term`)
+            (recurse `term`)
+            (λm. reparseUnquote m),
+        _ = recurse `term`}
+  in rewriteTermM rewrite t0
+
+## Replace each unresolved name-literal marker with the name taken verbatim, outside any module scope (#847)
+term finalizeNameLiterals = λt0.
+  let rewrite := λrecurse, `term`. case Term `term` {
+        wrap w = ifElse
+            (equal
+              (Name/ (WrappedTerm/typeName w))
+              (Name/ nameLiteralMarker))
+            (case Term (WrappedTerm/body w) {
+              variable v = nameLiteralTerm (Name/ v),
+              _ = recurse `term`})
+            (recurse `term`),
+        _ = recurse `term`}
+  in rewriteTerm rewrite t0
+
 ## Parse the ':width' suffix of a float literal and build its FloatValue from the preceding digits/sentinel
 term floatSuffix = λdigits. parsers.bind
     (parsers.char 58:int32)
@@ -1083,27 +1151,10 @@ term lambdaTerm =
                 (λv. parsers.map (λmt. (v, mt)) (parsers.optional (parsers.bind (lexeme (parsers.char 58:int32)) (λ_. `type`)))))
               (lexeme (parsers.char 44:int32)))
             (λbinders. parsers.bind
-                (parsers.bind
-                  (parsers.char 46:int32)
-                  (λ_. parsers.map
-                      (λentries. givens entries)
-                      (parsers.many
-                        (parsers.alt
-                          (parsers.map (λ_. none) (parsers.satisfy (λc. isSpace c)))
-                          (parsers.try
-                            (parsers.bind
-                              (parsers.char 35:int32)
-                              (λ_. parsers.bind
-                                  (parsers.alt parsers.eof (parsers.map (λ_. unit) (parsers.satisfy (λc. not (equal c 35:int32)))))
-                                  (λ_. parsers.bind
-                                      (parsers.optional (parsers.char 32:int32))
-                                      (λ_. parsers.map
-                                          (λcs. given (strings.fromList cs))
-                                          (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))))))))))
-                (λcmts. parsers.map
-                    (λbody0.
-                      let body := attachLeadingTermComment cmts body0
-                      in lists.foldl
+                (lexeme (parsers.char 46:int32))
+                (λ_. parsers.map
+                    (λbody.
+                      lists.foldl
                         (λt, b. Term{lambda = Lambda{parameter = first b, domain = second b, body = t}})
                         body
                         (lists.reverse binders))
@@ -1182,9 +1233,9 @@ term letTerm =
           parsers.bind
             (sepEndBy1 binding (termKeyword ","))
             (λbs. parsers.bind
-                (termKeywordCapturingComments "in")
-                (λcmts. parsers.map
-                    (λbody0. let body := attachLeadingTermComment cmts body0 in Term{let = Let{bindings = bs, body = body}})
+                (termKeyword "in")
+                (λ_. parsers.map
+                    (λbody. Term{let = Let{bindings = bs, body = body}})
                     (parsers.lazy (λ_. `term`))))])
 
 ## Parse a token followed by optional trailing whitespace/comments, recording where the token itself ended so that source spans exclude the trailing trivia
@@ -1325,6 +1376,23 @@ term name =
             in ifElse (isReservedWord s) (parsers.fail (strings.concat2 "reserved word used bare: " s)) (parsers.pure s))))
       backtickedName)
 
+## Parse a name literal: '&' followed by a string literal (verbatim) or a name (resolved against the module's scope) (#847)
+term nameLiteral =
+  parsers.bind
+    (char 38:int32)
+    (λ_. alt
+        (parsers.map (λs. nameLiteralTerm s) stringLit)
+        (parsers.map (λn. Term{wrap = WrappedTerm{typeName = nameLiteralMarker, body = Term{variable = n}}}) name))
+
+## The reserved type name marking an unresolved name literal between parsing and name resolution (#847)
+term nameLiteralMarker = Name{"&"}
+
+## The term denoting a name literal: the given string wrapped as a hydra.core.model.Name (#847)
+term nameLiteralTerm = λs. Term{
+    wrap = WrappedTerm{
+      typeName = Name{"hydra.core.model.Name"},
+      body = Term{literal = Literal{string = s}}}}
+
 ## Parse a numeric literal: integer, float, or (unsuffixed) decimal
 term numericLit =
   parsers.alt
@@ -1439,11 +1507,13 @@ term parameterPosition =
             trailingAnnotations))
 
 ## Parse a complete term from a string, requiring the parse to consume all input
-term parseTerm = λinput. case ParseResult (parsers.runParser (parsers.bind whitespace (λ_. `term`)) input) {
+term parseTerm = λinput. case ParseResult (runParser (parsers.bind whitespace (λ_. `term`)) input) {
     success s = let remainder := ParseSuccess/remainder s
       in ifElse
         (lists.isEmpty (ParseInput/codepoints remainder))
-        (right (stripComments (stripSpans (ParseSuccess/value s))))
+        (eithers.map
+          finalizeNameLiterals
+          (checkNoStrayUnquotes (stripComments (stripSpans (ParseSuccess/value s)))))
         (left (formatParseFailure
           input
           (ParseInput/offset remainder)
@@ -1471,11 +1541,13 @@ term parseTermSignature = λinput. case ParseResult (parsers.runParser
         (ParseError/message e))}
 
 ## Parse a complete term from a string, keeping source spans as reserved annotations. Use hydra.core.positions.spanAtPath to resolve a SubtermPath to a span, and hydra.core.positions.stripSpans to recover the span-free term.
-term parseTermWithSpans = λinput. case ParseResult (parsers.runParser (parsers.bind whitespace (λ_. `term`)) input) {
+term parseTermWithSpans = λinput. case ParseResult (runParser (parsers.bind whitespace (λ_. `term`)) input) {
     success s = let remainder := ParseSuccess/remainder s
       in ifElse
         (lists.isEmpty (ParseInput/codepoints remainder))
-        (right (ParseSuccess/value s))
+        (eithers.map
+          finalizeNameLiterals
+          (checkNoStrayUnquotes (ParseSuccess/value s)))
         (left (formatParseFailure
           input
           (ParseInput/offset remainder)
@@ -1958,6 +2030,33 @@ term projectTerm =
                         (parsers.char 46:int32))))
                   backtickedName)))))
 
+## Parse a quote: 'quote term X' (a Term encoding) or 'quote type X' (a Type encoding), X at postfix level or parenthesized (#847)
+term quoteTerm =
+  parsers.bind
+    (try (termKeyword "quote"))
+    (λ_. choice
+        [
+          parsers.bind
+            (try (termKeyword "type"))
+            (λ_. parsers.bind
+                (lazy (λ_. postfixType))
+                (λtyp. (λencoded. eithers.either (λe. fail e) (λt. pure t) (expandUnquotes encoded))
+                    (model.type (stripTypeSpans typ)))),
+          parsers.bind
+            (try (termKeyword "term"))
+            (λ_. parsers.bind
+                (alt
+                  (try
+                    (parsers.bind
+                      (termKeyword "(")
+                      (λ_. parsers.bind (lazy (λ_. `term`)) (λt. parsers.bind (termKeyword ")") (λ_. pure t)))))
+                  (lazy (λ_. postfixTerm)))
+                (λt. eithers.either
+                    (λe. fail e)
+                    (λb. (λencoded. eithers.either (λe. fail e) (λt. pure t) (expandUnquotes encoded)) (model.term b))
+                    (checkNoQuotedChains (finalizeNameLiterals (stripComments (stripSpans t)))))),
+          fail "expected 'term' or 'type' after 'quote'"])
+
 ## Parse a name without consuming trailing whitespace, for nominal-sugar delimiter adjacency (#809)
 term rawName =
   parsers.map
@@ -2001,6 +2100,26 @@ term recordTerm =
             (λ_. parsers.bind name (λn. parsers.bind (termKeyword ")") (λ_. parsers.pure n))))
           name))
     (λtname. parsers.map (λflds. Term{record = Record{typeName = tname, fields = flds}}) termFields)
+
+## Re-parse the meta term an unquote marker stands for, at its original source offset (#847)
+term reparseUnquote = λmarker.
+  let parts := splitOn ":" (strings.fromList (drop 1:int32 (strings.toList marker))) in
+  let src := strings.join ":" (drop 1:int32 parts) in
+  match
+    (optionals.bind (head parts) (λo. parseInt32 o))
+    (left (strings.concat2 "malformed unquote marker: " marker))
+    (λoffset. case ParseResult (Parser/
+        `term`
+        ParseInput{
+          offset = offset,
+          tokenEnd = offset,
+          codepoints = strings.toList src}) {
+        success s = ifElse
+            (lists.isEmpty (ParseInput/codepoints (ParseSuccess/remainder s)))
+            (right (ParseSuccess/value s))
+            (left (strings.concat2 "trailing input in unquote: " src)),
+        failure e = left (strings.concat
+            ["unquote: ", ParseError/message e, ": ", src])})
 
 ## Parse zero or more occurrences separated by a separator, with an optional trailing separator (#857)
 term sepEndBy = λp, sep. parsers.alt (sepEndBy1 p sep) (parsers.pure [])
@@ -2097,62 +2216,6 @@ term termKeyword = λkw. lexeme
                 mc
                 (parsers.pure s)
                 (λ_. parsers.fail (strings.concat2 "keyword not at a word boundary: " kw))))))
-
-## Parse a specific keyword (same word-boundary rule as termKeyword), then capture any '#' comment(s) immediately following it (#842)
-term termKeywordCapturingComments = λkw. parsers.bind
-    (parsers.string kw)
-    (λ_.
-      let kwIsWordShaped := match
-          (lists.last (strings.toList kw))
-          false
-          bareNameSegmentChar
-      in ifElse
-        (not kwIsWordShaped)
-        (parsers.map
-          (λentries. givens entries)
-          (parsers.many
-            (parsers.alt
-              (parsers.map (λ_. none) (parsers.satisfy (λc. isSpace c)))
-              (parsers.try
-                (parsers.bind
-                  (parsers.char 35:int32)
-                  (λ_. parsers.bind
-                      (parsers.alt
-                        parsers.eof
-                        (parsers.map
-                          (λ_. unit)
-                          (parsers.satisfy (λc. not (equal c 35:int32)))))
-                      (λ_. parsers.bind
-                          (parsers.optional (parsers.char 32:int32))
-                          (λ_. parsers.map
-                              (λcs. given (strings.fromList cs))
-                              (parsers.many (parsers.satisfy (λc. not (equal c 10:int32))))))))))))
-        (parsers.bind
-          (parsers.optional (parsers.satisfy bareNameSegmentChar))
-          (λmc. match
-              mc
-              (parsers.map
-                (λentries. givens entries)
-                (parsers.many
-                  (parsers.alt
-                    (parsers.map (λ_. none) (parsers.satisfy (λc. isSpace c)))
-                    (parsers.try
-                      (parsers.bind
-                        (parsers.char 35:int32)
-                        (λ_. parsers.bind
-                            (parsers.alt
-                              parsers.eof
-                              (parsers.map
-                                (λ_. unit)
-                                (parsers.satisfy (λc. not (equal c 35:int32)))))
-                            (λ_. parsers.bind
-                                (parsers.optional (parsers.char 32:int32))
-                                (λ_. parsers.map
-                                    (λcs. given (strings.fromList cs))
-                                    (parsers.many
-                                      (parsers.satisfy (λc. not (equal c 10:int32))))))))))))
-              (λ_. parsers.fail
-                  (strings.concat2 "keyword not at a word boundary: " kw)))))
 
 ## Parse a term signature: either '∀' [binderName (',' binderName)*] '.' [constraints '⇒'] arrow chain, or (when there are no type variables) a bare arrow chain with no '∀.' header at all
 term termSignature =
@@ -2354,75 +2417,70 @@ term typeAtom = typeAtomWith (parsers.lazy (λ_. postfixType))
 term typeAtomWith = λarg. parsers.map
     (λspanned. annotateTypeSpan (second spanned) (first spanned))
     (parsers.spanned
-      (parsers.choice
+      (choice
         [
           parsers.map (λlt. Type{literal = lt}) literalTypeLit,
           parsers.bind
             (typeKeyword "effect")
             (λ_. parsers.map
                 (λt. Type{effect = t})
-                (parsers.alt
+                (alt
                   (parsers.bind
                     (typeKeyword "<")
-                    (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. parsers.pure t))))
+                    (λ_. parsers.bind (lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. pure t))))
                   arg)),
           parsers.bind
             (typeKeyword "either")
-            (λ_. parsers.alt
+            (λ_. alt
                 (parsers.bind
                   (typeKeyword "<")
                   (λ_. parsers.bind
-                      (parsers.lazy (λ_. `type`))
+                      (lazy (λ_. `type`))
                       (λa. parsers.bind
                           (typeKeyword ",")
                           (λ_. parsers.bind
-                              (parsers.lazy (λ_. `type`))
-                              (λb. parsers.bind
-                                  (typeKeyword ">")
-                                  (λ_. parsers.pure Type{either = EitherType{left = a, right = b}}))))))
+                              (lazy (λ_. `type`))
+                              (λb. parsers.bind (typeKeyword ">") (λ_. pure Type{either = EitherType{left = a, right = b}}))))))
                 (parsers.bind arg (λa. parsers.map (λb. Type{either = EitherType{left = a, right = b}}) arg))),
           parsers.bind
-            (parsers.alt (lexeme (parsers.map (λ_. "∀") (parsers.char 8704:int32))) (termKeyword "forall"))
+            (alt (lexeme (parsers.map (λ_. "∀") (char 8704:int32))) (termKeyword "forall"))
             (λ_. parsers.bind
                 (sepEndBy1 binderName (typeKeyword ","))
                 (λvs. parsers.bind
                     (typeKeyword ".")
                     (λ_. parsers.map
-                        (λbody. lists.foldl
-                            (λt, v. Type{forall = ForallType{parameter = v, body = t}})
-                            body
-                            (lists.reverse vs))
-                        (parsers.lazy (λ_. `type`))))),
+                        (λbody. foldl (λt, v. Type{forall = ForallType{parameter = v, body = t}}) body (reverse vs))
+                        (lazy (λ_. `type`))))),
           parsers.bind
             (typeKeyword "list")
             (λ_. parsers.map
                 (λt. Type{list = t})
-                (parsers.alt
+                (alt
                   (parsers.bind
                     (typeKeyword "<")
-                    (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. parsers.pure t))))
+                    (λ_. parsers.bind (lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. pure t))))
                   arg)),
           parsers.bind
             (typeKeyword "map")
-            (λ_. parsers.alt
+            (λ_. alt
                 (parsers.bind
                   (typeKeyword "<")
                   (λ_. parsers.bind
-                      (parsers.lazy (λ_. `type`))
+                      (lazy (λ_. `type`))
                       (λa. parsers.bind
                           (typeKeyword ",")
                           (λ_. parsers.bind
-                              (parsers.lazy (λ_. `type`))
-                              (λb. parsers.bind (typeKeyword ">") (λ_. parsers.pure Type{map = MapType{keys = a, values = b}}))))))
+                              (lazy (λ_. `type`))
+                              (λb. parsers.bind (typeKeyword ">") (λ_. pure Type{map = MapType{keys = a, values = b}}))))))
                 (parsers.bind arg (λa. parsers.map (λb. Type{map = MapType{keys = a, values = b}}) arg))),
           parsers.bind
             (typeKeyword "optional")
             (λ_. parsers.map
                 (λt. Type{optional = t})
-                (parsers.alt
+                (alt
                   (parsers.bind
                     (typeKeyword "<")
-                    (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. parsers.pure t))))
+                    (λ_. parsers.bind (lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. pure t))))
                   arg)),
           parsers.bind
             (typeKeyword "record")
@@ -2430,47 +2488,39 @@ term typeAtomWith = λarg. parsers.map
                 (λflds. Type{record = flds})
                 (parsers.bind
                   ((λkw. parsers.bind
-                      (parsers.string kw)
-                      (λ_. parsers.bind
-                          (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                          (λ_. parsers.pure kw)))
+                      (`string` kw)
+                      (λ_. parsers.bind (parsers.map (λ_. unit) (many (satisfy (λc. isSpace c)))) (λ_. pure kw)))
                     "{")
                   (λ_. parsers.bind
                       (sepEndBy
                         (parsers.bind
                           (parsers.map
                             (λlns. ifElse (lists.isEmpty lns) none (given (strings.join "\n" lns)))
-                            (parsers.many
+                            (many
                               (parsers.bind
-                                (parsers.char 35:int32)
+                                (char 35:int32)
                                 (λ_. parsers.bind
-                                    (parsers.char 35:int32)
+                                    (char 35:int32)
                                     (λ_. parsers.bind
-                                        (parsers.optional (parsers.char 32:int32))
+                                        (parsers.optional (char 32:int32))
                                         (λ_. parsers.bind
-                                            (parsers.map
-                                              (λcs. strings.fromList cs)
-                                              (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))
-                                            (λs. parsers.bind
-                                                (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                                (λ_. parsers.pure s))))))))
+                                            (parsers.map (λcs. strings.fromList cs) (many (satisfy (λc. not (equal c 10:int32)))))
+                                            (λs. parsers.bind (parsers.map (λ_. unit) (many (satisfy (λc. isSpace c)))) (λ_. pure s))))))))
                           (λmdesc. parsers.bind
                               (parsers.map
                                 (λs. wrap(Name){s})
-                                (parsers.alt
+                                (alt
                                   (lexeme
                                     (parsers.map
                                       (λsegs. strings.join "." segs)
-                                      (parsers.sepBy1
-                                        (parsers.map (λcs. strings.fromList cs) (parsers.some (parsers.satisfy bareNameSegmentChar)))
-                                        (parsers.char 46:int32))))
+                                      (sepBy1 (parsers.map (λcs. strings.fromList cs) (some (satisfy bareNameSegmentChar))) (char 46:int32))))
                                   backtickedName))
                               (λfname. parsers.bind
                                   ((λkw. parsers.bind
-                                      (parsers.string kw)
+                                      (`string` kw)
                                       (λ_. parsers.bind
-                                          (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                          (λ_. parsers.pure kw)))
+                                          (parsers.map (λ_. unit) (many (satisfy (λc. isSpace c))))
+                                          (λ_. pure kw)))
                                     ":")
                                   (λ_. parsers.map
                                       (λt. FieldType{
@@ -2486,29 +2536,25 @@ term typeAtomWith = λarg. parsers.map
                                                             [(Term{variable = Name{"description"}}, Term{literal = Literal{string = d}})]}}}))
                                               mdesc
                                               t})
-                                      (parsers.lazy (λ_. `type`))))))
+                                      (lazy (λ_. `type`))))))
                         ((λkw. parsers.bind
-                            (parsers.string kw)
-                            (λ_. parsers.bind
-                                (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                (λ_. parsers.pure kw)))
+                            (`string` kw)
+                            (λ_. parsers.bind (parsers.map (λ_. unit) (many (satisfy (λc. isSpace c)))) (λ_. pure kw)))
                           ","))
                       (λflds. parsers.bind
                           ((λkw. parsers.bind
-                              (parsers.string kw)
-                              (λ_. parsers.bind
-                                  (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                  (λ_. parsers.pure kw)))
+                              (`string` kw)
+                              (λ_. parsers.bind (parsers.map (λ_. unit) (many (satisfy (λc. isSpace c)))) (λ_. pure kw)))
                             "}")
-                          (λ_. parsers.pure flds))))),
+                          (λ_. pure flds))))),
           parsers.bind
             (typeKeyword "set")
             (λ_. parsers.map
                 (λt. Type{set = t})
-                (parsers.alt
+                (alt
                   (parsers.bind
                     (typeKeyword "<")
-                    (λ_. parsers.bind (parsers.lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. parsers.pure t))))
+                    (λ_. parsers.bind (lazy (λ_. `type`)) (λt. parsers.bind (typeKeyword ">") (λ_. pure t))))
                   arg)),
           parsers.bind
             (typeKeyword "union")
@@ -2516,47 +2562,39 @@ term typeAtomWith = λarg. parsers.map
                 (λflds. Type{union = flds})
                 (parsers.bind
                   ((λkw. parsers.bind
-                      (parsers.string kw)
-                      (λ_. parsers.bind
-                          (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                          (λ_. parsers.pure kw)))
+                      (`string` kw)
+                      (λ_. parsers.bind (parsers.map (λ_. unit) (many (satisfy (λc. isSpace c)))) (λ_. pure kw)))
                     "{")
                   (λ_. parsers.bind
                       (sepEndBy
                         (parsers.bind
                           (parsers.map
                             (λlns. ifElse (lists.isEmpty lns) none (given (strings.join "\n" lns)))
-                            (parsers.many
+                            (many
                               (parsers.bind
-                                (parsers.char 35:int32)
+                                (char 35:int32)
                                 (λ_. parsers.bind
-                                    (parsers.char 35:int32)
+                                    (char 35:int32)
                                     (λ_. parsers.bind
-                                        (parsers.optional (parsers.char 32:int32))
+                                        (parsers.optional (char 32:int32))
                                         (λ_. parsers.bind
-                                            (parsers.map
-                                              (λcs. strings.fromList cs)
-                                              (parsers.many (parsers.satisfy (λc. not (equal c 10:int32)))))
-                                            (λs. parsers.bind
-                                                (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                                (λ_. parsers.pure s))))))))
+                                            (parsers.map (λcs. strings.fromList cs) (many (satisfy (λc. not (equal c 10:int32)))))
+                                            (λs. parsers.bind (parsers.map (λ_. unit) (many (satisfy (λc. isSpace c)))) (λ_. pure s))))))))
                           (λmdesc. parsers.bind
                               (parsers.map
                                 (λs. wrap(Name){s})
-                                (parsers.alt
+                                (alt
                                   (lexeme
                                     (parsers.map
                                       (λsegs. strings.join "." segs)
-                                      (parsers.sepBy1
-                                        (parsers.map (λcs. strings.fromList cs) (parsers.some (parsers.satisfy bareNameSegmentChar)))
-                                        (parsers.char 46:int32))))
+                                      (sepBy1 (parsers.map (λcs. strings.fromList cs) (some (satisfy bareNameSegmentChar))) (char 46:int32))))
                                   backtickedName))
                               (λfname. parsers.bind
                                   ((λkw. parsers.bind
-                                      (parsers.string kw)
+                                      (`string` kw)
                                       (λ_. parsers.bind
-                                          (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                          (λ_. parsers.pure kw)))
+                                          (parsers.map (λ_. unit) (many (satisfy (λc. isSpace c))))
+                                          (λ_. pure kw)))
                                     ":")
                                   (λ_. parsers.map
                                       (λt. FieldType{
@@ -2572,35 +2610,32 @@ term typeAtomWith = λarg. parsers.map
                                                             [(Term{variable = Name{"description"}}, Term{literal = Literal{string = d}})]}}}))
                                               mdesc
                                               t})
-                                      (parsers.lazy (λ_. `type`))))))
+                                      (lazy (λ_. `type`))))))
                         ((λkw. parsers.bind
-                            (parsers.string kw)
-                            (λ_. parsers.bind
-                                (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                (λ_. parsers.pure kw)))
+                            (`string` kw)
+                            (λ_. parsers.bind (parsers.map (λ_. unit) (many (satisfy (λc. isSpace c)))) (λ_. pure kw)))
                           ","))
                       (λflds. parsers.bind
                           ((λkw. parsers.bind
-                              (parsers.string kw)
-                              (λ_. parsers.bind
-                                  (parsers.map (λ_. unit) (parsers.many (parsers.satisfy (λc. isSpace c))))
-                                  (λ_. parsers.pure kw)))
+                              (`string` kw)
+                              (λ_. parsers.bind (parsers.map (λ_. unit) (many (satisfy (λc. isSpace c)))) (λ_. pure kw)))
                             "}")
-                          (λ_. parsers.pure flds))))),
-          parsers.bind (typeKeyword "unit") (λ_. parsers.pure Type{`unit`}),
-          parsers.bind (typeKeyword "void") (λ_. parsers.pure Type{`void`}),
+                          (λ_. pure flds))))),
+          parsers.bind (typeKeyword "unit") (λ_. pure Type{`unit`}),
+          parsers.bind (typeKeyword "void") (λ_. pure Type{`void`}),
           parsers.bind (typeKeyword "wrap") (λ_. parsers.map (λt. Type{wrap = t}) arg),
           parsers.bind
             (typeKeyword "(")
             (λ_. parsers.bind
-                (parsers.lazy (λ_. `type`))
-                (λt1. parsers.alt
+                (lazy (λ_. `type`))
+                (λt1. alt
                     (parsers.bind
                       (typeKeyword ",")
                       (λ_. parsers.bind
-                          (parsers.lazy (λ_. `type`))
-                          (λt2. parsers.bind (typeKeyword ")") (λ_. parsers.pure Type{pair = PairType{first = t1, second = t2}}))))
-                    (parsers.bind (typeKeyword ")") (λ_. parsers.pure t1)))),
+                          (lazy (λ_. `type`))
+                          (λt2. parsers.bind (typeKeyword ")") (λ_. pure Type{pair = PairType{first = t1, second = t2}}))))
+                    (parsers.bind (typeKeyword ")") (λ_. pure t1)))),
+          parsers.map (λn. Type{variable = n}) (unquote name),
           parsers.map (λn. Type{variable = n}) name]))
 
 ## Parse a function type: application-level type, optionally followed by '→' and a recursive right side
@@ -2713,6 +2748,48 @@ term unaryNotLevel =
                   t0
                   rest)
               (parsers.many postfixTerm))))
+
+## Parse an unquote '$x' / '$(e)', yielding a marker name carrying the meta term's offset and source text (#847)
+term unquote = λnameP. parsers.bind
+    (char 36:int32)
+    (λ_. Parser{λinput.
+        let start := ParseInput/offset input
+        in case ParseResult (Parser/
+          (alt
+            (parsers.bind
+              (termKeyword "(")
+              (λ_. parsers.bind
+                  (lazy (λ_. `term`))
+                  (λ_. parsers.bind (termKeyword ")") (λ_. pure unit))))
+            (parsers.map (λ_. unit) nameP))
+          input) {
+          success s = let rest := ParseSuccess/remainder s in
+            let end := max start (ParseInput/tokenEnd rest) in
+            let src := strings.fromList
+                (take (sub end start) (ParseInput/codepoints input)) in
+            ParseResult{
+              success = ParseSuccess{
+                value = Name{strings.concat
+                  ["$", printInt32 start, ":", src]},
+                remainder = rest}},
+          failure e = ParseResult{failure = e}}})
+
+## Return the unquote marker held by an encoded Name, if any (#847)
+term unquoteMarkerOf = λt. case Term t {
+    wrap w = ifElse
+        (equal (WrappedTerm/typeName w) Name{"hydra.core.model.Name"})
+        (case Term (WrappedTerm/body w) {
+          literal lit = case Literal lit {
+              string s = ifElse
+                  (equal
+                    (head (strings.toList s))
+                    (given 36:int32))
+                  (given s)
+                  none,
+              _ = none},
+          _ = none})
+        none,
+    _ = none}
 
 ## Parse one or more decimal digits
 term unsignedDigits =

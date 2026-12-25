@@ -665,6 +665,14 @@
 #                               ^ source.hydra
 #                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                            ^^ source.hydra
+>      nonTotalRecursion = nonTotalRecursionError,
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra keyword.operator.equals.hydra
+#                         ^ source.hydra
+#                          ^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                ^^ source.hydra
 >      redundantWrapUnwrap = redundantWrapUnwrapError,
 #^^^^^^ source.hydra
 #      ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
@@ -1369,6 +1377,89 @@
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra variable.other.hydra
 #                                                            ^^^ source.hydra
+>
+>## Print a non-total recursion error as a string
+#^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+>term nonTotalRecursionError = λe. strings.concat
+#^^^^ source.hydra keyword.other.definition.hydra
+#    ^ source.hydra
+#     ^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#                           ^ source.hydra
+#                            ^ source.hydra keyword.operator.equals.hydra
+#                             ^ source.hydra
+#                              ^ source.hydra storage.type.function.lambda.hydra
+#                               ^ source.hydra variable.parameter.hydra
+#                                ^ source.hydra punctuation.separator.binder.hydra
+#                                 ^ source.hydra
+#                                  ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>    [
+#^^^^^^ source.hydra
+>      "recursive definition ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                             ^^ source.hydra
+>      Name/ (NonTotalRecursionError/member e),
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                   ^ source.hydra punctuation.definition.projection.hydra
+#                                    ^^^^^^ source.hydra variable.other.member.hydra
+#                                          ^ source.hydra
+#                                           ^ source.hydra variable.other.hydra
+#                                            ^^^ source.hydra
+>      " (in ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^ source.hydra string.quoted.double.hydra
+#            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#             ^^ source.hydra
+>      Name/ (NonTotalRecursionError/definition e),
+#^^^^^^ source.hydra
+#      ^^^^ source.hydra entity.name.type.nominal.hydra
+#          ^ source.hydra punctuation.definition.projection.hydra
+#           ^^ source.hydra
+#             ^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                   ^ source.hydra punctuation.definition.projection.hydra
+#                                    ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                              ^ source.hydra
+#                                               ^ source.hydra variable.other.hydra
+#                                                ^^^ source.hydra
+>      ") is neither structural nor bounded by a decreasing fuel parameter; recursive group: ",
+#^^^^^^ source.hydra
+#      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                                                            ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                                                             ^^ source.hydra
+>      strings.join ", " (lists.map (λn. Name/ n) (NonTotalRecursionError/group e))]
+#^^^^^^ source.hydra
+#      ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                  ^ source.hydra
+#                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                    ^^ source.hydra string.quoted.double.hydra
+#                      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                       ^^ source.hydra
+#                         ^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                  ^^ source.hydra
+#                                    ^ source.hydra storage.type.function.lambda.hydra
+#                                     ^ source.hydra variable.parameter.hydra
+#                                      ^ source.hydra punctuation.separator.binder.hydra
+#                                       ^ source.hydra
+#                                        ^^^^ source.hydra entity.name.type.nominal.hydra
+#                                            ^ source.hydra punctuation.definition.projection.hydra
+#                                             ^ source.hydra
+#                                              ^ source.hydra variable.other.hydra
+#                                               ^^^ source.hydra
+#                                                  ^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                        ^ source.hydra punctuation.definition.projection.hydra
+#                                                                         ^^^^^ source.hydra variable.other.member.hydra
+#                                                                              ^ source.hydra
+#                                                                               ^ source.hydra variable.other.hydra
+#                                                                                ^^^^ source.hydra
 >
 >## Print a redundant wrap/unwrap error as a string
 #^^ source.hydra comment.block.documentation.hydra

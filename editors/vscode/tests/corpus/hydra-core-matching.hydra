@@ -1,0 +1,115 @@
+# hydra-syntax: 2
+# Authored in .hydra; do not reprint from the DSL (#867). The Haskell DSL twin (Terms/Matching.hs) is a
+# registration stub only, so print-hydra-sources would replace these definitions with an empty module.
+## Matching of query fragments against graph elements, for query answering (not case or pattern matching on terms)
+module hydra.core.matching
+
+import hydra.core.graph
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals as optionals
+import hydra.core.lib.pairs as pairs
+import hydra.core.lib.sets as sets
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.query as query
+import hydra.core.strip
+import hydra.core.substitution
+import hydra.core.typing
+import hydra.core.unification
+
+## Find all substitutions for the nulls of a fragment such that every instantiated binding unifies with a binding of
+## the graph. A binding whose name is a null may match any element of the graph, and the null is bound to that
+## element's name; a binding whose name is not a null constrains the element of that name. Record terms are first
+## completed against the graph's schema, so that each omitted field holds a fresh null. Each answer binds every null.
+term answer = λgraph, fragment.
+  let completed := completeFragment graph fragment in
+  let nulls := query.Fragment/nulls completed in
+  let elements := maps.toList (Graph/boundTerms graph) in
+  let extend := λsubsts, b. lists.concat
+        (lists.map (λs. matchBinding nulls elements s b) substs) in
+  lists.foldl extend [TermSubst{map{}}] (query.Fragment/bindings completed)
+
+## Complete each record-valued binding of a fragment against the graph's schema: every field of the record type which
+## the binding omits is added, holding a fresh null named after the binding and the field (e.g. "a.t"), and that null
+## is added to the fragment's nulls. Fields are put in the order of the record type. Bindings whose term is not a
+## record, or whose record type is not in the schema, are unchanged.
+term completeFragment = λgraph, fragment.
+  let completeBinding := λb.
+      let bname := Binding/name b in
+      let unchanged := (b, []) in
+      case Term (deannotateTerm (Binding/term b)) {
+        record r = let tname := Record/typeName r in
+          let present := Record/fields r in
+          optionals.match
+            (maps.lookup
+              tname
+              (Graph/schemaTypes graph))
+            unchanged
+            (λts. case Type (deannotateType (TypeScheme/body ts)) {
+                record fts = let fieldFor := λft.
+                      let fname := FieldType/name ft
+                      in optionals.match
+                        (lists.find
+                          (λf. equal
+                              (Name/ (Field/name f))
+                              (Name/ fname))
+                          present)
+                        (let fresh := Name{strings.concat
+                          [Name/ bname, ".", Name/ fname]}
+                        in (Field{name = fname, term = Term{variable = fresh}}, [fresh]))
+                        (λf. (f, [])) in
+                  let filled := lists.map fieldFor fts in
+                  (
+                    Binding{
+                      name = bname,
+                      term = Term{record = Record{typeName = tname, fields = lists.map pairs.first filled}},
+                      typeScheme = Binding/typeScheme b},
+                    lists.concat (lists.map pairs.second filled)),
+                _ = unchanged}),
+        _ = unchanged} in
+  let results := lists.map completeBinding (query.Fragment/bindings fragment) in
+  query.Fragment{
+    bindings = lists.map pairs.first results,
+    nulls = sets.union
+        (query.Fragment/nulls fragment)
+        (sets.fromList
+          (lists.concat (lists.map pairs.second results)))}
+
+## Extend one partial answer by matching one fragment binding against the candidate elements of the graph, returning
+## every extension under which the binding's term unifies with the element's term.
+term matchBinding = λnulls, elements, s, b.
+  let bname := Binding/name b in
+    let bterm := substituteInTerm s (Binding/term b) in
+      # The element name the binding is constrained to, if any: a non-null name, or a null already bound to an element
+      let fixedName := ifElse
+          (sets.member bname nulls)
+          (optionals.bind
+            (maps.lookup bname (TermSubst/ s))
+            (λt. case Term (deannotateTerm t) {variable n = given n, _ = none}))
+          (given bname) in
+      let candidates := optionals.match
+          fixedName
+          elements
+          (λn. lists.filter
+              (λe. equal (Name/ (pairs.first e)) (Name/ n))
+              elements) in
+      let tryElement := λe.
+          let ename := pairs.first e in
+          let nameConstraints := ifElse
+              (sets.member bname nulls)
+              [TermConstraint{left = Term{variable = bname}, right = Term{variable = ename}, comment = "element name"}]
+              [] in
+          eithers.either
+            (λerr. [])
+            (λs2. [s2])
+            (unifyTermConstraints
+              nulls
+              s
+              (lists.concat2
+                nameConstraints
+                [TermConstraint{left = bterm, right = pairs.second e, comment = "element term"}])) in
+      lists.concat (lists.map tryElement candidates)

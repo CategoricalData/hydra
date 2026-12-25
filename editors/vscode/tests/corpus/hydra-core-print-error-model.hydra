@@ -92,6 +92,7 @@ term invalidTermError = λe. strings.concat2
       missingRecordFields = missingRecordFieldsError,
       nestedTermAnnotation = nestedTermAnnotationError,
       nominalTypeKindMismatch = nominalTypeKindMismatchError,
+      nonTotalRecursion = nonTotalRecursionError,
       redundantWrapUnwrap = redundantWrapUnwrapError,
       selfApplication = selfApplicationError,
       termVariableShadowing = termVariableShadowingError,
@@ -189,6 +190,16 @@ term nonComparableSetElementTypeError = λe. strings.concat
     [
       "set element type is not comparable (it contains a function or effect type): ",
       `type` (NonComparableSetElementTypeError/elementType e)]
+
+## Print a non-total recursion error as a string
+term nonTotalRecursionError = λe. strings.concat
+    [
+      "recursive definition ",
+      Name/ (NonTotalRecursionError/member e),
+      " (in ",
+      Name/ (NonTotalRecursionError/definition e),
+      ") is neither structural nor bounded by a decreasing fuel parameter; recursive group: ",
+      strings.join ", " (lists.map (λn. Name/ n) (NonTotalRecursionError/group e))]
 
 ## Print a redundant wrap/unwrap error as a string
 term redundantWrapUnwrapError = λe. strings.concat

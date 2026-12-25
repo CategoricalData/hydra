@@ -494,6 +494,7 @@ term isReservedWord = λs. sets.member
         "partial",
         "primitive",
         "project",
+        "quote",
         "record",
         "right",
         "set",
@@ -717,6 +718,61 @@ term mapTermExpr = λbudget, aliases, headed, m. ifElse
 
 ## Whether schema-free term printing leaves out record fields whose value is a bare none (#877)
 term omitNoneFieldsWhenSchemaFree = false
+
+## Print a saturated call of a sugared primitive (math.add/sub/mul/divide, the comparisons, logic.and/or/not) in operator form (#711), or none for anything else; levels, tightest to loosest: ! 7, * / 6, + - 5, comparisons 4, && 3, || 2 (|> is not printed: it parses to a plain application)
+term operatorExpr = λbudget, aliases, ctx, minOp, terms.
+  optionals.bind
+    (lists.head terms)
+    (λh. case Term h {
+        variable n = optionals.match
+            (maps.lookup (Name/ n) operatorTable)
+            (ifElse
+              (and (equal (Name/ n) "hydra.core.lib.logic.not") (equal (lists.length terms) 2:int32))
+              (optionals.bind
+                (lists.head (lists.drop 1:int32 terms))
+                (λx. given (let e := prefix "!" (termExprAtPrecBudget budget aliases 3:int32 x) in
+                    ifElse (ordering.lt 2:int32 ctx) (parens e) e)))
+              none)
+            (λinfo. let opSym := first info in
+              let level := first (second info) in
+              let assoc := second (second info) in
+              ifElse
+                (equal (lists.length terms) 3:int32)
+                (optionals.bind
+                  (lists.head (lists.drop 1:int32 terms))
+                  (λa. optionals.bind
+                      (lists.head (lists.drop 2:int32 terms))
+                      (λb. let leftMin := ifElse (equal assoc 0:int32) level (add level 1:int32) in
+                        let rightMin := ifElse (equal assoc 1:int32) level (add level 1:int32) in
+                        let e := ifx
+                            Op{
+                              symbol = sym opSym,
+                              padding = Padding{left = Ws{space}, right = Ws{space}},
+                              precedence = Precedence{level},
+                              associativity = Associativity{`none`}}
+                            (termExprAtPrecBudget budget aliases (add 2:int32 (mul 10:int32 leftMin)) a)
+                            (termExprAtPrecBudget budget aliases (add 2:int32 (mul 10:int32 rightMin)) b) in
+                        given (ifElse
+                          (or (ordering.lt 2:int32 ctx) (ordering.lt level minOp))
+                          (parens e)
+                          e))))
+                none),
+        _ = none})
+
+## The sugared binary primitives: name to (symbol, (level, associativity)), with associativity 0 = left, 1 = right, 2 = none
+term operatorTable = maps.fromList
+  [
+    ("hydra.core.lib.equality.equal", ("==", (4:int32, 2:int32))),
+    ("hydra.core.lib.logic.and", ("&&", (3:int32, 1:int32))),
+    ("hydra.core.lib.logic.or", ("||", (2:int32, 1:int32))),
+    ("hydra.core.lib.math.add", ("+", (5:int32, 0:int32))),
+    ("hydra.core.lib.math.divide", ("/", (6:int32, 0:int32))),
+    ("hydra.core.lib.math.mul", ("*", (6:int32, 0:int32))),
+    ("hydra.core.lib.math.sub", ("-", (5:int32, 0:int32))),
+    ("hydra.core.lib.ordering.gt", (">", (4:int32, 2:int32))),
+    ("hydra.core.lib.ordering.gte", (">=", (4:int32, 2:int32))),
+    ("hydra.core.lib.ordering.lt", ("<", (4:int32, 2:int32))),
+    ("hydra.core.lib.ordering.lte", ("<=", (4:int32, 2:int32)))]
 
 ## Print an optional value using a given function to print the element
 term optional = λf, mx. optionals.match mx "none" (λx. strings.concat2 "given(" (strings.concat2 (f x) ")"))
@@ -1061,8 +1117,10 @@ term termExprAliased = λaliases, t. termExprAtPrecBudget maxLineWidth aliases 0
 ## Print a term as a line-layout expression at a given minimum context precedence, with a full line-width budget
 term termExprAtPrec = λaliases, ctx, t. termExprAtPrecBudget maxLineWidth aliases ctx t
 
-## Print a term as a line-layout expression at a given minimum context precedence and available-width budget, adding minimal parentheses
-term termExprAtPrecBudget = λbudget, aliases, ctx, t.
+## Print a term as a line-layout expression at a given context and available-width budget, adding minimal parentheses; the context is base + 10 * minOp, where minOp is the tightest operator level that must be parenthesized (0 = none, see operatorExpr)
+term termExprAtPrecBudget = λbudget, aliases, ctxEnc, t.
+  let ctx := optionals.withDefault 0:int32 (mod ctxEnc 10:int32) in
+  let minOp := optionals.withDefault 0:int32 (div ctxEnc 10:int32) in
   let gatherTerms := λprev, app.
       let lhs := Application/function app in
       let rhs := Application/argument app in
@@ -1138,7 +1196,7 @@ term termExprAtPrecBudget = λbudget, aliases, ctx, t.
           let bodyExpr := termExprAtPrecBudget
               budget
               aliases
-              ctx
+              ctxEnc
               remainingBody in
           ifx
             Op{
@@ -1151,7 +1209,9 @@ term termExprAtPrecBudget = λbudget, aliases, ctx, t.
             (cst commentLinesStr)
             bodyExpr),
     application app = let terms := gatherTerms [] app in
-      let printArg := λe. termExprAtPrecBudget
+      optionals.match
+        (operatorExpr budget aliases ctx minOp terms)
+        (let printArg := λe. termExprAtPrecBudget
             budget
             aliases
             3:int32
@@ -1223,7 +1283,8 @@ term termExprAtPrecBudget = λbudget, aliases, ctx, t.
                 precedence = Precedence{0:int32},
                 associativity = Associativity{`none`}}
               headExpr
-              (newlineSep argExprs)))),
+              (newlineSep argExprs)))))
+        (λe. e),
     cases cs = caseStatementExprAliased budget aliases cs,
     either e = eithers.either
         (λl. keywordApplication "left" l)

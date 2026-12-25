@@ -189,6 +189,9 @@ type InvalidTermError = union{
   ## A nominal type reference resolving to a type of the wrong kind (e.g. a record term naming a union type)
   nominalTypeKindMismatch: NominalTypeKindMismatchError,
 
+  ## A recursive group of term definitions that is neither structurally recursive nor bounded by a decreasing fuel parameter
+  nonTotalRecursion: NonTotalRecursionError,
+
   ## A no-op unwrap-of-wrap round-trip (optional)
   redundantWrapUnwrap: RedundantWrapUnwrapError,
 
@@ -374,6 +377,18 @@ type NonComparableSetElementTypeError = record{
 
   ## The non-comparable element type
   elementType: Type}
+
+## A recursive group of term definitions (a strongly connected component of the reference graph, including let-bound recursion) in which some member has no argument position at which every recursive call is either on a strict subterm or on a guarded fuel decrement
+type NonTotalRecursionError = record{
+
+  ## The name of the enclosing term definition
+  definition: Name,
+
+  ## The member of the recursive group that has no decreasing argument position
+  member: Name,
+
+  ## The names of all members of the recursive group
+  group: list Name}
 
 ## An unwrap elimination applied to a wrap term of the same type, forming a no-op round-trip (optional)
 type RedundantWrapUnwrapError = record{

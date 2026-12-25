@@ -41,13 +41,16 @@ term allTests =
       missingImportAliasGroup,
       moduleAliasGroup,
       multiLineDocCommentGroup,
+      nameLiteralGroup,
       nominalSugarGroup,
+      operatorPrintGroup,
       operatorSugarGroup,
       optionalFieldOmissionGroup,
       parameterAnnotationGroup,
       parseModulesGroup,
       primitiveProvisionGroup,
       primitiveSignatureSyntaxGroup,
+      quotationGroup,
       sourceSpanGroup,
       sourcePositionGroup,
       syntaxRevisionGroup,
@@ -411,94 +414,122 @@ term annotationRoundtripGroup =
         tags = [],
         provisions = []}]}
 
-## 'reformatModule': '#' comments survive a comment-aware print/parse round trip (#842)
+## '#' comments are whitespace: discarded by the parser, never part of a definition, term or type (#888)
 term commentPreservationGroup =
   TestGroup{
-    name = "comment preservation",
+    name = "comment discarding",
     subgroups = [],
     cases = [
       TestCaseWithMetadata{
-        name = "a '#' comment before a term definition's body round-trips",
+        name = "a '#' comment before a term definition's body is discarded",
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λs. s)
-                  (reformatModule
+                  (λm. moduleDefinition m)
+                  (parseModule
                     "# hydra-syntax: 2\nmodule test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\""),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\""}},
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "# hydra-syntax: 2\nmodule test.comment.term\n\nterm greeting =\n  \"Hello\"")}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
-        name = "a '#' comment before a type definition's body round-trips",
+        name = "a '#' comment before a type definition's body is discarded",
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λs. s)
-                  (reformatModule
+                  (λm. moduleDefinition m)
+                  (parseModule
                     "# hydra-syntax: 2\nmodule test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32"}},
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "# hydra-syntax: 2\nmodule test.comment.type\n\ntype Age =\n  int32")}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
-        name = "a '#' comment before a let body round-trips",
+        name = "a '#' comment before a let body is discarded",
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λs. s)
-                  (reformatModule
+                  (λm. moduleDefinition m)
+                  (parseModule
                     "# hydra-syntax: 2\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x"}},
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "# hydra-syntax: 2\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    x")}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
-        name = "a '#' comment before a lambda body round-trips",
+        name = "a '#' comment before a lambda body is discarded",
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λs. s)
-                  (reformatModule
+                  (λm. moduleDefinition m)
+                  (parseModule
                     "# hydra-syntax: 2\nmodule test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x"}},
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "# hydra-syntax: 2\nmodule test.comment.lambda\n\nterm double = λx.\n  x")}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
-        name = "a '#' comment before a case alternative's body round-trips",
+        name = "a '#' comment before a case alternative's body is discarded",
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λs. s)
-                  (reformatModule
+                  (λm. moduleDefinition m)
+                  (parseModule
                     "# hydra-syntax: 2\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}"}},
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "# hydra-syntax: 2\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    \"yes\",\n  false = \"no\"}")}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
-        name = "a '##' doc comment and a leading '#' body comment coexist",
+        name = "a '#' comment between list elements is discarded",
         case = TestCase{
           universal = UniversalTestCase{
             actual = λ_. eithers.either
                   (λe. e)
-                  (λs. s)
-                  (reformatModule
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "# hydra-syntax: 2\nmodule test.comment.list\n\nterm xs = [1, # one\n  2]"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "# hydra-syntax: 2\nmodule test.comment.list\n\nterm xs = [1, 2]")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a '##' doc comment is kept while a '#' body comment is discarded",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
                     "# hydra-syntax: 2\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\""),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\""}},
-        tags = [],
-        provisions = []},
-      TestCaseWithMetadata{
-        name = "a definition with no '#' comment round-trips unchanged",
-        case = TestCase{
-          universal = UniversalTestCase{
-            actual = λ_. eithers.either
+            expected = λ_. eithers.either
                   (λe. e)
-                  (λs. s)
-                  (reformatModule
-                    "# hydra-syntax: 2\nmodule test.comment.none\n\nterm identity = λx. x"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.comment.none\n\nterm identity = λx. x"}},
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "# hydra-syntax: 2\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  \"Hello\"")}},
         tags = [],
         provisions = []}]}
 
@@ -3083,6 +3114,493 @@ term multiLineDocCommentGroup =
         tags = [],
         provisions = []}]}
 
+## Name literal sugar (#847): &name is a Name, resolved against the module scope; &"s" is verbatim
+term nameLiteralGroup =
+  TestGroup{
+    name = "name literals",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "qualified name literal",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "&hydra.core.model.Term"),
+            expected = λ_. model.term
+                  Term{
+                    wrap = WrappedTerm{
+                      typeName = Name{"hydra.core.model.Name"},
+                      body = Term{
+                        literal = Literal{
+                          string = "hydra.core.model.Term"}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "unqualified name literal outside a module is taken verbatim (nothing to resolve against)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "&cx"),
+            expected = λ_. model.term
+                  Term{
+                    wrap = WrappedTerm{
+                      typeName = Name{"hydra.core.model.Name"},
+                      body = Term{
+                        literal = Literal{
+                          string = "cx"}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "string-literal name literal is always verbatim",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "&\"weird name\""),
+            expected = λ_. model.term
+                  Term{
+                    wrap = WrappedTerm{
+                      typeName = Name{"hydra.core.model.Name"},
+                      body = Term{
+                        literal = Literal{
+                          string = "weird name"}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "backticked name literal admits any name",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "&`weird name`"),
+            expected = λ_. model.term
+                  Term{
+                    wrap = WrappedTerm{
+                      typeName = Name{"hydra.core.model.Name"},
+                      body = Term{
+                        literal = Literal{
+                          string = "weird name"}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "backticked name literal admits a reserved word",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "&`type`"),
+            expected = λ_. model.term
+                  Term{
+                    wrap = WrappedTerm{
+                      typeName = Name{"hydra.core.model.Name"},
+                      body = Term{
+                        literal = Literal{
+                          string = "type"}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "name literal as a function argument",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "f &x"),
+            expected = λ_. model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        variable = Name{"f"}},
+                      argument = Term{
+                        wrap = WrappedTerm{
+                          typeName = Name{"hydra.core.model.Name"},
+                          body = Term{
+                            literal = Literal{
+                              string = "x"}}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "name literal as a record field value",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm
+                    "hydra.core.model.Type{variable = &hydra.core.graph.Graph}"),
+            expected = λ_. model.term
+                  Term{
+                    record = Record{
+                      typeName = Name{"hydra.core.model.Type"},
+                      fields = [
+                        Field{
+                          name = Name{"variable"},
+                          term = Term{
+                            wrap = WrappedTerm{
+                              typeName = Name{"hydra.core.model.Name"},
+                              body = Term{literal = Literal{string = "hydra.core.graph.Graph"}}}}}]}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "name literal resolves to the module's own definition",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        mods))
+                  (parseModules
+                    []
+                    [("a.hydra", "module test.a\n\nterm base = 1:int32\nterm n = &base\n")]),
+            expected = λ_. strings.concat
+                  [
+                    ModuleName/
+                      (Module/name
+                        Module{
+                          name = ModuleName{"test.a"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"test.a.base"},
+                                body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}},
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"test.a.n"},
+                                body = Term{
+                                  wrap = WrappedTerm{
+                                    typeName = Name{"hydra.core.model.Name"},
+                                    body = Term{
+                                      literal = Literal{
+                                        string = "test.a.base"}}}}}}]}),
+                    "\n",
+                    strings.join
+                      "\n"
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                            term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                            primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                        (Module/definitions
+                          Module{
+                            name = ModuleName{"test.a"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"test.a.base"},
+                                  body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}},
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"test.a.n"},
+                                  body = Term{
+                                    wrap = WrappedTerm{
+                                      typeName = Name{"hydra.core.model.Name"},
+                                      body = Term{
+                                        literal = Literal{
+                                          string = "test.a.base"}}}}}}]}))]}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "name literal resolves through an import",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        mods))
+                  (parseModules
+                    []
+                    [
+                      ("a.hydra", "module test.a\n\nimport test.b\n\nterm n = &helper\n"),
+                      ("b.hydra", "module test.b\n\nterm helper = 1:int32\n")]),
+            expected = λ_. strings.concat
+                  [
+                    strings.concat
+                      [
+                        ModuleName/
+                          (Module/name
+                            Module{
+                              name = ModuleName{"test.a"},
+                              dependencies = [],
+                              definitions = [
+                                Definition{
+                                  term = TermDefinition{
+                                    name = Name{"test.a.n"},
+                                    body = Term{
+                                      wrap = WrappedTerm{
+                                        typeName = Name{"hydra.core.model.Name"},
+                                        body = Term{
+                                          literal = Literal{
+                                            string = "test.b.helper"}}}}}}]}),
+                        "\n",
+                        strings.join
+                          "\n"
+                          (lists.map
+                            (λd. case Definition d {
+                                type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                            (Module/definitions
+                              Module{
+                                name = ModuleName{"test.a"},
+                                dependencies = [],
+                                definitions = [
+                                  Definition{
+                                    term = TermDefinition{
+                                      name = Name{"test.a.n"},
+                                      body = Term{
+                                        wrap = WrappedTerm{
+                                          typeName = Name{"hydra.core.model.Name"},
+                                          body = Term{
+                                            literal = Literal{
+                                              string = "test.b.helper"}}}}}}]}))],
+                    "\n",
+                    strings.concat
+                      [
+                        ModuleName/
+                          (Module/name
+                            Module{
+                              name = ModuleName{"test.b"},
+                              dependencies = [],
+                              definitions = [
+                                Definition{
+                                  term = TermDefinition{
+                                    name = Name{"test.b.helper"},
+                                    body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}]}),
+                        "\n",
+                        strings.join
+                          "\n"
+                          (lists.map
+                            (λd. case Definition d {
+                                type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                            (Module/definitions
+                              Module{
+                                name = ModuleName{"test.b"},
+                                dependencies = [],
+                                definitions = [
+                                  Definition{
+                                    term = TermDefinition{
+                                      name = Name{"test.b.helper"},
+                                      body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}]}))]]}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "name literal is not captured by a local binder",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        mods))
+                  (parseModules
+                    []
+                    [("a.hydra", "module test.a\n\nterm base = 1:int32\nterm n = λbase. &base\n")]),
+            expected = λ_. strings.concat
+                  [
+                    ModuleName/
+                      (Module/name
+                        Module{
+                          name = ModuleName{"test.a"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"test.a.base"},
+                                body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}},
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"test.a.n"},
+                                body = Term{
+                                  lambda = Lambda{
+                                    parameter = Name{"base"},
+                                    body = Term{
+                                      wrap = WrappedTerm{
+                                        typeName = Name{"hydra.core.model.Name"},
+                                        body = Term{
+                                          literal = Literal{
+                                            string = "test.a.base"}}}}}}}}]}),
+                    "\n",
+                    strings.join
+                      "\n"
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                            term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                            primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                        (Module/definitions
+                          Module{
+                            name = ModuleName{"test.a"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"test.a.base"},
+                                  body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}},
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"test.a.n"},
+                                  body = Term{
+                                    lambda = Lambda{
+                                      parameter = Name{"base"},
+                                      body = Term{
+                                        wrap = WrappedTerm{
+                                          typeName = Name{"hydra.core.model.Name"},
+                                          body = Term{
+                                            literal = Literal{
+                                              string = "test.a.base"}}}}}}}}]}))]}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "string-literal name literal is verbatim inside a module",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        mods))
+                  (parseModules
+                    []
+                    [("a.hydra", "module test.a\n\nterm base = 1:int32\nterm n = &\"base\"\n")]),
+            expected = λ_. strings.concat
+                  [
+                    ModuleName/
+                      (Module/name
+                        Module{
+                          name = ModuleName{"test.a"},
+                          dependencies = [],
+                          definitions = [
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"test.a.base"},
+                                body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}},
+                            Definition{
+                              term = TermDefinition{
+                                name = Name{"test.a.n"},
+                                body = Term{
+                                  wrap = WrappedTerm{
+                                    typeName = Name{"hydra.core.model.Name"},
+                                    body = Term{literal = Literal{string = "base"}}}}}}]}),
+                    "\n",
+                    strings.join
+                      "\n"
+                      (lists.map
+                        (λd. case Definition d {
+                            type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                            term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                            primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                        (Module/definitions
+                          Module{
+                            name = ModuleName{"test.a"},
+                            dependencies = [],
+                            definitions = [
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"test.a.base"},
+                                  body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}},
+                              Definition{
+                                term = TermDefinition{
+                                  name = Name{"test.a.n"},
+                                  body = Term{
+                                    wrap = WrappedTerm{
+                                      typeName = Name{"hydra.core.model.Name"},
+                                      body = Term{literal = Literal{string = "base"}}}}}}]}))]}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "unresolvable name literal is an error",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λmods. strings.join
+                      "\n"
+                      (lists.map
+                        (λm. strings.concat
+                            [
+                              ModuleName/ (Module/name m),
+                              "\n",
+                              strings.join
+                                "\n"
+                                (lists.map
+                                  (λd. case Definition d {
+                                      type td = strings.concat [Name/ (TypeDefinition/name td), " = ", model.typeScheme (TypeDefinition/body td)],
+                                      term td = strings.concat [Name/ (TermDefinition/name td), " = ", model.term (TermDefinition/body td)],
+                                      primitive pd = Name/ (PrimitiveDefinition/name pd)})
+                                  (Module/definitions m))])
+                        mods))
+                  (parseModules
+                    []
+                    [("a.hydra", "module test.a\n\nterm n = &nope\n")]),
+            expected = λ_. "a.hydra: unresolved bare name reference: 'nope' is not a local binder, not one of the module's own definitions, and not declared by any module in scope"}},
+        tags = [],
+        provisions = []}]}
+
 ## Nominal construction/elimination sugar: print + round-trip (#809)
 term nominalSugarGroup =
   TestGroup{
@@ -3687,6 +4205,652 @@ term nominalSugarGroup =
                             variable = Name{"f"}},
                           argument = Term{
                             variable = Name{"y"}}}}}}}},
+        tags = [],
+        provisions = []}]}
+
+## Printing of operator sugar (#711): saturated calls of the sugared primitives print infix with minimal parentheses; everything else stays prefix
+term operatorPrintGroup =
+  TestGroup{
+    name = "operator printing",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "print: add prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a + b"),
+            expected = λ_. "a + b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: sub prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a - b"),
+            expected = λ_. "a - b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: mul prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a * b"),
+            expected = λ_. "a * b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: divide prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a / b"),
+            expected = λ_. "a / b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: equal prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a == b"),
+            expected = λ_. "a == b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: lt prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a < b"),
+            expected = λ_. "a < b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: lte prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a <= b"),
+            expected = λ_. "a <= b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: gt prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a > b"),
+            expected = λ_. "a > b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: gte prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a >= b"),
+            expected = λ_. "a >= b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: and prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a && b"),
+            expected = λ_. "a && b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: or prints infix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a || b"),
+            expected = λ_. "a || b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: not prints prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "!a"),
+            expected = λ_. "!a"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: sub of a negative literal",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a - -1:int32"),
+            expected = λ_. "a - -1:int32"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: sub from a negative literal",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "-1:int32 - a"),
+            expected = λ_. "-1:int32 - a"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: left-associative sub: no parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a - b - c"),
+            expected = λ_. "a - b - c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: right-nested sub keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a - (b - c)"),
+            expected = λ_. "a - (b - c)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: mul binds tighter than add",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a + b * c"),
+            expected = λ_. "a + b * c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: add under mul keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(a + b) * c"),
+            expected = λ_. "(a + b) * c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: comparison of arithmetic",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a + b < c * d"),
+            expected = λ_. "a + b < c * d"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: comparison operand of a comparison keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(a < b) == c"),
+            expected = λ_. "(a < b) == c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: not over a comparison keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "!(a < b)"),
+            expected = λ_. "!(a < b)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: not over an application keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "!(f x)"),
+            expected = λ_. "!(f x)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: and binds tighter than or (left)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a && b || c"),
+            expected = λ_. "a && b || c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: and binds tighter than or (right)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a || b && c"),
+            expected = λ_. "a || b && c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: or under and keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(a || b) && c"),
+            expected = λ_. "(a || b) && c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: and is right-associative: no parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a && b && c"),
+            expected = λ_. "a && b && c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: left-nested and keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(a && b) && c"),
+            expected = λ_. "(a && b) && c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: or is right-associative: no parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a || b || c"),
+            expected = λ_. "a || b || c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: left-nested or keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(a || b) || c"),
+            expected = λ_. "(a || b) || c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: applications as operands",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "f x + g y"),
+            expected = λ_. "f x + g y"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: operator as an argument keeps parens",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "f (a + b)"),
+            expected = λ_. "f (a + b)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: an operator applied to an extra argument stays prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(a + b) c"),
+            expected = λ_. "hydra.core.lib.math.add a b c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: operator in a list",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "[a + b, c]"),
+            expected = λ_. "[a + b, c]"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: partially applied add stays prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "hydra.core.lib.math.add a"),
+            expected = λ_. "hydra.core.lib.math.add a"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: over-applied add stays prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "hydra.core.lib.math.add a b c"),
+            expected = λ_. "hydra.core.lib.math.add a b c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: unapplied lt stays prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "hydra.core.lib.ordering.lt"),
+            expected = λ_. "hydra.core.lib.ordering.lt"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: over-applied not stays prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "hydra.core.lib.logic.not a b"),
+            expected = λ_. "hydra.core.lib.logic.not a b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print: partially applied and stays prefix",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "hydra.core.lib.logic.and a"),
+            expected = λ_. "hydra.core.lib.logic.and a"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: add",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a + b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a + b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: sub",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a - b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a - b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: mul",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a * b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a * b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: divide",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a / b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a / b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: equal",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a == b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a == b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: lt",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a < b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a < b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: lte",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a <= b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a <= b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: gt",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a > b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a > b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: gte",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a >= b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a >= b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: and",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a && b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a && b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: or",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "a || b"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a || b")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: not",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "!a"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "!a")}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "print-parse-print: a nested mixed expression",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. eithers.either
+                      (λe2. e2)
+                      (λt3. model.term t3)
+                      (parseTerm (model.term t2)))
+                  (parseTerm "!(a + b < c * d) && (e || f) && g - -1:int32 >= h / i"),
+            expected = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "!(a + b < c * d) && (e || f) && g - -1:int32 >= h / i")}},
         tags = [],
         provisions = []}]}
 
@@ -6613,6 +7777,470 @@ term primitiveSignatureSyntaxGroup =
                   (parseModule
                     "module test.alpha\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\nprimitive isAlpha : (char: int32) → boolean"),
             expected = λ_. "the character to test, as a Unicode code point"}},
+        tags = [],
+        provisions = []}]}
+
+## Quotation sugar (#847): 'quote term t' / 'quote type T' denote the Term/Type encoding, with '$x' / '$(e)' unquotes
+term quotationGroup =
+  TestGroup{
+    name = "quotation",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "quoted variable",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "quote term x"),
+            expected = λ_. model.term
+                  Term{
+                    inject = Injection{
+                      typeName = Name{"hydra.core.model.Term"},
+                      field = Field{
+                        name = Name{"variable"},
+                        term = Term{
+                          wrap = WrappedTerm{
+                            typeName = Name{"hydra.core.model.Name"},
+                            body = Term{
+                              literal = Literal{
+                                string = "x"}}}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "quoted names are verbatim",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm
+                    "quote term hydra.core.model.Term"),
+            expected = λ_. model.term
+                  Term{
+                    inject = Injection{
+                      typeName = Name{"hydra.core.model.Term"},
+                      field = Field{
+                        name = Name{"variable"},
+                        term = Term{
+                          wrap = WrappedTerm{
+                            typeName = Name{"hydra.core.model.Name"},
+                            body = Term{
+                              literal = Literal{
+                                string = "hydra.core.model.Term"}}}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "quoted application",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "quote term (f x)"),
+            expected = λ_. model.term
+                  Term{
+                    inject = Injection{
+                      typeName = Name{"hydra.core.model.Term"},
+                      field = Field{
+                        name = Name{"application"},
+                        term = Term{
+                          record = Record{
+                            typeName = Name{"hydra.core.model.Application"},
+                            fields = [
+                              Field{
+                                name = Name{"function"},
+                                term = Term{
+                                  inject = Injection{
+                                    typeName = Name{"hydra.core.model.Term"},
+                                    field = Field{
+                                      name = Name{"variable"},
+                                      term = Term{
+                                        wrap = WrappedTerm{
+                                          typeName = Name{"hydra.core.model.Name"},
+                                          body = Term{
+                                            literal = Literal{
+                                              string = "f"}}}}}}}},
+                              Field{
+                                name = Name{"argument"},
+                                term = Term{
+                                  inject = Injection{
+                                    typeName = Name{"hydra.core.model.Term"},
+                                    field = Field{
+                                      name = Name{"variable"},
+                                      term = Term{
+                                        wrap = WrappedTerm{
+                                          typeName = Name{"hydra.core.model.Name"},
+                                          body = Term{
+                                            literal = Literal{
+                                              string = "x"}}}}}}}}]}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a quote takes a postfix-level argument, like 'left'",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "quote term f x"),
+            expected = λ_. model.term
+                  Term{
+                    application = Application{
+                      function = Term{
+                        inject = Injection{
+                          typeName = Name{"hydra.core.model.Term"},
+                          field = Field{
+                            name = Name{"variable"},
+                            term = Term{
+                              wrap = WrappedTerm{
+                                typeName = Name{"hydra.core.model.Name"},
+                                body = Term{
+                                  literal = Literal{
+                                    string = "f"}}}}}}},
+                      argument = Term{
+                        variable = Name{"x"}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "unquoted name in term position",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "quote term (f $x)"),
+            expected = λ_. model.term
+                  Term{
+                    inject = Injection{
+                      typeName = Name{"hydra.core.model.Term"},
+                      field = Field{
+                        name = Name{"application"},
+                        term = Term{
+                          record = Record{
+                            typeName = Name{"hydra.core.model.Application"},
+                            fields = [
+                              Field{
+                                name = Name{"function"},
+                                term = Term{
+                                  inject = Injection{
+                                    typeName = Name{"hydra.core.model.Term"},
+                                    field = Field{
+                                      name = Name{"variable"},
+                                      term = Term{
+                                        wrap = WrappedTerm{
+                                          typeName = Name{"hydra.core.model.Name"},
+                                          body = Term{
+                                            literal = Literal{
+                                              string = "f"}}}}}}}},
+                              Field{name = Name{"argument"}, term = Term{variable = Name{"x"}}}]}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "unquoted parenthesized term in term position",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "quote term (f $(g y))"),
+            expected = λ_. model.term
+                  Term{
+                    inject = Injection{
+                      typeName = Name{"hydra.core.model.Term"},
+                      field = Field{
+                        name = Name{"application"},
+                        term = Term{
+                          record = Record{
+                            typeName = Name{"hydra.core.model.Application"},
+                            fields = [
+                              Field{
+                                name = Name{"function"},
+                                term = Term{
+                                  inject = Injection{
+                                    typeName = Name{"hydra.core.model.Term"},
+                                    field = Field{
+                                      name = Name{"variable"},
+                                      term = Term{
+                                        wrap = WrappedTerm{
+                                          typeName = Name{"hydra.core.model.Name"},
+                                          body = Term{
+                                            literal = Literal{
+                                              string = "f"}}}}}}}},
+                              Field{
+                                name = Name{"argument"},
+                                term = Term{
+                                  application = Application{
+                                    function = Term{variable = Name{"g"}},
+                                    argument = Term{variable = Name{"y"}}}}}]}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "unquotes in binder (Name) and body (Term) positions",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "quote term (λ$n.$b)"),
+            expected = λ_. model.term
+                  Term{
+                    inject = Injection{
+                      typeName = Name{"hydra.core.model.Term"},
+                      field = Field{
+                        name = Name{"lambda"},
+                        term = Term{
+                          record = Record{
+                            typeName = Name{"hydra.core.model.Lambda"},
+                            fields = [
+                              Field{name = Name{"parameter"}, term = Term{variable = Name{"n"}}},
+                              Field{name = Name{"domain"}, term = Term{optional = none}},
+                              Field{name = Name{"body"}, term = Term{variable = Name{"b"}}}]}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a lambda may follow 'quote term' without parentheses",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "quote term λ$n.f $b"),
+            expected = λ_. model.term
+                  Term{
+                    inject = Injection{
+                      typeName = Name{"hydra.core.model.Term"},
+                      field = Field{
+                        name = Name{"lambda"},
+                        term = Term{
+                          record = Record{
+                            typeName = Name{"hydra.core.model.Lambda"},
+                            fields = [
+                              Field{name = Name{"parameter"}, term = Term{variable = Name{"n"}}},
+                              Field{name = Name{"domain"}, term = Term{optional = none}},
+                              Field{
+                                name = Name{"body"},
+                                term = Term{
+                                  inject = Injection{
+                                    typeName = Name{"hydra.core.model.Term"},
+                                    field = Field{
+                                      name = Name{"application"},
+                                      term = Term{
+                                        record = Record{
+                                          typeName = Name{"hydra.core.model.Application"},
+                                          fields = [
+                                            Field{
+                                              name = Name{"function"},
+                                              term = Term{
+                                                inject = Injection{
+                                                  typeName = Name{"hydra.core.model.Term"},
+                                                  field = Field{
+                                                    name = Name{"variable"},
+                                                    term = Term{
+                                                      wrap = WrappedTerm{
+                                                        typeName = Name{"hydra.core.model.Name"},
+                                                        body = Term{
+                                                          literal = Literal{
+                                                            string = "f"}}}}}}}},
+                                            Field{name = Name{"argument"}, term = Term{variable = Name{"b"}}}]}}}}}}]}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "unquote in type position inside a term quote",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "quote term f⟨$t⟩"),
+            expected = λ_. model.term
+                  Term{
+                    inject = Injection{
+                      typeName = Name{"hydra.core.model.Term"},
+                      field = Field{
+                        name = Name{"typeApplication"},
+                        term = Term{
+                          record = Record{
+                            typeName = Name{"hydra.core.model.TypeApplicationTerm"},
+                            fields = [
+                              Field{
+                                name = Name{"body"},
+                                term = Term{
+                                  inject = Injection{
+                                    typeName = Name{"hydra.core.model.Term"},
+                                    field = Field{
+                                      name = Name{"variable"},
+                                      term = Term{
+                                        wrap = WrappedTerm{
+                                          typeName = Name{"hydra.core.model.Name"},
+                                          body = Term{
+                                            literal = Literal{
+                                              string = "f"}}}}}}}},
+                              Field{name = Name{"type"}, term = Term{variable = Name{"t"}}}]}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "quoted record, with no parentheses",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "quote term Person{name = $n}"),
+            expected = λ_. model.term
+                  Term{
+                    inject = Injection{
+                      typeName = Name{"hydra.core.model.Term"},
+                      field = Field{
+                        name = Name{"record"},
+                        term = Term{
+                          record = Record{
+                            typeName = Name{"hydra.core.model.Record"},
+                            fields = [
+                              Field{
+                                name = Name{"typeName"},
+                                term = Term{
+                                  wrap = WrappedTerm{
+                                    typeName = Name{"hydra.core.model.Name"},
+                                    body = Term{literal = Literal{string = "Person"}}}}},
+                              Field{
+                                name = Name{"fields"},
+                                term = Term{
+                                  list = [
+                                    Term{
+                                      record = Record{
+                                        typeName = Name{"hydra.core.model.Field"},
+                                        fields = [
+                                          Field{
+                                            name = Name{"name"},
+                                            term = Term{
+                                              wrap = WrappedTerm{
+                                                typeName = Name{"hydra.core.model.Name"},
+                                                body = Term{literal = Literal{string = "name"}}}}},
+                                          Field{name = Name{"term"}, term = Term{variable = Name{"n"}}}]}}]}}]}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "quote inside an unquote",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm
+                    "quote term (f $(quote term g))"),
+            expected = λ_. model.term
+                  Term{
+                    inject = Injection{
+                      typeName = Name{"hydra.core.model.Term"},
+                      field = Field{
+                        name = Name{"application"},
+                        term = Term{
+                          record = Record{
+                            typeName = Name{"hydra.core.model.Application"},
+                            fields = [
+                              Field{
+                                name = Name{"function"},
+                                term = Term{
+                                  inject = Injection{
+                                    typeName = Name{"hydra.core.model.Term"},
+                                    field = Field{
+                                      name = Name{"variable"},
+                                      term = Term{
+                                        wrap = WrappedTerm{
+                                          typeName = Name{"hydra.core.model.Name"},
+                                          body = Term{
+                                            literal = Literal{
+                                              string = "f"}}}}}}}},
+                              Field{
+                                name = Name{"argument"},
+                                term = Term{
+                                  inject = Injection{
+                                    typeName = Name{"hydra.core.model.Term"},
+                                    field = Field{
+                                      name = Name{"variable"},
+                                      term = Term{
+                                        wrap = WrappedTerm{
+                                          typeName = Name{"hydra.core.model.Name"},
+                                          body = Term{
+                                            literal = Literal{
+                                              string = "g"}}}}}}}}]}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "quoted type",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm
+                    "quote type hydra.core.model.Term"),
+            expected = λ_. model.term
+                  Term{
+                    inject = Injection{
+                      typeName = Name{"hydra.core.model.Type"},
+                      field = Field{
+                        name = Name{"variable"},
+                        term = Term{
+                          wrap = WrappedTerm{
+                            typeName = Name{"hydra.core.model.Name"},
+                            body = Term{
+                              literal = Literal{
+                                string = "hydra.core.model.Term"}}}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "unquote in a quoted type",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "quote type (list $t)"),
+            expected = λ_. model.term
+                  Term{
+                    inject = Injection{
+                      typeName = Name{"hydra.core.model.Type"},
+                      field = Field{
+                        name = Name{"list"},
+                        term = Term{
+                          variable = Name{"t"}}}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a name merely starting with 'quote' is a variable",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "quoted"),
+            expected = λ_. model.term
+                  Term{variable = Name{"quoted"}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "an unquote outside any quote is an error",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. model.term t)
+                  (parseTerm "f $(g x)"),
+            expected = λ_. "unquote outside a quote: $(g x)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a projection chain inside a quote is an error",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. optionals.withDefault "" (lists.last (strings.splitOn ": " e)))
+                  (λt. model.term t)
+                  (parseTerm "quote term T/f1/f2"),
+            expected = λ_. "a projection chain cannot be quoted (T/f1/f2), so write each step as its own projection"}},
         tags = [],
         provisions = []}]}
 
