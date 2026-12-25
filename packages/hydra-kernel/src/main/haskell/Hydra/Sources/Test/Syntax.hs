@@ -69,6 +69,7 @@ module_ = Module {
       Phantoms.toDefinition optionalFieldOmissionGroup,
       Phantoms.toDefinition parameterAnnotationGroup,
       Phantoms.toDefinition parseModulesGroup,
+      Phantoms.toDefinition precedenceGroup,
       Phantoms.toDefinition primitiveProvisionGroup,
       Phantoms.toDefinition primitiveSignatureSyntaxGroup,
       Phantoms.toDefinition quotationGroup,
@@ -93,8 +94,7 @@ allTests = define "allTests" $
                  mapSetLiteralGroup, missingImportAliasGroup, moduleAliasGroup, multiLineDocCommentGroup, nameLiteralGroup,
                  nominalSugarGroup,
                  operatorPrintGroup, operatorSugarGroup, optionalFieldOmissionGroup, parameterAnnotationGroup, parseModulesGroup,
-                 primitiveProvisionGroup, primitiveSignatureSyntaxGroup, quotationGroup, sourceSpanGroup, sourcePositionGroup,
-                 syntaxRevisionGroup, termDocCommentGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
+                 precedenceGroup, primitiveProvisionGroup, primitiveSignatureSyntaxGroup, quotationGroup, sourceSpanGroup, sourcePositionGroup,
 
 -- | Print a term signature, then parse the printed text back, and show the round-tripped
 -- signature. Compares against the original signature's own printed form, so the test both
@@ -253,6 +253,31 @@ primitiveProvisionQualificationTest = universalCase
     "## @requirement appliesThing: the thing is applied",
     "primitive apply (arg: int32) : int32"]))
   (Phantoms.string "test.prov.apply.appliesThing")
+
+precedenceGroup :: TypedTermDefinition TestGroup
+precedenceGroup = define "precedenceGroup" $
+  doc "Precedence and associativity corners of the textual syntax (syntax.md §3, #711). Expected strings are hand-computed from the spec (unverified until run)" $
+  Testing.testGroup (string "precedence corners") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    termPrintStringTest "precedence: prefix ! is looser than application: !f x is !(f x)"
+      "!f x" "!(f x)",
+    termPrintStringTest "precedence: prefix ! is tighter than *: !a * b is (not a) * b"
+      "!a * b" "!a * b",
+    termPrintStringTest "precedence: double negation prints with parentheses"
+      "!!a" "!(!a)",
+    termPrintStringTest "precedence: comparisons are left-associative on input: a < b == c is (a < b) == c"
+      "a < b == c" "(a < b) == c",
+    termPrintStringTest "precedence: a pipeline's right side may be an operator expression, printed prefix when over-applied"
+      "x |> f + g" "hydra.core.lib.math.add f g x",
+    termPrintStringTest "precedence: a lambda body extends over an operator expression"
+      "λx. x + 1:int32" "λx. x + 1:int32",
+    termPrintStringTest "precedence: a keyword constructor's argument is one postfix term: left f x is (left f) x"
+      "left f x" "(left f) x",
+    termPrintStringTest "precedence: a postfix annotation belongs to the keyword argument: left x@m is left (x@m)"
+      "left x@m" "left (x@m)",
+    termPrintStringTest "precedence: an annotated function applies to its argument without parentheses"
+      "(f@m) x" "f@m x",
+    termPrintStringTest "precedence: type applications chain left and bind tighter than application"
+      "(f x)⟨a⟩⟨b⟩ y" "(f x)⟨a⟩⟨b⟩ y"])
 
 primitiveProvisionGroup :: TypedTermDefinition TestGroup
 primitiveProvisionGroup = define "primitiveProvisionGroup" $
