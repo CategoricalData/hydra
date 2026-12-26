@@ -1,24 +1,16 @@
 # Creating a new Hydra implementation
 
-Hydra currently has six complete implementations:
-[Hydra-Haskell](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-haskell),
-[Hydra-Java](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-java),
-[Hydra-Python](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-python),
-[Hydra-Scala](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-scala),
-[Hydra-TypeScript](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-typescript), and
-[Hydra-Lisp](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-lisp).
+Hydra's complete implementations are listed in the README [Implementations](../../README.md#implementations) table.
 Hydra-Lisp has four dialects (Clojure, Scheme, Common Lisp, and Emacs Lisp) sharing a coder and serializer
 but with distinct bootstrapping heads.
-All six implement the entire [Hydra Kernel](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Kernel.hs),
-support the full [Hydra standard library](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Overlay/Haskell/Lib),
-and pass the [hydra-kernel test suite](https://github.com/CategoricalData/hydra/wiki/Testing).
-The six implementations are mutually self-hosting: each can load Hydra modules from a
-language-independent JSON representation and regenerate code for any of the target languages
-(see the [bootstrapping demo](https://github.com/CategoricalData/hydra/tree/main/demos/bootstrapping)).
-Hydra-Haskell serves as the source of truth for the kernel, but the generated code in all six
-languages is semantically equivalent.
+Each complete implementation implements the entire [Hydra Kernel](https://github.com/CategoricalData/hydra/blob/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Kernel.hs),
+supports the full [Hydra standard library](https://github.com/CategoricalData/hydra/tree/main/overlay/haskell/hydra-kernel/src/main/haskell/Hydra/Core/Overlay/Haskell/Lib),
+and passes the [hydra-kernel test suite](https://github.com/CategoricalData/hydra/wiki/Testing).
+They are generated from one kernel source (textual `.hydra` files), and several regenerate one another
+(see the [bootstrapping demo](https://github.com/CategoricalData/hydra/tree/main/demos/bootstrapping));
+the [bootstrap matrix](../bootstrap-matrix.md) records which host/target pairs are verified.
 
-A seventh implementation, [Hydra-Go](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-go),
+A further implementation, [Hydra-Go](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-go),
 is in early development. It can act as a generation target (`bin/sync-go.sh` produces
 Go source under `dist/go/`), but the Go coder still has emission bugs, the head's
 hand-written runtime is largely placeholder, and it does not yet pass the test suite.

@@ -2,7 +2,7 @@
 
 This guide explains Hydra's domain-specific language (DSL) utilities for constructing types and terms in Scala.
 
-**Note**: Hydra provides DSLs in all five implementation languages (Haskell, Java, Python, Scala, and Lisp).
+**Note**: Hydra provides hand-written authoring DSLs in Java, Python, Scala, and Haskell.
 This guide focuses on the Scala DSLs.
 For the comprehensive Haskell DSL guide (including kernel development context),
 see [DSL Guide (Haskell)](dsl-guide.md).

@@ -5,7 +5,7 @@ This guide explains Hydra's domain-specific languages (DSLs) for constructing ty
 **Note**: Hydra provides DSLs in each of its implementation languages; generated DSL modules are
 emitted for every target, and hand-written authoring DSLs exist for Haskell, Java, Python, and Scala.
 This guide focuses on the Haskell DSLs.
-Haskell is Hydra's bootstrapping language—the Hydra kernel itself is written in Haskell—so this guide is
+Haskell is Hydra's original bootstrapping language, and the kernel's DSL twins are written in it, so this guide is
 particularly intended for Hydra developers working on the kernel or extending Hydra's core functionality.
 For host-native DSL usage, see:
 - [DSL Guide (Java)](dsl-guide-java.md) - Working with Hydra types and terms in Java
@@ -349,7 +349,7 @@ refactors. Four kinds of file are legitimate:
 
 1. **DSL source modules.** A type-level or term-level module defining `module_ :: Module`,
    importing `Hydra.Kernel` and the relevant `Hydra.Core.Dsl.*` modules. The artifact emitted by
-   the file is what flows downstream into all eight target languages. This is the dominant
+   the file is what flows downstream into every target language. This is the dominant
    case — most files under `Sources/` look like this.
 
 2. **DSL infrastructure.** Manifests (`Hydra/Sources/<Pkg>/Manifest.hs`), aggregator modules
@@ -386,7 +386,7 @@ refactors. Four kinds of file are legitimate:
 
 **Promotion vs. relocation.** When a file under `Sources/` matches none of (1)–(4), the
 question is which kind it *should* be:
-- Data or types that should be available across all eight target languages → promote to
+- Data or types that should be available across every target language → promote to
   a real DSL source (see [docs/recipes/promoting-code.md](recipes/promoting-code.md)).
 - Logic that only the Haskell host needs → relocate to `heads/haskell/` or a
   non-`Sources/` path within the package.

@@ -31,10 +31,10 @@ See the [GenPG README](../demos/genpg/README.md) for setup, usage, and code gene
 ## Bootstrapping (everything-to-everything code generation)
 
 The bootstrapping demo validates Hydra's self-hosting capability.
-All nine complete host implementations (Haskell, Java, Python, Scala, TypeScript, and the four Lisp
-dialects — Clojure, Common Lisp, Scheme, Emacs Lisp) independently load Hydra modules from a
-language-independent JSON representation and regenerate code for any target language.
-The default demo uses Haskell, Java, and Python as both hosts and targets,
+Hydra's complete host implementations (see the [Implementations](../README.md#implementations) table)
+load Hydra modules from a language-independent JSON representation and regenerate code for other target
+languages; the [bootstrap matrix](bootstrap-matrix.md) records which host/target pairs are verified.
+The default demo uses Java, Python, and Haskell as both hosts and targets,
 producing 9 bootstrapping paths.
 Scala, TypeScript, and the Lisp dialects can also be included as hosts and targets.
 

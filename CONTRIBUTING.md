@@ -58,9 +58,9 @@ Or use the repository's devcontainer, which provisions the toolchain for you
    `stack test` alone fails there, because the generated `dist/haskell/` it compiles is not checked in.
 3. If you changed a particular host or target, add it: for example `bin/test.sh java,python,scala`.
 
-Pull-request CI runs the kernel test suite on all nine hosts.
+Pull-request CI runs the kernel test suite on every complete host.
 For a first-time contributor, a maintainer must approve the CI run before it starts.
-You do not need the full nine-host toolchain locally.
+You do not need the full multi-host toolchain locally.
 
 The empty `agents/` and `wiki/` directories are maintainer-only submodules.
 Leave them uninitialized; the build does not need them.

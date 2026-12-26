@@ -38,7 +38,7 @@ bin/run-benchmark-tests.sh
 # Pick specific hosts
 bin/run-benchmark-tests.sh --hosts haskell,java
 
-# All seven implementations (slowest; ~30 min)
+# All benchmark hosts (slowest; ~30 min)
 bin/run-benchmark-tests.sh --hosts all
 
 # Repeat each host's run N times for median + stddev

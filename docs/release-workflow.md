@@ -9,12 +9,10 @@ so that compatibility of different Hydra artifacts can be understood
 on the basis of their version numbers alone, regardless of the implementation language.
 However, this makes it very important to maintain a unified and consistent release process.
 
-As of May 2026, eight complete Hydra hosts pass the hydra-kernel test suite: Hydra-Haskell, Hydra-Java,
-Hydra-Python, Hydra-Scala, Hydra-Clojure, Hydra-Common Lisp, Hydra-Scheme, and Hydra-Emacs Lisp.
-The four Lisp dialects share a single coder and serializer. Hydra-TypeScript graduated to a full
-head under [#126](https://github.com/CategoricalData/hydra/issues/126); Hydra-Go remains a head bud
-(generator works, runtime partial). The bootstrapping-demo matrix currently exercises four hosts
-(Haskell, Java, Python, Scala) against all eight test-suite targets.
+The complete Hydra hosts, all of which pass the hydra-kernel test suite, are listed in the README
+[Implementations](../README.md#implementations) table; the four Lisp dialects share a single coder and
+serializer, and Hydra-Go remains a head bud (generator works, runtime partial).
+The [bootstrap matrix](bootstrap-matrix.md) records which host/target pairs the bootstrapping demo has verified.
 
 ## Overview
 

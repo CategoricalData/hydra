@@ -160,7 +160,7 @@ of orchestrators above them:
 Every-day tasks:
 
 ```bash
-# Full regen with tests (8 target languages × every package, fails fast)
+# Full regen with tests (every target language × every package, fails fast)
 bin/sync-all.sh
 
 # Matrix prep before a bootstrapping-demo run

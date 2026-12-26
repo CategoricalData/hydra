@@ -827,7 +827,7 @@ When adding a new primitive function:
 - [ ] **Hydra-kernel test suite** (required)
   - [ ] Test group added to `Hydra.Sources.Test.Lib.<Library>`
   - [ ] Test group registered in `allTests`
-- [ ] **Tests pass** in all three languages
+- [ ] **Tests pass** in every host you changed
 
 ## Adding a new hydra.core.lib module
 
@@ -882,7 +882,7 @@ of module names:
 - [ ] **Full per-host test sweep.** Because a missed entry above compiles cleanly and only fails
   at runtime in that host's own test suite, a full sync + per-host `/test` run is the only
   reliable way to confirm every host picked up the new module — do not rely on Haskell's
-  `stack test` passing as a proxy for the other eight hosts.
+  `stack test` passing as a proxy for the other hosts.
 
 ## Renaming or removing a primitive
 

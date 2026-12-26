@@ -5,7 +5,7 @@ or running the cross-host test matrix.
 If you only want to **use** Hydra as a library from your own project, see
 [Getting started](getting-started.md) instead.
 
-Hydra spans nine language implementations.
+Hydra spans many language implementations (see the [Implementations](../README.md#implementations) table).
 You do not need all of them to be productive — most contributor workflows only need a subset.
 This guide groups prerequisites into scopes so you can install the minimum you need and add the rest later.
 
@@ -217,8 +217,8 @@ Required for `/sync` with `--hosts all --targets all`, `/bootstrap all`, and iss
 ```
 
 The full matrix takes much longer than the triad — the issue #409 discussion estimates ~64× longer
-than the routine 3 × 3. (`bin/sync.sh --hosts all --targets all` actually spans ten languages:
-Go and TypeScript also generate as kernel-only targets, but skip host rows and add little time.)
+than the routine 3 × 3. (`bin/sync.sh --hosts all --targets all` also generates Go as a kernel-only target,
+which skips host rows and adds little time.)
 
 ## Tier 4 — Go bud (optional)
 

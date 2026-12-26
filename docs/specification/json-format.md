@@ -38,11 +38,11 @@ That tilts the trade firmly toward JSON over YAML or other text formats:
 - **Universal tooling.** Every target language has a first-class JSON parser in its
   standard library or a single canonical choice. YAML has multiple incompatible dialects
   (1.1 vs 1.2, flow vs block, anchor semantics) and a long history of parser CVEs.
-  Multiplying that exposure across nine host implementations is not a trade we want to make.
+  Multiplying that exposure across every host implementation is not a trade we want to make.
 - **Deterministic serialization.** The byte-equivalence guarantee in
   [Top-level shape](#top-level-shape) and the digest-driven cache layer depend on a
   single canonical encoding. YAML admits multiple valid serializations of the same logical
-  document; enforcing a canonical form across nine implementations would be additional work.
+  document; enforcing a canonical form across every implementation would be additional work.
 - **Schema fit.** Hydra terms map cleanly onto JSON's primitive set: literals, records as
   objects, [variants](#tagged-unions) as one-key objects, lists as arrays. None of YAML's
   distinguishing features — anchors, multi-document streams, custom tags, comments — would
