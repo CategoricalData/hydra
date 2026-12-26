@@ -125,23 +125,23 @@ def bigint_to_int64(x: int) -> int:
 
 
 def bigint_to_uint8(x: int) -> int:
-    """Convert a bigint (Integer) to a uint8."""
-    return x
+    """Convert a bigint (Integer) to a uint8, wrapping modulo 2^8."""
+    return x % (1 << 8)
 
 
 def bigint_to_uint16(x: int) -> int:
-    """Convert a bigint (Integer) to a uint16."""
-    return x
+    """Convert a bigint (Integer) to a uint16, wrapping modulo 2^16."""
+    return x % (1 << 16)
 
 
 def bigint_to_uint32(x: int) -> int:
-    """Convert a bigint (Integer) to a uint32."""
-    return x
+    """Convert a bigint (Integer) to a uint32, wrapping modulo 2^32."""
+    return x % (1 << 32)
 
 
 def bigint_to_uint64(x: int) -> int:
-    """Convert a bigint (Integer) to a uint64."""
-    return x
+    """Convert a bigint (Integer) to a uint64, wrapping modulo 2^64."""
+    return x % (1 << 64)
 
 
 def binary_to_bytes(s: bytes) -> tuple[int, ...]:

@@ -996,7 +996,7 @@ const literalsPrimitives = (): readonly Primitive[] => [
             // Narrowing at bigint precision before converting to Number -- see the
             // signed-width comment above for why Number(n) alone never narrows.
             const bits = w === "uint8" ? 8 : w === "uint16" ? 16 : w === "uint32" ? 32 : 64;
-            return right({ tag: "literal", value: { tag: "integer", value: { tag: w, value: Number(BigInt.asUintN(bits, n)) } } } as never);
+            return right({ tag: "literal", value: { tag: "integer", value: { tag: w, value: w === "uint64" ? BigInt.asUintN(bits, n) : Number(BigInt.asUintN(bits, n)) } } } as never);
           }))),
     prim(`hydra.core.lib.literals.print${w[0]!.toUpperCase()}${w.slice(1)}`, scheme(tyFn(intTypeOf(w), tyString)),
       (g, args) =>

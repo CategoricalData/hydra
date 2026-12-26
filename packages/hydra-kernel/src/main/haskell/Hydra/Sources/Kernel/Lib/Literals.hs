@@ -132,7 +132,10 @@ bigintToUint16 :: PrimitiveDefinition
 bigintToUint16 = availableSince "0.15" $ withProvisions [
   requirement "convertsInRange"
     "bigintToUint16 returns the uint16 with the same numeric value as the bigint, for a zero or\
-    \ typical in-range value."]
+    \ typical in-range value.",
+  requirement "wrapsModuloOutOfRange"
+    "bigintToUint16 on a value outside [0, 2^16-1] wraps modulo 2^16, so 2^16 yields 0 and -1 yields\
+    \ 2^16-1, on every host."]
   $ define "bigintToUint16" "Convert a bigint to a uint16 (truncating)." (fn ("x", "the bigint to convert") Types.bigint Types.uint16)
   ["bigintToUint16(x) returns x reduced modulo 2^16 as an unsigned uint16. Values outside [0, 2^16-1]\
   \ wrap silently with no exception.",
@@ -142,7 +145,10 @@ bigintToUint32 :: PrimitiveDefinition
 bigintToUint32 = availableSince "0.15" $ withProvisions [
   requirement "convertsInRange"
     "bigintToUint32 returns the uint32 with the same numeric value as the bigint, for a zero or\
-    \ typical in-range value."]
+    \ typical in-range value.",
+  requirement "wrapsModuloOutOfRange"
+    "bigintToUint32 on a value outside [0, 2^32-1] wraps modulo 2^32, so 2^32 yields 0 and -1 yields\
+    \ 2^32-1, on every host."]
   $ define "bigintToUint32" "Convert a bigint to a uint32 (truncating)." (fn ("x", "the bigint to convert") Types.bigint Types.uint32)
   ["bigintToUint32(x) returns x reduced modulo 2^32 as an unsigned uint32. Values outside [0, 2^32-1]\
   \ wrap silently with no exception.",
@@ -152,7 +158,10 @@ bigintToUint64 :: PrimitiveDefinition
 bigintToUint64 = availableSince "0.15" $ withProvisions [
   requirement "convertsInRange"
     "bigintToUint64 returns the uint64 with the same numeric value as the bigint, for a zero or\
-    \ typical in-range value."]
+    \ typical in-range value.",
+  requirement "wrapsModuloOutOfRange"
+    "bigintToUint64 on a value outside [0, 2^64-1] wraps modulo 2^64, so 2^64 yields 0 and -1 yields\
+    \ 2^64-1, on every host."]
   $ define "bigintToUint64" "Convert a bigint to a uint64 (truncating)." (fn ("x", "the bigint to convert") Types.bigint Types.uint64)
   ["bigintToUint64(x) returns x reduced modulo 2^64 as an unsigned uint64. Values outside [0, 2^64-1]\
   \ wrap silently with no exception.",
@@ -162,7 +171,10 @@ bigintToUint8 :: PrimitiveDefinition
 bigintToUint8 = availableSince "0.15" $ withProvisions [
   requirement "convertsInRange"
     "bigintToUint8 returns the uint8 with the same numeric value as the bigint, for a zero or\
-    \ typical in-range value."]
+    \ typical in-range value.",
+  requirement "wrapsModuloOutOfRange"
+    "bigintToUint8 on a value outside [0, 2^8-1] wraps modulo 2^8, so 2^8 yields 0 and -1 yields\
+    \ 2^8-1, on every host."]
   $ define "bigintToUint8" "Convert a bigint to a uint8 (truncating)." (fn ("x", "the bigint to convert") Types.bigint Types.uint8)
   ["bigintToUint8(x) returns x reduced modulo 2^8 as an unsigned uint8. Values outside [0, 255] wrap\
   \ silently with no exception.",

@@ -402,7 +402,7 @@ decodeFloat = define "decodeFloat" $
 -- Large integers (int64, uint64, bigint) are decoded from JSON strings.
 decodeInteger :: TypedTermDefinition (IntegerType -> Value -> Either String Term)
 decodeInteger = define "decodeInteger" $
-  doc "Decode a JSON value to an integer term. Small ints from numbers; large ints from strings." $
+  doc "Decode a JSON value to an integer term. Small ints from numbers; large ints from strings. A number that is fractional or outside the width's range is an error, not rounded or wrapped." $
   "it" ~> "value" ~>
   match _IntegerType (var "it") Nothing [
     -- Large integers: decode from JSON string
@@ -433,33 +433,53 @@ decodeInteger = define "decodeInteger" $
     -- Small integers: decode from JSON number
     _IntegerType_int8>>: constant $
       "numResult" <~ (expectNumber @@ var "value") $
-      Eithers.map
-        ("n" ~> Core.termLiteral $ Core.literalInteger $ Core.integerValueInt8 $
-          Literals.bigintToInt8 $ Literals.decimalToBigint $ var "n")
+      Eithers.either
+        ("err" ~> left $ var "err")
+        ("n" ~>
+          "b" <~ (Literals.decimalToBigint $ var "n") $
+          Logic.ifElse (Logic.and (Equality.equal (Literals.bigintToDecimal $ var "b") (var "n")) (Equality.equal (Literals.int8ToBigint $ Literals.bigintToInt8 $ var "b") (var "b")))
+            (right $ Core.termLiteral $ Core.literalInteger $ Core.integerValueInt8 $ Literals.bigintToInt8 $ var "b")
+            (left $ Strings.concat $ list [string "invalid int8: ", Literals.printDecimal $ var "n"]))
         (var "numResult"),
     _IntegerType_int16>>: constant $
       "numResult" <~ (expectNumber @@ var "value") $
-      Eithers.map
-        ("n" ~> Core.termLiteral $ Core.literalInteger $ Core.integerValueInt16 $
-          Literals.bigintToInt16 $ Literals.decimalToBigint $ var "n")
+      Eithers.either
+        ("err" ~> left $ var "err")
+        ("n" ~>
+          "b" <~ (Literals.decimalToBigint $ var "n") $
+          Logic.ifElse (Logic.and (Equality.equal (Literals.bigintToDecimal $ var "b") (var "n")) (Equality.equal (Literals.int16ToBigint $ Literals.bigintToInt16 $ var "b") (var "b")))
+            (right $ Core.termLiteral $ Core.literalInteger $ Core.integerValueInt16 $ Literals.bigintToInt16 $ var "b")
+            (left $ Strings.concat $ list [string "invalid int16: ", Literals.printDecimal $ var "n"]))
         (var "numResult"),
     _IntegerType_int32>>: constant $
       "numResult" <~ (expectNumber @@ var "value") $
-      Eithers.map
-        ("n" ~> Core.termLiteral $ Core.literalInteger $ Core.integerValueInt32 $
-          Literals.bigintToInt32 $ Literals.decimalToBigint $ var "n")
+      Eithers.either
+        ("err" ~> left $ var "err")
+        ("n" ~>
+          "b" <~ (Literals.decimalToBigint $ var "n") $
+          Logic.ifElse (Logic.and (Equality.equal (Literals.bigintToDecimal $ var "b") (var "n")) (Equality.equal (Literals.int32ToBigint $ Literals.bigintToInt32 $ var "b") (var "b")))
+            (right $ Core.termLiteral $ Core.literalInteger $ Core.integerValueInt32 $ Literals.bigintToInt32 $ var "b")
+            (left $ Strings.concat $ list [string "invalid int32: ", Literals.printDecimal $ var "n"]))
         (var "numResult"),
     _IntegerType_uint8>>: constant $
       "numResult" <~ (expectNumber @@ var "value") $
-      Eithers.map
-        ("n" ~> Core.termLiteral $ Core.literalInteger $ Core.integerValueUint8 $
-          Literals.bigintToUint8 $ Literals.decimalToBigint $ var "n")
+      Eithers.either
+        ("err" ~> left $ var "err")
+        ("n" ~>
+          "b" <~ (Literals.decimalToBigint $ var "n") $
+          Logic.ifElse (Logic.and (Equality.equal (Literals.bigintToDecimal $ var "b") (var "n")) (Equality.equal (Literals.uint8ToBigint $ Literals.bigintToUint8 $ var "b") (var "b")))
+            (right $ Core.termLiteral $ Core.literalInteger $ Core.integerValueUint8 $ Literals.bigintToUint8 $ var "b")
+            (left $ Strings.concat $ list [string "invalid uint8: ", Literals.printDecimal $ var "n"]))
         (var "numResult"),
     _IntegerType_uint16>>: constant $
       "numResult" <~ (expectNumber @@ var "value") $
-      Eithers.map
-        ("n" ~> Core.termLiteral $ Core.literalInteger $ Core.integerValueUint16 $
-          Literals.bigintToUint16 $ Literals.decimalToBigint $ var "n")
+      Eithers.either
+        ("err" ~> left $ var "err")
+        ("n" ~>
+          "b" <~ (Literals.decimalToBigint $ var "n") $
+          Logic.ifElse (Logic.and (Equality.equal (Literals.bigintToDecimal $ var "b") (var "n")) (Equality.equal (Literals.uint16ToBigint $ Literals.bigintToUint16 $ var "b") (var "b")))
+            (right $ Core.termLiteral $ Core.literalInteger $ Core.integerValueUint16 $ Literals.bigintToUint16 $ var "b")
+            (left $ Strings.concat $ list [string "invalid uint16: ", Literals.printDecimal $ var "n"]))
         (var "numResult"),
     -- uint32 fits within JS's 2^53-1 safe range, so it decodes from a JSON number.
     -- For forward compatibility with format-version-1 JSON written before this change,
@@ -467,8 +487,11 @@ decodeInteger = define "decodeInteger" $
     _IntegerType_uint32>>: constant $
       match _Value (var "value")
         (Just $ left $ string "expected number or string for uint32") [
-        _Value_number>>: "n" ~> right $ Core.termLiteral $ Core.literalInteger $ Core.integerValueUint32 $
-          Literals.bigintToUint32 $ Literals.decimalToBigint $ var "n",
+        _Value_number>>: "n" ~>
+          "b" <~ (Literals.decimalToBigint $ var "n") $
+          Logic.ifElse (Logic.and (Equality.equal (Literals.bigintToDecimal $ var "b") (var "n")) (Equality.equal (Literals.uint32ToBigint $ Literals.bigintToUint32 $ var "b") (var "b")))
+            (right $ Core.termLiteral $ Core.literalInteger $ Core.integerValueUint32 $ Literals.bigintToUint32 $ var "b")
+            (left $ Strings.concat $ list [string "invalid uint32: ", Literals.printDecimal $ var "n"]),
         _Value_string>>: "s" ~>
           "parsed" <~ (Literals.parseUint32 $ var "s") $
           Optionals.match (var "parsed")

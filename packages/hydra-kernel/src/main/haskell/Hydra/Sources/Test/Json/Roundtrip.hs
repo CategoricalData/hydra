@@ -75,6 +75,7 @@ allTests = define "allTests" $
       unionRoundtripGroup,
       mapRoundtripGroup,
       variableRoundtripGroup,
+      integerDecodeRangeGroup,
       wireShapeGroup]
 
 -- | The top-level type name used by tests that do not supply their own.
@@ -437,6 +438,59 @@ decodeFailureTest testName typ jsonVal = universalCase testName
     (Phantoms.lambda "decoded" $ Strings.concat2 (Phantoms.string "unexpected: ") (PrintCore.term @@ Phantoms.var "decoded"))
     (agreedDecode Maps.empty Literals.true defaultTypeName typ jsonVal))
   (Phantoms.string "rejected")
+
+----------------------------------------
+-- Integer decoding range
+----------------------------------------
+
+-- | A JSON number that is fractional or outside the declared width must be rejected, not rounded or
+-- wrapped (#998); string-encoded 64-bit values are range-checked the same way.
+integerDecodeRangeGroup :: TypedTerm TestGroup
+integerDecodeRangeGroup = subgroup "integer decoding range" [
+    decodeFailureTest "int8 128 is rejected" T.int8
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (128)))),
+    decodeFailureTest "int8 -129 is rejected" T.int8
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (-129)))),
+    decodeFailureTest "int16 32768 is rejected" T.int16
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (32768)))),
+    decodeFailureTest "int32 2147483648 is rejected" T.int32
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (2147483648)))),
+    decodeFailureTest "int32 -2147483649 is rejected" T.int32
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (-2147483649)))),
+    decodeFailureTest "uint8 256 is rejected" T.uint8
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (256)))),
+    decodeFailureTest "uint8 -1 is rejected" T.uint8
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (-1)))),
+    decodeFailureTest "uint16 65536 is rejected" T.uint16
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (65536)))),
+    decodeFailureTest "uint32 -1 is rejected" T.uint32
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (-1)))),
+    decodeFailureTest "uint32 4294967296 is rejected" T.uint32
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (4294967296)))),
+    decodeFailureTest "int32 1.5 is rejected" T.int32
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (1.5)))),
+    decodeFailureTest "int32 2.9 is rejected" T.int32
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (2.9)))),
+    decodeFailureTest "int32 -1.5 is rejected" T.int32
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (-1.5)))),
+    decodeTest "int8 127 is accepted" T.int8
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (127))))
+      (int8 (127)),
+    decodeTest "int8 -128 is accepted" T.int8
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (-128))))
+      (int8 (-128)),
+    decodeTest "uint8 255 is accepted" T.uint8
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (255))))
+      (uint8 (255)),
+    decodeTest "int32 2147483647 is accepted" T.int32
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (2147483647))))
+      (int32 (2147483647)),
+    decodeTest "int32 -2147483648 is accepted" T.int32
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (-2147483648))))
+      (int32 (-2147483648)),
+    decodeTest "uint32 4294967295 is accepted" T.uint32
+      (Typed.TypedTerm (EncodeJsonModel.value (Model.ValueNumber (4294967295))))
+      (uint32 (4294967295))]
 
 ----------------------------------------
 -- Either types

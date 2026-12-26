@@ -51,22 +51,22 @@
 ;; bigint_to_uint8 :: BigInteger -> Uint8
 ;; Convert a bigint (Integer) to a uint8.
 (defvar hydra_overlay_common_lisp_lib_literals_bigint_to_uint8
-  (lambda (x) x))
+  (lambda (x) (mod x 256)))
 
 ;; bigint_to_uint16 :: BigInteger -> Uint16
 ;; Convert a bigint (Integer) to a uint16.
 (defvar hydra_overlay_common_lisp_lib_literals_bigint_to_uint16
-  (lambda (x) x))
+  (lambda (x) (mod x 65536)))
 
 ;; bigint_to_uint32 :: BigInteger -> Uint32
 ;; Convert a bigint (Integer) to a uint32.
 (defvar hydra_overlay_common_lisp_lib_literals_bigint_to_uint32
-  (lambda (x) x))
+  (lambda (x) (mod x 4294967296)))
 
 ;; bigint_to_uint64 :: BigInteger -> Uint64
 ;; Convert a bigint (Integer) to a uint64.
 (defvar hydra_overlay_common_lisp_lib_literals_bigint_to_uint64
-  (lambda (x) x))
+  (lambda (x) (mod x 18446744073709551616)))
 
 ;; binary_to_bytes :: Binary -> [Int8]
 ;; Convert binary to a list of byte values (0-255).

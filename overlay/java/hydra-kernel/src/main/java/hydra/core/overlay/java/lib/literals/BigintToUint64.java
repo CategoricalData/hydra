@@ -49,11 +49,11 @@ public class BigintToUint64 extends PrimitiveFunction {
     }
 
     /**
-     * Converts a BigInteger value to a BigInteger (identity function for uint64).
+     * Converts a BigInteger value to a BigInteger reduced modulo 2^64.
      * @param value the BigInteger value to convert
-     * @return the same BigInteger value
+     * @return the value reduced modulo 2^64
      */
     public static BigInteger apply(BigInteger value) {
-        return value;
+        return value.and(new BigInteger("18446744073709551615"));
     }
 }

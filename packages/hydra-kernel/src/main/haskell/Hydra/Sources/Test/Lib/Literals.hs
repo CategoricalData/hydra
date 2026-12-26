@@ -162,28 +162,36 @@ literalsBigintToInt8 = supergroup "bigintToInt8" [
 literalsBigintToUint16 :: TypedTerm TestGroup
 literalsBigintToUint16 = subgroup "convertsInRange" [
   test "zero (bigint to uint16)" "convertsInRange" 0 0,
-  test "typical value (bigint to uint16)" "convertsInRange" 1000 1000]
+  test "typical value (bigint to uint16)" "convertsInRange" 1000 1000,
+  test "wraps at 2^16 (bigint to uint16)" "wrapsModuloOutOfRange" 65536 0,
+  test "wraps negative (bigint to uint16)" "wrapsModuloOutOfRange" (-1) 65535]
   where
     test name segment x result = primCaseWithProvisions name [segment] DefLiterals.bigintToUint16 [bigint x] (uint16 result)
 
 literalsBigintToUint32 :: TypedTerm TestGroup
 literalsBigintToUint32 = subgroup "convertsInRange" [
   test "zero (bigint to uint32)" "convertsInRange" 0 0,
-  test "typical value (bigint to uint32)" "convertsInRange" 100000 100000]
+  test "typical value (bigint to uint32)" "convertsInRange" 100000 100000,
+  test "wraps at 2^32 (bigint to uint32)" "wrapsModuloOutOfRange" 4294967296 0,
+  test "wraps negative (bigint to uint32)" "wrapsModuloOutOfRange" (-1) 4294967295]
   where
     test name segment x result = primCaseWithProvisions name [segment] DefLiterals.bigintToUint32 [bigint x] (uint32 result)
 
 literalsBigintToUint64 :: TypedTerm TestGroup
 literalsBigintToUint64 = subgroup "convertsInRange" [
   test "zero (bigint to uint64)" "convertsInRange" 0 0,
-  test "typical value (bigint to uint64)" "convertsInRange" 1000000 1000000]
+  test "typical value (bigint to uint64)" "convertsInRange" 1000000 1000000,
+  test "wraps at 2^64 (bigint to uint64)" "wrapsModuloOutOfRange" 18446744073709551616 0,
+  test "wraps negative (bigint to uint64)" "wrapsModuloOutOfRange" (-1) 18446744073709551615]
   where
     test name segment x result = primCaseWithProvisions name [segment] DefLiterals.bigintToUint64 [bigint x] (uint64 result)
 
 literalsBigintToUint8 :: TypedTerm TestGroup
 literalsBigintToUint8 = subgroup "convertsInRange" [
   test "zero (bigint to uint8)" "convertsInRange" 0 0,
-  test "typical value (bigint to uint8)" "convertsInRange" 100 100]
+  test "typical value (bigint to uint8)" "convertsInRange" 100 100,
+  test "wraps at 2^8 (bigint to uint8)" "wrapsModuloOutOfRange" 256 0,
+  test "wraps negative (bigint to uint8)" "wrapsModuloOutOfRange" (-1) 255]
   where
     test name segment x result = primCaseWithProvisions name [segment] DefLiterals.bigintToUint8 [bigint x] (uint8 result)
 

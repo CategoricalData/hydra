@@ -36,19 +36,19 @@ bigintToInt64 = fromIntegral
 
 -- | Convert a bigint (Integer) to a uint8.
 bigintToUint8 :: Integer -> Int16
-bigintToUint8 = fromIntegral
+bigintToUint8 n = fromIntegral (n `mod` 256)
 
 -- | Convert a bigint (Integer) to a uint16.
 bigintToUint16 :: Integer -> Int
-bigintToUint16 = fromIntegral
+bigintToUint16 n = fromIntegral (n `mod` 65536)
 
 -- | Convert a bigint (Integer) to a uint32.
 bigintToUint32 :: Integer -> Int64
-bigintToUint32 = fromIntegral
+bigintToUint32 n = fromIntegral (n `mod` 4294967296)
 
 -- | Convert a bigint (Integer) to a uint64.
 bigintToUint64 :: Integer -> Integer
-bigintToUint64 = id
+bigintToUint64 n = n `mod` 18446744073709551616
 
 -- | Convert binary to a list of byte values (0-255).
 binaryToBytes :: B.ByteString -> [Int]

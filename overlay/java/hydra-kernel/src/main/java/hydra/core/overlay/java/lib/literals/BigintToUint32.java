@@ -54,6 +54,6 @@ public class BigintToUint32 extends PrimitiveFunction {
      * @return the Long representation of the value
      */
     public static Long apply(BigInteger value) {
-        return value.longValue();
+        return value.longValue() & 0xFFFFFFFFL;
     }
 }

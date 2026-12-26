@@ -133,22 +133,22 @@
     ;; bigint_to_uint8 :: BigInteger -> Uint8
     (define hydra_overlay_scheme_lib_literals_bigint_to_uint8
       (lambda (x)
-        x))
+        (modulo x 256)))
 
     ;; bigint_to_uint16 :: BigInteger -> Uint16
     (define hydra_overlay_scheme_lib_literals_bigint_to_uint16
       (lambda (x)
-        x))
+        (modulo x 65536)))
 
     ;; bigint_to_uint32 :: BigInteger -> Uint32
     (define hydra_overlay_scheme_lib_literals_bigint_to_uint32
       (lambda (x)
-        x))
+        (modulo x 4294967296)))
 
     ;; bigint_to_uint64 :: BigInteger -> Uint64
     (define hydra_overlay_scheme_lib_literals_bigint_to_uint64
       (lambda (x)
-        x))
+        (modulo x 18446744073709551616)))
 
     ;; binary_to_base64 :: ByteString -> String (base64 encoding)
     (define hydra_overlay_scheme_lib_literals_binary_to_base64

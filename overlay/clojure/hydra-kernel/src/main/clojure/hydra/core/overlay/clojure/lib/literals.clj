@@ -13,13 +13,13 @@
 (def hydra_overlay_clojure_lib_literals_bigint_to_int16 (fn [x] (unchecked-short x)))
 (def hydra_overlay_clojure_lib_literals_bigint_to_int32 (fn [x] (unchecked-int x)))
 (def hydra_overlay_clojure_lib_literals_bigint_to_int64 (fn [x] (unchecked-long x)))
-(def hydra_overlay_clojure_lib_literals_bigint_to_uint8 (fn [x] (int x)))
-(def hydra_overlay_clojure_lib_literals_bigint_to_uint16 (fn [x] (int x)))
-(def hydra_overlay_clojure_lib_literals_bigint_to_uint32 (fn [x] (long x)))
+(def hydra_overlay_clojure_lib_literals_bigint_to_uint8 (fn [x] (long (mod x 256))))
+(def hydra_overlay_clojure_lib_literals_bigint_to_uint16 (fn [x] (long (mod x 65536))))
+(def hydra_overlay_clojure_lib_literals_bigint_to_uint32 (fn [x] (long (mod x 4294967296))))
 ;; Same uint64 caveat as uint64_to_bigint below: (long 2^64-1) narrows to -1.
 ;; Keep the value as a bigint so the full unsigned range survives. uint8/16/32
 ;; above all fit a signed long and are left as-is.
-(def hydra_overlay_clojure_lib_literals_bigint_to_uint64 (fn [x] (bigint x)))
+(def hydra_overlay_clojure_lib_literals_bigint_to_uint64 (fn [x] (bigint (mod x 18446744073709551616N))))
 
 ;; Decimal conversions
 (def hydra_overlay_clojure_lib_literals_decimal_to_bigint (fn [x] (.toBigInteger (.setScale (bigdec x) 0 java.math.RoundingMode/HALF_EVEN))))

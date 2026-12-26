@@ -54,6 +54,6 @@ public class BigintToUint8 extends PrimitiveFunction {
      * @return the Short representation of the value
      */
     public static Short apply(BigInteger value) {
-        return (short) value.intValue();
+        return (short) (value.intValue() & 0xFF);
     }
 }

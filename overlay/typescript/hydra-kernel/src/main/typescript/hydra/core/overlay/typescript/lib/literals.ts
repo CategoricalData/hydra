@@ -353,7 +353,7 @@ export const printFloat64 = (f: number): string => _showFloatPrecise(f);
 
 // (Legacy aliases retained for the encoder until it switches to the
 // generic show* family.)
-export const bigintToInt32 = (n: bigint): number => Number(n);
+export const bigintToInt32 = (n: bigint): number => Number(BigInt.asIntN(32, n));
 export const int32ToBigint = (n: number): bigint => BigInt(n);
 
 // float64/float32 -> Decimal: the shortest decimal digit string that round-trips
@@ -409,13 +409,13 @@ export const parseUint64 = parseBigint;
 // Convert between fixed-width integer/float types. JS numbers are
 // always Float64, so the conversions are essentially identity except
 // for explicit downcasts.
-export const bigintToInt8 = (n: bigint): number => Number(n);
-export const bigintToInt16 = (n: bigint): number => Number(n);
-export const bigintToInt64 = (n: bigint): bigint => n;
-export const bigintToUint8 = (n: bigint): number => Number(n);
-export const bigintToUint16 = (n: bigint): number => Number(n);
-export const bigintToUint32 = (n: bigint): number => Number(n);
-export const bigintToUint64 = (n: bigint): bigint => n;
+export const bigintToInt8 = (n: bigint): number => Number(BigInt.asIntN(8, n));
+export const bigintToInt16 = (n: bigint): number => Number(BigInt.asIntN(16, n));
+export const bigintToInt64 = (n: bigint): bigint => BigInt.asIntN(64, n);
+export const bigintToUint8 = (n: bigint): number => Number(BigInt.asUintN(8, n));
+export const bigintToUint16 = (n: bigint): number => Number(BigInt.asUintN(16, n));
+export const bigintToUint32 = (n: bigint): number => Number(BigInt.asUintN(32, n));
+export const bigintToUint64 = (n: bigint): bigint => BigInt.asUintN(64, n);
 export const int8ToBigint = (n: number): bigint => BigInt(n);
 export const int16ToBigint = (n: number): bigint => BigInt(n);
 export const int64ToBigint = (n: bigint): bigint => n;

@@ -34,16 +34,21 @@ func BigintToInt32(i any) any { return int32(i.(*big.Int).Int64()) }
 func BigintToInt64(i any) any { return i.(*big.Int).Int64() }
 
 // BigintToUint8 : bigint -> uint8
-func BigintToUint8(i any) any { return uint8(i.(*big.Int).Uint64()) }
+func BigintToUint8(i any) any { return uint8(wrapUint64(i.(*big.Int))) }
 
 // BigintToUint16 : bigint -> uint16
-func BigintToUint16(i any) any { return uint16(i.(*big.Int).Uint64()) }
+func BigintToUint16(i any) any { return uint16(wrapUint64(i.(*big.Int))) }
 
 // BigintToUint32 : bigint -> uint32
-func BigintToUint32(i any) any { return uint32(i.(*big.Int).Uint64()) }
+func BigintToUint32(i any) any { return uint32(wrapUint64(i.(*big.Int))) }
 
 // BigintToUint64 : bigint -> uint64
-func BigintToUint64(i any) any { return i.(*big.Int).Uint64() }
+func BigintToUint64(i any) any { return wrapUint64(i.(*big.Int)) }
+
+// wrapUint64 reduces i modulo 2^64 (two's-complement for negatives).
+func wrapUint64(i *big.Int) uint64 {
+	return new(big.Int).And(i, new(big.Int).SetUint64(^uint64(0))).Uint64()
+}
 
 // BigintToDecimal : bigint -> decimal
 func BigintToDecimal(i any) any { return new(big.Float).SetInt(i.(*big.Int)) }
