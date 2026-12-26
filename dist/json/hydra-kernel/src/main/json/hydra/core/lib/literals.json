@@ -163,7 +163,11 @@
             {
               "name": "hydra.core.lib.literals.bigintToUint16.convertsInRange",
               "kind": "requirement",
-              "statement": "bigintToUint16 returns the uint16 with the same numeric value as the bigint, for a zero or typical in-range value."}]},
+              "statement": "bigintToUint16 returns the uint16 with the same numeric value as the bigint, for a zero or typical in-range value."},
+            {
+              "name": "hydra.core.lib.literals.bigintToUint16.wrapsModuloOutOfRange",
+              "kind": "requirement",
+              "statement": "bigintToUint16 on a value outside [0, 2^16-1] wraps modulo 2^16, so 2^16 yields 0 and -1 yields 2^16-1, on every host."}]},
         "signature": {
           "typeParameters": [],
           "parameters": [{"name": "x", "description": "the bigint to convert", "type": {"literal": {"integer": "bigint"}}, "isLazy": false}],
@@ -184,7 +188,11 @@
             {
               "name": "hydra.core.lib.literals.bigintToUint32.convertsInRange",
               "kind": "requirement",
-              "statement": "bigintToUint32 returns the uint32 with the same numeric value as the bigint, for a zero or typical in-range value."}]},
+              "statement": "bigintToUint32 returns the uint32 with the same numeric value as the bigint, for a zero or typical in-range value."},
+            {
+              "name": "hydra.core.lib.literals.bigintToUint32.wrapsModuloOutOfRange",
+              "kind": "requirement",
+              "statement": "bigintToUint32 on a value outside [0, 2^32-1] wraps modulo 2^32, so 2^32 yields 0 and -1 yields 2^32-1, on every host."}]},
         "signature": {
           "typeParameters": [],
           "parameters": [{"name": "x", "description": "the bigint to convert", "type": {"literal": {"integer": "bigint"}}, "isLazy": false}],
@@ -205,7 +213,11 @@
             {
               "name": "hydra.core.lib.literals.bigintToUint64.convertsInRange",
               "kind": "requirement",
-              "statement": "bigintToUint64 returns the uint64 with the same numeric value as the bigint, for a zero or typical in-range value."}]},
+              "statement": "bigintToUint64 returns the uint64 with the same numeric value as the bigint, for a zero or typical in-range value."},
+            {
+              "name": "hydra.core.lib.literals.bigintToUint64.wrapsModuloOutOfRange",
+              "kind": "requirement",
+              "statement": "bigintToUint64 on a value outside [0, 2^64-1] wraps modulo 2^64, so 2^64 yields 0 and -1 yields 2^64-1, on every host."}]},
         "signature": {
           "typeParameters": [],
           "parameters": [{"name": "x", "description": "the bigint to convert", "type": {"literal": {"integer": "bigint"}}, "isLazy": false}],
@@ -226,7 +238,11 @@
             {
               "name": "hydra.core.lib.literals.bigintToUint8.convertsInRange",
               "kind": "requirement",
-              "statement": "bigintToUint8 returns the uint8 with the same numeric value as the bigint, for a zero or typical in-range value."}]},
+              "statement": "bigintToUint8 returns the uint8 with the same numeric value as the bigint, for a zero or typical in-range value."},
+            {
+              "name": "hydra.core.lib.literals.bigintToUint8.wrapsModuloOutOfRange",
+              "kind": "requirement",
+              "statement": "bigintToUint8 on a value outside [0, 2^8-1] wraps modulo 2^8, so 2^8 yields 0 and -1 yields 2^8-1, on every host."}]},
         "signature": {
           "typeParameters": [],
           "parameters": [{"name": "x", "description": "the bigint to convert", "type": {"literal": {"integer": "bigint"}}, "isLazy": false}],
