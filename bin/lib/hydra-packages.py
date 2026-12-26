@@ -144,7 +144,11 @@ def host_override_for_package(root: Path, pkg: str) -> Optional[str]:
     or None if no override applies. Bridges the package-keyed caller to the
     host-keyed `hostOverrides` map: looks up the package's canonical host, and —
     for the shared hydra-lisp coder — also honours a more specific per-dialect
-    override key if present."""
+    override key if present. HYDRA_IGNORE_HOST_OVERRIDES=1 answers as if hydra.json
+    had no overrides (check-local-java-host-fresh.sh uses it to recognize a tree the
+    published host generated)."""
+    if os.environ.get("HYDRA_IGNORE_HOST_OVERRIDES"):
+        return None
     overrides = load_config(root).get("hostOverrides") or {}
     if not overrides:
         return None

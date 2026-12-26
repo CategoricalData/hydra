@@ -34,8 +34,13 @@ for pkg in $LOCAL_HOST_PACKAGES; do
     fi
     in_digest="$HYDRA_ROOT_DIR/dist/json/$pkg/build/main/digest.json"
     out_digest="$HYDRA_ROOT_DIR/dist/java/$pkg/build/main/digest.json"
+    # A tree the published Java host generated from the same dist/json (CI's stage-0 seed under the local-host
+    # shim) is current too: its stamp names the published kernel, so check it with the overrides ignored.
     if ! assemble_check_fresh_readonly "$in_digest" "$out" "$out_digest" >/dev/null 2>&1 \
-       && ! assemble_fresh_under_other_generator java "$in_digest" "$out" "$out_digest" >/dev/null; then
+       && ! assemble_fresh_under_other_generator java "$in_digest" "$out" "$out_digest" >/dev/null \
+       && ! ( export HYDRA_IGNORE_HOST_OVERRIDES=1
+              export_generation_env java >/dev/null 2>&1 \
+                && assemble_check_fresh_readonly "$in_digest" "$out" "$out_digest" >/dev/null 2>&1 ); then
         echo "dist/java/$pkg is stale against dist/json/$pkg"
         exit 1
     fi
