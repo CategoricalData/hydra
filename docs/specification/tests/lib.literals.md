@@ -430,6 +430,52 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{uint8 = 100:uint8}}}
 ```
 
+#### wraps at 2^8 (bigint to uint8)
+
+**Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint8.wrapsModuloOutOfRange"}`
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "<<eval error>>")
+  (λt:model.Term. print.model.term t)
+  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+    testGraph.testContext
+    testGraph.testGraph
+    true
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          variable = model.Name{"hydra.core.lib.literals.bigintToUint8"}},
+        argument = model.Term{
+          literal = model.Literal{
+            integer = model.IntegerValue{
+              bigint = 256:bigint}}}}})
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{uint8 = 0:uint8}}}
+```
+
+#### wraps negative (bigint to uint8)
+
+**Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint8.wrapsModuloOutOfRange"}`
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "<<eval error>>")
+  (λt:model.Term. print.model.term t)
+  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+    testGraph.testContext
+    testGraph.testGraph
+    true
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          variable = model.Name{"hydra.core.lib.literals.bigintToUint8"}},
+        argument = model.Term{
+          literal = model.Literal{
+            integer = model.IntegerValue{
+              bigint = -1:bigint}}}}})
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{uint8 = 255:uint8}}}
+```
+
 ### convertsInRange
 
 #### zero (bigint to uint16)
@@ -476,6 +522,52 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             integer = model.IntegerValue{
               bigint = 1000:bigint}}}}})
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{uint16 = 1000:uint16}}}
+```
+
+#### wraps at 2^16 (bigint to uint16)
+
+**Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint16.wrapsModuloOutOfRange"}`
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "<<eval error>>")
+  (λt:model.Term. print.model.term t)
+  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+    testGraph.testContext
+    testGraph.testGraph
+    true
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          variable = model.Name{"hydra.core.lib.literals.bigintToUint16"}},
+        argument = model.Term{
+          literal = model.Literal{
+            integer = model.IntegerValue{
+              bigint = 65536:bigint}}}}})
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{uint16 = 0:uint16}}}
+```
+
+#### wraps negative (bigint to uint16)
+
+**Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint16.wrapsModuloOutOfRange"}`
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "<<eval error>>")
+  (λt:model.Term. print.model.term t)
+  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+    testGraph.testContext
+    testGraph.testGraph
+    true
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          variable = model.Name{"hydra.core.lib.literals.bigintToUint16"}},
+        argument = model.Term{
+          literal = model.Literal{
+            integer = model.IntegerValue{
+              bigint = -1:bigint}}}}})
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{uint16 = 65535:uint16}}}
 ```
 
 ### convertsInRange
@@ -526,6 +618,52 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{uint32 = 100000:uint32}}}
 ```
 
+#### wraps at 2^32 (bigint to uint32)
+
+**Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint32.wrapsModuloOutOfRange"}`
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "<<eval error>>")
+  (λt:model.Term. print.model.term t)
+  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+    testGraph.testContext
+    testGraph.testGraph
+    true
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          variable = model.Name{"hydra.core.lib.literals.bigintToUint32"}},
+        argument = model.Term{
+          literal = model.Literal{
+            integer = model.IntegerValue{
+              bigint = 4294967296:bigint}}}}})
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{uint32 = 0:uint32}}}
+```
+
+#### wraps negative (bigint to uint32)
+
+**Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint32.wrapsModuloOutOfRange"}`
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "<<eval error>>")
+  (λt:model.Term. print.model.term t)
+  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+    testGraph.testContext
+    testGraph.testGraph
+    true
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          variable = model.Name{"hydra.core.lib.literals.bigintToUint32"}},
+        argument = model.Term{
+          literal = model.Literal{
+            integer = model.IntegerValue{
+              bigint = -1:bigint}}}}})
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{uint32 = 4294967295:uint32}}}
+```
+
 ### convertsInRange
 
 #### zero (bigint to uint64)
@@ -572,6 +710,53 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             integer = model.IntegerValue{
               bigint = 1000000:bigint}}}}})
 expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{uint64 = 1000000:uint64}}}
+```
+
+#### wraps at 2^64 (bigint to uint64)
+
+**Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint64.wrapsModuloOutOfRange"}`
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "<<eval error>>")
+  (λt:model.Term. print.model.term t)
+  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+    testGraph.testContext
+    testGraph.testGraph
+    true
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          variable = model.Name{"hydra.core.lib.literals.bigintToUint64"}},
+        argument = model.Term{
+          literal = model.Literal{
+            integer = model.IntegerValue{
+              bigint = 18446744073709551616:bigint}}}}})
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{uint64 = 0:uint64}}}
+```
+
+#### wraps negative (bigint to uint64)
+
+**Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint64.wrapsModuloOutOfRange"}`
+
+```
+actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:hydra.core.errors.Error. "<<eval error>>")
+  (λt:model.Term. print.model.term t)
+  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+    testGraph.testContext
+    testGraph.testGraph
+    true
+    model.Term{
+      application = model.Application{
+        function = model.Term{
+          variable = model.Name{"hydra.core.lib.literals.bigintToUint64"}},
+        argument = model.Term{
+          literal = model.Literal{
+            integer = model.IntegerValue{
+              bigint = -1:bigint}}}}})
+expected: print.model.term
+  model.Term{literal = model.Literal{integer = model.IntegerValue{uint64 = 18446744073709551615:uint64}}}
 ```
 
 ### losslessConversion

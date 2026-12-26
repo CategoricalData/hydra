@@ -7640,6 +7640,673 @@ actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
 expected: "rejected"
 ```
 
+### integer decoding range
+
+#### int8 128 is rejected
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "rejected")
+  (λdecoded:model.Term. strings.concat2 "unexpected: " (print.model.term decoded))
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`int8`}}})
+          json.model.Value{number = 128}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`int8`}}}
+          json.model.Value{number = 128})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`int8`}}}
+      json.model.Value{number = 128})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: "rejected"
+```
+
+#### int8 -129 is rejected
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "rejected")
+  (λdecoded:model.Term. strings.concat2 "unexpected: " (print.model.term decoded))
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`int8`}}})
+          json.model.Value{number = -129}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`int8`}}}
+          json.model.Value{number = -129})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`int8`}}}
+      json.model.Value{number = -129})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: "rejected"
+```
+
+#### int16 32768 is rejected
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "rejected")
+  (λdecoded:model.Term. strings.concat2 "unexpected: " (print.model.term decoded))
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`int16`}}})
+          json.model.Value{number = 32768}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`int16`}}}
+          json.model.Value{number = 32768})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`int16`}}}
+      json.model.Value{number = 32768})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: "rejected"
+```
+
+#### int32 2147483648 is rejected
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "rejected")
+  (λdecoded:model.Term. strings.concat2 "unexpected: " (print.model.term decoded))
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}})
+          json.model.Value{number = 2147483648}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+          json.model.Value{number = 2147483648})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+      json.model.Value{number = 2147483648})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: "rejected"
+```
+
+#### int32 -2147483649 is rejected
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "rejected")
+  (λdecoded:model.Term. strings.concat2 "unexpected: " (print.model.term decoded))
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}})
+          json.model.Value{number = -2147483649}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+          json.model.Value{number = -2147483649})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+      json.model.Value{number = -2147483649})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: "rejected"
+```
+
+#### uint8 256 is rejected
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "rejected")
+  (λdecoded:model.Term. strings.concat2 "unexpected: " (print.model.term decoded))
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint8`}}})
+          json.model.Value{number = 256}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint8`}}}
+          json.model.Value{number = 256})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint8`}}}
+      json.model.Value{number = 256})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: "rejected"
+```
+
+#### uint8 -1 is rejected
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "rejected")
+  (λdecoded:model.Term. strings.concat2 "unexpected: " (print.model.term decoded))
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint8`}}})
+          json.model.Value{number = -1}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint8`}}}
+          json.model.Value{number = -1})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint8`}}}
+      json.model.Value{number = -1})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: "rejected"
+```
+
+#### uint16 65536 is rejected
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "rejected")
+  (λdecoded:model.Term. strings.concat2 "unexpected: " (print.model.term decoded))
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint16`}}})
+          json.model.Value{number = 65536}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint16`}}}
+          json.model.Value{number = 65536})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint16`}}}
+      json.model.Value{number = 65536})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: "rejected"
+```
+
+#### uint32 -1 is rejected
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "rejected")
+  (λdecoded:model.Term. strings.concat2 "unexpected: " (print.model.term decoded))
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint32`}}})
+          json.model.Value{number = -1}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint32`}}}
+          json.model.Value{number = -1})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint32`}}}
+      json.model.Value{number = -1})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: "rejected"
+```
+
+#### uint32 4294967296 is rejected
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "rejected")
+  (λdecoded:model.Term. strings.concat2 "unexpected: " (print.model.term decoded))
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint32`}}})
+          json.model.Value{number = 4294967296}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint32`}}}
+          json.model.Value{number = 4294967296})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint32`}}}
+      json.model.Value{number = 4294967296})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: "rejected"
+```
+
+#### int32 1.5 is rejected
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "rejected")
+  (λdecoded:model.Term. strings.concat2 "unexpected: " (print.model.term decoded))
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}})
+          json.model.Value{number = 1.5}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+          json.model.Value{number = 1.5})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+      json.model.Value{number = 1.5})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: "rejected"
+```
+
+#### int32 2.9 is rejected
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "rejected")
+  (λdecoded:model.Term. strings.concat2 "unexpected: " (print.model.term decoded))
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}})
+          json.model.Value{number = 2.9}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+          json.model.Value{number = 2.9})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+      json.model.Value{number = 2.9})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: "rejected"
+```
+
+#### int32 -1.5 is rejected
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "rejected")
+  (λdecoded:model.Term. strings.concat2 "unexpected: " (print.model.term decoded))
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}})
+          json.model.Value{number = -1.5}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+          json.model.Value{number = -1.5})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+      json.model.Value{number = -1.5})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: "rejected"
+```
+
+#### int8 127 is accepted
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λdecoded:model.Term. print.model.term decoded)
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`int8`}}})
+          json.model.Value{number = 127}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`int8`}}}
+          json.model.Value{number = 127})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`int8`}}}
+      json.model.Value{number = 127})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int8 = 127:int8}}}
+```
+
+#### int8 -128 is accepted
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λdecoded:model.Term. print.model.term decoded)
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`int8`}}})
+          json.model.Value{number = -128}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`int8`}}}
+          json.model.Value{number = -128})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`int8`}}}
+      json.model.Value{number = -128})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int8 = -128:int8}}}
+```
+
+#### uint8 255 is accepted
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λdecoded:model.Term. print.model.term decoded)
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint8`}}})
+          json.model.Value{number = 255}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint8`}}}
+          json.model.Value{number = 255})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint8`}}}
+      json.model.Value{number = 255})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{uint8 = 255:uint8}}}
+```
+
+#### int32 2147483647 is accepted
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λdecoded:model.Term. print.model.term decoded)
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}})
+          json.model.Value{number = 2147483647}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+          json.model.Value{number = 2147483647})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+      json.model.Value{number = 2147483647})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2147483647:int32}}}
+```
+
+#### int32 -2147483648 is accepted
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λdecoded:model.Term. print.model.term decoded)
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}})
+          json.model.Value{number = -2147483648}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+          json.model.Value{number = -2147483648})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
+      json.model.Value{number = -2147483648})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = -2147483648:int32}}}
+```
+
+#### uint32 4294967295 is accepted
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λdecoded:model.Term. print.model.term decoded)
+  (logic.ifElse⟨either string model.Term⟩
+    (equality.equal⟨either string string⟩
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (coders.Coder/decode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+          (decode.jsonCoder
+            maps.empty⟨model.Name⟩⟨model.Type⟩
+            true
+            model.Name{"test"}
+            model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint32`}}})
+          json.model.Value{number = 4294967295}))
+      (eithers.map⟨model.Term⟩⟨string⟩⟨string⟩
+        (λt:model.Term. print.model.term t)
+        (decode.fromJson
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint32`}}}
+          json.model.Value{number = 4294967295})))
+    (decode.fromJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{literal = model.LiteralType{integer = model.IntegerType{`uint32`}}}
+      json.model.Value{number = 4294967295})
+    (left "staged jsonCoder decode disagrees with fromJson")⟨string⟩⟨model.Term⟩)
+expected: print.model.term model.Term{literal = model.Literal{integer = model.IntegerValue{uint32 = 4294967295:uint32}}}
+```
+
 ### wire shape
 
 #### int8

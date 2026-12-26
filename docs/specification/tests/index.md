@@ -35,7 +35,7 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.inference.kernelExamples](inference.kernelExamples.md) | 3 | 0 |
 | [hydra.core.test.inference.nominalTypes](inference.nominalTypes.md) | 26 | 0 |
 | [hydra.core.test.json.parser](json.parser.md) | 49 | 0 |
-| [hydra.core.test.json.roundtrip](json.roundtrip.md) | 102 | 0 |
+| [hydra.core.test.json.roundtrip](json.roundtrip.md) | 121 | 0 |
 | [hydra.core.test.json.writer](json.writer.md) | 45 | 0 |
 | [hydra.core.test.json.yaml](json.yaml.md) | 12 | 0 |
 | [hydra.core.test.lib.chars](lib.chars.md) | 34 | 24 |
@@ -46,7 +46,7 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.lib.functions](lib.functions.md) | 6 | 5 |
 | [hydra.core.test.lib.hashing](lib.hashing.md) | 9 | 9 |
 | [hydra.core.test.lib.lists](lib.lists.md) | 193 | 180 |
-| [hydra.core.test.lib.literals](lib.literals.md) | 205 | 205 |
+| [hydra.core.test.lib.literals](lib.literals.md) | 213 | 213 |
 | [hydra.core.test.lib.logic](lib.logic.md) | 16 | 16 |
 | [hydra.core.test.lib.maps](lib.maps.md) | 63 | 63 |
 | [hydra.core.test.lib.math](lib.math.md) | 729 | 729 |
