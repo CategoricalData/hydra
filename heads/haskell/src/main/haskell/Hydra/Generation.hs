@@ -1957,8 +1957,9 @@ writeDslJsonPackageSplit routingMap distJsonRoot universeModules typeModules = d
 -- eta-expanding targets can compile, see #475). Each derived module is routed to
 -- its owning package via the RoutingMap. The terminal digest/orphan steps run
 -- ONCE over the union of all derived kinds plus the already-written main modules.
-writeDerivedJsonPackageSplit :: RoutingMap -> FilePath -> [Module] -> [Module] -> [Module] -> IO ()
-writeDerivedJsonPackageSplit routingMap distJsonRoot universeModules dslSourceModules encodingSourceModules = do
+-- 'testNames' are universe modules written to src/test/json instead; the orphan prune does not keep them in src/main/json (#1068).
+writeDerivedJsonPackageSplit :: RoutingMap -> FilePath -> S.Set ModuleName -> [Module] -> [Module] -> [Module] -> IO ()
+writeDerivedJsonPackageSplit routingMap distJsonRoot testNames universeModules dslSourceModules encodingSourceModules = do
     dslSources <- reloadTermSignatureSources routingMap distJsonRoot universeModules dslSourceModules
     dslMods <- generateDslModules universeModules dslSources
     encMods <- generateEncoderModules universeModules encodingSourceModules
@@ -1980,7 +1981,9 @@ writeDerivedJsonPackageSplit routingMap distJsonRoot universeModules dslSourceMo
     finalizePerPackageDigests distJsonRoot
     reconcilePackageJsonOrphans routingMap distJsonRoot (writtenMainModules ++ derived)
   where
-    writtenMainModules = filter (not . isNativeOwnedNs) universeModules
+    -- #1068: 'testNames' are universe modules whose JSON belongs under src/test/json, written by the test pass. They
+    -- are not in the main keep-set, so a stray copy under src/main/json is pruned rather than protected.
+    writtenMainModules = filter (\m -> not (isNativeOwnedNs m) && not (S.member (moduleName m) testNames)) universeModules
     isNativeOwnedNs m =
       let ns = unModuleName (moduleName m)
       in L.isPrefixOf "hydra.jvm." ns || L.isPrefixOf "hydra.java." ns || L.isPrefixOf "hydra.python." ns

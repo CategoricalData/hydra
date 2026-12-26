@@ -451,7 +451,7 @@ main = do
   let dslSrcMods = derivedSourcesDsl derived
       encSrcMods = encodingSrcMods
   dslResult <- catch
-    (writeDerivedJsonPackageSplit routingMap distRoot universe dslSrcMods encSrcMods >> return True)
+    (writeDerivedJsonPackageSplit routingMap distRoot buildTestNames universe dslSrcMods encSrcMods >> return True)
     (\e -> do
       putStrLn $ "Error generating derived JSON: " ++ show (e :: SomeException)
       return False)

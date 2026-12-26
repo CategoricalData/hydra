@@ -79,13 +79,16 @@ KERNEL_ORPHAN_NESTED="$KERNEL_MAIN/hydra/eval/lib/lists.json" # renamed-away nam
 JAVA_SENTINEL="$JAVA_MAIN/hydra/zzz_test_405_sentinel.json"   # in a SKIPPED package
 KERNEL_REAL="$KERNEL_MAIN/hydra/core.json"                    # must survive
 KERNEL_MANIFEST="$KERNEL_MAIN/manifest.json"                  # must survive
+BUILD_TEST_SRC="$JSON_ROOT/hydra-build/src/test/json/hydra/build/test/modules.json"
+BUILD_TEST_STRAY="$JSON_ROOT/hydra-build/src/main/json/hydra/build/test/modules.json"  # #1068: test module in a main tree
 
 # Clean up the skip-package sentinel on exit (it is NOT pruned, so we own it).
 cleanup() {
     rm -f "$JAVA_SENTINEL"
     # Best-effort: if the test aborted before the reconcile ran, drop our
     # planted kernel orphans too so we don't leave the tree dirty.
-    rm -f "$KERNEL_ORPHAN" "$KERNEL_ORPHAN_NESTED" 2>/dev/null || true
+    rm -f "$KERNEL_ORPHAN" "$KERNEL_ORPHAN_NESTED" "$BUILD_TEST_STRAY" 2>/dev/null || true
+    rmdir "$(dirname "$BUILD_TEST_STRAY")" 2>/dev/null || true
     rmdir "$KERNEL_MAIN/hydra/eval/lib" "$KERNEL_MAIN/hydra/eval" 2>/dev/null || true
 }
 trap cleanup EXIT
@@ -95,6 +98,10 @@ echo "[setup] planting orphan + sentinel files"
 echo '{"orphan":"stale hydra.phantoms-era dsl wrapper"}' > "$KERNEL_ORPHAN"
 mkdir -p "$(dirname "$KERNEL_ORPHAN_NESTED")"
 echo '{"orphan":"renamed-away namespace dir"}' > "$KERNEL_ORPHAN_NESTED"
+if [ -f "$BUILD_TEST_SRC" ]; then
+    mkdir -p "$(dirname "$BUILD_TEST_STRAY")"
+    cp "$BUILD_TEST_SRC" "$BUILD_TEST_STRAY"
+fi
 mkdir -p "$(dirname "$JAVA_SENTINEL")"
 echo '{"sentinel":"must survive — hydra-java is native-owned, reconcile skips it"}' > "$JAVA_SENTINEL"
 
@@ -124,6 +131,15 @@ if [ -f "$JAVA_SENTINEL" ]; then
     echo "  PASS"; PASS=$((PASS + 1))
 else
     fail "sentinel in skipped package was deleted: $JAVA_SENTINEL"
+fi
+
+echo "[case 4] a hydra-build test module under src/main/json is pruned (#1068)"
+if [ ! -f "$BUILD_TEST_SRC" ]; then
+    echo "  SKIP: $BUILD_TEST_SRC not present"
+elif [ ! -f "$BUILD_TEST_STRAY" ]; then
+    echo "  PASS"; PASS=$((PASS + 1))
+else
+    fail "test module survived under src/main/json: $BUILD_TEST_STRAY"
 fi
 
 echo ""

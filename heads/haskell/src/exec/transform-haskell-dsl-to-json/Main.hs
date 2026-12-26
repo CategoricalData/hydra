@@ -314,7 +314,7 @@ runSinglePackage routingMap fullMainUniverse dslSrcMods encSrcMods pkg srcSet di
           -- encode/decode) are synthesizer-authoritative and must never be
           -- re-inferred/incrementally-cached. Routing distributes each derived
           -- module to its owning package regardless of what triggered the run.
-          writeDerivedJsonPackageSplit routingMap distRoot universe dslSrcMods encSrcMods
+          writeDerivedJsonPackageSplit routingMap distRoot S.empty universe dslSrcMods encSrcMods
     -- #605: route through the per-package incremental test driver rather than
     -- the flat 'writeModulesJson', which re-infers the entire main+test
     -- universe on every cache miss and drives isolated per-package invocations
@@ -371,7 +371,7 @@ runAllPackages routingMap fullMainUniverse dslSrcMods encSrcMods srcSet distRoot
       putStrLn ""
       putStrLn $ "  Generating derived (DSL wrapper + encode + decode) modules for "
         ++ show (length dslSrcMods) ++ " type modules..."
-      writeDerivedJsonPackageSplit routingMap distRoot fullUniverse dslSrcMods encSrcMods
+      writeDerivedJsonPackageSplit routingMap distRoot S.empty fullUniverse dslSrcMods encSrcMods
     "test" -> do
       let allTestMods = concatMap packageTestModules allPackages
       when (null allTestMods) $ do
