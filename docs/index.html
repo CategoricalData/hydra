@@ -5,14 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Hydra</title>
-  <meta name="description" content="Hydra: a strongly typed intermediate language for data, schemas, and code, built on the LambdaGraph data model">
+  <title>Hydra: translingual programming</title>
+  <meta name="description" content="Translingual programming: one program, every language. Write a program once in Hydra, and use it as ordinary source code in numerous mainstream programming languages.">
   <meta name="author" content="Joshua Shinavier et al.">
 
-  <meta property="og:title" content="Hydra">
+  <meta property="og:title" content="Hydra: translingual programming">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://categoricaldata.github.io/hydra/">
-  <meta property="og:description" content="Hydra: a strongly typed intermediate language for data, schemas, and code">
+  <meta property="og:url" content="https://categoricaldata.net/hydra/">
+  <meta property="og:description" content="Translingual programming: one program, every language. Write a program once in Hydra, and use it as ordinary source code in numerous mainstream programming languages.">
 
   <style>
     body {
@@ -34,7 +34,7 @@
     a:hover { text-decoration: underline; }
     .audience-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 1.2em;
       margin-top: 1em;
     }
@@ -57,34 +57,44 @@
 <body>
 
 <h1><a href="https://github.com/CategoricalData/hydra">Hydra</a></h1>
-<p class="tagline">A strongly typed intermediate language for data, schemas, and code, built on the LambdaGraph data model.</p>
+<p class="tagline">Translingual programming: one program, every language.</p>
 
 <p>
-  Programs and domain models written in Hydra map seamlessly to major programming
-  languages (Java, Python, Scala, Lisp, Haskell, and others), data-exchange formats
-  (Protobuf, Avro, JSON, YAML), and graph data models (RDF, SHACL, TinkerPop-style
-  property graphs). Hydra is <em>mutually self-hosting</em>: its own kernel runs
-  natively in any of its complete implementations.
+  Write a program once in Hydra, and use it as ordinary source code in numerous
+  mainstream programming languages. Every complete Hydra implementation passes the
+  same test suite, which holds the generated code to the same behavior in each language.
+</p>
+
+<p>
+  Hydra programs are graphs: types, terms and whole modules are values in one typed
+  graph model. That is what lets one program be translated into many languages, and
+  why Hydra's types and data map directly onto RDF, SHACL, property graphs and other
+  graph models, as well as data-exchange formats such as Protobuf, Avro, JSON and YAML.
+  See the <a href="https://github.com/CategoricalData/hydra#implementations">list of supported languages</a>.
 </p>
 
 <h2>Start here</h2>
 
 <div class="audience-grid">
   <div class="audience-card">
-    <h3>I want to use Hydra</h3>
-    <p><a href="https://github.com/CategoricalData/hydra/blob/main/docs/getting-started.md">Getting started</a> — install the library and pull in a few packages.</p>
+    <h3>I need the same logic in several languages</h3>
+    <p><a href="https://github.com/CategoricalData/hydra/blob/main/docs/getting-started.md">Getting started</a> — install the library in your language.</p>
     <p><a href="https://github.com/CategoricalData/hydra/blob/main/docs/demos.md">Demos</a> — runnable examples with input data and expected output.</p>
   </div>
   <div class="audience-card">
-    <h3>I want to understand Hydra</h3>
-    <p><a href="https://github.com/CategoricalData/hydra/wiki/Concepts">Concepts</a> — the type system, LambdaGraph, the design.</p>
-    <p><a href="https://github.com/CategoricalData/hydra/wiki/Design">Design</a> — the rationale behind each major choice.</p>
-    <p><a href="https://bit.ly/hydra-design-doc">Design paper</a> — the original LambdaGraph framing.</p>
+    <h3>I work with RDF or property graphs</h3>
+    <p><a href="https://github.com/CategoricalData/hydra/wiki/Property-graphs">Property graphs</a> and <a href="https://github.com/CategoricalData/hydra/wiki/RDF">RDF</a> — the models, validation and mappings.</p>
+    <p><a href="https://github.com/CategoricalData/hydra/blob/main/docs/encodings-getting-started.md">Encodings walk-through</a> — Hydra types and data as graphs.</p>
   </div>
   <div class="audience-card">
-    <h3>I want to contribute</h3>
-    <p><a href="https://github.com/CategoricalData/hydra">Source code</a> — the main GitHub repository.</p>
-    <p><a href="https://github.com/CategoricalData/hydra/blob/main/docs/recipes/index.md">Developer recipes</a> — step-by-step guides for extending the kernel.</p>
+    <h3>I want the theory</h3>
+    <p><a href="https://github.com/CategoricalData/hydra/blob/main/docs/specification/index.md">Specification</a> — the normative definition of the language.</p>
+    <p><a href="https://github.com/CategoricalData/hydra/wiki/Concepts">Concepts</a> and <a href="https://github.com/CategoricalData/hydra/wiki/Design">Design</a> — the type system, the LambdaGraph background, and the rationale.</p>
+  </div>
+  <div class="audience-card">
+    <h3>I build languages, or want to contribute</h3>
+    <p><a href="https://github.com/CategoricalData/hydra/blob/main/docs/bootstrap-matrix.md">Bootstrap matrix</a> — mutual self-hosting, pair by pair.</p>
+    <p><a href="https://github.com/CategoricalData/hydra">Source code</a> and <a href="https://github.com/CategoricalData/hydra/blob/main/docs/recipes/index.md">developer recipes</a>.</p>
   </div>
 </div>
 
@@ -104,7 +114,7 @@
 
 <h3>API documentation</h3>
 
-<p>Per-package API documentation is published for every language Hydra maps into,
+<p>Per-package API documentation is published for Java, Python, and Scala,
 cross-linked across packages:</p>
 
 <ul>
@@ -116,8 +126,8 @@ cross-linked across packages:</p>
 <h2>Learn more</h2>
 
 <ul>
-  <li><a href="https://bit.ly/hydra-design-doc">Design document</a> — the original LambdaGraph / Hydra design paper</li>
-  <li><a href="https://bit.ly/lg-kgc2024">LambdaGraph at KGC 2024</a> (presentation)</li>
+  <li><a href="https://bit.ly/hydra-design-doc">Design document</a> — the original 2021 Hydra design document</li>
+  <li><a href="https://bit.ly/lg-kgc2024">Graphs, logics, and lambda calculus</a> — the LambdaGraph presentation (KGC 2024)</li>
   <li><a href="https://gdotv.com/blog/introducing-hydra/">Introducing Hydra</a> — blog post by G.V (Amber Lennox)</li>
   <li><a href="https://www.slideshare.net/joshsh/transpilers-gone-wild-introducing-hydra">Transpilers Gone Wild: Introducing Hydra</a> (slides)</li>
   <li><a href="https://docs.google.com/presentation/d/1PF0K3KtopV0tMVa0sGBW2hDA7nw-cSwQm6h1AED1VSA">Extended slide deck</a></li>
@@ -127,8 +137,8 @@ cross-linked across packages:</p>
 <h2>Community</h2>
 
 <ul>
-  <li><a href="https://bit.ly/lg-discord">Discord</a> — the LambdaGraph community server</li>
-  <li><a href="https://github.com/CategoricalData/HydraPop">HydraPop</a> — translingual TinkerPop validation built on Hydra</li>
+  <li><a href="https://bit.ly/lg-discord">Discord</a> — the Hydra community server</li>
+  <li><a href="https://github.com/CategoricalData/hydra#projects-using-hydra">Projects using Hydra</a></li>
 </ul>
 
 <footer>

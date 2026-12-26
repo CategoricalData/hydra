@@ -1,28 +1,37 @@
 # Hydra
 
-Hydra is a strongly typed intermediate language for data, schemas, and code.
-Programs and domain models written in Hydra map directly to major programming languages
-like Java, Scala, and Python, to data exchange formats like Protobuf, Avro, and JSON,
-and to graph data models like RDF and labeled property graphs.
+**Translingual programming: one program, every language.**
+
+Write a program once in Hydra, and use it as ordinary source code in numerous mainstream programming languages.
+Every complete Hydra implementation passes the same test suite,
+which holds the generated code to the same behavior in each language.
+
+Hydra programs are graphs: types, terms and whole modules are values in one typed graph model.
+That is what lets one program be translated into many languages,
+and why Hydra's types and data map directly onto RDF, property graphs and other graph models.
+Hydra also maps to data exchange formats like Protobuf, Avro, and JSON.
+The [Implementations](#implementations) table lists the supported languages and the status of each.
 
 Hydra has been used in production at Microsoft for data modeling, validation, and transforms;
 its predecessor [Dragon](https://www.uber.com/blog/dragon-schema-integration-at-uber-scale/)
 drove data integration and graph construction at Uber.
-Expressive enough to define and compile its own kernel —
-the core types, functions, and tools which make up the language itself —
-Hydra is built on the [LambdaGraph](https://bit.ly/lg-kgc2024) data model,
-which establishes an isomorphism between labeled [hypergraphs](https://en.wikipedia.org/wiki/Hypergraph)
-and [typed lambda calculus](https://en.wikipedia.org/wiki/Typed_lambda_calculus):
-in Hydra, programs are graphs, and graphs are programs
-(see [The LambdaGraph isomorphism](https://github.com/CategoricalData/hydra/wiki/Concepts#the-lambdagraph-isomorphism)).
+
+## Where to start
+
+| If you... | Start with |
+|---|---|
+| need the same logic in more than one programming language | [Getting started](docs/getting-started.md), then the [demos](docs/demos.md) |
+| work with RDF, SHACL or property graphs | [Property graphs](https://github.com/CategoricalData/hydra/wiki/Property-graphs), [RDF](https://github.com/CategoricalData/hydra/wiki/RDF), and the [encodings walk-through](docs/encodings-getting-started.md) |
+| care about type theory and formal foundations | the [specification](docs/specification/index.md) and [Background](#background) |
+| build or port programming languages | [Mutual self-hosting](#mutual-self-hosting), the [bootstrap matrix](docs/bootstrap-matrix.md), and [Creating a new Hydra implementation](docs/recipes/new-implementation.md) |
 
 ## Use cases
 
-* **Translingual programming**. Write a program or domain model once in a Hydra DSL,
-  using the host language you are most comfortable with, and the same logic becomes
-  available in every other supported language, with test-driven guarantees of semantic equivalence.
+* **Translingual programming**. Write a program or domain model once, in Hydra's textual syntax
+  or in a DSL embedded in the host language you are most comfortable with,
+  and the same logic becomes available in every other supported language.
   The Hydra kernel is the most thoroughly exercised example: a working programming language, with its
-  tests, ported across nine languages from a single source of truth.
+  tests, generated into every complete implementation from a single source of truth.
 * **Graph construction**. Hydra supports TinkerPop-style property graphs
   as well as [RDF](https://en.wikipedia.org/wiki/Resource_Description_Framework)
   and [SHACL](https://en.wikipedia.org/wiki/SHACL),
@@ -69,38 +78,44 @@ The same kernel function exists, with the same behavior, on every host:
 and a complete example that builds a property-graph schema and validates a graph against it.
 To build Hydra itself from source, start with [Contributing](CONTRIBUTING.md).
 
-## Translingual features
+## How translingual programming works
 
-Hydra's most distinctive properties come from its graph foundations, and from being a single programming language kernel that
-runs natively in multiple host languages. Its ability to translate any valid program -- including its own kernel --
-into any supported language distinguishes it from conventional polyglot tooling.
-(A *host* language is one in which Hydra runs natively, and in which you can write Hydra programs;
+Hydra is a single programming language kernel that runs natively in multiple host languages.
+It translates any valid Hydra program, including its own kernel, into any supported language,
+which distinguishes it from conventional polyglot tooling.
+(A *host* language is one in which Hydra runs natively;
 a *target* language is one into which Hydra generates code. Every host is also a target.)
 
-Hydra is *mutually self-hosting*: starting from one of its implementations,
-the kernel can be regenerated into another host language, and that regenerated
-implementation can in turn regenerate the first — without dependency on the original
-source language.
-Nine languages are complete Hydra implementations today — Haskell (Hydra's original bootstrapping
-language), Java, Python, Scala, TypeScript, and four dialects of Lisp (Clojure, Scheme,
-Common Lisp, and Emacs Lisp) — and all of them pass the
-[hydra-kernel test suite](https://github.com/CategoricalData/hydra/wiki/Testing).
-Haskell, Java, and Python regenerate one another in every direction,
-and the Java and Python hosts each generate all nine languages with the full test suite passing;
-the [bootstrap matrix](docs/bootstrap-matrix.md) records the verified status of every host/target pair.
-Haskell, Java, Python, and Scala are also *authoring* hosts, in which you write Hydra programs in a native DSL;
-the other implementations host generation but do not yet author Hydra sources in their own language.
-Additional ports are in active development; see the [Implementations](#implementations) table below
-for the full set.
+You write Hydra modules in Hydra's own textual syntax (`.hydra` files)
+or in a DSL embedded in a host language.
+Java, Python, Scala, and Haskell are *authoring* hosts with such a DSL today;
+the other implementations host code generation but do not yet author Hydra sources in their own language.
 
-The hydra-kernel test suite is what makes translingual programming real rather than
-aspirational: it ensures every program behaves the same when translated into each supported language,
-which is essential in heterogeneous environments where the same logic must be manifested identically
-across more than one programming language.
-Examples where this is useful are Gremlin language variants in Apache TinkerPop,
-where the same queries/programs need to produce identical results against the same data in different runtime environments,
+The [hydra-kernel test suite](https://github.com/CategoricalData/hydra/wiki/Testing) is what makes
+translingual programming real rather than aspirational:
+it is generated into each language along with the kernel, and every complete implementation must pass it.
+This matters in heterogeneous environments where the same logic must behave identically
+in more than one programming language.
+Examples are Gremlin language variants in Apache TinkerPop,
+where the same queries must produce identical results against the same data in different runtime environments,
 database clients which expose the same API and validation logic in different languages,
 and heterogeneous distributed systems.
+
+### Mutual self-hosting
+
+Hydra is *mutually self-hosting*: its kernel is written in Hydra, and starting from one implementation,
+the kernel can be regenerated into another host language, and that regenerated
+implementation can in turn regenerate the first, without dependency on the original source language.
+The complete Hydra implementations today are Java, Python, Scala, TypeScript,
+Haskell (Hydra's original bootstrapping language), and four dialects of Lisp
+(Clojure, Common Lisp, Scheme, and Emacs Lisp); all of them pass the hydra-kernel test suite.
+The Java, Python, and Haskell implementations regenerate one another in every direction,
+and the Java and Python implementations each generate every complete implementation
+with the full test suite passing;
+the [bootstrap matrix](docs/bootstrap-matrix.md) records the verified status of every host/target pair.
+As far as we know, no other language has demonstrated this.
+Additional ports are in active development; see the [Implementations](#implementations) table below
+for the full set.
 
 ## Specification
 
@@ -118,6 +133,16 @@ The specification is a work in progress (currently **Draft**):
   and table of contents
 - [Textual syntax](docs/specification/syntax.md) — the syntax of terms, types, and their
   dependencies
+
+## Background
+
+Hydra's design follows the LambdaGraph approach,
+which extends the Curry-Howard correspondence to labeled [hypergraphs](https://en.wikipedia.org/wiki/Hypergraph):
+[typed lambda terms](https://en.wikipedia.org/wiki/Typed_lambda_calculus) and graphs are two views of one structure.
+The current specification is the normative definition of the language;
+the [LambdaGraph presentation](https://bit.ly/lg-kgc2024) (KGC 2024) and
+[The LambdaGraph isomorphism](https://github.com/CategoricalData/hydra/wiki/Concepts#the-lambdagraph-isomorphism)
+on the wiki give the background.
 
 ## Releases
 
@@ -144,18 +169,18 @@ with the primitive functions and bootstrapping infrastructure required to make H
 a complete programming language on that host. Each head is an independent point of
 entry to Hydra: you can pick the head you're most comfortable with and ignore the others.
 
-For how well-supported each language is — a support-tier model
-(production-supported / conformance target / experimental head bud) graded on test-suite pass,
-self-hosting, runtime completeness, authoring, and published artifacts — see
+This table is the authoritative list of supported languages; other pages link here instead of repeating it.
+For how each language is classified (generation and authoring capability, self-hosting,
+conformance, and published artifacts), see
 [Language support](https://github.com/CategoricalData/hydra/wiki/Language-support) on the wiki.
 
 | Head | Status | Description |
 |---|---|---|
-| [Haskell](packages/hydra-haskell/README.md) | Complete | Complete implementation and a build host: the kernel is authored as textual `.hydra` sources (with Haskell DSL twins kept in lock-step) and Hydra code-generates itself from them, so Haskell both self-hosts and drives the build. Published to Hackage. |
 | [Java](packages/hydra-java/README.md) | Complete | Complete implementation and a build host: self-hosts and its native coder generates Hydra into the JVM. Published to Maven Central. |
 | [Scala](packages/hydra-scala/README.md) | Complete | Complete implementation and a build host: self-hosts on the JVM and its native coder participates in the build. Published to Maven Central. |
 | [Python](packages/hydra-python/README.md) | Complete | Complete implementation: self-hosts and passes the hydra-kernel test suite. Published to PyPI and conda-forge. |
 | [TypeScript](packages/hydra-typescript/README.md) | Complete | Complete implementation: self-hosts and passes the hydra-kernel test suite. Published to npm. |
+| [Haskell](packages/hydra-haskell/README.md) | Complete | Complete implementation and a build host: the kernel is authored as textual `.hydra` sources (with Haskell DSL twins kept in lock-step) and Hydra code-generates itself from them, so Haskell both self-hosts and drives the build. Published to Hackage. |
 | [Clojure](packages/hydra-lisp/hydra-clojure/README.md) | Complete | Complete implementation: self-hosts on the JVM and passes the hydra-kernel test suite. Shares the Lisp-family coder. |
 | [Common Lisp](packages/hydra-lisp/hydra-common-lisp/README.md) | Complete | Complete implementation: self-hosts and passes the hydra-kernel test suite. Shares the Lisp-family coder. |
 | [Scheme](packages/hydra-lisp/hydra-scheme/README.md) | Complete | Complete implementation: self-hosts and passes the hydra-kernel test suite. Shares the Lisp-family coder. |
@@ -184,7 +209,7 @@ kernel.
 | [hydra-rdf](packages/hydra-rdf/README.md) | RDF 1.1, SHACL, OWL 2, ShEx, and XML Schema syntax models; N-Triples serialization. |
 | [hydra-lsp](packages/hydra-lsp/README.md) | The Hydra language server, written in Hydra. In progress; not yet published. |
 | [hydra-bench](packages/hydra-bench/README.md) | Synthetic inference benchmark workloads. Opt-in: not part of default sync. |
-| [hydra-haskell](packages/hydra-haskell/README.md), [hydra-java](packages/hydra-java/README.md), [hydra-python](packages/hydra-python/README.md), [hydra-scala](packages/hydra-scala/README.md), [hydra-lisp](packages/hydra-lisp/README.md), [hydra-typescript](packages/hydra-typescript/README.md), [hydra-go](packages/hydra-go/README.md), [hydra-rocq](packages/hydra-rocq/README.md), [hydra-wasm](packages/hydra-wasm/README.md) | Per-language coder packages (DSL sources for translating Hydra modules to each target). See the [Implementations](#implementations) table for head status. |
+| [hydra-java](packages/hydra-java/README.md), [hydra-python](packages/hydra-python/README.md), [hydra-scala](packages/hydra-scala/README.md), [hydra-typescript](packages/hydra-typescript/README.md), [hydra-haskell](packages/hydra-haskell/README.md), [hydra-lisp](packages/hydra-lisp/README.md), [hydra-go](packages/hydra-go/README.md), [hydra-rocq](packages/hydra-rocq/README.md), [hydra-wasm](packages/hydra-wasm/README.md) | Per-language coder packages (DSL sources for translating Hydra modules to each target). See the [Implementations](#implementations) table for head status. |
 
 #### Host-native overlays
 
@@ -203,7 +228,7 @@ See [docs/overlays.md](docs/overlays.md) for how the overlay system works.
 ## Getting help
 
 Questions, ideas, or something not working?
-Join the [Hydra Discord](https://bit.ly/lg-discord) (the LambdaGraph community server)
+Join the [Hydra Discord](https://bit.ly/lg-discord) (the Hydra community server)
 or [open a GitHub issue](https://github.com/CategoricalData/hydra/issues).
 
 ## Resources
@@ -220,9 +245,10 @@ or [open a GitHub issue](https://github.com/CategoricalData/hydra/issues).
 ### Concepts and design
 
 - **[Concepts](https://github.com/CategoricalData/hydra/wiki/Concepts)** — core type system, terms, modules, and design principles.
-- **[Property graphs](https://github.com/CategoricalData/hydra/wiki/Property-graphs)** — Hydra's hypergraph foundation and its relationship to TinkerPop-style property graphs.
+- **[Property graphs](https://github.com/CategoricalData/hydra/wiki/Property-graphs)** — Hydra's property graph model and its relationship to TinkerPop-style property graphs.
 - **[RDF support](https://github.com/CategoricalData/hydra/wiki/RDF)** — modeling, validation, and emission for RDF, SHACL, and related semantic-web formats.
 - **[JSON format](docs/specification/json-format.md)** — the language-neutral interchange format for kernel modules.
+- **[Language support](https://github.com/CategoricalData/hydra/wiki/Language-support)** — how each supported language is classified.
 
 ### For contributors
 
@@ -236,10 +262,27 @@ or [open a GitHub issue](https://github.com/CategoricalData/hydra/issues).
 - **[Build system](docs/build-system.md)** — pipeline phases, caching layers, and what triggers regeneration.
 - **Editor support (not yet published)** — [`editors/vscode`](editors/vscode/README.md) provides syntax highlighting for `.hydra` files.
 
+### Projects using Hydra
+
+A few projects built with Hydra (a sample, not a complete or maintained list).
+
+From the community:
+
+- **[Grace Commons](https://github.com/scottromack/grace-commons)** — Intent-Driven Design: business concepts
+  written in structured English and model-checked, with Hydra generating the derived code.
+- **[SOV](https://tangled.org/nalenz.org/sov)** — sovereign infrastructure from one typed specification
+  (a server, its websites, DNS, git, backups and recovery), written as `.hydra` modules and compiled with Hydra.
+
+From the Hydra project:
+
+- **[hydra-lean-kernel](https://github.com/CategoricalData/hydra-lean-kernel)** — a Lean 4 kernel checker,
+  written once in Hydra and run in many languages.
+- **[hydra-agents](https://github.com/CategoricalData/hydra-agents)** — an agentic development framework for
+  projects built with Hydra.
+
 ### Talks, demos, and community
 
-- **[Hydra Discord](https://bit.ly/lg-discord)** — the LambdaGraph community server.
-- **[HydraPop](https://github.com/CategoricalData/HydraPop)** — translingual property-graph and TinkerPop validation extensions for Hydra (Java + Python).
+- **[Hydra Discord](https://bit.ly/lg-discord)** — the Hydra community server.
 - **[Introductory blog post](https://gdotv.com/blog/introducing-hydra/)** by G.V (Amber Lennox).
 - Earlier presentations: [Transpilers Gone Wild](https://www.slideshare.net/joshsh/transpilers-gone-wild-introducing-hydra), and a [longer technical deck](https://docs.google.com/presentation/d/1PF0K3KtopV0tMVa0sGBW2hDA7nw-cSwQm6h1AED1VSA).
 - The original [design document](https://bit.ly/hydra-design-doc).
