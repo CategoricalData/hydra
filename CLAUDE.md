@@ -64,7 +64,7 @@ graphs with deep support for polymorphism.
 
 ## Where code lives
 
-- **`packages/`** holds each package's DSL-based module definitions, plus source-language helpers used to write them.
+- **`packages/`** holds each package's module definitions (textual `.hydra` sources, or host-language DSLs), plus source-language helpers used to write them.
 - **`heads/`** holds per-host runtimes that run those modules after translation to a target language.
 - **`overlay/`** holds hand-written, language-specific source that is *copied onto* the generated
   distribution packages to make them complete. The governing equation:
