@@ -19,6 +19,7 @@ This page lists the kinds, how to run one, and what happens to its findings.
 | Round-trip and idempotence | Checks properties over the real corpus in `dist/json` and the `.hydra` sources: print then parse, decode then encode, re-inference, re-running a pass | printer and parser bugs, non-idempotent passes |
 | Performance review | Profiles the critical paths (JSON, inference, code generation, host primitives, the build) | super-linear algorithms, and correctness bugs along the way |
 | Mutation testing | Injects small bugs into kernel functions and counts how many the kernel test suite catches | untested functions and branches, and real bugs found while writing the missing tests |
+| Scaling | Times each primitive operation on every host at n and 4n, and flags exponents above the operation's expected complexity | per-operation copying and other super-linear costs the kernel's small inputs hide |
 | Compiler and linter warnings | Runs each host's strictest checks (`ghc -Wall`, `scalac`, `javac -Xlint:all`, `tsc`, ruff, the Lisp compilers) over the generated code | non-exhaustive `case` expressions in kernel source, dead code, coder hazards |
 
 General reviews catch security issues incidentally, but they're no substitute for the dedicated security pass.
@@ -49,6 +50,11 @@ Practical points that made past rounds work:
   Under a memory cap, JVM compilers need `MALLOC_ARENA_MAX=2` and `-XX:+UseSerialGC`.
 - **Watch shared state:** the kernel's file and system test groups share `/tmp/hydra-testing`, so never run them in
   parallel.
+- **Re-justify documented trade-offs.** A comment saying a cost is deliberate records a past decision, often made
+  for a prototype. Note its date and purpose, and check it against the current bar (Hydra is approaching 1.0)
+  rather than accepting it.
+- **Test asymptotics, not just today's workloads.** The kernel's own inputs are small, so a profile of them can hide an
+  O(n) step per operation. Time each operation at n and 4n on every host, independent of how the kernel uses it.
 - **Kill only by explicit PID**; a `pkill -f` pattern that matches your own command line kills your own shell.
 
 The deliverables are a ranked report, with file and line evidence for each finding, and a set of issue drafts.
