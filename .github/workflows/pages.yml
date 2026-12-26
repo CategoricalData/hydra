@@ -230,7 +230,6 @@ jobs:
             [hydra-java]="hydra-kernel hydra-jvm"
             [hydra-scala]="hydra-kernel hydra-jvm"
             [hydra-build]="hydra-kernel"
-            [hydra-go]="hydra-kernel"
             [hydra-haskell]="hydra-kernel"
             [hydra-lisp]="hydra-kernel"
             [hydra-python]="hydra-kernel"
@@ -273,7 +272,6 @@ jobs:
             hydra-rdf
             hydra-jvm
             hydra-build
-            hydra-go
             hydra-haskell
             hydra-java
             hydra-lisp
@@ -366,7 +364,7 @@ jobs:
           # Python modules). Install every package up front so autodoc can import
           # cross-package references from the shared venv.
           PACKAGES=(
-            hydra-kernel hydra-rdf hydra-jvm hydra-build hydra-go hydra-haskell
+            hydra-kernel hydra-rdf hydra-jvm hydra-build hydra-haskell
             hydra-java hydra-lisp hydra-pg hydra-python hydra-scala hydra-typescript
           )
           for pkg in "${PACKAGES[@]}"; do
@@ -386,7 +384,6 @@ jobs:
             [hydra-java]="hydra-kernel hydra-jvm"
             [hydra-scala]="hydra-kernel hydra-jvm"
             [hydra-build]="hydra-kernel"
-            [hydra-go]="hydra-kernel"
             [hydra-haskell]="hydra-kernel"
             [hydra-lisp]="hydra-kernel"
             [hydra-python]="hydra-kernel"
@@ -449,7 +446,7 @@ jobs:
           }
 
           # Build in dependency order: kernel, then rdf/jvm, then the rest.
-          for pkg in hydra-kernel hydra-rdf hydra-jvm hydra-build hydra-go \
+          for pkg in hydra-kernel hydra-rdf hydra-jvm hydra-build \
                      hydra-haskell hydra-java hydra-lisp hydra-pg hydra-python \
                      hydra-scala hydra-typescript; do
             build_pkg "$pkg"
@@ -523,7 +520,7 @@ jobs:
           # (by hydra-pg), hydra-jvm (by hydra-java and hydra-scala) — so publish
           # just those to the local ivy cache, leaves-first, for resolution.
           PACKAGES=(
-            hydra-kernel hydra-rdf hydra-jvm hydra-build hydra-go hydra-haskell
+            hydra-kernel hydra-rdf hydra-jvm hydra-build hydra-haskell
             hydra-java hydra-lisp hydra-pg hydra-python hydra-scala hydra-typescript
           )
           declare -A DEPS=(
@@ -534,7 +531,6 @@ jobs:
             [hydra-java]="hydra-kernel hydra-jvm"
             [hydra-scala]="hydra-kernel hydra-jvm"
             [hydra-build]="hydra-kernel"
-            [hydra-go]="hydra-kernel"
             [hydra-haskell]="hydra-kernel"
             [hydra-lisp]="hydra-kernel"
             [hydra-python]="hydra-kernel"
