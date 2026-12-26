@@ -8,9 +8,9 @@ is stale.
 It is for the project that has its own modules depending on `hydra-kernel` — and Hydra itself is one such project.
 The key words MUST, MUST NOT, SHOULD, and MAY are to be interpreted as described in RFC 2119.
 Provisions follow the [provisions convention](../index.md#provisions) and are named under `hydra.build`.
-Parts still being designed ([#958](https://github.com/CategoricalData/hydra/issues/958),
-[#672](https://github.com/CategoricalData/hydra/issues/672), [#711](https://github.com/CategoricalData/hydra/issues/711))
-are marked *provisional*.
+The load, update and constructed-module steps ([#711](https://github.com/CategoricalData/hydra/issues/711),
+[#672](https://github.com/CategoricalData/hydra/issues/672), [#958](https://github.com/CategoricalData/hydra/issues/958))
+have landed as Hydra definitions; provisions whose hosts have not yet adopted them are marked *provisional*.
 
 ## Scope
 
@@ -65,8 +65,10 @@ file system, caching scripts, CI), which is the subject of platform neutrality, 
 Hydra's instance of this check, and the claim that Hydra itself meets the provision, is tracked in
 [#974](https://github.com/CategoricalData/hydra/issues/974).
 
-*Provisional (#672, #711, #958):* until the transformation steps are Hydra definitions, parts of them run in host-specific
-code (see the gaps noted on each page), so a project built with Hydra today does not yet meet this provision in full.
+*Partly met:* loading, update and constructed-module evaluation for `.hydra`-sourced packages are Hydra definitions
+(`hydra.build.load`, `hydra.build.updatejson`, `hydra.build.modules`), but change detection and the generator identity are
+still host-specific code, and DSL-authored packages are still loaded by their host (see the gaps noted on each page), so a
+project built with Hydra today does not yet meet this provision in full.
 This part states the target the pages above are written to.
 
 A step that is allowed to be specific to one host is a *first step* only: a bootstrap that produces the first build host

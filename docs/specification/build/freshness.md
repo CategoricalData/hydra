@@ -4,7 +4,7 @@
 
 This chapter specifies how a build decides that generated output is still valid and need not be regenerated:
 the per-module hashes, the digest files, and when a module or a package MUST be regenerated.
-Sections marked *provisional* depend on work still landing (#958, #672).
+Sections marked *provisional* depend on work not yet in the hosts (#958).
 The key words MUST, MUST NOT, SHOULD, and MAY are to be interpreted as described in RFC 2119.
 Provisions follow the [provisions convention](../index.md#provisions).
 
@@ -35,8 +35,9 @@ A module's declared dependency list MUST NOT be trusted as complete.
 dependent's source unchanged, and a dependency can be introduced without ever being declared (#508, #701).
 *Checked by:* the reference-edge computation `moduleReferenceEdges` (using the kernel's `termDependencyNames`) and its tests
 in the Haskell host's suite (#701).
-*Gap, closing:* the host-neutral definition is `hydra.build.merkle.moduleReferenceEdges` (#958, provisional; it will be the
-reference implementation for every host); until it lands, this provision is checked by the Haskell implementation only.
+*Gap:* the host-neutral definition `hydra.build.merkle.moduleReferenceEdges` (#958) has landed, but the hosts' digest code
+still uses the Haskell implementation, and no test in `hydra.build.test` covers the definition; the provision is checked by
+the Haskell implementation only until a host adopts it.
 
 **HYDRA-BUILD-FRESHNESS-MERKLE** (requirement).
 A module's hash is `hash(X) = H(own(X), hash(d₁), …, hash(dₙ))`, where `own(X)` is the SHA-256 of the module's
@@ -47,8 +48,8 @@ component share one value, so a mutually recursive group does not loop.
 The own-hash function is a parameter of the computation (`Module -> either Error Hash`), so a caller may hash a module's
 interface only; the digest recorded in `InputDigest.moduleHashes` uses the authoritative source.
 *Checked by:* `computeMerkleHashes` and its tests (#701).
-*Gap, closing:* as above, the reference implementation will be `hydra.build.merkle` (`merkleHashes`, `merkleHashesWith`, which
-seeds the hashes of modules outside the package); Haskell-only until it lands.
+*Gap:* as above, the host-neutral definition is `hydra.build.merkle` (`merkleHashes`, `merkleHashesWith`, which seeds the
+hashes of modules outside the package), not yet adopted by the hosts.
 
 A change to a module therefore changes the hash of every module that transitively references it, and nothing else.
 
@@ -108,21 +109,24 @@ from a composition of identities for the kernel, the coder, the runtime and the 
 building Hydra and is described in [build-system.md](../../build-system.md#the-per-target-generator-stamp).
 When the computation is a Hydra definition, it is cited here.
 
-## 6. Provisional: constructed modules and the shared digest
+## 6. Constructed modules and the shared digest
 
-*Provisional until #958 lands.* The following are the intended provisions, stated so that the dependent work has a target.
+The definitions exist (#958); the hosts have not yet adopted them for the digests they write, so the provisions below are
+provisional in that sense only.
 
 **HYDRA-BUILD-FRESHNESS-CONSTRUCTED-INPUTS** (requirement, provisional).
 The hash of a [constructed module](modules.md) is its input hash: the Merkle closure (declared dependencies plus actual
 references) of the builder's module and of the evaluator's modules, plus each dependency package's `selfHash`.
 It is recorded in `InputDigest.moduleHashes` under the constructed module's name, with no change to the digest schema; a
 change to the evaluator makes every module it constructs stale.
-*Checked by:* `hydra.build.merkle.constructedModuleInputHash` (#958), which fails if a root has no hash.
+*Checked by:* `hydra.build.merkle.constructedModuleInputHash`, which fails if a root has no hash.
 
 **HYDRA-BUILD-FRESHNESS-SHARED-DIGEST** (requirement, provisional).
-The module hashes are computed and recorded by a single definition shared by all hosts, `hydra.build.merkle` (a `.hydra`-only
-module of hydra-build, #958), so that every host computes the
-same hash for the same sources and a digest written by one host is valid for another.
+The module hashes are computed by a single definition shared by all hosts, `hydra.build.merkle` (a `.hydra`-only module of
+hydra-build), so that every host computes the same hash for the same sources and a digest written by one host is valid
+for another.
+*Checked by:* none yet: no host calls `hydra.build.merkle` for its digests (the Haskell host uses its own), and the cross-host
+check does not compare digests.
 
 ## 7. What this chapter does not cover
 

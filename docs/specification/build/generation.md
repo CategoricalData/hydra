@@ -4,7 +4,7 @@
 
 This chapter specifies the code-generation contract: what a target coder receives and produces, the steps from sources to
 distribution that a host drives, and how a project consumes a published Hydra host.
-Sections marked *provisional* depend on work still landing (#672, #711, #958).
+The load and update steps are now Hydra definitions (#711, #672, #958); the limits of what has landed are stated where they apply.
 The key words MUST, MUST NOT, SHOULD, and MAY are to be interpreted as described in RFC 2119.
 Provisions follow the [provisions convention](../index.md#provisions).
 
@@ -26,10 +26,11 @@ Steps 1–3 (and the decision of which steps to skip, [freshness](freshness.md))
 to the host; a host driver supplies file input and output around them (the orchestration around the steps is the subject of
 [platform neutrality](index.md#platform-neutrality), not of host neutrality).
 
-*Provisional (#672, #711).* The pure core of steps 1–3 will be Hydra definitions in `hydra.build`: `hydra.build.load.loadPackage`
-(#711) for step 1 and `hydra.build.updatejson.updatePackage` (#672) for steps 2–3, each taking the contents of the files it
-needs and returning the contents to write, so that a host does only file I/O.
-Until they land, the same steps are performed by host drivers calling the kernel functions named below.
+The pure core of steps 1–3 is Hydra definitions in `hydra.build`: `hydra.build.load.loadPackage` for step 1, and
+`hydra.build.updatejson.updatePackage` for steps 1–3 of a `.hydra`-sourced package (§4), each taking the contents of the
+files it needs and returning the contents to write, so that a host does only file input and output.
+What has landed covers `.hydra`-sourced packages only; a package with DSL-authored modules still has a host-specific
+step 1 ([packages](packages.md#4-source-format)).
 
 ## 2. The coder contract
 
@@ -86,57 +87,54 @@ backward-incompatible change is not yet published are implementation matters, an
 [build-system.md](../../build-system.md#consuming-published-hosts) and
 [migration-shims.md](../../recipes/migration-shims.md).
 
-## 4. Provisional: the host-neutral update step
+## 4. The host-neutral update step
 
-*Provisional until #672 and #711 land.*
-
-**HYDRA-BUILD-GENERATION-UPDATE-PURE** (requirement, provisional).
-`hydra.build.updatejson.updatePackage` MUST be a pure Hydra definition, with this shape (#672; the field names of the result
-may still change):
+**HYDRA-BUILD-GENERATION-UPDATE-PURE** (requirement).
+`hydra.build.updatejson.updatePackage` is a pure Hydra definition that regenerates a `.hydra`-sourced package's `dist/json`:
 
 ```
-updatePackage
-  : string                      -- package name
-  -> PackageDescriptor          -- its package.json (hydra.build.format)
-  -> list PackageManifest       -- the dependency packages' manifests (transitive closure)
-  -> list Module                -- the dependency packages' modules, as read from their dist/json (already inferred)
-  -> list (string, string)      -- the package's sources: (path under src/main/hydra, text), in any order
-  -> list string                -- output paths that exist now, relative to dist/json/<pkg>
-  -> optional InputDigest       -- the package's previous digest; none = regenerate everything
-  -> either string PackageUpdate
-
-PackageUpdate = record
-  writes:  list (string, string)   -- (path relative to dist/json/<pkg>, file text), the manifest included
-  deletes: list string             -- existing paths neither written nor protected (the orphan prune)
-  digest:  InputDigest             -- the new digest
+updatePackage bootstrap descriptorText depModules depManifestTexts sources existing
+  bootstrap        -- the bootstrap graph and primitive signatures the host supplies
+  descriptorText   -- the contents of the package's package.json
+  depModules       -- the dependency packages' modules, as read from their dist/json
+  depManifestTexts -- the contents of the dependency packages' manifest.json files
+  sources          -- the package's sources: (path under src/main/hydra, text)
+  existing         -- the output paths that exist now, relative to dist/json/<pkg>
+  result           -- either an error, or (writes, deletes):
+                      writes  = (path, text) pairs, the manifest and data files included
+                      deletes = the existing paths that are not written
 ```
 
-It performs no input or output; the host lists and reads the files, calls it, writes each file whose contents changed, and
-deletes.
+It performs no input or output: the host lists and reads the files, calls it, writes each file (a host MAY skip a file whose
+contents are unchanged), and deletes.
+It parses the sources with `loadPackage`'s rules, evaluates the descriptor's constructed modules
+(`hydra.build.modules.evaluateConstructedModules`) after the sources are parsed, synthesizes encoders, decoders and DSL
+wrappers per the generation profile, infers the terms of the authored modules, encodes everything, and builds the manifest.
 Two hosts given the same inputs MUST return byte-equal results.
-The set of protected paths (the manifest and the other files the build owns that are not generated modules) is decided
-inside `updatePackage`, not by the host ([distribution](distribution.md#5-pruning)).
-`updatePackage` calls `loadPackage` for step 1, evaluates constructed modules (`hydra.build.modules.evaluateConstructedModules`)
-after building the bootstrap graph and before synthesizing encoders and decoders, and computes the new digest with
-`hydra.build.merkle` ([freshness](freshness.md#2-per-module-hashes)).
-*Checked by:* the per-host CI matrix, which runs `updatePackage` on each host and compares the result with the committed
-`dist/json` (#672).
+It MUST fail, not guess, on a descriptor it does not support: it requires `"textualSources": "all"`, and a `generation`
+object naming only the `dsl`, `encode` and `decode` families, and `encode` and `decode` selecting the same modules
+([packages](packages.md#5-generation-profiles)).
+*Checked by:* `hydra.build.updatejson.updatePackage` itself and the hosts that call it (the Java host, `UpdateJson.java`);
+byte-equality with the committed `dist/json` is the cross-host check.
+*Not covered by `updatePackage`:* the input digest.
+The function neither reads nor produces a digest, and does not skip unchanged modules; digests are written by the host
+([freshness](freshness.md)).
+It does not yet cover DSL-authored packages.
 
-**HYDRA-BUILD-GENERATION-LOAD** (requirement, provisional).
-`hydra.build.load.loadPackage : list Module -> list (string, string) -> either string (list Module)` takes the parse
-universe (the modules the package depends on, already filtered by the caller) and the package's sources as
-`(path, text)` pairs, with paths relative to the package's `src/main/hydra`, and MUST return the package's modules in
-dependency order, or an error that carries the offending path.
-One call MAY cover main and test sources together; the split is made by the package's profile (`updatePackage`).
-A module whose declared name does not match its path MUST be an error.
-*Unverified against the code (#711 is checking):* that a doubly defined module, and a module clashing with a dependency's
-name, are errors reported by `loadPackage`; until confirmed, these two behaviors are not claimed.
+**HYDRA-BUILD-GENERATION-LOAD** (requirement).
+`hydra.build.load.loadPackage universeModules sources` parses every `(path, text)` source of a package in one call, against
+the given universe modules, which the caller MUST already have filtered to what the sources may depend on.
+Paths are relative to the package's `src/main/hydra`.
+It MUST fail, with the offending path as the prefix of the message, on a source that does not parse, on a module name that
+occurs more than once among the sources, on a module whose name clashes with a universe module, and on a module whose
+declared name is not the name its path gives (separators become dots, the extension is dropped).
+*Checked by:* the kernel's `parseModules` test group (`hydra.core.test.syntax`) for the duplicate and clash cases;
+`hydra.build.load.expectedModuleName` and the path check by the definition itself (*gap:* no test case names the path
+check).
 
-`hydra.build.load.printModule : list Module -> Module -> either string string` prints a module in the textual form against
-the same universe, and MUST return an error unless printing, parsing and printing again is a fixpoint (and the parsed
-module equals the original), so that `loadPackage` of printed output returns the modules.
-
-*Names and signatures are those agreed among #672, #711 and #958 at the time of writing; revisit when they land.*
+`hydra.build.load.printModule universeModules module` prints a module as `.hydra` text against the same universe, and MUST
+fail unless the text parses back to the same module and reprints identically, in compact and full-field form, so a printed
+file is always a fixpoint.
 
 ## 5. What this chapter does not cover
 

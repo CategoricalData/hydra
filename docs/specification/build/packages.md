@@ -102,8 +102,8 @@ A build MUST NOT read a module from a source other than its authoritative one.
 *Checked by:* no general check exists yet (gap: a check that a package's descriptor selects each of its modules to exactly
 one existing source, and that the build read only that one).
 
-*Provisional (#711):* the load step that turns a package's textual sources into modules, `hydra.build.load.loadPackage`,
-states the textual half of these rules as a Hydra definition ([generation](generation.md#4-provisional-the-host-neutral-update-step)).
+The load step that turns a package's textual sources into modules, `hydra.build.load.loadPackage`, states the
+textual half of these rules as a Hydra definition ([generation](generation.md#4-the-host-neutral-update-step)).
 A module that exists in both forms (a *DSL twin* of a `.hydra` module, and the byte-identity check
 `bin/verify-hydra-sources.sh` between them) is part of Hydra's migration of its own sources to `.hydra`, specific to
 building Hydra, and is described in [build-system.md](../../build-system.md#textual-hydra-sources), not here.

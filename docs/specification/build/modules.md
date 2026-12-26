@@ -24,16 +24,15 @@ This specification recognizes DSL-authored modules as a source form and does not
 ## 2. Constructed modules
 
 A **constructed module** is one whose definitions are produced by running a program, rather than written out.
-The program is a Hydra definition, the module's **builder**; the constructed module is listed in the package descriptor
-*by name* together with its builder, so the build knows to run the builder to obtain the module rather than look for a
-source.
-*Provisional until #958 lands.
-The package descriptor lists them in a new field, `constructedModules: optional (list Name)` of
-`hydra.build.format.PackageDescriptor`, and the builder is evaluated by `hydra.build.modules.evaluateConstructedModules` (eager reduction with the kernel reducer, on the untyped parsed modules, so
-it runs before inference).*
+The program is a Hydra term definition, the module's **builder**, and the constructed module is listed in the package
+descriptor by the *name* of its builder, so the build runs the builder to obtain the module rather than look for a source.
+The descriptor lists them in `constructedModules: optional (list Name)` of `hydra.build.format.PackageDescriptor`, and
+`hydra.build.modules.evaluateConstructedModules` evaluates them, by eager reduction with the kernel reducer on the untyped
+parsed modules, so evaluation runs before inference.
+(`hydra-bench` is the first package to use it.)
 
-**HYDRA-BUILD-MODULES-CONSTRUCTED-LISTED** (requirement, provisional).
-A constructed module MUST be listed by name in its package's descriptor (`constructedModules`); its name MUST be unique among
+**HYDRA-BUILD-MODULES-CONSTRUCTED-LISTED** (requirement).
+A constructed module MUST be listed by name in its package's descriptor (`constructedModules`) by its builder's name; the name of a module it produces MUST be unique among
 the package's modules and MUST route to the package like any declared module
 ([packages](packages.md#3-module-selection)).
 A constructed module is a `.hydra` term definition named in the descriptor, of type `Module` or `list Module`; its
@@ -41,10 +40,10 @@ parameters live in the program itself, not in the descriptor.
 A builder either reduces to a module (or list of modules) or the build fails with an error; it MUST NOT yield a default.
 Evaluating it MUST NOT depend on anything but the modules it is given.
 The module's own name is authoritative; there is no separate declared name.
-*Checked by:* `hydra.build.format.PackageDescriptor.constructedModules` (#958) and `hydra.build.routing`; the evaluation is
-`hydra.build.modules.evaluateConstructedModules` (#958).
+*Checked by:* `hydra.build.format.PackageDescriptor.constructedModules` and `hydra.build.modules.evaluateConstructedModules`.
+*Gap:* no test in `hydra.build.test` covers constructed modules.
 
-**HYDRA-BUILD-MODULES-CONSTRUCTED-DETERMINISTIC** (requirement, provisional).
+**HYDRA-BUILD-MODULES-CONSTRUCTED-DETERMINISTIC** (requirement).
 Evaluating a builder twice on equal inputs MUST give equal modules, on every host: the constructed module is part of the
 canonical `dist/json` ([distribution](distribution.md#2-distjson-as-canonical-interchange)).
 *Checked by:* the cross-host `dist/json` identity check.
