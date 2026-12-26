@@ -17,5 +17,8 @@
   "unpopulatedSubmodules": ["agents", "wiki", "coordination"],
 
   "_doorbells_comment": "SendMessage only: no tmux pings, which type into panes a human may be typing in (Josh, 2026-11-27).",
-  "doorbells": "claude-sendmessage"
+  "doorbells": "claude-sendmessage",
+
+  "_waitsFile_comment": "The coordinator's wait registry (bin/waits), relative to the worktrees directory. It is coordinator state, not tracked.",
+  "waitsFile": "staging/fleet-waits.tsv"
 }

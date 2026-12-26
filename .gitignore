@@ -154,3 +154,7 @@ finalized-task-plans/
 .coordination-seen
 # per-session scratch measurement scripts (#289); never part of the build
 .scratch-289/
+
+# Coordinator state (staging): the wait registry and paused-session list
+/fleet-waits.tsv
+/paused-sessions.md
