@@ -188,18 +188,34 @@ jobs:
           restore-keys: gradle-
       - uses: ./.github/actions/gradle-central-mirror
       # Fail with a clear message instead of letting bin/sync.sh fall back to the Haskell path, which this job
-      # has no toolchain for. A local Java host (hostOverrides.java = "local") compiles dist/java itself, so it
-      # cannot build it from nothing; and a commit whose module sources changed without dist/json/ needs Phase 1.
+      # has no toolchain for: a commit whose module sources changed without dist/json/ needs Phase 1.
       - name: Check the Haskell-free fast path applies
         run: |
-          if ! python3 bin/lib/hydra-packages.py is-published hydra-java; then
-            echo "::error::hostOverrides.java does not name a published Java host; the generate job needs one (#672)."
-            exit 1
-          fi
           if ! python3 bin/lib/check-sources-fresh.py "$PWD"; then
             echo "::error::Module sources changed without dist/json/; run bin/sync.sh locally and commit the result."
             exit 1
           fi
+      # A local Java host (hostOverrides.java = "local", the migration shim) compiles dist/java itself, so it cannot
+      # build it from nothing. Seed dist/java once with the published host (hostVersion), then the sync below
+      # rebuilds the local host from it (docs/recipes/migration-shims.md, Mode B).
+      - name: Seed dist/java with the published host (local Java host shim only)
+        run: |
+          if python3 bin/lib/hydra-packages.py is-published hydra-java; then
+            echo "hostOverrides.java names a published host; no seed needed."
+            exit 0
+          fi
+          cp hydra.json "$RUNNER_TEMP/hydra.json.orig"
+          trap 'cp "$RUNNER_TEMP/hydra.json.orig" hydra.json' EXIT
+          python3 - <<'EOF'
+          import json
+          d = json.load(open("hydra.json"))
+          d.get("hostOverrides", {}).pop("java", None)
+          if not d.get("hostOverrides"):
+              d.pop("hostOverrides", None)
+          json.dump(d, open("hydra.json", "w"), indent=2)
+          EOF
+          python3 bin/lib/hydra-packages.py is-published hydra-java
+          bin/sync.sh --hosts java --targets java --no-tests
       - name: Generate all non-Haskell target dists
         run: |
           langs=java,python,scala,typescript,clojure,scheme,common-lisp,emacs-lisp
