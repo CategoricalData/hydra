@@ -12,10 +12,6 @@ and why Hydra's types and data map directly onto RDF, property graphs and other 
 Hydra also maps to data exchange formats like Protobuf, Avro, and JSON.
 The [Implementations](#implementations) table lists the supported languages and the status of each.
 
-Hydra has been used in production at Microsoft for data modeling, validation, and transforms;
-its predecessor [Dragon](https://www.uber.com/blog/dragon-schema-integration-at-uber-scale/)
-drove data integration and graph construction at Uber.
-
 ## Where to start
 
 | If you... | Start with |
@@ -193,10 +189,11 @@ conformance, and published artifacts), see
 
 ### Packages
 
-A Hydra **package** is a unit of DSL source code organized around a coherent area
-of functionality. Most packages are language-independent (described in a DSL,
-generated into every supported host); a few are domain models that build on the
-kernel.
+A Hydra **package** is a unit of source code organized around a coherent area
+of functionality, written in Hydra's textual syntax (`.hydra` files) or in a host-language DSL;
+all of Hydra's own packages use the textual syntax.
+Most packages are language-independent (generated into every supported host);
+a few are domain models that build on the kernel.
 
 | Package | Purpose |
 |---|---|
@@ -228,7 +225,7 @@ See [docs/overlays.md](docs/overlays.md) for how the overlay system works.
 ## Getting help
 
 Questions, ideas, or something not working?
-Join the [Hydra Discord](https://bit.ly/lg-discord) (the Hydra community server)
+Join the [Hydra Discord server](https://bit.ly/lg-discord)
 or [open a GitHub issue](https://github.com/CategoricalData/hydra/issues).
 
 ## Resources
@@ -284,8 +281,10 @@ From the Hydra project:
 
 - **[Hydra Discord](https://bit.ly/lg-discord)** — the Hydra community server.
 - **[Introductory blog post](https://gdotv.com/blog/introducing-hydra/)** by G.V (Amber Lennox).
+- **[Knowledge Graph Technology Showcase: Hydra](https://www.linkedin.com/posts/ashleighnfaith_not-sponsored-the-next-in-the-knowledge-share-7538586605679284224-s25y/)**
+  (Winter 2026, episode 5) — an independent video review by Ashleigh N. Faith.
 - Earlier presentations: [Transpilers Gone Wild](https://www.slideshare.net/joshsh/transpilers-gone-wild-introducing-hydra), and a [longer technical deck](https://docs.google.com/presentation/d/1PF0K3KtopV0tMVa0sGBW2hDA7nw-cSwQm6h1AED1VSA).
-- The original [design document](https://bit.ly/hydra-design-doc).
+- The original 2021 [design document](https://bit.ly/hydra-design-doc).
 - **LinkedIn demo series** (oldest to newest):
   - **[Hydra property graph demo](https://www.linkedin.com/posts/joshuashinavier_in-case-you-were-wondering-what-i-have-been-activity-7358601538463830017-U5YE)** ([Part 2](https://www.linkedin.com/posts/joshuashinavier_here-is-part-2-of-the-hydra-property-graph-activity-7358601988755910657-HnCh)).
   - **[Translingual programming demo](https://www.linkedin.com/posts/joshuashinavier_hydra-goes-translingual-the-hydra-graph-activity-7418695357901111296-injH)** from Data Day Texas.
