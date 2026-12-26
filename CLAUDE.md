@@ -16,17 +16,17 @@ The rest applies to you as written; read "the user" as your contributor, and lea
 
 ## What is Hydra?
 
-Hydra is a functional programming language based on the LambdaGraph data model.
-It explores an isomorphism between typed lambda calculus and labeled hypergraphs:
-**programs are graphs, and graphs are programs.**
+Hydra is a translingual programming language: a program written once in Hydra becomes ordinary source code
+in numerous mainstream programming languages, held to the same behavior by a common test suite.
+Graphs are how this is achieved: **programs are graphs, and graphs are programs** (the LambdaGraph approach;
+the [specification](docs/specification/index.md) is the normative definition).
+When writing user-facing text, follow [Describing Hydra](docs/documentation-style-guide.md#describing-hydra).
 
-Hydra is self-hosting: the kernel is defined in Haskell-based DSLs and code-generated
-into nine host languages spanning six implementation families:
-Haskell, Java, Python, Scala, TypeScript, and Lisp (Clojure, Common Lisp, Emacs Lisp, Scheme —
-sharing one coder).
-All nine pass the hydra-kernel test suite as targets; Haskell, Java, Python, Scala, TypeScript, and the
-JVM/native Lisp dialects also self-host (Emacs Lisp is still maturing as a host — see README
-implementation status).
+Hydra is self-hosting: the kernel is written in Hydra and code-generated into each host language.
+The complete implementations are Java, Python, Scala, TypeScript, Haskell, and Lisp (Clojure, Common Lisp,
+Emacs Lisp, Scheme — sharing one coder); the README Implementations table is the authoritative list.
+All of them pass the hydra-kernel test suite as targets; who generates what is recorded in
+[docs/bootstrap-matrix.md](docs/bootstrap-matrix.md) (Emacs Lisp is still maturing as a host).
 
 The `hydra-kernel` modules are sourced from textual `.hydra` files (`packages/hydra-kernel/src/main/hydra/`) in Phase 1
 (the whole kernel, including `hydra.core.lib.*`). Write **new** kernel code in `.hydra` only
@@ -53,7 +53,7 @@ kernel from the co-generated `dist/haskell/hydra-kernel`. See
 [Migration shims](docs/recipes/migration-shims.md) for the full model (per-host mechanics, the
 Scala driver's local-only status, the probe gate).
 
-A ninth target, Go (`hydra-go`, `heads/go/`), is a "head bud" — the kernel can be generated
+A further target, Go (`hydra-go`, `heads/go/`), is a "head bud" — the kernel can be generated
 to Go via `bin/sync-go.sh`, but the Go coder still has emission bugs and the head's
 hand-written runtime is mostly placeholder. Go is not yet a complete implementation
 and does not (yet) host the test suite.
@@ -448,7 +448,7 @@ context usage. Keep it lean by following these principles:
     content into `docs/`.
 - **Within human-facing docs, partition by audience and altitude.**
   - **Wiki**: user-facing documentation explaining Hydra's design *as it is* — conceptual
-    framing (LambdaGraph, type system), property-graph and RDF design, release policy.
+    framing (translingual programming, graphs as programs, type system), property-graph and RDF design, release policy.
     Nothing provisional belongs here.
   - **`docs/`**: contributor-facing procedural and implementation-level material — how to
     extend the kernel, regenerate code, debug a failing build, understand the build/cache

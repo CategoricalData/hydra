@@ -64,8 +64,8 @@ Keep lines to a maximum of 120 characters.
 Wrap text at sentence boundaries when possible:
 
 ```markdown
-Hydra is a strongly-typed functional programming language that executes in multiple language environments.
-By design, developers can write Hydra source code in any of the supported host languages.
+Hydra is a translingual programming language.
+Write a program once, and use it as ordinary source code in numerous mainstream programming languages.
 ```
 
 ### Mid-sentence wrapping
@@ -163,6 +163,34 @@ When referring to implementation maturity:
 
 Do not refer to immature implementations in user-facing documentation unless context is necessary.
 
+## Describing Hydra
+
+Use this wording wherever a page introduces Hydra, so the front doors (README, the docs front page, the wiki Home
+page, the GitHub description) and the package READMEs say the same thing.
+
+- **Tagline:** "Translingual programming: one program, every language."
+- **Companion sentence**, always directly after the tagline: "Write a program once in Hydra, and use it as ordinary
+  source code in numerous mainstream programming languages."
+- **One-line form** (package READMEs and other secondary pages): "Hydra is a translingual programming language: write
+  a program once, and use it as ordinary source code in numerous mainstream programming languages."
+
+Rules:
+
+- The tagline never appears without the companion sentence directly after it.
+- Opening text says "numerous mainstream programming languages"; no language names before the claim.
+- No numeric count of languages, hosts, targets or implementations anywhere outside the README
+  [Implementations](../README.md#implementations) table and [bootstrap-matrix.md](bootstrap-matrix.md).
+  Link to the table instead of repeating the list.
+- Where languages are listed, Haskell does not come first. Standard order: Java, Python, Scala, TypeScript, Haskell,
+  then the Lisp dialects.
+- Translingual programming leads; graphs as programs explain how it works and why Hydra fits RDF and property
+  graphs; mutual self-hosting is for language developers and comes later.
+- LambdaGraph is background: don't write "based on" or "built on the LambdaGraph data model".
+  The current specification is the normative definition of the language.
+- Self-hosting claims must match [bootstrap-matrix.md](bootstrap-matrix.md); never "every host generates every other".
+- Keep the list of projects that use Hydra in one place, the README's
+  [Projects using Hydra](../README.md#projects-using-hydra), and link to it; it goes out of date quickly.
+
 ## Technical writing
 
 ### Voice
@@ -215,7 +243,7 @@ docs/
 
 wiki/                                # Separate Git repo (user-facing design docs)
 ├── Home.md                          # Wiki landing
-├── Concepts.md                      # LambdaGraph, type system, design principles
+├── Concepts.md                      # Type system, data model, design principles
 ├── Code-Organization.md             # packages/heads/dist pattern (canonical)
 ├── Coding-style.md                  # Conventions for kernel + DSL sources
 ├── Property-graphs.md               # PG data model + mappings
