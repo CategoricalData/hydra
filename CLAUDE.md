@@ -256,6 +256,7 @@ Primary entry point — the doc most likely to answer the question by task:
 | Debug test failures | [docs/troubleshooting.md](docs/troubleshooting.md) |
 | Refactor modules/namespaces | [docs/recipes/refactoring.md](docs/recipes/refactoring.md) (includes namespace refactoring) |
 | Clean up repo / find stale files | [docs/recipes/maintenance.md](docs/recipes/maintenance.md) |
+| Run an audit (formal model, deep review, security, spec vs code, differential, round-trip, performance, mutation, warnings) | [docs/recipes/audits.md](docs/recipes/audits.md) |
 | New target language | [docs/recipes/new-implementation.md](docs/recipes/new-implementation.md) |
 | Target a non-GC language (Swift/Rust/C++/C): memory discipline + per-language verdict | [docs/nongc-memory-discipline.md](docs/nongc-memory-discipline.md) — structural tree-ownership; why GC hosts are clean and what the others need |
 | Test suite structure | [docs/test-suite-architecture.md](docs/test-suite-architecture.md) |

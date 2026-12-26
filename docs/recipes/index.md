@@ -51,6 +51,7 @@ for extending Hydra, implementing new features, and working with Hydra's archite
 ### Maintenance
 
 - **[Repository maintenance](maintenance.md)** - Periodic checks: non-source files, stale generated artifacts, definition ordering
+- **[Audits](audits.md)** - The standing audit practice: the kinds of audit, how to run one cheaply and read-only, and what happens to the findings
 
 ### Development Workflow
 
