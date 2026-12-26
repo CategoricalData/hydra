@@ -5,7 +5,7 @@ textual-syntax files (`.hydra`) — the neutral notation produced by the kernel'
 `hydra.core.print.*` functions and specified in
 [`docs/specification/syntax.md`](../../docs/specification/syntax.md).
 
-Hydra is a translingual, functional graph language based on the LambdaGraph data model.
+Hydra is a translingual programming language: write a program once, and use it as ordinary source code in numerous mainstream programming languages.
 Its own kernel sources now live in `.hydra` files, so this extension exists to give that
 source — and any `.hydra` you write — proper highlighting on first contact.
 

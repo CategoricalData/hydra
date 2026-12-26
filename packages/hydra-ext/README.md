@@ -5,9 +5,9 @@ core `hydra-pg` / `hydra-rdf` set. This package holds sources only; generated
 output lands under `dist/<lang>/hydra-ext/` for each target language that the
 package supports.
 
-Hydra is a functional programming language based on the
-[LambdaGraph](https://bit.ly/lg-kgc2024) data model. See the main Hydra
-[README](https://github.com/CategoricalData/hydra) for project overview and use cases.
+Hydra is a translingual programming language: write a program once, and use it as ordinary source code
+in numerous mainstream programming languages. See the main Hydra [README](https://github.com/CategoricalData/hydra)
+for an overview.
 
 ## What's in this package
 
@@ -108,8 +108,7 @@ and the "Other" domain modules) have no tests yet; see #816.
 
 ## See also
 
-- **[Concepts](https://github.com/CategoricalData/hydra/wiki/Concepts)** — the
-  LambdaGraph data model.
+- **[Concepts](https://github.com/CategoricalData/hydra/wiki/Concepts)** — Hydra's data model and type system.
 - **[`hydra-kernel` README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-kernel/README.md)**
   — the core types, terms, and primitives every extension coder builds on.
 - **[Implementation overview](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md)**

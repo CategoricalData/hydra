@@ -5,17 +5,16 @@ system and kernel.
 
 **Status:** TypeScript is a full Hydra implementation.
 As a **target**, the kernel passes the full hydra-kernel test suite.
-As a **host**, TypeScript drives code generation for all other supported targets
-(Haskell, Python, Scala, Clojure, Scheme, Common Lisp, Emacs Lisp, and Java)
-from the language-neutral JSON kernel with no heap or stack failures (#462).
+As a **host**, TypeScript can drive code generation from the language-neutral JSON kernel,
+but no cross-host generation from the TypeScript host has been verified yet
+(see the [bootstrap matrix](../../docs/bootstrap-matrix.md)).
 **Writing Hydra DSL sources in TypeScript** (the third pillar of host status) is
 still deferred: it would require TS analogues of the Hydra DSL meta-builders,
 which Scala and Lisp heads also lack today.
 
-Hydra is a type-aware data transformation toolkit which aims to be highly flexible and
-portable. It has its roots in graph databases and type theory, and provides APIs in
-Haskell, Java, Python, Scala, TypeScript, and Lisp. See the main Hydra
-[README](https://github.com/CategoricalData/hydra) for more details.
+Hydra is a translingual programming language: write a program once, and use it as ordinary source code
+in numerous mainstream programming languages. See the main Hydra [README](https://github.com/CategoricalData/hydra)
+for an overview.
 
 ## Layout
 
@@ -99,8 +98,9 @@ by the `Expression_asExpression` AST node):
 
 ### TS-as-host Java generation
 
-TypeScript-as-host generates clean output for all targets including Java (#462).
-The generation completes in ~15 minutes with zero stack overflows; the shipped
+TypeScript-as-host generation of Java was reported to complete in ~15 minutes with zero stack overflows (#462),
+but no TypeScript-host cell has been verified by the bootstrapping demo since
+(see the [bootstrap matrix](../../docs/bootstrap-matrix.md)). The shipped
 `demos/bootstrapping/bin/invoke-typescript-host.sh` raises the V8 stack to 56 MB
 (`--stack-size=57344`) which is sufficient for the deepest kernel inference paths.
 

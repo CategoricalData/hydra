@@ -10,8 +10,8 @@ and the [encodings](encodings.md) chapter is an outline.
 Until a chapter is marked Canonical (§3), treat it as a draft: the rules are transcribed from the kernel
 and may be corrected against it.
 
-This is the specification of Hydra: a functional programming language based on the
-LambdaGraph data model, in which programs are graphs and graphs are programs.
+This is the specification of Hydra: a translingual, functional programming language
+in which programs are graphs and graphs are programs.
 It is the normative, implementer-facing reference for the language —
 the data model, the textual syntax, the type system, validation, the standard primitive
 library, and the interchange formats.

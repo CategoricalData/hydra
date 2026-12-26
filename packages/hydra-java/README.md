@@ -3,11 +3,11 @@
 This directory contains a **complete Java implementation** of Hydra.
 Hydra-Java passes all tests in the
 [hydra-kernel test suite](https://github.com/CategoricalData/hydra/wiki/Testing),
-ensuring identical behavior with Hydra-Haskell and Hydra-Python.
+the same suite every other complete Hydra implementation passes.
 
-Hydra is a type-aware data transformation toolkit which aims to be highly flexible and portable.
-It has its roots in graph databases and type theory, and provides APIs in several host languages.
-See the main Hydra [README](https://github.com/CategoricalData/hydra) for more details.
+Hydra is a translingual programming language: write a program once, and use it as ordinary source code
+in numerous mainstream programming languages. See the main Hydra [README](https://github.com/CategoricalData/hydra)
+for an overview.
 
 JavaDocs for `hydra-java` can be found
 [here](https://categoricaldata.net/hydra/java/javadoc/hydra-java/); JavaDocs for all of the Java packages

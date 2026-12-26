@@ -10,10 +10,9 @@ Every other Hydra package is peripheral, adding capabilities like Haskell or Jav
 support, RDF or property graph functionality, and so on. Every package depends on
 `hydra-kernel`; every host language imports a generated form of it.
 
-Hydra is a functional programming language based on the
-[LambdaGraph](https://bit.ly/lg-kgc2024) data model, exploring an isomorphism
-between typed lambda calculus and labeled hypergraphs. See the main Hydra
-[README](https://github.com/CategoricalData/hydra) for project overview and use cases.
+Hydra is a translingual programming language: write a program once, and use it as ordinary source code
+in numerous mainstream programming languages. See the main Hydra [README](https://github.com/CategoricalData/hydra)
+for an overview.
 
 ## What lives here
 
@@ -159,7 +158,7 @@ For the DSL idioms used to write these sources, see the
 ## See also
 
 - **[Concepts](https://github.com/CategoricalData/hydra/wiki/Concepts)** — the
-  LambdaGraph data model and type system.
+  type system, the data model, and the design principles.
 - **[Implementation overview](https://github.com/CategoricalData/hydra/blob/main/docs/implementation.md)**
   — architecture, type modules, the coder framework, primitives.
 - **[`hydra-haskell` README](https://github.com/CategoricalData/hydra/blob/main/packages/hydra-haskell/README.md)**

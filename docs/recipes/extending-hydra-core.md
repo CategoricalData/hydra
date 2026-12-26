@@ -1660,4 +1660,4 @@ This is a rename *plus* a new type, with two extra concerns beyond the rename pl
 
 **Questions or Issues?**
 Open an issue on the [Hydra repository](https://github.com/CategoricalData/hydra/issues)
-or ask on the [LambdaGraph Discord](https://bit.ly/lg-discord).
+or ask on the [Hydra Discord](https://bit.ly/lg-discord).

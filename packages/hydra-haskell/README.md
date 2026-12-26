@@ -1,8 +1,8 @@
 # Hydra-Haskell
 
-Hydra is a functional programming language based on the [LambdaGraph](https://bit.ly/lg-kgc2024) data model,
-exploring an isomorphism between typed lambda calculus and labeled hypergraphs.
-See the main Hydra [README](https://github.com/CategoricalData/hydra) for project overview and use cases.
+Hydra is a translingual programming language: write a program once, and use it as ordinary source code
+in numerous mainstream programming languages. See the main Hydra [README](https://github.com/CategoricalData/hydra)
+for an overview.
 
 This package contains the **Haskell coder**: the type and term modules
 that describe how to translate Hydra modules into Haskell source code.
@@ -146,7 +146,7 @@ for details on Hydra's hydra-kernel test suite, which ensures parity across all 
 
 ## Code generation
 
-Hydra is **self-hosting**: it can generate its own source code from DSL definitions.
+Hydra is **self-hosting**: it generates its own source code from its kernel sources (textual `.hydra` files and DSL definitions).
 All generation is driven from the Haskell head in [`heads/haskell/`](https://github.com/CategoricalData/hydra/tree/main/heads/haskell).
 
 ### Regenerate everything

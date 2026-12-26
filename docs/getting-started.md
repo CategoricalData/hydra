@@ -5,22 +5,19 @@ It is not for contributors extending the Hydra kernel — for that, see
 [Adding new type and term constructors to Hydra Core](recipes/extending-hydra-core.md)
 and the [DSL guides](dsl-guide.md).
 
-Hydra is a translingual data and computation framework based on the LambdaGraph data model.
+Hydra is a translingual programming language: write a program once, and use it as ordinary source code in numerous mainstream programming languages.
 For library users the common use cases are:
 
 - **Typed property-graph construction and validation** (TinkerPop, Neo4j, Neptune)
 - **Encoding Hydra types and data as property graphs or as SHACL/RDF**
   (see [Property-graph and RDF/SHACL encodings](encodings-getting-started.md))
 - **Schema-driven coders** between Avro, Protobuf, JSON Schema, GraphQL, PDL, RDF, etc.
-- **Code generation** of typed data structures from Hydra modules into Java / Python / Scala / TypeScript / Lisp
-  dialects
+- **Code generation** of typed data structures from Hydra modules into each
+  [supported language](../README.md#implementations)
 
 The library shape is the same on every host: depend on the package, import what you need, call functions.
 There is no CLI to invoke; you are integrating Hydra into your own application.
 
-> **Reference project.** A real downstream consumer lives outside this repo and is a good place to learn from:
-> [HydraPop](https://github.com/CategoricalData/HydraPop) (Java + Python, TinkerPop validation).
-> It currently builds against Hydra 0.17.3, so some names in it differ from the 0.18 examples below.
 
 ---
 
@@ -241,7 +238,8 @@ print("VALID" if not result.errors else f"INVALID: {result.errors[0]}")
 To derive a schema and graph from Hydra types and data instead of building them by hand, see
 [Property-graph and RDF/SHACL encodings](encodings-getting-started.md).
 
-To validate a live TinkerPop graph instead, see [HydraPop](https://github.com/CategoricalData/HydraPop),
+To validate a live TinkerPop graph instead, use the TinkerPop / Gremlin bridge in `hydra-pg`
+(see [Host-native overlays](../packages/hydra-pg/README.md#host-native-overlays)),
 which bridges Gremlin graphs to `hydra.pg.model` in both Java and Python.
 
 ### Local install from the repo
@@ -421,4 +419,4 @@ The full primitive lexicon is in
 - **Convert schemas between formats**: see the coder documentation in `hydra-ext` (Avro ↔ Protobuf ↔ JSON Schema ↔
   GraphQL, etc.).
 - **Generate code from a schema**: see [Generating code with Hydra](recipes/code-generation.md).
-- **Reference project**: [HydraPop](https://github.com/CategoricalData/HydraPop) — TinkerPop validation, Java + Python.
+- **Validate a TinkerPop graph**: see the TinkerPop / Gremlin bridge in [`hydra-pg`](../packages/hydra-pg/README.md#host-native-overlays) (Java + Python).

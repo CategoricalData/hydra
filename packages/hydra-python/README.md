@@ -8,9 +8,9 @@ The generated Python kernel lives in `dist/python/hydra-kernel/`,
 which is not checked in;
 `bin/sync-python.sh` generates it (see [Phase 2](#phase-2-regenerate-distpython-from-the-json)).
 
-Hydra is a type-aware data transformation toolkit which aims to be highly flexible and portable.
-It has its roots in graph databases and type theory, and provides APIs in Haskell, Java, Python, Scala, TypeScript, and Lisp.
-See the main Hydra [README](https://github.com/CategoricalData/hydra) for more details.
+Hydra is a translingual programming language: write a program once, and use it as ordinary source code
+in numerous mainstream programming languages. See the main Hydra [README](https://github.com/CategoricalData/hydra)
+for an overview.
 
 📖 **API documentation:** Sphinx-generated API docs for the Python packages are published at the
 [Hydra Python API index](https://categoricaldata.net/hydra/python/sphinx/)

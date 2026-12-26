@@ -17,10 +17,9 @@ For comparison, the TypeScript head graduated from head-bud to complete
 implementation under [#126](https://github.com/CategoricalData/hydra/issues/126);
 Go is following a similar trajectory.
 
-Hydra is a type-aware data transformation toolkit which aims to be highly flexible
-and portable. It has its roots in graph databases and type theory, and provides
-APIs in Haskell, Java, Python, Scala, TypeScript, and Lisp. See the main Hydra
-[README](https://github.com/CategoricalData/hydra) for more details.
+Hydra is a translingual programming language: write a program once, and use it as ordinary source code
+in numerous mainstream programming languages. See the main Hydra [README](https://github.com/CategoricalData/hydra)
+for an overview.
 
 ## Layout
 

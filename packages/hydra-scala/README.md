@@ -1,8 +1,9 @@
 # Hydra-Scala
 
 Hydra-Scala is a complete Scala 3 implementation of the [Hydra](https://github.com/CategoricalData/hydra)
-kernel. It supports the full code generation pipeline and passes the bootstrapping test suite,
-producing output identical to the other hosts for all target languages.
+kernel. It supports the full code generation pipeline and passes the hydra-kernel test suite;
+the [bootstrap matrix](https://github.com/CategoricalData/hydra/blob/main/docs/bootstrap-matrix.md)
+records which targets it is verified to generate.
 
 📖 **API documentation:** Scaladoc for all Hydra Scala packages is published, one tree per package, at the
 [Hydra Scala API index](https://categoricaldata.net/hydra/scala/scaladoc/)
@@ -208,5 +209,5 @@ Hydra is an open-source project and welcomes contributors. Resources:
 
 - **[Creating a new Hydra implementation](https://github.com/CategoricalData/hydra/blob/main/docs/recipes/new-implementation.md)** —
   step-by-step guide
-- **[LambdaGraph Discord](https://bit.ly/lg-discord)** — community discussion
+- **[Hydra Discord](https://bit.ly/lg-discord)** — community discussion
 - **[Main README](https://github.com/CategoricalData/hydra)** — project overview

@@ -36,14 +36,14 @@ organization rather than abstract foundations.
 
 ## Architecture overview
 
-Hydra is a **strongly-typed functional programming language that executes in multiple language environments**.
-By design, developers can write Hydra source code in any of the supported host languages
-(Haskell, Java, Python, Scala, Lisp) and cross-compile it to any other supported language.
+Hydra is a **translingual, strongly-typed functional programming language**:
+a program written once in Hydra runs as ordinary source code in each supported language.
+Developers write Hydra source in Hydra's textual syntax (`.hydra`) or in a DSL embedded in an authoring host
+(Java, Python, Scala, or Haskell), and Hydra generates it into every other
+[supported language](../README.md#implementations).
 The **Hydra kernel** (the core type system and transformation infrastructure) lives in
 [`packages/hydra-kernel`](https://github.com/CategoricalData/hydra/tree/main/packages/hydra-kernel),
 authored as textual `.hydra` sources with Haskell DSL twins kept in lock-step.
-Hydra programs themselves
-can be written and executed in Java, Python, Scala, Lisp, or any other supported implementation.
 
 The implementation follows a layered architecture:
 
@@ -84,10 +84,10 @@ The implementation follows a layered architecture:
 
 ### Key design principles
 
-1. **Multi-language by design**: Hydra programs can be written in any supported host language and cross-compiled
-   to others
+1. **Multi-language by design**: Hydra programs are written once, in textual syntax or an authoring host's DSL,
+   and generated into the other supported languages
 2. **Unified type system**: All implementations share the same Hydra kernel (types, primitives, semantics)
-3. **Self-hosting**: The Hydra kernel is defined in Hydra itself (using Haskell as the bootstrap language)
+3. **Self-hosting**: The Hydra kernel is defined in Hydra itself (Haskell was the original bootstrap language)
 4. **Type safety**: Multiple layers of static type checking (host language + Hydra type system)
 5. **Modularity**: Clean separation between kernel definition, language implementations, and cross-compilation
 6. **Metadata over file-system discovery**: The build pipeline operates on declared metadata

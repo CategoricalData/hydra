@@ -5,11 +5,11 @@
 
 ## Overview
 
-Hydra is a typed, functional meta-programming language whose core data model
+Hydra is a translingual, typed functional programming language whose core data model
 is defined in `hydra.core.model.Term` — a System-F-based term algebra with
 lambdas, applications, let-bindings, case statements, and primitive
 references. The Hydra compiler generates code for multiple target
-languages including Haskell, Python, Java, Scala, and TypeScript.
+languages including Java, Python, Scala, TypeScript, and Haskell.
 
 Because Hydra's core language is purely functional and relies heavily on
 recursion, the generated code must cope with the fact that most target
