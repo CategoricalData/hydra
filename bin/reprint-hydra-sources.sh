@@ -25,7 +25,8 @@
 #
 # Usage: bin/reprint-hydra-sources.sh (--from-dsl | --from-hydra) [--no-verify] [--no-corpus] [--force]
 #   --force: let the print overwrite .hydra files that define things their DSL twin lacks (default: refuse; see
-#   bin/guard-hydra-print.py). Modules in package.json "hydraAuthored" are always skipped.
+#   bin/guard-hydra-print.py). Modules in package.json "hydraAuthored" are always skipped with --from-dsl; --from-hydra
+#   reprints them from their own .hydra (there is no twin to lose code to). --force has no effect with --from-hydra.
 # Prerequisites: a built host whose printer is the one to reprint with (run bin/sync.sh --hosts haskell
 # --targets haskell first), dist/json current for the branch, and npx (for step 4).
 # Afterwards, commit the .hydra and corpus changes as their own commit, separate from source changes.
@@ -77,13 +78,23 @@ if [ "$FROM_HYDRA" = 1 ]; then
   echo "=== 1/4: reprinting .hydra sources from the .hydra sources ==="
   "$ROOT/heads/haskell/bin/print-hydra-sources.sh" --from-hydra
   if [ "$VERIFY" = 1 ]; then
+    PKGS=()
     for pkgjson in "$ROOT"/packages/*/package.json; do
       grep -q '"textualSources"' "$pkgjson" || continue
-      pkg="$(basename "$(dirname "$pkgjson")")"
-      echo "=== 2/4: verify-hydra-sources --package $pkg --flip, then --dsl ==="
-      "$ROOT/bin/verify-hydra-sources.sh" --package "$pkg" --flip
-      "$ROOT/bin/verify-hydra-sources.sh" --package "$pkg" --dsl
+      PKGS+=("$(basename "$(dirname "$pkgjson")")")
     done
+    echo "=== 2/4: verifying ${#PKGS[@]} packages (the .hydra files are already reprinted): ${PKGS[*]} ==="
+    SUMMARY=()
+    VFAIL=0
+    for pkg in "${PKGS[@]}"; do
+      # --flip sets "textualSources": "all" for the run; it changes nothing for a package already at "all"
+      if grep -q '"textualSources": *"all"' "$ROOT/packages/$pkg/package.json"; then MODES=(--dsl); else MODES=(--flip --dsl); fi
+      for mode in "${MODES[@]}"; do
+        if "$ROOT/bin/verify-hydra-sources.sh" --package "$pkg" "$mode"; then SUMMARY+=("OK   $pkg $mode"); else SUMMARY+=("FAIL $pkg $mode"); VFAIL=1; fi
+      done
+    done
+    echo "=== verify summary ==="; printf '  %s\n' "${SUMMARY[@]}"
+    [ "$VFAIL" = 0 ] || { echo "reprint-hydra-sources: verification failed (the .hydra files are already reprinted)" >&2; exit 1; }
   fi
 else
   echo "=== 1/4: reprinting .hydra sources from the DSL ==="

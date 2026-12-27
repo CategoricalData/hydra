@@ -226,7 +226,7 @@ The same kernel code SHOULD serve JSON and textual printing and parsing of strin
   in `f -1:int32`, the `-1:int32` is a negative literal consumed as an argument by application
   (tighter than the additive band), not a subtraction; `a - b` and `a - 1:int32` are subtraction.
   (Before #811 there were no infix operators at all and `-` occurred only inside literals; the
-  operator sugar of §3 is the parse-only addition.)
+  operator sugar of §3 is the sugar added by #811.)
 
 ### 2.7 Reserved words
 
@@ -271,7 +271,7 @@ Precedence, tightest to loosest:
 
 1. postfix: `@` annotation, `⟨T⟩` type application
 2. application: adjacency, left-associative
-3. infix/prefix operator sugar (#811, parse-only): `!`/`¬` prefix, then (tightest to loosest)
+3. infix/prefix operator sugar (#811): `!`/`¬` prefix, then (tightest to loosest)
    `*` `/`, `+` `-`, comparison (`<` `<=` `==` `>=` `>`), `&&`, `||`, `>>`, `|>` — all looser than
    application and tighter than `→`, so `f x + g y` parses as `(f x) + (g y)`, and `a + b → c`
    parses as `(a + b) → c`. The relative order follows conventional precedence (arithmetic
@@ -307,7 +307,7 @@ term          ::= annotatedTerm | applicationTerm | caseTerm | doTerm | eitherTe
                 | '(' term ')'
                 | nameLiteralTerm -- SUGAR (#847)
                 | quoteTerm       -- SUGAR (#847), inside quotes also unquote
-                | operatorTerm   -- SUGAR (#811, parse-only): infix/prefix operator + pipeline
+                | operatorTerm   -- SUGAR (#811): infix/prefix operator + pipeline
 
 annotatedTerm ::= term annot
 annot         ::= '@' atomicTerm  -- postfix; printed abutting the left term (whitespace
@@ -444,7 +444,7 @@ pattern       ::= '(' name ',' name ')'              -- pair destructuring
                                                      -- is the record type; braces hold field names,
                                                      -- which double as the bound variable names
 
--- Infix/prefix operator sugar (SUGAR, #811, parse-only): the parser desugars each operator
+-- Infix/prefix operator sugar (SUGAR, #811): the parser desugars each operator
 -- immediately to the primitive-application form shown, and the printer re-emits the operator form for
 -- saturated calls of exactly these primitives (but never '|>', which is a plain application). Precedence/associativity are in this
 -- section's table above. Each binary operator token must be surrounded by whitespace (#857; an
@@ -684,9 +684,9 @@ Notes:
     indistinguishable from a hand-written `bind` chain, so the printer does not reconstruct the `do`
     form — it emits the prefix-application form. Round-tripping *through* the `do` surface is therefore
     not expected (`parse(print(parse(s))) ≠ s` in general for `do`-sugared input).
-- **Operator and destructuring sugar (#811), parse-only.** `operatorTerm` (Wave 2) and `pattern`
+- **Operator and destructuring sugar (#811).** `operatorTerm` (Wave 2) and `pattern`
   destructuring in `lambdaTerm`/`letTerm` (Wave 3) have LANDED, alongside the monadic `do`-block
-  (Wave 1). All are **parse-only**: the parser desugars each immediately to the existing
+  (Wave 1). The parser desugars each immediately to the existing
   primitive-application / `let` / `λ` forms shown above, with no new `Term` AST node, and
   the printer re-emits the operator spelling for saturated calls of the sugared primitives (never `|>`), but not the
   `do`, destructuring or `case` sugars — a scoped carve-out of §1's round-trip contract

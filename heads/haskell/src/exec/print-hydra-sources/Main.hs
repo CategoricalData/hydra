@@ -46,7 +46,7 @@ import Control.Monad (forM, when, unless, filterM)
 import qualified Data.List as L
 import qualified Data.Map as M
 import qualified Data.Set as S
-import System.Directory (createDirectoryIfMissing, doesDirectoryExist, doesFileExist, listDirectory)
+import System.Directory (createDirectoryIfMissing, doesDirectoryExist, doesFileExist, listDirectory, renameFile)
 import System.Environment (getArgs)
 import System.Exit (exitFailure, exitSuccess)
 import System.FilePath (takeDirectory, (</>))
@@ -156,7 +156,8 @@ countPrefixed text = sum [ occurrences (alias ++ ".") body | alias <- importAlia
 
 -- | How many infix-operator tokens a module text contains (the operator forms of #711: arithmetic, comparisons and
 -- the boolean connectives), as a measure of how many prefix calls a reprint turns into operators. Compared between
--- the existing text and the printed text, the difference counts the rewrites.
+-- the existing text and the printed text, the difference counts the rewrites. A rewrite is also counted as a dropped
+-- alias prefix, and an operator inside doc text or a string is counted too; both are heuristics.
 countOperators :: String -> Int
 countOperators text = sum [ length (L.filter (L.isPrefixOf op) (L.tails text)) | op <- [" + ", " - ", " * ", " / ", " == ", " < ", " <= ", " > ", " >= ", " && ", " || "] ]
 
@@ -170,10 +171,12 @@ countOperators text = sum [ length (L.filter (L.isPrefixOf op) (L.tails text)) |
 printModule :: Options -> M.Map ModuleName (S.Set Name) -> M.Map Name Type -> FilePath -> Module -> IO (Bool, (Int, Int))
 printModule opts universe typeEnv outPath m = do
   let fullFields = optFullFields opts
-  hasComments <- if optCheck opts then return False else existingFileHasComments outPath
+  hasComments <- existingFileHasComments outPath
   if hasComments
     then do
-      flushPut $ "  ✗ " ++ unModuleName (moduleName m) ++ " (existing file has '#' comments; refusing to overwrite via plain print, #842/#888)"
+      flushPut $ if optCheck opts
+        then "  ~ " ++ unModuleName (moduleName m) ++ " has '#' comments that a reprint would drop " ++ outPath
+        else "  ✗ " ++ unModuleName (moduleName m) ++ " (existing file has '#' comments; refusing to overwrite via plain print, #842/#888)"
       return (False, (0, 0))
     else do
       let printWith = if fullFields
@@ -201,7 +204,11 @@ printModule opts universe typeEnv outPath m = do
                     return (False, (dropped, opsAdded))
               else do
                 createDirectoryIfMissing True (takeDirectory outPath)
-                writeFile outPath printed
+                -- Write beside the target and rename over it, so an interrupted run never leaves a truncated .hydra
+                -- (under --from-hydra the file may have no other source).
+                let tmpPath = outPath ++ ".tmp"
+                writeFile tmpPath printed
+                renameFile tmpPath outPath
                 flushPut $ "  ✓ " ++ unModuleName (moduleName m) ++ " -> " ++ outPath
                 return (True, (0, 0))
             else do

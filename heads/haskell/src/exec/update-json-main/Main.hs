@@ -30,7 +30,7 @@ import Hydra.Generation (writeModulesJsonPackageSplit, writeDerivedJsonPackageSp
 import Hydra.PackagingGeneration (validatePackagesStructural)
 import Hydra.PackageRouting (defaultDistJsonRoot, buildRoutingMap, namespaceToPackageMaybeIn, groupByPackageIn)
 import Hydra.PackageProfiles (derivedSources, derivedSourcesDsl, encodingSources)
-import Hydra.TextualSources (substituteTextualSources)
+import Hydra.TextualSources (authoredRoutingInput, substituteTextualSourcesWithAuthored)
 import Hydra.Sources.Ext (
   mainModules, dslSourceModules, kernelModules, haskellModules, jsonModules, otherModules,
   hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
@@ -188,7 +188,10 @@ main = do
 
   -- #837: modules a package declares in package.json "textualSources" are sourced from their .hydra
   -- files instead of the compiled DSL (a listed module that is missing or fails to parse is fatal).
-  baseUniverse <- substituteTextualSources (namespaceToPackageMaybeIn (buildRoutingMap extRoutingInput)) "../../packages" baseUniverseDsl
+  -- #977: modules a package lists under "hydraAuthored" need no Haskell placeholder; they are owned through the
+  -- routing input read from package.json and appended to the universe.
+  authoredRouting <- authoredRoutingInput "../../packages"
+  baseUniverse <- substituteTextualSourcesWithAuthored (namespaceToPackageMaybeIn (buildRoutingMap (extRoutingInput ++ authoredRouting))) "../../packages" baseUniverseDsl
 
   -- Synthesize all encode/decode modules in-memory from their source type modules
   -- and add them to the universe so that other modules' inference can resolve
@@ -215,7 +218,7 @@ main = do
   -- package's prefix segment (e.g. hydra.java.gradle, owned by hydra-java). everything
   -- else comes from extRoutingInput.
   let nativeRoutingInput = [ (pkg, fmap Kernel.moduleName mods) | (pkg, mods) <- nativeTagged ]
-      routingMap = buildRoutingMap (extRoutingInput ++ nativeRoutingInput)
+      routingMap = buildRoutingMap (extRoutingInput ++ authoredRouting ++ nativeRoutingInput)
 
   putStrLn "=== Generate Hydra JSON modules ==="
   putStrLn ""

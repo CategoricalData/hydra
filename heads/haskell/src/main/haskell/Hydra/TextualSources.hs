@@ -18,6 +18,9 @@ module Hydra.TextualSources (
   readTextualExcludes,
   universeNamesOf,
   substituteTextualSources,
+  substituteTextualSourcesWithAuthored,
+  readHydraAuthored,
+  authoredRoutingInput,
 ) where
 
 import Hydra.Kernel
@@ -90,6 +93,32 @@ readTextualExcludes pkgDir = do
       A.String t -> return (T.unpack t)
       _ -> fail "textualSourcesExclude entries must be strings"
 
+-- | The optional "hydraAuthored" field of a package's package.json: the modules that exist only as .hydra files (#977).
+readHydraAuthored :: FilePath -> IO [ModuleName]
+readHydraAuthored pkgDir = do
+  let file = pkgDir </> "package.json"
+  exists <- doesFileExist file
+  if not exists then return [] else do
+    bytes <- BL.readFile file
+    case A.eitherDecode bytes of
+      Left err -> fail $ file ++ ": invalid JSON: " ++ err
+      Right (A.Object km) -> case AKM.lookup (AK.fromString "hydraAuthored") km of
+        Nothing -> return []
+        Just (A.Array a) -> mapM asName (V.toList a)
+        Just _ -> fail $ file ++ ": \"hydraAuthored\" must be a list of module names"
+      Right _ -> fail $ file ++ ": expected a JSON object"
+  where
+    asName v = case v of
+      A.String t -> return (ModuleName (T.unpack t))
+      _ -> fail "hydraAuthored entries must be strings"
+
+-- | (package, its hydraAuthored modules) for every package under the packages root that lists any, in the shape
+-- of the routing input; append it to the routing input so the package owns those modules without a placeholder (#977).
+authoredRoutingInput :: FilePath -> IO [(String, [ModuleName])]
+authoredRoutingInput packagesRoot = do
+  pkgs <- L.sort <$> listDirectory packagesRoot
+  fmap (filter (not . null . snd)) $ mapM (\pkg -> (,) pkg <$> readHydraAuthored (packagesRoot </> pkg)) pkgs
+
 definitionName :: Definition -> Name
 definitionName d = case d of
   DefinitionTerm td -> termDefinitionName td
@@ -108,9 +137,28 @@ universeNamesOf mods = M.fromList
 -- list a module it does not own, and a .hydra file in a package's tree for a module the package does not own is
 -- an error (it would otherwise substitute another package's module).
 substituteTextualSources :: (ModuleName -> Maybe String) -> FilePath -> [Module] -> IO [Module]
-substituteTextualSources owner packagesRoot universeMods = do
+substituteTextualSources = substituteWith False
+
+-- | Like 'substituteTextualSources', but a module listed under a package's "hydraAuthored" that is not in the universe
+-- (no placeholder) is parsed from its .hydra file and appended to the result (#977). The caller's owner function must
+-- know those modules (see 'authoredRoutingInput'); a placeholder that is present is replaced in place, as before.
+substituteTextualSourcesWithAuthored :: (ModuleName -> Maybe String) -> FilePath -> [Module] -> IO [Module]
+substituteTextualSourcesWithAuthored = substituteWith True
+
+substituteWith :: Bool -> (ModuleName -> Maybe String) -> FilePath -> [Module] -> IO [Module]
+substituteWith withAuthored owner packagesRoot universeMods = do
   pkgs <- L.sort <$> listDirectory packagesRoot
-  let inUniverse = M.fromList [(moduleName m, m) | m <- universeMods]
+  authored <- if withAuthored then authoredRoutingInput packagesRoot else return []
+  let present = S.fromList (moduleName <$> universeMods)
+      missing = [ns | (_, nss) <- authored, ns <- nss, not (S.member ns present)]
+      stub ns = Module {moduleName = ns, moduleDefinitions = [], moduleDependencies = [], moduleMetadata = Nothing}
+      inUniverse = M.fromList [(moduleName m, m) | m <- universeMods ++ fmap stub missing]
+  -- A hydraAuthored name must have its .hydra file: the module has no other source, so a missing or misspelled
+  -- file would otherwise drop it silently.
+  mapM_ (\(pkg, nss) -> mapM_ (\ns -> do
+      exists <- doesFileExist (hydraFile pkg ns)
+      when' (not exists) $ fail $ packagesRoot </> pkg </> "package.json: hydraAuthored lists " ++ unModuleName ns
+        ++ " but " ++ hydraFile pkg ns ++ " does not exist") nss) authored
   selected <- fmap concat $ mapM (selectPackageLogged inUniverse) pkgs
   -- Two-stage load (#887): the kernel's parseModules parses every selected source (stage 1), then resolves
   -- names against the dependency modules plus those stage-1 modules, so a definition that exists only in
@@ -125,7 +173,8 @@ substituteTextualSources owner packagesRoot universeMods = do
   mapM_ (\((ns, file), m) -> when' (moduleName m /= ns) $ fail $ file ++ ": declares module "
     ++ unModuleName (moduleName m) ++ ", expected " ++ unModuleName ns) (zip selected loaded)
   let replacements = M.fromList [(moduleName m, m) | m <- loaded]
-  return [M.findWithDefault m (moduleName m) replacements | m <- universeMods]
+  return $ [M.findWithDefault m (moduleName m) replacements | m <- universeMods]
+    ++ [m | m <- loaded, S.member (moduleName m) (S.fromList missing)]
   where
     hydraFile pkg ns = packagesRoot </> pkg </> "src/main/hydra" </> CodeGeneration.moduleNameToPath ns ++ ".hydra"
     selectPackageLogged inUniverse pkg = do

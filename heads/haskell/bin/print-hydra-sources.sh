@@ -53,11 +53,18 @@ done
 FROM_HYDRA=0
 for a in "${ARGS[@]}"; do [ "$a" = "--from-hydra" ] && FROM_HYDRA=1; done
 if [ "$FROM_HYDRA" = 1 ]; then
+  # The .hydra files are the only source here, so there is no snapshot to restore from; the executable writes each
+  # file through a temp file and a rename, so an interrupt leaves whole files only. Remove any leftover temp file.
+  trap 'find "$ROOT/packages" -name "*.hydra.tmp" -delete' EXIT
+  # Bash defers a TERM until the foreground stack exec ends, so a print that then succeeds still exits 143.
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
   echo "Building print-hydra-sources executable..."
   stack build hydra:print-hydra-sources
   echo ""
   echo "Running print-hydra-sources (from the .hydra sources)..."
-  exec stack exec print-hydra-sources -- "${ARGS[@]}"
+  stack exec print-hydra-sources -- "${ARGS[@]}"
+  exit $?
 fi
 
 SNAP="$(mktemp -d "${TMPDIR:-/tmp}/print-hydra-snapshot.XXXXXX")"
@@ -72,6 +79,8 @@ cleanup() {
     echo "print-hydra-sources: aborted before the post-print check; restoring guarded files" >&2
     python3 "$GUARD" check "$ROOT/packages" "$SNAP" >&2 || true
   fi
+  # A write that threw leaves its <file>.hydra.tmp behind (the from-.hydra branch above does the same).
+  find "$ROOT/packages" -name "*.hydra.tmp" -delete
   rm -rf "$SNAP"
   exit $rc
 }
