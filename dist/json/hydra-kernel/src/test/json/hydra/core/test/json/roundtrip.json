@@ -52572,6 +52572,1401 @@
                                           {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                                           {
                                             "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "record fields are emitted in declaration order"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"literal": "string"}}},
+                                                                                  "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "argument": {"lambda": {"parameter": "e", "domain": {"literal": "string"}, "body": {"variable": "e"}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "json",
+                                                                          "domain": {"variable": "hydra.core.json.model.Value"},
+                                                                          "body": {"application": {"function": {"variable": "hydra.core.json.writer.printJson"}, "argument": {"variable": "json"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "typeApplication": {
+                                                                                  "body": {"variable": "hydra.core.lib.logic.ifElse"},
+                                                                                  "type": {"either": {"left": {"literal": "string"}, "right": {"variable": "hydra.core.json.model.Value"}}}}},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "typeApplication": {
+                                                                                          "body": {"variable": "hydra.core.lib.equality.equal"},
+                                                                                          "type": {"either": {"left": {"literal": "string"}, "right": {"variable": "hydra.core.json.model.Value"}}}}},
+                                                                                      "argument": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {
+                                                                                              "function": {
+                                                                                                "typeApplication": {
+                                                                                                  "body": {
+                                                                                                    "typeApplication": {
+                                                                                                      "body": {
+                                                                                                        "typeApplication": {
+                                                                                                          "body": {"project": {"typeName": "hydra.core.coders.Coder", "fieldName": "encode"}},
+                                                                                                          "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                      "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                                                                  "type": {"literal": "string"}}},
+                                                                                              "argument": {
+                                                                                                "application": {
+                                                                                                  "function": {
+                                                                                                    "application": {
+                                                                                                      "function": {
+                                                                                                        "application": {
+                                                                                                          "function": {
+                                                                                                            "application": {
+                                                                                                              "function": {"variable": "hydra.core.json.decode.jsonCoder"},
+                                                                                                              "argument": {
+                                                                                                                "typeApplication": {
+                                                                                                                  "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                  "type": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                          "argument": {"literal": {"boolean": true}}}},
+                                                                                                      "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}}},
+                                                                                                  "argument": {
+                                                                                                    "inject": {
+                                                                                                      "typeName": "hydra.core.model.Type",
+                                                                                                      "field": {
+                                                                                                        "name": "record",
+                                                                                                        "term": {
+                                                                                                          "list": [
+                                                                                                            {
+                                                                                                              "record": {
+                                                                                                                "typeName": "hydra.core.model.FieldType",
+                                                                                                                "fields": [
+                                                                                                                  {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "zeta"}}}}},
+                                                                                                                  {
+                                                                                                                    "name": "type",
+                                                                                                                    "term": {
+                                                                                                                      "inject": {
+                                                                                                                        "typeName": "hydra.core.model.Type",
+                                                                                                                        "field": {
+                                                                                                                          "name": "literal",
+                                                                                                                          "term": {
+                                                                                                                            "inject": {
+                                                                                                                              "typeName": "hydra.core.model.LiteralType",
+                                                                                                                              "field": {
+                                                                                                                                "name": "integer",
+                                                                                                                                "term": {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int32", "term": "unit"}}}}}}}}}}]}},
+                                                                                                            {
+                                                                                                              "record": {
+                                                                                                                "typeName": "hydra.core.model.FieldType",
+                                                                                                                "fields": [
+                                                                                                                  {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "alpha"}}}}},
+                                                                                                                  {
+                                                                                                                    "name": "type",
+                                                                                                                    "term": {
+                                                                                                                      "inject": {
+                                                                                                                        "typeName": "hydra.core.model.Type",
+                                                                                                                        "field": {
+                                                                                                                          "name": "literal",
+                                                                                                                          "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "string", "term": "unit"}}}}}}}]}}]}}}}}}}},
+                                                                                          "argument": {
+                                                                                            "inject": {
+                                                                                              "typeName": "hydra.core.model.Term",
+                                                                                              "field": {
+                                                                                                "name": "record",
+                                                                                                "term": {
+                                                                                                  "record": {
+                                                                                                    "typeName": "hydra.core.model.Record",
+                                                                                                    "fields": [
+                                                                                                      {"name": "typeName", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}},
+                                                                                                      {
+                                                                                                        "name": "fields",
+                                                                                                        "term": {
+                                                                                                          "list": [
+                                                                                                            {
+                                                                                                              "record": {
+                                                                                                                "typeName": "hydra.core.model.Field",
+                                                                                                                "fields": [
+                                                                                                                  {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "zeta"}}}}},
+                                                                                                                  {
+                                                                                                                    "name": "term",
+                                                                                                                    "term": {
+                                                                                                                      "inject": {
+                                                                                                                        "typeName": "hydra.core.model.Term",
+                                                                                                                        "field": {
+                                                                                                                          "name": "literal",
+                                                                                                                          "term": {
+                                                                                                                            "inject": {
+                                                                                                                              "typeName": "hydra.core.model.Literal",
+                                                                                                                              "field": {
+                                                                                                                                "name": "integer",
+                                                                                                                                "term": {
+                                                                                                                                  "inject": {
+                                                                                                                                    "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                                    "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 1}}}}}}}}}}}}}]}},
+                                                                                                            {
+                                                                                                              "record": {
+                                                                                                                "typeName": "hydra.core.model.Field",
+                                                                                                                "fields": [
+                                                                                                                  {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "alpha"}}}}},
+                                                                                                                  {
+                                                                                                                    "name": "term",
+                                                                                                                    "term": {
+                                                                                                                      "inject": {
+                                                                                                                        "typeName": "hydra.core.model.Term",
+                                                                                                                        "field": {
+                                                                                                                          "name": "literal",
+                                                                                                                          "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "a"}}}}}}}}}]}}]}}]}}}}}}}}},
+                                                                                  "argument": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {
+                                                                                              "function": {
+                                                                                                "application": {
+                                                                                                  "function": {
+                                                                                                    "application": {
+                                                                                                      "function": {"variable": "hydra.core.json.encode.toJson"},
+                                                                                                      "argument": {
+                                                                                                        "typeApplication": {
+                                                                                                          "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                          "type": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                  "argument": {"literal": {"boolean": true}}}},
+                                                                                              "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}}},
+                                                                                          "argument": {
+                                                                                            "inject": {
+                                                                                              "typeName": "hydra.core.model.Type",
+                                                                                              "field": {
+                                                                                                "name": "record",
+                                                                                                "term": {
+                                                                                                  "list": [
+                                                                                                    {
+                                                                                                      "record": {
+                                                                                                        "typeName": "hydra.core.model.FieldType",
+                                                                                                        "fields": [
+                                                                                                          {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "zeta"}}}}},
+                                                                                                          {
+                                                                                                            "name": "type",
+                                                                                                            "term": {
+                                                                                                              "inject": {
+                                                                                                                "typeName": "hydra.core.model.Type",
+                                                                                                                "field": {
+                                                                                                                  "name": "literal",
+                                                                                                                  "term": {
+                                                                                                                    "inject": {
+                                                                                                                      "typeName": "hydra.core.model.LiteralType",
+                                                                                                                      "field": {
+                                                                                                                        "name": "integer",
+                                                                                                                        "term": {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int32", "term": "unit"}}}}}}}}}}]}},
+                                                                                                    {
+                                                                                                      "record": {
+                                                                                                        "typeName": "hydra.core.model.FieldType",
+                                                                                                        "fields": [
+                                                                                                          {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "alpha"}}}}},
+                                                                                                          {
+                                                                                                            "name": "type",
+                                                                                                            "term": {
+                                                                                                              "inject": {
+                                                                                                                "typeName": "hydra.core.model.Type",
+                                                                                                                "field": {
+                                                                                                                  "name": "literal",
+                                                                                                                  "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "string", "term": "unit"}}}}}}}]}}]}}}}}},
+                                                                                      "argument": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.core.model.Term",
+                                                                                          "field": {
+                                                                                            "name": "record",
+                                                                                            "term": {
+                                                                                              "record": {
+                                                                                                "typeName": "hydra.core.model.Record",
+                                                                                                "fields": [
+                                                                                                  {"name": "typeName", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}},
+                                                                                                  {
+                                                                                                    "name": "fields",
+                                                                                                    "term": {
+                                                                                                      "list": [
+                                                                                                        {
+                                                                                                          "record": {
+                                                                                                            "typeName": "hydra.core.model.Field",
+                                                                                                            "fields": [
+                                                                                                              {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "zeta"}}}}},
+                                                                                                              {
+                                                                                                                "name": "term",
+                                                                                                                "term": {
+                                                                                                                  "inject": {
+                                                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                                                    "field": {
+                                                                                                                      "name": "literal",
+                                                                                                                      "term": {
+                                                                                                                        "inject": {
+                                                                                                                          "typeName": "hydra.core.model.Literal",
+                                                                                                                          "field": {
+                                                                                                                            "name": "integer",
+                                                                                                                            "term": {
+                                                                                                                              "inject": {
+                                                                                                                                "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                                "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 1}}}}}}}}}}}}}]}},
+                                                                                                        {
+                                                                                                          "record": {
+                                                                                                            "typeName": "hydra.core.model.Field",
+                                                                                                            "fields": [
+                                                                                                              {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "alpha"}}}}},
+                                                                                                              {
+                                                                                                                "name": "term",
+                                                                                                                "term": {
+                                                                                                                  "inject": {
+                                                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                                                    "field": {
+                                                                                                                      "name": "literal",
+                                                                                                                      "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "a"}}}}}}}}}]}}]}}]}}}}}}}}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {
+                                                                                              "function": {"variable": "hydra.core.json.encode.toJson"},
+                                                                                              "argument": {
+                                                                                                "typeApplication": {
+                                                                                                  "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                  "type": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                          "argument": {"literal": {"boolean": true}}}},
+                                                                                      "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}}},
+                                                                                  "argument": {
+                                                                                    "inject": {
+                                                                                      "typeName": "hydra.core.model.Type",
+                                                                                      "field": {
+                                                                                        "name": "record",
+                                                                                        "term": {
+                                                                                          "list": [
+                                                                                            {
+                                                                                              "record": {
+                                                                                                "typeName": "hydra.core.model.FieldType",
+                                                                                                "fields": [
+                                                                                                  {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "zeta"}}}}},
+                                                                                                  {
+                                                                                                    "name": "type",
+                                                                                                    "term": {
+                                                                                                      "inject": {
+                                                                                                        "typeName": "hydra.core.model.Type",
+                                                                                                        "field": {
+                                                                                                          "name": "literal",
+                                                                                                          "term": {
+                                                                                                            "inject": {
+                                                                                                              "typeName": "hydra.core.model.LiteralType",
+                                                                                                              "field": {
+                                                                                                                "name": "integer",
+                                                                                                                "term": {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int32", "term": "unit"}}}}}}}}}}]}},
+                                                                                            {
+                                                                                              "record": {
+                                                                                                "typeName": "hydra.core.model.FieldType",
+                                                                                                "fields": [
+                                                                                                  {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "alpha"}}}}},
+                                                                                                  {
+                                                                                                    "name": "type",
+                                                                                                    "term": {
+                                                                                                      "inject": {
+                                                                                                        "typeName": "hydra.core.model.Type",
+                                                                                                        "field": {
+                                                                                                          "name": "literal",
+                                                                                                          "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "string", "term": "unit"}}}}}}}]}}]}}}}}},
+                                                                              "argument": {
+                                                                                "inject": {
+                                                                                  "typeName": "hydra.core.model.Term",
+                                                                                  "field": {
+                                                                                    "name": "record",
+                                                                                    "term": {
+                                                                                      "record": {
+                                                                                        "typeName": "hydra.core.model.Record",
+                                                                                        "fields": [
+                                                                                          {"name": "typeName", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}},
+                                                                                          {
+                                                                                            "name": "fields",
+                                                                                            "term": {
+                                                                                              "list": [
+                                                                                                {
+                                                                                                  "record": {
+                                                                                                    "typeName": "hydra.core.model.Field",
+                                                                                                    "fields": [
+                                                                                                      {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "zeta"}}}}},
+                                                                                                      {
+                                                                                                        "name": "term",
+                                                                                                        "term": {
+                                                                                                          "inject": {
+                                                                                                            "typeName": "hydra.core.model.Term",
+                                                                                                            "field": {
+                                                                                                              "name": "literal",
+                                                                                                              "term": {
+                                                                                                                "inject": {
+                                                                                                                  "typeName": "hydra.core.model.Literal",
+                                                                                                                  "field": {
+                                                                                                                    "name": "integer",
+                                                                                                                    "term": {
+                                                                                                                      "inject": {
+                                                                                                                        "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                        "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 1}}}}}}}}}}}}}]}},
+                                                                                                {
+                                                                                                  "record": {
+                                                                                                    "typeName": "hydra.core.model.Field",
+                                                                                                    "fields": [
+                                                                                                      {"name": "name", "term": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "alpha"}}}}},
+                                                                                                      {
+                                                                                                        "name": "term",
+                                                                                                        "term": {
+                                                                                                          "inject": {
+                                                                                                            "typeName": "hydra.core.model.Term",
+                                                                                                            "field": {
+                                                                                                              "name": "literal",
+                                                                                                              "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "a"}}}}}}}}}]}}]}}]}}}}}}}}},
+                                                                      "argument": {
+                                                                        "typeApplication": {
+                                                                          "body": {
+                                                                            "typeApplication": {
+                                                                              "body": {"either": {"left": {"literal": {"string": "staged jsonCoder encode disagrees with toJson"}}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "type": {"variable": "hydra.core.json.model.Value"}}}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "{\"zeta\": 1, \"alpha\": \"a\"}"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "set elements are emitted in canonical order"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"literal": "string"}}},
+                                                                                  "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "argument": {"lambda": {"parameter": "e", "domain": {"literal": "string"}, "body": {"variable": "e"}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "json",
+                                                                          "domain": {"variable": "hydra.core.json.model.Value"},
+                                                                          "body": {"application": {"function": {"variable": "hydra.core.json.writer.printJson"}, "argument": {"variable": "json"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "typeApplication": {
+                                                                                  "body": {"variable": "hydra.core.lib.logic.ifElse"},
+                                                                                  "type": {"either": {"left": {"literal": "string"}, "right": {"variable": "hydra.core.json.model.Value"}}}}},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "typeApplication": {
+                                                                                          "body": {"variable": "hydra.core.lib.equality.equal"},
+                                                                                          "type": {"either": {"left": {"literal": "string"}, "right": {"variable": "hydra.core.json.model.Value"}}}}},
+                                                                                      "argument": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {
+                                                                                              "function": {
+                                                                                                "typeApplication": {
+                                                                                                  "body": {
+                                                                                                    "typeApplication": {
+                                                                                                      "body": {
+                                                                                                        "typeApplication": {
+                                                                                                          "body": {"project": {"typeName": "hydra.core.coders.Coder", "fieldName": "encode"}},
+                                                                                                          "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                      "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                                                                  "type": {"literal": "string"}}},
+                                                                                              "argument": {
+                                                                                                "application": {
+                                                                                                  "function": {
+                                                                                                    "application": {
+                                                                                                      "function": {
+                                                                                                        "application": {
+                                                                                                          "function": {
+                                                                                                            "application": {
+                                                                                                              "function": {"variable": "hydra.core.json.decode.jsonCoder"},
+                                                                                                              "argument": {
+                                                                                                                "typeApplication": {
+                                                                                                                  "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                  "type": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                          "argument": {"literal": {"boolean": true}}}},
+                                                                                                      "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}}},
+                                                                                                  "argument": {
+                                                                                                    "inject": {
+                                                                                                      "typeName": "hydra.core.model.Type",
+                                                                                                      "field": {
+                                                                                                        "name": "set",
+                                                                                                        "term": {
+                                                                                                          "inject": {
+                                                                                                            "typeName": "hydra.core.model.Type",
+                                                                                                            "field": {
+                                                                                                              "name": "literal",
+                                                                                                              "term": {
+                                                                                                                "inject": {
+                                                                                                                  "typeName": "hydra.core.model.LiteralType",
+                                                                                                                  "field": {
+                                                                                                                    "name": "integer",
+                                                                                                                    "term": {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int32", "term": "unit"}}}}}}}}}}}}}}}},
+                                                                                          "argument": {
+                                                                                            "inject": {
+                                                                                              "typeName": "hydra.core.model.Term",
+                                                                                              "field": {
+                                                                                                "name": "set",
+                                                                                                "term": {
+                                                                                                  "set": [
+                                                                                                    {
+                                                                                                      "inject": {
+                                                                                                        "typeName": "hydra.core.model.Term",
+                                                                                                        "field": {
+                                                                                                          "name": "literal",
+                                                                                                          "term": {
+                                                                                                            "inject": {
+                                                                                                              "typeName": "hydra.core.model.Literal",
+                                                                                                              "field": {
+                                                                                                                "name": "integer",
+                                                                                                                "term": {
+                                                                                                                  "inject": {
+                                                                                                                    "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                    "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 1}}}}}}}}}}}},
+                                                                                                    {
+                                                                                                      "inject": {
+                                                                                                        "typeName": "hydra.core.model.Term",
+                                                                                                        "field": {
+                                                                                                          "name": "literal",
+                                                                                                          "term": {
+                                                                                                            "inject": {
+                                                                                                              "typeName": "hydra.core.model.Literal",
+                                                                                                              "field": {
+                                                                                                                "name": "integer",
+                                                                                                                "term": {
+                                                                                                                  "inject": {
+                                                                                                                    "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                    "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 2}}}}}}}}}}}},
+                                                                                                    {
+                                                                                                      "inject": {
+                                                                                                        "typeName": "hydra.core.model.Term",
+                                                                                                        "field": {
+                                                                                                          "name": "literal",
+                                                                                                          "term": {
+                                                                                                            "inject": {
+                                                                                                              "typeName": "hydra.core.model.Literal",
+                                                                                                              "field": {
+                                                                                                                "name": "integer",
+                                                                                                                "term": {
+                                                                                                                  "inject": {
+                                                                                                                    "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                    "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 3}}}}}}}}}}}}]}}}}}}}},
+                                                                                  "argument": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {
+                                                                                              "function": {
+                                                                                                "application": {
+                                                                                                  "function": {
+                                                                                                    "application": {
+                                                                                                      "function": {"variable": "hydra.core.json.encode.toJson"},
+                                                                                                      "argument": {
+                                                                                                        "typeApplication": {
+                                                                                                          "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                          "type": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                  "argument": {"literal": {"boolean": true}}}},
+                                                                                              "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}}},
+                                                                                          "argument": {
+                                                                                            "inject": {
+                                                                                              "typeName": "hydra.core.model.Type",
+                                                                                              "field": {
+                                                                                                "name": "set",
+                                                                                                "term": {
+                                                                                                  "inject": {
+                                                                                                    "typeName": "hydra.core.model.Type",
+                                                                                                    "field": {
+                                                                                                      "name": "literal",
+                                                                                                      "term": {
+                                                                                                        "inject": {
+                                                                                                          "typeName": "hydra.core.model.LiteralType",
+                                                                                                          "field": {
+                                                                                                            "name": "integer",
+                                                                                                            "term": {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int32", "term": "unit"}}}}}}}}}}}}}},
+                                                                                      "argument": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.core.model.Term",
+                                                                                          "field": {
+                                                                                            "name": "set",
+                                                                                            "term": {
+                                                                                              "set": [
+                                                                                                {
+                                                                                                  "inject": {
+                                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                                    "field": {
+                                                                                                      "name": "literal",
+                                                                                                      "term": {
+                                                                                                        "inject": {
+                                                                                                          "typeName": "hydra.core.model.Literal",
+                                                                                                          "field": {
+                                                                                                            "name": "integer",
+                                                                                                            "term": {
+                                                                                                              "inject": {
+                                                                                                                "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 1}}}}}}}}}}}},
+                                                                                                {
+                                                                                                  "inject": {
+                                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                                    "field": {
+                                                                                                      "name": "literal",
+                                                                                                      "term": {
+                                                                                                        "inject": {
+                                                                                                          "typeName": "hydra.core.model.Literal",
+                                                                                                          "field": {
+                                                                                                            "name": "integer",
+                                                                                                            "term": {
+                                                                                                              "inject": {
+                                                                                                                "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 2}}}}}}}}}}}},
+                                                                                                {
+                                                                                                  "inject": {
+                                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                                    "field": {
+                                                                                                      "name": "literal",
+                                                                                                      "term": {
+                                                                                                        "inject": {
+                                                                                                          "typeName": "hydra.core.model.Literal",
+                                                                                                          "field": {
+                                                                                                            "name": "integer",
+                                                                                                            "term": {
+                                                                                                              "inject": {
+                                                                                                                "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 3}}}}}}}}}}}}]}}}}}}}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {
+                                                                                              "function": {"variable": "hydra.core.json.encode.toJson"},
+                                                                                              "argument": {
+                                                                                                "typeApplication": {
+                                                                                                  "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                  "type": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                          "argument": {"literal": {"boolean": true}}}},
+                                                                                      "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}}},
+                                                                                  "argument": {
+                                                                                    "inject": {
+                                                                                      "typeName": "hydra.core.model.Type",
+                                                                                      "field": {
+                                                                                        "name": "set",
+                                                                                        "term": {
+                                                                                          "inject": {
+                                                                                            "typeName": "hydra.core.model.Type",
+                                                                                            "field": {
+                                                                                              "name": "literal",
+                                                                                              "term": {
+                                                                                                "inject": {
+                                                                                                  "typeName": "hydra.core.model.LiteralType",
+                                                                                                  "field": {
+                                                                                                    "name": "integer",
+                                                                                                    "term": {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int32", "term": "unit"}}}}}}}}}}}}}},
+                                                                              "argument": {
+                                                                                "inject": {
+                                                                                  "typeName": "hydra.core.model.Term",
+                                                                                  "field": {
+                                                                                    "name": "set",
+                                                                                    "term": {
+                                                                                      "set": [
+                                                                                        {
+                                                                                          "inject": {
+                                                                                            "typeName": "hydra.core.model.Term",
+                                                                                            "field": {
+                                                                                              "name": "literal",
+                                                                                              "term": {
+                                                                                                "inject": {
+                                                                                                  "typeName": "hydra.core.model.Literal",
+                                                                                                  "field": {
+                                                                                                    "name": "integer",
+                                                                                                    "term": {
+                                                                                                      "inject": {
+                                                                                                        "typeName": "hydra.core.model.IntegerValue",
+                                                                                                        "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 1}}}}}}}}}}}},
+                                                                                        {
+                                                                                          "inject": {
+                                                                                            "typeName": "hydra.core.model.Term",
+                                                                                            "field": {
+                                                                                              "name": "literal",
+                                                                                              "term": {
+                                                                                                "inject": {
+                                                                                                  "typeName": "hydra.core.model.Literal",
+                                                                                                  "field": {
+                                                                                                    "name": "integer",
+                                                                                                    "term": {
+                                                                                                      "inject": {
+                                                                                                        "typeName": "hydra.core.model.IntegerValue",
+                                                                                                        "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 2}}}}}}}}}}}},
+                                                                                        {
+                                                                                          "inject": {
+                                                                                            "typeName": "hydra.core.model.Term",
+                                                                                            "field": {
+                                                                                              "name": "literal",
+                                                                                              "term": {
+                                                                                                "inject": {
+                                                                                                  "typeName": "hydra.core.model.Literal",
+                                                                                                  "field": {
+                                                                                                    "name": "integer",
+                                                                                                    "term": {
+                                                                                                      "inject": {
+                                                                                                        "typeName": "hydra.core.model.IntegerValue",
+                                                                                                        "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 3}}}}}}}}}}}}]}}}}}}}},
+                                                                      "argument": {
+                                                                        "typeApplication": {
+                                                                          "body": {
+                                                                            "typeApplication": {
+                                                                              "body": {"either": {"left": {"literal": {"string": "staged jsonCoder encode disagrees with toJson"}}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "type": {"variable": "hydra.core.json.model.Value"}}}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "[1, 2, 3]"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "set of strings is emitted in canonical order"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"literal": "string"}}},
+                                                                                  "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "argument": {"lambda": {"parameter": "e", "domain": {"literal": "string"}, "body": {"variable": "e"}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "json",
+                                                                          "domain": {"variable": "hydra.core.json.model.Value"},
+                                                                          "body": {"application": {"function": {"variable": "hydra.core.json.writer.printJson"}, "argument": {"variable": "json"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "typeApplication": {
+                                                                                  "body": {"variable": "hydra.core.lib.logic.ifElse"},
+                                                                                  "type": {"either": {"left": {"literal": "string"}, "right": {"variable": "hydra.core.json.model.Value"}}}}},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "typeApplication": {
+                                                                                          "body": {"variable": "hydra.core.lib.equality.equal"},
+                                                                                          "type": {"either": {"left": {"literal": "string"}, "right": {"variable": "hydra.core.json.model.Value"}}}}},
+                                                                                      "argument": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {
+                                                                                              "function": {
+                                                                                                "typeApplication": {
+                                                                                                  "body": {
+                                                                                                    "typeApplication": {
+                                                                                                      "body": {
+                                                                                                        "typeApplication": {
+                                                                                                          "body": {"project": {"typeName": "hydra.core.coders.Coder", "fieldName": "encode"}},
+                                                                                                          "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                      "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                                                                  "type": {"literal": "string"}}},
+                                                                                              "argument": {
+                                                                                                "application": {
+                                                                                                  "function": {
+                                                                                                    "application": {
+                                                                                                      "function": {
+                                                                                                        "application": {
+                                                                                                          "function": {
+                                                                                                            "application": {
+                                                                                                              "function": {"variable": "hydra.core.json.decode.jsonCoder"},
+                                                                                                              "argument": {
+                                                                                                                "typeApplication": {
+                                                                                                                  "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                  "type": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                          "argument": {"literal": {"boolean": true}}}},
+                                                                                                      "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}}},
+                                                                                                  "argument": {
+                                                                                                    "inject": {
+                                                                                                      "typeName": "hydra.core.model.Type",
+                                                                                                      "field": {
+                                                                                                        "name": "set",
+                                                                                                        "term": {
+                                                                                                          "inject": {
+                                                                                                            "typeName": "hydra.core.model.Type",
+                                                                                                            "field": {
+                                                                                                              "name": "literal",
+                                                                                                              "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "string", "term": "unit"}}}}}}}}}}}}},
+                                                                                          "argument": {
+                                                                                            "inject": {
+                                                                                              "typeName": "hydra.core.model.Term",
+                                                                                              "field": {
+                                                                                                "name": "set",
+                                                                                                "term": {
+                                                                                                  "set": [
+                                                                                                    {
+                                                                                                      "inject": {
+                                                                                                        "typeName": "hydra.core.model.Term",
+                                                                                                        "field": {
+                                                                                                          "name": "literal",
+                                                                                                          "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "a"}}}}}}}},
+                                                                                                    {
+                                                                                                      "inject": {
+                                                                                                        "typeName": "hydra.core.model.Term",
+                                                                                                        "field": {
+                                                                                                          "name": "literal",
+                                                                                                          "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "b"}}}}}}}}]}}}}}}}},
+                                                                                  "argument": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {
+                                                                                              "function": {
+                                                                                                "application": {
+                                                                                                  "function": {
+                                                                                                    "application": {
+                                                                                                      "function": {"variable": "hydra.core.json.encode.toJson"},
+                                                                                                      "argument": {
+                                                                                                        "typeApplication": {
+                                                                                                          "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                          "type": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                  "argument": {"literal": {"boolean": true}}}},
+                                                                                              "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}}},
+                                                                                          "argument": {
+                                                                                            "inject": {
+                                                                                              "typeName": "hydra.core.model.Type",
+                                                                                              "field": {
+                                                                                                "name": "set",
+                                                                                                "term": {
+                                                                                                  "inject": {
+                                                                                                    "typeName": "hydra.core.model.Type",
+                                                                                                    "field": {
+                                                                                                      "name": "literal",
+                                                                                                      "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "string", "term": "unit"}}}}}}}}}}},
+                                                                                      "argument": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.core.model.Term",
+                                                                                          "field": {
+                                                                                            "name": "set",
+                                                                                            "term": {
+                                                                                              "set": [
+                                                                                                {
+                                                                                                  "inject": {
+                                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                                    "field": {
+                                                                                                      "name": "literal",
+                                                                                                      "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "a"}}}}}}}},
+                                                                                                {
+                                                                                                  "inject": {
+                                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                                    "field": {
+                                                                                                      "name": "literal",
+                                                                                                      "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "b"}}}}}}}}]}}}}}}}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {
+                                                                                              "function": {"variable": "hydra.core.json.encode.toJson"},
+                                                                                              "argument": {
+                                                                                                "typeApplication": {
+                                                                                                  "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                  "type": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                          "argument": {"literal": {"boolean": true}}}},
+                                                                                      "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}}},
+                                                                                  "argument": {
+                                                                                    "inject": {
+                                                                                      "typeName": "hydra.core.model.Type",
+                                                                                      "field": {
+                                                                                        "name": "set",
+                                                                                        "term": {
+                                                                                          "inject": {
+                                                                                            "typeName": "hydra.core.model.Type",
+                                                                                            "field": {
+                                                                                              "name": "literal",
+                                                                                              "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "string", "term": "unit"}}}}}}}}}}},
+                                                                              "argument": {
+                                                                                "inject": {
+                                                                                  "typeName": "hydra.core.model.Term",
+                                                                                  "field": {
+                                                                                    "name": "set",
+                                                                                    "term": {
+                                                                                      "set": [
+                                                                                        {
+                                                                                          "inject": {
+                                                                                            "typeName": "hydra.core.model.Term",
+                                                                                            "field": {
+                                                                                              "name": "literal",
+                                                                                              "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "a"}}}}}}}},
+                                                                                        {
+                                                                                          "inject": {
+                                                                                            "typeName": "hydra.core.model.Term",
+                                                                                            "field": {
+                                                                                              "name": "literal",
+                                                                                              "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "b"}}}}}}}}]}}}}}}}},
+                                                                      "argument": {
+                                                                        "typeApplication": {
+                                                                          "body": {
+                                                                            "typeApplication": {
+                                                                              "body": {"either": {"left": {"literal": {"string": "staged jsonCoder encode disagrees with toJson"}}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "type": {"variable": "hydra.core.json.model.Value"}}}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "[\"a\", \"b\"]"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "map entries are emitted in canonical key order"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {
+                                                                              "body": {
+                                                                                "typeApplication": {
+                                                                                  "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"literal": "string"}}},
+                                                                                  "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "argument": {"lambda": {"parameter": "e", "domain": {"literal": "string"}, "body": {"variable": "e"}}}}},
+                                                                      "argument": {
+                                                                        "lambda": {
+                                                                          "parameter": "json",
+                                                                          "domain": {"variable": "hydra.core.json.model.Value"},
+                                                                          "body": {"application": {"function": {"variable": "hydra.core.json.writer.printJson"}, "argument": {"variable": "json"}}}}}}},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "typeApplication": {
+                                                                                  "body": {"variable": "hydra.core.lib.logic.ifElse"},
+                                                                                  "type": {"either": {"left": {"literal": "string"}, "right": {"variable": "hydra.core.json.model.Value"}}}}},
+                                                                              "argument": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "typeApplication": {
+                                                                                          "body": {"variable": "hydra.core.lib.equality.equal"},
+                                                                                          "type": {"either": {"left": {"literal": "string"}, "right": {"variable": "hydra.core.json.model.Value"}}}}},
+                                                                                      "argument": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {
+                                                                                              "function": {
+                                                                                                "typeApplication": {
+                                                                                                  "body": {
+                                                                                                    "typeApplication": {
+                                                                                                      "body": {
+                                                                                                        "typeApplication": {
+                                                                                                          "body": {"project": {"typeName": "hydra.core.coders.Coder", "fieldName": "encode"}},
+                                                                                                          "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                      "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                                                                  "type": {"literal": "string"}}},
+                                                                                              "argument": {
+                                                                                                "application": {
+                                                                                                  "function": {
+                                                                                                    "application": {
+                                                                                                      "function": {
+                                                                                                        "application": {
+                                                                                                          "function": {
+                                                                                                            "application": {
+                                                                                                              "function": {"variable": "hydra.core.json.decode.jsonCoder"},
+                                                                                                              "argument": {
+                                                                                                                "typeApplication": {
+                                                                                                                  "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                                  "type": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                          "argument": {"literal": {"boolean": true}}}},
+                                                                                                      "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}}},
+                                                                                                  "argument": {
+                                                                                                    "inject": {
+                                                                                                      "typeName": "hydra.core.model.Type",
+                                                                                                      "field": {
+                                                                                                        "name": "map",
+                                                                                                        "term": {
+                                                                                                          "record": {
+                                                                                                            "typeName": "hydra.core.model.MapType",
+                                                                                                            "fields": [
+                                                                                                              {
+                                                                                                                "name": "keys",
+                                                                                                                "term": {
+                                                                                                                  "inject": {
+                                                                                                                    "typeName": "hydra.core.model.Type",
+                                                                                                                    "field": {
+                                                                                                                      "name": "literal",
+                                                                                                                      "term": {
+                                                                                                                        "inject": {
+                                                                                                                          "typeName": "hydra.core.model.LiteralType",
+                                                                                                                          "field": {
+                                                                                                                            "name": "integer",
+                                                                                                                            "term": {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int32", "term": "unit"}}}}}}}}}},
+                                                                                                              {
+                                                                                                                "name": "values",
+                                                                                                                "term": {
+                                                                                                                  "inject": {
+                                                                                                                    "typeName": "hydra.core.model.Type",
+                                                                                                                    "field": {
+                                                                                                                      "name": "literal",
+                                                                                                                      "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "string", "term": "unit"}}}}}}}]}}}}}}}}},
+                                                                                          "argument": {
+                                                                                            "inject": {
+                                                                                              "typeName": "hydra.core.model.Term",
+                                                                                              "field": {
+                                                                                                "name": "map",
+                                                                                                "term": {
+                                                                                                  "application": {
+                                                                                                    "function": {
+                                                                                                      "typeApplication": {
+                                                                                                        "body": {
+                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.maps.fromList"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                        "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                    "argument": {
+                                                                                                      "list": [
+                                                                                                        {
+                                                                                                          "typeApplication": {
+                                                                                                            "body": {
+                                                                                                              "typeApplication": {
+                                                                                                                "body": {
+                                                                                                                  "pair": {
+                                                                                                                    "first": {
+                                                                                                                      "inject": {
+                                                                                                                        "typeName": "hydra.core.model.Term",
+                                                                                                                        "field": {
+                                                                                                                          "name": "literal",
+                                                                                                                          "term": {
+                                                                                                                            "inject": {
+                                                                                                                              "typeName": "hydra.core.model.Literal",
+                                                                                                                              "field": {
+                                                                                                                                "name": "integer",
+                                                                                                                                "term": {
+                                                                                                                                  "inject": {
+                                                                                                                                    "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                                    "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 3}}}}}}}}}}}},
+                                                                                                                    "second": {
+                                                                                                                      "inject": {
+                                                                                                                        "typeName": "hydra.core.model.Term",
+                                                                                                                        "field": {
+                                                                                                                          "name": "literal",
+                                                                                                                          "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "c"}}}}}}}}}},
+                                                                                                                "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                            "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                        {
+                                                                                                          "typeApplication": {
+                                                                                                            "body": {
+                                                                                                              "typeApplication": {
+                                                                                                                "body": {
+                                                                                                                  "pair": {
+                                                                                                                    "first": {
+                                                                                                                      "inject": {
+                                                                                                                        "typeName": "hydra.core.model.Term",
+                                                                                                                        "field": {
+                                                                                                                          "name": "literal",
+                                                                                                                          "term": {
+                                                                                                                            "inject": {
+                                                                                                                              "typeName": "hydra.core.model.Literal",
+                                                                                                                              "field": {
+                                                                                                                                "name": "integer",
+                                                                                                                                "term": {
+                                                                                                                                  "inject": {
+                                                                                                                                    "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                                    "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 1}}}}}}}}}}}},
+                                                                                                                    "second": {
+                                                                                                                      "inject": {
+                                                                                                                        "typeName": "hydra.core.model.Term",
+                                                                                                                        "field": {
+                                                                                                                          "name": "literal",
+                                                                                                                          "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "a"}}}}}}}}}},
+                                                                                                                "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                            "type": {"variable": "hydra.core.model.Term"}}}]}}}}}}}}}},
+                                                                                  "argument": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {
+                                                                                              "function": {
+                                                                                                "application": {
+                                                                                                  "function": {
+                                                                                                    "application": {
+                                                                                                      "function": {"variable": "hydra.core.json.encode.toJson"},
+                                                                                                      "argument": {
+                                                                                                        "typeApplication": {
+                                                                                                          "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                          "type": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                                  "argument": {"literal": {"boolean": true}}}},
+                                                                                              "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}}},
+                                                                                          "argument": {
+                                                                                            "inject": {
+                                                                                              "typeName": "hydra.core.model.Type",
+                                                                                              "field": {
+                                                                                                "name": "map",
+                                                                                                "term": {
+                                                                                                  "record": {
+                                                                                                    "typeName": "hydra.core.model.MapType",
+                                                                                                    "fields": [
+                                                                                                      {
+                                                                                                        "name": "keys",
+                                                                                                        "term": {
+                                                                                                          "inject": {
+                                                                                                            "typeName": "hydra.core.model.Type",
+                                                                                                            "field": {
+                                                                                                              "name": "literal",
+                                                                                                              "term": {
+                                                                                                                "inject": {
+                                                                                                                  "typeName": "hydra.core.model.LiteralType",
+                                                                                                                  "field": {
+                                                                                                                    "name": "integer",
+                                                                                                                    "term": {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int32", "term": "unit"}}}}}}}}}},
+                                                                                                      {
+                                                                                                        "name": "values",
+                                                                                                        "term": {
+                                                                                                          "inject": {
+                                                                                                            "typeName": "hydra.core.model.Type",
+                                                                                                            "field": {
+                                                                                                              "name": "literal",
+                                                                                                              "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "string", "term": "unit"}}}}}}}]}}}}}}},
+                                                                                      "argument": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.core.model.Term",
+                                                                                          "field": {
+                                                                                            "name": "map",
+                                                                                            "term": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "typeApplication": {
+                                                                                                    "body": {
+                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.maps.fromList"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                    "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                "argument": {
+                                                                                                  "list": [
+                                                                                                    {
+                                                                                                      "typeApplication": {
+                                                                                                        "body": {
+                                                                                                          "typeApplication": {
+                                                                                                            "body": {
+                                                                                                              "pair": {
+                                                                                                                "first": {
+                                                                                                                  "inject": {
+                                                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                                                    "field": {
+                                                                                                                      "name": "literal",
+                                                                                                                      "term": {
+                                                                                                                        "inject": {
+                                                                                                                          "typeName": "hydra.core.model.Literal",
+                                                                                                                          "field": {
+                                                                                                                            "name": "integer",
+                                                                                                                            "term": {
+                                                                                                                              "inject": {
+                                                                                                                                "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                                "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 3}}}}}}}}}}}},
+                                                                                                                "second": {
+                                                                                                                  "inject": {
+                                                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                                                    "field": {
+                                                                                                                      "name": "literal",
+                                                                                                                      "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "c"}}}}}}}}}},
+                                                                                                            "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                        "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                    {
+                                                                                                      "typeApplication": {
+                                                                                                        "body": {
+                                                                                                          "typeApplication": {
+                                                                                                            "body": {
+                                                                                                              "pair": {
+                                                                                                                "first": {
+                                                                                                                  "inject": {
+                                                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                                                    "field": {
+                                                                                                                      "name": "literal",
+                                                                                                                      "term": {
+                                                                                                                        "inject": {
+                                                                                                                          "typeName": "hydra.core.model.Literal",
+                                                                                                                          "field": {
+                                                                                                                            "name": "integer",
+                                                                                                                            "term": {
+                                                                                                                              "inject": {
+                                                                                                                                "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                                "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 1}}}}}}}}}}}},
+                                                                                                                "second": {
+                                                                                                                  "inject": {
+                                                                                                                    "typeName": "hydra.core.model.Term",
+                                                                                                                    "field": {
+                                                                                                                      "name": "literal",
+                                                                                                                      "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "a"}}}}}}}}}},
+                                                                                                            "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                        "type": {"variable": "hydra.core.model.Term"}}}]}}}}}}}}}}}},
+                                                                          "argument": {
+                                                                            "application": {
+                                                                              "function": {
+                                                                                "application": {
+                                                                                  "function": {
+                                                                                    "application": {
+                                                                                      "function": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "application": {
+                                                                                              "function": {"variable": "hydra.core.json.encode.toJson"},
+                                                                                              "argument": {
+                                                                                                "typeApplication": {
+                                                                                                  "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.empty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                  "type": {"variable": "hydra.core.model.Type"}}}}},
+                                                                                          "argument": {"literal": {"boolean": true}}}},
+                                                                                      "argument": {"wrap": {"typeName": "hydra.core.model.Name", "body": {"literal": {"string": "test"}}}}}},
+                                                                                  "argument": {
+                                                                                    "inject": {
+                                                                                      "typeName": "hydra.core.model.Type",
+                                                                                      "field": {
+                                                                                        "name": "map",
+                                                                                        "term": {
+                                                                                          "record": {
+                                                                                            "typeName": "hydra.core.model.MapType",
+                                                                                            "fields": [
+                                                                                              {
+                                                                                                "name": "keys",
+                                                                                                "term": {
+                                                                                                  "inject": {
+                                                                                                    "typeName": "hydra.core.model.Type",
+                                                                                                    "field": {
+                                                                                                      "name": "literal",
+                                                                                                      "term": {
+                                                                                                        "inject": {
+                                                                                                          "typeName": "hydra.core.model.LiteralType",
+                                                                                                          "field": {
+                                                                                                            "name": "integer",
+                                                                                                            "term": {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int32", "term": "unit"}}}}}}}}}},
+                                                                                              {
+                                                                                                "name": "values",
+                                                                                                "term": {
+                                                                                                  "inject": {
+                                                                                                    "typeName": "hydra.core.model.Type",
+                                                                                                    "field": {
+                                                                                                      "name": "literal",
+                                                                                                      "term": {"inject": {"typeName": "hydra.core.model.LiteralType", "field": {"name": "string", "term": "unit"}}}}}}}]}}}}}}},
+                                                                              "argument": {
+                                                                                "inject": {
+                                                                                  "typeName": "hydra.core.model.Term",
+                                                                                  "field": {
+                                                                                    "name": "map",
+                                                                                    "term": {
+                                                                                      "application": {
+                                                                                        "function": {
+                                                                                          "typeApplication": {
+                                                                                            "body": {
+                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.maps.fromList"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                            "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                        "argument": {
+                                                                                          "list": [
+                                                                                            {
+                                                                                              "typeApplication": {
+                                                                                                "body": {
+                                                                                                  "typeApplication": {
+                                                                                                    "body": {
+                                                                                                      "pair": {
+                                                                                                        "first": {
+                                                                                                          "inject": {
+                                                                                                            "typeName": "hydra.core.model.Term",
+                                                                                                            "field": {
+                                                                                                              "name": "literal",
+                                                                                                              "term": {
+                                                                                                                "inject": {
+                                                                                                                  "typeName": "hydra.core.model.Literal",
+                                                                                                                  "field": {
+                                                                                                                    "name": "integer",
+                                                                                                                    "term": {
+                                                                                                                      "inject": {
+                                                                                                                        "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                        "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 3}}}}}}}}}}}},
+                                                                                                        "second": {
+                                                                                                          "inject": {
+                                                                                                            "typeName": "hydra.core.model.Term",
+                                                                                                            "field": {
+                                                                                                              "name": "literal",
+                                                                                                              "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "c"}}}}}}}}}},
+                                                                                                    "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                            {
+                                                                                              "typeApplication": {
+                                                                                                "body": {
+                                                                                                  "typeApplication": {
+                                                                                                    "body": {
+                                                                                                      "pair": {
+                                                                                                        "first": {
+                                                                                                          "inject": {
+                                                                                                            "typeName": "hydra.core.model.Term",
+                                                                                                            "field": {
+                                                                                                              "name": "literal",
+                                                                                                              "term": {
+                                                                                                                "inject": {
+                                                                                                                  "typeName": "hydra.core.model.Literal",
+                                                                                                                  "field": {
+                                                                                                                    "name": "integer",
+                                                                                                                    "term": {
+                                                                                                                      "inject": {
+                                                                                                                        "typeName": "hydra.core.model.IntegerValue",
+                                                                                                                        "field": {"name": "int32", "term": {"literal": {"integer": {"int32": 1}}}}}}}}}}}},
+                                                                                                        "second": {
+                                                                                                          "inject": {
+                                                                                                            "typeName": "hydra.core.model.Term",
+                                                                                                            "field": {
+                                                                                                              "name": "literal",
+                                                                                                              "term": {"inject": {"typeName": "hydra.core.model.Literal", "field": {"name": "string", "term": {"literal": {"string": "a"}}}}}}}}}},
+                                                                                                    "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                "type": {"variable": "hydra.core.model.Term"}}}]}}}}}}}}}},
+                                                                      "argument": {
+                                                                        "typeApplication": {
+                                                                          "body": {
+                                                                            "typeApplication": {
+                                                                              "body": {"either": {"left": {"literal": {"string": "staged jsonCoder encode disagrees with toJson"}}}},
+                                                                              "type": {"literal": "string"}}},
+                                                                          "type": {"variable": "hydra.core.json.model.Value"}}}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {"literal": {"string": "[{\"key\": 1, \"value\": \"a\"}, {\"key\": 3, \"value\": \"c\"}]"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
                                             "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}}]}},
                   {
                     "name": "cases",
