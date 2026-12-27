@@ -7,8 +7,9 @@
 // be unit-tested without an LSP client; main.ts attaches it to vscode-languageserver.
 
 import * as Analysis from "../../analysis.js";
+import { checkFormattable } from "./guard.js";
+import { toValue } from "./nativeJson.js";
 import * as Wire from "../../../ext/lsp/wire.js";
-import * as JsonParser from "../../../core/json/parser.js";
 import * as JsonWriter from "../../../core/json/writer.js";
 
 /** Open documents (uri -> text) plus the shutdown flag. */
@@ -29,15 +30,10 @@ export interface Outcome {
 
 export type Handler = (state: ServerState, params: unknown) => Outcome;
 
-// Hydra's JSON model <-> native JSON, via the kernel's own parser and printer (no hand-rolled number handling).
+// Hydra's JSON model <-> native JSON: a linear walk in (nativeJson.ts), the kernel's own printer out.
 
 export function toHydraJson(native: unknown): any {
-  const parsed = JsonParser.parseJson(JSON.stringify(native === undefined ? null : native));
-  // The kernel parser returns a ParseResult: success carries {value, remainder}; failure carries a ParseError.
-  if (parsed.tag !== "success") {
-    throw new Error("internal: could not convert native JSON: " + String(parsed.value && parsed.value.message));
-  }
-  return parsed.value.value;
+  return toValue(native);
 }
 
 export function fromHydraJson(value: any): unknown {
@@ -55,15 +51,23 @@ export function endPosition(text: string): { line: number; character: number } {
   return { line: lines.length - 1, character: lines[lines.length - 1].length };
 }
 
-/** textDocument/formatting: a single whole-document edit, or no edits if the text does not parse. */
+/** textDocument/formatting: a single whole-document edit, or no edits if the text is unsafe to format or does not parse. */
 export function formattingEdits(text: string): ReadonlyArray<unknown> {
+  return formatOutcome(text).edits;
+}
+
+/** Formatting edits plus, when nothing is returned, the reason to tell the user (never a silent no-op). */
+export function formatOutcome(text: string): { edits: ReadonlyArray<unknown>; message?: string } {
+  if (text.length > MAX_DOCUMENT_LENGTH) return { edits: [], message: "Hydra: not formatted, the document is too large." };
+  const guard = checkFormattable(text);
+  if (!guard.ok) return { edits: [], message: "Hydra: not formatted, " + guard.reason + "." };
   const formatted = Analysis.format(text);
-  if (formatted.tag !== "given") return [];
+  if (formatted.tag !== "given") return { edits: [], message: "Hydra: not formatted, the document does not parse." };
   const edit = {
     range: { start: { line: 0, character: 0 }, end: endPosition(text) },
     newText: formatted.value as string,
   };
-  return [fromHydraJson(Wire.encodeTextEdit(edit))];
+  return { edits: [fromHydraJson(Wire.encodeTextEdit(edit))] };
 }
 
 /** Diagnostics for a document. Increment 1 wires the publishing path; the analysis arrives with #834's spans. */
@@ -72,11 +76,25 @@ export function diagnosticsFor(_text: string): ReadonlyArray<unknown> {
   return [];
 }
 
-function publish(uri: string, version: number | undefined, text: string): Outcome["notifications"] {
-  const diagnostics = diagnosticsFor(text);
+/** Documents longer than this (UTF-16 code units) are not analyzed or formatted. */
+export const MAX_DOCUMENT_LENGTH = 1_000_000;
+
+function diagnostic(message: string): unknown {
+  // severity 2 = warning
+  return { range: { start: { line: 0, character: 0 }, end: { line: 0, character: 0 } }, severity: 2, source: "hydra", message };
+}
+
+function publishOne(uri: string, version: number | undefined, diagnostics: ReadonlyArray<unknown>): Outcome["notifications"] {
   const params: Record<string, unknown> = { uri, diagnostics };
   if (version !== undefined) params.version = version;
   return [{ method: "textDocument/publishDiagnostics", params }];
+}
+
+function publish(uri: string, version: number | undefined, text: string): Outcome["notifications"] {
+  const diagnostics = text.length > MAX_DOCUMENT_LENGTH
+    ? [diagnostic("Hydra: document too large to analyze or format (over " + MAX_DOCUMENT_LENGTH + " characters).")]
+    : diagnosticsFor(text);
+  return publishOne(uri, version, diagnostics);
 }
 
 const didOpen: Handler = (state, params) => {
@@ -107,7 +125,11 @@ const didClose: Handler = (state, params) => {
 const formatting: Handler = (state, params) => {
   const p = decodeOrThrow<any>(Wire.decodeFormatting(toHydraJson(params)), "formatting");
   const text = state.documents.get(p.textDocument.uri);
-  return { result: text === undefined ? null : formattingEdits(text), notifications: [] };
+  if (text === undefined) return { result: null, notifications: [] };
+  const { edits, message } = formatOutcome(text);
+  // MessageType 2 = warning.
+  const notifications = message === undefined ? [] : [{ method: "window/showMessage", params: { type: 2, message } }];
+  return { result: edits, notifications };
 };
 
 const shutdown: Handler = (state) => {
@@ -122,14 +144,35 @@ export function initializeResult(): unknown {
   }));
 }
 
+/**
+ * Runs a handler so that a failure (malformed params, a document nested too deeply, an unexpected error) is
+ * reported to the client and never escapes: a request gets a null result, and a document notification
+ * additionally gets a diagnostic on the affected document.
+ */
+export function safely(handler: Handler): Handler {
+  return (state, params) => {
+    try {
+      return handler(state, params);
+    } catch (e) {
+      const message = "Hydra: could not process the request: " + (e instanceof Error ? e.message : String(e));
+      const doc = (params as any)?.textDocument;
+      const notifications: Array<{ method: string; params: unknown }> = [{ method: "window/logMessage", params: { type: 1, message } }];
+      if (doc && typeof doc.uri === "string") notifications.push(...publishOne(doc.uri, undefined, [diagnostic(message)]));
+      return { result: null, notifications };
+    }
+  };
+}
+
 /** The dispatch table: LSP method -> handler (lifecycle initialize/initialized/exit are handled by the connection). */
-export const handlers: ReadonlyMap<string, Handler> = new Map<string, Handler>([
+const rawHandlers: ReadonlyArray<readonly [string, Handler]> = [
   ["shutdown", shutdown],
   ["textDocument/didChange", didChange],
   ["textDocument/didClose", didClose],
   ["textDocument/didOpen", didOpen],
   ["textDocument/formatting", formatting],
-]);
+];
+
+export const handlers: ReadonlyMap<string, Handler> = new Map(rawHandlers.map(([m, h]) => [m, safely(h)] as const));
 
 /** Process exit code on `exit`: 0 if shutdown was requested first, else 1 (per the LSP spec). */
 export function exitCode(state: ServerState): number {

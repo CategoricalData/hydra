@@ -14,6 +14,9 @@ send({jsonrpc:"2.0",id:1,method:"initialize",params:{processId:null,rootUri:null
 send({jsonrpc:"2.0",method:"initialized",params:{}});
 send({jsonrpc:"2.0",method:"textDocument/didOpen",params:{textDocument:{uri,languageId:"hydra",version:1,text}}});
 send({jsonrpc:"2.0",id:2,method:"textDocument/formatting",params:{textDocument:{uri},options:{tabSize:2,insertSpaces:true}}});
+const uri2 = "file:///c.hydra";
+send({jsonrpc:"2.0",method:"textDocument/didOpen",params:{textDocument:{uri:uri2,languageId:"hydra",version:1,text:"module test.c\n# keep me\n"}}});
+send({jsonrpc:"2.0",id:4,method:"textDocument/formatting",params:{textDocument:{uri:uri2},options:{tabSize:2,insertSpaces:true}}});
 send({jsonrpc:"2.0",id:3,method:"shutdown"});
 send({jsonrpc:"2.0",method:"exit"});
 // Assertions: lifecycle per spec, advertised capabilities exactly full-sync + formatting, a formatting edit, clean exit.
@@ -26,6 +29,8 @@ p.on("exit", code => {
     ["capabilities", JSON.stringify(byId(1)?.result?.capabilities) === '{"textDocumentSync":1,"documentFormattingProvider":true}'],
     ["didOpen publishes diagnostics", got.some(g => g.method === "textDocument/publishDiagnostics")],
     ["formatting returns one whole-document edit", byId(2)?.result?.length === 1 && byId(2).result[0].range.start.line === 0],
+    ["formatting refuses a document with a # comment (no edits)", Array.isArray(byId(4)?.result) && byId(4).result.length === 0],
+    ["refusal is explained to the user", got.some(g => g.method === "window/showMessage" && /comments/.test(g.params?.message ?? ""))],
     ["shutdown result null", byId(3)?.result === null],
   ];
   for (const [name, pass] of ok) console.log((pass ? "ok   " : "FAIL ") + name);
