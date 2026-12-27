@@ -168,5 +168,8 @@ hydra.lib.NAME library, i.e. hydra_overlay_emacs_lisp_lib_<name>_*."
 (hydra-load-gen-test)
 (hydra-set-function-bindings)
 
+;; Host tests for the file primitives (exit nonzero on failure)
+(load (expand-file-name "src/test/emacs-lisp/hydra/host_files.el" (file-name-directory load-file-name)) nil t)
+
 ;; Run tests
 (hydra-run-tests)

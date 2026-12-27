@@ -50,6 +50,17 @@
       (list :permission_denied path))
      (t (list :other (hydra-files-message e))))))
 
+;; Turn a FilePath into an opaque local name for the Emacs file functions. Those functions otherwise
+;; interpret their argument: remote-method prefixes dispatch to file-name handlers and a leading ~
+;; expands to a home directory. Relative names and names beginning with ~ are first made absolute
+;; against the local working directory; the "/:" prefix then keeps handlers from applying.
+(defun hydra-files-q (path)
+  (file-name-quote
+   (if (string-prefix-p "/" path)
+       path
+     (expand-file-name (concat "./" path)
+                       (if (file-remote-p default-directory) "/" default-directory)))))
+
 ;; Run a file-system action, translating any error into a FileError.
 (defmacro hydra-files-with-error (path &rest body)
   (declare (indent 1))
@@ -67,7 +78,7 @@
     (lambda (contents)
       (hydra-files-with-error path
         (let ((coding-system-for-write 'no-conversion))
-          (write-region (string-as-unibyte (concat contents)) nil path t 'silent))
+          (write-region (string-as-unibyte (concat contents)) nil (hydra-files-q path) t 'silent))
         nil))))
 
 ;; copy :: Bool -> FilePath -> FilePath -> effect<Either<FileError, unit>>
@@ -77,9 +88,9 @@
     (lambda (source)
       (lambda (destination)
         (hydra-files-with-error source
-          (if (and recursive (file-directory-p source))
-              (copy-directory source destination nil t nil)
-            (copy-file source destination t))
+          (if (and recursive (file-directory-p (hydra-files-q source)))
+              (copy-directory (hydra-files-q source) (hydra-files-q destination) nil t nil)
+            (copy-file (hydra-files-q source) (hydra-files-q destination) t))
           nil)))))
 
 ;; createDirectory :: Bool -> FilePath -> effect<Either<FileError, unit>>
@@ -89,7 +100,7 @@
   (lambda (recursive)
     (lambda (path)
       (hydra-files-with-error path
-        (make-directory path (and recursive t))
+        (make-directory (hydra-files-q path) (and recursive t))
         nil))))
 
 ;; createSymlink :: FilePath -> FilePath -> effect<Either<FileError, unit>>
@@ -99,23 +110,23 @@
   (lambda (target)
     (lambda (link)
       (hydra-files-with-error link
-        (make-symbolic-link target link)
+        (make-symbolic-link target (hydra-files-q link))
         nil))))
 
 ;; exists :: FilePath -> effect<Either<FileError, Bool>>
 (defvar hydra_overlay_emacs_lisp_lib_files_exists
   (lambda (path)
     (hydra-files-with-error path
-      (if (file-exists-p path) t nil))))
+      (if (file-exists-p (hydra-files-q path)) t nil))))
 
 ;; listDirectory :: FilePath -> effect<Either<FileError, [FilePath]>>
 ;; Returns the bare entry names (not full paths), excluding "." and "..", mirroring listDirectory.
 (defvar hydra_overlay_emacs_lisp_lib_files_list_directory
   (lambda (path)
     (hydra-files-with-error path
-      (unless (file-directory-p path)
+      (unless (file-directory-p (hydra-files-q path))
         (signal 'file-missing (list "no such directory" path)))
-      (sort (directory-files path nil
+      (sort (directory-files (hydra-files-q path) nil
                              ;; match everything except "." and ".."
                              "\\`[^.]\\|\\`\\.[^.]\\|\\`\\.\\.\\.")
             #'string<))))
@@ -127,7 +138,7 @@
     (hydra-files-with-error path
       (with-temp-buffer
         (set-buffer-multibyte nil)
-        (insert-file-contents-literally path)
+        (insert-file-contents-literally (hydra-files-q path))
         (buffer-string)))))
 
 ;; readSymlink :: FilePath -> effect<Either<FileError, FilePath>>
@@ -137,9 +148,9 @@
 (defvar hydra_overlay_emacs_lisp_lib_files_read_symlink
   (lambda (path)
     (hydra-files-with-error path
-      (let ((target (file-symlink-p path)))
+      (let ((target (file-symlink-p (hydra-files-q path))))
         (unless target
-          (let ((attrs (file-attributes path)))
+          (let ((attrs (file-attributes (hydra-files-q path))))
             (if attrs
                 (signal 'file-error (list "invalid path: not a symbolic link" path))
               (signal 'file-missing (list "no such file or directory" path)))))
@@ -151,16 +162,16 @@
   (lambda (recursive)
     (lambda (path)
       (hydra-files-with-error path
-        (delete-directory path (and recursive t))
+        (delete-directory (hydra-files-q path) (and recursive t))
         nil))))
 
 ;; removeFile :: FilePath -> effect<Either<FileError, unit>>
 (defvar hydra_overlay_emacs_lisp_lib_files_remove_file
   (lambda (path)
     (hydra-files-with-error path
-      (unless (file-exists-p path)
+      (unless (file-exists-p (hydra-files-q path))
         (signal 'file-missing (list "no such file" path)))
-      (delete-file path)
+      (delete-file (hydra-files-q path))
       nil)))
 
 ;; rename :: FilePath -> FilePath -> effect<Either<FileError, unit>>
@@ -168,7 +179,7 @@
   (lambda (source)
     (lambda (destination)
       (hydra-files-with-error source
-        (rename-file source destination t)
+        (rename-file (hydra-files-q source) (hydra-files-q destination) t)
         nil))))
 
 ;; Emacs time value (any Lisp timestamp form: the legacy (HIGH LOW USEC PSEC) list,
@@ -193,7 +204,7 @@
   (lambda (follow-links)
     (lambda (path)
       (hydra-files-with-error path
-        (let* ((target (if follow-links (file-truename path) path))
+        (let* ((target (if follow-links (file-truename (hydra-files-q path)) (hydra-files-q path)))
                (attrs (file-attributes target)))
           (unless attrs
             (signal 'file-missing (list "no such file or directory" path)))
@@ -214,7 +225,7 @@
     (lambda (contents)
       (hydra-files-with-error path
         (let ((coding-system-for-write 'no-conversion))
-          (write-region (string-as-unibyte (concat contents)) nil path nil 'silent))
+          (write-region (string-as-unibyte (concat contents)) nil (hydra-files-q path) nil 'silent))
         nil))))
 
 (provide 'hydra.core.lib.files)

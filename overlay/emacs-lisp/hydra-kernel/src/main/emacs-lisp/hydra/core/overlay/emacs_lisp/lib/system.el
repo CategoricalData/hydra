@@ -41,6 +41,15 @@
       (list :invalid_working_directory program))
      (t (list :other (hydra-system-message e))))))
 
+;; A working-directory string as an opaque local directory name: no remote-method dispatch, no ~ expansion.
+(defun hydra-system-local-directory (dir)
+  (file-name-quote
+   (file-name-as-directory
+    (if (string-prefix-p "/" dir)
+        dir
+      (expand-file-name (concat "./" dir)
+                        (if (file-remote-p default-directory) "/" default-directory))))))
+
 ;; ---- Primitives ----
 
 ;; execute :: Command -> effect<Either<SystemError, ProcessResult>>
@@ -52,7 +61,9 @@
           (env (hydra_core_system_command-environment command)))
       (condition-case e
           (let* ((errfile (make-temp-file "hydra-sys-"))
-                 (default-directory (if (eq (car wd) :given) (cadr wd) default-directory))
+                 (default-directory (if (eq (car wd) :given)
+                                         (hydra-system-local-directory (cadr wd))
+                                       default-directory))
                  (process-environment (if (eq (car env) :given)
                                           (mapcar (lambda (kv) (format "%s=%s" (car kv) (cdr kv)))
                                                   (cadr env))
