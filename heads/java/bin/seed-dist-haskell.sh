@@ -78,7 +78,7 @@ echo ""
 PACKAGES="$(python3 "$REPO_ROOT/bin/lib/hydra-packages.py" list)"
 if [ -n "$SEED_PACKAGES" ]; then
     for pkg in ${SEED_PACKAGES//,/ }; do
-        if ! printf '%s\n' $PACKAGES | grep -qx "$pkg"; then
+        if ! grep -qx "$pkg" <<< "$(printf '%s\n' $PACKAGES)"; then
             echo "Unknown package: $pkg" >&2
             exit 2
         fi

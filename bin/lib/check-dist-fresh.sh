@@ -45,7 +45,7 @@ problem() { echo "  STALE: $*"; stale=1; }
 if ! python3 "$HYDRA_ROOT_DIR/bin/lib/check-sources-fresh.py" "$HYDRA_ROOT_DIR" >/dev/null 2>&1; then
     problem "dist/json is not current with the module sources (bin/lib/check-sources-fresh.py)"
 fi
-if printf '%s\n' $LANGS | grep -qx haskell \
+if grep -qx haskell <<< "$(printf '%s\n' $LANGS)" \
    && ! python3 "$HYDRA_ROOT_DIR/bin/lib/check-phase1-fresh.py" "$HYDRA_ROOT_DIR" --generated >/dev/null 2>&1; then
     problem "Phase 1 inputs changed since its last run (bin/lib/check-phase1-fresh.py)"
 fi

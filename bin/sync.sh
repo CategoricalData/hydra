@@ -344,7 +344,7 @@ SOURCES_CURRENT=false
 if [ -d "$HYDRA_ROOT/dist/json" ] && _sources_fresh; then
     SOURCES_CURRENT=true
 fi
-if ! printf '%s\n' $LANG_UNION | grep -qxE 'haskell|go' \
+if ! grep -qxE 'haskell|go' <<< "$(printf '%s\n' $LANG_UNION)" \
    && [ "$SOURCES_CURRENT" = true ]; then
     # bin/digest.sh (the fast path's input-digest seeding below) resolves paths via $HYDRA_ROOT_DIR.
     export HYDRA_ROOT_DIR="$HYDRA_ROOT"
@@ -495,7 +495,7 @@ assemble_generator_coder_copies() {
     for L in $LANG_UNION; do
         pkgs="$pkgs $(language_config "$L" coderPackage)" || die "no coder package for $L"
     done
-    printf '%s\n' $pkgs | grep -qx hydra-java && pkgs="hydra-java $pkgs"
+    grep -qx hydra-java <<< "$(printf '%s\n' $pkgs)" && pkgs="hydra-java $pkgs"
     pkgs="hydra-jvm $pkgs"
     for pkg in $(printf '%s\n' $pkgs | awk 'NF && !seen[$0]++'); do
         echo ""
@@ -1011,7 +1011,7 @@ fi
 # bin/digest.sh — no host compile) and no-ops when dist/json/<pkg> hasn't changed —
 # mirroring how Phase 5's own native-generator freshness gate (check-phase5-fresh.py)
 # already works for java/python.
-if printf '%s\n' $LANG_UNION | grep -qx java; then
+if grep -qx java <<< "$(printf '%s\n' $LANG_UNION)"; then
     for pkg in hydra-jvm hydra-java; do
         echo ""
         echo "Ensuring dist/java/$pkg is fresh; assemble-distribution.sh self-skips via its own"
@@ -1019,13 +1019,13 @@ if printf '%s\n' $LANG_UNION | grep -qx java; then
         "$HYDRA_ROOT/heads/java/bin/assemble-distribution.sh" "$pkg"
     done
 fi
-if printf '%s\n' $LANG_UNION | grep -qx python; then
+if grep -qx python <<< "$(printf '%s\n' $LANG_UNION)"; then
     echo ""
     echo "Ensuring dist/python/hydra-python is fresh; assemble-distribution.sh self-skips via"
     echo "its own digest check when dist/json/hydra-python hasn't changed..."
     "$HYDRA_ROOT/heads/python/bin/assemble-distribution.sh" hydra-python
 fi
-if printf '%s\n' $LANG_UNION | grep -qx scala; then
+if grep -qx scala <<< "$(printf '%s\n' $LANG_UNION)"; then
     for pkg in hydra-jvm hydra-java hydra-python hydra-scala hydra-haskell hydra-lisp hydra-typescript; do
         echo ""
         echo "Ensuring dist/scala/$pkg is fresh (heads/scala/Generation.scala imports all seven"
@@ -1308,7 +1308,7 @@ export HYDRA_PHASE5_HOST_MODE="$(python_host_mode)"
 # `--targets python` sync with python absent from --hosts still needs
 # this regen to pick up a native-DSL coder change, or dist/json/hydra-python
 # silently stays stale.
-if printf '%s\n' $LANG_UNION | grep -qx java; then
+if grep -qx java <<< "$(printf '%s\n' $LANG_UNION)"; then
     timed_echo "--- hydra-java (native Java DSL → JSON) ---"
     # Forward the sync's host mode to the Java coder driver, exactly as the Python
     # block does below. Without this, `sync.sh --local-host` would leave Phase 5's
@@ -1323,7 +1323,7 @@ if printf '%s\n' $LANG_UNION | grep -qx java; then
 else
     timed_echo "--- hydra-java (skipped: java not in hosts ∪ targets) ---"
 fi
-if printf '%s\n' $LANG_UNION | grep -qx python; then
+if grep -qx python <<< "$(printf '%s\n' $LANG_UNION)"; then
     timed_echo "--- hydra-python (native Python DSL → JSON) ---"
     # Forward the sync's host mode to the Python coder driver. The wrapper
     # defaults to --published-host; without this, `sync.sh --local-host` would
@@ -1361,7 +1361,7 @@ fi
 # matching list update) — not a normal, expected path. With the prerequisite kept fresh,
 # a non-zero exit from the driver past this point is a real compile/driver failure (not a
 # missing or stale prerequisite) and is NOT swallowed.
-if printf '%s\n' $LANG_UNION | grep -qx scala; then
+if grep -qx scala <<< "$(printf '%s\n' $LANG_UNION)"; then
     timed_echo "--- hydra-scala (native Scala DSL → JSON) ---"
     if [ ! -f "$SCALA_HOST_SENTINEL" ]; then
         echo "  skipping: scala host prerequisite not built (missing $SCALA_HOST_SENTINEL)."
