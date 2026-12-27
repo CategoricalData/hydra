@@ -21,6 +21,7 @@ import qualified Hydra.Core.Lib.Maps as DefMaps
 import qualified Hydra.Core.Lib.Ordering as DefOrdering
 import qualified Hydra.Core.Lib.Sets as DefSets
 import qualified Data.Scientific as Sci
+import qualified Data.ByteString as B
 
 
 ns :: ModuleName
@@ -42,7 +43,8 @@ allTests = definitionInModule module_ "allTests" $
     Phantoms.doc "Test cases for hydra.core.lib.ordering primitives" $
     supergroup "hydra.core.lib.ordering primitives" [
       supergroup "compare" [
-        orderingCompare, orderingCompareFloats, orderingCompareDecimals,
+        orderingCompare, orderingCompareFloats, orderingCompareFloatTotalOrder, orderingCompareBinary,
+        orderingCompareDecimals,
         orderingCompareStrings, orderingCompareLists, orderingCompareSets, orderingCompareMaps],
       supergroup "gt" [orderingGt, orderingGtFloats, orderingGtStrings],
       supergroup "gte" [orderingGte, orderingGteFloats, orderingGteStrings, orderingGteDecimals],
@@ -69,6 +71,43 @@ orderingCompareFloats = subgroup "threeWayClassification" [
   test "negative vs positive" (-1.0) 1.0 "lessThan"]
   where
     test testName x y resultField = primCaseWithProvisions testName ["threeWayClassification"] DefOrdering.compare [float64 x, float64 y] (injectUnit (name "hydra.core.util.Comparison") resultField)
+
+-- The IEEE 754 extended total order on floats (docs/specification/ordering-and-equality.md):
+-- -Infinity < negative finite < -0.0 < 0.0 < positive finite < Infinity < NaN, with NaN equal to itself.
+orderingCompareFloatTotalOrder :: TypedTerm TestGroup
+orderingCompareFloatTotalOrder = subgroup "ieee754 total order" [
+  test "negative zero before positive zero" negZero posZero "lessThan",
+  test "positive zero after negative zero" posZero negZero "greaterThan",
+  test "negative zero equal to itself" negZero negZero "equalTo",
+  test "infinity before NaN" posInf nan "lessThan",
+  test "NaN after infinity" nan posInf "greaterThan",
+  test "NaN equal to itself" nan nan "equalTo",
+  test "negative infinity before negative finite" negInf (float64 (-1.0)) "lessThan",
+  test "negative finite before negative zero" (float64 (-1.0)) negZero "lessThan",
+  test "positive finite before infinity" (float64 1.0) posInf "lessThan",
+  primCase "sorting a list with every special value yields the total order"
+    DefLists.sort
+    [list [nan, float64 1.0, negZero, posZero, negInf, posInf, float64 (-1.0)]]
+    (list [negInf, float64 (-1.0), negZero, posZero, float64 1.0, posInf, nan])]
+  where
+    test testName x y resultField = primCase testName DefOrdering.compare [x, y] (injectUnit (name "hydra.core.util.Comparison") resultField)
+    nan = float64 (0/0)
+    posInf = float64 (1/0)
+    negInf = float64 (-1/0)
+    negZero = float64 (-0.0)
+    posZero = float64 0.0
+
+-- Binary values compare bytewise as unsigned bytes, a proper prefix sorting first.
+orderingCompareBinary :: TypedTerm TestGroup
+orderingCompareBinary = subgroup "binary bytewise order" [
+  test "proper prefix is less" [1] [1, 1] "lessThan",
+  test "longer is greater than its prefix" [1, 1] [1] "greaterThan",
+  test "larger first byte is greater" [1] [0] "greaterThan",
+  test "high byte is greater than low byte (unsigned)" [255] [1] "greaterThan",
+  test "equal" [1, 2] [1, 2] "equalTo",
+  test "empty is less than non-empty" [] [0] "lessThan"]
+  where
+    test testName x y resultField = primCase testName DefOrdering.compare [binary (B.pack x), binary (B.pack y)] (injectUnit (name "hydra.core.util.Comparison") resultField)
 
 -- Tests for ordering with decimal values: value first, then scale as tiebreak
 -- (numerically equal decimals of different scale are distinct, smaller scale first).
@@ -309,7 +348,10 @@ orderingCompareSets = subgroup "threeWayClassification" [
   test "equal, same construction order" (intSet [1, 2, 3]) (intSet [1, 2, 3]) "equalTo",
   test "equal, different construction order" (intSet [1, 2, 3]) (intSet [3, 2, 1]) "equalTo",
   test "less than (canonical order)" (intSet [1, 2]) (intSet [1, 3]) "lessThan",
-  test "greater than (canonical order)" (intSet [1, 3]) (intSet [1, 2]) "greaterThan"]
+  test "greater than (canonical order)" (intSet [1, 3]) (intSet [1, 2]) "greaterThan",
+  test "empty set is less than a non-empty set" (intSet []) (intSet [1]) "lessThan",
+  test "a set whose canonical sequence extends another's is greater" (intSet [1, 2, 3]) (intSet [1, 2]) "greaterThan",
+  test "comparison is by canonical sequence, not size" (intSet [1, 3]) (intSet [1, 2, 3]) "greaterThan"]
   where
     test testName x y resultField = primCaseWithProvisions testName ["threeWayClassification"] DefOrdering.compare [x, y] (injectUnit (name "hydra.core.util.Comparison") resultField)
     intSet els = Terms.set (int32 <$> els)
