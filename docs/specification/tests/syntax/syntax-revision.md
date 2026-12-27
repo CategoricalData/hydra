@@ -822,6 +822,37 @@ actual: eithers.either⟨string⟩⟨model.Type⟩⟨string⟩
 expected: "string@{inner = \"i\"}"
 ```
 
+#### an empty annotation layer is kept
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λt:model.Term. case model.Term t {
+      annotated = λat:model.AnnotatedTerm. print.model.term (model.AnnotatedTerm/body at),
+      _ = "not annotated"})
+  (core.parseTerm "x@map{}")
+expected: "x"
+```
+
+#### an empty annotation layer round-trips
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. e)
+  (λt2:model.Term. print.model.term t2)
+  (core.parseTerm
+    (print.model.term
+      model.Term{
+        annotated = model.AnnotatedTerm{
+          body = model.Term{variable = model.Name{"x"}},
+          annotation = model.Term{map = maps.empty⟨model.Term⟩⟨model.Term⟩}}}))
+expected: print.model.term
+  model.Term{
+    annotated = model.AnnotatedTerm{
+      body = model.Term{variable = model.Name{"x"}},
+      annotation = model.Term{map = maps.empty⟨model.Term⟩⟨model.Term⟩}}}
+```
+
 #### an annotated annotation payload is parenthesized
 
 ```

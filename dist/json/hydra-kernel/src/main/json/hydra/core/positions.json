@@ -1594,11 +1594,27 @@
                                                                                     "argument": {
                                                                                       "application": {
                                                                                         "function": {
-                                                                                          "typeApplication": {
-                                                                                            "body": {
-                                                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.maps.isEmpty"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                                                            "type": {"variable": "hydra.core.model.Term"}}},
-                                                                                        "argument": {"variable": "stripped"}}}}},
+                                                                                          "application": {
+                                                                                            "function": {"variable": "hydra.core.lib.logic.and"},
+                                                                                            "argument": {
+                                                                                              "application": {
+                                                                                                "function": {"variable": "hydra.core.lib.logic.not"},
+                                                                                                "argument": {
+                                                                                                  "application": {
+                                                                                                    "function": {
+                                                                                                      "typeApplication": {
+                                                                                                        "body": {
+                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.maps.isEmpty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                        "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                                    "argument": {"variable": "anns"}}}}}}},
+                                                                                        "argument": {
+                                                                                          "application": {
+                                                                                            "function": {
+                                                                                              "typeApplication": {
+                                                                                                "body": {
+                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.maps.isEmpty"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                                                "type": {"variable": "hydra.core.model.Term"}}},
+                                                                                            "argument": {"variable": "stripped"}}}}}}},
                                                                                 "argument": {
                                                                                   "application": {
                                                                                     "function": {"variable": "recurse"},
@@ -1638,7 +1654,9 @@
               "map": [
                 {
                   "key": {"variable": "description"},
-                  "value": {"literal": {"string": "Remove the 'comment' annotation key from a term and its subterms, wherever present (#842)"}}}]}}}}},
+                  "value": {
+                    "literal": {
+                      "string": "Remove the 'comment' annotation key from a term and its subterms, wherever present (#842). A layer is dropped only when the removal emptied it; a layer whose map was already empty is kept (#990)."}}}]}}}}},
     {
       "term": {
         "name": "hydra.core.positions.stripSpans",

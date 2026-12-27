@@ -7777,7 +7777,7 @@
                                                                                 "function": {"variable": "hydra.core.lib.strings.concat"},
                                                                                 "argument": {
                                                                                   "list": [
-                                                                                    {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "n"}}},
+                                                                                    {"application": {"function": {"variable": "hydra.core.print.model.printBinderName"}, "argument": {"variable": "n"}}},
                                                                                     {"literal": {"string": ": "}},
                                                                                     {"variable": "lazyStr"},
                                                                                     {"variable": "tyStr"},
@@ -12885,8 +12885,24 @@
                                                                 "body": {
                                                                   "application": {
                                                                     "function": {
-                                                                      "application": {"function": {"variable": "hydra.core.print.model.printNameAliased"}, "argument": {"variable": "aliases"}}},
-                                                                    "argument": {"variable": "name"}}}}}},
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "application": {
+                                                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "application": {
+                                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"literal": "string"}}},
+                                                                                    "argument": {"application": {"function": {"unwrap": "hydra.core.model.Name"}, "argument": {"variable": "name"}}}}},
+                                                                                "argument": {"literal": {"string": "lazy"}}}}}},
+                                                                        "argument": {
+                                                                          "application": {"function": {"variable": "hydra.core.print.model.printBacktickedName"}, "argument": {"literal": {"string": "lazy"}}}}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "application": {"function": {"variable": "hydra.core.print.model.printNameAliased"}, "argument": {"variable": "aliases"}}},
+                                                                        "argument": {"variable": "name"}}}}}}}},
                                                           {"name": "void", "handler": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "void"}}}}},
                                                           {
                                                             "name": "wrap",
