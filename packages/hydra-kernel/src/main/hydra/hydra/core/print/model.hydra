@@ -934,7 +934,7 @@ term primitiveSignatureAliased = λaliases, sig.
         (strings.concat
           [lazyStr, tyStr, signatureAnnotations aliases (Parameter/description p) (Parameter/annotations p)])
         (λn. strings.concat
-            [Name/ n, ": ", lazyStr, tyStr, signatureAnnotations aliases none (Parameter/annotations p)]) in
+            [printBinderName n, ": ", lazyStr, tyStr, signatureAnnotations aliases none (Parameter/annotations p)]) in
   let resultStr := strings.concat2
       (ifElse
         (lists.member
@@ -1631,7 +1631,10 @@ term typeAtPrec = λaliases, ctx, typ.
     set etyp = keywordApplication "set" [etyp],
     union rt = strings.concat2 "union" (showRowType rt),
     unit _ = "unit",
-    variable name = printNameAliased aliases name,
+    variable name = ifElse
+      (equal (Name/ name) "lazy")
+      (printBacktickedName "lazy")
+      (printNameAliased aliases name),
     void _ = "void",
     wrap wt = keywordApplication "wrap" [wt]}
 

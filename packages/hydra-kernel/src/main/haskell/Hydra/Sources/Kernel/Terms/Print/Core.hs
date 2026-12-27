@@ -1873,7 +1873,10 @@ typeAtPrec = define "typeAtPrec" $
     _Type_set>>: "etyp" ~> var "keywordApplication" @@ string "set" @@ list [var "etyp"],
     _Type_union>>: "rt" ~> Strings.concat2 (string "union") (var "showRowType" @@ var "rt"),
     _Type_unit>>: constant $ string "unit",
-    _Type_variable>>: "name" ~> printNameAliased @@ var "aliases" @@ var "name",
+    -- 'lazy' is not reserved, but a signature parameter type starting with it reads as the lazy keyword (#999).
+    _Type_variable>>: "name" ~> Logic.ifElse (Equality.equal (Core.unName $ var "name") (string "lazy"))
+      (printBacktickedName @@ string "lazy")
+      (printNameAliased @@ var "aliases" @@ var "name"),
     _Type_void>>: constant $ string "void",
     _Type_wrap>>: "wt" ~> var "keywordApplication" @@ string "wrap" @@ list [var "wt"]]
 
@@ -1979,7 +1982,7 @@ primitiveSignatureAliased = define "primitiveSignatureAliased" $
     Optionals.match (Typing.parameterName $ var "p")
       (Strings.concat $ list [var "lazyStr", var "tyStr",
         signatureAnnotations @@ var "aliases" @@ (Typing.parameterDescription $ var "p") @@ (Typing.parameterAnnotations $ var "p")])
-      ("n" ~> Strings.concat $ list [Core.unName (var "n"), string ": ", var "lazyStr", var "tyStr",
+      ("n" ~> Strings.concat $ list [printBinderName @@ var "n", string ": ", var "lazyStr", var "tyStr",
         signatureAnnotations @@ var "aliases" @@ Phantoms.nothing @@ (Typing.parameterAnnotations $ var "p")])) $
   -- The result's description is printed as an '@return' doc line; only its other annotations are printed inline.
   "resultStr" <~ Strings.concat2

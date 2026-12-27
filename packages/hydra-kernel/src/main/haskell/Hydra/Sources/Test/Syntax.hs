@@ -362,6 +362,42 @@ primitiveNoParamSignatureTest = universalCase
     "",
     "primitive currentTime : int32"]))
 
+-- | #999: a parameter named like a reserved word prints backticked, so the printed module parses again.
+primitiveReservedParamNameTest :: TypedTerm TestCaseWithMetadata
+primitiveReservedParamNameTest = universalCase
+  "a primitive parameter named like a reserved word round-trips (#999)"
+  (textRoundtripText (L.intercalate "\n" [
+    "module test.reserved",
+    "",
+    "primitive f (`type`: int32, `list`: string) : string"]))
+  (Phantoms.string (L.intercalate "\n" [
+    "# hydra-syntax: 2",
+    "module test.reserved",
+    "",
+    "import hydra.core.model as model",
+    "import hydra.core.packaging as packaging",
+    "import hydra.core.typing as typing",
+    "",
+    "primitive f : (`type`: int32) \8594 (`list`: string) \8594 string"]))
+
+-- | #999: a type variable named 'lazy' prints backticked in a signature, where a bare 'lazy' reads as the keyword.
+primitiveLazyTypeVariableTest :: TypedTerm TestCaseWithMetadata
+primitiveLazyTypeVariableTest = universalCase
+  "a primitive signature with a type variable named 'lazy' round-trips (#999)"
+  (textRoundtripText (L.intercalate "\n" [
+    "module test.lazyvar",
+    "",
+    "primitive i : \8704lazy. (x: `lazy`) \8594 `lazy`"]))
+  (Phantoms.string (L.intercalate "\n" [
+    "# hydra-syntax: 2",
+    "module test.lazyvar",
+    "",
+    "import hydra.core.model as model",
+    "import hydra.core.packaging as packaging",
+    "import hydra.core.typing as typing",
+    "",
+    "primitive i : \8704lazy. (x: `lazy`) \8594 `lazy`"]))
+
 primitiveSignatureSyntaxGroup :: TypedTermDefinition TestGroup
 primitiveSignatureSyntaxGroup = define "primitiveSignatureSyntaxGroup" $
   doc "Primitive named-parameter signature syntax: '(name: type, ...) : resultType' plus '@param'/'@return' doc lines (#837 card 87)" $
@@ -369,7 +405,9 @@ primitiveSignatureSyntaxGroup = define "primitiveSignatureSyntaxGroup" $
     primitiveSignatureSyntaxTest,
     primitiveMultiParamSignatureTest,
     primitiveNoParamSignatureTest,
-    primitiveParamDocAttachesTest])
+    primitiveParamDocAttachesTest,
+    primitiveReservedParamNameTest,
+    primitiveLazyTypeVariableTest])
 
 -- | Fixture: 'forall a. a' -- a single-binder forall, unaffected by the multi-binder collapsing
 -- (#711); the printer still emits exactly one binder before '.'.

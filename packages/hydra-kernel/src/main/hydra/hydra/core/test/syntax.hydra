@@ -7778,6 +7778,30 @@ term primitiveSignatureSyntaxGroup =
                     "module test.alpha\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\nprimitive isAlpha : (char: int32) → boolean"),
             expected = λ_. "the character to test, as a Unicode code point"}},
         tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a primitive parameter named like a reserved word round-trips (#999)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "module test.reserved\n\nprimitive f (`type`: int32, `list`: string) : string"),
+            expected = λ_. "# hydra-syntax: 2\nmodule test.reserved\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive f : (`type`: int32) → (`list`: string) → string"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a primitive signature with a type variable named 'lazy' round-trips (#999)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "module test.lazyvar\n\nprimitive i : ∀lazy. (x: `lazy`) → `lazy`"),
+            expected = λ_. "# hydra-syntax: 2\nmodule test.lazyvar\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive i : ∀lazy. (x: `lazy`) → `lazy`"}},
+        tags = [],
         provisions = []}]}
 
 ## Quotation sugar (#847): 'quote term t' / 'quote type T' denote the Term/Type encoding, with '$x' / '$(e)' unquotes
