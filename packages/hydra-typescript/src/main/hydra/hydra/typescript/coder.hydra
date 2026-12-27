@@ -143,6 +143,7 @@ term encodeBindingAsStatement = λcx, g, currentNs, b.
       let declarator := syntax.VariableDeclarator{
         id = syntax.Pattern{
           identifier = tsIdent lname},
+        type = none,
         init = given expr} in
       let varDecl := syntax.VariableDeclaration{
         kind = syntax.VariableKind{
@@ -665,6 +666,9 @@ term encodeTermDefinition = λcx, g, currentNs, td.
         let declarator := syntax.VariableDeclarator{
           id = syntax.Pattern{
             identifier = tsIdent lname},
+          type = optionals.map
+            (λt. encodeSignatureType cx g currentNs t)
+            mScheme,
           init = given expr} in
         let varDecl := syntax.VariableDeclaration{
           kind = syntax.VariableKind{
@@ -1562,6 +1566,7 @@ term tsConstDeclStatement = λname, expr.
   let declarator := syntax.VariableDeclarator{
     id = syntax.Pattern{
       identifier = tsIdent name},
+    type = none,
     init = given expr} in
   let varDecl := syntax.VariableDeclaration{
     kind = syntax.VariableKind{const},

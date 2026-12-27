@@ -1287,6 +1287,7 @@ variableDeclarator = define "VariableDeclarator" $
   doc "A variable declarator (id = init)" $
   T.record [
     "id">: ts "Pattern",
+    "type">: T.optional $ ts "TypeExpression",
     "init">: T.optional $ ts "Expression"]
 
 variableKind :: TypeDefinition

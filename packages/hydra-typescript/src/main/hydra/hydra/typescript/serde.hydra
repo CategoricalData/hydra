@@ -735,11 +735,19 @@ term variableDeclarationToExpr = λdecl.
 
 ## Convert a variable declarator to an AST expression
 term variableDeclaratorToExpr = λdecl.
-  let id := VariableDeclarator/id decl, init := VariableDeclarator/init decl
+  let id := VariableDeclarator/id decl,
+    typ := VariableDeclarator/type decl,
+    init := VariableDeclarator/init decl,
+    idExpr := optionals.match
+      typ
+      (patternToExpr id)
+      (λt. serialization.cst
+          (strings.concat
+            [patternToString id, ": ", tsTypeExpressionToString t]))
   in optionals.match
     init
-    (patternToExpr id)
-    (λe. serialization.ifx defineOp (patternToExpr id) (expressionToExpr e))
+    idExpr
+    (λe. serialization.ifx defineOp idExpr (expressionToExpr e))
 
 ## Convert a variable kind to an AST expression
 term variableKindToExpr = λ`kind`. case VariableKind `kind` {

@@ -389,19 +389,19 @@ debuggerStmt = StatementDebugger
 -- Example: constDecl "x" (given (intExpr 42))
 constDecl :: String -> Maybe Expression -> VariableDeclaration
 constDecl name init = VariableDeclaration VariableKindConst
-  [VariableDeclarator (identPattern name) init]
+  [VariableDeclarator (identPattern name) Nothing init]
 
 -- | Create a let declaration
 -- Example: letDecl "x" (given (intExpr 42))
 letDecl :: String -> Maybe Expression -> VariableDeclaration
 letDecl name init = VariableDeclaration VariableKindLet
-  [VariableDeclarator (identPattern name) init]
+  [VariableDeclarator (identPattern name) Nothing init]
 
 -- | Create a var declaration
 -- Example: varDecl "x" (given (intExpr 42))
 varDecl :: String -> Maybe Expression -> VariableDeclaration
 varDecl name init = VariableDeclaration VariableKindVar
-  [VariableDeclarator (identPattern name) init]
+  [VariableDeclarator (identPattern name) Nothing init]
 
 -- | Create a variable declaration statement
 -- Example: varDeclStmt (constDecl "x" (given (intExpr 42)))

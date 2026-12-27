@@ -282,6 +282,7 @@ encodeBindingAsStatement = def "encodeBindingAsStatement" $
         "expr" <~ (encodeTerm @@ var "cx" @@ var "g" @@ var "currentNs" @@ var "bterm") $
         "declarator" <~ (record TS._VariableDeclarator [
           TS._VariableDeclarator_id>>: inject TS._Pattern TS._Pattern_identifier (tsIdent @@ var "lname"),
+          TS._VariableDeclarator_type>>: nothing,
           TS._VariableDeclarator_init>>: just (var "expr")]) $
         "varDecl" <~ (record TS._VariableDeclaration [
           TS._VariableDeclaration_kind>>: inject TS._VariableKind TS._VariableKind_const unit,
@@ -1110,6 +1111,9 @@ encodeTermDefinition = def "encodeTermDefinition" $
         "expr" <~ (encodeTerm @@ var "cx" @@ var "g" @@ var "currentNs" @@ var "rawTerm") $
         "declarator" <~ (record TS._VariableDeclarator [
           TS._VariableDeclarator_id>>: inject TS._Pattern TS._Pattern_identifier (tsIdent @@ var "lname"),
+          TS._VariableDeclarator_type>>: Optionals.map
+            (lambda "t" $ encodeSignatureType @@ var "cx" @@ var "g" @@ var "currentNs" @@ var "t")
+            (var "mScheme"),
           TS._VariableDeclarator_init>>: just (var "expr")]) $
         "varDecl" <~ (record TS._VariableDeclaration [
           TS._VariableDeclaration_kind>>: inject TS._VariableKind TS._VariableKind_const unit,
@@ -1578,6 +1582,7 @@ tsConstDeclStatement = def "tsConstDeclStatement" $
   "name" ~> "expr" ~>
     "declarator" <~ (record TS._VariableDeclarator [
       TS._VariableDeclarator_id>>: inject TS._Pattern TS._Pattern_identifier (tsIdent @@ var "name"),
+      TS._VariableDeclarator_type>>: nothing,
       TS._VariableDeclarator_init>>: just (var "expr")]) $
     "varDecl" <~ (record TS._VariableDeclaration [
       TS._VariableDeclaration_kind>>: inject TS._VariableKind TS._VariableKind_const unit,

@@ -1388,9 +1388,12 @@ variableDeclaratorToExpr = define "variableDeclaratorToExpr" $
   doc "Convert a variable declarator to an AST expression" $
   lambda "decl" $ lets [
     "id">: project TS._VariableDeclarator TS._VariableDeclarator_id @@ var "decl",
-    "init">: project TS._VariableDeclarator TS._VariableDeclarator_init @@ var "decl"] $
-    Optionals.match (var "init") (patternToExpr @@ var "id") (lambda "e" $ Serialization.ifx @@ TypeScriptOperators.defineOp @@
-        (patternToExpr @@ var "id") @@
+    "typ">: project TS._VariableDeclarator TS._VariableDeclarator_type @@ var "decl",
+    "init">: project TS._VariableDeclarator TS._VariableDeclarator_init @@ var "decl",
+    "idExpr">: Optionals.match (var "typ") (patternToExpr @@ var "id") (lambda "t" $ Serialization.cst @@
+        (Strings.concat $ list [patternToString @@ var "id", string ": ", tsTypeExpressionToString @@ var "t"]))] $
+    Optionals.match (var "init") (var "idExpr") (lambda "e" $ Serialization.ifx @@ TypeScriptOperators.defineOp @@
+        (var "idExpr") @@
         (expressionToExpr @@ var "e"))
 
 variableKindToExpr :: TypedTermDefinition (TS.VariableKind -> Expr)
