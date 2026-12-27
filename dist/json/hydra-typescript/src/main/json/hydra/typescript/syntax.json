@@ -2450,6 +2450,7 @@
               "body": {
                 "record": [
                   {"name": "id", "type": {"variable": "hydra.typescript.syntax.Pattern"}},
+                  {"name": "type", "type": {"optional": {"variable": "hydra.typescript.syntax.TypeExpression"}}},
                   {"name": "init", "type": {"optional": {"variable": "hydra.typescript.syntax.Expression"}}}]},
               "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A variable declarator (id = init)"}}}]}}},
           "constraints": []}}},

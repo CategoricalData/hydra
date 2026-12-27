@@ -6263,12 +6263,51 @@
                             "argument": {"variable": "decl"}}},
                         "typeScheme": {"variables": [], "body": {"variable": "hydra.typescript.syntax.Pattern"}, "constraints": []}},
                       {
+                        "name": "typ",
+                        "term": {
+                          "application": {
+                            "function": {"project": {"typeName": "hydra.typescript.syntax.VariableDeclarator", "fieldName": "type"}},
+                            "argument": {"variable": "decl"}}},
+                        "typeScheme": {"variables": [], "body": {"optional": {"variable": "hydra.typescript.syntax.TypeExpression"}}, "constraints": []}},
+                      {
                         "name": "init",
                         "term": {
                           "application": {
                             "function": {"project": {"typeName": "hydra.typescript.syntax.VariableDeclarator", "fieldName": "init"}},
                             "argument": {"variable": "decl"}}},
-                        "typeScheme": {"variables": [], "body": {"optional": {"variable": "hydra.typescript.syntax.Expression"}}, "constraints": []}}],
+                        "typeScheme": {"variables": [], "body": {"optional": {"variable": "hydra.typescript.syntax.Expression"}}, "constraints": []}},
+                      {
+                        "name": "idExpr",
+                        "term": {
+                          "application": {
+                            "function": {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.typescript.syntax.TypeExpression"}}},
+                                        "type": {"variable": "hydra.core.ast.Expr"}}},
+                                    "argument": {"variable": "typ"}}},
+                                "argument": {"application": {"function": {"variable": "hydra.typescript.serde.patternToExpr"}, "argument": {"variable": "id"}}}}},
+                            "argument": {
+                              "lambda": {
+                                "parameter": "t",
+                                "domain": {"variable": "hydra.typescript.syntax.TypeExpression"},
+                                "body": {
+                                  "application": {
+                                    "function": {"variable": "hydra.core.serialization.cst"},
+                                    "argument": {
+                                      "application": {
+                                        "function": {"variable": "hydra.core.lib.strings.concat"},
+                                        "argument": {
+                                          "list": [
+                                            {"application": {"function": {"variable": "hydra.typescript.serde.patternToString"}, "argument": {"variable": "id"}}},
+                                            {"literal": {"string": ": "}},
+                                            {
+                                              "application": {"function": {"variable": "hydra.typescript.serde.tsTypeExpressionToString"}, "argument": {"variable": "t"}}}]}}}}}}}}},
+                        "typeScheme": {"variables": [], "body": {"variable": "hydra.core.ast.Expr"}, "constraints": []}}],
                     "body": {
                       "application": {
                         "function": {
@@ -6281,7 +6320,7 @@
                                       "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.typescript.syntax.Expression"}}},
                                     "type": {"variable": "hydra.core.ast.Expr"}}},
                                 "argument": {"variable": "init"}}},
-                            "argument": {"application": {"function": {"variable": "hydra.typescript.serde.patternToExpr"}, "argument": {"variable": "id"}}}}},
+                            "argument": {"variable": "idExpr"}}},
                         "argument": {
                           "lambda": {
                             "parameter": "e",
@@ -6294,7 +6333,7 @@
                                       "application": {
                                         "function": {"variable": "hydra.core.serialization.ifx"},
                                         "argument": {"variable": "hydra.typescript.operators.defineOp"}}},
-                                    "argument": {"application": {"function": {"variable": "hydra.typescript.serde.patternToExpr"}, "argument": {"variable": "id"}}}}},
+                                    "argument": {"variable": "idExpr"}}},
                                 "argument": {"application": {"function": {"variable": "hydra.typescript.serde.expressionToExpr"}, "argument": {"variable": "e"}}}}}}}}}}}}},
             "annotation": {
               "map": [

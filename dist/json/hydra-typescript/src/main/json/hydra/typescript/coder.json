@@ -877,6 +877,9 @@
                                                                             "field": {
                                                                               "name": "identifier",
                                                                               "term": {"application": {"function": {"variable": "hydra.typescript.coder.tsIdent"}, "argument": {"variable": "lname"}}}}}}},
+                                                                      {
+                                                                        "name": "type",
+                                                                        "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.typescript.syntax.TypeExpression"}}}},
                                                                       {"name": "init", "term": {"optional": {"variable": "expr"}}}]}},
                                                                 "typeScheme": {"variables": [], "body": {"variable": "hydra.typescript.syntax.VariableDeclarator"}, "constraints": []}}],
                                                             "body": {
@@ -5240,6 +5243,38 @@
                                                                                                         "field": {
                                                                                                           "name": "identifier",
                                                                                                           "term": {"application": {"function": {"variable": "hydra.typescript.coder.tsIdent"}, "argument": {"variable": "lname"}}}}}}},
+                                                                                                  {
+                                                                                                    "name": "type",
+                                                                                                    "term": {
+                                                                                                      "application": {
+                                                                                                        "function": {
+                                                                                                          "application": {
+                                                                                                            "function": {
+                                                                                                              "typeApplication": {
+                                                                                                                "body": {
+                                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.map"}, "type": {"variable": "hydra.core.model.Type"}}},
+                                                                                                                "type": {"variable": "hydra.typescript.syntax.TypeExpression"}}},
+                                                                                                            "argument": {
+                                                                                                              "lambda": {
+                                                                                                                "parameter": "t",
+                                                                                                                "domain": {"variable": "hydra.core.model.Type"},
+                                                                                                                "body": {
+                                                                                                                  "application": {
+                                                                                                                    "function": {
+                                                                                                                      "application": {
+                                                                                                                        "function": {
+                                                                                                                          "application": {
+                                                                                                                            "function": {
+                                                                                                                              "application": {
+                                                                                                                                "function": {
+                                                                                                                                  "typeApplication": {
+                                                                                                                                    "body": {"variable": "hydra.typescript.coder.encodeSignatureType"},
+                                                                                                                                    "type": {"variable": "hydra.core.typing.InferenceContext"}}},
+                                                                                                                                "argument": {"variable": "cx"}}},
+                                                                                                                            "argument": {"variable": "g"}}},
+                                                                                                                        "argument": {"variable": "currentNs"}}},
+                                                                                                                    "argument": {"variable": "t"}}}}}}},
+                                                                                                        "argument": {"variable": "mScheme"}}}},
                                                                                                   {"name": "init", "term": {"optional": {"variable": "expr"}}}]}},
                                                                                             "typeScheme": {"variables": [], "body": {"variable": "hydra.typescript.syntax.VariableDeclarator"}, "constraints": []}}],
                                                                                         "body": {
@@ -12107,6 +12142,9 @@
                                         "field": {
                                           "name": "identifier",
                                           "term": {"application": {"function": {"variable": "hydra.typescript.coder.tsIdent"}, "argument": {"variable": "name"}}}}}}},
+                                  {
+                                    "name": "type",
+                                    "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.typescript.syntax.TypeExpression"}}}},
                                   {"name": "init", "term": {"optional": {"variable": "expr"}}}]}},
                             "typeScheme": {"variables": [], "body": {"variable": "hydra.typescript.syntax.VariableDeclarator"}, "constraints": []}}],
                         "body": {
