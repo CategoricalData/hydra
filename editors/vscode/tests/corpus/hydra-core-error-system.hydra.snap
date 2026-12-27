@@ -29,7 +29,7 @@
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
 #                   ^^^^^ source.hydra support.type.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >
 >  ## POSIX ENOENT: the executable named by Command.program does not exist or is not found on PATH. Reported by the exec family (XSH, https://pubs.opengroup.org/onlinepubs/9799919799/functions/execve.html)
 #^^ source.hydra
@@ -37,7 +37,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  commandNotFound: FilePath,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^ source.hydra entity.name.type.hydra
@@ -49,7 +49,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  permissionDenied: FilePath,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                  ^ source.hydra punctuation.separator.type.hydra
 #                   ^ source.hydra
 #                    ^^^^^^^^ source.hydra entity.name.type.hydra
@@ -61,7 +61,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  invalidWorkingDirectory: FilePath,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                         ^ source.hydra punctuation.separator.type.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^ source.hydra entity.name.type.hydra
@@ -73,7 +73,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  interrupted: unit,
 #^^ source.hydra
-#  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra support.type.hydra
@@ -85,8 +85,8 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  other: string}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^ source.hydra support.type.hydra
-#               ^^ source.hydra
+#               ^ source.hydra

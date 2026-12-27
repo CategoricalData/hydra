@@ -40,12 +40,12 @@
 >term graph = λelements.
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^ source.hydra variable.other.hydra
 #          ^ source.hydra
 #           ^ source.hydra keyword.operator.equals.hydra
 #            ^ source.hydra
 #             ^ source.hydra storage.type.function.lambda.hydra
-#              ^^^^^^^^ source.hydra variable.parameter.hydra
+#              ^^^^^^^^ source.hydra variable.other.hydra
 #                      ^ source.hydra punctuation.separator.binder.hydra
 >  let elementStrs := lists.map binding elements
 #^^ source.hydra

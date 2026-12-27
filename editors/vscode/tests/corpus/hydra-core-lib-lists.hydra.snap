@@ -101,18 +101,18 @@
 >primitive apply : ∀x, y. (fs: list (x → y)) → (xs: list x) → list y
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^ source.hydra variable.other.hydra
 #               ^ source.hydra
 #                ^ source.hydra punctuation.separator.type.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra keyword.control.forall.hydra
-#                   ^ source.hydra variable.parameter.hydra
+#                   ^ source.hydra variable.parameter.type.hydra
 #                    ^ source.hydra punctuation.separator.binder.hydra
 #                     ^ source.hydra
-#                      ^ source.hydra variable.parameter.hydra
+#                      ^ source.hydra variable.parameter.type.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
 #                        ^^ source.hydra
-#                          ^^ source.hydra variable.other.member.hydra
+#                          ^^ source.hydra entity.other.attribute-name.hydra
 #                            ^ source.hydra punctuation.separator.type.hydra
 #                             ^ source.hydra
 #                              ^^^^ source.hydra support.type.hydra
@@ -125,7 +125,7 @@
 #                                         ^^^ source.hydra
 #                                            ^ source.hydra keyword.control.arrow.hydra
 #                                             ^^ source.hydra
-#                                               ^^ source.hydra variable.other.member.hydra
+#                                               ^^ source.hydra entity.other.attribute-name.hydra
 #                                                 ^ source.hydra punctuation.separator.type.hydra
 #                                                  ^ source.hydra
 #                                                   ^^^^ source.hydra support.type.hydra
@@ -182,22 +182,22 @@
 >primitive at : ∀x. (i: int32) → (xs: list x) → optional x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^ source.hydra entity.name.function.hydra
+#          ^^ source.hydra variable.other.hydra
 #            ^ source.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^ source.hydra keyword.control.forall.hydra
-#                ^ source.hydra variable.parameter.hydra
+#                ^ source.hydra variable.parameter.type.hydra
 #                 ^ source.hydra punctuation.separator.binder.hydra
 #                  ^^ source.hydra
-#                    ^ source.hydra variable.other.member.hydra
+#                    ^ source.hydra entity.other.attribute-name.hydra
 #                     ^ source.hydra punctuation.separator.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^ source.hydra support.type.hydra
 #                            ^^ source.hydra
 #                              ^ source.hydra keyword.control.arrow.hydra
 #                               ^^ source.hydra
-#                                 ^^ source.hydra variable.other.member.hydra
+#                                 ^^ source.hydra entity.other.attribute-name.hydra
 #                                   ^ source.hydra punctuation.separator.type.hydra
 #                                    ^ source.hydra
 #                                     ^^^^ source.hydra support.type.hydra
@@ -251,18 +251,18 @@
 >primitive bind : ∀x, y. (xs: list x) → (f: (x → list y)) → list y = λxs, f. foldr (λx, acc. concat2 (f x) acc) [] xs
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^ source.hydra entity.name.function.hydra
+#          ^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.forall.hydra
-#                  ^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^ source.hydra
-#                     ^ source.hydra variable.parameter.hydra
+#                     ^ source.hydra variable.parameter.type.hydra
 #                      ^ source.hydra punctuation.separator.binder.hydra
 #                       ^^ source.hydra
-#                         ^^ source.hydra variable.other.member.hydra
+#                         ^^ source.hydra entity.other.attribute-name.hydra
 #                           ^ source.hydra punctuation.separator.type.hydra
 #                            ^ source.hydra
 #                             ^^^^ source.hydra support.type.hydra
@@ -271,7 +271,7 @@
 #                                   ^^ source.hydra
 #                                     ^ source.hydra keyword.control.arrow.hydra
 #                                      ^^ source.hydra
-#                                        ^ source.hydra variable.other.member.hydra
+#                                        ^ source.hydra entity.other.attribute-name.hydra
 #                                         ^ source.hydra punctuation.separator.type.hydra
 #                                          ^^ source.hydra
 #                                            ^ source.hydra variable.other.hydra
@@ -286,24 +286,24 @@
 #                                                          ^ source.hydra
 #                                                           ^^^^ source.hydra support.type.hydra
 #                                                               ^ source.hydra
-#                                                                ^ source.hydra variable.other.member.hydra
+#                                                                ^ source.hydra entity.other.attribute-name.hydra
 #                                                                 ^ source.hydra
 #                                                                  ^ source.hydra keyword.operator.equals.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra storage.type.function.lambda.hydra
-#                                                                     ^^ source.hydra variable.parameter.hydra
+#                                                                     ^^ source.hydra variable.other.hydra
 #                                                                       ^ source.hydra punctuation.separator.binder.hydra
 #                                                                        ^ source.hydra
-#                                                                         ^ source.hydra variable.parameter.hydra
+#                                                                         ^ source.hydra variable.other.hydra
 #                                                                          ^ source.hydra punctuation.separator.binder.hydra
 #                                                                           ^ source.hydra
 #                                                                            ^^^^^ source.hydra variable.other.hydra
 #                                                                                 ^^ source.hydra
 #                                                                                   ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                    ^ source.hydra variable.parameter.hydra
+#                                                                                    ^ source.hydra variable.other.hydra
 #                                                                                     ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                      ^ source.hydra
-#                                                                                       ^^^ source.hydra variable.parameter.hydra
+#                                                                                       ^^^ source.hydra variable.other.hydra
 #                                                                                          ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                           ^ source.hydra
 #                                                                                            ^^^^^^^ source.hydra variable.other.hydra
@@ -352,21 +352,21 @@
 >primitive compose : ∀x, y, z. (f: (x → list y)) → (g: (y → list z)) → (x: x) → list z = λf, g, x. bind (f x) g
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^ source.hydra variable.other.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra punctuation.separator.type.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra keyword.control.forall.hydra
-#                     ^ source.hydra variable.parameter.hydra
+#                     ^ source.hydra variable.parameter.type.hydra
 #                      ^ source.hydra punctuation.separator.binder.hydra
 #                       ^ source.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.parameter.type.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
-#                           ^ source.hydra variable.parameter.hydra
+#                           ^ source.hydra variable.parameter.type.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^^ source.hydra
-#                               ^ source.hydra variable.other.member.hydra
+#                               ^ source.hydra entity.other.attribute-name.hydra
 #                                ^ source.hydra punctuation.separator.type.hydra
 #                                 ^^ source.hydra
 #                                   ^ source.hydra variable.other.hydra
@@ -379,7 +379,7 @@
 #                                             ^^^ source.hydra
 #                                                ^ source.hydra keyword.control.arrow.hydra
 #                                                 ^^ source.hydra
-#                                                   ^ source.hydra variable.other.member.hydra
+#                                                   ^ source.hydra entity.other.attribute-name.hydra
 #                                                    ^ source.hydra punctuation.separator.type.hydra
 #                                                     ^^ source.hydra
 #                                                       ^ source.hydra variable.other.hydra
@@ -392,7 +392,7 @@
 #                                                                 ^^^ source.hydra
 #                                                                    ^ source.hydra keyword.control.arrow.hydra
 #                                                                     ^^ source.hydra
-#                                                                       ^ source.hydra variable.other.member.hydra
+#                                                                       ^ source.hydra entity.other.attribute-name.hydra
 #                                                                        ^ source.hydra punctuation.separator.type.hydra
 #                                                                         ^ source.hydra
 #                                                                          ^ source.hydra variable.other.hydra
@@ -401,18 +401,18 @@
 #                                                                              ^ source.hydra
 #                                                                               ^^^^ source.hydra support.type.hydra
 #                                                                                   ^ source.hydra
-#                                                                                    ^ source.hydra variable.other.member.hydra
+#                                                                                    ^ source.hydra entity.other.attribute-name.hydra
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra keyword.operator.equals.hydra
 #                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                         ^ source.hydra variable.parameter.hydra
+#                                                                                         ^ source.hydra variable.other.hydra
 #                                                                                          ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                           ^ source.hydra
-#                                                                                            ^ source.hydra variable.parameter.hydra
+#                                                                                            ^ source.hydra variable.other.hydra
 #                                                                                             ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                              ^ source.hydra
-#                                                                                               ^ source.hydra variable.parameter.hydra
+#                                                                                               ^ source.hydra variable.other.hydra
 #                                                                                                ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                 ^ source.hydra
 #                                                                                                  ^^^^ source.hydra variable.other.hydra
@@ -459,15 +459,15 @@
 >primitive concat : ∀x. (xss: list (list x)) → list x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^ source.hydra variable.other.hydra
 #                ^ source.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^ source.hydra keyword.control.forall.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.parameter.type.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^^ source.hydra
-#                        ^^^ source.hydra variable.other.member.hydra
+#                        ^^^ source.hydra entity.other.attribute-name.hydra
 #                           ^ source.hydra punctuation.separator.type.hydra
 #                            ^ source.hydra
 #                             ^^^^ source.hydra support.type.hydra
@@ -523,15 +523,15 @@
 >primitive concat2 : ∀x. (xs: list x) → (ys: list x) → list x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^ source.hydra variable.other.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra punctuation.separator.type.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra keyword.control.forall.hydra
-#                     ^ source.hydra variable.parameter.hydra
+#                     ^ source.hydra variable.parameter.type.hydra
 #                      ^ source.hydra punctuation.separator.binder.hydra
 #                       ^^ source.hydra
-#                         ^^ source.hydra variable.other.member.hydra
+#                         ^^ source.hydra entity.other.attribute-name.hydra
 #                           ^ source.hydra punctuation.separator.type.hydra
 #                            ^ source.hydra
 #                             ^^^^ source.hydra support.type.hydra
@@ -540,7 +540,7 @@
 #                                   ^^ source.hydra
 #                                     ^ source.hydra keyword.control.arrow.hydra
 #                                      ^^ source.hydra
-#                                        ^^ source.hydra variable.other.member.hydra
+#                                        ^^ source.hydra entity.other.attribute-name.hydra
 #                                          ^ source.hydra punctuation.separator.type.hydra
 #                                           ^ source.hydra
 #                                            ^^^^ source.hydra support.type.hydra
@@ -589,22 +589,22 @@
 >primitive cons : ∀x. (x: x) → (xs: list x) → list x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^ source.hydra entity.name.function.hydra
+#          ^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.forall.hydra
-#                  ^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^^ source.hydra
-#                      ^ source.hydra variable.other.member.hydra
+#                      ^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra punctuation.separator.type.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra variable.other.hydra
 #                          ^^ source.hydra
 #                            ^ source.hydra keyword.control.arrow.hydra
 #                             ^^ source.hydra
-#                               ^^ source.hydra variable.other.member.hydra
+#                               ^^ source.hydra entity.other.attribute-name.hydra
 #                                 ^ source.hydra punctuation.separator.type.hydra
 #                                  ^ source.hydra
 #                                   ^^^^ source.hydra support.type.hydra
@@ -659,15 +659,15 @@
 >primitive distinct : ∀x. (xs: list x) → list x where equality x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^^ source.hydra variable.other.hydra
 #                  ^ source.hydra
 #                   ^ source.hydra punctuation.separator.type.hydra
 #                    ^ source.hydra
 #                     ^ source.hydra keyword.control.forall.hydra
-#                      ^ source.hydra variable.parameter.hydra
+#                      ^ source.hydra variable.parameter.type.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
 #                        ^^ source.hydra
-#                          ^^ source.hydra variable.other.member.hydra
+#                          ^^ source.hydra entity.other.attribute-name.hydra
 #                            ^ source.hydra punctuation.separator.type.hydra
 #                             ^ source.hydra
 #                              ^^^^ source.hydra support.type.hydra
@@ -727,22 +727,22 @@
 >primitive drop : ∀x. (n: int32) → (xs: list x) → list x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^ source.hydra entity.name.function.hydra
+#          ^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.forall.hydra
-#                  ^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^^ source.hydra
-#                      ^ source.hydra variable.other.member.hydra
+#                      ^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra punctuation.separator.type.hydra
 #                        ^ source.hydra
 #                         ^^^^^ source.hydra support.type.hydra
 #                              ^^ source.hydra
 #                                ^ source.hydra keyword.control.arrow.hydra
 #                                 ^^ source.hydra
-#                                   ^^ source.hydra variable.other.member.hydra
+#                                   ^^ source.hydra entity.other.attribute-name.hydra
 #                                     ^ source.hydra punctuation.separator.type.hydra
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra support.type.hydra
@@ -791,15 +791,15 @@
 >primitive dropWhile : ∀x. (p: (x → boolean)) → (xs: list x) → list x = λp, xs. second (span p xs)
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^^^ source.hydra variable.other.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra punctuation.separator.type.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.control.forall.hydra
-#                       ^ source.hydra variable.parameter.hydra
+#                       ^ source.hydra variable.parameter.type.hydra
 #                        ^ source.hydra punctuation.separator.binder.hydra
 #                         ^^ source.hydra
-#                           ^ source.hydra variable.other.member.hydra
+#                           ^ source.hydra entity.other.attribute-name.hydra
 #                            ^ source.hydra punctuation.separator.type.hydra
 #                             ^^ source.hydra
 #                               ^ source.hydra variable.other.hydra
@@ -810,7 +810,7 @@
 #                                          ^^^ source.hydra
 #                                             ^ source.hydra keyword.control.arrow.hydra
 #                                              ^^ source.hydra
-#                                                ^^ source.hydra variable.other.member.hydra
+#                                                ^^ source.hydra entity.other.attribute-name.hydra
 #                                                  ^ source.hydra punctuation.separator.type.hydra
 #                                                   ^ source.hydra
 #                                                    ^^^^ source.hydra support.type.hydra
@@ -821,15 +821,15 @@
 #                                                             ^ source.hydra
 #                                                              ^^^^ source.hydra support.type.hydra
 #                                                                  ^ source.hydra
-#                                                                   ^ source.hydra variable.other.member.hydra
+#                                                                   ^ source.hydra entity.other.attribute-name.hydra
 #                                                                    ^ source.hydra
 #                                                                     ^ source.hydra keyword.operator.equals.hydra
 #                                                                      ^ source.hydra
 #                                                                       ^ source.hydra storage.type.function.lambda.hydra
-#                                                                        ^ source.hydra variable.parameter.hydra
+#                                                                        ^ source.hydra variable.other.hydra
 #                                                                         ^ source.hydra punctuation.separator.binder.hydra
 #                                                                          ^ source.hydra
-#                                                                           ^^ source.hydra variable.parameter.hydra
+#                                                                           ^^ source.hydra variable.other.hydra
 #                                                                             ^ source.hydra punctuation.separator.binder.hydra
 #                                                                              ^ source.hydra
 #                                                                               ^^^^^^ source.hydra variable.other.hydra
@@ -882,15 +882,15 @@
 >primitive filter : ∀x. (p: (x → boolean)) → (xs: list x) → list x = λp, xs. foldr (λx, acc. ifElse (p x) (cons x acc) acc) [] xs
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^ source.hydra variable.other.hydra
 #                ^ source.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^ source.hydra keyword.control.forall.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.parameter.type.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^^ source.hydra
-#                        ^ source.hydra variable.other.member.hydra
+#                        ^ source.hydra entity.other.attribute-name.hydra
 #                         ^ source.hydra punctuation.separator.type.hydra
 #                          ^^ source.hydra
 #                            ^ source.hydra variable.other.hydra
@@ -901,7 +901,7 @@
 #                                       ^^^ source.hydra
 #                                          ^ source.hydra keyword.control.arrow.hydra
 #                                           ^^ source.hydra
-#                                             ^^ source.hydra variable.other.member.hydra
+#                                             ^^ source.hydra entity.other.attribute-name.hydra
 #                                               ^ source.hydra punctuation.separator.type.hydra
 #                                                ^ source.hydra
 #                                                 ^^^^ source.hydra support.type.hydra
@@ -912,24 +912,24 @@
 #                                                          ^ source.hydra
 #                                                           ^^^^ source.hydra support.type.hydra
 #                                                               ^ source.hydra
-#                                                                ^ source.hydra variable.other.member.hydra
+#                                                                ^ source.hydra entity.other.attribute-name.hydra
 #                                                                 ^ source.hydra
 #                                                                  ^ source.hydra keyword.operator.equals.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra storage.type.function.lambda.hydra
-#                                                                     ^ source.hydra variable.parameter.hydra
+#                                                                     ^ source.hydra variable.other.hydra
 #                                                                      ^ source.hydra punctuation.separator.binder.hydra
 #                                                                       ^ source.hydra
-#                                                                        ^^ source.hydra variable.parameter.hydra
+#                                                                        ^^ source.hydra variable.other.hydra
 #                                                                          ^ source.hydra punctuation.separator.binder.hydra
 #                                                                           ^ source.hydra
 #                                                                            ^^^^^ source.hydra variable.other.hydra
 #                                                                                 ^^ source.hydra
 #                                                                                   ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                    ^ source.hydra variable.parameter.hydra
+#                                                                                    ^ source.hydra variable.other.hydra
 #                                                                                     ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                      ^ source.hydra
-#                                                                                       ^^^ source.hydra variable.parameter.hydra
+#                                                                                       ^^^ source.hydra variable.other.hydra
 #                                                                                          ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                           ^ source.hydra
 #                                                                                            ^^^^^^ source.hydra variable.other.hydra
@@ -989,15 +989,15 @@
 >primitive find : ∀x. (p: (x → boolean)) → (xs: list x) → optional x = λp, xs. foldr (λx, acc. ifElse (p x) (given x) acc) none xs
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^ source.hydra entity.name.function.hydra
+#          ^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.forall.hydra
-#                  ^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^^ source.hydra
-#                      ^ source.hydra variable.other.member.hydra
+#                      ^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra punctuation.separator.type.hydra
 #                        ^^ source.hydra
 #                          ^ source.hydra variable.other.hydra
@@ -1008,7 +1008,7 @@
 #                                     ^^^ source.hydra
 #                                        ^ source.hydra keyword.control.arrow.hydra
 #                                         ^^ source.hydra
-#                                           ^^ source.hydra variable.other.member.hydra
+#                                           ^^ source.hydra entity.other.attribute-name.hydra
 #                                             ^ source.hydra punctuation.separator.type.hydra
 #                                              ^ source.hydra
 #                                               ^^^^ source.hydra support.type.hydra
@@ -1019,24 +1019,24 @@
 #                                                        ^ source.hydra
 #                                                         ^^^^^^^^ source.hydra support.type.hydra
 #                                                                 ^ source.hydra
-#                                                                  ^ source.hydra variable.other.member.hydra
+#                                                                  ^ source.hydra entity.other.attribute-name.hydra
 #                                                                   ^ source.hydra
 #                                                                    ^ source.hydra keyword.operator.equals.hydra
 #                                                                     ^ source.hydra
 #                                                                      ^ source.hydra storage.type.function.lambda.hydra
-#                                                                       ^ source.hydra variable.parameter.hydra
+#                                                                       ^ source.hydra variable.other.hydra
 #                                                                        ^ source.hydra punctuation.separator.binder.hydra
 #                                                                         ^ source.hydra
-#                                                                          ^^ source.hydra variable.parameter.hydra
+#                                                                          ^^ source.hydra variable.other.hydra
 #                                                                            ^ source.hydra punctuation.separator.binder.hydra
 #                                                                             ^ source.hydra
 #                                                                              ^^^^^ source.hydra variable.other.hydra
 #                                                                                   ^^ source.hydra
 #                                                                                     ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                      ^ source.hydra variable.parameter.hydra
+#                                                                                      ^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                        ^ source.hydra
-#                                                                                         ^^^ source.hydra variable.parameter.hydra
+#                                                                                         ^^^ source.hydra variable.other.hydra
 #                                                                                            ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                             ^ source.hydra
 #                                                                                              ^^^^^^ source.hydra variable.other.hydra
@@ -1097,18 +1097,18 @@
 >primitive foldList : ∀x, y. (f: (x → y → list x)) → (acc0: x) → (xs: list y) → list x = λf, acc0, xs. foldl (λmacc, el. bind macc (λacc. f acc el)) [acc0] xs
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^^ source.hydra variable.other.hydra
 #                  ^ source.hydra
 #                   ^ source.hydra punctuation.separator.type.hydra
 #                    ^ source.hydra
 #                     ^ source.hydra keyword.control.forall.hydra
-#                      ^ source.hydra variable.parameter.hydra
+#                      ^ source.hydra variable.parameter.type.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
 #                        ^ source.hydra
-#                         ^ source.hydra variable.parameter.hydra
+#                         ^ source.hydra variable.parameter.type.hydra
 #                          ^ source.hydra punctuation.separator.binder.hydra
 #                           ^^ source.hydra
-#                             ^ source.hydra variable.other.member.hydra
+#                             ^ source.hydra entity.other.attribute-name.hydra
 #                              ^ source.hydra punctuation.separator.type.hydra
 #                               ^^ source.hydra
 #                                 ^ source.hydra variable.other.hydra
@@ -1125,14 +1125,14 @@
 #                                               ^^^ source.hydra
 #                                                  ^ source.hydra keyword.control.arrow.hydra
 #                                                   ^^ source.hydra
-#                                                     ^^^^ source.hydra variable.other.member.hydra
+#                                                     ^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                         ^ source.hydra punctuation.separator.type.hydra
 #                                                          ^ source.hydra
 #                                                           ^ source.hydra variable.other.hydra
 #                                                            ^^ source.hydra
 #                                                              ^ source.hydra keyword.control.arrow.hydra
 #                                                               ^^ source.hydra
-#                                                                 ^^ source.hydra variable.other.member.hydra
+#                                                                 ^^ source.hydra entity.other.attribute-name.hydra
 #                                                                   ^ source.hydra punctuation.separator.type.hydra
 #                                                                    ^ source.hydra
 #                                                                     ^^^^ source.hydra support.type.hydra
@@ -1143,27 +1143,27 @@
 #                                                                              ^ source.hydra
 #                                                                               ^^^^ source.hydra support.type.hydra
 #                                                                                   ^ source.hydra
-#                                                                                    ^ source.hydra variable.other.member.hydra
+#                                                                                    ^ source.hydra entity.other.attribute-name.hydra
 #                                                                                     ^ source.hydra
 #                                                                                      ^ source.hydra keyword.operator.equals.hydra
 #                                                                                       ^ source.hydra
 #                                                                                        ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                         ^ source.hydra variable.parameter.hydra
+#                                                                                         ^ source.hydra variable.other.hydra
 #                                                                                          ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                           ^ source.hydra
-#                                                                                            ^^^^ source.hydra variable.parameter.hydra
+#                                                                                            ^^^^ source.hydra variable.other.hydra
 #                                                                                                ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                 ^ source.hydra
-#                                                                                                  ^^ source.hydra variable.parameter.hydra
+#                                                                                                  ^^ source.hydra variable.other.hydra
 #                                                                                                    ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^^^^^ source.hydra variable.other.hydra
 #                                                                                                           ^^ source.hydra
 #                                                                                                             ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                                              ^^^^ source.hydra variable.parameter.hydra
+#                                                                                                              ^^^^ source.hydra variable.other.hydra
 #                                                                                                                  ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                                   ^ source.hydra
-#                                                                                                                    ^^ source.hydra variable.parameter.hydra
+#                                                                                                                    ^^ source.hydra variable.other.hydra
 #                                                                                                                      ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                                       ^ source.hydra
 #                                                                                                                        ^^^^ source.hydra variable.other.hydra
@@ -1171,7 +1171,7 @@
 #                                                                                                                             ^^^^ source.hydra variable.other.hydra
 #                                                                                                                                 ^^ source.hydra
 #                                                                                                                                   ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                                                                    ^^^ source.hydra variable.parameter.hydra
+#                                                                                                                                    ^^^ source.hydra variable.other.hydra
 #                                                                                                                                       ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                                                        ^ source.hydra
 #                                                                                                                                         ^ source.hydra variable.other.hydra
@@ -1233,18 +1233,18 @@
 >primitive foldl : ∀y, x. (f: (y → x → y)) → (acc0: y) → (xs: list x) → y
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^ source.hydra variable.other.hydra
 #               ^ source.hydra
 #                ^ source.hydra punctuation.separator.type.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra keyword.control.forall.hydra
-#                   ^ source.hydra variable.parameter.hydra
+#                   ^ source.hydra variable.parameter.type.hydra
 #                    ^ source.hydra punctuation.separator.binder.hydra
 #                     ^ source.hydra
-#                      ^ source.hydra variable.parameter.hydra
+#                      ^ source.hydra variable.parameter.type.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
 #                        ^^ source.hydra
-#                          ^ source.hydra variable.other.member.hydra
+#                          ^ source.hydra entity.other.attribute-name.hydra
 #                           ^ source.hydra punctuation.separator.type.hydra
 #                            ^^ source.hydra
 #                              ^ source.hydra variable.other.hydra
@@ -1259,14 +1259,14 @@
 #                                       ^^^ source.hydra
 #                                          ^ source.hydra keyword.control.arrow.hydra
 #                                           ^^ source.hydra
-#                                             ^^^^ source.hydra variable.other.member.hydra
+#                                             ^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                 ^ source.hydra punctuation.separator.type.hydra
 #                                                  ^ source.hydra
 #                                                   ^ source.hydra variable.other.hydra
 #                                                    ^^ source.hydra
 #                                                      ^ source.hydra keyword.control.arrow.hydra
 #                                                       ^^ source.hydra
-#                                                         ^^ source.hydra variable.other.member.hydra
+#                                                         ^^ source.hydra entity.other.attribute-name.hydra
 #                                                           ^ source.hydra punctuation.separator.type.hydra
 #                                                            ^ source.hydra
 #                                                             ^^^^ source.hydra support.type.hydra
@@ -1323,18 +1323,18 @@
 >primitive foldr : ∀x, y. (f: (x → y → y)) → (acc0: y) → (xs: list x) → y
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^ source.hydra variable.other.hydra
 #               ^ source.hydra
 #                ^ source.hydra punctuation.separator.type.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra keyword.control.forall.hydra
-#                   ^ source.hydra variable.parameter.hydra
+#                   ^ source.hydra variable.parameter.type.hydra
 #                    ^ source.hydra punctuation.separator.binder.hydra
 #                     ^ source.hydra
-#                      ^ source.hydra variable.parameter.hydra
+#                      ^ source.hydra variable.parameter.type.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
 #                        ^^ source.hydra
-#                          ^ source.hydra variable.other.member.hydra
+#                          ^ source.hydra entity.other.attribute-name.hydra
 #                           ^ source.hydra punctuation.separator.type.hydra
 #                            ^^ source.hydra
 #                              ^ source.hydra variable.other.hydra
@@ -1349,14 +1349,14 @@
 #                                       ^^^ source.hydra
 #                                          ^ source.hydra keyword.control.arrow.hydra
 #                                           ^^ source.hydra
-#                                             ^^^^ source.hydra variable.other.member.hydra
+#                                             ^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                 ^ source.hydra punctuation.separator.type.hydra
 #                                                  ^ source.hydra
 #                                                   ^ source.hydra variable.other.hydra
 #                                                    ^^ source.hydra
 #                                                      ^ source.hydra keyword.control.arrow.hydra
 #                                                       ^^ source.hydra
-#                                                         ^^ source.hydra variable.other.member.hydra
+#                                                         ^^ source.hydra entity.other.attribute-name.hydra
 #                                                           ^ source.hydra punctuation.separator.type.hydra
 #                                                            ^ source.hydra
 #                                                             ^^^^ source.hydra support.type.hydra
@@ -1406,15 +1406,15 @@
 >primitive group : ∀x. (xs: list x) → list (list x) where equality x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^ source.hydra variable.other.hydra
 #               ^ source.hydra
 #                ^ source.hydra punctuation.separator.type.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra keyword.control.forall.hydra
-#                   ^ source.hydra variable.parameter.hydra
+#                   ^ source.hydra variable.parameter.type.hydra
 #                    ^ source.hydra punctuation.separator.binder.hydra
 #                     ^^ source.hydra
-#                       ^^ source.hydra variable.other.member.hydra
+#                       ^^ source.hydra entity.other.attribute-name.hydra
 #                         ^ source.hydra punctuation.separator.type.hydra
 #                          ^ source.hydra
 #                           ^^^^ source.hydra support.type.hydra
@@ -1474,15 +1474,15 @@
 >primitive head : ∀x. (xs: list x) → optional x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^ source.hydra entity.name.function.hydra
+#          ^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.forall.hydra
-#                  ^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^^ source.hydra
-#                      ^^ source.hydra variable.other.member.hydra
+#                      ^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra punctuation.separator.type.hydra
 #                         ^ source.hydra
 #                          ^^^^ source.hydra support.type.hydra
@@ -1534,15 +1534,15 @@
 >primitive init : ∀x. (xs: list x) → optional (list x)
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^ source.hydra entity.name.function.hydra
+#          ^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.forall.hydra
-#                  ^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^^ source.hydra
-#                      ^^ source.hydra variable.other.member.hydra
+#                      ^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra punctuation.separator.type.hydra
 #                         ^ source.hydra
 #                          ^^^^ source.hydra support.type.hydra
@@ -1599,22 +1599,22 @@
 >primitive intersperse : ∀x. (sep: x) → (xs: list x) → list x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^^^^^ source.hydra variable.other.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra punctuation.separator.type.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.control.forall.hydra
-#                         ^ source.hydra variable.parameter.hydra
+#                         ^ source.hydra variable.parameter.type.hydra
 #                          ^ source.hydra punctuation.separator.binder.hydra
 #                           ^^ source.hydra
-#                             ^^^ source.hydra variable.other.member.hydra
+#                             ^^^ source.hydra entity.other.attribute-name.hydra
 #                                ^ source.hydra punctuation.separator.type.hydra
 #                                 ^ source.hydra
 #                                  ^ source.hydra variable.other.hydra
 #                                   ^^ source.hydra
 #                                     ^ source.hydra keyword.control.arrow.hydra
 #                                      ^^ source.hydra
-#                                        ^^ source.hydra variable.other.member.hydra
+#                                        ^^ source.hydra entity.other.attribute-name.hydra
 #                                          ^ source.hydra punctuation.separator.type.hydra
 #                                           ^ source.hydra
 #                                            ^^^^ source.hydra support.type.hydra
@@ -1658,15 +1658,15 @@
 >primitive isEmpty : ∀x. (xs: list x) → boolean
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^ source.hydra variable.other.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra punctuation.separator.type.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra keyword.control.forall.hydra
-#                     ^ source.hydra variable.parameter.hydra
+#                     ^ source.hydra variable.parameter.type.hydra
 #                      ^ source.hydra punctuation.separator.binder.hydra
 #                       ^^ source.hydra
-#                         ^^ source.hydra variable.other.member.hydra
+#                         ^^ source.hydra entity.other.attribute-name.hydra
 #                           ^ source.hydra punctuation.separator.type.hydra
 #                            ^ source.hydra
 #                             ^^^^ source.hydra support.type.hydra
@@ -1721,15 +1721,15 @@
 >primitive join : ∀x. (sep: list x) → (xss: list (list x)) → list x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^ source.hydra entity.name.function.hydra
+#          ^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.forall.hydra
-#                  ^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^^ source.hydra
-#                      ^^^ source.hydra variable.other.member.hydra
+#                      ^^^ source.hydra entity.other.attribute-name.hydra
 #                         ^ source.hydra punctuation.separator.type.hydra
 #                          ^ source.hydra
 #                           ^^^^ source.hydra support.type.hydra
@@ -1738,7 +1738,7 @@
 #                                 ^^ source.hydra
 #                                   ^ source.hydra keyword.control.arrow.hydra
 #                                    ^^ source.hydra
-#                                      ^^^ source.hydra variable.other.member.hydra
+#                                      ^^^ source.hydra entity.other.attribute-name.hydra
 #                                         ^ source.hydra punctuation.separator.type.hydra
 #                                          ^ source.hydra
 #                                           ^^^^ source.hydra support.type.hydra
@@ -1792,15 +1792,15 @@
 >primitive last : ∀x. (xs: list x) → optional x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^ source.hydra entity.name.function.hydra
+#          ^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.forall.hydra
-#                  ^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^^ source.hydra
-#                      ^^ source.hydra variable.other.member.hydra
+#                      ^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra punctuation.separator.type.hydra
 #                         ^ source.hydra
 #                          ^^^^ source.hydra support.type.hydra
@@ -1847,15 +1847,15 @@
 >primitive length : ∀x. (xs: list x) → int32
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^ source.hydra variable.other.hydra
 #                ^ source.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^ source.hydra keyword.control.forall.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.parameter.type.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^^ source.hydra
-#                        ^^ source.hydra variable.other.member.hydra
+#                        ^^ source.hydra entity.other.attribute-name.hydra
 #                          ^ source.hydra punctuation.separator.type.hydra
 #                           ^ source.hydra
 #                            ^^^^ source.hydra support.type.hydra
@@ -1907,18 +1907,18 @@
 >primitive map : ∀x, y. (f: (x → y)) → (xs: list x) → list y
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^ source.hydra entity.name.function.hydra
+#          ^^^ source.hydra variable.other.hydra
 #             ^ source.hydra
 #              ^ source.hydra punctuation.separator.type.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.control.forall.hydra
-#                 ^ source.hydra variable.parameter.hydra
+#                 ^ source.hydra variable.parameter.type.hydra
 #                  ^ source.hydra punctuation.separator.binder.hydra
 #                   ^ source.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.parameter.type.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^^ source.hydra
-#                        ^ source.hydra variable.other.member.hydra
+#                        ^ source.hydra entity.other.attribute-name.hydra
 #                         ^ source.hydra punctuation.separator.type.hydra
 #                          ^^ source.hydra
 #                            ^ source.hydra variable.other.hydra
@@ -1929,7 +1929,7 @@
 #                                 ^^^ source.hydra
 #                                    ^ source.hydra keyword.control.arrow.hydra
 #                                     ^^ source.hydra
-#                                       ^^ source.hydra variable.other.member.hydra
+#                                       ^^ source.hydra entity.other.attribute-name.hydra
 #                                         ^ source.hydra punctuation.separator.type.hydra
 #                                          ^ source.hydra
 #                                           ^^^^ source.hydra support.type.hydra
@@ -1968,18 +1968,18 @@
 >primitive mapGivens : ∀x, y. (f: (x → optional y)) → (xs: list x) → list y = λf, xs. givens (`map` f xs)
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^^^ source.hydra variable.other.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra punctuation.separator.type.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.control.forall.hydra
-#                       ^ source.hydra variable.parameter.hydra
+#                       ^ source.hydra variable.parameter.type.hydra
 #                        ^ source.hydra punctuation.separator.binder.hydra
 #                         ^ source.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.parameter.type.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^^ source.hydra
-#                              ^ source.hydra variable.other.member.hydra
+#                              ^ source.hydra entity.other.attribute-name.hydra
 #                               ^ source.hydra punctuation.separator.type.hydra
 #                                ^^ source.hydra
 #                                  ^ source.hydra variable.other.hydra
@@ -1992,7 +1992,7 @@
 #                                                ^^^ source.hydra
 #                                                   ^ source.hydra keyword.control.arrow.hydra
 #                                                    ^^ source.hydra
-#                                                      ^^ source.hydra variable.other.member.hydra
+#                                                      ^^ source.hydra entity.other.attribute-name.hydra
 #                                                        ^ source.hydra punctuation.separator.type.hydra
 #                                                         ^ source.hydra
 #                                                          ^^^^ source.hydra support.type.hydra
@@ -2003,15 +2003,15 @@
 #                                                                   ^ source.hydra
 #                                                                    ^^^^ source.hydra support.type.hydra
 #                                                                        ^ source.hydra
-#                                                                         ^ source.hydra variable.other.member.hydra
+#                                                                         ^ source.hydra entity.other.attribute-name.hydra
 #                                                                          ^ source.hydra
 #                                                                           ^ source.hydra keyword.operator.equals.hydra
 #                                                                            ^ source.hydra
 #                                                                             ^ source.hydra storage.type.function.lambda.hydra
-#                                                                              ^ source.hydra variable.parameter.hydra
+#                                                                              ^ source.hydra variable.other.hydra
 #                                                                               ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                ^ source.hydra
-#                                                                                 ^^ source.hydra variable.parameter.hydra
+#                                                                                 ^^ source.hydra variable.other.hydra
 #                                                                                   ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                    ^ source.hydra
 #                                                                                     ^^^^^^ source.hydra variable.other.hydra
@@ -2059,18 +2059,18 @@
 >primitive mapList : ∀x, y. (f: (x → list y)) → (xs: list x) → list (list y) = λf, xs. foldr (λx, acc. bind (f x) (λy. bind acc (λys. [cons y ys]))) [[]] xs
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^ source.hydra variable.other.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra punctuation.separator.type.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra keyword.control.forall.hydra
-#                     ^ source.hydra variable.parameter.hydra
+#                     ^ source.hydra variable.parameter.type.hydra
 #                      ^ source.hydra punctuation.separator.binder.hydra
 #                       ^ source.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.parameter.type.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^^ source.hydra
-#                            ^ source.hydra variable.other.member.hydra
+#                            ^ source.hydra entity.other.attribute-name.hydra
 #                             ^ source.hydra punctuation.separator.type.hydra
 #                              ^^ source.hydra
 #                                ^ source.hydra variable.other.hydra
@@ -2083,7 +2083,7 @@
 #                                          ^^^ source.hydra
 #                                             ^ source.hydra keyword.control.arrow.hydra
 #                                              ^^ source.hydra
-#                                                ^^ source.hydra variable.other.member.hydra
+#                                                ^^ source.hydra entity.other.attribute-name.hydra
 #                                                  ^ source.hydra punctuation.separator.type.hydra
 #                                                   ^ source.hydra
 #                                                    ^^^^ source.hydra support.type.hydra
@@ -2101,19 +2101,19 @@
 #                                                                            ^ source.hydra keyword.operator.equals.hydra
 #                                                                             ^ source.hydra
 #                                                                              ^ source.hydra storage.type.function.lambda.hydra
-#                                                                               ^ source.hydra variable.parameter.hydra
+#                                                                               ^ source.hydra variable.other.hydra
 #                                                                                ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                 ^ source.hydra
-#                                                                                  ^^ source.hydra variable.parameter.hydra
+#                                                                                  ^^ source.hydra variable.other.hydra
 #                                                                                    ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                     ^ source.hydra
 #                                                                                      ^^^^^ source.hydra variable.other.hydra
 #                                                                                           ^^ source.hydra
 #                                                                                             ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                              ^ source.hydra variable.parameter.hydra
+#                                                                                              ^ source.hydra variable.other.hydra
 #                                                                                               ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                ^ source.hydra
-#                                                                                                 ^^^ source.hydra variable.parameter.hydra
+#                                                                                                 ^^^ source.hydra variable.other.hydra
 #                                                                                                    ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                     ^ source.hydra
 #                                                                                                      ^^^^ source.hydra variable.other.hydra
@@ -2123,7 +2123,7 @@
 #                                                                                                              ^ source.hydra variable.other.hydra
 #                                                                                                               ^^^ source.hydra
 #                                                                                                                  ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                                                   ^ source.hydra variable.parameter.hydra
+#                                                                                                                   ^ source.hydra variable.other.hydra
 #                                                                                                                    ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                                     ^ source.hydra
 #                                                                                                                      ^^^^ source.hydra variable.other.hydra
@@ -2131,7 +2131,7 @@
 #                                                                                                                           ^^^ source.hydra variable.other.hydra
 #                                                                                                                              ^^ source.hydra
 #                                                                                                                                ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                                                                 ^^ source.hydra variable.parameter.hydra
+#                                                                                                                                 ^^ source.hydra variable.other.hydra
 #                                                                                                                                   ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                                                    ^^ source.hydra
 #                                                                                                                                      ^^^^ source.hydra variable.other.hydra
@@ -2173,18 +2173,18 @@
 >primitive mapOptional : ∀x, y. (f: (x → list y)) → (m: optional x) → list (optional y) = λf, m. match m [none] (λx. bind (f x) (λy. [given y]))
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^^^^^ source.hydra variable.other.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra punctuation.separator.type.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.control.forall.hydra
-#                         ^ source.hydra variable.parameter.hydra
+#                         ^ source.hydra variable.parameter.type.hydra
 #                          ^ source.hydra punctuation.separator.binder.hydra
 #                           ^ source.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.parameter.type.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^^ source.hydra
-#                                ^ source.hydra variable.other.member.hydra
+#                                ^ source.hydra entity.other.attribute-name.hydra
 #                                 ^ source.hydra punctuation.separator.type.hydra
 #                                  ^^ source.hydra
 #                                    ^ source.hydra variable.other.hydra
@@ -2197,7 +2197,7 @@
 #                                              ^^^ source.hydra
 #                                                 ^ source.hydra keyword.control.arrow.hydra
 #                                                  ^^ source.hydra
-#                                                    ^ source.hydra variable.other.member.hydra
+#                                                    ^ source.hydra entity.other.attribute-name.hydra
 #                                                     ^ source.hydra punctuation.separator.type.hydra
 #                                                      ^ source.hydra
 #                                                       ^^^^^^^^ source.hydra support.type.hydra
@@ -2215,10 +2215,10 @@
 #                                                                                       ^ source.hydra keyword.operator.equals.hydra
 #                                                                                        ^ source.hydra
 #                                                                                         ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                          ^ source.hydra variable.parameter.hydra
+#                                                                                          ^ source.hydra variable.other.hydra
 #                                                                                           ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                            ^ source.hydra
-#                                                                                             ^ source.hydra variable.parameter.hydra
+#                                                                                             ^ source.hydra variable.other.hydra
 #                                                                                              ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                               ^ source.hydra
 #                                                                                                ^^^^^ source.hydra variable.other.hydra
@@ -2228,7 +2228,7 @@
 #                                                                                                         ^^^^ source.hydra keyword.control.hydra
 #                                                                                                             ^^^ source.hydra
 #                                                                                                                ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                                                 ^ source.hydra variable.parameter.hydra
+#                                                                                                                 ^ source.hydra variable.other.hydra
 #                                                                                                                  ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                                   ^ source.hydra
 #                                                                                                                    ^^^^ source.hydra variable.other.hydra
@@ -2238,7 +2238,7 @@
 #                                                                                                                            ^ source.hydra variable.other.hydra
 #                                                                                                                             ^^^ source.hydra
 #                                                                                                                                ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                                                                 ^ source.hydra variable.parameter.hydra
+#                                                                                                                                 ^ source.hydra variable.other.hydra
 #                                                                                                                                  ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                                                   ^^ source.hydra
 #                                                                                                                                     ^^^^^ source.hydra keyword.control.hydra
@@ -2280,18 +2280,18 @@
 >primitive mapSet : ∀x, y. (f: (x → list y)) → (s: set x) → list (set y) where ordering x, ordering y = λf, s. `map`
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^ source.hydra variable.other.hydra
 #                ^ source.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^ source.hydra keyword.control.forall.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.parameter.type.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^ source.hydra
-#                       ^ source.hydra variable.parameter.hydra
+#                       ^ source.hydra variable.parameter.type.hydra
 #                        ^ source.hydra punctuation.separator.binder.hydra
 #                         ^^ source.hydra
-#                           ^ source.hydra variable.other.member.hydra
+#                           ^ source.hydra entity.other.attribute-name.hydra
 #                            ^ source.hydra punctuation.separator.type.hydra
 #                             ^^ source.hydra
 #                               ^ source.hydra variable.other.hydra
@@ -2304,7 +2304,7 @@
 #                                         ^^^ source.hydra
 #                                            ^ source.hydra keyword.control.arrow.hydra
 #                                             ^^ source.hydra
-#                                               ^ source.hydra variable.other.member.hydra
+#                                               ^ source.hydra entity.other.attribute-name.hydra
 #                                                ^ source.hydra punctuation.separator.type.hydra
 #                                                 ^ source.hydra
 #                                                  ^^^ source.hydra support.type.hydra
@@ -2333,10 +2333,10 @@
 #                                                                                                     ^ source.hydra keyword.operator.equals.hydra
 #                                                                                                      ^ source.hydra
 #                                                                                                       ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                                        ^ source.hydra variable.parameter.hydra
+#                                                                                                        ^ source.hydra variable.other.hydra
 #                                                                                                         ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                          ^ source.hydra
-#                                                                                                           ^ source.hydra variable.parameter.hydra
+#                                                                                                           ^ source.hydra variable.other.hydra
 #                                                                                                            ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                             ^ source.hydra
 #                                                                                                              ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
@@ -2345,7 +2345,7 @@
 >    (λys. sets.fromList ys)
 #^^^^^ source.hydra
 #     ^ source.hydra storage.type.function.lambda.hydra
-#      ^^ source.hydra variable.parameter.hydra
+#      ^^ source.hydra variable.other.hydra
 #        ^ source.hydra punctuation.separator.binder.hydra
 #         ^ source.hydra
 #          ^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -2357,10 +2357,10 @@
 #     ^^^^^ source.hydra variable.other.hydra
 #          ^^ source.hydra
 #            ^ source.hydra storage.type.function.lambda.hydra
-#             ^ source.hydra variable.parameter.hydra
+#             ^ source.hydra variable.other.hydra
 #              ^ source.hydra punctuation.separator.binder.hydra
 #               ^ source.hydra
-#                ^^^ source.hydra variable.parameter.hydra
+#                ^^^ source.hydra variable.other.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^ source.hydra
 #                     ^^^^ source.hydra variable.other.hydra
@@ -2370,7 +2370,7 @@
 #                             ^ source.hydra variable.other.hydra
 #                              ^^^ source.hydra
 #                                 ^ source.hydra storage.type.function.lambda.hydra
-#                                  ^ source.hydra variable.parameter.hydra
+#                                  ^ source.hydra variable.other.hydra
 #                                   ^ source.hydra punctuation.separator.binder.hydra
 #                                    ^ source.hydra
 #                                     ^^^^ source.hydra variable.other.hydra
@@ -2378,7 +2378,7 @@
 #                                          ^^^ source.hydra variable.other.hydra
 #                                             ^^ source.hydra
 #                                               ^ source.hydra storage.type.function.lambda.hydra
-#                                                ^^ source.hydra variable.parameter.hydra
+#                                                ^^ source.hydra variable.other.hydra
 #                                                  ^ source.hydra punctuation.separator.binder.hydra
 #                                                   ^^ source.hydra
 #                                                     ^^^^ source.hydra variable.other.hydra
@@ -2439,22 +2439,22 @@
 >primitive member : ∀x. (x: x) → (xs: list x) → boolean where equality x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^ source.hydra variable.other.hydra
 #                ^ source.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^ source.hydra keyword.control.forall.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.parameter.type.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^^ source.hydra
-#                        ^ source.hydra variable.other.member.hydra
+#                        ^ source.hydra entity.other.attribute-name.hydra
 #                         ^ source.hydra punctuation.separator.type.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra variable.other.hydra
 #                            ^^ source.hydra
 #                              ^ source.hydra keyword.control.arrow.hydra
 #                               ^^ source.hydra
-#                                 ^^ source.hydra variable.other.member.hydra
+#                                 ^^ source.hydra entity.other.attribute-name.hydra
 #                                   ^ source.hydra punctuation.separator.type.hydra
 #                                    ^ source.hydra
 #                                     ^^^^ source.hydra support.type.hydra
@@ -2512,15 +2512,15 @@
 >primitive partition : ∀x. (p: (x → boolean)) → (xs: list x) → (list x, list x) = λp, xs. foldr (λx, acc. ifElse (p x) (cons x (first acc), second acc) (first acc, cons x (second acc))) ([], []) xs
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^^^ source.hydra variable.other.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra punctuation.separator.type.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.control.forall.hydra
-#                       ^ source.hydra variable.parameter.hydra
+#                       ^ source.hydra variable.parameter.type.hydra
 #                        ^ source.hydra punctuation.separator.binder.hydra
 #                         ^^ source.hydra
-#                           ^ source.hydra variable.other.member.hydra
+#                           ^ source.hydra entity.other.attribute-name.hydra
 #                            ^ source.hydra punctuation.separator.type.hydra
 #                             ^^ source.hydra
 #                               ^ source.hydra variable.other.hydra
@@ -2531,7 +2531,7 @@
 #                                          ^^^ source.hydra
 #                                             ^ source.hydra keyword.control.arrow.hydra
 #                                              ^^ source.hydra
-#                                                ^^ source.hydra variable.other.member.hydra
+#                                                ^^ source.hydra entity.other.attribute-name.hydra
 #                                                  ^ source.hydra punctuation.separator.type.hydra
 #                                                   ^ source.hydra
 #                                                    ^^^^ source.hydra support.type.hydra
@@ -2551,19 +2551,19 @@
 #                                                                               ^ source.hydra keyword.operator.equals.hydra
 #                                                                                ^ source.hydra
 #                                                                                 ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                  ^ source.hydra variable.parameter.hydra
+#                                                                                  ^ source.hydra variable.other.hydra
 #                                                                                   ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                    ^ source.hydra
-#                                                                                     ^^ source.hydra variable.parameter.hydra
+#                                                                                     ^^ source.hydra variable.other.hydra
 #                                                                                       ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                        ^ source.hydra
 #                                                                                         ^^^^^ source.hydra variable.other.hydra
 #                                                                                              ^^ source.hydra
 #                                                                                                ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                                 ^ source.hydra variable.parameter.hydra
+#                                                                                                 ^ source.hydra variable.other.hydra
 #                                                                                                  ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                   ^ source.hydra
-#                                                                                                    ^^^ source.hydra variable.parameter.hydra
+#                                                                                                    ^^^ source.hydra variable.other.hydra
 #                                                                                                       ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                        ^ source.hydra
 #                                                                                                         ^^^^^^ source.hydra variable.other.hydra
@@ -2634,22 +2634,22 @@
 >primitive replicate : ∀x. (n: int32) → (x: x) → list x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^^^ source.hydra variable.other.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra punctuation.separator.type.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.control.forall.hydra
-#                       ^ source.hydra variable.parameter.hydra
+#                       ^ source.hydra variable.parameter.type.hydra
 #                        ^ source.hydra punctuation.separator.binder.hydra
 #                         ^^ source.hydra
-#                           ^ source.hydra variable.other.member.hydra
+#                           ^ source.hydra entity.other.attribute-name.hydra
 #                            ^ source.hydra punctuation.separator.type.hydra
 #                             ^ source.hydra
 #                              ^^^^^ source.hydra support.type.hydra
 #                                   ^^ source.hydra
 #                                     ^ source.hydra keyword.control.arrow.hydra
 #                                      ^^ source.hydra
-#                                        ^ source.hydra variable.other.member.hydra
+#                                        ^ source.hydra entity.other.attribute-name.hydra
 #                                         ^ source.hydra punctuation.separator.type.hydra
 #                                          ^ source.hydra
 #                                           ^ source.hydra variable.other.hydra
@@ -2691,15 +2691,15 @@
 >primitive reverse : ∀x. (xs: list x) → list x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^ source.hydra variable.other.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra punctuation.separator.type.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra keyword.control.forall.hydra
-#                     ^ source.hydra variable.parameter.hydra
+#                     ^ source.hydra variable.parameter.type.hydra
 #                      ^ source.hydra punctuation.separator.binder.hydra
 #                       ^^ source.hydra
-#                         ^^ source.hydra variable.other.member.hydra
+#                         ^^ source.hydra entity.other.attribute-name.hydra
 #                           ^ source.hydra punctuation.separator.type.hydra
 #                            ^ source.hydra
 #                             ^^^^ source.hydra support.type.hydra
@@ -2746,15 +2746,15 @@
 >primitive singleton : ∀x. (x: x) → list x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^^^ source.hydra variable.other.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra punctuation.separator.type.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.control.forall.hydra
-#                       ^ source.hydra variable.parameter.hydra
+#                       ^ source.hydra variable.parameter.type.hydra
 #                        ^ source.hydra punctuation.separator.binder.hydra
 #                         ^^ source.hydra
-#                           ^ source.hydra variable.other.member.hydra
+#                           ^ source.hydra entity.other.attribute-name.hydra
 #                            ^ source.hydra punctuation.separator.type.hydra
 #                             ^ source.hydra
 #                              ^ source.hydra variable.other.hydra
@@ -2799,15 +2799,15 @@
 >primitive sort : ∀x. (xs: list x) → list x where ordering x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^ source.hydra entity.name.function.hydra
+#          ^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.forall.hydra
-#                  ^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^^ source.hydra
-#                      ^^ source.hydra variable.other.member.hydra
+#                      ^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra punctuation.separator.type.hydra
 #                         ^ source.hydra
 #                          ^^^^ source.hydra support.type.hydra
@@ -2873,18 +2873,18 @@
 >primitive sortBy : ∀x, y. (f: (x → y)) → (xs: list x) → list x where ordering y
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^ source.hydra variable.other.hydra
 #                ^ source.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^ source.hydra keyword.control.forall.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.parameter.type.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^ source.hydra
-#                       ^ source.hydra variable.parameter.hydra
+#                       ^ source.hydra variable.parameter.type.hydra
 #                        ^ source.hydra punctuation.separator.binder.hydra
 #                         ^^ source.hydra
-#                           ^ source.hydra variable.other.member.hydra
+#                           ^ source.hydra entity.other.attribute-name.hydra
 #                            ^ source.hydra punctuation.separator.type.hydra
 #                             ^^ source.hydra
 #                               ^ source.hydra variable.other.hydra
@@ -2895,7 +2895,7 @@
 #                                    ^^^ source.hydra
 #                                       ^ source.hydra keyword.control.arrow.hydra
 #                                        ^^ source.hydra
-#                                          ^^ source.hydra variable.other.member.hydra
+#                                          ^^ source.hydra entity.other.attribute-name.hydra
 #                                            ^ source.hydra punctuation.separator.type.hydra
 #                                             ^ source.hydra
 #                                              ^^^^ source.hydra support.type.hydra
@@ -2950,15 +2950,15 @@
 >primitive span : ∀x. (p: (x → boolean)) → (xs: list x) → (list x, list x) = λp, xs. foldl
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^ source.hydra entity.name.function.hydra
+#          ^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.forall.hydra
-#                  ^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^^ source.hydra
-#                      ^ source.hydra variable.other.member.hydra
+#                      ^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra punctuation.separator.type.hydra
 #                        ^^ source.hydra
 #                          ^ source.hydra variable.other.hydra
@@ -2969,7 +2969,7 @@
 #                                     ^^^ source.hydra
 #                                        ^ source.hydra keyword.control.arrow.hydra
 #                                         ^^ source.hydra
-#                                           ^^ source.hydra variable.other.member.hydra
+#                                           ^^ source.hydra entity.other.attribute-name.hydra
 #                                             ^ source.hydra punctuation.separator.type.hydra
 #                                              ^ source.hydra
 #                                               ^^^^ source.hydra support.type.hydra
@@ -2989,20 +2989,20 @@
 #                                                                          ^ source.hydra keyword.operator.equals.hydra
 #                                                                           ^ source.hydra
 #                                                                            ^ source.hydra storage.type.function.lambda.hydra
-#                                                                             ^ source.hydra variable.parameter.hydra
+#                                                                             ^ source.hydra variable.other.hydra
 #                                                                              ^ source.hydra punctuation.separator.binder.hydra
 #                                                                               ^ source.hydra
-#                                                                                ^^ source.hydra variable.parameter.hydra
+#                                                                                ^^ source.hydra variable.other.hydra
 #                                                                                  ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                   ^ source.hydra
 #                                                                                    ^^^^^ source.hydra variable.other.hydra
 >    (λacc, x. ifElse
 #^^^^^ source.hydra
 #     ^ source.hydra storage.type.function.lambda.hydra
-#      ^^^ source.hydra variable.parameter.hydra
+#      ^^^ source.hydra variable.other.hydra
 #         ^ source.hydra punctuation.separator.binder.hydra
 #          ^ source.hydra
-#           ^ source.hydra variable.parameter.hydra
+#           ^ source.hydra variable.other.hydra
 #            ^ source.hydra punctuation.separator.binder.hydra
 #             ^ source.hydra
 #              ^^^^^^ source.hydra variable.other.hydra
@@ -3093,15 +3093,15 @@
 >primitive tail : ∀x. (xs: list x) → optional (list x)
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^ source.hydra entity.name.function.hydra
+#          ^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.forall.hydra
-#                  ^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^^ source.hydra
-#                      ^^ source.hydra variable.other.member.hydra
+#                      ^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra punctuation.separator.type.hydra
 #                         ^ source.hydra
 #                          ^^^^ source.hydra support.type.hydra
@@ -3158,22 +3158,22 @@
 >primitive take : ∀x. (n: int32) → (xs: list x) → list x
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^ source.hydra entity.name.function.hydra
+#          ^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.control.forall.hydra
-#                  ^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra variable.parameter.type.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^^ source.hydra
-#                      ^ source.hydra variable.other.member.hydra
+#                      ^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra punctuation.separator.type.hydra
 #                        ^ source.hydra
 #                         ^^^^^ source.hydra support.type.hydra
 #                              ^^ source.hydra
 #                                ^ source.hydra keyword.control.arrow.hydra
 #                                 ^^ source.hydra
-#                                   ^^ source.hydra variable.other.member.hydra
+#                                   ^^ source.hydra entity.other.attribute-name.hydra
 #                                     ^ source.hydra punctuation.separator.type.hydra
 #                                      ^ source.hydra
 #                                       ^^^^ source.hydra support.type.hydra
@@ -3220,15 +3220,15 @@
 >primitive takeWhile : ∀x. (p: (x → boolean)) → (xs: list x) → list x = λp, xs. first (span p xs)
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^^^ source.hydra variable.other.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra punctuation.separator.type.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.control.forall.hydra
-#                       ^ source.hydra variable.parameter.hydra
+#                       ^ source.hydra variable.parameter.type.hydra
 #                        ^ source.hydra punctuation.separator.binder.hydra
 #                         ^^ source.hydra
-#                           ^ source.hydra variable.other.member.hydra
+#                           ^ source.hydra entity.other.attribute-name.hydra
 #                            ^ source.hydra punctuation.separator.type.hydra
 #                             ^^ source.hydra
 #                               ^ source.hydra variable.other.hydra
@@ -3239,7 +3239,7 @@
 #                                          ^^^ source.hydra
 #                                             ^ source.hydra keyword.control.arrow.hydra
 #                                              ^^ source.hydra
-#                                                ^^ source.hydra variable.other.member.hydra
+#                                                ^^ source.hydra entity.other.attribute-name.hydra
 #                                                  ^ source.hydra punctuation.separator.type.hydra
 #                                                   ^ source.hydra
 #                                                    ^^^^ source.hydra support.type.hydra
@@ -3250,15 +3250,15 @@
 #                                                             ^ source.hydra
 #                                                              ^^^^ source.hydra support.type.hydra
 #                                                                  ^ source.hydra
-#                                                                   ^ source.hydra variable.other.member.hydra
+#                                                                   ^ source.hydra entity.other.attribute-name.hydra
 #                                                                    ^ source.hydra
 #                                                                     ^ source.hydra keyword.operator.equals.hydra
 #                                                                      ^ source.hydra
 #                                                                       ^ source.hydra storage.type.function.lambda.hydra
-#                                                                        ^ source.hydra variable.parameter.hydra
+#                                                                        ^ source.hydra variable.other.hydra
 #                                                                         ^ source.hydra punctuation.separator.binder.hydra
 #                                                                          ^ source.hydra
-#                                                                           ^^ source.hydra variable.parameter.hydra
+#                                                                           ^^ source.hydra variable.other.hydra
 #                                                                             ^ source.hydra punctuation.separator.binder.hydra
 #                                                                              ^ source.hydra
 #                                                                               ^^^^^ source.hydra variable.other.hydra
@@ -3301,15 +3301,15 @@
 >primitive transpose : ∀x. (xss: list (list x)) → list (list x)
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^^^ source.hydra variable.other.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra punctuation.separator.type.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.control.forall.hydra
-#                       ^ source.hydra variable.parameter.hydra
+#                       ^ source.hydra variable.parameter.type.hydra
 #                        ^ source.hydra punctuation.separator.binder.hydra
 #                         ^^ source.hydra
-#                           ^^^ source.hydra variable.other.member.hydra
+#                           ^^^ source.hydra entity.other.attribute-name.hydra
 #                              ^ source.hydra punctuation.separator.type.hydra
 #                               ^ source.hydra
 #                                ^^^^ source.hydra support.type.hydra
@@ -3363,15 +3363,15 @@
 >primitive uncons : ∀x. (xs: list x) → optional (x, list x)
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^ source.hydra variable.other.hydra
 #                ^ source.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^ source.hydra keyword.control.forall.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.parameter.type.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^^ source.hydra
-#                        ^^ source.hydra variable.other.member.hydra
+#                        ^^ source.hydra entity.other.attribute-name.hydra
 #                          ^ source.hydra punctuation.separator.type.hydra
 #                           ^ source.hydra
 #                            ^^^^ source.hydra support.type.hydra
@@ -3430,18 +3430,18 @@
 >primitive zip : ∀x, y. (xs: list x) → (ys: list y) → list (x, y)
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^ source.hydra entity.name.function.hydra
+#          ^^^ source.hydra variable.other.hydra
 #             ^ source.hydra
 #              ^ source.hydra punctuation.separator.type.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.control.forall.hydra
-#                 ^ source.hydra variable.parameter.hydra
+#                 ^ source.hydra variable.parameter.type.hydra
 #                  ^ source.hydra punctuation.separator.binder.hydra
 #                   ^ source.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.parameter.type.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^^ source.hydra
-#                        ^^ source.hydra variable.other.member.hydra
+#                        ^^ source.hydra entity.other.attribute-name.hydra
 #                          ^ source.hydra punctuation.separator.type.hydra
 #                           ^ source.hydra
 #                            ^^^^ source.hydra support.type.hydra
@@ -3450,7 +3450,7 @@
 #                                  ^^ source.hydra
 #                                    ^ source.hydra keyword.control.arrow.hydra
 #                                     ^^ source.hydra
-#                                       ^^ source.hydra variable.other.member.hydra
+#                                       ^^ source.hydra entity.other.attribute-name.hydra
 #                                         ^ source.hydra punctuation.separator.type.hydra
 #                                          ^ source.hydra
 #                                           ^^^^ source.hydra support.type.hydra
@@ -3512,21 +3512,21 @@
 >primitive zipWith : ∀x, y, z. (f: (x → y → z)) → (xs: list x) → (ys: list y) → list z
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^ source.hydra variable.other.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra punctuation.separator.type.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra keyword.control.forall.hydra
-#                     ^ source.hydra variable.parameter.hydra
+#                     ^ source.hydra variable.parameter.type.hydra
 #                      ^ source.hydra punctuation.separator.binder.hydra
 #                       ^ source.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.parameter.type.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
-#                           ^ source.hydra variable.parameter.hydra
+#                           ^ source.hydra variable.parameter.type.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^^ source.hydra
-#                               ^ source.hydra variable.other.member.hydra
+#                               ^ source.hydra entity.other.attribute-name.hydra
 #                                ^ source.hydra punctuation.separator.type.hydra
 #                                 ^^ source.hydra
 #                                   ^ source.hydra variable.other.hydra
@@ -3541,7 +3541,7 @@
 #                                            ^^^ source.hydra
 #                                               ^ source.hydra keyword.control.arrow.hydra
 #                                                ^^ source.hydra
-#                                                  ^^ source.hydra variable.other.member.hydra
+#                                                  ^^ source.hydra entity.other.attribute-name.hydra
 #                                                    ^ source.hydra punctuation.separator.type.hydra
 #                                                     ^ source.hydra
 #                                                      ^^^^ source.hydra support.type.hydra
@@ -3550,7 +3550,7 @@
 #                                                            ^^ source.hydra
 #                                                              ^ source.hydra keyword.control.arrow.hydra
 #                                                               ^^ source.hydra
-#                                                                 ^^ source.hydra variable.other.member.hydra
+#                                                                 ^^ source.hydra entity.other.attribute-name.hydra
 #                                                                   ^ source.hydra punctuation.separator.type.hydra
 #                                                                    ^ source.hydra
 #                                                                     ^^^^ source.hydra support.type.hydra

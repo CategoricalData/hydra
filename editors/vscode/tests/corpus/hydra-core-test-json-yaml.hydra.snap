@@ -44,7 +44,7 @@
 >term allTests =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^ source.hydra variable.other.hydra
 #             ^ source.hydra
 #              ^ source.hydra keyword.operator.equals.hydra
 >  TestGroup{
@@ -53,7 +53,7 @@
 #           ^ source.hydra punctuation.definition.fields.begin.hydra
 >    name = "JSON<->YAML bridge",
 #^^^^ source.hydra
-#    ^^^^ source.hydra variable.other.member.hydra
+#    ^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra
 #         ^ source.hydra keyword.operator.equals.hydra
 #          ^ source.hydra
@@ -63,7 +63,7 @@
 #                               ^^ source.hydra
 >    subgroups = [
 #^^^^ source.hydra
-#    ^^^^^^^^^ source.hydra variable.other.member.hydra
+#    ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #             ^ source.hydra
 #              ^ source.hydra keyword.operator.equals.hydra
 #               ^ source.hydra
@@ -74,7 +74,7 @@
 #               ^ source.hydra punctuation.definition.fields.begin.hydra
 >        name = "decimal round-trip",
 #^^^^^^^^ source.hydra
-#        ^^^^ source.hydra variable.other.member.hydra
+#        ^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra
 #             ^ source.hydra keyword.operator.equals.hydra
 #              ^ source.hydra
@@ -84,7 +84,7 @@
 #                                   ^^ source.hydra
 >        subgroups = [],
 #^^^^^^^^ source.hydra
-#        ^^^^^^^^^ source.hydra variable.other.member.hydra
+#        ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra keyword.operator.equals.hydra
 #                   ^ source.hydra
@@ -93,7 +93,7 @@
 #                      ^^ source.hydra
 >        cases = [
 #^^^^^^^^ source.hydra
-#        ^^^^^ source.hydra variable.other.member.hydra
+#        ^^^^^ source.hydra entity.other.attribute-name.hydra
 #             ^ source.hydra
 #              ^ source.hydra keyword.operator.equals.hydra
 #               ^ source.hydra
@@ -104,7 +104,7 @@
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
 >            name = "zero",
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -114,7 +114,7 @@
 #                         ^^ source.hydra
 >            case = TestCase{
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -122,7 +122,7 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >              universal = UniversalTestCase{
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
@@ -130,12 +130,12 @@
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                actual = λ_. `either`
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
@@ -145,7 +145,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra variable.other.hydra
@@ -154,7 +154,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^^^^ source.hydra variable.parameter.hydra
+#                        ^^^^ source.hydra variable.other.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^ source.hydra variable.other.hydra
@@ -172,7 +172,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                          ^^^^^^ source.hydra variable.other.member.hydra
+#                                          ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                ^ source.hydra
 #                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                  ^ source.hydra
@@ -183,19 +183,19 @@
 #                                                       ^^ source.hydra
 >                expected = λ_. printJson Value{number = 0}}},
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
 #                                         ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                              ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                               ^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                     ^ source.hydra
 #                                                      ^ source.hydra keyword.operator.equals.hydra
 #                                                       ^ source.hydra
@@ -206,7 +206,7 @@
 #                                                            ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -215,7 +215,7 @@
 #                     ^^ source.hydra
 >            provisions = []},
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
@@ -229,7 +229,7 @@
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
 >            name = "positive whole",
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -239,7 +239,7 @@
 #                                   ^^ source.hydra
 >            case = TestCase{
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -247,7 +247,7 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >              universal = UniversalTestCase{
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
@@ -255,12 +255,12 @@
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                actual = λ_. `either`
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
@@ -270,7 +270,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra variable.other.hydra
@@ -279,7 +279,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^^^^ source.hydra variable.parameter.hydra
+#                        ^^^^ source.hydra variable.other.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^ source.hydra variable.other.hydra
@@ -297,7 +297,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                          ^^^^^^ source.hydra variable.other.member.hydra
+#                                          ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                ^ source.hydra
 #                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                  ^ source.hydra
@@ -308,19 +308,19 @@
 #                                                        ^^ source.hydra
 >                expected = λ_. printJson Value{number = 42}}},
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
 #                                         ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                              ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                               ^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                     ^ source.hydra
 #                                                      ^ source.hydra keyword.operator.equals.hydra
 #                                                       ^ source.hydra
@@ -331,7 +331,7 @@
 #                                                             ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -340,7 +340,7 @@
 #                     ^^ source.hydra
 >            provisions = []},
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
@@ -354,7 +354,7 @@
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
 >            name = "negative whole",
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -364,7 +364,7 @@
 #                                   ^^ source.hydra
 >            case = TestCase{
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -372,7 +372,7 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >              universal = UniversalTestCase{
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
@@ -380,12 +380,12 @@
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                actual = λ_. `either`
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
@@ -395,7 +395,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra variable.other.hydra
@@ -404,7 +404,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^^^^ source.hydra variable.parameter.hydra
+#                        ^^^^ source.hydra variable.other.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^ source.hydra variable.other.hydra
@@ -422,7 +422,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                          ^^^^^^ source.hydra variable.other.member.hydra
+#                                          ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                ^ source.hydra
 #                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                  ^ source.hydra
@@ -433,19 +433,19 @@
 #                                                         ^^ source.hydra
 >                expected = λ_. printJson Value{number = -17}}},
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
 #                                         ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                              ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                               ^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                     ^ source.hydra
 #                                                      ^ source.hydra keyword.operator.equals.hydra
 #                                                       ^ source.hydra
@@ -456,7 +456,7 @@
 #                                                              ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -465,7 +465,7 @@
 #                     ^^ source.hydra
 >            provisions = []},
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
@@ -479,7 +479,7 @@
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
 >            name = "fraction",
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -489,7 +489,7 @@
 #                             ^^ source.hydra
 >            case = TestCase{
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -497,7 +497,7 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >              universal = UniversalTestCase{
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
@@ -505,12 +505,12 @@
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                actual = λ_. `either`
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
@@ -520,7 +520,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra variable.other.hydra
@@ -529,7 +529,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^^^^ source.hydra variable.parameter.hydra
+#                        ^^^^ source.hydra variable.other.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^ source.hydra variable.other.hydra
@@ -547,7 +547,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                          ^^^^^^ source.hydra variable.other.member.hydra
+#                                          ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                ^ source.hydra
 #                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                  ^ source.hydra
@@ -558,19 +558,19 @@
 #                                                          ^^ source.hydra
 >                expected = λ_. printJson Value{number = 3.14}}},
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
 #                                         ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                              ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                               ^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                     ^ source.hydra
 #                                                      ^ source.hydra keyword.operator.equals.hydra
 #                                                       ^ source.hydra
@@ -581,7 +581,7 @@
 #                                                               ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -590,7 +590,7 @@
 #                     ^^ source.hydra
 >            provisions = []},
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
@@ -604,7 +604,7 @@
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
 >            name = "negative fraction",
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -614,7 +614,7 @@
 #                                      ^^ source.hydra
 >            case = TestCase{
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -622,7 +622,7 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >              universal = UniversalTestCase{
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
@@ -630,12 +630,12 @@
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                actual = λ_. `either`
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
@@ -645,7 +645,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra variable.other.hydra
@@ -654,7 +654,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^^^^ source.hydra variable.parameter.hydra
+#                        ^^^^ source.hydra variable.other.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^ source.hydra variable.other.hydra
@@ -672,7 +672,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                          ^^^^^^ source.hydra variable.other.member.hydra
+#                                          ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                ^ source.hydra
 #                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                  ^ source.hydra
@@ -683,19 +683,19 @@
 #                                                          ^^ source.hydra
 >                expected = λ_. printJson Value{number = -2.5}}},
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
 #                                         ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                              ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                               ^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                     ^ source.hydra
 #                                                      ^ source.hydra keyword.operator.equals.hydra
 #                                                       ^ source.hydra
@@ -706,7 +706,7 @@
 #                                                               ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -715,7 +715,7 @@
 #                     ^^ source.hydra
 >            provisions = []},
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
@@ -729,7 +729,7 @@
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
 >            name = "tiny exponent",
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -739,7 +739,7 @@
 #                                  ^^ source.hydra
 >            case = TestCase{
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -747,7 +747,7 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >              universal = UniversalTestCase{
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
@@ -755,12 +755,12 @@
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                actual = λ_. `either`
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
@@ -770,7 +770,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra variable.other.hydra
@@ -779,7 +779,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^^^^ source.hydra variable.parameter.hydra
+#                        ^^^^ source.hydra variable.other.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^ source.hydra variable.other.hydra
@@ -797,7 +797,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                          ^^^^^^ source.hydra variable.other.member.hydra
+#                                          ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                ^ source.hydra
 #                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                  ^ source.hydra
@@ -808,19 +808,19 @@
 #                                                             ^^ source.hydra
 >                expected = λ_. printJson Value{number = 1.0e-20}}},
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
 #                                         ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                              ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                               ^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                     ^ source.hydra
 #                                                      ^ source.hydra keyword.operator.equals.hydra
 #                                                       ^ source.hydra
@@ -831,7 +831,7 @@
 #                                                                  ^^ source.hydra
 >            tags = [Tag{"scaleDistinct"}],
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -846,7 +846,7 @@
 #                                         ^^ source.hydra
 >            provisions = []},
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
@@ -860,7 +860,7 @@
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
 >            name = "huge exponent",
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -870,7 +870,7 @@
 #                                  ^^ source.hydra
 >            case = TestCase{
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -878,7 +878,7 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >              universal = UniversalTestCase{
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
@@ -886,12 +886,12 @@
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                actual = λ_. `either`
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
@@ -901,7 +901,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra variable.other.hydra
@@ -910,7 +910,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^^^^ source.hydra variable.parameter.hydra
+#                        ^^^^ source.hydra variable.other.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^ source.hydra variable.other.hydra
@@ -931,7 +931,7 @@
 #                               ^ source.hydra punctuation.definition.fields.begin.hydra
 >                            number = 100000000000000000000})),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^^^^^^ source.hydra variable.other.member.hydra
+#                            ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                  ^ source.hydra
 #                                   ^ source.hydra keyword.operator.equals.hydra
 #                                    ^ source.hydra
@@ -942,12 +942,12 @@
 #                                                             ^^ source.hydra
 >                expected = λ_. printJson
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^ source.hydra variable.other.hydra
@@ -957,7 +957,7 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                        number = 100000000000000000000}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                        ^^^^^^ source.hydra variable.other.member.hydra
+#                        ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                              ^ source.hydra
 #                               ^ source.hydra keyword.operator.equals.hydra
 #                                ^ source.hydra
@@ -968,7 +968,7 @@
 #                                                         ^^ source.hydra
 >            tags = [Tag{"scaleDistinct"}],
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -983,7 +983,7 @@
 #                                         ^^ source.hydra
 >            provisions = []},
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
@@ -997,7 +997,7 @@
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
 >            name = "null",
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1007,7 +1007,7 @@
 #                         ^^ source.hydra
 >            case = TestCase{
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1015,7 +1015,7 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >              universal = UniversalTestCase{
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
@@ -1023,12 +1023,12 @@
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                actual = λ_. `either`
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
@@ -1038,7 +1038,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra variable.other.hydra
@@ -1047,7 +1047,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^^^^ source.hydra variable.parameter.hydra
+#                        ^^^^ source.hydra variable.other.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^ source.hydra variable.other.hydra
@@ -1064,33 +1064,33 @@
 #                                             ^ source.hydra
 #                                              ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                   ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                    ^^^^ source.hydra variable.other.member.hydra
+#                                                    ^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                        ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                         ^ source.hydra
 #                                                          ^ source.hydra
 #                                                           ^^ source.hydra
 >                expected = λ_. printJson Value{null}}},
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
 #                                         ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                              ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                               ^^^^ source.hydra variable.other.member.hydra
+#                                               ^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                    ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                      ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1099,7 +1099,7 @@
 #                     ^^ source.hydra
 >            provisions = []},
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
@@ -1113,7 +1113,7 @@
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
 >            name = "true",
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1123,7 +1123,7 @@
 #                         ^^ source.hydra
 >            case = TestCase{
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1131,7 +1131,7 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >              universal = UniversalTestCase{
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
@@ -1139,12 +1139,12 @@
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                actual = λ_. `either`
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
@@ -1154,7 +1154,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra variable.other.hydra
@@ -1163,7 +1163,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^^^^ source.hydra variable.parameter.hydra
+#                        ^^^^ source.hydra variable.other.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^ source.hydra variable.other.hydra
@@ -1181,7 +1181,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                          ^^^^^^^ source.hydra variable.other.member.hydra
+#                                          ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                 ^ source.hydra
 #                                                  ^ source.hydra keyword.operator.equals.hydra
 #                                                   ^ source.hydra
@@ -1192,19 +1192,19 @@
 #                                                           ^^ source.hydra
 >                expected = λ_. printJson Value{boolean = true}}},
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
 #                                         ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                              ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                               ^^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                      ^ source.hydra
 #                                                       ^ source.hydra keyword.operator.equals.hydra
 #                                                        ^ source.hydra
@@ -1215,7 +1215,7 @@
 #                                                                ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1224,7 +1224,7 @@
 #                     ^^ source.hydra
 >            provisions = []},
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
@@ -1238,7 +1238,7 @@
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
 >            name = "false",
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1248,7 +1248,7 @@
 #                          ^^ source.hydra
 >            case = TestCase{
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1256,7 +1256,7 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >              universal = UniversalTestCase{
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
@@ -1264,12 +1264,12 @@
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                actual = λ_. `either`
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
@@ -1279,7 +1279,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra variable.other.hydra
@@ -1288,7 +1288,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^^^^ source.hydra variable.parameter.hydra
+#                        ^^^^ source.hydra variable.other.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^ source.hydra variable.other.hydra
@@ -1306,7 +1306,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                          ^^^^^^^ source.hydra variable.other.member.hydra
+#                                          ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                 ^ source.hydra
 #                                                  ^ source.hydra keyword.operator.equals.hydra
 #                                                   ^ source.hydra
@@ -1317,19 +1317,19 @@
 #                                                            ^^ source.hydra
 >                expected = λ_. printJson Value{boolean = false}}},
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
 #                                         ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                              ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                               ^^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                      ^ source.hydra
 #                                                       ^ source.hydra keyword.operator.equals.hydra
 #                                                        ^ source.hydra
@@ -1340,7 +1340,7 @@
 #                                                                 ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1349,7 +1349,7 @@
 #                     ^^ source.hydra
 >            provisions = []},
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
@@ -1363,7 +1363,7 @@
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
 >            name = "simple string",
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1373,7 +1373,7 @@
 #                                  ^^ source.hydra
 >            case = TestCase{
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1381,7 +1381,7 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >              universal = UniversalTestCase{
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
@@ -1389,12 +1389,12 @@
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                actual = λ_. `either`
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
@@ -1404,7 +1404,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra variable.other.hydra
@@ -1413,7 +1413,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^^^^ source.hydra variable.parameter.hydra
+#                        ^^^^ source.hydra variable.other.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^ source.hydra variable.other.hydra
@@ -1431,7 +1431,7 @@
 #                                   ^ source.hydra
 #                                    ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                          ^^^^^^ source.hydra variable.other.member.hydra
+#                                          ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                ^ source.hydra
 #                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                  ^ source.hydra
@@ -1444,19 +1444,19 @@
 #                                                             ^^ source.hydra
 >                expected = λ_. printJson Value{string = "hello"}}},
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
 #                                         ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                              ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                               ^^^^^^ source.hydra variable.other.member.hydra
+#                                               ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                     ^ source.hydra
 #                                                      ^ source.hydra keyword.operator.equals.hydra
 #                                                       ^ source.hydra
@@ -1469,7 +1469,7 @@
 #                                                                  ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1478,7 +1478,7 @@
 #                     ^^ source.hydra
 >            provisions = []},
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
@@ -1492,7 +1492,7 @@
 #                              ^ source.hydra punctuation.definition.fields.begin.hydra
 >            name = "mixed array",
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1502,7 +1502,7 @@
 #                                ^^ source.hydra
 >            case = TestCase{
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1510,7 +1510,7 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >              universal = UniversalTestCase{
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
@@ -1518,12 +1518,12 @@
 #                                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                actual = λ_. `either`
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^ source.hydra
 #                             ^ source.hydra variable.other.escaped.hydra punctuation.definition.name.begin.hydra
@@ -1533,7 +1533,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra punctuation.separator.binder.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra variable.other.hydra
@@ -1542,7 +1542,7 @@
 #^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^^^^ source.hydra variable.parameter.hydra
+#                        ^^^^ source.hydra variable.other.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^ source.hydra variable.other.hydra
@@ -1563,14 +1563,14 @@
 #                               ^ source.hydra punctuation.definition.fields.begin.hydra
 >                            array = [Value{number = 1}, Value{number = 1.0e-20}, Value{string = "note"}]})),
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                            ^^^^^ source.hydra variable.other.member.hydra
+#                            ^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                 ^ source.hydra
 #                                  ^ source.hydra keyword.operator.equals.hydra
 #                                   ^ source.hydra
 #                                    ^ source.hydra
 #                                     ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                          ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                           ^^^^^^ source.hydra variable.other.member.hydra
+#                                           ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                 ^ source.hydra
 #                                                  ^ source.hydra keyword.operator.equals.hydra
 #                                                   ^ source.hydra
@@ -1579,7 +1579,7 @@
 #                                                      ^^ source.hydra
 #                                                        ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                             ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                              ^^^^^^ source.hydra variable.other.member.hydra
+#                                                              ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                                    ^ source.hydra
 #                                                                     ^ source.hydra keyword.operator.equals.hydra
 #                                                                      ^ source.hydra
@@ -1588,7 +1588,7 @@
 #                                                                               ^^ source.hydra
 #                                                                                 ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                                      ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                                       ^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                       ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                                                             ^ source.hydra
 #                                                                                              ^ source.hydra keyword.operator.equals.hydra
 #                                                                                               ^ source.hydra
@@ -1603,12 +1603,12 @@
 #                                                                                                           ^^ source.hydra
 >                expected = λ_. printJson
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^^^ source.hydra variable.other.member.hydra
+#                ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^ source.hydra variable.other.hydra
@@ -1618,14 +1618,14 @@
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
 >                        array = [Value{number = 1}, Value{number = 1.0e-20}, Value{string = "note"}]}}},
 #^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
-#                        ^^^^^ source.hydra variable.other.member.hydra
+#                        ^^^^^ source.hydra entity.other.attribute-name.hydra
 #                             ^ source.hydra
 #                              ^ source.hydra keyword.operator.equals.hydra
 #                               ^ source.hydra
 #                                ^ source.hydra
 #                                 ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                      ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                       ^^^^^^ source.hydra variable.other.member.hydra
+#                                       ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                             ^ source.hydra
 #                                              ^ source.hydra keyword.operator.equals.hydra
 #                                               ^ source.hydra
@@ -1634,7 +1634,7 @@
 #                                                  ^^ source.hydra
 #                                                    ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                         ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                          ^^^^^^ source.hydra variable.other.member.hydra
+#                                                          ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                                ^ source.hydra
 #                                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                                  ^ source.hydra
@@ -1643,7 +1643,7 @@
 #                                                                           ^^ source.hydra
 #                                                                             ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                                  ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                                   ^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                   ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                                                         ^ source.hydra
 #                                                                                          ^ source.hydra keyword.operator.equals.hydra
 #                                                                                           ^ source.hydra
@@ -1658,7 +1658,7 @@
 #                                                                                                       ^^ source.hydra
 >            tags = [],
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^ source.hydra variable.other.member.hydra
+#            ^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -1667,7 +1667,7 @@
 #                     ^^ source.hydra
 >            provisions = []}]}],
 #^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#            ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
@@ -1680,7 +1680,7 @@
 #                               ^^ source.hydra
 >    cases = []}
 #^^^^ source.hydra
-#    ^^^^^ source.hydra variable.other.member.hydra
+#    ^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra
 #          ^ source.hydra keyword.operator.equals.hydra
 #           ^ source.hydra

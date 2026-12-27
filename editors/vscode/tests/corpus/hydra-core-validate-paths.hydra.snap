@@ -44,12 +44,12 @@
 >term eraseSubtermPath = λpath.
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.operator.equals.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra storage.type.function.lambda.hydra
-#                         ^^^^ source.hydra variable.parameter.hydra
+#                         ^^^^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 >  let steps := SubtermPath/ path in
 #^^ source.hydra
@@ -74,10 +74,10 @@
 #         ^^ source.hydra keyword.operator.assignment.hydra
 #           ^ source.hydra
 #            ^ source.hydra storage.type.function.lambda.hydra
-#             ^^^ source.hydra variable.parameter.hydra
+#             ^^^ source.hydra variable.other.hydra
 #                ^ source.hydra punctuation.separator.binder.hydra
 #                 ^ source.hydra
-#                  ^^^^ source.hydra variable.parameter.hydra
+#                  ^^^^ source.hydra variable.other.hydra
 #                      ^ source.hydra punctuation.separator.binder.hydra
 #                       ^ source.hydra
 #                        ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -90,7 +90,7 @@
 >        (λstateP.
 #^^^^^^^^^ source.hydra
 #         ^ source.hydra storage.type.function.lambda.hydra
-#          ^^^^^^ source.hydra variable.parameter.hydra
+#          ^^^^^^ source.hydra variable.other.hydra
 #                ^ source.hydra punctuation.separator.binder.hydra
 >          let out := first stateP in
 #^^^^^^^^^^ source.hydra
@@ -134,9 +134,9 @@
 #                                  ^^^ source.hydra
 >              pairFirst _ = given (concat2 out [SubtypeStep{mapKeys}], false),
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
-#                        ^ source.hydra variable.parameter.hydra
+#                        ^ source.hydra variable.other.hydra
 #                         ^ source.hydra
 #                          ^ source.hydra keyword.operator.equals.hydra
 #                           ^ source.hydra
@@ -148,16 +148,16 @@
 #                                              ^^ source.hydra
 #                                                ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                           ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                            ^^^^^^^ source.hydra variable.other.member.hydra
+#                                                            ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                                   ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                    ^^^ source.hydra
 #                                                                       ^^^^^ source.hydra constant.language.boolean.hydra
 #                                                                            ^^^ source.hydra
 >              pairSecond _ = given (concat2 out [SubtypeStep{mapValues}], false),
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra
-#                         ^ source.hydra variable.parameter.hydra
+#                         ^ source.hydra variable.other.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
@@ -169,7 +169,7 @@
 #                                               ^^ source.hydra
 #                                                 ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                            ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                             ^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                                             ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                                      ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                                       ^^^ source.hydra
 #                                                                          ^^^^^ source.hydra constant.language.boolean.hydra
@@ -192,9 +192,9 @@
 #                                  ^^^ source.hydra
 >              mapEntry _ = given (out, true),
 #^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^^ source.hydra variable.other.member.hydra
+#              ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra
-#                       ^ source.hydra variable.parameter.hydra
+#                       ^ source.hydra variable.other.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
@@ -214,7 +214,7 @@
 >                  (λst. (concat2 out [st], false))
 #^^^^^^^^^^^^^^^^^^^ source.hydra
 #                   ^ source.hydra storage.type.function.lambda.hydra
-#                    ^^ source.hydra variable.parameter.hydra
+#                    ^^ source.hydra variable.other.hydra
 #                      ^ source.hydra punctuation.separator.binder.hydra
 #                       ^^ source.hydra
 #                         ^^^^^^^ source.hydra variable.other.hydra
@@ -260,7 +260,7 @@
 >    (λstateP. ifElse (second stateP) none (given SubtypePath{first stateP}))
 #^^^^^ source.hydra
 #     ^ source.hydra storage.type.function.lambda.hydra
-#      ^^^^^^ source.hydra variable.parameter.hydra
+#      ^^^^^^ source.hydra variable.other.hydra
 #            ^ source.hydra punctuation.separator.binder.hydra
 #             ^ source.hydra
 #              ^^^^^^ source.hydra variable.other.hydra
@@ -287,12 +287,12 @@
 >term eraseSubtermStep = λstep. case SubtermStep step {
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.operator.equals.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra storage.type.function.lambda.hydra
-#                         ^^^^ source.hydra variable.parameter.hydra
+#                         ^^^^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^^ source.hydra keyword.control.hydra
@@ -303,9 +303,9 @@
 #                                                    ^^^ source.hydra
 >    listElement _ = given SubtypeStep{listElement},
 #^^^^ source.hydra
-#    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#    ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #               ^ source.hydra
-#                ^ source.hydra variable.parameter.hydra
+#                ^ source.hydra variable.other.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra keyword.operator.equals.hydra
 #                   ^ source.hydra
@@ -313,14 +313,14 @@
 #                         ^ source.hydra
 #                          ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                     ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                      ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                      ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                 ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                  ^^ source.hydra
 >    setElement _ = given SubtypeStep{setElement},
 #^^^^ source.hydra
-#    ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#    ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #              ^ source.hydra
-#               ^ source.hydra variable.parameter.hydra
+#               ^ source.hydra variable.other.hydra
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
@@ -328,14 +328,14 @@
 #                        ^ source.hydra
 #                         ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                    ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                     ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                     ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                               ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                ^^ source.hydra
 >    optionalGiven _ = given SubtypeStep{optionalElement},
 #^^^^ source.hydra
-#    ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#    ^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                 ^ source.hydra
-#                  ^ source.hydra variable.parameter.hydra
+#                  ^ source.hydra variable.other.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra keyword.operator.equals.hydra
 #                     ^ source.hydra
@@ -343,14 +343,14 @@
 #                           ^ source.hydra
 #                            ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                       ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                        ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                        ^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                       ^ source.hydra punctuation.definition.fields.end.hydra
 #                                                        ^^ source.hydra
 >    injectField n = given SubtypeStep{unionField = n},
 #^^^^ source.hydra
-#    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#    ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #               ^ source.hydra
-#                ^ source.hydra variable.parameter.hydra
+#                ^ source.hydra variable.other.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra keyword.operator.equals.hydra
 #                   ^ source.hydra
@@ -358,7 +358,7 @@
 #                         ^ source.hydra
 #                          ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                     ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                      ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                      ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                ^ source.hydra
 #                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                  ^ source.hydra
@@ -367,9 +367,9 @@
 #                                                     ^^ source.hydra
 >    recordField n = given SubtypeStep{recordField = n},
 #^^^^ source.hydra
-#    ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#    ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #               ^ source.hydra
-#                ^ source.hydra variable.parameter.hydra
+#                ^ source.hydra variable.other.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra keyword.operator.equals.hydra
 #                   ^ source.hydra
@@ -377,7 +377,7 @@
 #                         ^ source.hydra
 #                          ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                     ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                      ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#                                      ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                 ^ source.hydra
 #                                                  ^ source.hydra keyword.operator.equals.hydra
 #                                                   ^ source.hydra

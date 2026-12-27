@@ -29,42 +29,42 @@
 #                    ^ source.hydra keyword.operator.equals.hydra
 #                     ^ source.hydra
 #                      ^^^^^ source.hydra support.type.hydra
-#                           ^^ source.hydra
+#                           ^ source.hydra
 >  camel: unit,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
 #             ^^ source.hydra
 >  pascal: unit,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^ source.hydra support.type.hydra
 #              ^^ source.hydra
 >  lowerSnake: unit,
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra support.type.hydra
 #                  ^^ source.hydra
 >  upperSnake: unit,
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra support.type.hydra
 #                  ^^ source.hydra
 >  upperDashed: unit}
 #^^ source.hydra
-#  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra support.type.hydra
-#                   ^^ source.hydra
+#                   ^ source.hydra
 >
 >## An equality judgement: less than, equal to, or greater than
 #^^ source.hydra comment.block.documentation.hydra
@@ -77,28 +77,28 @@
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
 #                  ^^^^^ source.hydra support.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >  lessThan: unit,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
 #                ^^ source.hydra
 >  equalTo: unit,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^ source.hydra support.type.hydra
 #               ^^ source.hydra
 >  greaterThan: unit}
 #^^ source.hydra
-#  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra support.type.hydra
-#                   ^^ source.hydra
+#                   ^ source.hydra
 >
 >## A mapping from module names to values of type n, with a focus on one module name
 #^^ source.hydra comment.block.documentation.hydra
@@ -112,7 +112,7 @@
 #                   ^ source.hydra keyword.operator.equals.hydra
 #                    ^ source.hydra
 #                     ^^^^^^ source.hydra support.type.hydra
-#                           ^^ source.hydra
+#                           ^ source.hydra
 >
 >  ## The module name in focus, together with its associated value
 #^^ source.hydra
@@ -120,12 +120,12 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  focus: (ModuleName, n),
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^^ source.hydra
 #          ^^^^^^^^^^ source.hydra entity.name.type.hydra
 #                    ^^ source.hydra
-#                      ^ source.hydra variable.other.hydra
+#                      ^ source.hydra variable.parameter.type.hydra
 #                       ^^^ source.hydra
 >
 >  ## A mapping of module names to values
@@ -134,7 +134,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  mapping: map ModuleName n}
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^ source.hydra support.type.hydra
@@ -142,7 +142,7 @@
 #               ^^^^^^^^^^ source.hydra entity.name.type.hydra
 #                         ^ source.hydra
 #                          ^ source.hydra entity.name.type.hydra
-#                           ^^ source.hydra
+#                           ^ source.hydra
 >
 >## Numeric precision: arbitrary precision, or precision to a specified number of bits
 #^^ source.hydra comment.block.documentation.hydra
@@ -155,7 +155,7 @@
 #               ^ source.hydra keyword.operator.equals.hydra
 #                ^ source.hydra
 #                 ^^^^^ source.hydra support.type.hydra
-#                      ^^ source.hydra
+#                      ^ source.hydra
 >
 >  ## Arbitrary precision
 #^^ source.hydra
@@ -163,7 +163,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  arbitrary: unit,
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^ source.hydra support.type.hydra
@@ -175,11 +175,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  bits: int32}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^ source.hydra support.type.hydra
-#             ^^ source.hydra
+#             ^ source.hydra
 >
 >## A qualified name consisting of an optional module name together with a mandatory local name
 #^^ source.hydra comment.block.documentation.hydra
@@ -192,7 +192,7 @@
 #                   ^ source.hydra keyword.operator.equals.hydra
 #                    ^ source.hydra
 #                     ^^^^^^ source.hydra support.type.hydra
-#                           ^^ source.hydra
+#                           ^ source.hydra
 >
 >  ## The optional module name
 #^^ source.hydra
@@ -200,7 +200,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  moduleName: optional ModuleName,
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^^^^^ source.hydra support.type.hydra
@@ -214,8 +214,8 @@
 #    ^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  local: string}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^ source.hydra support.type.hydra
-#               ^^ source.hydra
+#               ^ source.hydra

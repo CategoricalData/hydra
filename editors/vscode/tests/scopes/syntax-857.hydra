@@ -8,17 +8,17 @@ term collect = λtyp. case Type typ {
 #                         ^^^^ entity.name.type.hydra
 #                              ^^^ variable.other.hydra
     annotated at = collect (AnnotatedType/body at),
-#   ^^^^^^^^^ variable.other.member.hydra
-#             ^^ variable.parameter.hydra
+#   ^^^^^^^^^ entity.other.attribute-name.hydra
+#             ^^ variable.other.hydra
 #                           ^^^^^^^^^^^^^ entity.name.type.nominal.hydra
 #                                        ^ punctuation.definition.projection.hydra
-#                                         ^^^^ variable.other.member.hydra
+#                                         ^^^^ entity.other.attribute-name.hydra
     forall ft = lists.cons (ForallType/parameter ft) [],
-#   ^^^^^^ variable.other.member.hydra
-#          ^^ variable.parameter.hydra
-#                                      ^^^^^^^^^ variable.other.member.hydra
+#   ^^^^^^ entity.other.attribute-name.hydra
+#          ^^ variable.other.hydra
+#                                      ^^^^^^^^^ entity.other.attribute-name.hydra
     left = f,
-#   ^^^^ variable.other.member.hydra
+#   ^^^^ entity.other.attribute-name.hydra
     _ = []}
 #   ^ keyword.other.wildcard.hydra
 
@@ -30,9 +30,9 @@ term g = lists.map given (right x)
 # R9: ASCII lambda, type lambda, arrows
 term h = \x. /\t. x
 #        ^ storage.type.function.lambda.hydra
-#         ^ variable.parameter.hydra
+#         ^ variable.other.hydra
 #            ^^ storage.type.function.type-lambda.hydra
-#              ^ variable.parameter.hydra
+#              ^ variable.parameter.type.hydra
 term k : int32 -> boolean => string = f
 #              ^^ keyword.control.arrow.hydra
 #                         ^^ keyword.control.constraint-arrow.hydra
@@ -57,13 +57,13 @@ term dv = a/b
 # R13: projection paths and unwrap (capitalised head only)
 term pp = Person/info/email p
 #         ^^^^^^ entity.name.type.nominal.hydra
-#                ^^^^ variable.other.member.hydra
-#                     ^^^^^ variable.other.member.hydra
+#                ^^^^ entity.other.attribute-name.hydra
+#                     ^^^^^ entity.other.attribute-name.hydra
 #                           ^ variable.other.hydra
 term bq = lists.map (Length/) xs, Foo/`type` v
 #                          ^ punctuation.definition.projection.hydra
 #                           ^ source.hydra
-#                                     ^^^^^^ variable.other.member.hydra
+#                                     ^^^^^^ entity.other.attribute-name.hydra
 term cw : ∀x, y. x -> y -> boolean where equality x, ordering y = f
 #                                  ^^^^^ keyword.control.hydra
 #                                        ^^^^^^^^ support.class.hydra
@@ -80,7 +80,7 @@ term uw = Length/ len
 # R6: construction by the type name, with a space; wrap by juxtaposition
 term rc = Shape {circle = r}
 #         ^^^^^ entity.name.type.nominal.hydra
-#                ^^^^^^ variable.other.member.hydra
+#                ^^^^^^ entity.other.attribute-name.hydra
 term wr = Length 42:int32
 #         ^^^^^^ entity.name.type.hydra
 #                ^^ constant.numeric.integer.hydra
@@ -88,7 +88,7 @@ term wr = Length 42:int32
 # R7: headed map{} / set{}
 term mp = map{k = v}
 #         ^^^ support.type.hydra
-#             ^ variable.other.member.hydra
+#             ^ entity.other.attribute-name.hydra
 term st = set{a, b}
 #         ^^^ support.type.hydra
 #             ^ variable.other.hydra
@@ -98,10 +98,10 @@ type Pair a b = (a, b)
 #    ^^^^ entity.name.type.hydra
 #        ^^^^ variable.parameter.type.hydra
 primitive bind : ∀x, y. (e: effect x) -> (f: x -> effect y) -> effect y
-#         ^^^^ entity.name.function.hydra
-#                        ^ variable.other.member.hydra
+#         ^^^^ variable.other.hydra
+#                        ^ entity.other.attribute-name.hydra
 #                           ^^^^^^ support.type.hydra
-#                                         ^ variable.other.member.hydra
+#                                         ^ entity.other.attribute-name.hydra
 primitive equal : ∀x. (x: x) -> (y: lazy x) -> boolean where equality x
 #                                   ^^^^ keyword.control.hydra
 #                                                      ^^^^^ keyword.control.hydra
@@ -113,22 +113,22 @@ term old : list<Name> = []
 # Reserved words as variants in an indented branch, and 'forall' as a field (reprinted kernel samples).
 term rv = λd. case Definition d {
   type td = 1,
-# ^^^^ variable.other.member.hydra
-#      ^^ variable.parameter.hydra
+# ^^^^ entity.other.attribute-name.hydra
+#      ^^ variable.other.hydra
   forall ft = Type{forall = ForallType{parameter = v, body = t}},
-# ^^^^^^ variable.other.member.hydra
-#        ^^ variable.parameter.hydra
-#                  ^^^^^^ variable.other.member.hydra
+# ^^^^^^ entity.other.attribute-name.hydra
+#        ^^ variable.other.hydra
+#                  ^^^^^^ entity.other.attribute-name.hydra
 #                           ^^^^^^^^^^ entity.name.type.nominal.hydra
   primitive pd = 2}
-# ^^^^^^^^^ variable.other.member.hydra
-#           ^^ variable.parameter.hydra
+# ^^^^^^^^^ entity.other.attribute-name.hydra
+#           ^^ variable.other.hydra
 
 # 0.18.2: annotation maps on parameters, and the syntax-version marker.
 primitive len : (s: string @{minLength = 1:int32}) -> int32
 #                          ^ keyword.operator.annotation.hydra
 #                           ^ punctuation.definition.annotation.begin.hydra
-#                            ^^^^^^^^^ variable.other.member.hydra
+#                            ^^^^^^^^^ entity.other.attribute-name.hydra
 #                                               ^ punctuation.definition.annotation.end.hydra
 primitive div : ∀x. (x: x) -> (y: x) -> optional x where integral x
 #                                                        ^^^^^^^^ support.class.hydra
@@ -146,6 +146,6 @@ term nf = [1.0:float64, NaN:float64, Infinity:float32]
 #                       ^^^ constant.numeric.float.hydra
 #                                    ^^^^^^^^ constant.numeric.float.hydra
 term mm = λt. case Type t {map mt = mt, list lt = lt}
-#                          ^^^ variable.other.member.hydra
-#                              ^^ variable.parameter.hydra
-#                                       ^^^^ variable.other.member.hydra
+#                          ^^^ entity.other.attribute-name.hydra
+#                              ^^ variable.other.hydra
+#                                       ^^^^ entity.other.attribute-name.hydra

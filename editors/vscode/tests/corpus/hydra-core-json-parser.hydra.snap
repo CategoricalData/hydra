@@ -72,14 +72,14 @@
 >term digit = parsers.satisfy (λc. and (gte c 48:int32) (lte c 57:int32))
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^ source.hydra variable.other.hydra
 #          ^ source.hydra
 #           ^ source.hydra keyword.operator.equals.hydra
 #            ^ source.hydra
 #             ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                            ^^ source.hydra
 #                              ^ source.hydra storage.type.function.lambda.hydra
-#                               ^ source.hydra variable.parameter.hydra
+#                               ^ source.hydra variable.other.hydra
 #                                ^ source.hydra punctuation.separator.binder.hydra
 #                                 ^ source.hydra
 #                                  ^^^ source.hydra variable.other.hydra
@@ -107,7 +107,7 @@
 >term digits = parsers.map strings.fromList (parsers.some digit)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^ source.hydra variable.other.hydra
 #           ^ source.hydra
 #            ^ source.hydra keyword.operator.equals.hydra
 #             ^ source.hydra
@@ -126,7 +126,7 @@
 >term jsonArray =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra keyword.operator.equals.hydra
 >  parsers.map
@@ -135,12 +135,12 @@
 >    (λx. Value{array = x})
 #^^^^^ source.hydra
 #     ^ source.hydra storage.type.function.lambda.hydra
-#      ^ source.hydra variable.parameter.hydra
+#      ^ source.hydra variable.other.hydra
 #       ^ source.hydra punctuation.separator.binder.hydra
 #        ^ source.hydra
 #         ^^^^^ source.hydra entity.name.type.nominal.hydra
 #              ^ source.hydra punctuation.definition.fields.begin.hydra
-#               ^^^^^ source.hydra variable.other.member.hydra
+#               ^^^^^ source.hydra entity.other.attribute-name.hydra
 #                    ^ source.hydra
 #                     ^ source.hydra keyword.operator.equals.hydra
 #                      ^ source.hydra
@@ -177,7 +177,7 @@
 #                      ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                  ^^ source.hydra
 #                                    ^ source.hydra storage.type.function.lambda.hydra
-#                                     ^ source.hydra variable.parameter.hydra
+#                                     ^ source.hydra variable.other.hydra
 #                                      ^ source.hydra punctuation.separator.binder.hydra
 #                                       ^ source.hydra
 #                                        ^^^^^^^^^ source.hydra variable.other.hydra
@@ -197,7 +197,7 @@
 >term jsonBool =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^ source.hydra variable.other.hydra
 #             ^ source.hydra
 #              ^ source.hydra keyword.operator.equals.hydra
 >  parsers.alt
@@ -208,12 +208,12 @@
 #     ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                ^^ source.hydra
 #                  ^ source.hydra storage.type.function.lambda.hydra
-#                   ^ source.hydra variable.parameter.hydra
+#                   ^ source.hydra variable.other.hydra
 #                    ^ source.hydra punctuation.separator.binder.hydra
 #                     ^ source.hydra
 #                      ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
-#                            ^^^^^^^ source.hydra variable.other.member.hydra
+#                            ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                   ^ source.hydra
 #                                    ^ source.hydra keyword.operator.equals.hydra
 #                                     ^ source.hydra
@@ -233,12 +233,12 @@
 #     ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                ^^ source.hydra
 #                  ^ source.hydra storage.type.function.lambda.hydra
-#                   ^ source.hydra variable.parameter.hydra
+#                   ^ source.hydra variable.other.hydra
 #                    ^ source.hydra punctuation.separator.binder.hydra
 #                     ^ source.hydra
 #                      ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                           ^ source.hydra punctuation.definition.fields.begin.hydra
-#                            ^^^^^^^ source.hydra variable.other.member.hydra
+#                            ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                   ^ source.hydra
 #                                    ^ source.hydra keyword.operator.equals.hydra
 #                                     ^ source.hydra
@@ -260,7 +260,7 @@
 >term jsonEscapeChar =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra keyword.operator.equals.hydra
 >  parsers.choice
@@ -273,7 +273,7 @@
 #      ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                 ^^ source.hydra
 #                   ^ source.hydra storage.type.function.lambda.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.other.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^ source.hydra
 #                       ^^ source.hydra constant.numeric.integer.hydra
@@ -291,7 +291,7 @@
 #      ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                 ^^ source.hydra
 #                   ^ source.hydra storage.type.function.lambda.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.other.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^ source.hydra
 #                       ^^ source.hydra constant.numeric.integer.hydra
@@ -309,7 +309,7 @@
 #      ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                 ^^ source.hydra
 #                   ^ source.hydra storage.type.function.lambda.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.other.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^ source.hydra
 #                       ^^ source.hydra constant.numeric.integer.hydra
@@ -327,7 +327,7 @@
 #      ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                 ^^ source.hydra
 #                   ^ source.hydra storage.type.function.lambda.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.other.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra constant.numeric.integer.hydra
@@ -345,7 +345,7 @@
 #      ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                 ^^ source.hydra
 #                   ^ source.hydra storage.type.function.lambda.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.other.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^ source.hydra
 #                       ^^ source.hydra constant.numeric.integer.hydra
@@ -363,7 +363,7 @@
 #      ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                 ^^ source.hydra
 #                   ^ source.hydra storage.type.function.lambda.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.other.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^ source.hydra
 #                       ^^ source.hydra constant.numeric.integer.hydra
@@ -381,7 +381,7 @@
 #      ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                 ^^ source.hydra
 #                   ^ source.hydra storage.type.function.lambda.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.other.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^ source.hydra
 #                       ^^ source.hydra constant.numeric.integer.hydra
@@ -399,7 +399,7 @@
 #      ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                 ^^ source.hydra
 #                   ^ source.hydra storage.type.function.lambda.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.other.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra constant.numeric.integer.hydra
@@ -423,7 +423,7 @@
 #                                     ^^^^^ source.hydra support.type.literal.integer.hydra
 #                                          ^^^ source.hydra
 #                                             ^ source.hydra storage.type.function.lambda.hydra
-#                                              ^ source.hydra variable.parameter.hydra
+#                                              ^ source.hydra variable.other.hydra
 #                                               ^ source.hydra punctuation.separator.binder.hydra
 #                                                ^ source.hydra
 #                                                 ^^^^^^^^ source.hydra variable.other.hydra
@@ -435,7 +435,7 @@
 >term jsonEscapedChar =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                    ^ source.hydra
 #                     ^ source.hydra keyword.operator.equals.hydra
 >  parsers.bind
@@ -452,7 +452,7 @@
 >    (λ_. parsers.bind
 #^^^^^ source.hydra
 #     ^ source.hydra storage.type.function.lambda.hydra
-#      ^ source.hydra variable.parameter.hydra
+#      ^ source.hydra variable.other.hydra
 #       ^ source.hydra punctuation.separator.binder.hydra
 #        ^ source.hydra
 #         ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -462,7 +462,7 @@
 >        (λu1. ifElse
 #^^^^^^^^^ source.hydra
 #         ^ source.hydra storage.type.function.lambda.hydra
-#          ^^ source.hydra variable.parameter.hydra
+#          ^^ source.hydra variable.other.hydra
 #            ^ source.hydra punctuation.separator.binder.hydra
 #             ^ source.hydra
 #              ^^^^^^ source.hydra variable.other.hydra
@@ -486,7 +486,7 @@
 >              (λ_. parsers.bind
 #^^^^^^^^^^^^^^^ source.hydra
 #               ^ source.hydra storage.type.function.lambda.hydra
-#                ^ source.hydra variable.parameter.hydra
+#                ^ source.hydra variable.other.hydra
 #                 ^ source.hydra punctuation.separator.binder.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -501,7 +501,7 @@
 >                  (λ_. parsers.bind
 #^^^^^^^^^^^^^^^^^^^ source.hydra
 #                   ^ source.hydra storage.type.function.lambda.hydra
-#                    ^ source.hydra variable.parameter.hydra
+#                    ^ source.hydra variable.other.hydra
 #                     ^ source.hydra punctuation.separator.binder.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -511,7 +511,7 @@
 >                      (λu2. ifElse
 #^^^^^^^^^^^^^^^^^^^^^^^ source.hydra
 #                       ^ source.hydra storage.type.function.lambda.hydra
-#                        ^^ source.hydra variable.parameter.hydra
+#                        ^^ source.hydra variable.other.hydra
 #                          ^ source.hydra punctuation.separator.binder.hydra
 #                           ^ source.hydra
 #                            ^^^^^^ source.hydra variable.other.hydra
@@ -588,7 +588,7 @@
 >term jsonExponentPart =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.operator.equals.hydra
 >  parsers.optional
@@ -602,7 +602,7 @@
 #       ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                      ^^ source.hydra
 #                        ^ source.hydra storage.type.function.lambda.hydra
-#                         ^ source.hydra variable.parameter.hydra
+#                         ^ source.hydra variable.other.hydra
 #                          ^ source.hydra punctuation.separator.binder.hydra
 #                           ^ source.hydra
 #                            ^^ source.hydra variable.other.hydra
@@ -626,7 +626,7 @@
 >      (λ_. parsers.bind
 #^^^^^^^ source.hydra
 #       ^ source.hydra storage.type.function.lambda.hydra
-#        ^ source.hydra variable.parameter.hydra
+#        ^ source.hydra variable.other.hydra
 #         ^ source.hydra punctuation.separator.binder.hydra
 #          ^ source.hydra
 #           ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -637,7 +637,7 @@
 #                             ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                            ^^ source.hydra
 #                                              ^ source.hydra storage.type.function.lambda.hydra
-#                                               ^ source.hydra variable.parameter.hydra
+#                                               ^ source.hydra variable.other.hydra
 #                                                ^ source.hydra punctuation.separator.binder.hydra
 #                                                 ^ source.hydra
 #                                                  ^^ source.hydra variable.other.hydra
@@ -661,14 +661,14 @@
 >          (λsign. parsers.map
 #^^^^^^^^^^^ source.hydra
 #           ^ source.hydra storage.type.function.lambda.hydra
-#            ^^^^ source.hydra variable.parameter.hydra
+#            ^^^^ source.hydra variable.other.hydra
 #                ^ source.hydra punctuation.separator.binder.hydra
 #                 ^ source.hydra
 #                  ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 >              (λdigits. strings.concat2
 #^^^^^^^^^^^^^^^ source.hydra
 #               ^ source.hydra storage.type.function.lambda.hydra
-#                ^^^^^^ source.hydra variable.parameter.hydra
+#                ^^^^^^ source.hydra variable.other.hydra
 #                      ^ source.hydra punctuation.separator.binder.hydra
 #                       ^ source.hydra
 #                        ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -716,7 +716,7 @@
 >term jsonFractionPart =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.operator.equals.hydra
 >  parsers.optional (parsers.bind (parsers.char 46:int32) (λ_. parsers.map (λd. strings.concat2 "." d) digits))
@@ -732,13 +732,13 @@
 #                                                  ^^^^^ source.hydra support.type.literal.integer.hydra
 #                                                       ^^^ source.hydra
 #                                                          ^ source.hydra storage.type.function.lambda.hydra
-#                                                           ^ source.hydra variable.parameter.hydra
+#                                                           ^ source.hydra variable.other.hydra
 #                                                            ^ source.hydra punctuation.separator.binder.hydra
 #                                                             ^ source.hydra
 #                                                              ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                                                         ^^ source.hydra
 #                                                                           ^ source.hydra storage.type.function.lambda.hydra
-#                                                                            ^ source.hydra variable.parameter.hydra
+#                                                                            ^ source.hydra variable.other.hydra
 #                                                                             ^ source.hydra punctuation.separator.binder.hydra
 #                                                                              ^ source.hydra
 #                                                                               ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -758,7 +758,7 @@
 >term jsonHex4 =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^ source.hydra variable.other.hydra
 #             ^ source.hydra
 #              ^ source.hydra keyword.operator.equals.hydra
 >  parsers.bind
@@ -770,7 +770,7 @@
 >    (λd1. parsers.bind
 #^^^^^ source.hydra
 #     ^ source.hydra storage.type.function.lambda.hydra
-#      ^^ source.hydra variable.parameter.hydra
+#      ^^ source.hydra variable.other.hydra
 #        ^ source.hydra punctuation.separator.binder.hydra
 #         ^ source.hydra
 #          ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -780,7 +780,7 @@
 >        (λd2. parsers.bind
 #^^^^^^^^^ source.hydra
 #         ^ source.hydra storage.type.function.lambda.hydra
-#          ^^ source.hydra variable.parameter.hydra
+#          ^^ source.hydra variable.other.hydra
 #            ^ source.hydra punctuation.separator.binder.hydra
 #             ^ source.hydra
 #              ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -790,7 +790,7 @@
 >            (λd3. parsers.bind
 #^^^^^^^^^^^^^ source.hydra
 #             ^ source.hydra storage.type.function.lambda.hydra
-#              ^^ source.hydra variable.parameter.hydra
+#              ^^ source.hydra variable.other.hydra
 #                ^ source.hydra punctuation.separator.binder.hydra
 #                 ^ source.hydra
 #                  ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -800,7 +800,7 @@
 >                (λd4. parsers.pure (add (mul d1 4096:int32) (add (mul d2 256:int32) (add (mul d3 16:int32) d4)))))))
 #^^^^^^^^^^^^^^^^^ source.hydra
 #                 ^ source.hydra storage.type.function.lambda.hydra
-#                  ^^ source.hydra variable.parameter.hydra
+#                  ^^ source.hydra variable.other.hydra
 #                    ^ source.hydra punctuation.separator.binder.hydra
 #                     ^ source.hydra
 #                      ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -844,7 +844,7 @@
 >term jsonHexDigit =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra keyword.operator.equals.hydra
 >  parsers.bind
@@ -856,7 +856,7 @@
 >    (λc. match (jsonHexDigitValue c) (parsers.fail "expected a hex digit") (λv. parsers.pure v))
 #^^^^^ source.hydra
 #     ^ source.hydra storage.type.function.lambda.hydra
-#      ^ source.hydra variable.parameter.hydra
+#      ^ source.hydra variable.other.hydra
 #       ^ source.hydra punctuation.separator.binder.hydra
 #        ^ source.hydra
 #         ^^^^^ source.hydra variable.other.hydra
@@ -872,7 +872,7 @@
 #                                                                        ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                         ^^^ source.hydra
 #                                                                            ^ source.hydra storage.type.function.lambda.hydra
-#                                                                             ^ source.hydra variable.parameter.hydra
+#                                                                             ^ source.hydra variable.other.hydra
 #                                                                              ^ source.hydra punctuation.separator.binder.hydra
 #                                                                               ^ source.hydra
 #                                                                                ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -886,12 +886,12 @@
 >term jsonHexDigitValue = λc. ifElse
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                      ^ source.hydra
 #                       ^ source.hydra keyword.operator.equals.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra storage.type.function.lambda.hydra
-#                          ^ source.hydra variable.parameter.hydra
+#                          ^ source.hydra variable.other.hydra
 #                           ^ source.hydra punctuation.separator.binder.hydra
 #                            ^ source.hydra
 #                             ^^^^^^ source.hydra variable.other.hydra
@@ -1015,7 +1015,7 @@
 >term jsonIntegerPart =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                    ^ source.hydra
 #                     ^ source.hydra keyword.operator.equals.hydra
 >  parsers.bind
@@ -1034,7 +1034,7 @@
 >    (λsign. parsers.bind digits (λdigits. parsers.pure (match sign digits (λ_. strings.concat2 "-" digits))))
 #^^^^^ source.hydra
 #     ^ source.hydra storage.type.function.lambda.hydra
-#      ^^^^ source.hydra variable.parameter.hydra
+#      ^^^^ source.hydra variable.other.hydra
 #          ^ source.hydra punctuation.separator.binder.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1042,7 +1042,7 @@
 #                         ^^^^^^ source.hydra variable.other.hydra
 #                               ^^ source.hydra
 #                                 ^ source.hydra storage.type.function.lambda.hydra
-#                                  ^^^^^^ source.hydra variable.parameter.hydra
+#                                  ^^^^^^ source.hydra variable.other.hydra
 #                                        ^ source.hydra punctuation.separator.binder.hydra
 #                                         ^ source.hydra
 #                                          ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1054,7 +1054,7 @@
 #                                                                   ^^^^^^ source.hydra variable.other.hydra
 #                                                                         ^^ source.hydra
 #                                                                           ^ source.hydra storage.type.function.lambda.hydra
-#                                                                            ^ source.hydra variable.parameter.hydra
+#                                                                            ^ source.hydra variable.other.hydra
 #                                                                             ^ source.hydra punctuation.separator.binder.hydra
 #                                                                              ^ source.hydra
 #                                                                               ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1072,12 +1072,12 @@
 >term jsonIsHighSurrogate = λc. and (gte c 55296:int32) (lte c 56319:int32)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                        ^ source.hydra
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^ source.hydra storage.type.function.lambda.hydra
-#                            ^ source.hydra variable.parameter.hydra
+#                            ^ source.hydra variable.other.hydra
 #                             ^ source.hydra punctuation.separator.binder.hydra
 #                              ^ source.hydra
 #                               ^^^ source.hydra variable.other.hydra
@@ -1105,12 +1105,12 @@
 >term jsonIsLowSurrogate = λc. and (gte c 56320:int32) (lte c 57343:int32)
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
 #                          ^ source.hydra storage.type.function.lambda.hydra
-#                           ^ source.hydra variable.parameter.hydra
+#                           ^ source.hydra variable.other.hydra
 #                            ^ source.hydra punctuation.separator.binder.hydra
 #                             ^ source.hydra
 #                              ^^^ source.hydra variable.other.hydra
@@ -1138,7 +1138,7 @@
 >term jsonKeyValue =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                 ^ source.hydra
 #                  ^ source.hydra keyword.operator.equals.hydra
 >  parsers.bind
@@ -1161,7 +1161,7 @@
 >        (λ_. parsers.bind
 #^^^^^^^^^ source.hydra
 #         ^ source.hydra storage.type.function.lambda.hydra
-#          ^ source.hydra variable.parameter.hydra
+#          ^ source.hydra variable.other.hydra
 #           ^ source.hydra punctuation.separator.binder.hydra
 #            ^ source.hydra
 #             ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1174,7 +1174,7 @@
 >            (λchars. parsers.bind (parsers.char 34:int32) (λ_. parsers.pure (strings.fromList chars))))))
 #^^^^^^^^^^^^^ source.hydra
 #             ^ source.hydra storage.type.function.lambda.hydra
-#              ^^^^^ source.hydra variable.parameter.hydra
+#              ^^^^^ source.hydra variable.other.hydra
 #                   ^ source.hydra punctuation.separator.binder.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1186,7 +1186,7 @@
 #                                                   ^^^^^ source.hydra support.type.literal.integer.hydra
 #                                                        ^^^ source.hydra
 #                                                           ^ source.hydra storage.type.function.lambda.hydra
-#                                                            ^ source.hydra variable.parameter.hydra
+#                                                            ^ source.hydra variable.other.hydra
 #                                                             ^ source.hydra punctuation.separator.binder.hydra
 #                                                              ^ source.hydra
 #                                                               ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1198,7 +1198,7 @@
 >    (λkey. parsers.bind (token (parsers.char 58:int32)) (λ_. parsers.map (λv. (key, v)) (parsers.lazy (λ_. jsonValue))))
 #^^^^^ source.hydra
 #     ^ source.hydra storage.type.function.lambda.hydra
-#      ^^^ source.hydra variable.parameter.hydra
+#      ^^^ source.hydra variable.other.hydra
 #         ^ source.hydra punctuation.separator.binder.hydra
 #          ^ source.hydra
 #           ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1212,13 +1212,13 @@
 #                                                ^^^^^ source.hydra support.type.literal.integer.hydra
 #                                                     ^^^^ source.hydra
 #                                                         ^ source.hydra storage.type.function.lambda.hydra
-#                                                          ^ source.hydra variable.parameter.hydra
+#                                                          ^ source.hydra variable.other.hydra
 #                                                           ^ source.hydra punctuation.separator.binder.hydra
 #                                                            ^ source.hydra
 #                                                             ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                                                        ^^ source.hydra
 #                                                                          ^ source.hydra storage.type.function.lambda.hydra
-#                                                                           ^ source.hydra variable.parameter.hydra
+#                                                                           ^ source.hydra variable.other.hydra
 #                                                                            ^ source.hydra punctuation.separator.binder.hydra
 #                                                                             ^^ source.hydra
 #                                                                               ^^^ source.hydra variable.other.hydra
@@ -1228,7 +1228,7 @@
 #                                                                                         ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                                                                                     ^^ source.hydra
 #                                                                                                       ^ source.hydra storage.type.function.lambda.hydra
-#                                                                                                        ^ source.hydra variable.parameter.hydra
+#                                                                                                        ^ source.hydra variable.other.hydra
 #                                                                                                         ^ source.hydra punctuation.separator.binder.hydra
 #                                                                                                          ^ source.hydra
 #                                                                                                           ^^^^^^^^^ source.hydra variable.other.hydra
@@ -1240,19 +1240,19 @@
 >term jsonNull = parsers.map (λ_. Value{null}) (token (parsers.string "null"))
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^ source.hydra variable.other.hydra
 #             ^ source.hydra
 #              ^ source.hydra keyword.operator.equals.hydra
 #               ^ source.hydra
 #                ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                           ^^ source.hydra
 #                             ^ source.hydra storage.type.function.lambda.hydra
-#                              ^ source.hydra variable.parameter.hydra
+#                              ^ source.hydra variable.other.hydra
 #                               ^ source.hydra punctuation.separator.binder.hydra
 #                                ^ source.hydra
 #                                 ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                      ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                       ^^^^ source.hydra variable.other.member.hydra
+#                                       ^^^^ source.hydra entity.other.attribute-name.hydra
 #                                           ^ source.hydra punctuation.definition.fields.end.hydra
 #                                            ^^^ source.hydra
 #                                               ^^^^^ source.hydra variable.other.hydra
@@ -1270,7 +1270,7 @@
 >term jsonNumber =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^ source.hydra variable.other.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.operator.equals.hydra
 >  token
@@ -1285,7 +1285,7 @@
 >      (λintPart. parsers.bind
 #^^^^^^^ source.hydra
 #       ^ source.hydra storage.type.function.lambda.hydra
-#        ^^^^^^^ source.hydra variable.parameter.hydra
+#        ^^^^^^^ source.hydra variable.other.hydra
 #               ^ source.hydra punctuation.separator.binder.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1295,7 +1295,7 @@
 >          (λfracPart. parsers.bind
 #^^^^^^^^^^^ source.hydra
 #           ^ source.hydra storage.type.function.lambda.hydra
-#            ^^^^^^^^ source.hydra variable.parameter.hydra
+#            ^^^^^^^^ source.hydra variable.other.hydra
 #                    ^ source.hydra punctuation.separator.binder.hydra
 #                     ^ source.hydra
 #                      ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1305,7 +1305,7 @@
 >              (λexpPart.
 #^^^^^^^^^^^^^^^ source.hydra
 #               ^ source.hydra storage.type.function.lambda.hydra
-#                ^^^^^^^ source.hydra variable.parameter.hydra
+#                ^^^^^^^ source.hydra variable.other.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
 >                let numStr := strings.concat2
 #^^^^^^^^^^^^^^^^ source.hydra
@@ -1350,7 +1350,7 @@
 #                               ^ source.hydra
 #                                ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                     ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                      ^^^^^^ source.hydra variable.other.member.hydra
+#                                      ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                            ^ source.hydra
 #                                             ^ source.hydra keyword.operator.equals.hydra
 #                                              ^ source.hydra
@@ -1374,7 +1374,7 @@
 >term jsonObject =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^ source.hydra variable.other.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.operator.equals.hydra
 >  parsers.map
@@ -1383,12 +1383,12 @@
 >    (λx. Value{object = x})
 #^^^^^ source.hydra
 #     ^ source.hydra storage.type.function.lambda.hydra
-#      ^ source.hydra variable.parameter.hydra
+#      ^ source.hydra variable.other.hydra
 #       ^ source.hydra punctuation.separator.binder.hydra
 #        ^ source.hydra
 #         ^^^^^ source.hydra entity.name.type.nominal.hydra
 #              ^ source.hydra punctuation.definition.fields.begin.hydra
-#               ^^^^^^ source.hydra variable.other.member.hydra
+#               ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                     ^ source.hydra
 #                      ^ source.hydra keyword.operator.equals.hydra
 #                       ^ source.hydra
@@ -1439,7 +1439,7 @@
 >term jsonString =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^ source.hydra variable.other.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.operator.equals.hydra
 >  token
@@ -1459,7 +1459,7 @@
 >      (λ_. parsers.bind
 #^^^^^^^ source.hydra
 #       ^ source.hydra storage.type.function.lambda.hydra
-#        ^ source.hydra variable.parameter.hydra
+#        ^ source.hydra variable.other.hydra
 #         ^ source.hydra punctuation.separator.binder.hydra
 #          ^ source.hydra
 #           ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1472,7 +1472,7 @@
 >          (λchars. parsers.bind (parsers.char 34:int32) (λ_. parsers.pure Value{string = strings.fromList chars}))))
 #^^^^^^^^^^^ source.hydra
 #           ^ source.hydra storage.type.function.lambda.hydra
-#            ^^^^^ source.hydra variable.parameter.hydra
+#            ^^^^^ source.hydra variable.other.hydra
 #                 ^ source.hydra punctuation.separator.binder.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1484,14 +1484,14 @@
 #                                                 ^^^^^ source.hydra support.type.literal.integer.hydra
 #                                                      ^^^ source.hydra
 #                                                         ^ source.hydra storage.type.function.lambda.hydra
-#                                                          ^ source.hydra variable.parameter.hydra
+#                                                          ^ source.hydra variable.other.hydra
 #                                                           ^ source.hydra punctuation.separator.binder.hydra
 #                                                            ^ source.hydra
 #                                                             ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                                                         ^ source.hydra
 #                                                                          ^^^^^ source.hydra entity.name.type.nominal.hydra
 #                                                                               ^ source.hydra punctuation.definition.fields.begin.hydra
-#                                                                                ^^^^^^ source.hydra variable.other.member.hydra
+#                                                                                ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                                                                      ^ source.hydra
 #                                                                                       ^ source.hydra keyword.operator.equals.hydra
 #                                                                                        ^ source.hydra
@@ -1507,7 +1507,7 @@
 >term jsonStringChar =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra keyword.operator.equals.hydra
 >  parsers.alt jsonEscapedChar (parsers.satisfy (λc. and (not (equal c 34:int32)) (not (equal c 92:int32))))
@@ -1519,7 +1519,7 @@
 #                               ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                              ^^ source.hydra
 #                                                ^ source.hydra storage.type.function.lambda.hydra
-#                                                 ^ source.hydra variable.parameter.hydra
+#                                                 ^ source.hydra variable.other.hydra
 #                                                  ^ source.hydra punctuation.separator.binder.hydra
 #                                                   ^ source.hydra
 #                                                    ^^^ source.hydra variable.other.hydra
@@ -1551,7 +1551,7 @@
 >term jsonValue = parsers.choice [jsonNull, jsonBool, jsonNumber, jsonString, jsonArray, jsonObject]
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra keyword.operator.equals.hydra
 #                ^ source.hydra
@@ -1576,12 +1576,12 @@
 >term parseJson = λinput. parsers.runParser
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^ source.hydra variable.other.hydra
 #              ^ source.hydra
 #               ^ source.hydra keyword.operator.equals.hydra
 #                ^ source.hydra
 #                 ^ source.hydra storage.type.function.lambda.hydra
-#                  ^^^^^ source.hydra variable.parameter.hydra
+#                  ^^^^^ source.hydra variable.other.hydra
 #                       ^ source.hydra punctuation.separator.binder.hydra
 #                        ^ source.hydra
 #                         ^^^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1594,7 +1594,7 @@
 >      (λ_. parsers.bind
 #^^^^^^^ source.hydra
 #       ^ source.hydra storage.type.function.lambda.hydra
-#        ^ source.hydra variable.parameter.hydra
+#        ^ source.hydra variable.other.hydra
 #         ^ source.hydra punctuation.separator.binder.hydra
 #          ^ source.hydra
 #           ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1604,7 +1604,7 @@
 >          (λv. parsers.bind whitespace (λ_. parsers.bind parsers.eof (λ_. parsers.pure v)))))
 #^^^^^^^^^^^ source.hydra
 #           ^ source.hydra storage.type.function.lambda.hydra
-#            ^ source.hydra variable.parameter.hydra
+#            ^ source.hydra variable.other.hydra
 #             ^ source.hydra punctuation.separator.binder.hydra
 #              ^ source.hydra
 #               ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1612,7 +1612,7 @@
 #                            ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                      ^^ source.hydra
 #                                        ^ source.hydra storage.type.function.lambda.hydra
-#                                         ^ source.hydra variable.parameter.hydra
+#                                         ^ source.hydra variable.other.hydra
 #                                          ^ source.hydra punctuation.separator.binder.hydra
 #                                           ^ source.hydra
 #                                            ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1620,7 +1620,7 @@
 #                                                         ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                                                                    ^^ source.hydra
 #                                                                      ^ source.hydra storage.type.function.lambda.hydra
-#                                                                       ^ source.hydra variable.parameter.hydra
+#                                                                       ^ source.hydra variable.other.hydra
 #                                                                        ^ source.hydra punctuation.separator.binder.hydra
 #                                                                         ^ source.hydra
 #                                                                          ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1637,12 +1637,12 @@
 >term token = λp. parsers.bind p (λx. parsers.bind whitespace (λ_. parsers.pure x))
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^ source.hydra variable.other.hydra
 #          ^ source.hydra
 #           ^ source.hydra keyword.operator.equals.hydra
 #            ^ source.hydra
 #             ^ source.hydra storage.type.function.lambda.hydra
-#              ^ source.hydra variable.parameter.hydra
+#              ^ source.hydra variable.other.hydra
 #               ^ source.hydra punctuation.separator.binder.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1650,7 +1650,7 @@
 #                              ^ source.hydra variable.other.hydra
 #                               ^^ source.hydra
 #                                 ^ source.hydra storage.type.function.lambda.hydra
-#                                  ^ source.hydra variable.parameter.hydra
+#                                  ^ source.hydra variable.other.hydra
 #                                   ^ source.hydra punctuation.separator.binder.hydra
 #                                    ^ source.hydra
 #                                     ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1658,7 +1658,7 @@
 #                                                  ^^^^^^^^^^ source.hydra variable.other.hydra
 #                                                            ^^ source.hydra
 #                                                              ^ source.hydra storage.type.function.lambda.hydra
-#                                                               ^ source.hydra variable.parameter.hydra
+#                                                               ^ source.hydra variable.other.hydra
 #                                                                ^ source.hydra punctuation.separator.binder.hydra
 #                                                                 ^ source.hydra
 #                                                                  ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -1672,7 +1672,7 @@
 >term whitespace =
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
-#     ^^^^^^^^^^ source.hydra entity.name.function.hydra
+#     ^^^^^^^^^^ source.hydra variable.other.hydra
 #               ^ source.hydra
 #                ^ source.hydra keyword.operator.equals.hydra
 >  parsers.map
@@ -1681,7 +1681,7 @@
 >    (λ_. unit)
 #^^^^^ source.hydra
 #     ^ source.hydra storage.type.function.lambda.hydra
-#      ^ source.hydra variable.parameter.hydra
+#      ^ source.hydra variable.other.hydra
 #       ^ source.hydra punctuation.separator.binder.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
@@ -1694,7 +1694,7 @@
 #       ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
 #                      ^^ source.hydra
 #                        ^ source.hydra storage.type.function.lambda.hydra
-#                         ^ source.hydra variable.parameter.hydra
+#                         ^ source.hydra variable.other.hydra
 #                          ^ source.hydra punctuation.separator.binder.hydra
 #                           ^ source.hydra
 #                            ^^^^^ source.hydra variable.other.hydra

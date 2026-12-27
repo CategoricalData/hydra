@@ -65,11 +65,11 @@
 >primitive sha256 : (bytes: binary) → binary
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^ source.hydra variable.other.hydra
 #                ^ source.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^^ source.hydra
-#                    ^^^^^ source.hydra variable.other.member.hydra
+#                    ^^^^^ source.hydra entity.other.attribute-name.hydra
 #                         ^ source.hydra punctuation.separator.type.hydra
 #                          ^ source.hydra
 #                           ^^^^^^ source.hydra support.type.hydra
@@ -117,11 +117,11 @@
 >primitive sha256Hex : (bytes: binary) → string
 #^^^^^^^^^ source.hydra keyword.other.definition.hydra
 #         ^ source.hydra
-#          ^^^^^^^^^ source.hydra entity.name.function.hydra
+#          ^^^^^^^^^ source.hydra variable.other.hydra
 #                   ^ source.hydra
 #                    ^ source.hydra punctuation.separator.type.hydra
 #                     ^^ source.hydra
-#                       ^^^^^ source.hydra variable.other.member.hydra
+#                       ^^^^^ source.hydra entity.other.attribute-name.hydra
 #                            ^ source.hydra punctuation.separator.type.hydra
 #                             ^ source.hydra
 #                              ^^^^^^ source.hydra support.type.hydra

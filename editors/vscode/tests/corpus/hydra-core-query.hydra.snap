@@ -33,49 +33,49 @@
 #                          ^ source.hydra keyword.operator.equals.hydra
 #                           ^ source.hydra
 #                            ^^^^^ source.hydra support.type.hydra
-#                                 ^^ source.hydra
+#                                 ^ source.hydra
 >  equal: unit,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
 #             ^^ source.hydra
 >  notEqual: unit,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
 #                ^^ source.hydra
 >  lessThan: unit,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
 #                ^^ source.hydra
 >  greaterThan: unit,
 #^^ source.hydra
-#  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra support.type.hydra
 #                   ^^ source.hydra
 >  lessThanOrEqual: unit,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^^^^ source.hydra support.type.hydra
 #                       ^^ source.hydra
 >  greaterThanOrEqual: unit}
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                    ^ source.hydra punctuation.separator.type.hydra
 #                     ^ source.hydra
 #                      ^^^^ source.hydra support.type.hydra
-#                          ^^ source.hydra
+#                          ^ source.hydra
 >
 >## An abstract edge based on a record type
 #^^ source.hydra comment.block.documentation.hydra
@@ -88,7 +88,7 @@
 #          ^ source.hydra keyword.operator.equals.hydra
 #           ^ source.hydra
 #            ^^^^^^ source.hydra support.type.hydra
-#                  ^^ source.hydra
+#                  ^ source.hydra
 >
 >  ## The name of a record type, for which the edge also specifies an out- and an in- projection
 #^^ source.hydra
@@ -96,7 +96,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  type: Name,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
@@ -108,7 +108,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  out: optional Name,
 #^^ source.hydra
-#  ^^^ source.hydra variable.other.member.hydra
+#  ^^^ source.hydra entity.other.attribute-name.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^^^^^ source.hydra support.type.hydra
@@ -122,13 +122,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  in: optional Name}
 #^^ source.hydra
-#  ^^ source.hydra variable.other.member.hydra
+#  ^^ source.hydra entity.other.attribute-name.hydra
 #    ^ source.hydra punctuation.separator.type.hydra
 #     ^ source.hydra
 #      ^^^^^^^^ source.hydra support.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra entity.name.type.hydra
-#                   ^^ source.hydra
+#                   ^ source.hydra
 >
 >## A graph pattern given as a set of bindings, some of whose free variables are nulls (unknowns) rather than references
 #^^ source.hydra comment.block.documentation.hydra
@@ -144,7 +144,7 @@
 #              ^ source.hydra keyword.operator.equals.hydra
 #               ^ source.hydra
 #                ^^^^^^ source.hydra support.type.hydra
-#                      ^^ source.hydra
+#                      ^ source.hydra
 >
 >  ## The bindings of the fragment
 #^^ source.hydra
@@ -152,7 +152,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  bindings: list Binding,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
@@ -166,13 +166,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  nulls: set Name}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^ source.hydra support.type.hydra
 #            ^ source.hydra
 #             ^^^^ source.hydra entity.name.type.hydra
-#                 ^^ source.hydra
+#                 ^ source.hydra
 >
 >## A query pattern which matches within a designated component subgraph
 #^^ source.hydra comment.block.documentation.hydra
@@ -185,7 +185,7 @@
 #                  ^ source.hydra keyword.operator.equals.hydra
 #                   ^ source.hydra
 #                    ^^^^^^ source.hydra support.type.hydra
-#                          ^^ source.hydra
+#                          ^ source.hydra
 >
 >  ## The name of the component graph
 #^^ source.hydra
@@ -193,7 +193,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  graph: Name,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra entity.name.type.hydra
@@ -205,13 +205,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  patterns: list Pattern}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
 #                ^ source.hydra
 #                 ^^^^^^^ source.hydra entity.name.type.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >
 >## A node in a query expression; it may be a term, a variable, or a wildcard
 #^^ source.hydra comment.block.documentation.hydra
@@ -224,7 +224,7 @@
 #          ^ source.hydra keyword.operator.equals.hydra
 #           ^ source.hydra
 #            ^^^^^ source.hydra support.type.hydra
-#                 ^^ source.hydra
+#                 ^ source.hydra
 >
 >  ## A graph term; an expression which is valid in the graph being matched
 #^^ source.hydra
@@ -232,7 +232,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  term: Term,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
@@ -244,7 +244,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  variable: Variable,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^ source.hydra entity.name.type.hydra
@@ -256,11 +256,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  wildcard: unit}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
-#                ^^ source.hydra
+#                ^ source.hydra
 >
 >## A query path
 #^^ source.hydra comment.block.documentation.hydra
@@ -273,7 +273,7 @@
 #          ^ source.hydra keyword.operator.equals.hydra
 #           ^ source.hydra
 #            ^^^^^ source.hydra support.type.hydra
-#                 ^^ source.hydra
+#                 ^ source.hydra
 >
 >  ## A path given by a single step
 #^^ source.hydra
@@ -281,7 +281,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  step: Step,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
@@ -293,7 +293,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  regex: RegexSequence,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -305,11 +305,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  inverse: Path}
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^ source.hydra entity.name.type.hydra
-#               ^^ source.hydra
+#               ^ source.hydra
 >
 >## A declared equivalence between two abstract paths in a graph
 #^^ source.hydra comment.block.documentation.hydra
@@ -322,7 +322,7 @@
 #                  ^ source.hydra keyword.operator.equals.hydra
 #                   ^ source.hydra
 #                    ^^^^^^ source.hydra support.type.hydra
-#                          ^^ source.hydra
+#                          ^ source.hydra
 >
 >  ## The left-hand side of the equation
 #^^ source.hydra
@@ -330,7 +330,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  left: Path,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
@@ -342,11 +342,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  right: Path}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra entity.name.type.hydra
-#             ^^ source.hydra
+#             ^ source.hydra
 >
 >## A query pattern
 #^^ source.hydra comment.block.documentation.hydra
@@ -359,7 +359,7 @@
 #             ^ source.hydra keyword.operator.equals.hydra
 #              ^ source.hydra
 #               ^^^^^ source.hydra support.type.hydra
-#                    ^^ source.hydra
+#                    ^ source.hydra
 >
 >  ## A subject/predicate/object pattern
 #^^ source.hydra
@@ -367,7 +367,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  triple: TriplePattern,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -379,7 +379,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  negation: Pattern,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^ source.hydra entity.name.type.hydra
@@ -391,7 +391,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  conjunction: list Pattern,
 #^^ source.hydra
-#  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra support.type.hydra
@@ -405,7 +405,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  disjunction: list Pattern,
 #^^ source.hydra
-#  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra support.type.hydra
@@ -419,11 +419,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  graph: GraphPattern}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                     ^^ source.hydra
+#                     ^ source.hydra
 >
 >## A pattern which, if it matches in a given graph, implies that another pattern must also match. Query variables are shared between the two patterns.
 #^^ source.hydra comment.block.documentation.hydra
@@ -436,7 +436,7 @@
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
 #                          ^^^^^^ source.hydra support.type.hydra
-#                                ^^ source.hydra
+#                                ^ source.hydra
 >
 >  ## The pattern which, if it matches, triggers the constraint
 #^^ source.hydra
@@ -444,7 +444,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  antecedent: Pattern,
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^^^^ source.hydra entity.name.type.hydra
@@ -456,11 +456,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  consequent: Pattern}
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^^^^ source.hydra entity.name.type.hydra
-#                     ^^ source.hydra
+#                     ^ source.hydra
 >
 >## A SELECT-style graph pattern matching query
 #^^ source.hydra comment.block.documentation.hydra
@@ -473,7 +473,7 @@
 #           ^ source.hydra keyword.operator.equals.hydra
 #            ^ source.hydra
 #             ^^^^^^ source.hydra support.type.hydra
-#                   ^^ source.hydra
+#                   ^ source.hydra
 >
 >  ## The variables selected by the query
 #^^ source.hydra
@@ -481,7 +481,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  variables: list Variable,
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^ source.hydra support.type.hydra
@@ -495,13 +495,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  patterns: list Pattern}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
 #                ^ source.hydra
 #                 ^^^^^^^ source.hydra entity.name.type.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >
 >## A range from min to max, inclusive
 #^^ source.hydra comment.block.documentation.hydra
@@ -514,7 +514,7 @@
 #           ^ source.hydra keyword.operator.equals.hydra
 #            ^ source.hydra
 #             ^^^^^^ source.hydra support.type.hydra
-#                   ^^ source.hydra
+#                   ^ source.hydra
 >
 >  ## The minimum value (inclusive)
 #^^ source.hydra
@@ -522,7 +522,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  min: int32,
 #^^ source.hydra
-#  ^^^ source.hydra variable.other.member.hydra
+#  ^^^ source.hydra entity.other.attribute-name.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^^ source.hydra support.type.hydra
@@ -534,11 +534,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  max: int32}
 #^^ source.hydra
-#  ^^^ source.hydra variable.other.member.hydra
+#  ^^^ source.hydra entity.other.attribute-name.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^^ source.hydra support.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A regular expression quantifier
 #^^ source.hydra comment.block.documentation.hydra
@@ -551,7 +551,7 @@
 #                     ^ source.hydra keyword.operator.equals.hydra
 #                      ^ source.hydra
 #                       ^^^^^ source.hydra support.type.hydra
-#                            ^^ source.hydra
+#                            ^ source.hydra
 >
 >  ## No quantifier; matches a single occurrence
 #^^ source.hydra
@@ -559,7 +559,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  one: unit,
 #^^ source.hydra
-#  ^^^ source.hydra variable.other.member.hydra
+#  ^^^ source.hydra entity.other.attribute-name.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^ source.hydra support.type.hydra
@@ -571,7 +571,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  zeroOrOne: unit,
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^ source.hydra support.type.hydra
@@ -583,7 +583,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  zeroOrMore: unit,
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra support.type.hydra
@@ -595,7 +595,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  oneOrMore: unit,
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^ source.hydra support.type.hydra
@@ -607,7 +607,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  exactly: int32,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^ source.hydra support.type.hydra
@@ -619,7 +619,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  atLeast: int32,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^ source.hydra support.type.hydra
@@ -631,11 +631,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  range: Range}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^ source.hydra entity.name.type.hydra
-#              ^^ source.hydra
+#              ^ source.hydra
 >
 >## A path with a regex quantifier
 #^^ source.hydra comment.block.documentation.hydra
@@ -648,7 +648,7 @@
 #                   ^ source.hydra keyword.operator.equals.hydra
 #                    ^ source.hydra
 #                     ^^^^^^ source.hydra support.type.hydra
-#                           ^^ source.hydra
+#                           ^ source.hydra
 >
 >  ## The path to which the quantifier applies
 #^^ source.hydra
@@ -656,7 +656,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  path: Path,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
@@ -668,11 +668,11 @@
 #    ^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  quantifier: RegexQuantifier}
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                             ^^ source.hydra
+#                             ^ source.hydra
 >
 >## An atomic function as part of a query. When applied to a graph, steps are typed by function types.
 #^^ source.hydra comment.block.documentation.hydra
@@ -685,7 +685,7 @@
 #          ^ source.hydra keyword.operator.equals.hydra
 #           ^ source.hydra
 #            ^^^^^ source.hydra support.type.hydra
-#                 ^^ source.hydra
+#                 ^ source.hydra
 >
 >  ## An out-to-in traversal of an abstract edge
 #^^ source.hydra
@@ -693,7 +693,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  edge: Edge,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
@@ -705,7 +705,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  project: Projection,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -717,11 +717,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  compare: ComparisonConstraint}
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                               ^^ source.hydra
+#                               ^ source.hydra
 >
 >## A subject/predicate/object pattern
 #^^ source.hydra comment.block.documentation.hydra
@@ -734,7 +734,7 @@
 #                   ^ source.hydra keyword.operator.equals.hydra
 #                    ^ source.hydra
 #                     ^^^^^^ source.hydra support.type.hydra
-#                           ^^ source.hydra
+#                           ^ source.hydra
 >
 >  ## The subject of the pattern
 #^^ source.hydra
@@ -742,7 +742,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  subject: Node,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^ source.hydra entity.name.type.hydra
@@ -754,7 +754,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  predicate: Path,
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^ source.hydra entity.name.type.hydra
@@ -766,11 +766,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  object: Node}
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^ source.hydra entity.name.type.hydra
-#              ^^ source.hydra
+#              ^ source.hydra
 >
 >## A query variable
 #^^ source.hydra comment.block.documentation.hydra

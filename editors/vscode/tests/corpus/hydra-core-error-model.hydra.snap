@@ -37,7 +37,7 @@
 #                            ^ source.hydra keyword.operator.equals.hydra
 #                             ^ source.hydra
 #                              ^^^^^^ source.hydra support.type.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
 >
 >  ## The path to the constant condition within the term
 #^^ source.hydra
@@ -45,7 +45,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -57,11 +57,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  value: boolean}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^^ source.hydra support.type.hydra
-#                ^^ source.hydra
+#                ^ source.hydra
 >
 >## A duplicate binding name in a let expression
 #^^ source.hydra comment.block.documentation.hydra
@@ -74,7 +74,7 @@
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^^^^^^ source.hydra support.type.hydra
-#                                   ^^ source.hydra
+#                                   ^ source.hydra
 >
 >  ## The path to the duplicate binding within the term
 #^^ source.hydra
@@ -82,7 +82,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -94,11 +94,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A duplicate field name in a record or union type
 #^^ source.hydra comment.block.documentation.hydra
@@ -111,7 +111,7 @@
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^^^^^^ source.hydra support.type.hydra
-#                                 ^^ source.hydra
+#                                 ^ source.hydra
 >
 >  ## The path to the duplicate field within the term
 #^^ source.hydra
@@ -119,7 +119,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -131,11 +131,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A record type with duplicate field names
 #^^ source.hydra comment.block.documentation.hydra
@@ -148,7 +148,7 @@
 #                                        ^ source.hydra keyword.operator.equals.hydra
 #                                         ^ source.hydra
 #                                          ^^^^^^ source.hydra support.type.hydra
-#                                                ^^ source.hydra
+#                                                ^ source.hydra
 >
 >  ## The path to the record type with duplicate fields
 #^^ source.hydra
@@ -156,7 +156,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -168,11 +168,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A union type with duplicate field names
 #^^ source.hydra comment.block.documentation.hydra
@@ -185,7 +185,7 @@
 #                                       ^ source.hydra keyword.operator.equals.hydra
 #                                        ^ source.hydra
 #                                         ^^^^^^ source.hydra support.type.hydra
-#                                               ^^ source.hydra
+#                                               ^ source.hydra
 >
 >  ## The path to the union type with duplicate fields
 #^^ source.hydra
@@ -193,7 +193,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -205,11 +205,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A case statement with no cases and no default (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -222,7 +222,7 @@
 #                             ^ source.hydra keyword.operator.equals.hydra
 #                              ^ source.hydra
 #                               ^^^^^^ source.hydra support.type.hydra
-#                                     ^^ source.hydra
+#                                     ^ source.hydra
 >
 >  ## The path to the empty case statement within the term
 #^^ source.hydra
@@ -230,7 +230,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -242,11 +242,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeName: Name}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra entity.name.type.hydra
-#                ^^ source.hydra
+#                ^ source.hydra
 >
 >## A let expression with an empty list of bindings (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -259,7 +259,7 @@
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^^^^^^ source.hydra support.type.hydra
-#                                   ^^ source.hydra
+#                                   ^ source.hydra
 >
 >  ## The path to the empty let expression within the term
 #^^ source.hydra
@@ -267,11 +267,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## A record type with no fields; TypeUnit is preferred for the unit-like case (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -284,7 +284,7 @@
 #                          ^ source.hydra keyword.operator.equals.hydra
 #                           ^ source.hydra
 #                            ^^^^^^ source.hydra support.type.hydra
-#                                  ^^ source.hydra
+#                                  ^ source.hydra
 >
 >  ## The path to the empty record type
 #^^ source.hydra
@@ -292,11 +292,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## A term annotation with an empty annotation map (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -309,7 +309,7 @@
 #                              ^ source.hydra keyword.operator.equals.hydra
 #                               ^ source.hydra
 #                                ^^^^^^ source.hydra support.type.hydra
-#                                      ^^ source.hydra
+#                                      ^ source.hydra
 >
 >  ## The path to the empty annotation within the term
 #^^ source.hydra
@@ -317,11 +317,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## A type annotation with an empty annotation map (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -334,7 +334,7 @@
 #                              ^ source.hydra keyword.operator.equals.hydra
 #                               ^ source.hydra
 #                                ^^^^^^ source.hydra support.type.hydra
-#                                      ^^ source.hydra
+#                                      ^ source.hydra
 >
 >  ## The path to the empty annotation
 #^^ source.hydra
@@ -342,11 +342,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## A record, injection, projection, or case statement with an empty type name (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -359,7 +359,7 @@
 #                              ^ source.hydra keyword.operator.equals.hydra
 #                               ^ source.hydra
 #                                ^^^^^^ source.hydra support.type.hydra
-#                                      ^^ source.hydra
+#                                      ^ source.hydra
 >
 >  ## The path to the term with the empty type name
 #^^ source.hydra
@@ -367,11 +367,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## A union type with no alternatives; TypeVoid is preferred (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -384,7 +384,7 @@
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^^^^^^ source.hydra support.type.hydra
-#                                 ^^ source.hydra
+#                                 ^ source.hydra
 >
 >  ## The path to the empty union type
 #^^ source.hydra
@@ -392,11 +392,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## A record term supplying a field that its record type does not declare
 #^^ source.hydra comment.block.documentation.hydra
@@ -409,7 +409,7 @@
 #                            ^ source.hydra keyword.operator.equals.hydra
 #                             ^ source.hydra
 #                              ^^^^^^ source.hydra support.type.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
 >
 >  ## The path to the record term within the term
 #^^ source.hydra
@@ -417,7 +417,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -429,7 +429,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeName: Name,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra entity.name.type.hydra
@@ -441,13 +441,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  fieldNames: list Name}
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra support.type.hydra
 #                  ^ source.hydra
 #                   ^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## A forall type parameter name that violates type variable naming conventions (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -460,7 +460,7 @@
 #                                     ^ source.hydra keyword.operator.equals.hydra
 #                                      ^ source.hydra
 #                                       ^^^^^^ source.hydra support.type.hydra
-#                                             ^^ source.hydra
+#                                             ^ source.hydra
 >
 >  ## The path to the forall type
 #^^ source.hydra
@@ -468,7 +468,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -480,11 +480,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A lambda parameter name that violates naming conventions (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -497,7 +497,7 @@
 #                                     ^ source.hydra keyword.operator.equals.hydra
 #                                      ^ source.hydra
 #                                       ^^^^^^ source.hydra support.type.hydra
-#                                             ^^ source.hydra
+#                                             ^ source.hydra
 >
 >  ## The path to the lambda within the term
 #^^ source.hydra
@@ -505,7 +505,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -517,11 +517,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A let binding name that violates naming conventions (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -534,7 +534,7 @@
 #                                ^ source.hydra keyword.operator.equals.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra support.type.hydra
-#                                        ^^ source.hydra
+#                                        ^ source.hydra
 >
 >  ## The path to the binding within the term
 #^^ source.hydra
@@ -542,7 +542,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -554,11 +554,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## An error indicating that a literal value is invalid
 #^^ source.hydra comment.block.documentation.hydra
@@ -571,7 +571,7 @@
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^^^^^ source.hydra support.type.hydra
-#                                ^^ source.hydra
+#                                ^ source.hydra
 >
 >  ## The literal's type does not match the expected literal type
 #^^ source.hydra
@@ -579,11 +579,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeMismatch: LiteralTypeMismatchError}
 #^^ source.hydra
-#  ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #              ^ source.hydra punctuation.separator.type.hydra
 #               ^ source.hydra
 #                ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                        ^^ source.hydra
+#                                        ^ source.hydra
 >
 >## An error indicating that a term is invalid
 #^^ source.hydra comment.block.documentation.hydra
@@ -596,7 +596,7 @@
 #                      ^ source.hydra keyword.operator.equals.hydra
 #                       ^ source.hydra
 #                        ^^^^^ source.hydra support.type.hydra
-#                             ^^ source.hydra
+#                             ^ source.hydra
 >
 >  ## An ifElse with a literal boolean condition (optional)
 #^^ source.hydra
@@ -604,7 +604,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  constantCondition: ConstantConditionError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                   ^ source.hydra punctuation.separator.type.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -616,7 +616,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  duplicateBinding: DuplicateBindingError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                  ^ source.hydra punctuation.separator.type.hydra
 #                   ^ source.hydra
 #                    ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -628,7 +628,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  duplicateField: DuplicateFieldError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra punctuation.separator.type.hydra
 #                 ^ source.hydra
 #                  ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -640,7 +640,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  emptyCaseStatement: EmptyCaseStatementError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                    ^ source.hydra punctuation.separator.type.hydra
 #                     ^ source.hydra
 #                      ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -652,7 +652,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  emptyLetBindings: EmptyLetBindingsError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                  ^ source.hydra punctuation.separator.type.hydra
 #                   ^ source.hydra
 #                    ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -664,7 +664,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  emptyTermAnnotation: EmptyTermAnnotationError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                     ^ source.hydra punctuation.separator.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -676,7 +676,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  emptyTypeNameInTerm: EmptyTypeNameInTermError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                     ^ source.hydra punctuation.separator.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -688,7 +688,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  extraRecordFields: ExtraRecordFieldsError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                   ^ source.hydra punctuation.separator.type.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -700,7 +700,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  invalidLambdaParameterName: InvalidLambdaParameterNameError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                            ^ source.hydra punctuation.separator.type.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -712,7 +712,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  invalidLetBindingName: InvalidLetBindingNameError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra punctuation.separator.type.hydra
 #                        ^ source.hydra
 #                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -724,7 +724,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  invalidTypeLambdaParameterName: InvalidTypeLambdaParameterNameError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                ^ source.hydra punctuation.separator.type.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -736,7 +736,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  missingCaseBranches: MissingCaseBranchesError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                     ^ source.hydra punctuation.separator.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -748,7 +748,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  missingRecordFields: MissingRecordFieldsError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                     ^ source.hydra punctuation.separator.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -760,7 +760,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  nestedTermAnnotation: NestedTermAnnotationError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra punctuation.separator.type.hydra
 #                       ^ source.hydra
 #                        ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -772,7 +772,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  nominalTypeKindMismatch: NominalTypeKindMismatchError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                         ^ source.hydra punctuation.separator.type.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -784,7 +784,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  nonTotalRecursion: NonTotalRecursionError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                   ^ source.hydra punctuation.separator.type.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -796,7 +796,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  redundantWrapUnwrap: RedundantWrapUnwrapError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                     ^ source.hydra punctuation.separator.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -808,7 +808,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  selfApplication: SelfApplicationError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -820,7 +820,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  termVariableShadowing: TermVariableShadowingError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra punctuation.separator.type.hydra
 #                        ^ source.hydra
 #                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -832,7 +832,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeVariableShadowingInTypeLambda: TypeVariableShadowingInTypeLambdaError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                   ^ source.hydra punctuation.separator.type.hydra
 #                                    ^ source.hydra
 #                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -844,7 +844,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  undeclaredVariant: UndeclaredVariantError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                   ^ source.hydra punctuation.separator.type.hydra
 #                    ^ source.hydra
 #                     ^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -856,7 +856,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  undefinedTermVariable: UndefinedTermVariableError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra punctuation.separator.type.hydra
 #                        ^ source.hydra
 #                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -868,7 +868,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  undefinedTypeVariableInBindingType: UndefinedTypeVariableInBindingTypeError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                    ^ source.hydra punctuation.separator.type.hydra
 #                                     ^ source.hydra
 #                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -880,7 +880,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  undefinedTypeVariableInLambdaDomain: UndefinedTypeVariableInLambdaDomainError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                     ^ source.hydra punctuation.separator.type.hydra
 #                                      ^ source.hydra
 #                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -892,7 +892,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  undefinedTypeVariableInTypeApplication: UndefinedTypeVariableInTypeApplicationError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                        ^ source.hydra punctuation.separator.type.hydra
 #                                         ^ source.hydra
 #                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -904,7 +904,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  unknownCaseAlternative: UnknownCaseAlternativeError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                        ^ source.hydra punctuation.separator.type.hydra
 #                         ^ source.hydra
 #                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -916,7 +916,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  unknownPrimitiveName: UnknownPrimitiveNameError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra punctuation.separator.type.hydra
 #                       ^ source.hydra
 #                        ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -928,7 +928,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  unknownProjectedField: UnknownProjectedFieldError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra punctuation.separator.type.hydra
 #                        ^ source.hydra
 #                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -940,7 +940,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  unnecessaryIdentityApplication: UnnecessaryIdentityApplicationError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                                ^ source.hydra punctuation.separator.type.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -952,7 +952,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  unresolvedNominalType: UnresolvedNominalTypeError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra punctuation.separator.type.hydra
 #                        ^ source.hydra
 #                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -964,11 +964,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  untypedTermVariable: UntypedTermVariableError}
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                     ^ source.hydra punctuation.separator.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                               ^^ source.hydra
+#                                               ^ source.hydra
 >
 >## An error indicating that a type is invalid
 #^^ source.hydra comment.block.documentation.hydra
@@ -981,7 +981,7 @@
 #                      ^ source.hydra keyword.operator.equals.hydra
 #                       ^ source.hydra
 #                        ^^^^^ source.hydra support.type.hydra
-#                             ^^ source.hydra
+#                             ^ source.hydra
 >
 >  ## A record type with duplicate field names
 #^^ source.hydra
@@ -989,7 +989,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  duplicateRecordTypeFieldNames: DuplicateRecordTypeFieldNamesError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                               ^ source.hydra punctuation.separator.type.hydra
 #                                ^ source.hydra
 #                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1001,7 +1001,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  duplicateUnionTypeFieldNames: DuplicateUnionTypeFieldNamesError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                              ^ source.hydra punctuation.separator.type.hydra
 #                               ^ source.hydra
 #                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1013,7 +1013,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  emptyRecordType: EmptyRecordTypeError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1025,7 +1025,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  emptyTypeAnnotation: EmptyTypeAnnotationError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                     ^ source.hydra punctuation.separator.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1037,7 +1037,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  emptyUnionType: EmptyUnionTypeError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra punctuation.separator.type.hydra
 #                 ^ source.hydra
 #                  ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1049,7 +1049,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  invalidForallParameterName: InvalidForallParameterNameError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                            ^ source.hydra punctuation.separator.type.hydra
 #                             ^ source.hydra
 #                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1061,7 +1061,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  invalidTypeSchemeVariableName: InvalidTypeSchemeVariableNameError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                               ^ source.hydra punctuation.separator.type.hydra
 #                                ^ source.hydra
 #                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1073,7 +1073,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  nestedTypeAnnotation: NestedTypeAnnotationError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra punctuation.separator.type.hydra
 #                       ^ source.hydra
 #                        ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1085,7 +1085,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  nonComparableMapKeyType: NonComparableMapKeyTypeError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                         ^ source.hydra punctuation.separator.type.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1097,7 +1097,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  nonComparableSetElementType: NonComparableSetElementTypeError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                             ^ source.hydra punctuation.separator.type.hydra
 #                              ^ source.hydra
 #                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1109,7 +1109,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  singleVariantUnion: SingleVariantUnionError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                    ^ source.hydra punctuation.separator.type.hydra
 #                     ^ source.hydra
 #                      ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1121,7 +1121,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeVariableShadowingInForall: TypeVariableShadowingInForallError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                               ^ source.hydra punctuation.separator.type.hydra
 #                                ^ source.hydra
 #                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1133,7 +1133,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  undefinedTypeVariable: UndefinedTypeVariableError,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra punctuation.separator.type.hydra
 #                        ^ source.hydra
 #                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1145,11 +1145,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  voidInNonBottomPosition: VoidInNonBottomPositionError}
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                         ^ source.hydra punctuation.separator.type.hydra
 #                          ^ source.hydra
 #                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                                       ^^ source.hydra
+#                                                       ^ source.hydra
 >
 >## A type lambda parameter name that violates naming conventions (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -1162,7 +1162,7 @@
 #                                         ^ source.hydra keyword.operator.equals.hydra
 #                                          ^ source.hydra
 #                                           ^^^^^^ source.hydra support.type.hydra
-#                                                 ^^ source.hydra
+#                                                 ^ source.hydra
 >
 >  ## The path to the type lambda within the term
 #^^ source.hydra
@@ -1170,7 +1170,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1182,11 +1182,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A type scheme variable name that violates type variable naming conventions (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -1199,7 +1199,7 @@
 #                                        ^ source.hydra keyword.operator.equals.hydra
 #                                         ^ source.hydra
 #                                          ^^^^^^ source.hydra support.type.hydra
-#                                                ^^ source.hydra
+#                                                ^ source.hydra
 >
 >  ## The path to the type scheme
 #^^ source.hydra
@@ -1207,7 +1207,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1219,11 +1219,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A mismatch between an expected literal type and the type of an actual literal value
 #^^ source.hydra comment.block.documentation.hydra
@@ -1236,7 +1236,7 @@
 #                              ^ source.hydra keyword.operator.equals.hydra
 #                               ^ source.hydra
 #                                ^^^^^^ source.hydra support.type.hydra
-#                                      ^^ source.hydra
+#                                      ^ source.hydra
 >
 >  ## The expected literal type
 #^^ source.hydra
@@ -1244,7 +1244,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  expectedType: LiteralType,
 #^^ source.hydra
-#  ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #              ^ source.hydra punctuation.separator.type.hydra
 #               ^ source.hydra
 #                ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1256,11 +1256,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  actualType: LiteralType}
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                         ^^ source.hydra
+#                         ^ source.hydra
 >
 >## A case statement without a default branch that fails to cover every variant of the union it matches
 #^^ source.hydra comment.block.documentation.hydra
@@ -1273,7 +1273,7 @@
 #                              ^ source.hydra keyword.operator.equals.hydra
 #                               ^ source.hydra
 #                                ^^^^^^ source.hydra support.type.hydra
-#                                      ^^ source.hydra
+#                                      ^ source.hydra
 >
 >  ## The path to the case statement within the term
 #^^ source.hydra
@@ -1281,7 +1281,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1293,7 +1293,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeName: Name,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra entity.name.type.hydra
@@ -1305,13 +1305,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  variantNames: list Name}
 #^^ source.hydra
-#  ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #              ^ source.hydra punctuation.separator.type.hydra
 #               ^ source.hydra
 #                ^^^^ source.hydra support.type.hydra
 #                    ^ source.hydra
 #                     ^^^^ source.hydra entity.name.type.hydra
-#                         ^^ source.hydra
+#                         ^ source.hydra
 >
 >## A record term omitting a field declared by its record type
 #^^ source.hydra comment.block.documentation.hydra
@@ -1324,7 +1324,7 @@
 #                              ^ source.hydra keyword.operator.equals.hydra
 #                               ^ source.hydra
 #                                ^^^^^^ source.hydra support.type.hydra
-#                                      ^^ source.hydra
+#                                      ^ source.hydra
 >
 >  ## The path to the record term within the term
 #^^ source.hydra
@@ -1332,7 +1332,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1344,7 +1344,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeName: Name,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra entity.name.type.hydra
@@ -1356,13 +1356,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  fieldNames: list Name}
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra support.type.hydra
 #                  ^ source.hydra
 #                   ^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## A term annotation directly wrapping another term annotation; annotations should be merged (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -1375,7 +1375,7 @@
 #                               ^ source.hydra keyword.operator.equals.hydra
 #                                ^ source.hydra
 #                                 ^^^^^^ source.hydra support.type.hydra
-#                                       ^^ source.hydra
+#                                       ^ source.hydra
 >
 >  ## The path to the outer annotation within the term
 #^^ source.hydra
@@ -1383,11 +1383,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## A type annotation directly wrapping another type annotation; annotations should be merged (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -1400,7 +1400,7 @@
 #                               ^ source.hydra keyword.operator.equals.hydra
 #                                ^ source.hydra
 #                                 ^^^^^^ source.hydra support.type.hydra
-#                                       ^^ source.hydra
+#                                       ^ source.hydra
 >
 >  ## The path to the outer annotation
 #^^ source.hydra
@@ -1408,11 +1408,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## A nominal type reference in a term (inject, cases, record, project, wrap, or unwrap) resolving to a declared type of the wrong kind, e.g. a record term naming a union type
 #^^ source.hydra comment.block.documentation.hydra
@@ -1425,7 +1425,7 @@
 #                                  ^ source.hydra keyword.operator.equals.hydra
 #                                   ^ source.hydra
 #                                    ^^^^^^ source.hydra support.type.hydra
-#                                          ^^ source.hydra
+#                                          ^ source.hydra
 >
 >  ## The path to the term with the mismatched nominal type reference
 #^^ source.hydra
@@ -1433,7 +1433,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1445,7 +1445,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeName: Name,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra entity.name.type.hydra
@@ -1457,7 +1457,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  expectedVariant: TypeVariant,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1469,11 +1469,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  actualVariant: TypeVariant}
 #^^ source.hydra
-#  ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                            ^^ source.hydra
+#                            ^ source.hydra
 >
 >## A map type whose key type is not comparable: it is, or contains (possibly through a nominal type), a function or effect type
 #^^ source.hydra comment.block.documentation.hydra
@@ -1486,7 +1486,7 @@
 #                                  ^ source.hydra keyword.operator.equals.hydra
 #                                   ^ source.hydra
 #                                    ^^^^^^ source.hydra support.type.hydra
-#                                          ^^ source.hydra
+#                                          ^ source.hydra
 >
 >  ## The path to the map type
 #^^ source.hydra
@@ -1494,7 +1494,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1506,11 +1506,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  keyType: Type}
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^ source.hydra entity.name.type.hydra
-#               ^^ source.hydra
+#               ^ source.hydra
 >
 >## A set type whose element type is not comparable: it is, or contains (possibly through a nominal type), a function or effect type
 #^^ source.hydra comment.block.documentation.hydra
@@ -1523,7 +1523,7 @@
 #                                      ^ source.hydra keyword.operator.equals.hydra
 #                                       ^ source.hydra
 #                                        ^^^^^^ source.hydra support.type.hydra
-#                                              ^^ source.hydra
+#                                              ^ source.hydra
 >
 >  ## The path to the set type
 #^^ source.hydra
@@ -1531,7 +1531,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1543,11 +1543,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  elementType: Type}
 #^^ source.hydra
-#  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra entity.name.type.hydra
-#                   ^^ source.hydra
+#                   ^ source.hydra
 >
 >## A recursive group of term definitions (a strongly connected component of the reference graph, including let-bound recursion) in which some member has no argument position at which every recursive call is either on a strict subterm or on a guarded fuel decrement
 #^^ source.hydra comment.block.documentation.hydra
@@ -1560,7 +1560,7 @@
 #                            ^ source.hydra keyword.operator.equals.hydra
 #                             ^ source.hydra
 #                              ^^^^^^ source.hydra support.type.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
 >
 >  ## The name of the enclosing term definition
 #^^ source.hydra
@@ -1568,7 +1568,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  definition: Name,
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra entity.name.type.hydra
@@ -1580,7 +1580,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  member: Name,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^ source.hydra entity.name.type.hydra
@@ -1592,13 +1592,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  group: list Name}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra entity.name.type.hydra
-#                  ^^ source.hydra
+#                  ^ source.hydra
 >
 >## An unwrap elimination applied to a wrap term of the same type, forming a no-op round-trip (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -1611,7 +1611,7 @@
 #                              ^ source.hydra keyword.operator.equals.hydra
 #                               ^ source.hydra
 #                                ^^^^^^ source.hydra support.type.hydra
-#                                      ^^ source.hydra
+#                                      ^ source.hydra
 >
 >  ## The path to the redundant wrap/unwrap within the term
 #^^ source.hydra
@@ -1619,7 +1619,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1631,11 +1631,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeName: Name}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra entity.name.type.hydra
-#                ^^ source.hydra
+#                ^ source.hydra
 >
 >## A variable applied to itself, which is almost always a mistake in Hydra's type system (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -1648,7 +1648,7 @@
 #                          ^ source.hydra keyword.operator.equals.hydra
 #                           ^ source.hydra
 #                            ^^^^^^ source.hydra support.type.hydra
-#                                  ^^ source.hydra
+#                                  ^ source.hydra
 >
 >  ## The path to the self-application within the term
 #^^ source.hydra
@@ -1656,7 +1656,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1668,11 +1668,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A union type with exactly one field; could be a wrapped type or record instead (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -1685,7 +1685,7 @@
 #                             ^ source.hydra keyword.operator.equals.hydra
 #                              ^ source.hydra
 #                               ^^^^^^ source.hydra support.type.hydra
-#                                     ^^ source.hydra
+#                                     ^ source.hydra
 >
 >  ## The path to the single-variant union type
 #^^ source.hydra
@@ -1693,7 +1693,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1705,11 +1705,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  fieldName: Name}
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^ source.hydra entity.name.type.hydra
-#                 ^^ source.hydra
+#                 ^ source.hydra
 >
 >## A lambda parameter or let binding name that shadows a variable already in scope (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -1722,7 +1722,7 @@
 #                                ^ source.hydra keyword.operator.equals.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra support.type.hydra
-#                                        ^^ source.hydra
+#                                        ^ source.hydra
 >
 >  ## The path to the shadowing binding within the term
 #^^ source.hydra
@@ -1730,7 +1730,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1742,11 +1742,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A forall type parameter that shadows a type variable already in scope (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -1759,7 +1759,7 @@
 #                                        ^ source.hydra keyword.operator.equals.hydra
 #                                         ^ source.hydra
 #                                          ^^^^^^ source.hydra support.type.hydra
-#                                                ^^ source.hydra
+#                                                ^ source.hydra
 >
 >  ## The path to the shadowing forall type
 #^^ source.hydra
@@ -1767,7 +1767,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1779,11 +1779,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A type lambda parameter that shadows a type variable already in scope (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -1796,7 +1796,7 @@
 #                                            ^ source.hydra keyword.operator.equals.hydra
 #                                             ^ source.hydra
 #                                              ^^^^^^ source.hydra support.type.hydra
-#                                                    ^^ source.hydra
+#                                                    ^ source.hydra
 >
 >  ## The path to the type lambda within the term
 #^^ source.hydra
@@ -1804,7 +1804,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1816,11 +1816,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## An injection naming a variant that is not declared by its union type
 #^^ source.hydra comment.block.documentation.hydra
@@ -1833,7 +1833,7 @@
 #                            ^ source.hydra keyword.operator.equals.hydra
 #                             ^ source.hydra
 #                              ^^^^^^ source.hydra support.type.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
 >
 >  ## The path to the injection within the term
 #^^ source.hydra
@@ -1841,7 +1841,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1853,7 +1853,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeName: Name,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra entity.name.type.hydra
@@ -1865,11 +1865,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  variantName: Name}
 #^^ source.hydra
-#  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra entity.name.type.hydra
-#                   ^^ source.hydra
+#                   ^ source.hydra
 >
 >## A reference to a field that does not exist in the given type
 #^^ source.hydra comment.block.documentation.hydra
@@ -1882,7 +1882,7 @@
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^^^^^^ source.hydra support.type.hydra
-#                                 ^^ source.hydra
+#                                 ^ source.hydra
 >
 >  ## The name of the undefined field
 #^^ source.hydra
@@ -1890,7 +1890,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  fieldName: Name,
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^ source.hydra entity.name.type.hydra
@@ -1902,11 +1902,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeName: Name}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra entity.name.type.hydra
-#                ^^ source.hydra
+#                ^ source.hydra
 >
 >## A variable reference to a term name that is not bound in scope
 #^^ source.hydra comment.block.documentation.hydra
@@ -1919,7 +1919,7 @@
 #                                ^ source.hydra keyword.operator.equals.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra support.type.hydra
-#                                        ^^ source.hydra
+#                                        ^ source.hydra
 >
 >  ## The path to the undefined variable within the term
 #^^ source.hydra
@@ -1927,7 +1927,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1939,11 +1939,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A type variable reference to a name that is not bound in scope
 #^^ source.hydra comment.block.documentation.hydra
@@ -1956,7 +1956,7 @@
 #                                ^ source.hydra keyword.operator.equals.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra support.type.hydra
-#                                        ^^ source.hydra
+#                                        ^ source.hydra
 >
 >  ## The path to the undefined type variable
 #^^ source.hydra
@@ -1964,7 +1964,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1976,11 +1976,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A type variable in a let binding's type scheme that is not bound by the scheme or enclosing scope
 #^^ source.hydra comment.block.documentation.hydra
@@ -1993,7 +1993,7 @@
 #                                             ^ source.hydra keyword.operator.equals.hydra
 #                                              ^ source.hydra
 #                                               ^^^^^^ source.hydra support.type.hydra
-#                                                     ^^ source.hydra
+#                                                     ^ source.hydra
 >
 >  ## The path to the binding within the term
 #^^ source.hydra
@@ -2001,7 +2001,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -2013,11 +2013,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A type variable in a lambda domain annotation that is not bound in scope
 #^^ source.hydra comment.block.documentation.hydra
@@ -2030,7 +2030,7 @@
 #                                              ^ source.hydra keyword.operator.equals.hydra
 #                                               ^ source.hydra
 #                                                ^^^^^^ source.hydra support.type.hydra
-#                                                      ^^ source.hydra
+#                                                      ^ source.hydra
 >
 >  ## The path to the lambda within the term
 #^^ source.hydra
@@ -2038,7 +2038,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -2050,11 +2050,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A type variable in a type application term that is not bound in scope
 #^^ source.hydra comment.block.documentation.hydra
@@ -2067,7 +2067,7 @@
 #                                                 ^ source.hydra keyword.operator.equals.hydra
 #                                                  ^ source.hydra
 #                                                   ^^^^^^ source.hydra support.type.hydra
-#                                                         ^^ source.hydra
+#                                                         ^ source.hydra
 >
 >  ## The path to the type application within the term
 #^^ source.hydra
@@ -2075,7 +2075,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -2087,11 +2087,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## An unexpected term variant was encountered
 #^^ source.hydra comment.block.documentation.hydra
@@ -2104,7 +2104,7 @@
 #                                ^ source.hydra keyword.operator.equals.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra support.type.hydra
-#                                        ^^ source.hydra
+#                                        ^ source.hydra
 >
 >  ## The expected term variant
 #^^ source.hydra
@@ -2112,7 +2112,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  expectedVariant: TermVariant,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -2124,11 +2124,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  actualTerm: Term}
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra entity.name.type.hydra
-#                  ^^ source.hydra
+#                  ^ source.hydra
 >
 >## An unexpected type variant was encountered
 #^^ source.hydra comment.block.documentation.hydra
@@ -2141,7 +2141,7 @@
 #                                ^ source.hydra keyword.operator.equals.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra support.type.hydra
-#                                        ^^ source.hydra
+#                                        ^ source.hydra
 >
 >  ## The expected type variant
 #^^ source.hydra
@@ -2149,7 +2149,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  expectedVariant: TypeVariant,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -2161,11 +2161,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  actualType: Type}
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra entity.name.type.hydra
-#                  ^^ source.hydra
+#                  ^ source.hydra
 >
 >## A case statement alternative naming a field that does not exist in the union it matches
 #^^ source.hydra comment.block.documentation.hydra
@@ -2178,7 +2178,7 @@
 #                                 ^ source.hydra keyword.operator.equals.hydra
 #                                  ^ source.hydra
 #                                   ^^^^^^ source.hydra support.type.hydra
-#                                         ^^ source.hydra
+#                                         ^ source.hydra
 >
 >  ## The path to the case statement within the term
 #^^ source.hydra
@@ -2186,7 +2186,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -2198,7 +2198,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeName: Name,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra entity.name.type.hydra
@@ -2210,11 +2210,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A primitive function reference to a name not in the known primitive registry
 #^^ source.hydra comment.block.documentation.hydra
@@ -2227,7 +2227,7 @@
 #                               ^ source.hydra keyword.operator.equals.hydra
 #                                ^ source.hydra
 #                                 ^^^^^^ source.hydra support.type.hydra
-#                                       ^^ source.hydra
+#                                       ^ source.hydra
 >
 >  ## The path to the primitive reference within the term
 #^^ source.hydra
@@ -2235,7 +2235,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -2247,11 +2247,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A projection naming a field that is not declared by its record type
 #^^ source.hydra comment.block.documentation.hydra
@@ -2264,7 +2264,7 @@
 #                                ^ source.hydra keyword.operator.equals.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra support.type.hydra
-#                                        ^^ source.hydra
+#                                        ^ source.hydra
 >
 >  ## The path to the projection within the term
 #^^ source.hydra
@@ -2272,7 +2272,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -2284,7 +2284,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeName: Name,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra entity.name.type.hydra
@@ -2296,11 +2296,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  fieldName: Name}
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^ source.hydra entity.name.type.hydra
-#                 ^^ source.hydra
+#                 ^ source.hydra
 >
 >## An application of an identity lambda to an argument, which simplifies to the argument (optional)
 #^^ source.hydra comment.block.documentation.hydra
@@ -2313,7 +2313,7 @@
 #                                         ^ source.hydra keyword.operator.equals.hydra
 #                                          ^ source.hydra
 #                                           ^^^^^^ source.hydra support.type.hydra
-#                                                 ^^ source.hydra
+#                                                 ^ source.hydra
 >
 >  ## The path to the identity application within the term
 #^^ source.hydra
@@ -2321,11 +2321,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## A nominal type reference in a term (inject, cases, record, project, wrap, or unwrap) that does not resolve to any declared type in scope
 #^^ source.hydra comment.block.documentation.hydra
@@ -2338,7 +2338,7 @@
 #                                ^ source.hydra keyword.operator.equals.hydra
 #                                 ^ source.hydra
 #                                  ^^^^^^ source.hydra support.type.hydra
-#                                        ^^ source.hydra
+#                                        ^ source.hydra
 >
 >  ## The path to the term with the unresolved nominal type reference
 #^^ source.hydra
@@ -2346,7 +2346,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -2358,11 +2358,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeName: Name}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra entity.name.type.hydra
-#                ^^ source.hydra
+#                ^ source.hydra
 >
 >## A term variable whose type is not known in the current scope
 #^^ source.hydra comment.block.documentation.hydra
@@ -2375,7 +2375,7 @@
 #                              ^ source.hydra keyword.operator.equals.hydra
 #                               ^ source.hydra
 #                                ^^^^^^ source.hydra support.type.hydra
-#                                      ^^ source.hydra
+#                                      ^ source.hydra
 >
 >  ## The path to the untyped variable within the term
 #^^ source.hydra
@@ -2383,7 +2383,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -2395,11 +2395,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## TypeVoid as a record field, a pair component, a list, set or optional element, or a map key or value (optional). Void is allowed as an either side, a union variant, a function domain or codomain, and an effect result
 #^^ source.hydra comment.block.documentation.hydra
@@ -2412,7 +2412,7 @@
 #                                  ^ source.hydra keyword.operator.equals.hydra
 #                                   ^ source.hydra
 #                                    ^^^^^^ source.hydra support.type.hydra
-#                                          ^^ source.hydra
+#                                          ^ source.hydra
 >
 >  ## The path to the void type in a non-bottom position
 #^^ source.hydra
@@ -2420,8 +2420,8 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  location: SubtermPath}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra

@@ -24,7 +24,7 @@
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
 #                  ^^^^^^ source.hydra support.type.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >
 >  ## An error message
 #^^ source.hydra
@@ -32,7 +32,7 @@
 #    ^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  message: string,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^ source.hydra support.type.hydra
@@ -44,11 +44,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  remainder: ParseInput}
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## The input state threaded through a parser: the unconsumed codepoints, together with the number of codepoints already consumed, and where the last token ended. The offset makes the absolute source position of any parse step available in constant time, without rescanning the input.
 #^^ source.hydra comment.block.documentation.hydra
@@ -61,7 +61,7 @@
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
 #                  ^^^^^^ source.hydra support.type.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >
 >  ## The number of codepoints consumed so far, i.e. the absolute offset of the first remaining codepoint
 #^^ source.hydra
@@ -69,7 +69,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  offset: int32,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^ source.hydra support.type.hydra
@@ -81,7 +81,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  tokenEnd: int32,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^ source.hydra support.type.hydra
@@ -93,13 +93,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  codepoints: list int32}
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra support.type.hydra
 #                  ^ source.hydra
 #                   ^^^^^ source.hydra support.type.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >
 >## The result of a parse operation
 #^^ source.hydra comment.block.documentation.hydra
@@ -113,7 +113,7 @@
 #                   ^ source.hydra keyword.operator.equals.hydra
 #                    ^ source.hydra
 #                     ^^^^^ source.hydra support.type.hydra
-#                          ^^ source.hydra
+#                          ^ source.hydra
 >
 >  ## A successful parse, with a value and the remaining unparsed input
 #^^ source.hydra
@@ -121,12 +121,12 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  success: ParseSuccess a,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^^^^^^^ source.hydra entity.name.type.hydra
 #                       ^ source.hydra
-#                        ^ source.hydra variable.other.hydra
+#                        ^ source.hydra variable.parameter.type.hydra
 #                         ^^ source.hydra
 >
 >  ## A failed parse, with an error message and the remaining input
@@ -135,11 +135,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  failure: ParseError}
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                     ^^ source.hydra
+#                     ^ source.hydra
 >
 >## A successful parse result
 #^^ source.hydra comment.block.documentation.hydra
@@ -153,7 +153,7 @@
 #                    ^ source.hydra keyword.operator.equals.hydra
 #                     ^ source.hydra
 #                      ^^^^^^ source.hydra support.type.hydra
-#                            ^^ source.hydra
+#                            ^ source.hydra
 >
 >  ## The parsed value
 #^^ source.hydra
@@ -161,10 +161,10 @@
 #    ^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  value: a,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
-#         ^ source.hydra variable.other.hydra
+#         ^ source.hydra variable.parameter.type.hydra
 #          ^^ source.hydra
 >
 >  ## The remaining unparsed input
@@ -173,11 +173,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  remainder: ParseInput}
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## A parser which consumes characters from a codepoint list and produces a value. The input is a list, rather than a string, so that consuming one character is a constant-time operation rather than a linear-time string copy.
 #^^ source.hydra comment.block.documentation.hydra
@@ -198,8 +198,8 @@
 #                                  ^ source.hydra
 #                                   ^^^^^^^^^^^ source.hydra entity.name.type.hydra
 #                                              ^ source.hydra
-#                                               ^ source.hydra variable.other.hydra
-#                                                ^^ source.hydra
+#                                               ^ source.hydra variable.parameter.type.hydra
+#                                                ^ source.hydra
 >
 >## A position in source text, as an editor reports it: zero-based line and zero-based column. The column counts UTF-16 code units, matching the Language Server Protocol's Position.
 #^^ source.hydra comment.block.documentation.hydra
@@ -212,7 +212,7 @@
 #                    ^ source.hydra keyword.operator.equals.hydra
 #                     ^ source.hydra
 #                      ^^^^^^ source.hydra support.type.hydra
-#                            ^^ source.hydra
+#                            ^ source.hydra
 >
 >  ## The zero-based line number. Lines are terminated by LF, CR, or CR LF
 #^^ source.hydra
@@ -220,7 +220,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  line: int32,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^ source.hydra support.type.hydra
@@ -232,11 +232,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  column: int32}
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^ source.hydra support.type.hydra
-#               ^^ source.hydra
+#               ^ source.hydra
 >
 >## A half-open range [start, end) of source text, measured in codepoints from the start of the input. Attached to parsed terms and types as a reserved, round-trip-exempt annotation (see hydra.core.positions).
 #^^ source.hydra comment.block.documentation.hydra
@@ -249,7 +249,7 @@
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
 #                  ^^^^^^ source.hydra support.type.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >
 >  ## The offset of the first codepoint of the span
 #^^ source.hydra
@@ -257,7 +257,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  start: int32,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^ source.hydra support.type.hydra
@@ -269,8 +269,8 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  end: int32}
 #^^ source.hydra
-#  ^^^ source.hydra variable.other.member.hydra
+#  ^^^ source.hydra entity.other.attribute-name.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^^ source.hydra support.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra

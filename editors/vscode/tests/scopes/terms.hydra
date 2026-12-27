@@ -33,7 +33,7 @@ term esc = `has space`
 
 term rec = Person{firstName = "Alice", age = 30:int32}
 #          ^^^^^^ entity.name.type.nominal.hydra
-#                 ^^^^^^^^^ variable.other.member.hydra
+#                 ^^^^^^^^^ entity.other.attribute-name.hydra
 #                           ^ keyword.operator.equals.hydra
 
 term proj = Person[firstName]

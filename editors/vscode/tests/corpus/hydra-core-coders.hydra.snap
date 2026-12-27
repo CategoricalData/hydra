@@ -50,7 +50,7 @@
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^^^^^^ source.hydra support.type.hydra
-#                                   ^^ source.hydra
+#                                   ^ source.hydra
 >
 >  ## Whether information may be lost in the course of this adaptation
 #^^ source.hydra
@@ -58,7 +58,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  isLossy: boolean,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^^ source.hydra support.type.hydra
@@ -70,10 +70,10 @@
 #    ^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  source: t1,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
-#          ^^ source.hydra variable.other.hydra
+#          ^^ source.hydra variable.parameter.type.hydra
 #            ^^ source.hydra
 >
 >  ## The target type
@@ -82,10 +82,10 @@
 #    ^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  target: t2,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
-#          ^^ source.hydra variable.other.hydra
+#          ^^ source.hydra variable.parameter.type.hydra
 #            ^^ source.hydra
 >
 >  ## The coder for transforming instances of the source type to instances of the target type
@@ -94,17 +94,17 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  coder: Coder v1 v2 e}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^ source.hydra entity.name.type.hydra
 #              ^ source.hydra
-#               ^^ source.hydra variable.other.hydra
+#               ^^ source.hydra variable.parameter.type.hydra
 #                 ^ source.hydra
-#                  ^^ source.hydra variable.other.hydra
+#                  ^^ source.hydra variable.parameter.type.hydra
 #                    ^ source.hydra
-#                     ^ source.hydra variable.other.hydra
-#                      ^^ source.hydra
+#                     ^ source.hydra variable.parameter.type.hydra
+#                      ^ source.hydra
 >
 >## An evaluation context together with a source language and a target language
 #^^ source.hydra comment.block.documentation.hydra
@@ -117,7 +117,7 @@
 #                    ^ source.hydra keyword.operator.equals.hydra
 #                     ^ source.hydra
 #                      ^^^^^^ source.hydra support.type.hydra
-#                            ^^ source.hydra
+#                            ^ source.hydra
 >
 >  ## The underlying graph of elements and primitives
 #^^ source.hydra
@@ -125,7 +125,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  graph: Graph,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^ source.hydra entity.name.type.hydra
@@ -137,7 +137,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  language: Language,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^ source.hydra entity.name.type.hydra
@@ -149,7 +149,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  adapters: map Name (Adapter Type Type Term Term Error)}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^ source.hydra support.type.hydra
@@ -167,7 +167,8 @@
 #                                             ^^^^ source.hydra entity.name.type.hydra
 #                                                 ^ source.hydra
 #                                                  ^^^^^ source.hydra entity.name.type.hydra
-#                                                       ^^^ source.hydra
+#                                                       ^ source.hydra
+#                                                        ^ source.hydra
 >
 >## A two-level encoder and decoder, operating both at a type level and an instance (data) level
 #^^ source.hydra comment.block.documentation.hydra
@@ -181,7 +182,7 @@
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^^^^^^ source.hydra support.type.hydra
-#                                   ^^ source.hydra
+#                                   ^ source.hydra
 >
 >  ## A function from source types to adapters
 #^^ source.hydra
@@ -189,24 +190,24 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  encode: t1 → Adapter t1 t2 v1 v2 e,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
-#          ^^ source.hydra variable.other.hydra
+#          ^^ source.hydra variable.parameter.type.hydra
 #            ^ source.hydra
 #             ^ source.hydra keyword.control.arrow.hydra
 #              ^ source.hydra
 #               ^^^^^^^ source.hydra entity.name.type.hydra
 #                      ^ source.hydra
-#                       ^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra variable.parameter.type.hydra
 #                         ^ source.hydra
-#                          ^^ source.hydra variable.other.hydra
+#                          ^^ source.hydra variable.parameter.type.hydra
 #                            ^ source.hydra
-#                             ^^ source.hydra variable.other.hydra
+#                             ^^ source.hydra variable.parameter.type.hydra
 #                               ^ source.hydra
-#                                ^^ source.hydra variable.other.hydra
+#                                ^^ source.hydra variable.parameter.type.hydra
 #                                  ^ source.hydra
-#                                   ^ source.hydra variable.other.hydra
+#                                   ^ source.hydra variable.parameter.type.hydra
 #                                    ^^ source.hydra
 >
 >  ## A function from target types to adapters
@@ -215,25 +216,25 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  decode: t2 → Adapter t2 t1 v2 v1 e}
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
-#          ^^ source.hydra variable.other.hydra
+#          ^^ source.hydra variable.parameter.type.hydra
 #            ^ source.hydra
 #             ^ source.hydra keyword.control.arrow.hydra
 #              ^ source.hydra
 #               ^^^^^^^ source.hydra entity.name.type.hydra
 #                      ^ source.hydra
-#                       ^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra variable.parameter.type.hydra
 #                         ^ source.hydra
-#                          ^^ source.hydra variable.other.hydra
+#                          ^^ source.hydra variable.parameter.type.hydra
 #                            ^ source.hydra
-#                             ^^ source.hydra variable.other.hydra
+#                             ^^ source.hydra variable.parameter.type.hydra
 #                               ^ source.hydra
-#                                ^^ source.hydra variable.other.hydra
+#                                ^^ source.hydra variable.parameter.type.hydra
 #                                  ^ source.hydra
-#                                   ^ source.hydra variable.other.hydra
-#                                    ^^ source.hydra
+#                                   ^ source.hydra variable.parameter.type.hydra
+#                                    ^ source.hydra
 >
 >## Per-target case conventions for name forms that vary across emission targets
 #^^ source.hydra comment.block.documentation.hydra
@@ -246,7 +247,7 @@
 #                     ^ source.hydra keyword.operator.equals.hydra
 #                      ^ source.hydra
 #                       ^^^^^^ source.hydra support.type.hydra
-#                             ^^ source.hydra
+#                             ^ source.hydra
 >
 >  ## Convention for compile-time constant names
 #^^ source.hydra
@@ -254,7 +255,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  constant: CaseConvention,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -266,7 +267,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  directory: CaseConvention,
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -278,7 +279,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  enumValue: CaseConvention,
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -290,7 +291,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  field: CaseConvention,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -302,7 +303,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  file: CaseConvention,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -314,7 +315,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  module: CaseConvention,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -326,7 +327,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  term: CaseConvention,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -338,7 +339,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  termVariable: CaseConvention,
 #^^ source.hydra
-#  ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #              ^ source.hydra punctuation.separator.type.hydra
 #               ^ source.hydra
 #                ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -350,7 +351,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  type: CaseConvention,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -362,11 +363,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeVariable: CaseConvention}
 #^^ source.hydra
-#  ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #              ^ source.hydra punctuation.separator.type.hydra
 #               ^ source.hydra
 #                ^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                              ^^ source.hydra
+#                              ^ source.hydra
 >
 >## An encoder and decoder; a pair of partial functions between two types
 #^^ source.hydra comment.block.documentation.hydra
@@ -380,7 +381,7 @@
 #                   ^ source.hydra keyword.operator.equals.hydra
 #                    ^ source.hydra
 #                     ^^^^^^ source.hydra support.type.hydra
-#                           ^^ source.hydra
+#                           ^ source.hydra
 >
 >  ## A function which encodes a domain value to a codomain value, with the possibility of failure
 #^^ source.hydra
@@ -388,10 +389,10 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  encode: v1 → either e v2,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
-#          ^^ source.hydra variable.other.hydra
+#          ^^ source.hydra variable.parameter.type.hydra
 #            ^ source.hydra
 #             ^ source.hydra keyword.control.arrow.hydra
 #              ^ source.hydra
@@ -408,10 +409,10 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  decode: v2 → either e v1}
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
-#          ^^ source.hydra variable.other.hydra
+#          ^^ source.hydra variable.parameter.type.hydra
 #            ^ source.hydra
 #             ^ source.hydra keyword.control.arrow.hydra
 #              ^ source.hydra
@@ -420,7 +421,7 @@
 #                      ^ source.hydra entity.name.type.hydra
 #                       ^ source.hydra
 #                        ^^ source.hydra entity.name.type.hydra
-#                          ^^ source.hydra
+#                          ^ source.hydra
 >
 >## Indicates either the 'out' or the 'in' direction of a coder
 #^^ source.hydra comment.block.documentation.hydra
@@ -433,21 +434,21 @@
 #                    ^ source.hydra keyword.operator.equals.hydra
 #                     ^ source.hydra
 #                      ^^^^^ source.hydra support.type.hydra
-#                           ^^ source.hydra
+#                           ^ source.hydra
 >  encode: unit,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^ source.hydra support.type.hydra
 #              ^^ source.hydra
 >  decode: unit}
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^ source.hydra support.type.hydra
-#              ^^ source.hydra
+#              ^ source.hydra
 >
 >## A named language together with its grammar constraints, capability profile, naming conventions, and conventional file extension
 #^^ source.hydra comment.block.documentation.hydra
@@ -460,7 +461,7 @@
 #              ^ source.hydra keyword.operator.equals.hydra
 #               ^ source.hydra
 #                ^^^^^^ source.hydra support.type.hydra
-#                      ^^ source.hydra
+#                      ^ source.hydra
 >
 >  ## The unique name of the language
 #^^ source.hydra
@@ -468,7 +469,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: LanguageName,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -480,7 +481,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  constraints: LanguageConstraints,
 #^^ source.hydra
-#  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -492,7 +493,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  supportedFeatures: set LanguageFeature,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                   ^ source.hydra punctuation.separator.type.hydra
 #                    ^ source.hydra
 #                     ^^^ source.hydra support.type.hydra
@@ -506,7 +507,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  caseConventions: CaseConventions,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -518,11 +519,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  defaultFileExtension: FileExtension}
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra punctuation.separator.type.hydra
 #                       ^ source.hydra
 #                        ^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                     ^^ source.hydra
+#                                     ^ source.hydra
 >
 >## A set of constraints on valid type and term expressions, characterizing a language
 #^^ source.hydra comment.block.documentation.hydra
@@ -535,7 +536,7 @@
 #                         ^ source.hydra keyword.operator.equals.hydra
 #                          ^ source.hydra
 #                           ^^^^^^ source.hydra support.type.hydra
-#                                 ^^ source.hydra
+#                                 ^ source.hydra
 >
 >  ## All supported literal variants
 #^^ source.hydra
@@ -543,7 +544,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  literalVariants: set LiteralVariant,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^^^ source.hydra support.type.hydra
@@ -557,7 +558,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  floatTypes: set FloatType,
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^ source.hydra support.type.hydra
@@ -571,7 +572,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  integerTypes: set IntegerType,
 #^^ source.hydra
-#  ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #              ^ source.hydra punctuation.separator.type.hydra
 #               ^ source.hydra
 #                ^^^ source.hydra support.type.hydra
@@ -585,7 +586,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  termVariants: set TermVariant,
 #^^ source.hydra
-#  ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #              ^ source.hydra punctuation.separator.type.hydra
 #               ^ source.hydra
 #                ^^^ source.hydra support.type.hydra
@@ -599,7 +600,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeVariants: set TypeVariant,
 #^^ source.hydra
-#  ^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #              ^ source.hydra punctuation.separator.type.hydra
 #               ^ source.hydra
 #                ^^^ source.hydra support.type.hydra
@@ -613,7 +614,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  types: Type → boolean}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra entity.name.type.hydra
@@ -621,7 +622,7 @@
 #              ^ source.hydra keyword.control.arrow.hydra
 #               ^ source.hydra
 #                ^^^^^^^ source.hydra support.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >## A target-language or target-runtime capability the coder may rely on. Absence from a Language's supportedFeatures set means the emitter must work around the missing capability.
 #^^ source.hydra comment.block.documentation.hydra
@@ -634,7 +635,7 @@
 #                     ^ source.hydra keyword.operator.equals.hydra
 #                      ^ source.hydra
 #                       ^^^^^ source.hydra support.type.hydra
-#                            ^^ source.hydra
+#                            ^ source.hydra
 >
 >  ## The target runtime can invoke an n-ary function with fewer than n arguments without error. When absent, the emitter eta-expands partially-applied terms.
 #^^ source.hydra
@@ -642,7 +643,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  partialApplication: unit,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                    ^ source.hydra punctuation.separator.type.hydra
 #                     ^ source.hydra
 #                      ^^^^ source.hydra support.type.hydra
@@ -654,7 +655,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  nestedCaseStatements: unit,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra punctuation.separator.type.hydra
 #                       ^ source.hydra
 #                        ^^^^ source.hydra support.type.hydra
@@ -666,11 +667,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  nestedPolymorphicLetBindings: unit}
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                              ^ source.hydra punctuation.separator.type.hydra
 #                               ^ source.hydra
 #                                ^^^^ source.hydra support.type.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
 >
 >## The unique name of a language
 #^^ source.hydra comment.block.documentation.hydra
@@ -699,15 +700,15 @@
 #                             ^ source.hydra
 #                              ^^^^^^^ source.hydra entity.name.type.hydra
 #                                     ^ source.hydra
-#                                      ^ source.hydra variable.other.hydra
+#                                      ^ source.hydra variable.parameter.type.hydra
 #                                       ^ source.hydra
-#                                        ^ source.hydra variable.other.hydra
+#                                        ^ source.hydra variable.parameter.type.hydra
 #                                         ^ source.hydra
-#                                          ^ source.hydra variable.other.hydra
+#                                          ^ source.hydra variable.parameter.type.hydra
 #                                           ^ source.hydra
-#                                            ^ source.hydra variable.other.hydra
+#                                            ^ source.hydra variable.parameter.type.hydra
 #                                             ^ source.hydra
-#                                              ^ source.hydra variable.other.hydra
+#                                              ^ source.hydra variable.parameter.type.hydra
 >
 >## A 'let' binding within a TCO-lowered loop body, mirroring Core.Binding
 #^^ source.hydra comment.block.documentation.hydra
@@ -720,7 +721,7 @@
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
 #                  ^^^^^^ source.hydra support.type.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >
 >  ## The name of the bound variable
 #^^ source.hydra
@@ -728,7 +729,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
@@ -740,7 +741,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  term: Term,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
@@ -752,13 +753,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeScheme: optional TypeScheme}
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^^^^^ source.hydra support.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                 ^^ source.hydra
+#                                 ^ source.hydra
 >
 >## A single alternative of a TCO-lowered case statement, mirroring Core.CaseAlternative. The original handler is always a lambda binding the variant's payload; 'parameter' preserves that bound name so coders know what to bind when printing the branch.
 #^^ source.hydra comment.block.documentation.hydra
@@ -771,7 +772,7 @@
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
 #                          ^^^^^^ source.hydra support.type.hydra
-#                                ^^ source.hydra
+#                                ^ source.hydra
 >
 >  ## The name of the union variant matched by this alternative
 #^^ source.hydra
@@ -779,7 +780,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Name,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
@@ -791,7 +792,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  parameter: Name,
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^ source.hydra entity.name.type.hydra
@@ -803,11 +804,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  handler: TcoStep}
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^^ source.hydra entity.name.type.hydra
-#                  ^^ source.hydra
+#                  ^ source.hydra
 >
 >## A TCO-lowered union elimination, mirroring Core.CaseStatement
 #^^ source.hydra comment.block.documentation.hydra
@@ -820,7 +821,7 @@
 #                      ^ source.hydra keyword.operator.equals.hydra
 #                       ^ source.hydra
 #                        ^^^^^^ source.hydra support.type.hydra
-#                              ^^ source.hydra
+#                              ^ source.hydra
 >
 >  ## The name of the union type
 #^^ source.hydra
@@ -828,7 +829,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  typeName: Name,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra entity.name.type.hydra
@@ -840,7 +841,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  scrutinee: Term,
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^ source.hydra entity.name.type.hydra
@@ -852,7 +853,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  default: optional TcoStep,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^^^ source.hydra support.type.hydra
@@ -866,13 +867,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  cases: list TcoCaseAlternative}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
 #             ^ source.hydra
 #              ^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                ^^ source.hydra
+#                                ^ source.hydra
 >
 >## A set of 'let' bindings together with a lowered body, mirroring Core.Let
 #^^ source.hydra comment.block.documentation.hydra
@@ -885,7 +886,7 @@
 #            ^ source.hydra keyword.operator.equals.hydra
 #             ^ source.hydra
 #              ^^^^^^ source.hydra support.type.hydra
-#                    ^^ source.hydra
+#                    ^ source.hydra
 >
 >  ## The list of variable bindings; recomputed on every loop iteration
 #^^ source.hydra
@@ -893,7 +894,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  bindings: list TcoBinding,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
@@ -907,11 +908,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  body: TcoStep}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^^ source.hydra entity.name.type.hydra
-#               ^^ source.hydra
+#               ^ source.hydra
 >
 >## A self-tail-recursive function body, restructured into an explicit loop. Produced by lowerSelfTailRecursion; consumed by per-language coders to emit a native iteration construct.
 #^^ source.hydra comment.block.documentation.hydra
@@ -924,7 +925,7 @@
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
 #                   ^^^^^^ source.hydra support.type.hydra
-#                         ^^ source.hydra
+#                         ^ source.hydra
 >
 >  ## Parameter names, in order; these are the loop's mutable loop variables
 #^^ source.hydra
@@ -932,7 +933,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  params: list Name,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^ source.hydra support.type.hydra
@@ -946,11 +947,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  body: TcoStep}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^^ source.hydra entity.name.type.hydra
-#               ^^ source.hydra
+#               ^ source.hydra
 >
 >## One node of a TCO-lowered function body: a loop continuation, a terminal value, or a branch
 #^^ source.hydra comment.block.documentation.hydra
@@ -963,7 +964,7 @@
 #             ^ source.hydra keyword.operator.equals.hydra
 #              ^ source.hydra
 #               ^^^^^ source.hydra support.type.hydra
-#                    ^^ source.hydra
+#                    ^ source.hydra
 >
 >  ## Reassign params to these new values, in the same order as TcoLoopPlan.params, and repeat the loop
 #^^ source.hydra
@@ -971,7 +972,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  continue: list Term,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
@@ -985,7 +986,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  return: Term,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^ source.hydra entity.name.type.hydra
@@ -997,7 +998,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  cases: TcoCaseStatement,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -1015,7 +1016,7 @@
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^ source.hydra entity.name.type.hydra
-#                ^^ source.hydra
+#                ^ source.hydra
 >
 >## Specifies either a pre-order or post-order traversal
 #^^ source.hydra comment.block.documentation.hydra
@@ -1028,7 +1029,7 @@
 #                    ^ source.hydra keyword.operator.equals.hydra
 #                     ^ source.hydra
 #                      ^^^^^ source.hydra support.type.hydra
-#                           ^^ source.hydra
+#                           ^ source.hydra
 >
 >  ## Pre-order traversal
 #^^ source.hydra
@@ -1036,7 +1037,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  pre: unit,
 #^^ source.hydra
-#  ^^^ source.hydra variable.other.member.hydra
+#  ^^^ source.hydra entity.other.attribute-name.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^ source.hydra support.type.hydra
@@ -1048,11 +1049,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  post: unit}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra support.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A function which maps a Hydra type to a symmetric adapter between types and terms
 #^^ source.hydra comment.block.documentation.hydra
@@ -1083,4 +1084,4 @@
 #                                                                                ^^^^ source.hydra entity.name.type.hydra
 #                                                                                    ^ source.hydra
 #                                                                                     ^^^^^^ source.hydra support.type.hydra
-#                                                                                           ^^ source.hydra
+#                                                                                           ^ source.hydra

@@ -24,35 +24,35 @@
 #                   ^ source.hydra keyword.operator.equals.hydra
 #                    ^ source.hydra
 #                     ^^^^^ source.hydra support.type.hydra
-#                          ^^ source.hydra
+#                          ^ source.hydra
 >  none: unit,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra support.type.hydra
 #            ^^ source.hydra
 >  left: unit,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra support.type.hydra
 #            ^^ source.hydra
 >  right: unit,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
 #             ^^ source.hydra
 >  both: unit}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra support.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## Formatting option for code blocks
 #^^ source.hydra comment.block.documentation.hydra
@@ -65,7 +65,7 @@
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
 #                  ^^^^^^ source.hydra support.type.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >
 >  ## An optional indentation string
 #^^ source.hydra
@@ -73,7 +73,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  indent: optional string,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^^^ source.hydra support.type.hydra
@@ -87,7 +87,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  newlineBeforeContent: boolean,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                      ^ source.hydra punctuation.separator.type.hydra
 #                       ^ source.hydra
 #                        ^^^^^^^ source.hydra support.type.hydra
@@ -99,11 +99,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  newlineAfterContent: boolean}
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                     ^ source.hydra punctuation.separator.type.hydra
 #                      ^ source.hydra
 #                       ^^^^^^^ source.hydra support.type.hydra
-#                              ^^ source.hydra
+#                              ^ source.hydra
 >
 >## An expression enclosed by brackets
 #^^ source.hydra comment.block.documentation.hydra
@@ -116,7 +116,7 @@
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
 #                   ^^^^^^ source.hydra support.type.hydra
-#                         ^^ source.hydra
+#                         ^ source.hydra
 >
 >  ## The bracket pair enclosing the expression
 #^^ source.hydra
@@ -124,7 +124,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  brackets: Brackets,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^ source.hydra entity.name.type.hydra
@@ -136,7 +136,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  enclosed: Expr,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra entity.name.type.hydra
@@ -148,11 +148,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  style: BlockStyle}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                   ^^ source.hydra
+#                   ^ source.hydra
 >
 >## Matching open and close bracket symbols
 #^^ source.hydra comment.block.documentation.hydra
@@ -165,7 +165,7 @@
 #              ^ source.hydra keyword.operator.equals.hydra
 #               ^ source.hydra
 #                ^^^^^^ source.hydra support.type.hydra
-#                      ^^ source.hydra
+#                      ^ source.hydra
 >
 >  ## The opening bracket symbol
 #^^ source.hydra
@@ -173,7 +173,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  open: Symbol,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^ source.hydra entity.name.type.hydra
@@ -185,11 +185,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  close: Symbol}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^ source.hydra entity.name.type.hydra
-#               ^^ source.hydra
+#               ^ source.hydra
 >
 >## An abstract expression
 #^^ source.hydra comment.block.documentation.hydra
@@ -202,7 +202,7 @@
 #          ^ source.hydra keyword.operator.equals.hydra
 #           ^ source.hydra
 #            ^^^^^ source.hydra support.type.hydra
-#                 ^^ source.hydra
+#                 ^ source.hydra
 >
 >  ## A constant symbol
 #^^ source.hydra
@@ -210,7 +210,7 @@
 #    ^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  const: Symbol,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^ source.hydra entity.name.type.hydra
@@ -222,7 +222,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  indent: IndentedExpression,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -234,7 +234,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  op: OpExpr,
 #^^ source.hydra
-#  ^^ source.hydra variable.other.member.hydra
+#  ^^ source.hydra entity.other.attribute-name.hydra
 #    ^ source.hydra punctuation.separator.type.hydra
 #     ^ source.hydra
 #      ^^^^^^ source.hydra entity.name.type.hydra
@@ -246,7 +246,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  brackets: BracketExpr,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -258,11 +258,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  seq: SeqExpr}
 #^^ source.hydra
-#  ^^^ source.hydra variable.other.member.hydra
+#  ^^^ source.hydra entity.other.attribute-name.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^^^^ source.hydra entity.name.type.hydra
-#              ^^ source.hydra
+#              ^ source.hydra
 >
 >## Any of several indentation styles
 #^^ source.hydra comment.block.documentation.hydra
@@ -275,7 +275,7 @@
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
 #                   ^^^^^ source.hydra support.type.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >
 >  ## Indent all lines with the given string
 #^^ source.hydra
@@ -283,7 +283,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  allLines: string,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^^^ source.hydra support.type.hydra
@@ -295,11 +295,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  subsequentLines: string}
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^^^^^^ source.hydra support.type.hydra
-#                         ^^ source.hydra
+#                         ^ source.hydra
 >
 >## An expression indented in a certain style
 #^^ source.hydra comment.block.documentation.hydra
@@ -312,7 +312,7 @@
 #                        ^ source.hydra keyword.operator.equals.hydra
 #                         ^ source.hydra
 #                          ^^^^^^ source.hydra support.type.hydra
-#                                ^^ source.hydra
+#                                ^ source.hydra
 >
 >  ## The indentation style
 #^^ source.hydra
@@ -320,7 +320,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  style: IndentStyle,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -332,11 +332,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  expr: Expr}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## An operator symbol
 #^^ source.hydra comment.block.documentation.hydra
@@ -349,7 +349,7 @@
 #        ^ source.hydra keyword.operator.equals.hydra
 #         ^ source.hydra
 #          ^^^^^^ source.hydra support.type.hydra
-#                ^^ source.hydra
+#                ^ source.hydra
 >
 >  ## The operator symbol
 #^^ source.hydra
@@ -357,7 +357,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  symbol: Symbol,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^ source.hydra entity.name.type.hydra
@@ -369,7 +369,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  padding: Padding,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^^ source.hydra entity.name.type.hydra
@@ -381,7 +381,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  precedence: Precedence,
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -393,11 +393,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  associativity: Associativity}
 #^^ source.hydra
-#  ^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #               ^ source.hydra punctuation.separator.type.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                              ^^ source.hydra
+#                              ^ source.hydra
 >
 >## An operator expression
 #^^ source.hydra comment.block.documentation.hydra
@@ -410,7 +410,7 @@
 #            ^ source.hydra keyword.operator.equals.hydra
 #             ^ source.hydra
 #              ^^^^^^ source.hydra support.type.hydra
-#                    ^^ source.hydra
+#                    ^ source.hydra
 >
 >  ## The operator
 #^^ source.hydra
@@ -418,7 +418,7 @@
 #    ^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  op: Op,
 #^^ source.hydra
-#  ^^ source.hydra variable.other.member.hydra
+#  ^^ source.hydra entity.other.attribute-name.hydra
 #    ^ source.hydra punctuation.separator.type.hydra
 #     ^ source.hydra
 #      ^^ source.hydra entity.name.type.hydra
@@ -430,7 +430,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  lhs: Expr,
 #^^ source.hydra
-#  ^^^ source.hydra variable.other.member.hydra
+#  ^^^ source.hydra entity.other.attribute-name.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^ source.hydra entity.name.type.hydra
@@ -442,11 +442,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  rhs: Expr}
 #^^ source.hydra
-#  ^^^ source.hydra variable.other.member.hydra
+#  ^^^ source.hydra entity.other.attribute-name.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^ source.hydra entity.name.type.hydra
-#           ^^ source.hydra
+#           ^ source.hydra
 >
 >## Left and right padding for an operator
 #^^ source.hydra comment.block.documentation.hydra
@@ -459,7 +459,7 @@
 #             ^ source.hydra keyword.operator.equals.hydra
 #              ^ source.hydra
 #               ^^^^^^ source.hydra support.type.hydra
-#                     ^^ source.hydra
+#                     ^ source.hydra
 >
 >  ## Padding to the left of the operator
 #^^ source.hydra
@@ -467,7 +467,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  left: Ws,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^ source.hydra entity.name.type.hydra
@@ -479,11 +479,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  right: Ws}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^ source.hydra entity.name.type.hydra
-#           ^^ source.hydra
+#           ^ source.hydra
 >
 >## Operator precedence
 #^^ source.hydra comment.block.documentation.hydra
@@ -510,7 +510,7 @@
 #             ^ source.hydra keyword.operator.equals.hydra
 #              ^ source.hydra
 #               ^^^^^^ source.hydra support.type.hydra
-#                     ^^ source.hydra
+#                     ^ source.hydra
 >
 >  ## The separator operator
 #^^ source.hydra
@@ -518,7 +518,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  op: Op,
 #^^ source.hydra
-#  ^^ source.hydra variable.other.member.hydra
+#  ^^ source.hydra entity.other.attribute-name.hydra
 #    ^ source.hydra punctuation.separator.type.hydra
 #     ^ source.hydra
 #      ^^ source.hydra entity.name.type.hydra
@@ -530,13 +530,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  elements: list Expr}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
 #                ^ source.hydra
 #                 ^^^^ source.hydra entity.name.type.hydra
-#                     ^^ source.hydra
+#                     ^ source.hydra
 >
 >## Any symbol
 #^^ source.hydra comment.block.documentation.hydra
@@ -563,7 +563,7 @@
 #        ^ source.hydra keyword.operator.equals.hydra
 #         ^ source.hydra
 #          ^^^^^ source.hydra support.type.hydra
-#               ^^ source.hydra
+#               ^ source.hydra
 >
 >  ## No whitespace
 #^^ source.hydra
@@ -571,7 +571,7 @@
 #    ^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  none: unit,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra support.type.hydra
@@ -583,7 +583,7 @@
 #    ^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  space: unit,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
@@ -595,7 +595,7 @@
 #    ^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  break: unit,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
@@ -607,7 +607,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  breakAndIndent: string,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                ^ source.hydra punctuation.separator.type.hydra
 #                 ^ source.hydra
 #                  ^^^^^^ source.hydra support.type.hydra
@@ -619,8 +619,8 @@
 #    ^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  doubleBreak: unit}
 #^^ source.hydra
-#  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^ source.hydra support.type.hydra
-#                   ^^ source.hydra
+#                   ^ source.hydra

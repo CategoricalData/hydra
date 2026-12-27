@@ -41,7 +41,7 @@
 #             ^ source.hydra keyword.operator.equals.hydra
 #              ^ source.hydra
 #               ^^^^^^ source.hydra support.type.hydra
-#                     ^^ source.hydra
+#                     ^ source.hydra
 >
 >  ## The comment text, without the leading '#' and one following space
 #^^ source.hydra
@@ -49,7 +49,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  text: string,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^ source.hydra support.type.hydra
@@ -61,13 +61,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  span: optional SourceSpan}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^^^ source.hydra support.type.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                           ^^ source.hydra
+#                           ^ source.hydra
 >
 >## The kind-specific part of a source definition. Names are local: the module name has not yet been applied
 #^^ source.hydra comment.block.documentation.hydra
@@ -80,7 +80,7 @@
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
 #                   ^^^^^ source.hydra support.type.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >
 >  ## A type declaration: 'type Name params = scheme'
 #^^ source.hydra
@@ -88,7 +88,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  type: TypeDeclaration,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -100,7 +100,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  term: TermDeclaration,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -112,11 +112,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  primitive: PrimitiveDeclaration}
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                                 ^^ source.hydra
+#                                 ^ source.hydra
 >
 >## A '##' doc-comment block in written order, uninterpreted
 #^^ source.hydra comment.block.documentation.hydra
@@ -129,7 +129,7 @@
 #              ^ source.hydra keyword.operator.equals.hydra
 #               ^ source.hydra
 #                ^^^^^^ source.hydra support.type.hydra
-#                      ^^ source.hydra
+#                      ^ source.hydra
 >
 >  ## The sections, separated in the source by a bare '##' line
 #^^ source.hydra
@@ -137,13 +137,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  sections: list DocSection}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                           ^^ source.hydra
+#                           ^ source.hydra
 >
 >## One section of a doc block
 #^^ source.hydra comment.block.documentation.hydra
@@ -156,7 +156,7 @@
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
 #                  ^^^^^ source.hydra support.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >  ## Free prose lines, without the '## ' prefix
 #^^ source.hydra
@@ -164,7 +164,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  prose: list string,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
@@ -178,13 +178,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  keys: list string}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra support.type.hydra
 #            ^ source.hydra
 #             ^^^^^^ source.hydra support.type.hydra
-#                   ^^ source.hydra
+#                   ^ source.hydra
 >
 >## Text that failed to parse, skipped up to the next top-level keyword
 #^^ source.hydra comment.block.documentation.hydra
@@ -197,7 +197,7 @@
 #               ^ source.hydra keyword.operator.equals.hydra
 #                ^ source.hydra
 #                 ^^^^^^ source.hydra support.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >  ## The diagnostic message
 #^^ source.hydra
@@ -205,11 +205,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  message: string}
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^ source.hydra support.type.hydra
-#                 ^^ source.hydra
+#                 ^ source.hydra
 >
 >## An 'import' line as written
 #^^ source.hydra comment.block.documentation.hydra
@@ -222,7 +222,7 @@
 #                ^ source.hydra keyword.operator.equals.hydra
 #                 ^ source.hydra
 #                  ^^^^^^ source.hydra support.type.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >
 >  ## The imported module
 #^^ source.hydra
@@ -230,7 +230,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  module: ModuleName,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -242,7 +242,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  alias: optional string,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^^^ source.hydra support.type.hydra
@@ -256,13 +256,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  package: optional PackageName}
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^^^ source.hydra support.type.hydra
 #                   ^ source.hydra
 #                    ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                               ^^ source.hydra
+#                               ^ source.hydra
 >
 >## A top-level item of a module body
 #^^ source.hydra comment.block.documentation.hydra
@@ -275,7 +275,7 @@
 #          ^ source.hydra keyword.operator.equals.hydra
 #           ^ source.hydra
 #            ^^^^^ source.hydra support.type.hydra
-#                 ^^ source.hydra
+#                 ^ source.hydra
 >
 >  ## A definition
 #^^ source.hydra
@@ -283,7 +283,7 @@
 #    ^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  definition: SourceDefinition,
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -295,7 +295,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  comment: Comment,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^^ source.hydra entity.name.type.hydra
@@ -307,11 +307,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  error: ErrorItem}
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^^^^^^ source.hydra entity.name.type.hydra
-#                  ^^ source.hydra
+#                  ^ source.hydra
 >
 >## A syntax node together with where it was written and the comments attached to it
 #^^ source.hydra comment.block.documentation.hydra
@@ -325,7 +325,7 @@
 #               ^ source.hydra keyword.operator.equals.hydra
 #                ^ source.hydra
 #                 ^^^^^^ source.hydra support.type.hydra
-#                       ^^ source.hydra
+#                       ^ source.hydra
 >
 >  ## The node itself
 #^^ source.hydra
@@ -333,10 +333,10 @@
 #    ^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  value: a,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
-#         ^ source.hydra variable.other.hydra
+#         ^ source.hydra variable.parameter.type.hydra
 #          ^^ source.hydra
 >
 >  ## Where the node was written, if parsed from text
@@ -345,7 +345,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  span: optional SourceSpan,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^^^ source.hydra support.type.hydra
@@ -359,13 +359,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  comments: list Comment}
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^^ source.hydra support.type.hydra
 #                ^ source.hydra
 #                 ^^^^^^^ source.hydra entity.name.type.hydra
-#                        ^^ source.hydra
+#                        ^ source.hydra
 >
 >## A primitive declaration. The body and signature are core terms and types with names as written
 #^^ source.hydra comment.block.documentation.hydra
@@ -378,7 +378,7 @@
 #                          ^ source.hydra keyword.operator.equals.hydra
 #                           ^ source.hydra
 #                            ^^^^^^ source.hydra support.type.hydra
-#                                  ^^ source.hydra
+#                                  ^ source.hydra
 >
 >  ## The primitive's local name
 #^^ source.hydra
@@ -386,7 +386,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: string,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^ source.hydra support.type.hydra
@@ -398,7 +398,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  isPure: boolean,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^^^^ source.hydra support.type.hydra
@@ -410,7 +410,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  isTotal: boolean,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^^^ source.hydra support.type.hydra
@@ -422,7 +422,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  signature: TermSignature,
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^^^^^^^^^^ source.hydra entity.name.type.hydra
@@ -434,13 +434,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  defaultImplementation: optional Term}
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra punctuation.separator.type.hydra
 #                        ^ source.hydra
 #                         ^^^^^^^^ source.hydra support.type.hydra
 #                                 ^ source.hydra
 #                                  ^^^^ source.hydra entity.name.type.hydra
-#                                      ^^ source.hydra
+#                                      ^ source.hydra
 >
 >## A definition as written. Bodies are core terms and types with names verbatim: aliases are not yet expanded and bare names not yet resolved
 #^^ source.hydra comment.block.documentation.hydra
@@ -453,7 +453,7 @@
 #                      ^ source.hydra keyword.operator.equals.hydra
 #                       ^ source.hydra
 #                        ^^^^^^ source.hydra support.type.hydra
-#                              ^^ source.hydra
+#                              ^ source.hydra
 >
 >  ## The definition's leading doc block
 #^^ source.hydra
@@ -461,7 +461,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  doc: optional (Located DocBlock),
 #^^ source.hydra
-#  ^^^ source.hydra variable.other.member.hydra
+#  ^^^ source.hydra entity.other.attribute-name.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^^^^^ source.hydra support.type.hydra
@@ -477,11 +477,11 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  declaration: Declaration}
 #^^ source.hydra
-#  ^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #             ^ source.hydra punctuation.separator.type.hydra
 #              ^ source.hydra
 #               ^^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                          ^^ source.hydra
+#                          ^ source.hydra
 >
 >## A parsed module, as written
 #^^ source.hydra comment.block.documentation.hydra
@@ -494,7 +494,7 @@
 #                  ^ source.hydra keyword.operator.equals.hydra
 #                   ^ source.hydra
 #                    ^^^^^^ source.hydra support.type.hydra
-#                          ^^ source.hydra
+#                          ^ source.hydra
 >
 >  ## Comments above the module's doc block, including the '# hydra-syntax: 2' marker
 #^^ source.hydra
@@ -502,7 +502,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  leadingComments: list Comment,
 #^^ source.hydra
-#  ^^^^^^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                 ^ source.hydra punctuation.separator.type.hydra
 #                  ^ source.hydra
 #                   ^^^^ source.hydra support.type.hydra
@@ -516,7 +516,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  doc: optional (Located DocBlock),
 #^^ source.hydra
-#  ^^^ source.hydra variable.other.member.hydra
+#  ^^^ source.hydra entity.other.attribute-name.hydra
 #     ^ source.hydra punctuation.separator.type.hydra
 #      ^ source.hydra
 #       ^^^^^^^^ source.hydra support.type.hydra
@@ -532,7 +532,7 @@
 #    ^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: Located ModuleName,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^^ source.hydra entity.name.type.hydra
@@ -546,7 +546,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  imports: list (Located ImportDecl),
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^ source.hydra support.type.hydra
@@ -562,7 +562,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  items: list (Located Item),
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
@@ -578,13 +578,13 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  span: optional SourceSpan}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^^^ source.hydra support.type.hydra
 #                ^ source.hydra
 #                 ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                           ^^ source.hydra
+#                           ^ source.hydra
 >
 >## A term declaration
 #^^ source.hydra comment.block.documentation.hydra
@@ -597,7 +597,7 @@
 #                     ^ source.hydra keyword.operator.equals.hydra
 #                      ^ source.hydra
 #                       ^^^^^^ source.hydra support.type.hydra
-#                             ^^ source.hydra
+#                             ^ source.hydra
 >
 >  ## The term's local name
 #^^ source.hydra
@@ -605,7 +605,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: string,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^ source.hydra support.type.hydra
@@ -617,7 +617,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  signature: optional TermSignature,
 #^^ source.hydra
-#  ^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #           ^ source.hydra punctuation.separator.type.hydra
 #            ^ source.hydra
 #             ^^^^^^^^ source.hydra support.type.hydra
@@ -631,11 +631,11 @@
 #    ^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  body: Term}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra entity.name.type.hydra
-#            ^^ source.hydra
+#            ^ source.hydra
 >
 >## A type declaration. 'type Pair a b = T' keeps its parameters here, apart from any forall in the body
 #^^ source.hydra comment.block.documentation.hydra
@@ -648,7 +648,7 @@
 #                     ^ source.hydra keyword.operator.equals.hydra
 #                      ^ source.hydra
 #                       ^^^^^^ source.hydra support.type.hydra
-#                             ^^ source.hydra
+#                             ^ source.hydra
 >
 >  ## The type's local name
 #^^ source.hydra
@@ -656,7 +656,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  name: string,
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^ source.hydra support.type.hydra
@@ -668,7 +668,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  parameters: list string,
 #^^ source.hydra
-#  ^^^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #            ^ source.hydra punctuation.separator.type.hydra
 #             ^ source.hydra
 #              ^^^^ source.hydra support.type.hydra
@@ -682,9 +682,9 @@
 #    ^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  body: TypeScheme}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^^^^^^^ source.hydra entity.name.type.hydra
-#                  ^^ source.hydra
+#                  ^ source.hydra
 >

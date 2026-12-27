@@ -17,7 +17,7 @@ type MyList = ∀t.list<t>
 #^^^ keyword.other.definition.hydra
 #    ^^^^^^ entity.name.type.hydra
 #             ^ keyword.control.forall.hydra
-#              ^ variable.parameter.hydra
+#              ^ variable.parameter.type.hydra
 #                ^^^^ support.type.hydra
 
 type Rec = record{x: int32}
@@ -57,7 +57,7 @@ impure partial primitive risky : ∀.unit → effect<unit>
 #^^^^^ storage.modifier.impure.hydra
 #      ^^^^^^^ storage.modifier.partial.hydra
 #              ^^^^^^^^^ keyword.other.definition.hydra
-#                        ^^^^^ entity.name.function.hydra
+#                        ^^^^^ variable.other.hydra
 
 term constr = x ⇒ y
 #               ^ keyword.control.constraint-arrow.hydra
@@ -77,6 +77,6 @@ term c = cases (Color) {red = 1:int32, _ = 0:int32}
 #  ^^^^^^^ keyword.other.documentation.directive.hydra
 primitive demo (p: boolean, q: lazy boolean) : boolean
 #^^^^^^^^ keyword.other.definition.hydra
-#         ^^^^ entity.name.function.hydra
+#         ^^^^ variable.other.hydra
 #                  ^^^^^^^ support.type.hydra
 #                              ^^^^ keyword.control.hydra

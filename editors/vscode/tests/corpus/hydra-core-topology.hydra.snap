@@ -30,7 +30,7 @@
 #                         ^^^^ source.hydra support.type.hydra
 #                             ^ source.hydra
 #                              ^^^^^^ source.hydra entity.name.type.hydra
-#                                    ^^ source.hydra
+#                                    ^ source.hydra
 >
 >## A pair of inverse permutations on lists, used to relate two orderings of the same elements
 #^^ source.hydra comment.block.documentation.hydra
@@ -44,7 +44,7 @@
 #                           ^ source.hydra keyword.operator.equals.hydra
 #                            ^ source.hydra
 #                             ^^^^^^ source.hydra support.type.hydra
-#                                   ^^ source.hydra
+#                                   ^ source.hydra
 >
 >  ## Mapping from source ordering to target ordering
 #^^ source.hydra
@@ -52,7 +52,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  encode: list a → list a,
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^ source.hydra support.type.hydra
@@ -72,7 +72,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  decode: list a → list a}
 #^^ source.hydra
-#  ^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #        ^ source.hydra punctuation.separator.type.hydra
 #         ^ source.hydra
 #          ^^^^ source.hydra support.type.hydra
@@ -84,7 +84,7 @@
 #                   ^^^^ source.hydra support.type.hydra
 #                       ^ source.hydra
 #                        ^ source.hydra entity.name.type.hydra
-#                         ^^ source.hydra
+#                         ^ source.hydra
 >
 >## State carried by Tarjan's strongly connected components algorithm during a depth-first traversal
 #^^ source.hydra comment.block.documentation.hydra
@@ -97,7 +97,7 @@
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
 #                   ^^^^^^ source.hydra support.type.hydra
-#                         ^^ source.hydra
+#                         ^ source.hydra
 >
 >  ## Next available index for vertices in the DFS traversal
 #^^ source.hydra
@@ -105,7 +105,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  counter: int32,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^^^ source.hydra support.type.hydra
@@ -117,7 +117,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  indices: map Vertex int32,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^ source.hydra support.type.hydra
@@ -133,7 +133,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  lowLinks: map Vertex int32,
 #^^ source.hydra
-#  ^^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #          ^ source.hydra punctuation.separator.type.hydra
 #           ^ source.hydra
 #            ^^^ source.hydra support.type.hydra
@@ -149,7 +149,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  stack: list Vertex,
 #^^ source.hydra
-#  ^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^ source.hydra entity.other.attribute-name.hydra
 #       ^ source.hydra punctuation.separator.type.hydra
 #        ^ source.hydra
 #         ^^^^ source.hydra support.type.hydra
@@ -163,7 +163,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  onStack: set Vertex,
 #^^ source.hydra
-#  ^^^^^^^ source.hydra variable.other.member.hydra
+#  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #         ^ source.hydra punctuation.separator.type.hydra
 #          ^ source.hydra
 #           ^^^ source.hydra support.type.hydra
@@ -177,7 +177,7 @@
 #    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >  sccs: list (list Vertex)}
 #^^ source.hydra
-#  ^^^^ source.hydra variable.other.member.hydra
+#  ^^^^ source.hydra entity.other.attribute-name.hydra
 #      ^ source.hydra punctuation.separator.type.hydra
 #       ^ source.hydra
 #        ^^^^ source.hydra support.type.hydra
@@ -185,7 +185,8 @@
 #              ^^^^ source.hydra support.type.hydra
 #                  ^ source.hydra
 #                   ^^^^^^ source.hydra entity.name.type.hydra
-#                         ^^^ source.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra
 >
 >## A graph vertex, represented as a 32-bit integer identifier
 #^^ source.hydra comment.block.documentation.hydra

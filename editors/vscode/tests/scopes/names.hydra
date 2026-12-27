@@ -6,26 +6,26 @@ module hydra.test.names
 # P2: field names (record/union type fields) get the member colour; field TYPES are type-coloured.
 type Edge = record{source: Node, target: Node, kind: hydra.core.model.Term}
 #    ^^^^ entity.name.type.hydra
-#                  ^^^^^^ variable.other.member.hydra
+#                  ^^^^^^ entity.other.attribute-name.hydra
 #                          ^^^^ entity.name.type.hydra
-#                                              ^^^^ variable.other.member.hydra
+#                                              ^^^^ entity.other.attribute-name.hydra
 #                                                    ^^^^^^^^^^^^^^^^^^^^^ entity.name.type.hydra
 
 # P2: construction field names → member; P3: value variables stay plain variables.
 term e = Edge{source = a, target = b}
 #        ^^^^ entity.name.type.nominal.hydra
-#             ^^^^^^ variable.other.member.hydra
+#             ^^^^^^ entity.other.attribute-name.hydra
 #                      ^ variable.other.hydra
 
 # P2: bracketed projection field name (Josh's exact example) → member.
 term f = Graph[schemaTypes]
 #        ^^^^^ entity.name.type.nominal.hydra
-#              ^^^^^^^^^^^ variable.other.member.hydra
+#              ^^^^^^^^^^^ entity.other.attribute-name.hydra
 
 # #857 R6: a capitalised name before braces is construction even with a space.
 term app = Container {x}
 #          ^^^^^^^^^ entity.name.type.nominal.hydra
-#                     ^ variable.other.member.hydra
+#                     ^ entity.other.attribute-name.hydra
 
 # P3: a lower-case qualified name (a primitive/term reference) stays a variable, NOT a type
 # (type-reference only claims upper-case-final names). Primitive-name recognition proper is a
@@ -35,22 +35,22 @@ term g = hydra.core.lib.lists.cons
 
 # P2: a BARE sugarField (unit variant / 'name = unit' shorthand) is a member, not a variable.
 term o = TraversalOrder{pre}
-#                       ^^^ variable.other.member.hydra
+#                       ^^^ entity.other.attribute-name.hydra
 term p = Person{a = 1, b}
-#                      ^ variable.other.member.hydra
+#                      ^ entity.other.attribute-name.hydra
 
 # Values stay terms: a set or a let inside a field value does not make its names fields.
 term r = Rec{xs = {x, y}, z = let a := 1, w := 2 in w, k}
 #                  ^ variable.other.hydra
 #                                                   ^ variable.other.hydra
-#                                                      ^ variable.other.member.hydra
+#                                                      ^ entity.other.attribute-name.hydra
 
 # Multi-line construction.
 term m = Rec{
   first = 1,
   second}
-# ^^^^^^ variable.other.member.hydra
+# ^^^^^^ entity.other.attribute-name.hydra
 
 # A qualified name inside a value is never a field.
 term t = TestGroup{subgroups = [cases.allTests, let.allTests], done}
-#                                                              ^^^^ variable.other.member.hydra
+#                                                              ^^^^ entity.other.attribute-name.hydra

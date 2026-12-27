@@ -1,0 +1,76 @@
+# SYNTAX TEST "source.hydra" "term variables, field names and type variables (one scope each)"
+
+module hydra.test.variables
+
+# Every term variable has one scope: definition names, λ binders, let binders, uses, references to other terms
+term insideTfr = λfix, tfr.
+#    ^^^^^^^^^ variable.other.hydra
+#                 ^^^ variable.other.hydra
+#                      ^^^ variable.other.hydra
+  let alt := Feet[] (Fix/altitude fix)
+#     ^^^ variable.other.hydra
+#                        ^^^^^^^^ entity.other.attribute-name.hydra
+#                                 ^^^ variable.other.hydra
+    in distance (Fix/point fix) (Tfr/center tfr) <= alt
+#      ^^^^^^^^ variable.other.hydra
+#                    ^^^^^ entity.other.attribute-name.hydra
+#                          ^^^ variable.other.hydra
+#                                    ^^^^^^ entity.other.attribute-name.hydra
+#                                           ^^^ variable.other.hydra
+#                                                   ^^^ variable.other.hydra
+term crewTrack : Track Crew = Track{asset = crew, latest = fix0}
+#    ^^^^^^^^^ variable.other.hydra
+#                                   ^^^^^ entity.other.attribute-name.hydra
+#                                           ^^^^ variable.other.hydra
+#                                                 ^^^^^^ entity.other.attribute-name.hydra
+#                                                          ^^^^ variable.other.hydra
+term h = λl. case Length l { meters m = m, _ = 0.0:float64 }
+#    ^ variable.other.hydra
+#         ^ variable.other.hydra
+#                        ^ variable.other.hydra
+#                            ^^^^^^ entity.other.attribute-name.hydra
+#                                   ^ variable.other.hydra
+#                                       ^ variable.other.hydra
+
+# Every field name has one scope: in type definitions, construction, injection, projection (both forms), keyword projection
+type Fix = record{point: Point, altitude: Feet}
+#                 ^^^^^ entity.other.attribute-name.hydra
+#                               ^^^^^^^^ entity.other.attribute-name.hydra
+type FeedRecord = union{crewPosition: Track Crew, droneReport: Track UnknownAircraft}
+#                       ^^^^^^^^^^^^ entity.other.attribute-name.hydra
+#                                                 ^^^^^^^^^^^ entity.other.attribute-name.hydra
+term tankerFix = Fix{point = p0, altitude = Feet{2500.0:float64}}
+#    ^^^^^^^^^ variable.other.hydra
+#                    ^^^^^ entity.other.attribute-name.hydra
+#                            ^^ variable.other.hydra
+#                                ^^^^^^^^ entity.other.attribute-name.hydra
+term alert = given DroneAlert{track = droneTrack, tfr = ridgeTfr}
+#                             ^^^^^ entity.other.attribute-name.hydra
+#                                     ^^^^^^^^^^ variable.other.hydra
+#                                                 ^^^ entity.other.attribute-name.hydra
+#                                                       ^^^^^^^^ variable.other.hydra
+term oldForm = λfix. Fix[at] fix
+#                        ^^ entity.other.attribute-name.hydra
+#                            ^^^ variable.other.hydra
+term keyword = λx. project Fix at x
+#                              ^^ entity.other.attribute-name.hydra
+#                                 ^ variable.other.hydra
+
+# Type variables are type parameters, apart from term variables: parameters, binders, and uses in types
+type Track a = record{asset: a, sources: list Source}
+#          ^ variable.parameter.type.hydra
+#                     ^^^^^ entity.other.attribute-name.hydra
+#                            ^ variable.parameter.type.hydra
+#                               ^^^^^^^ entity.other.attribute-name.hydra
+type Old = forall s. record{source: s}
+#                 ^ variable.parameter.type.hydra
+#                           ^^^^^^ entity.other.attribute-name.hydra
+#                                   ^ variable.parameter.type.hydra
+term checkStale : ∀t0. Timestamp → Track t0 → boolean = f
+#    ^^^^^^^^^^ variable.other.hydra
+#                  ^^ variable.parameter.type.hydra
+#                                        ^^ variable.parameter.type.hydra
+term tl = Λt. λx. x
+#          ^ variable.parameter.type.hydra
+#              ^ variable.other.hydra
+#                 ^ variable.other.hydra
