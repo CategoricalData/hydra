@@ -2735,7 +2735,9 @@ typeAndErrorCornersGroup = define "typeAndErrorCornersGroup" $
     termParseErrorTest "parse error precedence: a numeric suffix must abut the digits"
       "42 :int32",
     termParseErrorTest "parse error precedence: a binary operator must be surrounded by whitespace"
-      "a +b"])
+      "a +b",
+    termParseErrorTest "parse error precedence: a projection chain must be applied to an argument"
+      "Person/info/email"])
 
 typeSourceSpanGroup :: TypedTermDefinition TestGroup
 typeSourceSpanGroup = define "typeSourceSpanGroup" $

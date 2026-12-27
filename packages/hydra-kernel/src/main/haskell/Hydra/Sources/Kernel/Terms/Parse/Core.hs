@@ -107,6 +107,7 @@ module_ = Module {
      toDefinition caseTermField,
      toDefinition checkNoQuotedChains,
      toDefinition checkNoStrayUnquotes,
+     toDefinition checkNoUnappliedChains,
      toDefinition comparisonLevel,
      toDefinition composeLevel,
      toDefinition constraint,
@@ -604,6 +605,28 @@ checkNoQuotedChains = define "checkNoQuotedChains" $
             string "/",
             Core.unName $ Core.projectionFieldName $ var "p",
             string "), so write each step as its own projection"])))]) $
+  Rewriting.rewriteTermM @@ var "check" @@ var "t0"
+
+-- | Reject a projection chain ('T/f1/f2') that is not applied to an argument. Only an applied chain is
+-- desugared into projections, so a bare one would survive as a single projection whose field name is the
+-- whole path (#711).
+checkNoUnappliedChains :: TypedTermDefinition (Term -> Either String Term)
+checkNoUnappliedChains = define "checkNoUnappliedChains" $
+  doc "Reject a projection chain ('T/f1/f2') that is not applied to an argument: only an applied chain desugars into projections (#711)" $
+  "t0" ~>
+  "check" <~ ("recurse" ~> "term" ~>
+    match _Term (var "term")
+      (Just $ var "recurse" @@ var "term") [
+      _Term_project>>: "p" ~>
+        Logic.ifElse
+          (Equality.equal (Lists.length (Strings.splitOn (string "/") (Core.unName $ Core.projectionFieldName $ var "p"))) (int32 1))
+          (var "recurse" @@ var "term")
+          (left (Strings.concat (list [
+            string "a projection chain must be applied to an argument (",
+            Core.unName $ Core.projectionTypeName $ var "p",
+            string "/",
+            Core.unName $ Core.projectionFieldName $ var "p",
+            string ")"])))]) $
   Rewriting.rewriteTermM @@ var "check" @@ var "t0"
 
 -- | Reject an unquote outside any quote: a term variable or lambda parameter still holding an
@@ -1850,7 +1873,9 @@ parseTermWithSpans = define "parseTermWithSpans" $
     _ParseResult_success>>: "s" ~>
       "remainder" <~ Parsing.parseSuccessRemainder (var "s") $
       Logic.ifElse (Lists.isEmpty (Parsing.parseInputCodepoints $ var "remainder"))
-        (Eithers.map (asTerm finalizeNameLiterals) (checkNoStrayUnquotes @@ (Parsing.parseSuccessValue (var "s"))))
+        (Eithers.bind (checkNoStrayUnquotes @@ (Parsing.parseSuccessValue (var "s")))
+          ("checked" ~> Eithers.map ("_" ~> finalizeNameLiterals @@ var "checked")
+            (checkNoUnappliedChains @@ (finalizeNameLiterals @@ (Positions.stripComments @@ (Positions.stripSpans @@ var "checked"))))))
         (left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ var "remainder") @@ string "trailing input after term")),
     _ParseResult_failure>>: "e" ~> left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ Parsing.parseErrorRemainder $ var "e") @@ (Parsing.parseErrorMessage $ var "e"))]
 
@@ -1869,7 +1894,8 @@ parseTerm = define "parseTerm" $
     _ParseResult_success>>: "s" ~>
       "remainder" <~ Parsing.parseSuccessRemainder (var "s") $
       Logic.ifElse (Lists.isEmpty (Parsing.parseInputCodepoints $ var "remainder"))
-        (Eithers.map (asTerm finalizeNameLiterals) (checkNoStrayUnquotes @@ (Positions.stripComments @@ (Positions.stripSpans @@ (Parsing.parseSuccessValue $ var "s")))))
+        (Eithers.bind (checkNoStrayUnquotes @@ (Positions.stripComments @@ (Positions.stripSpans @@ (Parsing.parseSuccessValue $ var "s"))))
+          ("checked" ~> checkNoUnappliedChains @@ (finalizeNameLiterals @@ var "checked")))
         (left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ var "remainder") @@ string "trailing input after term")),
     _ParseResult_failure>>: "e" ~> left (Positions.formatParseFailure @@ var "input" @@ (Parsing.parseInputOffset $ Parsing.parseErrorRemainder $ var "e") @@ (Parsing.parseErrorMessage $ var "e"))]
 

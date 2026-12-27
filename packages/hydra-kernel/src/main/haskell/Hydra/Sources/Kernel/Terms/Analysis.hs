@@ -15,6 +15,7 @@ import Hydra.Kernel hiding (
   definitionDependencyModuleNames,
   definitionDependencyNamesByModule,
   definitionReferencedNames,
+  definitionTypeNames,
   dependencyModuleNames,
   gatherApplications,
   gatherArgs,
@@ -27,7 +28,8 @@ import Hydra.Kernel hiding (
   moduleContainsBinaryLiterals,
   moduleContainsDecimalLiterals,
   moduleDependencyModuleNames,
-  moduleNamesForDefinitions)
+  moduleNamesForDefinitions,
+  termTypeNames)
 import qualified Hydra.Core.Dsl.Paths    as Paths
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Annotations       as Annotations
 import qualified Hydra.Core.Dsl.Ast          as Ast
@@ -115,6 +117,7 @@ module_ = Module {
       toDefinition definitionDependencyModuleNames,
       toDefinition definitionDependencyNamesByModule,
       toDefinition definitionReferencedNames,
+      toDefinition definitionTypeNames,
       toDefinition dependencyModuleNames,
       toDefinition gatherApplications,
       toDefinition gatherArgs,
@@ -127,7 +130,8 @@ module_ = Module {
       toDefinition moduleContainsBinaryLiterals,
       toDefinition moduleContainsDecimalLiterals,
       toDefinition moduleDependencyModuleNames,
-      toDefinition moduleNamesForDefinitions]
+      toDefinition moduleNamesForDefinitions,
+      toDefinition termTypeNames]
 
 addNamesToModuleNames :: TypedTermDefinition ((ModuleName -> a) -> S.Set Name -> ModuleNames a -> ModuleNames a)
 addNamesToModuleNames = define "addNamesToModuleNames" $
@@ -329,7 +333,7 @@ definitionDependencyNamesByModule = define "definitionDependencyNamesByModule" $
       ("nm" ~> Optionals.map
         ("mn" ~> pair (var "mn") (Names.localNameOf @@ var "nm"))
         (Names.moduleNameOf @@ var "nm"))
-      (Sets.toList (definitionReferencedNames @@ var "def"))))
+      (Sets.toList (Sets.union (definitionReferencedNames @@ var "def") (definitionTypeNames @@ var "def")))))
     (var "defs")) $
   -- Fold the pairs into a nested map ModuleName -> (localName -> count), incrementing on each hit.
   Lists.foldl
@@ -369,6 +373,21 @@ definitionReferencedNames = define "definitionReferencedNames" $
           (Optionals.match (Packaging.primitiveDefinitionDefaultImplementation $ var "primDef")
             (Sets.empty :: TypedTerm (S.Set Name))
             ("impl" ~> Dependencies.termDependencyNames @@ true @@ true @@ true @@ var "impl")))]
+
+-- | Get the names of the types that a term definition mentions only in type positions (type applications,
+-- lambda domains, let-binding type schemes, its signature). 'definitionReferencedNames' does not scan these,
+-- yet the printer writes each one as a name, so alias qualification must see them (#711).
+definitionTypeNames :: TypedTermDefinition (Definition -> S.Set Name)
+definitionTypeNames = define "definitionTypeNames" $
+  doc "Get the names of the types that a term definition mentions only in type positions" $
+  "def" ~> match _Definition (var "def")
+    (Just (Sets.empty :: TypedTerm (S.Set Name))) [
+    _Definition_term>>: "td" ~>
+      Sets.union
+        (termTypeNames @@ Packaging.termDefinitionBody (var "td"))
+        (Optionals.match (Packaging.termDefinitionSignature $ var "td")
+          (Sets.empty :: TypedTerm (S.Set Name))
+          ("sig" ~> Dependencies.typeDependencyNames @@ true @@ (Core.typeSchemeBody $ Scoping.termSignatureToTypeScheme @@ var "sig")))]
 
 -- | Collect every local name bound by a lambda, let-binding, or forall anywhere within a term
 -- (lambda/let parameters) or type (forall parameters), including under nested binders. Used by
@@ -771,3 +790,23 @@ moduleNamesForDefinitions = define "moduleNamesForDefinitions" $
   "toPair" <~ ("ns" ~> pair (var "ns") (var "encodeModuleName" @@ var "ns")) $
   Util.moduleNames (var "toPair" @@ var "focusNs") (Maps.fromList (Lists.map (var "toPair") (Sets.toList (var "nss" :: TypedTerm (S.Set ModuleName)))))
 
+-- | Collect the names of the types that a term's own nodes mention, at any depth: type applications,
+-- lambda domains and let-binding type schemes.
+termTypeNames :: TypedTermDefinition (Term -> S.Set Name)
+termTypeNames = define "termTypeNames" $
+  doc "Collect the names of the types that a term's own nodes mention, at any depth: type applications, lambda domains and let-binding type schemes" $
+  "term" ~>
+  "own" <~ match _Term (var "term")
+    (Just (Sets.empty :: TypedTerm (S.Set Name))) [
+    _Term_lambda>>: "l" ~> Optionals.match (Core.lambdaDomain $ var "l")
+      (Sets.empty :: TypedTerm (S.Set Name))
+      ("dom" ~> Dependencies.typeDependencyNames @@ true @@ var "dom"),
+    _Term_let>>: "l" ~> Sets.unions (Lists.map
+      ("b" ~> Optionals.match (Core.bindingTypeScheme $ var "b")
+        (Sets.empty :: TypedTerm (S.Set Name))
+        ("ts" ~> Dependencies.typeDependencyNames @@ true @@ (Core.typeSchemeBody $ var "ts")))
+      (Core.letBindings $ var "l")),
+    _Term_typeApplication>>: "ta" ~> Dependencies.typeDependencyNames @@ true @@ (Core.typeApplicationTermType $ var "ta")] $
+  Lists.foldl ("s" ~> "t" ~> Sets.union (var "s") (termTypeNames @@ var "t"))
+    (var "own")
+    (Rewriting.subterms @@ var "term")

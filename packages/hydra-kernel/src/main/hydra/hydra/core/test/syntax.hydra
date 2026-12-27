@@ -10952,6 +10952,17 @@ term typeAndErrorCornersGroup =
                   (parseTerm "a +b"),
             expected = λ_. "parse error"}},
         tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parse error precedence: a projection chain must be applied to an argument",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. "parse error")
+                  (λt2. model.term t2)
+                  (parseTerm "Person/info/email"),
+            expected = λ_. "parse error"}},
+        tags = [],
         provisions = []}]}
 
 ## Source spans recorded by the type parser, and SubtypePath-to-span resolution (#833)
