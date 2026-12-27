@@ -833,4 +833,26 @@ wireShapeGroup = subgroup "wire shape" [
     -- Large integers: quoted strings
     wireShapeTest "int64" T.int64 (int64 1000000000007) "\"1000000000007\"",
     wireShapeTest "uint64" T.uint64 (uint64 1000000000007) "\"1000000000007\"",
-    wireShapeTest "bigint" T.bigint (bigint 1000000000007) "\"1000000000007\""]
+    wireShapeTest "bigint" T.bigint (bigint 1000000000007) "\"1000000000007\"",
+
+    -- Field order (HYDRA-JSON-FIELD-ORDER-STABLE): declaration order, not alphabetical
+    wireShapeTest "record fields are emitted in declaration order"
+      (T.record (name "test") ["zeta">: T.int32, "alpha">: T.string])
+      (record (name "test") ["zeta">: int32 1, "alpha">: string "a"])
+      "{\"zeta\": 1, \"alpha\": \"a\"}",
+
+    -- Canonical collection order (json-format.md, "Stability of byte order"): ascending, whatever the construction order
+    wireShapeTest "set elements are emitted in canonical order"
+      (T.set T.int32)
+      (set [int32 3, int32 1, int32 2])
+      "[1, 2, 3]",
+    wireShapeTest "set of strings is emitted in canonical order"
+      (T.set T.string)
+      (set [string "b", string "a"])
+      "[\"a\", \"b\"]",
+    wireShapeTest "map entries are emitted in canonical key order"
+      (T.map T.int32 T.string)
+      (Terms.map (Maps.fromList $ Phantoms.list [
+        Phantoms.pair (int32 3) (string "c"),
+        Phantoms.pair (int32 1) (string "a")]))
+      "[{\"key\": 1, \"value\": \"a\"}, {\"key\": 3, \"value\": \"c\"}]"]
