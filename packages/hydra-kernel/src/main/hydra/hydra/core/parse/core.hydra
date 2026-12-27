@@ -547,21 +547,6 @@ term checkNoQuotedChains = λt0.
         _ = recurse `term`} in
   rewriteTermM check t0
 
-## Reject a projection chain ('T/f1/f2') that is not applied to an argument: only an applied chain desugars into projections (#711)
-term checkNoUnappliedChains = λt0.
-  let check := λrecurse, `term`. case Term `term` {
-        project p = ifElse
-            (equal (lists.length (strings.splitOn "/" (Name/ (Projection/fieldName p)))) 1:int32)
-            (recurse `term`)
-            (left (strings.concat [
-              "a projection chain must be applied to an argument (",
-              Name/ (Projection/typeName p),
-              "/",
-              Name/ (Projection/fieldName p),
-              ")"])),
-        _ = recurse `term`} in
-  rewriteTermM check t0
-
 ## Reject an unquote ('$x' / '$(e)') appearing outside any quote (#847)
 term checkNoStrayUnquotes = λt0.
   let isMarker := λn. equal (head (strings.toList (Name/ n))) (given 36:int32) in
@@ -577,6 +562,21 @@ term checkNoStrayUnquotes = λt0.
             (isMarker (Lambda/parameter l))
             (stray (Lambda/parameter l))
             (recurse `term`),
+        _ = recurse `term`} in
+  rewriteTermM check t0
+
+## Reject a projection chain ('T/f1/f2') that is not applied to an argument: only an applied chain desugars into projections (#711)
+term checkNoUnappliedChains = λt0.
+  let check := λrecurse, `term`. case Term `term` {
+        project p = ifElse
+            (equal (lists.length (strings.splitOn "/" (Name/ (Projection/fieldName p)))) 1:int32)
+            (recurse `term`)
+            (left (strings.concat [
+              "a projection chain must be applied to an argument (",
+              Name/ (Projection/typeName p),
+              "/",
+              Name/ (Projection/fieldName p),
+              ")"])),
         _ = recurse `term`} in
   rewriteTermM check t0
 

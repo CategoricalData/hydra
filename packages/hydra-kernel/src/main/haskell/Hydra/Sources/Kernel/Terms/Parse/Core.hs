@@ -607,6 +607,26 @@ checkNoQuotedChains = define "checkNoQuotedChains" $
             string "), so write each step as its own projection"])))]) $
   Rewriting.rewriteTermM @@ var "check" @@ var "t0"
 
+-- | Reject an unquote outside any quote: a term variable or lambda parameter still holding an
+-- unquote marker after parsing (inside a quote, 'expandUnquotes' has already replaced every marker).
+checkNoStrayUnquotes :: TypedTermDefinition (Term -> Either String Term)
+checkNoStrayUnquotes = define "checkNoStrayUnquotes" $
+  doc "Reject an unquote ('$x' / '$(e)') appearing outside any quote (#847)" $
+  "t0" ~>
+  "isMarker" <~ ("n" ~> Equality.equal (Lists.head (Strings.toList $ Core.unName $ var "n")) (just $ int32 36)) $    -- '$'
+  "stray" <~ ("n" ~> left (Strings.concat2 (string "unquote outside a quote: $")
+    (Strings.join (string ":") (Lists.drop (int32 1) (Strings.splitOn (string ":") (Core.unName $ var "n")))))) $
+  "check" <~ ("recurse" ~> "term" ~>
+    match _Term (var "term")
+      (Just $ var "recurse" @@ var "term") [
+      _Term_variable>>: "v" ~>
+        Logic.ifElse (var "isMarker" @@ var "v") (var "stray" @@ var "v") (var "recurse" @@ var "term"),
+      _Term_lambda>>: "l" ~>
+        Logic.ifElse (var "isMarker" @@ (Core.lambdaParameter $ var "l"))
+          (var "stray" @@ (Core.lambdaParameter $ var "l"))
+          (var "recurse" @@ var "term")]) $
+  Rewriting.rewriteTermM @@ var "check" @@ var "t0"
+
 -- | Reject a projection chain ('T/f1/f2') that is not applied to an argument. Only an applied chain is
 -- desugared into projections, so a bare one would survive as a single projection whose field name is the
 -- whole path (#711).
@@ -627,26 +647,6 @@ checkNoUnappliedChains = define "checkNoUnappliedChains" $
             string "/",
             Core.unName $ Core.projectionFieldName $ var "p",
             string ")"])))]) $
-  Rewriting.rewriteTermM @@ var "check" @@ var "t0"
-
--- | Reject an unquote outside any quote: a term variable or lambda parameter still holding an
--- unquote marker after parsing (inside a quote, 'expandUnquotes' has already replaced every marker).
-checkNoStrayUnquotes :: TypedTermDefinition (Term -> Either String Term)
-checkNoStrayUnquotes = define "checkNoStrayUnquotes" $
-  doc "Reject an unquote ('$x' / '$(e)') appearing outside any quote (#847)" $
-  "t0" ~>
-  "isMarker" <~ ("n" ~> Equality.equal (Lists.head (Strings.toList $ Core.unName $ var "n")) (just $ int32 36)) $    -- '$'
-  "stray" <~ ("n" ~> left (Strings.concat2 (string "unquote outside a quote: $")
-    (Strings.join (string ":") (Lists.drop (int32 1) (Strings.splitOn (string ":") (Core.unName $ var "n")))))) $
-  "check" <~ ("recurse" ~> "term" ~>
-    match _Term (var "term")
-      (Just $ var "recurse" @@ var "term") [
-      _Term_variable>>: "v" ~>
-        Logic.ifElse (var "isMarker" @@ var "v") (var "stray" @@ var "v") (var "recurse" @@ var "term"),
-      _Term_lambda>>: "l" ~>
-        Logic.ifElse (var "isMarker" @@ (Core.lambdaParameter $ var "l"))
-          (var "stray" @@ (Core.lambdaParameter $ var "l"))
-          (var "recurse" @@ var "term")]) $
   Rewriting.rewriteTermM @@ var "check" @@ var "t0"
 
 -- | Replace each encoded unquote marker in the encoding of a quoted term or type with the meta term
