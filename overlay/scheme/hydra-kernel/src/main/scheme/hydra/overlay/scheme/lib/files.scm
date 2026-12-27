@@ -240,27 +240,33 @@
 
     ;; Recursively copy a directory tree. destination may already exist (mirrors
     ;; createDirectoryIfMissing in the Haskell reference, Hydra.Haskell.Lib.Files:112).
+    ;; A symbolic link inside the tree is recreated as a link, never followed.
     (define (copy-directory-recursive source destination)
       (if (not (file-exists? destination)) (mkdir destination))
       (for-each
         (lambda (name)
-          (let ((src (string-append source "/" name))
-                (dst (string-append destination "/" name)))
-            (if (path-is-directory? src)
-                (copy-directory-recursive src dst)
-                (copy-file src dst))))
+          (let* ((src (string-append source "/" name))
+                 (dst (string-append destination "/" name))
+                 (type (stat:type (lstat src))))
+            (cond
+              ((eq? type 'symlink)
+               (if (file-exists? dst) (delete-file dst))
+               (symlink (readlink src) dst))
+              ((eq? type 'directory) (copy-directory-recursive src dst))
+              (else (copy-file src dst)))))
         (list-dir source)))
 
-    ;; Recursively remove a directory tree.
+    ;; Recursively remove a directory tree. A symbolic link, at the top or inside the tree, is
+    ;; deleted itself (lstat does not follow it) and never traversed.
     (define (remove-directory-recursive path)
-      (for-each
-        (lambda (name)
-          (let ((full (string-append path "/" name)))
-            (if (path-is-directory? full)
-                (remove-directory-recursive full)
-                (delete-file full))))
-        (list-dir path))
-      (rmdir path))
+      (if (eq? (stat:type (lstat path)) 'directory)
+          (begin
+            (for-each
+              (lambda (name)
+                (remove-directory-recursive (string-append path "/" name)))
+              (list-dir path))
+            (rmdir path))
+          (delete-file path)))
 
     ;; POSIX stat type symbol -> hydra.core.file.FileType union value.
     (define (file-type type-sym)
