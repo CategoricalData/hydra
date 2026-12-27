@@ -101,8 +101,11 @@ sourceSets {
 }
 
 // Bundle headsExtras output into the rollup jar.
+// The json-io based JSON stubs are developer-rollup tooling only: they stay out of the published artifact.
 jar {
-    from sourceSets.headsExtras.output
+    from(sourceSets.headsExtras.output) {
+        exclude 'hydra/json/**'
+    }
 }
 
 dependencies {
@@ -114,8 +117,8 @@ dependencies {
 
     // json-io powers JsonIoCoder.java in headsExtras (the JSON serialization stub
     // for the bootstrap demo). Kept as a hydra-java dep until JsonIoCoder
-    // either moves to a binding or is replaced.
-    api group: 'com.cedarsoftware', name: 'json-io', version: '4.14.1'
+    // either moves to a binding or is replaced. Not exposed to consumers of the artifact.
+    implementation group: 'com.cedarsoftware', name: 'json-io', version: '4.14.1'
 
     testImplementation 'org.apache.commons:commons-csv:1.10.0'
 }
