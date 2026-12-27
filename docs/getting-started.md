@@ -404,9 +404,8 @@ A handful of module names you'll touch most often as a library user:
 | `hydra.core.overlay.java.util.Either` (Java) | Functional-style result wrapper; hand-written overlay type, not generated. Haskell uses native `Either`. |
 | `hydra.core.reflect` | Runtime reflection on the kernel types (`literalType`, `literalVariant`, etc.). |
 
-The full primitive lexicon is in
-[`docs/hydra-lexicon.txt`](https://github.com/CategoricalData/hydra/blob/main/docs/hydra-lexicon.txt)
-(~290 primitives with their type signatures, organized into 21 `hydra.core.lib.<sub>` module names).
+Every primitive, with its type signature, is listed in the specification's
+[primitives reference](specification/primitives/index.md).
 
 ---
 
