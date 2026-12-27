@@ -2,7 +2,7 @@
   "name": "hydra-language",
   "displayName": "Hydra language support",
   "description": "Syntax highlighting and editing support for the Hydra translingual graph language (.hydra textual syntax).",
-  "version": "0.20.0",
+  "version": "0.19.0",
   "comment-version": "TODO(#806): CI should overwrite 'version' from Hydra's single version number at package time rather than hardcoding here.",
   "publisher": "categoricaldata",
   "comment-publisher": "TODO(#495): confirm publisher ID / display name / icon with branding issue before first publish. Marketplace publisher 'Hydra' and Open VSX namespace 'hydra' are taken.",
@@ -13,7 +13,7 @@
     "directory": "editors/vscode"
   },
   "engines": {
-    "vscode": "^1.75.0"
+    "vscode": "^1.82.0"
   },
   "categories": [
     "Programming Languages"
@@ -27,7 +27,22 @@
   ],
   "main": "./out/extension.js",
   "activationEvents": ["onLanguage:hydra"],
+  "comment-capabilities": "Full support in untrusted/virtual workspaces holds only while the extension runs nothing named by the workspace: the sole setting is the boolean hydra.languageServer.enabled, the server path is fixed inside the extension directory, and the server reads no files. Re-check (and use \"limited\" with restrictedConfigurations) before adding any path, command or file-reading feature.",
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": true
+  },
   "contributes": {
+    "configuration": {
+      "title": "Hydra",
+      "properties": {
+        "hydra.languageServer.enabled": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Start the Hydra language server (formatting only; experimental). Requires a build that bundles `out/server.cjs`. Reload the window after changing."
+        }
+      }
+    },
     "languages": [
       {
         "id": "hydra",
@@ -57,15 +72,18 @@
   },
   "scripts": {
     "bundle:server": "NODE_PATH=node_modules esbuild ../../dist/typescript/hydra-lsp/src/main/typescript/hydra/lsp/overlay/typescript/main.ts --bundle --platform=node --format=cjs --outfile=out/server.cjs",
-    "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./",
+    "typecheck": "tsc -p ./ --noEmit",
+    "compile": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=out/extension.js --sourcemap",
+    "watch": "npm run compile -- --watch",
     "test:grammar": "vscode-tmgrammar-test -g syntaxes/hydra.tmLanguage.json \"tests/scopes/*.hydra\"",
     "test:corpus:refresh": "bash tests/refresh-corpus.sh",
     "test:corpus": "vscode-tmgrammar-snap -g syntaxes/hydra.tmLanguage.json \"tests/corpus/*.hydra\"",
     "test:legacy": "vscode-tmgrammar-snap -g syntaxes/hydra.tmLanguage.json \"tests/legacy-0181/*.hydra\"",
     "test:samples": "vscode-tmgrammar-snap -g syntaxes/hydra.tmLanguage.json \"samples/*.hydra\"",
-    "test:server": "node tests/lsp-smoke.cjs out/server.cjs",
-    "test": "npm run test:grammar && npm run test:corpus && npm run test:legacy && npm run test:samples",
+    "test:activation": "npm run typecheck && npm run compile && node tests/activation.cjs",
+    "test:guard": "node tests/format-guard.cjs",
+    "test:server": "node tests/lsp-smoke.cjs out/server.cjs && node tests/lsp-limits.cjs out/server.cjs && node tests/json-convert.cjs",
+    "test": "npm run test:guard && npm run test:activation && npm run test:grammar && npm run test:corpus && npm run test:legacy && npm run test:samples",
     "package": "vsce package"
   },
   "dependencies": {
@@ -73,7 +91,7 @@
   },
   "devDependencies": {
     "@types/node": "^18.19.0",
-    "@types/vscode": "^1.75.0",
+    "@types/vscode": "^1.82.0",
     "@vscode/vsce": "^2.24.0",
     "esbuild": "^0.21.5",
     "typescript": "^5.4.0",

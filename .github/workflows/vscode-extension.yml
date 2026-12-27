@@ -59,8 +59,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Compile the extension host
-        run: npm run compile
+      - name: Typecheck and bundle the extension host
+        # esbuild bundles vscode-languageclient into out/extension.js: the .vsix is packaged without node_modules (#1047).
+        run: npm run typecheck && npm run compile
+
+      - name: Activation test (package the .vsix, unpack it without node_modules, activate it)
+        run: npm run test:activation
+
+      - name: Formatting safety guard
+        run: npm run test:guard
 
       - name: Grammar scope tests
         run: npm run test:grammar

@@ -14,7 +14,7 @@
 
 import * as fs from 'fs';
 import * as vscode from 'vscode';
-import { LanguageClient, TransportKind } from 'vscode-languageclient/node';
+import type { LanguageClient } from 'vscode-languageclient/node';
 
 let client: LanguageClient | undefined;
 
@@ -83,24 +83,36 @@ export function activate(context: vscode.ExtensionContext): void {
   startLanguageServer(context);
 }
 
-// Starts the bundled Hydra language server (#836; produced by `npm run bundle:server`) over stdio.
-// If the bundle is absent the extension still works for highlighting and abbreviations.
+// Starts the bundled Hydra language server (#836; produced by `npm run bundle:server`) over stdio, but only
+// when the user opts in with `hydra.languageServer.enabled` (default false, #1047): the server's only feature
+// is formatting, which is not yet canonical for every module. Highlighting, snippets and Unicode input never
+// depend on it. The client library is loaded lazily, so a failure to start it cannot break activation.
 function startLanguageServer(context: vscode.ExtensionContext): void {
-  const serverModule = context.asAbsolutePath('out/server.cjs');
-  if (!fs.existsSync(serverModule)) {
-    console.log('Hydra language server bundle not found at ' + serverModule + '; running without diagnostics/formatting.');
+  if (!vscode.workspace.getConfiguration('hydra').get<boolean>('languageServer.enabled', false)) {
     return;
   }
-  client = new LanguageClient(
-    'hydra',
-    'Hydra language server',
-    {
-      run: { module: serverModule, transport: TransportKind.stdio },
-      debug: { module: serverModule, transport: TransportKind.stdio },
-    },
-    { documentSelector: [{ language: 'hydra' }] },
-  );
-  void client.start();
+  const serverModule = context.asAbsolutePath('out/server.cjs');
+  if (!fs.existsSync(serverModule)) {
+    void vscode.window.showWarningMessage(
+      'Hydra language server is enabled, but this build does not include it (expected ' + serverModule + ').');
+    return;
+  }
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const { LanguageClient, TransportKind } = require('vscode-languageclient/node');
+    client = new LanguageClient(
+      'hydra',
+      'Hydra language server',
+      {
+        run: { module: serverModule, transport: TransportKind.stdio },
+        debug: { module: serverModule, transport: TransportKind.stdio },
+      },
+      { documentSelector: [{ language: 'hydra' }] },
+    );
+    void client?.start();
+  } catch (e) {
+    void vscode.window.showErrorMessage('Hydra language server failed to start: ' + String(e));
+  }
 }
 
 export function deactivate(): Thenable<void> | undefined {

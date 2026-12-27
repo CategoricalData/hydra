@@ -7,3 +7,4 @@ tsconfig.json
 .gitignore
 node_modules/**
 samples/**
+CONTRIBUTING.md

@@ -20,6 +20,7 @@
 #   demos/bootstrapping/resources/java/build.gradle
 #   packages/hydra-scala/build.sbt
 #   heads/python/pyproject.toml
+#   editors/vscode/package.json (and package-lock.json)
 #   demos/bootstrapping/resources/python/pyproject.toml
 #   README.md
 
@@ -117,6 +118,13 @@ patch "$REPO_ROOT/heads/typescript/package.json" \
 
 patch "$REPO_ROOT/demos/bootstrapping/resources/typescript/package.json" \
     "s/\"version\": \"[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\"/\"version\": \"$VERSION\"/"
+
+# VS Code extension (#1047): package.json, and the root entries (first lines) of its lockfile
+patch "$REPO_ROOT/editors/vscode/package.json" \
+    "s/^  \"version\": \"[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\"/  \"version\": \"$VERSION\"/"
+
+patch "$REPO_ROOT/editors/vscode/package-lock.json" \
+    "1,10s/\"version\": \"[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\"/\"version\": \"$VERSION\"/"
 
 # README.md: version references.
 # NOTE: README's "latest Hydra release" line states the latest *published* version
