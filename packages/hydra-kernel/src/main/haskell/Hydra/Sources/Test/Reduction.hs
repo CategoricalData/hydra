@@ -24,6 +24,7 @@ import qualified Hydra.Sources.Kernel.Terms.Print.Core as PrintCore
 import qualified Hydra.Sources.Kernel.Terms.Reduction as Reduction
 import qualified Hydra.Core.Dsl.Lib.Eithers as Eithers
 import qualified Hydra.Core.Overlay.Haskell.Dsl.Prims as Prims
+import qualified Hydra.Core.Lib.Functions as DefFunctions
 import qualified Hydra.Core.Lib.Lists as DefLists
 import qualified Hydra.Core.Lib.Math as DefMath
 import qualified Hydra.Core.Lib.Sets as DefSets
@@ -64,8 +65,88 @@ allTests = definitionInModule module_ "allTests" $
       listReductionTests,
       optionalReductionTests,
       alphaConversionTests,
+      contractionRuleTests,
+      evaluationStrategyTests,
       typeReductionTests,
       etaExpandTermGroup]
+
+-- | Test cases for the contraction rules of the reduction semantics (reduction.md section 3)
+-- Property: (proj) selects the named field of a record.
+-- Property: (case) applies the matching handler to the payload; (case_d) returns the default unapplied.
+-- Property: (unwrap) removes the wrapper.
+-- Property: (delta-prim) applies surplus arguments to the result; an unsaturated primitive is left alone.
+-- Property: an eliminator with no matching alternative, or applied to the wrong shape, fails (section 5).
+contractionRuleTests :: TypedTerm TestGroup
+contractionRuleTests = subgroup "contraction rules" [
+  test "projection selects the field"
+    (project (nm "Person") (nm "firstName") @@ person)
+    (string "Alice"),
+  test "projection selects a non-first field"
+    (project (nm "Person") (nm "age") @@ person)
+    (int32 30),
+  test "case applies the matching handler to the payload"
+    (numberCases (Phantoms.nothing) @@ inject (nm "Number") "int" (int32 5))
+    (int32 5),
+  test "case applies the handler of the other variant"
+    (numberCases (Phantoms.nothing) @@ inject (nm "Number") "float" (float32 1.5))
+    (int32 0),
+  test "case default is returned, not applied to the payload"
+    (match (nm "Number") (Phantoms.just (string "other")) [
+        (nm "int", lambda "i" (string "int"))] @@ inject (nm "Number") "float" (float32 1.0))
+    (string "other"),
+  test "case with a matching handler ignores the default"
+    (match (nm "Number") (Phantoms.just (string "other")) [
+        (nm "int", lambda "i" (var "i"))] @@ inject (nm "Number") "int" (int32 7))
+    (int32 7),
+  failure "case without a handler or default fails"
+    (match (nm "Number") Phantoms.nothing [
+        (nm "int", lambda "i" (var "i"))] @@ inject (nm "Number") "float" (float32 1.0)),
+  test "unwrap removes the wrapper"
+    (unwrap (nm "StringAlias") @@ wrap (nm "StringAlias") (string "hello"))
+    (string "hello"),
+  failure "projection applied to a non-record fails"
+    (project (nm "Person") (nm "firstName") @@ int32 42),
+  test "surplus arguments are applied to the primitive's result"
+    (primitive DefFunctions.identity @@ lambda "x" (var "x") @@ int32 7)
+    (int32 7),
+  test "unsaturated primitive application is left unchanged"
+    (primitive DefMath.add @@ int32 1)
+    (primitive DefMath.add @@ int32 1)]
+  where
+    test name input output = evalCase name input output
+    failure name input = reduceFailureCase name input
+    person = record (nm "Person") [
+      (nm "firstName", string "Alice"),
+      (nm "lastName", string "Smith"),
+      (nm "age", int32 30)]
+    numberCases def = match (nm "Number") def [
+      (nm "int", lambda "i" (var "i")),
+      (nm "float", lambda "f" (int32 0))]
+
+-- | Test cases for the eager and lazy evaluation strategies (reduction.md section 4)
+-- Property: eager evaluation does not reduce the body of a lambda.
+-- Property: lazy evaluation reduces only the root, to head form; arguments are reduced on demand.
+-- Property: on a terminating closed term, eager and lazy evaluation agree.
+evaluationStrategyTests :: TypedTerm TestGroup
+evaluationStrategyTests = subgroup "evaluation strategy" [
+  evalCase "eager evaluation does not reduce under a lambda"
+    (lambda "x" (primitive DefMath.add @@ int32 1 @@ int32 2))
+    (lambda "x" (primitive DefMath.add @@ int32 1 @@ int32 2)),
+  evalCase "eager evaluation reduces list elements"
+    (list [primitive DefMath.add @@ int32 1 @@ int32 2])
+    (list [int32 3]),
+  lazyCase "lazy evaluation does not descend into list elements"
+    (list [primitive DefMath.add @@ int32 1 @@ int32 2])
+    (list [primitive DefMath.add @@ int32 1 @@ int32 2]),
+  lazyCase "lazy evaluation reduces primitive arguments on demand"
+    (primitive DefMath.add @@ (primitive DefMath.add @@ int32 1 @@ int32 1) @@ int32 1)
+    (int32 3),
+  lazyCase "lazy evaluation agrees with eager on a beta redex"
+    (lambda "x" (primitive DefMath.add @@ var "x" @@ int32 1) @@ int32 41)
+    (int32 42),
+  evalCase "eager evaluation agrees with lazy on a beta redex"
+    (lambda "x" (primitive DefMath.add @@ var "x" @@ int32 1) @@ int32 41)
+    (int32 42)]
 
 -- | Test cases for alpha conversion (variable renaming in lambda calculus)
 -- Property: Variables are correctly substituted at all levels.
@@ -205,6 +286,24 @@ etaExpandTermGroup = subgroup "etaExpandTerm" [
 -- Helper for single-binding let
 letExpr :: String -> TypedTerm Term -> TypedTerm Term -> TypedTerm Term
 letExpr varName value body = lets [(nm varName, value)] body
+
+-- | Universal test case which reduces a term lazily and compares the result
+lazyCase :: String -> TypedTerm Term -> TypedTerm Term -> TypedTerm TestCaseWithMetadata
+lazyCase cname input output = universalCase cname
+  (Eithers.either
+    (Phantoms.lambda "e" $ Phantoms.string "<<eval error>>")
+    (Phantoms.lambda "t" $ PrintCore.term # Phantoms.var "t")
+    (Reduction.reduceTerm # TestGraph.testContext # TestGraph.testGraph # Phantoms.boolean False # input))
+  (showTerm output)
+
+-- | Universal test case which expects reduction to fail
+reduceFailureCase :: String -> TypedTerm Term -> TypedTerm TestCaseWithMetadata
+reduceFailureCase cname input = universalCase cname
+  (Eithers.either
+    (Phantoms.lambda "e" $ Phantoms.string "<<eval error>>")
+    (Phantoms.lambda "t" $ Phantoms.string "<<unexpected success>>")
+    (Reduction.reduceTerm # TestGraph.testContext # TestGraph.testGraph # Phantoms.boolean True # input))
+  (Phantoms.string "<<eval error>>")
 
 -- | Test cases for list reduction
 listReductionTests :: TypedTerm TestGroup
