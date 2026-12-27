@@ -6371,45 +6371,87 @@
                                               "let": {
                                                 "bindings": [
                                                   {
-                                                    "name": "undefined",
+                                                    "name": "unquantified",
                                                     "term": {
                                                       "application": {
                                                         "function": {
                                                           "application": {
                                                             "function": {
                                                               "typeApplication": {"body": {"variable": "hydra.core.lib.sets.difference"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                            "argument": {"variable": "freeVars"}}},
-                                                        "argument": {"variable": "resolvedNames"}}},
+                                                            "argument": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                "argument": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "typeApplication": {
+                                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.maps.keys"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                        "type": {"variable": "hydra.core.model.TypeVariableConstraints"}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "constraints"}},
+                                                                        "argument": {"variable": "ts"}}}}}}}}},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {
+                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                            "argument": {
+                                                              "application": {
+                                                                "function": {"project": {"typeName": "hydra.core.model.TypeScheme", "fieldName": "variables"}},
+                                                                "argument": {"variable": "ts"}}}}}}},
                                                     "typeScheme": {"variables": [], "body": {"set": {"variable": "hydra.core.model.Name"}}, "constraints": []}}],
                                                 "body": {
-                                                  "application": {
-                                                    "function": {
+                                                  "let": {
+                                                    "bindings": [
+                                                      {
+                                                        "name": "undefined",
+                                                        "term": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.sets.union"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                "argument": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.sets.difference"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                        "argument": {"variable": "freeVars"}}},
+                                                                    "argument": {"variable": "resolvedNames"}}}}},
+                                                            "argument": {"variable": "unquantified"}}},
+                                                        "typeScheme": {"variables": [], "body": {"set": {"variable": "hydra.core.model.Name"}}, "constraints": []}}],
+                                                    "body": {
                                                       "application": {
                                                         "function": {
                                                           "application": {
                                                             "function": {
-                                                              "typeApplication": {
-                                                                "body": {
-                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                                "type": {"optional": {"variable": "t1"}}}},
-                                                            "argument": {
                                                               "application": {
-                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.head"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                "function": {
+                                                                  "typeApplication": {
+                                                                    "body": {
+                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                    "type": {"optional": {"variable": "t1"}}}},
                                                                 "argument": {
                                                                   "application": {
-                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.sets.toList"}, "type": {"variable": "hydra.core.model.Name"}}},
-                                                                    "argument": {"variable": "undefined"}}}}}}},
-                                                        "argument": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "t1"}}}}},
-                                                    "argument": {
-                                                      "lambda": {
-                                                        "parameter": "firstUndefined",
-                                                        "domain": {"variable": "hydra.core.model.Name"},
-                                                        "body": {"application": {"function": {"variable": "mkError"}, "argument": {"variable": "firstUndefined"}}}}}}}}}}}}}}}}}}}}},
+                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.head"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.sets.toList"}, "type": {"variable": "hydra.core.model.Name"}}},
+                                                                        "argument": {"variable": "undefined"}}}}}}},
+                                                            "argument": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "t1"}}}}},
+                                                        "argument": {
+                                                          "lambda": {
+                                                            "parameter": "firstUndefined",
+                                                            "domain": {"variable": "hydra.core.model.Name"},
+                                                            "body": {"application": {"function": {"variable": "mkError"}, "argument": {"variable": "firstUndefined"}}}}}}}}}}}}}}}}}}}}}}},
                     "annotation": {
                       "map": [
                         {
                           "key": {"variable": "description"},
-                          "value": {"literal": {"string": "Check a type scheme for type variables not bound by the scheme or the current scope"}}}]}}}}}}}}},
+                          "value": {
+                            "literal": {
+                              "string": "Check a type scheme for type variables not bound by the scheme or the current scope, and for constraints on a variable the scheme does not quantify"}}}]}}}}}}}}},
     {
       "term": {
         "name": "hydra.core.validate.model.checkVoid",
