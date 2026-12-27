@@ -146,7 +146,40 @@ use the ShowCore helpers (`list_`, `optional_`, ...) for structured values (see
 `Test/Dependencies` and `Test/Sorting` for the idiom), `Literals.binaryToBase64`
 (base64) for binary, or `stringEvalPair`/`evalPair` with an explicit print function.
 
-### 4. Build and test
+### 4. Check the sources offline
+
+Before any sync, run the offline check.
+It needs no Haskell build and no build lane, and finishes in minutes:
+
+```bash
+bin/check-hydra-sources.sh [--infer] [--compare REV] [FILES...]
+```
+
+By default it parses the edited `.hydra` modules against the `dist/json` dependency modules with the generated Python kernel.
+It reports every unresolved or ambiguous name (one per definition), imports used without their alias, definitions out of
+alphabetical order, and a syntax error per file.
+It resolves names the way the build does, so a file that passes here resolves in the build.
+The ordering rule applies to main modules only, and is fatal only in the strict packages, as in the build.
+
+- `--infer` also type-infers the modules against their transitive dependencies (a minute or two for a few modules).
+  It catches what name resolution cannot, such as a wrong argument type or a nonexistent library function.
+- Each edited Haskell twin is type-checked with `ghc -fno-code`, with one status per twin: OK, FAILED, or UNCHECKED
+  (a module it imports failed).
+  A twin of a module you changed can fail with "not in scope" until the sync regenerates the module it imports.
+- `--twin-compare` compares each edited hydra-kernel `.hydra` module with its Haskell DSL twin, as the structural-equality
+  test does (a doc string shorter in the twin, renamed binders); it names the definition and the first differing character.
+  It takes about 4 minutes of ghc and no stack build.
+- `--compare REV` reports definitions added, removed or changed relative to the same modules at `REV`,
+  which catches a mechanical rewrite that parses cleanly but drops data.
+- `--update-json PKG` and `--regenerate` run the Java host (the whole package, heavier; `--regenerate` is opt-in for
+  changes to kernel types, needs a prebuilt local Java host, and takes 30 minutes or more for hydra-kernel, so prefer a sync there).
+- Without `FILES`, it checks the files changed since the merge-base with `origin/main`.
+- Dependencies come from the worktree's own `dist/json`; a stale `dist/json` can make a name look unresolved, and the
+  error then says so.
+- Every JVM and ghc step runs under a memory guard: it refuses to start, and stops mid-run, when available memory falls
+  below 6 GB.
+
+### 5. Build and test
 
 Build the Haskell code:
 ```bash
@@ -161,7 +194,7 @@ stack test
 
 The test framework automatically discovers and runs tests from all modules in `Sources/Test/`.
 
-### 5. Debug failures
+### 6. Debug failures
 
 Common issues when tests fail:
 

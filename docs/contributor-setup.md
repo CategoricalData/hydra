@@ -295,6 +295,17 @@ the script still reports it as present; consult the per-tool notes above for ver
 
 If `bin/check-env.sh` does not exist yet in your checkout, install tools manually from the lists above.
 
+## Checking sources before a sync
+
+`bin/check-hydra-sources.sh` is the step before any sync.
+It parses and resolves edited `.hydra` modules (with `--infer`, also type-infers them) and type-checks their Haskell twins
+offline, without a Haskell build, so a misspelled name or a missing import alias shows up in minutes rather than after
+a full sync.
+It needs a generated Python kernel (`dist/python/hydra-kernel`, from `bin/sync-python.sh`; without one it uses the
+published `hydra-python` host in a private virtual environment) and the stack toolchain's GHC for twins, and it refuses
+to run with less than 6 GB of available memory.
+See [Extending tests](recipes/extending-tests.md#4-check-the-sources-offline).
+
 ## Next steps
 
 Once your environment is set up:
