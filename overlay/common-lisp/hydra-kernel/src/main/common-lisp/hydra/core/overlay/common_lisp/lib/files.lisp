@@ -68,36 +68,59 @@
         (when (stringp comp) (push (cons :dir comp) result))))
     result))
 
-;; Recursively copy a directory tree using only portable ANSI CL.
-(defun hydra-files-copy-directory (source destination)
-  (let* ((source-dir (if (char= (char source (1- (length source))) #\/)
-                         source (concatenate 'string source "/")))
-         (dest-dir (if (char= (char destination (1- (length destination))) #\/)
-                      destination (concatenate 'string destination "/"))))
-    (ensure-directories-exist dest-dir)
-    (dolist (entry (hydra-files-list-entries source-dir))
-      (let* ((kind (car entry)) (name (cdr entry))
-             (src (concatenate 'string source-dir name))
-             (dst (concatenate 'string dest-dir name)))
-        (if (eq kind :dir)
-            (hydra-files-copy-directory src dst)
-            (with-open-file (in src :direction :input :element-type '(unsigned-byte 8))
-              (let ((buf (make-array (file-length in) :element-type '(unsigned-byte 8))))
-                (read-sequence buf in)
-                (with-open-file (out dst :direction :output :element-type '(unsigned-byte 8)
-                                         :if-exists :supersede :if-does-not-exist :create)
-                  (write-sequence buf out)))))))))
+;; Copy one regular file's bytes.
+(defun hydra-files-copy-bytes (src dst)
+  (with-open-file (in src :direction :input :element-type '(unsigned-byte 8))
+    (let ((buf (make-array (file-length in) :element-type '(unsigned-byte 8))))
+      (read-sequence buf in)
+      (with-open-file (out dst :direction :output :element-type '(unsigned-byte 8)
+                               :if-exists :supersede :if-does-not-exist :create)
+        (write-sequence buf out)))))
 
-;; Recursively remove a directory tree using only portable ANSI CL.
+;; Names of a directory's entries (excluding "." and ".."), read without following links.
+#+sbcl
+(defun hydra-files-entry-names (path)
+  (let ((dir (sb-posix:opendir path)))
+    (unwind-protect
+         (loop for ent = (sb-posix:readdir dir)
+               until (sb-alien:null-alien ent)
+               for name = (sb-posix:dirent-name ent)
+               unless (or (string= name ".") (string= name ".."))
+                 collect name)
+      (sb-posix:closedir dir))))
+
+;; Recursively remove a directory tree. A symbolic link, whether at the top or inside the tree,
+;; is unlinked itself and never traversed.
 (defun hydra-files-remove-directory (path)
-  (let ((dirpath (if (char= (char path (1- (length path))) #\/)
-                     path (concatenate 'string path "/"))))
-    (dolist (entry (hydra-files-list-entries dirpath))
-      (let* ((kind (car entry)) (name (cdr entry)) (full (concatenate 'string dirpath name)))
-        (if (eq kind :dir)
-            (hydra-files-remove-directory full)
-            (delete-file full))))
-    #+sbcl (sb-posix:rmdir (string-right-trim "/" dirpath))))
+  #+sbcl
+  (let ((p (if (string= path "/") path (string-right-trim "/" path))))
+    (if (sb-posix:s-isdir (sb-posix:stat-mode (sb-posix:lstat p)))
+        (progn
+          (dolist (name (hydra-files-entry-names p))
+            (hydra-files-remove-directory (concatenate 'string p "/" name)))
+          (sb-posix:rmdir p))
+        (sb-posix:unlink p)))
+  #-sbcl (error "removeDirectory requires SBCL"))
+
+;; Recursively copy a directory tree. A symbolic link inside the tree is recreated as a link with the same
+;; target; it is never followed, so nothing outside the tree is copied in.
+(defun hydra-files-copy-directory (source destination)
+  #+sbcl
+  (let ((src-dir (string-right-trim "/" source))
+        (dst-dir (string-right-trim "/" destination)))
+    (unless (probe-file (concatenate 'string dst-dir "/"))
+      (sb-posix:mkdir dst-dir #o777))
+    (dolist (name (hydra-files-entry-names src-dir))
+      (let* ((src (concatenate 'string src-dir "/" name))
+             (dst (concatenate 'string dst-dir "/" name))
+             (mode (sb-posix:stat-mode (sb-posix:lstat src))))
+        (cond
+          ((sb-posix:s-islnk mode)
+           (when (ignore-errors (sb-posix:lstat dst)) (sb-posix:unlink dst))
+           (sb-posix:symlink (sb-posix:readlink src) dst))
+          ((sb-posix:s-isdir mode) (hydra-files-copy-directory src dst))
+          (t (hydra-files-copy-bytes src dst))))))
+  #-sbcl (error "copy requires SBCL"))
 
 ;; ---- Primitives ----
 
