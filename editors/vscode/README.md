@@ -25,20 +25,26 @@ source — and any `.hydra` you write — proper highlighting on first contact.
   their type variables are scoped), annotation maps `@{key = value}`, the `# hydra-syntax: 2` marker, reserved
   words as bare field names, name literals `&name` and unquotes `$x` / `$(…)` (#847).
 - **Editing support** via `language-configuration.json`: `#` line-comment toggling, bracket
-  matching and auto-closing for `()`, `⟨⟩`, `{}`, `[]`, `<>`, and auto-closing quotes and
-  backticks.
+  matching and auto-closing for `()`, `⟨⟩`, `{}`, `[]`, and auto-closing quotes and backticks
+  (`<` and `>` are comparison operators, so they are not treated as brackets).
 - **Unicode input** (see below): type `\lambda`, `\to`, `\forall`, … and accept the
   completion to insert `λ`, `→`, `∀`. Snippets for the common forms (module header,
   definition, lambda, `let … in`, `case`) are included too.
 
-Language intelligence comes from the Hydra language server
-([#808](https://github.com/CategoricalData/hydra/issues/808)), whose first increment
-([#836](https://github.com/CategoricalData/hydra/issues/836)) the extension starts over stdio when the
-bundled server (`out/server.cjs`) is present.
-Today the server implements **document formatting** (canonical form, via `Format Document`);
-diagnostics are wired but not yet produced (they follow the module source-span work in #834).
-Go-to-definition, hover and name completion are later increments.
-Without the bundle the extension still provides highlighting, snippets and Unicode input.
+### Language server: off by default
+
+This release ships as a **highlighting and editing extension**; the language server is **disabled by default**
+and is not included in the packaged `.vsix`.
+Its only feature today is document formatting, which is still experimental
+([#836](https://github.com/CategoricalData/hydra/issues/836), tracked in
+[#1047](https://github.com/CategoricalData/hydra/issues/1047)).
+A development build that bundles the server starts it only when you set `hydra.languageServer.enabled` to `true`
+(reload the window afterwards).
+Formatting then **refuses**, with a message saying why, to touch a document that contains `#` comments, unknown
+`## @key` lines, or the forms the printer cannot reproduce (`quote`, `&name`, `>>`, `|>`), because formatting would
+silently delete or rewrite them.
+Diagnostics, go-to-definition, hover and name completion are later increments
+([#808](https://github.com/CategoricalData/hydra/issues/808)).
 
 ## Unicode input
 
@@ -88,10 +94,11 @@ globally and opt a hydra-synth project back to JavaScript, or the reverse.
 
 ## Trying it out
 
-The extension is not yet published (see [Publishing](#publishing)). To try it:
+The extension is not yet published; publishing waits for the maintainer's review and a final name
+([#495](https://github.com/CategoricalData/hydra/issues/495)). To try it:
 
 1. Install it. Either download the `hydra-language-vsix` artifact from a green "VS Code extension" CI run and
-   run **Extensions: Install from VSIX…** in VS Code, or build it locally with `npm run compile && npm run package`.
+   run **Extensions: Install from VSIX…** in VS Code, or build it locally (see [CONTRIBUTING.md](CONTRIBUTING.md)).
    In IntelliJ, the TextMate Bundles plugin can load this folder (`editors/vscode`) directly.
 2. Open [`samples/tour.hydra`](samples/tour.hydra), which uses every form the grammar highlights, and any kernel
    module, e.g. `packages/hydra-kernel/src/main/hydra/hydra/core/lib/maps.hydra`.
@@ -109,52 +116,8 @@ A TextMate grammar sees one line at a time and knows nothing about types, so a f
 - A type variable outside a type keyword's arguments, as in `(x: x)`, has the plain variable colour.
 - `map{f x = 1}` is coloured like a `case` branch.
 - The braces after `case T x` and in `record{…}` / `union{…}` have no bracket colour.
-- Hover, go-to-definition, diagnostics and name completion belong to the language server
-  ([#808](https://github.com/CategoricalData/hydra/issues/808)), not this extension.
-
-## Development
-
-```sh
-npm install
-npm run compile        # typecheck + build the extension host (out/)
-npm run bundle:server  # bundle the generated hydra-lsp server into out/server.cjs (needs dist/typescript/hydra-lsp)
-npm run test:server    # LSP stdio smoke test against out/server.cjs
-npm run test:grammar   # scope-assertion tests (tests/scopes/*.hydra)
-npm run test:corpus    # snapshot tests against the kernel's own .hydra sources
-npm run test:legacy    # snapshot tests against the frozen 0.18.1-syntax fixtures
-npm run test:samples   # snapshot test of samples/tour.hydra
-npm test               # both
-npm run package         # produce a .vsix
-```
-
-### Grammar tests
-
-Three layers:
-
-- **`tests/scopes/*.hydra`** — hand-authored `vscode-tmgrammar-test` scope assertions, the
-  stable unit suite. Each file is itself valid `.hydra` (assertions ride on `#` comment
-  lines). Covers forms the kernel corpus does not exercise: suffixed/binary/decimal
-  literals, `let … in`, `case`, nominal sugar (`Name{…}` / `Name[…]`, #809), and the
-  #811 operator sugar.
-- **`tests/corpus/*.hydra` + `*.snap`** — snapshot tests run against a flat copy of every
-  `.hydra` file found recursively under `packages/hydra-kernel/src/main/hydra/` (each module
-  sits at the path spelled by its namespace). `npm run test:corpus:refresh` re-copies the
-  sources and regenerates the snapshots; CI re-runs it and fails if they drift. This is the
-  intended coupling: a change to `syntax.md` / the kernel sources breaks the grammar tests
-  until the grammar catches up.
-- **`tests/legacy-0181/*.hydra` + `*.snap`**: five kernel modules frozen at tag `0.18.1`, so the older notation
-  (backticked reserved words, `λx.body`) keeps highlighting. `npm run test:legacy` checks them.
-
-The grammar is the **single source of truth** for Hydra highlighting. The IntelliJ plugin,
-the docs site (e.g. via Shiki) and a future GitHub Linguist entry can all reuse
-`syntaxes/hydra.tmLanguage.json`.
-
-## Publishing
-
-Targets both the VS Code Marketplace and [Open VSX](https://open-vsx.org/) (which serves
-VSCodium, Cursor and other editors). The extension has its own version number in
-`package.json` (it is not yet bumped by `bin/bump-version.sh`). Publisher ID, display name and icon are pending the Hydra branding issue
-([#495](https://github.com/CategoricalData/hydra/issues/495)).
+- Hover, go-to-definition, diagnostics and name completion are not provided yet
+  ([#808](https://github.com/CategoricalData/hydra/issues/808)).
 
 ## License
 
