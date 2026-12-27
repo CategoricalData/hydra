@@ -1,0 +1,6 @@
+# SYNTAX TEST "source.hydra" "doc-comment @comment directive (#1047)"
+
+## A documented module.
+## @comment a remark
+#  ^^^^^^^^ keyword.other.documentation.directive.hydra
+module hydra.test.doc

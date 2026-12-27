@@ -1,6 +1,5 @@
 # SYNTAX TEST "source.hydra" "forward-looking #811 operator/do/pattern sugar"
-# These forms are RESERVED in syntax.md §3 but not yet accepted by the parser. The
-# TextMate grammar tokenizes them anyway (highlighting-only); see the grammar's
+# These forms are the #811 sugar of syntax.md §3; the TextMate grammar only tokenizes them (highlighting-only); see the grammar's
 # #operators-reserved comment. If #811 lands with different spellings, update here.
 
 module hydra.test.reserved
@@ -27,8 +26,14 @@ term pipe = x |> f |> g
 #             ^^ keyword.operator.pipeline.reserved.hydra
 #                  ^^ keyword.operator.pipeline.reserved.hydra
 
+term comp = f >> g
+#             ^^ keyword.operator.composition.reserved.hydra
+
 term cat = x ++ y
-#            ^^ keyword.operator.concat.reserved.hydra
+#            ^^ - keyword.operator
 
 term neg = !x
 #          ^ keyword.operator.negation.reserved.hydra
+
+term sequence = do maybe {x <- f, g x}
+#               ^^ keyword.control.hydra

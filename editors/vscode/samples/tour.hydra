@@ -43,4 +43,4 @@ term kindOf = λd. case Definition d {type td = "type", term tm = "term", primit
 
 ## Name literals and quotation (#847).
 term ref = &hydra.example.tour.area
-term q = quote (f $x $(g y))
+term q = quote term (f $x $(g y))

@@ -205,8 +205,8 @@
           "end": "$",
           "patterns": [
             {
-              "comment": "@key metadata lines inside a doc comment (§6.2): @seeAlso @availableSince @deprecatedSince @requirement @recommendation, plus @param/@return for the named-primitive-parameter signatures introduced with the whole-kernel .hydra switch (#837, batch 30). Anchored with a '(?<=## )' lookbehind so the directive is only recognized at the start of a doc-comment line ('## @key …'), NOT for an incidental '@word' buried in prose or a string (e.g. '{@type …}' JavaDoc-style inline markup, or an email address). NOTE: syntax.md §6.2 does not yet document @param/@return — flagged to staging as a spec gap to close under #837.",
-              "match": "(?<=## )@(seeAlso|availableSince|deprecatedSince|requirement|recommendation|param|return)\\b",
+              "comment": "@key metadata lines inside a doc comment (§6.2): @comment @seeAlso @availableSince @deprecatedSince @requirement @recommendation, plus @param/@return for the named-primitive-parameter signatures introduced with the whole-kernel .hydra switch (#837, batch 30). Anchored with a '(?<=## )' lookbehind so the directive is only recognized at the start of a doc-comment line ('## @key …'), NOT for an incidental '@word' buried in prose or a string (e.g. '{@type …}' JavaDoc-style inline markup, or an email address). NOTE: syntax.md §6.2 does not yet document @param/@return — flagged to staging as a spec gap to close under #837.",
+              "match": "(?<=## )@(comment|seeAlso|availableSince|deprecatedSince|requirement|recommendation|param|return)\\b",
               "name": "keyword.other.documentation.directive.hydra"
             }
           ]
@@ -458,7 +458,7 @@
         },
         {
           "comment": "Term-level keywords: binders, eliminators, let, module/definition keywords (§3, §6). (record/union/wrap are type constructors, scoped above.)",
-          "match": "\\b(as|cases|from|given|import|in|inject|lazy|left|let|module|none|partial|primitive|project|quote|right|term|type|unwrap|impure|case|where|class|instance|kind|with)\\b",
+          "match": "\\b(as|cases|from|given|import|in|inject|lazy|left|let|module|none|partial|primitive|project|quote|right|term|type|unwrap|impure|case|where|class|instance|kind|with|do)\\b",
           "name": "keyword.control.hydra"
         },
         {
@@ -602,11 +602,11 @@
     },
 
     "operators-reserved": {
-      "comment": "forward-looking (#811): operator / pipeline sugar that the spec (§3) reserves but the parser does not yet accept. A TextMate grammar only tokenizes, so highlighting these early is harmless. NOTE on '-': per §2.6 '-' occurs only inside numeric literals today; the #literals rules match a numeric '-' first, so a standalone '-' reaching here is only the (reserved) binary-minus operator. '<' and '>' are deliberately EXCLUDED (they are type-argument delimiters, see #type-brackets); only the unambiguous 2-char comparison tokens are here.",
+      "comment": "forward-looking (#811): operator / pipeline sugar of the spec (§3). '++' is NOT an operator (#1047). A TextMate grammar only tokenizes, so highlighting these early is harmless. NOTE on '-': per §2.6 '-' occurs only inside numeric literals today; the #literals rules match a numeric '-' first, so a standalone '-' reaching here is only the (reserved) binary-minus operator. '<' and '>' are deliberately EXCLUDED (they are type-argument delimiters, see #type-brackets); only the unambiguous 2-char comparison tokens are here.",
       "patterns": [
         { "match": "\\|>", "name": "keyword.operator.pipeline.reserved.hydra" },
         { "match": "&&|\\|\\|", "name": "keyword.operator.logical.reserved.hydra" },
-        { "match": "\\+\\+", "name": "keyword.operator.concat.reserved.hydra" },
+        { "match": ">>", "name": "keyword.operator.composition.reserved.hydra" },
         { "match": "==|<=|>=|<|>", "name": "keyword.operator.comparison.reserved.hydra" },
         { "match": "[-+*/]", "name": "keyword.operator.arithmetic.reserved.hydra" },
         { "match": "!|¬", "name": "keyword.operator.negation.reserved.hydra" }
