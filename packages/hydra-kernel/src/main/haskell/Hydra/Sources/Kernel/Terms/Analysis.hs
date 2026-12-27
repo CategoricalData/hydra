@@ -379,7 +379,8 @@ definitionReferencedNames = define "definitionReferencedNames" $
 -- yet the printer writes each one as a name, so alias qualification must see them (#711).
 definitionTypeNames :: TypedTermDefinition (Definition -> S.Set Name)
 definitionTypeNames = define "definitionTypeNames" $
-  doc "Get the names of the types that a term definition mentions only in type positions" $
+  doc ("Get the names of the types that a term definition mentions only in type positions (type applications, lambda domains, let-binding type schemes, its signature);"
+    <> " 'definitionReferencedNames' does not scan these, yet the printer writes each one as a name") $
   "def" ~> match _Definition (var "def")
     (Just (Sets.empty :: TypedTerm (S.Set Name))) [
     _Definition_term>>: "td" ~>

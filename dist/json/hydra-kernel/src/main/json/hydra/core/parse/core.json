@@ -4604,6 +4604,139 @@
                   "value": {"literal": {"string": "Reject an unquote ('$x' / '$(e)') appearing outside any quote (#847)"}}}]}}}}},
     {
       "term": {
+        "name": "hydra.core.parse.core.checkNoUnappliedChains",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.model.Term"}, "isLazy": false}],
+          "result": {"type": {"either": {"left": {"literal": "string"}, "right": {"variable": "hydra.core.model.Term"}}}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "t0",
+                "domain": {"variable": "hydra.core.model.Term"},
+                "body": {
+                  "let": {
+                    "bindings": [
+                      {
+                        "name": "check",
+                        "term": {
+                          "typeLambda": {
+                            "parameter": "t0",
+                            "body": {
+                              "lambda": {
+                                "parameter": "recurse",
+                                "domain": {
+                                  "function": {
+                                    "domain": {"variable": "hydra.core.model.Term"},
+                                    "codomain": {"either": {"left": {"literal": "string"}, "right": {"variable": "t0"}}}}},
+                                "body": {
+                                  "lambda": {
+                                    "parameter": "term",
+                                    "domain": {"variable": "hydra.core.model.Term"},
+                                    "body": {
+                                      "application": {
+                                        "function": {
+                                          "cases": {
+                                            "typeName": "hydra.core.model.Term",
+                                            "default": {"application": {"function": {"variable": "recurse"}, "argument": {"variable": "term"}}},
+                                            "cases": [
+                                              {
+                                                "name": "project",
+                                                "handler": {
+                                                  "lambda": {
+                                                    "parameter": "p",
+                                                    "domain": {"variable": "hydra.core.model.Projection"},
+                                                    "body": {
+                                                      "application": {
+                                                        "function": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "typeApplication": {
+                                                                    "body": {"variable": "hydra.core.lib.logic.ifElse"},
+                                                                    "type": {"either": {"left": {"literal": "string"}, "right": {"variable": "t0"}}}}},
+                                                                "argument": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"literal": {"integer": "int32"}}}},
+                                                                        "argument": {
+                                                                          "application": {
+                                                                            "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.lists.length"}, "type": {"literal": "string"}}},
+                                                                            "argument": {
+                                                                              "application": {
+                                                                                "function": {"application": {"function": {"variable": "hydra.core.lib.strings.splitOn"}, "argument": {"literal": {"string": "/"}}}},
+                                                                                "argument": {
+                                                                                  "application": {
+                                                                                    "function": {"unwrap": "hydra.core.model.Name"},
+                                                                                    "argument": {
+                                                                                      "application": {
+                                                                                        "function": {"project": {"typeName": "hydra.core.model.Projection", "fieldName": "fieldName"}},
+                                                                                        "argument": {"variable": "p"}}}}}}}}}}},
+                                                                    "argument": {"literal": {"integer": {"int32": 1}}}}}}},
+                                                            "argument": {"application": {"function": {"variable": "recurse"}, "argument": {"variable": "term"}}}}},
+                                                        "argument": {
+                                                          "typeApplication": {
+                                                            "body": {
+                                                              "typeApplication": {
+                                                                "body": {
+                                                                  "either": {
+                                                                    "left": {
+                                                                      "application": {
+                                                                        "function": {"variable": "hydra.core.lib.strings.concat"},
+                                                                        "argument": {
+                                                                          "list": [
+                                                                            {"literal": {"string": "a projection chain must be applied to an argument ("}},
+                                                                            {
+                                                                              "application": {
+                                                                                "function": {"unwrap": "hydra.core.model.Name"},
+                                                                                "argument": {
+                                                                                  "application": {
+                                                                                    "function": {"project": {"typeName": "hydra.core.model.Projection", "fieldName": "typeName"}},
+                                                                                    "argument": {"variable": "p"}}}}},
+                                                                            {"literal": {"string": "/"}},
+                                                                            {
+                                                                              "application": {
+                                                                                "function": {"unwrap": "hydra.core.model.Name"},
+                                                                                "argument": {
+                                                                                  "application": {
+                                                                                    "function": {"project": {"typeName": "hydra.core.model.Projection", "fieldName": "fieldName"}},
+                                                                                    "argument": {"variable": "p"}}}}},
+                                                                            {"literal": {"string": ")"}}]}}}}},
+                                                                "type": {"literal": "string"}}},
+                                                            "type": {"variable": "t0"}}}}}}}}]}},
+                                        "argument": {"variable": "term"}}}}}}}}},
+                        "typeScheme": {
+                          "variables": ["t0"],
+                          "body": {
+                            "function": {
+                              "domain": {
+                                "function": {
+                                  "domain": {"variable": "hydra.core.model.Term"},
+                                  "codomain": {"either": {"left": {"literal": "string"}, "right": {"variable": "t0"}}}}},
+                              "codomain": {
+                                "function": {
+                                  "domain": {"variable": "hydra.core.model.Term"},
+                                  "codomain": {"either": {"left": {"literal": "string"}, "right": {"variable": "t0"}}}}}}},
+                          "constraints": [{"key": "t0", "value": {"classes": []}}]}}],
+                    "body": {
+                      "application": {
+                        "function": {
+                          "application": {
+                            "function": {"typeApplication": {"body": {"variable": "hydra.core.rewriting.rewriteTermM"}, "type": {"literal": "string"}}},
+                            "argument": {"typeApplication": {"body": {"variable": "check"}, "type": {"variable": "hydra.core.model.Term"}}}}},
+                        "argument": {"variable": "t0"}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {
+                      "string": "Reject a projection chain ('T/f1/f2') that is not applied to an argument: only an applied chain desugars into projections (#711)"}}}]}}}}},
+    {
+      "term": {
         "name": "hydra.core.parse.core.comparisonLevel",
         "signature": {
           "typeParameters": [],
@@ -12520,26 +12653,34 @@
                                                           "typeApplication": {
                                                             "body": {
                                                               "typeApplication": {
-                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.map"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"literal": "string"}}},
                                                                 "type": {"variable": "hydra.core.model.Term"}}},
-                                                            "type": {"literal": "string"}}},
-                                                        "argument": {"variable": "hydra.core.parse.core.finalizeNameLiterals"}}},
-                                                    "argument": {
-                                                      "application": {
-                                                        "function": {"variable": "hydra.core.parse.core.checkNoStrayUnquotes"},
+                                                            "type": {"variable": "hydra.core.model.Term"}}},
                                                         "argument": {
                                                           "application": {
-                                                            "function": {"variable": "hydra.core.positions.stripComments"},
+                                                            "function": {"variable": "hydra.core.parse.core.checkNoStrayUnquotes"},
                                                             "argument": {
                                                               "application": {
-                                                                "function": {"variable": "hydra.core.positions.stripSpans"},
+                                                                "function": {"variable": "hydra.core.positions.stripComments"},
                                                                 "argument": {
                                                                   "application": {
-                                                                    "function": {
-                                                                      "typeApplication": {
-                                                                        "body": {"project": {"typeName": "hydra.core.parsing.ParseSuccess", "fieldName": "value"}},
-                                                                        "type": {"variable": "hydra.core.model.Term"}}},
-                                                                    "argument": {"variable": "s"}}}}}}}}}}}}},
+                                                                    "function": {"variable": "hydra.core.positions.stripSpans"},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {
+                                                                          "typeApplication": {
+                                                                            "body": {"project": {"typeName": "hydra.core.parsing.ParseSuccess", "fieldName": "value"}},
+                                                                            "type": {"variable": "hydra.core.model.Term"}}},
+                                                                        "argument": {"variable": "s"}}}}}}}}}}},
+                                                    "argument": {
+                                                      "lambda": {
+                                                        "parameter": "checked",
+                                                        "domain": {"variable": "hydra.core.model.Term"},
+                                                        "body": {
+                                                          "application": {
+                                                            "function": {"variable": "hydra.core.parse.core.checkNoUnappliedChains"},
+                                                            "argument": {
+                                                              "application": {"function": {"variable": "hydra.core.parse.core.finalizeNameLiterals"}, "argument": {"variable": "checked"}}}}}}}}}}},
                                             "argument": {
                                               "typeApplication": {
                                                 "body": {
@@ -12827,20 +12968,50 @@
                                                           "typeApplication": {
                                                             "body": {
                                                               "typeApplication": {
-                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.map"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"literal": "string"}}},
                                                                 "type": {"variable": "hydra.core.model.Term"}}},
-                                                            "type": {"literal": "string"}}},
-                                                        "argument": {"variable": "hydra.core.parse.core.finalizeNameLiterals"}}},
-                                                    "argument": {
-                                                      "application": {
-                                                        "function": {"variable": "hydra.core.parse.core.checkNoStrayUnquotes"},
+                                                            "type": {"variable": "hydra.core.model.Term"}}},
                                                         "argument": {
                                                           "application": {
+                                                            "function": {"variable": "hydra.core.parse.core.checkNoStrayUnquotes"},
+                                                            "argument": {
+                                                              "application": {
+                                                                "function": {
+                                                                  "typeApplication": {
+                                                                    "body": {"project": {"typeName": "hydra.core.parsing.ParseSuccess", "fieldName": "value"}},
+                                                                    "type": {"variable": "hydra.core.model.Term"}}},
+                                                                "argument": {"variable": "s"}}}}}}},
+                                                    "argument": {
+                                                      "lambda": {
+                                                        "parameter": "checked",
+                                                        "domain": {"variable": "hydra.core.model.Term"},
+                                                        "body": {
+                                                          "application": {
                                                             "function": {
-                                                              "typeApplication": {
-                                                                "body": {"project": {"typeName": "hydra.core.parsing.ParseSuccess", "fieldName": "value"}},
-                                                                "type": {"variable": "hydra.core.model.Term"}}},
-                                                            "argument": {"variable": "s"}}}}}}}}},
+                                                              "application": {
+                                                                "function": {
+                                                                  "typeApplication": {
+                                                                    "body": {
+                                                                      "typeApplication": {
+                                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.map"}, "type": {"variable": "hydra.core.model.Term"}}},
+                                                                        "type": {"variable": "hydra.core.model.Term"}}},
+                                                                    "type": {"literal": "string"}}},
+                                                                "argument": {
+                                                                  "lambda": {
+                                                                    "parameter": "_",
+                                                                    "domain": {"variable": "hydra.core.model.Term"},
+                                                                    "body": {
+                                                                      "application": {"function": {"variable": "hydra.core.parse.core.finalizeNameLiterals"}, "argument": {"variable": "checked"}}}}}}},
+                                                            "argument": {
+                                                              "application": {
+                                                                "function": {"variable": "hydra.core.parse.core.checkNoUnappliedChains"},
+                                                                "argument": {
+                                                                  "application": {
+                                                                    "function": {"variable": "hydra.core.parse.core.finalizeNameLiterals"},
+                                                                    "argument": {
+                                                                      "application": {
+                                                                        "function": {"variable": "hydra.core.positions.stripComments"},
+                                                                        "argument": {"application": {"function": {"variable": "hydra.core.positions.stripSpans"}, "argument": {"variable": "checked"}}}}}}}}}}}}}}}}},
                                             "argument": {
                                               "typeApplication": {
                                                 "body": {
