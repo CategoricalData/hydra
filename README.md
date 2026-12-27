@@ -97,6 +97,17 @@ where the same queries must produce identical results against the same data in d
 database clients which expose the same API and validation logic in different languages,
 and heterogeneous distributed systems.
 
+### Writing Hydra with coding agents
+
+Much of today's Hydra code is written by coding agents.
+An agent writes the Hydra, and the generated code lands in the languages a project already uses,
+held to the same behavior by the shared test suite.
+The community projects under [Projects using Hydra](#projects-using-hydra) were built this way.
+Hydra's own development is largely agent-driven too.
+[CLAUDE.md](CLAUDE.md) orients an agent to the codebase,
+the [specification](docs/specification/index.md) defines the language it writes,
+and [CONTRIBUTING.md](CONTRIBUTING.md#working-with-an-ai-agent) covers contributing with an agent.
+
 ### Mutual self-hosting
 
 Hydra is *mutually self-hosting*: its kernel is written in Hydra, and starting from one implementation,
