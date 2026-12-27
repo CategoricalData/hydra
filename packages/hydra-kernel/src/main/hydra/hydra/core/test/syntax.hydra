@@ -9565,6 +9565,42 @@ term syntaxRevisionGroup =
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
+        name = "an empty annotation layer is kept",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. case Term t {
+                      annotated at = model.term (AnnotatedTerm/body at),
+                      _ = "not annotated"})
+                  (parseTerm
+                    "x@map{}"),
+            expected = λ_. "x"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "an empty annotation layer round-trips",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm
+                    (model.term
+                      Term{
+                        annotated = AnnotatedTerm{
+                          body = Term{
+                            variable = Name{"x"}},
+                          annotation = Term{map = maps.empty}}})),
+            expected = λ_. model.term
+                  Term{
+                    annotated = AnnotatedTerm{
+                      body = Term{
+                        variable = Name{"x"}},
+                      annotation = Term{map = maps.empty}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
         name = "an annotated annotation payload is parenthesized",
         case = TestCase{
           universal = UniversalTestCase{

@@ -2959,6 +2959,10 @@ syntaxRevisionGroup = define "syntaxRevisionGroup" $
       "x@{inner = \"i\"}@{outer = \"o\"}" "x@{inner = \"i\"}",
     typeAnnotationBodyTest "stacked type annotations chain left"
       "string@{inner = \"i\"}@{outer = \"o\"}" "string@{inner = \"i\"}",
+    -- #990: parsing strips only the 'comment' key, so a layer whose map was already empty survives.
+    termAnnotationBodyTest "an empty annotation layer is kept" "x@map{}" "x",
+    termRoundtripTest "an empty annotation layer round-trips"
+      (Core.termAnnotated $ Core.annotatedTerm (varT "x") (Core.termMap Maps.empty)),
     termPrintTest "an annotated annotation payload is parenthesized"
       (Core.termAnnotated $ Core.annotatedTerm (varT "x") (annotatedTagT (varT "m"))) "x@(m@{tag = \"x\"})",
     termRoundtripTest "an annotated annotation payload round-trips"

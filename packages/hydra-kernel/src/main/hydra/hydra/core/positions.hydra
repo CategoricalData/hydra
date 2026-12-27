@@ -179,7 +179,7 @@ term spanToTerm = λspan.
   let int32Term := λn. Term{literal = Literal{integer = IntegerValue{int32 = n}}}
   in Term{pair = (int32Term (SourceSpan/start span), int32Term (SourceSpan/end span))}
 
-## Remove the 'comment' annotation key from a term and its subterms, wherever present (#842)
+## Remove the 'comment' annotation key from a term and its subterms, wherever present (#842). A layer is dropped only when the removal emptied it; a layer whose map was already empty is kept (#990).
 term stripComments = λ`term`. rewriteTerm
     (λrecurse, t. case Term t {
         annotated at = case Term (AnnotatedTerm/annotation at) {
@@ -187,7 +187,7 @@ term stripComments = λ`term`. rewriteTerm
                   (AnnotatedTerm/annotation at) in
               let stripped := maps.delete keyComment anns in
               ifElse
-                (maps.isEmpty stripped)
+                (and (not (maps.isEmpty anns)) (maps.isEmpty stripped))
                 (recurse (AnnotatedTerm/body at))
                 Term{
                   annotated = AnnotatedTerm{

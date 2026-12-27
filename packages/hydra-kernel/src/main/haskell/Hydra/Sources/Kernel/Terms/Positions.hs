@@ -307,7 +307,8 @@ spanToTerm = define "spanToTerm" $
 -- byte-identity requirement: no comment-aware path remains (#888).
 stripComments :: TypedTermDefinition (Term -> Term)
 stripComments = define "stripComments" $
-  doc "Remove the 'comment' annotation key from a term and its subterms, wherever present (#842)" $
+  doc ("Remove the 'comment' annotation key from a term and its subterms, wherever present (#842)."
+    <> " A layer is dropped only when the removal emptied it; a layer whose map was already empty is kept (#990).") $
   "term" ~>
   RewritingTerms.rewriteTerm
     @@ ("recurse" ~> "t" ~>
@@ -319,7 +320,9 @@ stripComments = define "stripComments" $
             _Term_map>>: constant $
               "anns" <~ (AnnotationsTerms.getAnnotationMap @@ (Core.annotatedTermAnnotation $ var "at")) $
               "stripped" <~ Maps.delete (asTerm keyComment) (var "anns" :: TypedTerm (M.Map Name Term)) $
-              Logic.ifElse (Maps.isEmpty (var "stripped" :: TypedTerm (M.Map Name Term)))
+              Logic.ifElse (Logic.and
+                  (Logic.not $ Maps.isEmpty (var "anns" :: TypedTerm (M.Map Name Term)))
+                  (Maps.isEmpty (var "stripped" :: TypedTerm (M.Map Name Term))))
                 (var "recurse" @@ (Core.annotatedTermBody $ var "at"))
                 (Core.termAnnotated $ Core.annotatedTerm
                   (var "recurse" @@ (Core.annotatedTermBody $ var "at"))
