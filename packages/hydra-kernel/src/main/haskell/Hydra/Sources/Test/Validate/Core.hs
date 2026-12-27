@@ -19,6 +19,9 @@ import qualified Hydra.Sources.Test.TestTerms as TestTerms
 import qualified Hydra.Sources.Test.TestTypes as TestTypes
 import qualified Data.List                    as L
 import qualified Data.Map                     as M
+import qualified Hydra.Core.Dsl.Lib.Optionals as Optionals
+import qualified Hydra.Core.Dsl.Graph as Graph
+import qualified Data.Set as S
 
 import Hydra.Core.Testing
 
@@ -36,17 +39,20 @@ module_ = Module {
     definitions = [
       Phantoms.toDefinition allTests,
       Phantoms.toDefinition annotationTests,
+      Phantoms.toDefinition caseStatementTests,
       Phantoms.toDefinition duplicateBindingsTests,
       Phantoms.toDefinition duplicateFieldsTests,
       Phantoms.toDefinition emptyLetBindingsTests,
       Phantoms.toDefinition identityApplicationTests,
+      Phantoms.toDefinition nominalTermTests,
       Phantoms.toDefinition profileBehaviourTests,
       Phantoms.toDefinition typeAnnotationEnvironmentTests,
+      Phantoms.toDefinition typeLevelTests,
       Phantoms.toDefinition unknownPrimitiveTests,
       Phantoms.toDefinition untypedTermVariableTests,
       Phantoms.toDefinition variableShadowingTests]
       -- Commented out pending test gen fixes (raw constructors / unresolvable names / case-statement fixtures):
-      -- selfApplicationTests, caseCompletenessTests, emptyCaseStatementTests,
+      -- selfApplicationTests,
       -- emptyTypeNameTests, emptyNameConventionTests, redundantWrapUnwrapTests
       -- (isValidName/Defect B reverted -- see #722; test-gen resolves free
       -- vars/type+field names/TermCases against the graph, see comments above
@@ -211,6 +217,93 @@ untypedVarErr name = justError $
       unName _UntypedTermVariableError_location Phantoms.>: emptyPath,
       unName _UntypedTermVariableError_name Phantoms.>: nm name]
 
+-- Nominal-term errors (all at the root of the validated term, so the location is the empty path)
+
+extraRecordFieldsErr :: String -> [String] -> TypedTerm (Maybe InvalidTermError)
+extraRecordFieldsErr tname fieldNames = justError $
+  Phantoms.inject _InvalidTermError _InvalidTermError_extraRecordFields $
+    Phantoms.record _ExtraRecordFieldsError [
+      unName _ExtraRecordFieldsError_location Phantoms.>: emptyPath,
+      unName _ExtraRecordFieldsError_typeName Phantoms.>: nm tname,
+      unName _ExtraRecordFieldsError_fieldNames Phantoms.>: Phantoms.list (nm <$> fieldNames)]
+
+missingRecordFieldsErr :: String -> [String] -> TypedTerm (Maybe InvalidTermError)
+missingRecordFieldsErr tname fieldNames = justError $
+  Phantoms.inject _InvalidTermError _InvalidTermError_missingRecordFields $
+    Phantoms.record _MissingRecordFieldsError [
+      unName _MissingRecordFieldsError_location Phantoms.>: emptyPath,
+      unName _MissingRecordFieldsError_typeName Phantoms.>: nm tname,
+      unName _MissingRecordFieldsError_fieldNames Phantoms.>: Phantoms.list (nm <$> fieldNames)]
+
+nominalKindMismatchErr :: String -> TypedTerm TypeVariant -> TypedTerm TypeVariant -> TypedTerm (Maybe InvalidTermError)
+nominalKindMismatchErr tname expected actual = justError $
+  Phantoms.inject _InvalidTermError _InvalidTermError_nominalTypeKindMismatch $
+    Phantoms.record _NominalTypeKindMismatchError [
+      unName _NominalTypeKindMismatchError_location Phantoms.>: emptyPath,
+      unName _NominalTypeKindMismatchError_typeName Phantoms.>: nm tname,
+      unName _NominalTypeKindMismatchError_expectedVariant Phantoms.>: expected,
+      unName _NominalTypeKindMismatchError_actualVariant Phantoms.>: actual]
+
+undeclaredVariantErr :: String -> String -> TypedTerm (Maybe InvalidTermError)
+undeclaredVariantErr tname variantName = justError $
+  Phantoms.inject _InvalidTermError _InvalidTermError_undeclaredVariant $
+    Phantoms.record _UndeclaredVariantError [
+      unName _UndeclaredVariantError_location Phantoms.>: emptyPath,
+      unName _UndeclaredVariantError_typeName Phantoms.>: nm tname,
+      unName _UndeclaredVariantError_variantName Phantoms.>: nm variantName]
+
+unknownProjectedFieldErr :: String -> String -> TypedTerm (Maybe InvalidTermError)
+unknownProjectedFieldErr tname fieldName = justError $
+  Phantoms.inject _InvalidTermError _InvalidTermError_unknownProjectedField $
+    Phantoms.record _UnknownProjectedFieldError [
+      unName _UnknownProjectedFieldError_location Phantoms.>: emptyPath,
+      unName _UnknownProjectedFieldError_typeName Phantoms.>: nm tname,
+      unName _UnknownProjectedFieldError_fieldName Phantoms.>: nm fieldName]
+
+unresolvedNominalTypeErr :: String -> TypedTerm (Maybe InvalidTermError)
+unresolvedNominalTypeErr tname = justError $
+  Phantoms.inject _InvalidTermError _InvalidTermError_unresolvedNominalType $
+    Phantoms.record _UnresolvedNominalTypeError [
+      unName _UnresolvedNominalTypeError_location Phantoms.>: emptyPath,
+      unName _UnresolvedNominalTypeError_typeName Phantoms.>: nm tname]
+
+-- Type-level validation: the findings (at most one, the first) that hydra.core.validate.model.type reports for a type.
+-- The expected side is built from the same error record the validator is expected to produce.
+validateCoreTypeCase :: String -> TypedTerm Type -> TypedTerm (Maybe InvalidTypeError) -> TypedTerm TestCaseWithMetadata
+validateCoreTypeCase cname input expected = universalCase cname
+  (retype $ Optionals.match
+    (Lists.head $ Validation.validationResultErrors $
+      validateCoreTypeProfiledRef Phantoms.@@ kernelDefaultCoreProfileRef Phantoms.@@ Graph.graphSchemaTypes testGraphRef
+        Phantoms.@@ Validation.validationResult (Phantoms.list ([] :: [TypedTerm InvalidTypeError])) (Phantoms.list ([] :: [TypedTerm InvalidTypeError]))
+        Phantoms.@@ Sets.empty Phantoms.@@ input)
+    (Phantoms.string "valid")
+    (Phantoms.lambda "e" (showInvalidTypeErrorRef Phantoms.@@ Phantoms.var "e")))
+  (retype $ Optionals.match
+    expected
+    (Phantoms.string "valid")
+    (Phantoms.lambda "e" (showInvalidTypeErrorRef Phantoms.@@ Phantoms.var "e")))
+  where
+    retype :: TypedTerm x -> TypedTerm String
+    retype (TypedTerm t) = TypedTerm t
+
+validateCoreTypeProfiledRef :: TypedTerm (ValidationProfile -> M.Map Name TypeScheme -> ValidationResult InvalidTypeError -> S.Set Name -> Type -> ValidationResult InvalidTypeError)
+validateCoreTypeProfiledRef = TypedTerm $ TermVariable $ Name "hydra.core.validate.model.type"
+
+showInvalidTypeErrorRef :: TypedTerm (InvalidTypeError -> String)
+showInvalidTypeErrorRef = TypedTerm $ TermVariable $ Name "hydra.core.print.error.model.invalidTypeError"
+
+typeErr :: Name -> TypedTerm x -> TypedTerm (Maybe InvalidTypeError)
+typeErr variantName payload = TypedTerm $ TermOptional $ Just $ unTypedTerm $
+  Phantoms.inject _InvalidTypeError variantName payload
+
+voidPositionErr :: TypedTerm (Maybe InvalidTypeError)
+voidPositionErr = typeErr _InvalidTypeError_voidInNonBottomPosition $
+  Phantoms.record _VoidInNonBottomPositionError [
+    unName _VoidInNonBottomPositionError_location Phantoms.>: emptyPath]
+
+noTypeError :: TypedTerm (Maybe InvalidTypeError)
+noTypeError = TypedTerm $ TermOptional Nothing
+
 -- Term construction helpers
 
 -- DSL-based term construction helpers (raw Haskell constructors break test generation)
@@ -220,21 +313,22 @@ allTests = define "allTests" $
   Phantoms.doc "Test cases for core term and type validation" $
   supergroup "validate.core" [
     annotationTests,
+    caseStatementTests,
     typeAnnotationEnvironmentTests,
     duplicateBindingsTests,
     duplicateFieldsTests,
     emptyLetBindingsTests,
     -- selfApplicationTests,       -- needs unbound variables (confirmed: test-gen resolves free var refs)
-    -- caseCompletenessTests,      -- TermCases fixtures cause type unification with Term (see comment above its definition)
     identityApplicationTests,
+    nominalTermTests,
     profileBehaviourTests,
+    typeLevelTests,
     unknownPrimitiveTests,
     untypedTermVariableTests,
     variableShadowingTests]
     -- emptyNameConventionTests,   -- needs raw Lambda/Let constructors for empty names (isValidName/Defect B reverted, see #722)
     -- emptyTypeNameTests,         -- needs empty string type names (confirmed: test-gen resolves type/field names)
     -- redundantWrapUnwrapTests,   -- uses unresolvable type names TypeA/TypeB/MyType (confirmed: test-gen resolves wrap/unwrap type names)
-    -- emptyCaseStatementTests,    -- needs unresolvable type name "MyUnion"
 
 -- ============================================================================
 -- T2: Duplicate bindings
@@ -340,93 +434,51 @@ emptyTypeNameTests = define "emptyTypeNameTests" $
       emptyTypeNameErr]
 
 -- ============================================================================
--- T6: Empty case statement
+-- Case statements: emptiness, completeness and unknown alternatives
 -- ============================================================================
 
-{- emptyCaseStatementTests :: TypedTermDefinition TestGroup
-emptyCaseStatementTests = define "emptyCaseStatementTests" $
-  subgroup "empty case statement" [
-    untypedCase "case with branches is valid"
-      (caseTerm "MyUnion" Nothing [("x", int32 1)])
-      noError,
-    untypedCase "case with default only is valid"
-      (caseTerm "MyUnion" (Just $ int32 0) [])
-      noError,
-    untypedCase "empty case with no default"
-      (caseTerm "MyUnion" Nothing [])
-      (emptyCaseErr "MyUnion")]
--}
+-- | The resolvable union type used to test case statements: testTypes' UnionMonomorphic, with the
+-- variants bool, string and unit.
+caseUnionName :: String
+caseUnionName = "UnionMonomorphic"
 
--- ============================================================================
--- T23/T24: Case branch completeness
--- ============================================================================
-
--- | The name of the resolvable union type used to test case completeness:
--- the kernel's own hydra.core.model.IntegerType, with variants bigint, int8,
--- int16, int32, int64, uint8, uint16, uint32, uint64 -- all unit-payload, so
--- every case-alternative handler has the same simple Unit -> result shape.
-caseCompletenessUnionName :: String
-caseCompletenessUnionName = "hydra.core.model.IntegerType"
-
--- | A constant-function case alternative handler: ignores the matched
--- variant's (unit) payload and always returns the same int32 value. Handlers
--- must be functions (payload -> result), not bare values -- inference
--- constrains each caseAlternativeHandler as payloadType -> codomainType.
+-- | A constant-function case alternative handler: ignores the matched variant's payload and always returns
+-- the same int32 value. Handlers must be functions (payload -> result), not bare values.
 constAlt :: Int -> TypedTerm Term
 constAlt n = lambda "_" (int32 n)
 
--- caseCompletenessTests is commented out: any TermCases term embedded as a
--- test fixture in this module trips the same pre-existing test-generation
--- limitation that has kept emptyCaseStatementTests (below) commented out --
--- the per-package test-module JSON generation pass (a separate static
--- Checking pass in Hydra.Sources.Kernel.Terms.Checking, distinct from
--- checkTerm's own logic) fails with "incorrect unification:
--- {hydra.core.model.Term↦(unit → tNNNNN)}" on ANY case-statement term here,
--- confirmed even with a single minimal case (one alternative, one kernel
--- union type, hydra.core.model.IntegerType -- chosen specifically to avoid the
--- Literal/LiteralType field-name collision and the test-fixture-vs-kernel-
--- schema resolution gap tried first). This is a test-embedding
--- infrastructure limitation, not a defect in checkTerm's completeness
--- logic: that logic was independently confirmed via `stack test` (2922
--- examples, 0 failures) before any case-statement fixtures were added here.
--- Kept commented out (rather than deleted) as the target shape for
--- whichever future fix unblocks TermCases test fixtures in this file.
-{- caseCompletenessTests :: TypedTermDefinition TestGroup
-caseCompletenessTests = define "caseCompletenessTests" $
-  subgroup "case branch completeness" [
+caseStatementTests :: TypedTermDefinition TestGroup
+caseStatementTests = define "caseStatementTests" $
+  subgroup "case statements" [
     untypedCase "all variants covered is valid"
-      (caseTerm caseCompletenessUnionName Nothing [
-        ("bigint", constAlt 1), ("int8", constAlt 2), ("int16", constAlt 3),
-        ("int32", constAlt 4), ("int64", constAlt 5), ("uint8", constAlt 6),
-        ("uint16", constAlt 7), ("uint32", constAlt 8), ("uint64", constAlt 9)])
+      (caseTerm caseUnionName Nothing [("bool", constAlt 1), ("string", constAlt 2), ("unit", constAlt 3)])
       noError,
-    untypedCase "default branch with no alternatives is valid"
-      (caseTerm caseCompletenessUnionName (Just $ constAlt 0) [])
+    untypedCase "default with no alternatives is valid"
+      (caseTerm caseUnionName (Just $ constAlt 0) [])
       noError,
-    untypedCase "default branch with some alternatives is valid"
-      (caseTerm caseCompletenessUnionName (Just $ constAlt 0) [("int8", constAlt 1)])
+    untypedCase "default with some alternatives is valid"
+      (caseTerm caseUnionName (Just $ constAlt 0) [("bool", constAlt 1)])
       noError,
     untypedCase "missing one variant with no default"
-      (caseTerm caseCompletenessUnionName Nothing [
-        ("bigint", constAlt 1), ("int8", constAlt 2), ("int16", constAlt 3),
-        ("int32", constAlt 4), ("int64", constAlt 5), ("uint8", constAlt 6),
-        ("uint16", constAlt 7), ("uint32", constAlt 8)])
-      (missingCaseBranchesErr caseCompletenessUnionName ["uint64"]),
-    untypedCase "missing all variants with no default"
-      (caseTerm caseCompletenessUnionName Nothing [])
-      (missingCaseBranchesErr caseCompletenessUnionName
-        ["bigint", "int16", "int32", "int64", "int8", "uint16", "uint32", "uint64", "uint8"]),
-    untypedCase "unresolvable type name is not checked here"
-      (caseTerm "NotAKnownUnion" Nothing [("x", constAlt 1)])
-      noError,
+      (caseTerm caseUnionName Nothing [("bool", constAlt 1), ("string", constAlt 2)])
+      (missingCaseBranchesErr caseUnionName ["unit"]),
+    -- With neither alternatives nor a default the finding is emptyCaseStatement, which is checked before
+    -- missingCaseBranches.
+    untypedCase "no alternatives and no default is an empty case statement"
+      (caseTerm caseUnionName Nothing [])
+      (emptyCaseErr caseUnionName),
+    -- Resolving the nominal type is checked before the case rules.
+    untypedCase "empty case on an unresolvable type name"
+      (caseTerm "NotAKnownUnion" Nothing [])
+      (unresolvedNominalTypeErr "NotAKnownUnion"),
     untypedCase "alternative naming an unknown variant"
-      (caseTerm caseCompletenessUnionName Nothing [
-        ("bigint", constAlt 1), ("int8", constAlt 2), ("int16", constAlt 3),
-        ("int32", constAlt 4), ("int64", constAlt 5), ("uint8", constAlt 6),
-        ("uint16", constAlt 7), ("uint32", constAlt 8), ("uint64", constAlt 9),
-        ("notAVariant", constAlt 10)])
-      (unknownCaseAlternativeErr caseCompletenessUnionName "notAVariant")]
--}
+      (caseTerm caseUnionName Nothing [
+        ("bool", constAlt 1), ("string", constAlt 2), ("unit", constAlt 3), ("extra", constAlt 4)])
+      (unknownCaseAlternativeErr caseUnionName "extra"),
+    -- One finding per node: missing variants are reported before unknown alternatives.
+    untypedCase "missing and unknown alternatives together report the missing variants"
+      (caseTerm caseUnionName Nothing [("bool", constAlt 1), ("extra", constAlt 2)])
+      (missingCaseBranchesErr caseUnionName ["string", "unit"])]
 
 -- ============================================================================
 -- T20/T21: Annotations
@@ -564,10 +616,7 @@ redundantWrapUnwrapTests = define "redundantWrapUnwrapTests" $
 -- optional default branch and a list of (variant name, handler) alternatives.
 -- Handlers are constant functions ignoring the matched payload.
 caseTerm :: String -> Maybe (TypedTerm Term) -> [(String, TypedTerm Term)] -> TypedTerm Term
-caseTerm tname mdflt alts = TypedTerm $ TermCases $ CaseStatement
-  (Name tname)
-  (fmap (\(TypedTerm t) -> t) mdflt)
-  [CaseAlternative (Name n) t | (n, TypedTerm t) <- alts]
+caseTerm tname mdflt alts = match (nm tname) (maybe Phantoms.nothing Phantoms.just mdflt) [(nm n, h) | (n, h) <- alts]
 
 -- | Coerce a phantom-typed term to TypedTerm Term
 toTermTerm :: TypedTerm a -> TypedTerm Term
@@ -613,6 +662,65 @@ typeAnnotationEnvironmentTests = define "typeAnnotationEnvironmentTests" $
         (typeAnnotatedWith (lambdaTyped "w" (typeAnnotatedWith (var "y")) (var "w")))
         (var "x")))
       noError]
+
+-- ============================================================================
+-- Nominal terms: records, injections and projections checked against the declared schema (validation.md 4.1)
+-- ============================================================================
+
+nominalTermTests :: TypedTermDefinition TestGroup
+nominalTermTests = define "nominalTermTests" $
+  subgroup "nominal terms" [
+    untypedCase "record with exactly the declared fields is valid"
+      (person ["firstName", "lastName", "age"]) noError,
+    untypedCase "record missing declared fields"
+      (person ["firstName"])
+      (missingRecordFieldsErr "Person" ["age", "lastName"]),
+    untypedCase "record with an undeclared field"
+      (person ["firstName", "lastName", "age", "extra"])
+      (extraRecordFieldsErr "Person" ["extra"]),
+    untypedCase "record of an unresolvable type name"
+      (record (nm "Nope") [(nm "a", int32 1)])
+      (unresolvedNominalTypeErr "Nope"),
+    untypedCase "injection into a declared variant is valid"
+      (inject (nm "Number") "int" (int32 1)) noError,
+    untypedCase "injection into an undeclared variant"
+      (inject (nm "Number") "purple" (int32 1))
+      (undeclaredVariantErr "Number" "purple"),
+    untypedCase "injection into a record type"
+      (inject (nm "Person") "firstName" (string "A"))
+      (nominalKindMismatchErr "Person"
+        (Phantoms.injectUnit _TypeVariant _TypeVariant_union)
+        (Phantoms.injectUnit _TypeVariant _TypeVariant_record)),
+    untypedCase "record of a union type"
+      (record (nm "Number") [(nm "int", int32 1)])
+      (nominalKindMismatchErr "Number"
+        (Phantoms.injectUnit _TypeVariant _TypeVariant_record)
+        (Phantoms.injectUnit _TypeVariant _TypeVariant_union)),
+    untypedCase "projection of a declared field is valid"
+      (project (nm "Person") (nm "firstName")) noError,
+    untypedCase "projection of an undeclared field"
+      (project (nm "Person") (nm "middleName"))
+      (unknownProjectedFieldErr "Person" "middleName")]
+  where
+    person fieldNames = record (nm "Person") [(nm f, fieldValue f) | f <- fieldNames]
+    fieldValue "age" = int32 30
+    fieldValue f = string f
+
+-- ============================================================================
+-- Type-level rules (validation.md 4.1, "Types")
+-- ============================================================================
+
+typeLevelTests :: TypedTermDefinition TestGroup
+typeLevelTests = define "typeLevelTests" $
+  subgroup "type-level rules" [
+    validateCoreTypeCase "list of int32 is valid" (T.list T.int32) noTypeError,
+    validateCoreTypeCase "void as a list element" (T.list T.void) voidPositionErr,
+    validateCoreTypeCase "void as an optional payload" (T.optional T.void) voidPositionErr,
+    validateCoreTypeCase "void as a map value" (T.map T.int32 T.void) voidPositionErr,
+    validateCoreTypeCase "void as a pair component" (T.pair T.int32 T.void) voidPositionErr,
+    validateCoreTypeCase "void as a record field" (T.record (nm "R") [(nm "a", T.void)]) voidPositionErr,
+    validateCoreTypeCase "void as the left of an either is valid" (T.either_ T.void T.string) noTypeError,
+    validateCoreTypeCase "void as the codomain of a function is valid" (T.function T.int32 T.void) noTypeError]
 
 unknownPrimitiveTests :: TypedTermDefinition TestGroup
 unknownPrimitiveTests = define "unknownPrimitiveTests" $

@@ -3,6 +3,7 @@
 module hydra.core.test.validate.model
 
 import hydra.core.error.model
+import hydra.core.graph
 import hydra.core.lib.lists as lists
 import hydra.core.lib.maps
 import hydra.core.lib.optionals
@@ -15,6 +16,7 @@ import hydra.core.test.testGraph
 import hydra.core.testing
 import hydra.core.validate.model
 import hydra.core.validation
+import hydra.core.variants
 
 ## Test cases for core term and type validation
 term allTests =
@@ -22,12 +24,15 @@ term allTests =
     name = "validate.core",
     subgroups = [
       annotationTests,
+      caseStatementTests,
       typeAnnotationEnvironmentTests,
       duplicateBindingsTests,
       duplicateFieldsTests,
       emptyLetBindingsTests,
       identityApplicationTests,
+      nominalTermTests,
       profileBehaviourTests,
+      typeLevelTests,
       unknownPrimitiveTests,
       untypedTermVariableTests,
       variableShadowingTests],
@@ -57,6 +62,172 @@ term annotationTests =
                   (λe. invalidTermError e),
             expected = λ_. match
                   none
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []}]}
+
+term caseStatementTests =
+  TestGroup{
+    name = "case statements",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "all variants covered is valid",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{cases = CaseStatement{typeName = Name{"UnionMonomorphic"}, cases = [CaseAlternative{name = Name{"bool"}, handler = Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}, CaseAlternative{name = Name{"string"}, handler = Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}}, CaseAlternative{name = Name{"unit"}, handler = Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}]}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "default with no alternatives is valid",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{cases = CaseStatement{typeName = Name{"UnionMonomorphic"}, default = given Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}}, cases = []}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "default with some alternatives is valid",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{cases = CaseStatement{typeName = Name{"UnionMonomorphic"}, default = given Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}}, cases = [CaseAlternative{name = Name{"bool"}, handler = Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}]}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "missing one variant with no default",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{cases = CaseStatement{typeName = Name{"UnionMonomorphic"}, cases = [CaseAlternative{name = Name{"bool"}, handler = Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}, CaseAlternative{name = Name{"string"}, handler = Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}}]}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  (given InvalidTermError{missingCaseBranches = MissingCaseBranchesError{location = SubtermPath{[]}, typeName = Name{"UnionMonomorphic"}, variantNames = [Name{"unit"}]}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "no alternatives and no default is an empty case statement",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{cases = CaseStatement{typeName = Name{"UnionMonomorphic"}, cases = []}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  (given InvalidTermError{emptyCaseStatement = EmptyCaseStatementError{location = SubtermPath{[]}, typeName = Name{"UnionMonomorphic"}}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "empty case on an unresolvable type name",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{cases = CaseStatement{typeName = Name{"NotAKnownUnion"}, cases = []}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  (given InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = SubtermPath{[]}, typeName = Name{"NotAKnownUnion"}}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "alternative naming an unknown variant",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{cases = CaseStatement{typeName = Name{"UnionMonomorphic"}, cases = [CaseAlternative{name = Name{"bool"}, handler = Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}, CaseAlternative{name = Name{"string"}, handler = Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}}, CaseAlternative{name = Name{"unit"}, handler = Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}}}, CaseAlternative{name = Name{"extra"}, handler = Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 4:int32}}}}}}]}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  (given InvalidTermError{unknownCaseAlternative = UnknownCaseAlternativeError{location = SubtermPath{[]}, typeName = Name{"UnionMonomorphic"}, name = Name{"extra"}}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "missing and unknown alternatives together report the missing variants",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{cases = CaseStatement{typeName = Name{"UnionMonomorphic"}, cases = [CaseAlternative{name = Name{"bool"}, handler = Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}, CaseAlternative{name = Name{"extra"}, handler = Term{lambda = Lambda{parameter = Name{"_"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}}]}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  (given InvalidTermError{missingCaseBranches = MissingCaseBranchesError{location = SubtermPath{[]}, typeName = Name{"UnionMonomorphic"}, variantNames = [Name{"string"}, Name{"unit"}]}})
                   "valid"
                   (λe. invalidTermError e)}},
         tags = [],
@@ -563,6 +734,212 @@ term identityApplicationTests =
                   (given InvalidTermError{
                     unnecessaryIdentityApplication = UnnecessaryIdentityApplicationError{
                       location = SubtermPath{[]}}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []}]}
+
+term nominalTermTests =
+  TestGroup{
+    name = "nominal terms",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "record with exactly the declared fields is valid",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{record = Record{typeName = Name{"Person"}, fields = [Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "firstName"}}}, Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "lastName"}}}, Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "record missing declared fields",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{record = Record{typeName = Name{"Person"}, fields = [Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "firstName"}}}]}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  (given InvalidTermError{missingRecordFields = MissingRecordFieldsError{location = SubtermPath{[]}, typeName = Name{"Person"}, fieldNames = [Name{"age"}, Name{"lastName"}]}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "record with an undeclared field",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{record = Record{typeName = Name{"Person"}, fields = [Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "firstName"}}}, Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "lastName"}}}, Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}, Field{name = Name{"extra"}, term = Term{literal = Literal{string = "extra"}}}]}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  (given InvalidTermError{extraRecordFields = ExtraRecordFieldsError{location = SubtermPath{[]}, typeName = Name{"Person"}, fieldNames = [Name{"extra"}]}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "record of an unresolvable type name",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{record = Record{typeName = Name{"Nope"}, fields = [Field{name = Name{"a"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}]}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  (given InvalidTermError{unresolvedNominalType = UnresolvedNominalTypeError{location = SubtermPath{[]}, typeName = Name{"Nope"}}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "injection into a declared variant is valid",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{inject = Injection{typeName = Name{"Number"}, field = Field{name = Name{"int"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "injection into an undeclared variant",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{inject = Injection{typeName = Name{"Number"}, field = Field{name = Name{"purple"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  (given InvalidTermError{undeclaredVariant = UndeclaredVariantError{location = SubtermPath{[]}, typeName = Name{"Number"}, variantName = Name{"purple"}}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "injection into a record type",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{inject = Injection{typeName = Name{"Person"}, field = Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "A"}}}}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  (given InvalidTermError{nominalTypeKindMismatch = NominalTypeKindMismatchError{location = SubtermPath{[]}, typeName = Name{"Person"}, expectedVariant = TypeVariant{`union`}, actualVariant = TypeVariant{`record`}}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "record of a union type",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{record = Record{typeName = Name{"Number"}, fields = [Field{name = Name{"int"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}]}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  (given InvalidTermError{nominalTypeKindMismatch = NominalTypeKindMismatchError{location = SubtermPath{[]}, typeName = Name{"Number"}, expectedVariant = TypeVariant{`record`}, actualVariant = TypeVariant{`union`}}})
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "projection of a declared field is valid",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{project = Projection{typeName = Name{"Person"}, fieldName = Name{"firstName"}}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "projection of an undeclared field",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`term`
+                        kernelDefaultCoreProfile
+                        false
+                        testGraph
+                        Term{project = Projection{typeName = Name{"Person"}, fieldName = Name{"middleName"}}})))
+                  "valid"
+                  (λe. invalidTermError e),
+            expected = λ_. match
+                  (given InvalidTermError{unknownProjectedField = UnknownProjectedFieldError{location = SubtermPath{[]}, typeName = Name{"Person"}, fieldName = Name{"middleName"}}})
                   "valid"
                   (λe. invalidTermError e)}},
         tags = [],
@@ -1192,6 +1569,180 @@ term typeAnnotationEnvironmentTests =
                   none
                   "valid"
                   (λe. invalidTermError e)}},
+        tags = [],
+        provisions = []}]}
+
+term typeLevelTests =
+  TestGroup{
+    name = "type-level rules",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "list of int32 is valid",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`type`
+                        kernelDefaultCoreProfile
+                        (Graph/schemaTypes testGraph)
+                        ValidationResult{errors = [], warnings = []}
+                        sets.empty
+                        Type{list = Type{literal = LiteralType{integer = IntegerType{`int32`}}}})))
+                  "valid"
+                  (λe. invalidTypeError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidTypeError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "void as a list element",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`type`
+                        kernelDefaultCoreProfile
+                        (Graph/schemaTypes testGraph)
+                        ValidationResult{errors = [], warnings = []}
+                        sets.empty
+                        Type{list = Type{`void`}})))
+                  "valid"
+                  (λe. invalidTypeError e),
+            expected = λ_. match
+                  (given InvalidTypeError{voidInNonBottomPosition = VoidInNonBottomPositionError{location = SubtermPath{[]}}})
+                  "valid"
+                  (λe. invalidTypeError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "void as an optional payload",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`type`
+                        kernelDefaultCoreProfile
+                        (Graph/schemaTypes testGraph)
+                        ValidationResult{errors = [], warnings = []}
+                        sets.empty
+                        Type{optional = Type{`void`}})))
+                  "valid"
+                  (λe. invalidTypeError e),
+            expected = λ_. match
+                  (given InvalidTypeError{voidInNonBottomPosition = VoidInNonBottomPositionError{location = SubtermPath{[]}}})
+                  "valid"
+                  (λe. invalidTypeError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "void as a map value",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`type`
+                        kernelDefaultCoreProfile
+                        (Graph/schemaTypes testGraph)
+                        ValidationResult{errors = [], warnings = []}
+                        sets.empty
+                        Type{map = MapType{keys = Type{literal = LiteralType{integer = IntegerType{`int32`}}}, values = Type{`void`}}})))
+                  "valid"
+                  (λe. invalidTypeError e),
+            expected = λ_. match
+                  (given InvalidTypeError{voidInNonBottomPosition = VoidInNonBottomPositionError{location = SubtermPath{[]}}})
+                  "valid"
+                  (λe. invalidTypeError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "void as a pair component",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`type`
+                        kernelDefaultCoreProfile
+                        (Graph/schemaTypes testGraph)
+                        ValidationResult{errors = [], warnings = []}
+                        sets.empty
+                        Type{pair = PairType{first = Type{literal = LiteralType{integer = IntegerType{`int32`}}}, second = Type{`void`}}})))
+                  "valid"
+                  (λe. invalidTypeError e),
+            expected = λ_. match
+                  (given InvalidTypeError{voidInNonBottomPosition = VoidInNonBottomPositionError{location = SubtermPath{[]}}})
+                  "valid"
+                  (λe. invalidTypeError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "void as a record field",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`type`
+                        kernelDefaultCoreProfile
+                        (Graph/schemaTypes testGraph)
+                        ValidationResult{errors = [], warnings = []}
+                        sets.empty
+                        Type{record = [FieldType{name = Name{"a"}, type = Type{`void`}}]})))
+                  "valid"
+                  (λe. invalidTypeError e),
+            expected = λ_. match
+                  (given InvalidTypeError{voidInNonBottomPosition = VoidInNonBottomPositionError{location = SubtermPath{[]}}})
+                  "valid"
+                  (λe. invalidTypeError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "void as the left of an either is valid",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`type`
+                        kernelDefaultCoreProfile
+                        (Graph/schemaTypes testGraph)
+                        ValidationResult{errors = [], warnings = []}
+                        sets.empty
+                        Type{either = EitherType{left = Type{`void`}, right = Type{literal = LiteralType{`string`}}}})))
+                  "valid"
+                  (λe. invalidTypeError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidTypeError e)}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "void as the codomain of a function is valid",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. match
+                  (lists.head
+                    (ValidationResult/errors
+                      (`type`
+                        kernelDefaultCoreProfile
+                        (Graph/schemaTypes testGraph)
+                        ValidationResult{errors = [], warnings = []}
+                        sets.empty
+                        Type{function = FunctionType{domain = Type{literal = LiteralType{integer = IntegerType{`int32`}}}, codomain = Type{`void`}}})))
+                  "valid"
+                  (λe. invalidTypeError e),
+            expected = λ_. match
+                  none
+                  "valid"
+                  (λe. invalidTypeError e)}},
         tags = [],
         provisions = []}]}
 
