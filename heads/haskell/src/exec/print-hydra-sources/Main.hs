@@ -36,7 +36,7 @@ import Hydra.Sources.Ext (
 import qualified Hydra.Sources.Demos.GenPG.Transform as GenPGTransform
 import qualified Hydra.Sources.Test.All as TestAll
 import Hydra.PackageRouting (buildRoutingMap, namespaceToPackageMaybeIn)
-import Hydra.TextualSources (TextualSources(..), readTextualSources, readTextualExcludes, substituteTextualSources, universeNamesOf)
+import Hydra.TextualSources (AuthoredScope(..), TextualSources(..), authoredRoutingInput, readTextualSources, readTextualExcludes, substituteTextualSourcesWithAuthoredIn, universeNamesOf)
 import qualified Hydra.Core.Codegen as CodeGeneration
 import qualified Hydra.Core.Print.Packaging as PrintPackaging
 import qualified Hydra.Core.Parse.Packaging as ParsePackaging
@@ -239,7 +239,11 @@ main = do
   -- With --from-hydra, every module a package declares textual is replaced by the module parsed from its .hydra
   -- (the same loader update-json-main uses), so the printer works from the source and no DSL twin is involved (#906).
   allMods <- if optFromHydra opts
-    then substituteTextualSources (namespaceToPackageMaybeIn (buildRoutingMap extRoutingInput)) packagesRoot dslMods
+    then do
+      -- #977: hydraAuthored modules (main and test) without a placeholder are parsed from their .hydra files too.
+      authoredRouting <- authoredRoutingInput packagesRoot
+      substituteTextualSourcesWithAuthoredIn AuthoredMainAndTest
+        (namespaceToPackageMaybeIn (buildRoutingMap (extRoutingInput ++ authoredRouting))) packagesRoot dslMods
     else return dslMods
   let inUniverse = M.fromList [(moduleName m, m) | m <- allMods]
       universe = universeNamesOf allMods

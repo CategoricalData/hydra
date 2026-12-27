@@ -5,7 +5,7 @@ import Hydra.PackageProfiles (derivedSources, encodingSources)
 import Hydra.Sources.All (kernelModules, kernelPackageModules)
 import Hydra.Sources.Ext (extRoutingInput)
 import Hydra.PackageRouting (buildRoutingMap, namespaceToPackageMaybeIn)
-import Hydra.TextualSources (substituteTextualSources)
+import Hydra.TextualSources (authoredRoutingInput, substituteTextualSourcesWithAuthored)
 import qualified Hydra.Kernel as Kernel
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
@@ -44,12 +44,24 @@ main = do
   -- and decoders (#851).
   kernelEncodingSourceModules <- derivedSources "../../packages" [] [("hydra-kernel", kernelPackageModules)]
     >>= encodingSources
-  let owner = namespaceToPackageMaybeIn (buildRoutingMap extRoutingInput)
-  sourced <- substituteTextualSources owner "../../packages" (dedupByNamespace (kernelModules ++ kernelEncodingSourceModules))
+  -- #977: a module hydra-kernel lists under "hydraAuthored" has no Haskell placeholder; it is parsed from its .hydra
+  -- file and appended to the substituted list, so it joins the kernel write set here.
+  authoredRouting <- authoredRoutingInput "../../packages"
+  let owner = namespaceToPackageMaybeIn (buildRoutingMap (extRoutingInput ++ authoredRouting))
+      inputMods = dedupByNamespace (kernelModules ++ kernelEncodingSourceModules)
+      inputNames = S.fromList (map Kernel.moduleName inputMods)
+  sourced <- substituteTextualSourcesWithAuthored owner "../../packages" inputMods
   let sourcedByName = M.fromList [(Kernel.moduleName m, m) | m <- sourced]
       sourcedOf ms = [M.findWithDefault m (Kernel.moduleName m) sourcedByName | m <- ms]
-      writeMods = sourcedOf kernelModules
-      encodingSourceMods = sourcedOf kernelEncodingSourceModules
+      kernelAuthored = [m | m <- sourced, not (S.member (Kernel.moduleName m) inputNames),
+                            owner (Kernel.moduleName m) == Just "hydra-kernel"]
+      writeMods = sourcedOf kernelModules ++ kernelAuthored
+  -- #888: re-evaluate the encoding selection on the substituted modules. kernelEncodingSourceModules above was
+  -- selected from the compiled modules, where a .hydra-only type module (hydra.core.syntax) is an empty
+  -- placeholder and so not a "types" module; evaluated here, the selection agrees with update-json-main's and
+  -- the manifest's, and the module's encoders and decoders join the inference universe below as they do there.
+  encodingSourceMods <- derivedSources "../../packages" sourced [("hydra-kernel", kernelPackageModules)]
+    >>= encodingSources
 
   -- The INFERENCE universe must additionally include the synthesized
   -- hydra.core.encode.*/hydra.core.decode.* modules. Several kernel modules reference

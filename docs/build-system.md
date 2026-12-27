@@ -224,6 +224,9 @@ print tool regenerates each `.hydra` from its DSL, two safeguards (`bin/guard-hy
    Like `update-json-main`, they replace each module a package lists in `"textualSources"` with the module
    parsed from its `.hydra` file before comparing or writing.
    The placeholder is therefore never compared, and its JSON is written from the `.hydra`.
+   `update-json-manifest` substitutes too, before it evaluates the generation profiles, so a `"types"` selection
+   sees the module's type definitions and its dsl/encode/decode modules reach `mainDslModules` and
+   `mainEncodingModules` (#888); a module that is a type module only in its `.hydra` file needs no `exclude`.
 
 Two traps follow from the digests, which record a module's hash rather than its source files:
 if any run has already seen the placeholder with no definitions, the kernel JSON digest
@@ -509,6 +512,9 @@ The Python driver (`bin/update-python-json.py`) reads `hydra-python`'s profile t
 Two things still come from elsewhere:
 - Module membership still comes from the `Manifest.hs` `mainModules`/`testModules` lists for packages authored in
   Haskell; a descriptor's main modules must each be defined by one of them.
+  Every driver that evaluates a profile, `update-json-manifest` included, first substitutes the `.hydra`-sourced
+  modules (and appends the `hydraAuthored` ones), so a `"types"` selection counts the types a `.hydra`-only
+  module defines, not its empty placeholder (#888).
 - The Java and Scala drivers still hardcode `hydra-java`'s, `hydra-jvm`'s and `hydra-scala`'s selections.
 `manifest.json` holds a single `mainEncodingModules` list, so a profile's `encode` and `decode` families must still
 select the same modules.

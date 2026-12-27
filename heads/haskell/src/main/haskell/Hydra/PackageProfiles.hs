@@ -10,6 +10,7 @@ module Hydra.PackageProfiles (
   DerivedSources(..),
   derivedSources,
   encodingSources,
+  packageModuleNames,
 ) where
 
 import Hydra.Kernel
@@ -27,7 +28,7 @@ import qualified Data.Map as M
 import qualified Data.Maybe as Y
 import qualified Data.Text as T
 import qualified Data.Vector as V
-import System.Directory (doesDirectoryExist, listDirectory)
+import System.Directory (doesDirectoryExist, doesFileExist, listDirectory)
 import System.FilePath ((</>))
 
 -- | The source modules of each family of derived modules
@@ -139,6 +140,27 @@ encodingSources ds = if fmap moduleName enc == fmap moduleName dec
     dec = derivedSourcesDecode ds
     without xs ys = [unModuleName (moduleName m) | m <- ys, moduleName m `notElem` fmap moduleName xs]
     names ns = if null ns then "none" else L.intercalate ", " ns
+
+-- | The (main, test) module names a package directory's package.json declares in its "modules" field, in the
+-- partition the generation profiles use: a scanned package is split by its test filter, a listed package by
+-- its two lists. Nothing when the descriptor or the field is absent; a malformed field is an error. Both lists
+-- are sorted.
+packageModuleNames :: FilePath -> IO (Maybe ([ModuleName], [ModuleName]))
+packageModuleNames pkgDir = do
+  let file = pkgDir </> "package.json"
+  exists <- doesFileExist file
+  if not exists then return Nothing else do
+    desc <- readDescriptor file
+    case AKM.lookup (AK.fromString "modules") desc of
+      Nothing -> return Nothing
+      Just v -> case decodeModuleSource v of
+        Left err -> fail $ file ++ ": modules: " ++ err
+        Right (Format.ModuleSourceList lists) ->
+          return (Just (L.sort (Format.moduleListsMain lists), L.sort (Format.moduleListsTest lists)))
+        Right (Format.ModuleSourceScan scan) -> do
+          names <- scanHydraSources (pkgDir </> "src" </> "main" </> "hydra")
+          let (main, test) = Profiles.partitionScannedModules scan names
+          return (Just (L.sort main, L.sort test))
 
 -- | The package's main module names, from its "modules" field
 mainModuleNames :: FilePath -> FilePath -> AKM.KeyMap A.Value -> IO [ModuleName]

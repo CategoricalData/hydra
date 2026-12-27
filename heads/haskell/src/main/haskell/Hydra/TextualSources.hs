@@ -19,15 +19,20 @@ module Hydra.TextualSources (
   universeNamesOf,
   substituteTextualSources,
   substituteTextualSourcesWithAuthored,
+  substituteTextualSourcesWithAuthoredIn,
+  AuthoredScope(..),
   readHydraAuthored,
   authoredRoutingInput,
+  authoredModuleNames,
 ) where
 
 import Hydra.Kernel
 import Hydra.Core.Packaging
 import qualified Hydra.Core.Codegen as CodeGeneration
 import qualified Hydra.Core.Parse.Packaging as ParsePackaging
+import Hydra.PackageProfiles (packageModuleNames)
 
+import Control.Monad (when)
 import qualified Data.Aeson as A
 import qualified Data.Aeson.Key as AK
 import qualified Data.Aeson.KeyMap as AKM
@@ -114,10 +119,40 @@ readHydraAuthored pkgDir = do
 
 -- | (package, its hydraAuthored modules) for every package under the packages root that lists any, in the shape
 -- of the routing input; append it to the routing input so the package owns those modules without a placeholder (#977).
+-- Main and test modules alike: routing needs both. Use 'authoredModuleNames' for one source set.
 authoredRoutingInput :: FilePath -> IO [(String, [ModuleName])]
 authoredRoutingInput packagesRoot = do
   pkgs <- L.sort <$> listDirectory packagesRoot
   fmap (filter (not . null . snd)) $ mapM (\pkg -> (,) pkg <$> readHydraAuthored (packagesRoot </> pkg)) pkgs
+
+-- | Which of a package's hydraAuthored modules a caller's universe may gain. The drivers of the main source set
+-- (update-json-main, update-json-manifest, update-json-kernel) hold main modules only, so an authored TEST module
+-- (hydra.core.test.query, say) is always "missing" from their universe and must not be appended to it as a main
+-- module; update-json-test holds both sets.
+data AuthoredScope = AuthoredMain | AuthoredTest | AuthoredMainAndTest
+  deriving (Eq, Show)
+
+-- | 'authoredRoutingInput' restricted to one source set. Main and test are told apart by the package's "modules"
+-- field (the partition the generation profiles use, 'packageModuleNames'), so a package that lists hydraAuthored
+-- modules must declare "modules", and every authored module must be one of the declared ones.
+authoredModuleNames :: AuthoredScope -> FilePath -> IO [(String, [ModuleName])]
+authoredModuleNames scope packagesRoot = do
+  authored <- authoredRoutingInput packagesRoot
+  fmap (filter (not . null . snd)) $ mapM (\(pkg, nss) -> do
+    let pkgDir = packagesRoot </> pkg
+    sets <- packageModuleNames pkgDir
+    (mainNs, testNs) <- case sets of
+      Nothing -> fail $ pkgDir </> "package.json: hydraAuthored is declared, but there is no \"modules\" field to"
+        ++ " tell its main modules from its test modules"
+      Just s -> return s
+    let unknown = [unModuleName ns | ns <- nss, ns `notElem` mainNs, ns `notElem` testNs]
+    when (not (null unknown)) $ fail $ pkgDir </> "package.json: hydraAuthored lists modules that \"modules\" does"
+      ++ " not declare: " ++ L.intercalate ", " unknown
+    let keep ns = case scope of
+          AuthoredMain -> ns `elem` mainNs
+          AuthoredTest -> ns `elem` testNs
+          AuthoredMainAndTest -> True
+    return (pkg, filter keep nss)) authored
 
 definitionName :: Definition -> Name
 definitionName d = case d of
@@ -137,18 +172,27 @@ universeNamesOf mods = M.fromList
 -- list a module it does not own, and a .hydra file in a package's tree for a module the package does not own is
 -- an error (it would otherwise substitute another package's module).
 substituteTextualSources :: (ModuleName -> Maybe String) -> FilePath -> [Module] -> IO [Module]
-substituteTextualSources = substituteWith False
+substituteTextualSources = substituteWith Nothing
 
--- | Like 'substituteTextualSources', but a module listed under a package's "hydraAuthored" that is not in the universe
--- (no placeholder) is parsed from its .hydra file and appended to the result (#977). The caller's owner function must
--- know those modules (see 'authoredRoutingInput'); a placeholder that is present is replaced in place, as before.
+-- | Like 'substituteTextualSources', but a MAIN module listed under a package's "hydraAuthored" that is not in the
+-- universe (no placeholder) is parsed from its .hydra file and appended to the result (#977). The caller's owner
+-- function must know those modules (see 'authoredRoutingInput'); a placeholder that is present is replaced in place,
+-- as before. Authored test modules are left alone: see 'AuthoredScope' and 'substituteTextualSourcesWithAuthoredIn'.
 substituteTextualSourcesWithAuthored :: (ModuleName -> Maybe String) -> FilePath -> [Module] -> IO [Module]
-substituteTextualSourcesWithAuthored = substituteWith True
+substituteTextualSourcesWithAuthored = substituteWith (Just AuthoredMain)
 
-substituteWith :: Bool -> (ModuleName -> Maybe String) -> FilePath -> [Module] -> IO [Module]
-substituteWith withAuthored owner packagesRoot universeMods = do
+-- | 'substituteTextualSourcesWithAuthored' for a caller whose universe holds the given source set(s).
+substituteTextualSourcesWithAuthoredIn :: AuthoredScope -> (ModuleName -> Maybe String) -> FilePath -> [Module] -> IO [Module]
+substituteTextualSourcesWithAuthoredIn scope = substituteWith (Just scope)
+
+substituteWith :: Maybe AuthoredScope -> (ModuleName -> Maybe String) -> FilePath -> [Module] -> IO [Module]
+substituteWith mScope owner packagesRoot universeMods = do
   pkgs <- L.sort <$> listDirectory packagesRoot
-  authored <- if withAuthored then authoredRoutingInput packagesRoot else return []
+  -- authoredAll (every source set) backs the file-existence check below; authored (the caller's scope) is what
+  -- may be appended.
+  (authoredAll, authored) <- case mScope of
+    Nothing -> return ([], [])
+    Just scope -> (,) <$> authoredRoutingInput packagesRoot <*> authoredModuleNames scope packagesRoot
   let present = S.fromList (moduleName <$> universeMods)
       missing = [ns | (_, nss) <- authored, ns <- nss, not (S.member ns present)]
       stub ns = Module {moduleName = ns, moduleDefinitions = [], moduleDependencies = [], moduleMetadata = Nothing}
@@ -158,7 +202,7 @@ substituteWith withAuthored owner packagesRoot universeMods = do
   mapM_ (\(pkg, nss) -> mapM_ (\ns -> do
       exists <- doesFileExist (hydraFile pkg ns)
       when' (not exists) $ fail $ packagesRoot </> pkg </> "package.json: hydraAuthored lists " ++ unModuleName ns
-        ++ " but " ++ hydraFile pkg ns ++ " does not exist") nss) authored
+        ++ " but " ++ hydraFile pkg ns ++ " does not exist") nss) authoredAll
   selected <- fmap concat $ mapM (selectPackageLogged inUniverse) pkgs
   -- Two-stage load (#887): the kernel's parseModules parses every selected source (stage 1), then resolves
   -- names against the dependency modules plus those stage-1 modules, so a definition that exists only in

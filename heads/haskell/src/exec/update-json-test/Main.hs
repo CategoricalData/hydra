@@ -14,11 +14,13 @@ import Hydra.PackageRouting (defaultDistJsonRoot, buildRoutingMap, namespaceToPa
 import Hydra.Sources.All (mainModules)
 import Hydra.Sources.Ext (extRoutingInput, hydraBuildModules, hydraBuildTestModules, hydraPgModules, hydraPgTestModules, hydraRocqModules, hydraRdfModules, hydraLspModules, hydraGoModules, hydraRustModules, hydraWasmModules)
 import Hydra.Sources.Test.All (testModules)
-import Hydra.TextualSources (substituteTextualSources)
+import Hydra.TextualSources (AuthoredScope(..), authoredModuleNames, authoredRoutingInput, substituteTextualSourcesWithAuthoredIn)
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
 import Control.Exception (catch, SomeException)
 import qualified Data.List as L
+import qualified Data.Set as S
+import Hydra.Core.Packaging (moduleName)
 
 
 main :: IO ()
@@ -41,9 +43,16 @@ main = do
       allTestModulesDsl = testModules ++ hydraBuildTestModules ++ hydraPgTestModules
 
   -- #837: modules a package declares in package.json "textualSources" (kernel main AND test modules) are
-  -- sourced from their .hydra files; the substitution keeps order, so split the list back afterwards.
-  substituted <- substituteTextualSources (namespaceToPackageMaybeIn (buildRoutingMap extRoutingInput)) "../../packages" (allMainModulesDsl ++ allTestModulesDsl)
-  let (allMainModules, allTestModules) = splitAt (length allMainModulesDsl) substituted
+  -- sourced from their .hydra files; the substituted list is split back into main and test by module name afterwards.
+  -- #977: authored modules without a placeholder are appended after the universe (main and test alike here, since this
+  -- universe holds both), so the list is split by module name rather than by position.
+  authoredRouting <- authoredRoutingInput "../../packages"
+  substituted <- substituteTextualSourcesWithAuthoredIn AuthoredMainAndTest
+    (namespaceToPackageMaybeIn (buildRoutingMap (extRoutingInput ++ authoredRouting))) "../../packages"
+    (allMainModulesDsl ++ allTestModulesDsl)
+  authoredTest <- authoredModuleNames AuthoredTest "../../packages"
+  let testNames = S.fromList (moduleName <$> allTestModulesDsl) `S.union` S.fromList (concatMap snd authoredTest)
+      (allTestModules, allMainModules) = L.partition (\m -> S.member (moduleName m) testNames) substituted
 
   putStrLn "=== Generate Hydra test modules JSON ==="
   putStrLn ""

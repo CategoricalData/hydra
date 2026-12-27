@@ -26,7 +26,7 @@ module Main where
 import Hydra.Generation (writeModulesJsonPackageSplit, writeDerivedJsonPackageSplit, writeTestModulesJson, loadNativePackageModules, loadNativePackageModuleNamesTagged, generateEncoderModules, generateDecoderModules, isDerivedModule)
 import Hydra.PackageRouting (RoutingMap, defaultDistJsonRoot, buildRoutingMap, namespaceToPackageIn, namespaceToPackageMaybeIn)
 import Hydra.PackageProfiles (derivedSources, derivedSourcesDsl, encodingSources)
-import Hydra.TextualSources (substituteTextualSources)
+import Hydra.TextualSources (authoredRoutingInput, substituteTextualSourcesWithAuthored)
 import Hydra.Sources.Ext (
   mainModules, dslSourceModules,
   hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
@@ -106,7 +106,9 @@ buildFullMainUniverse = do
         , hydraExtPackageModules
         , [GenPGTransform.module_]
         ]
-  baseUniverse <- substituteTextualSources (namespaceToPackageMaybeIn (buildRoutingMap extRoutingInput)) "../../packages" baseUniverseDsl
+  -- #977: hydraAuthored main modules without a placeholder are parsed from their .hydra files and appended.
+  authoredRouting <- authoredRoutingInput "../../packages"
+  baseUniverse <- substituteTextualSourcesWithAuthored (namespaceToPackageMaybeIn (buildRoutingMap (extRoutingInput ++ authoredRouting))) "../../packages" baseUniverseDsl
   -- #851: each package's package.json generation profile selects the source modules of its derived modules, taken
   -- from baseUniverse (with textual sources substituted), as in update-json-main.
   derived <- derivedSources "../../packages" baseUniverse profiledPackages
@@ -229,7 +231,8 @@ main = do
   -- update-json-main and digest-check; without this the on-demand
   -- sync-packages.sh path aborts with "unrouted module: hydra.jvm.serde".
   nativeRoutingInput <- loadNativePackageModuleNamesTagged distRoot
-  let routingMap        = buildRoutingMap (extRoutingInput ++ nativeRoutingInput)
+  authoredRouting <- authoredRoutingInput "../../packages"
+  let routingMap        = buildRoutingMap (extRoutingInput ++ authoredRouting ++ nativeRoutingInput)
 
   (fullMainUniverse, dslSrcMods, encSrcMods) <- buildFullMainUniverse
 

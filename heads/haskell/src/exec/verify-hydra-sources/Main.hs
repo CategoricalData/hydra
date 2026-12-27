@@ -16,6 +16,7 @@ import Hydra.Kernel
 import Hydra.Sources.All (kernelModules)
 import Hydra.Generation (modulesToGraph, buildSchemaMap, inferModulesIO, generateEncoderModules, generateDecoderModules)
 import Hydra.PackageProfiles (derivedSources, encodingSources)
+import Hydra.TextualSources (authoredRoutingInput)
 import Hydra.Sources.Ext (
   mainModules, dslSourceModules,
   hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
@@ -91,7 +92,15 @@ main = do
   flushPut "=== Verify .hydra sources against dist/json (#837) ==="
   -- The parse universe must cover every module a .hydra file can reference (kernelModules alone omits e.g.
   -- hydra.core.yaml.model from otherModules, which made yaml/decode and yaml/encode fail to resolve 'Node').
-  let allMods = dedupByName (kernelModules ++ fullDslUniverse)
+  -- #977: a hydra-kernel module listed under "hydraAuthored" has no (or only an empty) DSL twin; give it an empty stub
+  -- here so that its .hydra file is located, parsed and compared like every other (the comparison is against dist/json).
+  -- Known limit: the --infer comparison reads only the kernel's src/main/json, so an authored TEST module is parsed but
+  -- reports "no checked-in JSON" under --infer. Default (parse-only) mode is unaffected.
+  authoredKernel <- concatMap snd . filter ((== "hydra-kernel") . fst) <$> authoredRoutingInput root
+  let compiledMods = dedupByName (kernelModules ++ fullDslUniverse)
+      compiledNames = S.fromList (moduleName <$> compiledMods)
+      stub ns = Module {moduleName = ns, moduleDefinitions = [], moduleDependencies = [], moduleMetadata = Nothing}
+      allMods = compiledMods ++ [stub ns | ns <- authoredKernel, not (S.member ns compiledNames)]
       graph = modulesToGraph allMods allMods
       schemaMap = buildSchemaMap graph
   -- Step 1: locate every .hydra file, then parse them all with the kernel's two-stage parseModules (#887), so a

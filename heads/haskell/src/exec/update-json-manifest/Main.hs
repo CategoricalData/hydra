@@ -10,7 +10,7 @@ module Main where
 import Hydra.Generation (generateEncoderModules, generateDecoderModules)
 import Hydra.ManifestGeneration (writeCoderBaselineJson, writeExpectedLibrariesJson, writeLanguagesJson, writePerPackageManifestsJson)
 import Hydra.PackageProfiles (derivedSources, derivedSourcesDsl, encodingSources)
-import Hydra.PackageRouting (defaultDistJsonRoot, buildRoutingMap)
+import Hydra.PackageRouting (defaultDistJsonRoot, buildRoutingMap, namespaceToPackageMaybeIn)
 import Hydra.Sources.Ext (
   mainModules, dslSourceModules,
   hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
@@ -21,8 +21,10 @@ import Hydra.Sources.Ext (
   hydraExtPackageModules,
   profiledPackages, extRoutingInput)
 import Hydra.Sources.Test.All (testModules)
+import Hydra.TextualSources (AuthoredScope(..), authoredModuleNames, authoredRoutingInput, substituteTextualSourcesWithAuthored)
 
 import qualified Hydra.Kernel as Kernel
+import qualified Hydra.Core.Packaging as Packaging
 import qualified Hydra.Sources.Demos.GenPG.Transform as GenPGTransform
 
 import qualified Data.List as L
@@ -47,7 +49,7 @@ main = do
 
   -- The full main-side universe mirrors update-json-main's input: every
   -- module written to JSON should appear in exactly one package's manifest.
-  let baseUniverse = dedupByNamespace $ L.concat
+  let baseUniverseDsl = dedupByNamespace $ L.concat
         [ mainModules
         , dslSourceModules
         , hydraRocqModules
@@ -67,6 +69,17 @@ main = do
         , hydraExtPackageModules
         , [GenPGTransform.module_]
         ]
+  -- #837/#977/#888: source each package's "textualSources" modules from their .hydra files, and append the
+  -- "hydraAuthored" main modules that have no Haskell placeholder, exactly as update-json-main does, and BEFORE the
+  -- generation profiles are evaluated below. A "types" selection counts a module's type definitions, and a
+  -- .hydra-only module has them only in its .hydra file (its placeholder twin, if it still has one, is empty).
+  -- Evaluated on the compiled DSL alone, the manifest omitted such a module from mainDslModules and
+  -- mainEncodingModules while update-json-main (which substitutes) wrote its dsl/encode/decode JSON: orphaned
+  -- modules, and bin/check-generation-profiles.py failed (hydra.core.syntax, #888). The authored modules are
+  -- routed through the same descriptor-derived input as in update-json-main.
+  authoredRouting <- authoredRoutingInput "../../packages"
+  let routingMap = buildRoutingMap (extRoutingInput ++ authoredRouting)
+  baseUniverse <- substituteTextualSourcesWithAuthored (namespaceToPackageMaybeIn routingMap) "../../packages" baseUniverseDsl
   -- Derived-module source lists (#474, #851): the modules each package's package.json generation profile selects,
   -- emitted directly as the manifest's mainDslModules and mainEncodingModules fields, matching the lists
   -- update-json-main feeds to writeDerivedJsonPackageSplit.
@@ -77,12 +90,19 @@ main = do
   decMods <- generateDecoderModules baseUniverse encSrcMods
   let mainUniverse = dedupByNamespace (baseUniverse ++ encMods ++ decMods)
 
-  let routingMap = buildRoutingMap extRoutingInput
   -- testModules folds in hydra-build's test modules (#546): they route to
   -- hydra-build's manifest via routingMap, which now maps hydra.core.test.build.*
   -- to hydra-build (see Ext.extRoutingInput). hydra-build is the first
   -- non-kernel package to contribute testModules here; hydra-pg is the second (#738).
-  let allTestModules = testModules ++ hydraBuildTestModules ++ hydraPgTestModules
+  -- #977: an authored TEST module with no placeholder is added by name only (an empty stub): the manifest's
+  -- testModules field needs nothing but the names, so its .hydra file is not parsed here.
+  authoredTest <- authoredModuleNames AuthoredTest "../../packages"
+  let compiledTestModules = testModules ++ hydraBuildTestModules ++ hydraPgTestModules
+      presentTest = S.fromList (Kernel.moduleName <$> compiledTestModules)
+      stub ns = Packaging.Module {Packaging.moduleName = ns, Packaging.moduleDefinitions = [],
+        Packaging.moduleDependencies = [], Packaging.moduleMetadata = Nothing}
+      allTestModules = compiledTestModules
+        ++ [stub ns | (_, nss) <- authoredTest, ns <- nss, not (S.member ns presentTest)]
   writePerPackageManifestsJson routingMap defaultDistJsonRoot dslSrcMods encSrcMods mainUniverse allTestModules
   -- #416 piece 3 step 2: emit the language scope lists the build shell scripts
   -- read via jq, so they stop hardcoding language enumerations (Option A bridge).
