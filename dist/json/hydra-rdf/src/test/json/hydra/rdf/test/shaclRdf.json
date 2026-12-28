@@ -1,0 +1,548 @@
+{
+  "name": "hydra.rdf.test.shaclRdf",
+  "metadata": {
+    "description": "Test cases for the serialization of SHACL shapes to RDF triples",
+    "comments": [],
+    "seeAlso": [],
+    "provisions": []},
+  "dependencies": [
+    {"module": "hydra.core.lib.sets"},
+    {"module": "hydra.core.testing"},
+    {"module": "hydra.rdf.serde"},
+    {"module": "hydra.rdf.shacl.model"},
+    {"module": "hydra.rdf.shaclRdf"},
+    {"module": "hydra.rdf.syntax"},
+    {"module": "hydra.rdf.utils"}],
+  "definitions": [
+    {
+      "term": {
+        "name": "hydra.rdf.test.shaclRdf.allTests",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.testing.TestGroup"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "record": {
+                "typeName": "hydra.core.testing.TestGroup",
+                "fields": [
+                  {"name": "name", "term": {"literal": {"string": "shaclRdf"}}},
+                  {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                  {
+                    "name": "subgroups",
+                    "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                  {
+                    "name": "cases",
+                    "term": {
+                      "list": [
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "sh:class carries the class IRI"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.rdf.test.shaclRdf.text"},
+                                                      "argument": {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {
+                                                              "function": {"variable": "hydra.rdf.shaclRdf.commonPropertiesToTriples"},
+                                                              "argument": {
+                                                                "inject": {
+                                                                  "typeName": "hydra.rdf.syntax.Resource",
+                                                                  "field": {"name": "iri", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:s"}}}}}}}}},
+                                                          "argument": {
+                                                            "application": {
+                                                              "function": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.rdf.test.shaclRdf.common"},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}},
+                                                                      "argument": {
+                                                                        "inject": {
+                                                                          "typeName": "hydra.rdf.shacl.model.CommonConstraint",
+                                                                          "field": {
+                                                                            "name": "class",
+                                                                            "term": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}},
+                                                                                "argument": {
+                                                                                  "wrap": {
+                                                                                    "typeName": "hydra.rdf.syntax.RdfsClass",
+                                                                                    "body": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:C"}}}}}}}}}}}}}}},
+                                                              "argument": {
+                                                                "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}}}}}}}}}}},
+                                            {
+                                              "name": "expected",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {"literal": {"string": "<urn:s> <http://www.w3.org/ns/shacl#class> <urn:C> ."}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "sh:equals carries the property IRI"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.rdf.test.shaclRdf.text"},
+                                                      "argument": {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {
+                                                              "function": {"variable": "hydra.rdf.shaclRdf.commonPropertiesToTriples"},
+                                                              "argument": {
+                                                                "inject": {
+                                                                  "typeName": "hydra.rdf.syntax.Resource",
+                                                                  "field": {"name": "iri", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:s"}}}}}}}}},
+                                                          "argument": {
+                                                            "application": {
+                                                              "function": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.rdf.test.shaclRdf.common"},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}},
+                                                                      "argument": {
+                                                                        "inject": {
+                                                                          "typeName": "hydra.rdf.shacl.model.CommonConstraint",
+                                                                          "field": {
+                                                                            "name": "equals",
+                                                                            "term": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                                                                "argument": {
+                                                                                  "application": {"function": {"variable": "hydra.rdf.test.shaclRdf.property"}, "argument": {"literal": {"string": "urn:p"}}}}}}}}}}}}},
+                                                              "argument": {
+                                                                "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}}}}}}}}}}},
+                                            {
+                                              "name": "expected",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {"literal": {"string": "<urn:s> <http://www.w3.org/ns/shacl#equals> <urn:p> ."}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "sh:disjoint carries the property IRI"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.rdf.test.shaclRdf.text"},
+                                                      "argument": {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {
+                                                              "function": {"variable": "hydra.rdf.shaclRdf.commonPropertiesToTriples"},
+                                                              "argument": {
+                                                                "inject": {
+                                                                  "typeName": "hydra.rdf.syntax.Resource",
+                                                                  "field": {"name": "iri", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:s"}}}}}}}}},
+                                                          "argument": {
+                                                            "application": {
+                                                              "function": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.rdf.test.shaclRdf.common"},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}},
+                                                                      "argument": {
+                                                                        "inject": {
+                                                                          "typeName": "hydra.rdf.shacl.model.CommonConstraint",
+                                                                          "field": {
+                                                                            "name": "disjoint",
+                                                                            "term": {
+                                                                              "application": {
+                                                                                "function": {
+                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                                                                "argument": {
+                                                                                  "application": {"function": {"variable": "hydra.rdf.test.shaclRdf.property"}, "argument": {"literal": {"string": "urn:p"}}}}}}}}}}}}},
+                                                              "argument": {
+                                                                "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}}}}}}}}}}},
+                                            {
+                                              "name": "expected",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {"literal": {"string": "<urn:s> <http://www.w3.org/ns/shacl#disjoint> <urn:p> ."}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "sh:targetClass carries the class IRI"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.rdf.test.shaclRdf.text"},
+                                                      "argument": {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {
+                                                              "function": {"variable": "hydra.rdf.shaclRdf.commonPropertiesToTriples"},
+                                                              "argument": {
+                                                                "inject": {
+                                                                  "typeName": "hydra.rdf.syntax.Resource",
+                                                                  "field": {"name": "iri", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:s"}}}}}}}}},
+                                                          "argument": {
+                                                            "application": {
+                                                              "function": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.rdf.test.shaclRdf.common"},
+                                                                  "argument": {
+                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}}}},
+                                                              "argument": {
+                                                                "application": {
+                                                                  "function": {
+                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}},
+                                                                  "argument": {
+                                                                    "wrap": {
+                                                                      "typeName": "hydra.rdf.syntax.RdfsClass",
+                                                                      "body": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:C"}}}}}}}}}}}}}}}}},
+                                            {
+                                              "name": "expected",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {"literal": {"string": "<urn:s> <http://www.w3.org/ns/shacl#targetClass> <urn:C> ."}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "sh:lessThan carries the property IRI"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.rdf.test.shaclRdf.text"},
+                                                      "argument": {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {
+                                                              "function": {"variable": "hydra.rdf.shaclRdf.propertyShapeConstraintToTriples"},
+                                                              "argument": {
+                                                                "inject": {
+                                                                  "typeName": "hydra.rdf.syntax.Resource",
+                                                                  "field": {"name": "iri", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:s"}}}}}}}}},
+                                                          "argument": {
+                                                            "inject": {
+                                                              "typeName": "hydra.rdf.shacl.model.PropertyShapeConstraint",
+                                                              "field": {
+                                                                "name": "lessThan",
+                                                                "term": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                                                    "argument": {
+                                                                      "application": {"function": {"variable": "hydra.rdf.test.shaclRdf.property"}, "argument": {"literal": {"string": "urn:p"}}}}}}}}}}}}}}}},
+                                            {
+                                              "name": "expected",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {"literal": {"string": "<urn:s> <http://www.w3.org/ns/shacl#lessThan> <urn:p> ."}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                            "fields": [
+                              {
+                                "name": "name",
+                                "term": {"literal": {"string": "sh:closed with sh:ignoredProperties is a collection of the ignored property IRIs"}}},
+                              {
+                                "name": "case",
+                                "term": {
+                                  "inject": {
+                                    "typeName": "hydra.core.testing.TestCase",
+                                    "field": {
+                                      "name": "universal",
+                                      "term": {
+                                        "record": {
+                                          "typeName": "hydra.core.testing.UniversalTestCase",
+                                          "fields": [
+                                            {
+                                              "name": "actual",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "application": {
+                                                      "function": {"variable": "hydra.rdf.test.shaclRdf.text"},
+                                                      "argument": {
+                                                        "application": {
+                                                          "function": {
+                                                            "application": {
+                                                              "function": {"variable": "hydra.rdf.shaclRdf.commonPropertiesToTriples"},
+                                                              "argument": {
+                                                                "inject": {
+                                                                  "typeName": "hydra.rdf.syntax.Resource",
+                                                                  "field": {"name": "iri", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:s"}}}}}}}}},
+                                                          "argument": {
+                                                            "application": {
+                                                              "function": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.rdf.test.shaclRdf.common"},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}},
+                                                                      "argument": {
+                                                                        "inject": {
+                                                                          "typeName": "hydra.rdf.shacl.model.CommonConstraint",
+                                                                          "field": {
+                                                                            "name": "closed",
+                                                                            "term": {
+                                                                              "record": {
+                                                                                "typeName": "hydra.rdf.shacl.model.Closed",
+                                                                                "fields": [
+                                                                                  {"name": "isClosed", "term": {"literal": {"boolean": true}}},
+                                                                                  {
+                                                                                    "name": "ignoredProperties",
+                                                                                    "term": {
+                                                                                      "optional": {
+                                                                                        "application": {
+                                                                                          "function": {
+                                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                                                                          "argument": {
+                                                                                            "application": {"function": {"variable": "hydra.rdf.test.shaclRdf.property"}, "argument": {"literal": {"string": "urn:p"}}}}}}}}]}}}}}}}}},
+                                                              "argument": {
+                                                                "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}}}}}}}}}}},
+                                            {
+                                              "name": "expected",
+                                              "term": {
+                                                "lambda": {
+                                                  "parameter": "_",
+                                                  "domain": "unit",
+                                                  "body": {
+                                                    "literal": {
+                                                      "string": "<urn:s> <http://www.w3.org/ns/shacl#closed> \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> .\n<urn:s> <http://www.w3.org/ns/shacl#ignoredProperties> _:urn_58_s-ignoredPropertiesList-0 .\n_:urn_58_s-ignoredPropertiesList-0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <urn:p> .\n_:urn_58_s-ignoredPropertiesList-0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> ."}}}}}]}}}}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                              {
+                                "name": "provisions",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The group of all SHACL-to-RDF tests"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.rdf.test.shaclRdf.common",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [
+            {"name": "arg0", "type": {"set": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}, "isLazy": false},
+            {"name": "arg1", "type": {"set": {"variable": "hydra.rdf.syntax.RdfsClass"}}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.rdf.shacl.model.CommonProperties"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "constraints",
+                "domain": {"set": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}},
+                "body": {
+                  "lambda": {
+                    "parameter": "targetClasses",
+                    "domain": {"set": {"variable": "hydra.rdf.syntax.RdfsClass"}},
+                    "body": {
+                      "record": {
+                        "typeName": "hydra.rdf.shacl.model.CommonProperties",
+                        "fields": [
+                          {"name": "constraints", "term": {"variable": "constraints"}},
+                          {"name": "deactivated", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "boolean"}}}},
+                          {"name": "message", "term": {"variable": "hydra.rdf.utils.emptyLangStrings"}},
+                          {
+                            "name": "severity",
+                            "term": {"inject": {"typeName": "hydra.rdf.shacl.model.Severity", "field": {"name": "violation", "term": "unit"}}}},
+                          {"name": "targetClass", "term": {"variable": "targetClasses"}},
+                          {
+                            "name": "targetNode",
+                            "term": {
+                              "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.IriOrLiteral"}}}},
+                          {
+                            "name": "targetObjectsOf",
+                            "term": {
+                              "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.Property"}}}},
+                          {
+                            "name": "targetSubjectsOf",
+                            "term": {
+                              "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.Property"}}}}]}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Common properties with the given constraints and target classes, and nothing else"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.rdf.test.shaclRdf.property",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": "string"}, "isLazy": false}],
+          "result": {"type": {"variable": "hydra.rdf.syntax.Property"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "i",
+                "domain": {"literal": "string"},
+                "body": {
+                  "record": {
+                    "typeName": "hydra.rdf.syntax.Property",
+                    "fields": [
+                      {"name": "iri", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"variable": "i"}}}},
+                      {
+                        "name": "domain",
+                        "term": {
+                          "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}}},
+                      {
+                        "name": "range",
+                        "term": {
+                          "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}}},
+                      {
+                        "name": "subPropertyOf",
+                        "term": {
+                          "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.Property"}}}}]}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "A property with the given IRI and no domain, range or superproperties"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.rdf.test.shaclRdf.text",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"list": {"variable": "hydra.rdf.syntax.Triple"}}, "isLazy": false}],
+          "result": {"type": {"literal": "string"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "triples",
+                "domain": {"list": {"variable": "hydra.rdf.syntax.Triple"}},
+                "body": {
+                  "application": {
+                    "function": {"variable": "hydra.rdf.serde.rdfGraphToNtriples"},
+                    "argument": {
+                      "wrap": {
+                        "typeName": "hydra.rdf.syntax.Graph",
+                        "body": {
+                          "application": {
+                            "function": {
+                              "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                            "argument": {"variable": "triples"}}}}}}}}},
+            "annotation": {
+              "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The N-Triples text of a list of triples"}}}]}}}}}]}

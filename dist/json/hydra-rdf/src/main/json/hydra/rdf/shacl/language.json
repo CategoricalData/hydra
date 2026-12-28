@@ -50,8 +50,15 @@
                           "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.core.model.IntegerType"}}},
                         "argument": {
                           "list": [
+                            {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "bigint", "term": "unit"}}},
+                            {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int8", "term": "unit"}}},
+                            {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int16", "term": "unit"}}},
                             {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int32", "term": "unit"}}},
-                            {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int64", "term": "unit"}}}]}}},
+                            {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "int64", "term": "unit"}}},
+                            {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "uint8", "term": "unit"}}},
+                            {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "uint16", "term": "unit"}}},
+                            {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "uint32", "term": "unit"}}},
+                            {"inject": {"typeName": "hydra.core.model.IntegerType", "field": {"name": "uint64", "term": "unit"}}}]}}},
                     "typeScheme": {"variables": [], "body": {"set": {"variable": "hydra.core.model.IntegerType"}}, "constraints": []}},
                   {
                     "name": "termVariants",

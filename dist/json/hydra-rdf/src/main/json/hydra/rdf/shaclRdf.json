@@ -184,9 +184,33 @@
                                 "name": "class",
                                 "handler": {
                                   "lambda": {
-                                    "parameter": "_",
+                                    "parameter": "cs",
                                     "domain": {"set": {"variable": "hydra.rdf.syntax.RdfsClass"}},
-                                    "body": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.rdf.syntax.Triple"}}}}}},
+                                    "body": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {
+                                                "body": {
+                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}},
+                                                "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                            "argument": {
+                                              "lambda": {
+                                                "parameter": "c",
+                                                "domain": {"variable": "hydra.rdf.syntax.RdfsClass"},
+                                                "body": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.tripleRII"}, "argument": {"variable": "subj"}}},
+                                                        "argument": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.sh"}, "argument": {"literal": {"string": "class"}}}}}},
+                                                    "argument": {"application": {"function": {"unwrap": "hydra.rdf.syntax.RdfsClass"}, "argument": {"variable": "c"}}}}}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {"body": {"variable": "hydra.core.lib.sets.toList"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}},
+                                            "argument": {"variable": "cs"}}}}}}}},
                               {
                                 "name": "nodeKind",
                                 "handler": {
@@ -476,20 +500,73 @@
                                     "parameter": "cl",
                                     "domain": {"variable": "hydra.rdf.shacl.model.Closed"},
                                     "body": {
-                                      "list": [
-                                        {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {"body": {"variable": "hydra.core.lib.lists.cons"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                            "argument": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {
+                                                    "function": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.tripleRIN"}, "argument": {"variable": "subj"}}},
+                                                    "argument": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.sh"}, "argument": {"literal": {"string": "closed"}}}}}},
+                                                "argument": {
+                                                  "application": {
+                                                    "function": {"variable": "hydra.rdf.shaclRdf.booleanNode"},
+                                                    "argument": {
+                                                      "application": {
+                                                        "function": {"project": {"typeName": "hydra.rdf.shacl.model.Closed", "fieldName": "isClosed"}},
+                                                        "argument": {"variable": "cl"}}}}}}}}},
+                                        "argument": {
                                           "application": {
                                             "function": {
                                               "application": {
-                                                "function": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.tripleRIN"}, "argument": {"variable": "subj"}}},
-                                                "argument": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.sh"}, "argument": {"literal": {"string": "closed"}}}}}},
-                                            "argument": {
-                                              "application": {
-                                                "function": {"variable": "hydra.rdf.shaclRdf.booleanNode"},
-                                                "argument": {
+                                                "function": {
                                                   "application": {
-                                                    "function": {"project": {"typeName": "hydra.rdf.shacl.model.Closed", "fieldName": "isClosed"}},
-                                                    "argument": {"variable": "cl"}}}}}}}]}}}},
+                                                    "function": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.optionals.match"}, "type": {"set": {"variable": "hydra.rdf.syntax.Property"}}}},
+                                                        "type": {"list": {"variable": "hydra.rdf.syntax.Triple"}}}},
+                                                    "argument": {
+                                                      "application": {
+                                                        "function": {"project": {"typeName": "hydra.rdf.shacl.model.Closed", "fieldName": "ignoredProperties"}},
+                                                        "argument": {"variable": "cl"}}}}},
+                                                "argument": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.rdf.syntax.Triple"}}}}},
+                                            "argument": {
+                                              "lambda": {
+                                                "parameter": "ps",
+                                                "domain": {"set": {"variable": "hydra.rdf.syntax.Property"}},
+                                                "body": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.rdfListToTriples"}, "argument": {"variable": "subj"}}},
+                                                        "argument": {"literal": {"string": "ignoredProperties"}}}},
+                                                    "argument": {
+                                                      "application": {
+                                                        "function": {
+                                                          "application": {
+                                                            "function": {
+                                                              "typeApplication": {
+                                                                "body": {
+                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                                                "type": {"variable": "hydra.rdf.syntax.Node"}}},
+                                                            "argument": {
+                                                              "lambda": {
+                                                                "parameter": "p",
+                                                                "domain": {"variable": "hydra.rdf.syntax.Property"},
+                                                                "body": {
+                                                                  "application": {
+                                                                    "function": {"variable": "hydra.rdf.shaclRdf.iriNode"},
+                                                                    "argument": {
+                                                                      "application": {"function": {"project": {"typeName": "hydra.rdf.syntax.Property", "fieldName": "iri"}}, "argument": {"variable": "p"}}}}}}}}},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {
+                                                              "typeApplication": {"body": {"variable": "hydra.core.lib.sets.toList"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                                            "argument": {"variable": "ps"}}}}}}}}}}}}}}}},
                               {
                                 "name": "hasValue",
                                 "handler": {
@@ -845,16 +922,66 @@
                                 "name": "equals",
                                 "handler": {
                                   "lambda": {
-                                    "parameter": "_",
+                                    "parameter": "ps",
                                     "domain": {"set": {"variable": "hydra.rdf.syntax.Property"}},
-                                    "body": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.rdf.syntax.Triple"}}}}}},
+                                    "body": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {
+                                                "body": {
+                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                                "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                            "argument": {
+                                              "lambda": {
+                                                "parameter": "p",
+                                                "domain": {"variable": "hydra.rdf.syntax.Property"},
+                                                "body": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.tripleRII"}, "argument": {"variable": "subj"}}},
+                                                        "argument": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.sh"}, "argument": {"literal": {"string": "equals"}}}}}},
+                                                    "argument": {
+                                                      "application": {"function": {"project": {"typeName": "hydra.rdf.syntax.Property", "fieldName": "iri"}}, "argument": {"variable": "p"}}}}}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {"body": {"variable": "hydra.core.lib.sets.toList"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                            "argument": {"variable": "ps"}}}}}}}},
                               {
                                 "name": "disjoint",
                                 "handler": {
                                   "lambda": {
-                                    "parameter": "_",
+                                    "parameter": "ps",
                                     "domain": {"set": {"variable": "hydra.rdf.syntax.Property"}},
-                                    "body": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.rdf.syntax.Triple"}}}}}},
+                                    "body": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {
+                                                "body": {
+                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                                "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                            "argument": {
+                                              "lambda": {
+                                                "parameter": "p",
+                                                "domain": {"variable": "hydra.rdf.syntax.Property"},
+                                                "body": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.tripleRII"}, "argument": {"variable": "subj"}}},
+                                                        "argument": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.sh"}, "argument": {"literal": {"string": "disjoint"}}}}}},
+                                                    "argument": {
+                                                      "application": {"function": {"project": {"typeName": "hydra.rdf.syntax.Property", "fieldName": "iri"}}, "argument": {"variable": "p"}}}}}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {"body": {"variable": "hydra.core.lib.sets.toList"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                            "argument": {"variable": "ps"}}}}}}}},
                               {
                                 "name": "languageIn",
                                 "handler": {
@@ -971,6 +1098,34 @@
                             {
                               "application": {
                                 "function": {
+                                  "application": {
+                                    "function": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}},
+                                        "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                    "argument": {
+                                      "lambda": {
+                                        "parameter": "c",
+                                        "domain": {"variable": "hydra.rdf.syntax.RdfsClass"},
+                                        "body": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.tripleRII"}, "argument": {"variable": "subj"}}},
+                                                "argument": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.sh"}, "argument": {"literal": {"string": "targetClass"}}}}}},
+                                            "argument": {"application": {"function": {"unwrap": "hydra.rdf.syntax.RdfsClass"}, "argument": {"variable": "c"}}}}}}}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {
+                                      "typeApplication": {"body": {"variable": "hydra.core.lib.sets.toList"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}},
+                                    "argument": {
+                                      "application": {
+                                        "function": {"project": {"typeName": "hydra.rdf.shacl.model.CommonProperties", "fieldName": "targetClass"}},
+                                        "argument": {"variable": "cp"}}}}}}},
+                            {
+                              "application": {
+                                "function": {
                                   "typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
                                 "argument": {
                                   "application": {
@@ -1001,7 +1156,67 @@
                                         "argument": {
                                           "application": {
                                             "function": {"project": {"typeName": "hydra.rdf.shacl.model.CommonProperties", "fieldName": "targetNode"}},
-                                            "argument": {"variable": "cp"}}}}}}}}}]}}}}}}},
+                                            "argument": {"variable": "cp"}}}}}}}}},
+                            {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                        "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                    "argument": {
+                                      "lambda": {
+                                        "parameter": "p",
+                                        "domain": {"variable": "hydra.rdf.syntax.Property"},
+                                        "body": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.tripleRII"}, "argument": {"variable": "subj"}}},
+                                                "argument": {
+                                                  "application": {"function": {"variable": "hydra.rdf.shaclRdf.sh"}, "argument": {"literal": {"string": "targetObjectsOf"}}}}}},
+                                            "argument": {
+                                              "application": {"function": {"project": {"typeName": "hydra.rdf.syntax.Property", "fieldName": "iri"}}, "argument": {"variable": "p"}}}}}}}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {
+                                      "typeApplication": {"body": {"variable": "hydra.core.lib.sets.toList"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                    "argument": {
+                                      "application": {
+                                        "function": {"project": {"typeName": "hydra.rdf.shacl.model.CommonProperties", "fieldName": "targetObjectsOf"}},
+                                        "argument": {"variable": "cp"}}}}}}},
+                            {
+                              "application": {
+                                "function": {
+                                  "application": {
+                                    "function": {
+                                      "typeApplication": {
+                                        "body": {
+                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                        "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                    "argument": {
+                                      "lambda": {
+                                        "parameter": "p",
+                                        "domain": {"variable": "hydra.rdf.syntax.Property"},
+                                        "body": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.tripleRII"}, "argument": {"variable": "subj"}}},
+                                                "argument": {
+                                                  "application": {"function": {"variable": "hydra.rdf.shaclRdf.sh"}, "argument": {"literal": {"string": "targetSubjectsOf"}}}}}},
+                                            "argument": {
+                                              "application": {"function": {"project": {"typeName": "hydra.rdf.syntax.Property", "fieldName": "iri"}}, "argument": {"variable": "p"}}}}}}}}},
+                                "argument": {
+                                  "application": {
+                                    "function": {
+                                      "typeApplication": {"body": {"variable": "hydra.core.lib.sets.toList"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                    "argument": {
+                                      "application": {
+                                        "function": {"project": {"typeName": "hydra.rdf.shacl.model.CommonProperties", "fieldName": "targetSubjectsOf"}},
+                                        "argument": {"variable": "cp"}}}}}}}]}}}}}}},
             "annotation": {
               "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Serialize CommonProperties to triples"}}}]}}}}},
     {
@@ -1620,16 +1835,67 @@
                                 "name": "lessThan",
                                 "handler": {
                                   "lambda": {
-                                    "parameter": "_",
+                                    "parameter": "ps",
                                     "domain": {"set": {"variable": "hydra.rdf.syntax.Property"}},
-                                    "body": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.rdf.syntax.Triple"}}}}}},
+                                    "body": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {
+                                                "body": {
+                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                                "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                            "argument": {
+                                              "lambda": {
+                                                "parameter": "p",
+                                                "domain": {"variable": "hydra.rdf.syntax.Property"},
+                                                "body": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.tripleRII"}, "argument": {"variable": "subj"}}},
+                                                        "argument": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.sh"}, "argument": {"literal": {"string": "lessThan"}}}}}},
+                                                    "argument": {
+                                                      "application": {"function": {"project": {"typeName": "hydra.rdf.syntax.Property", "fieldName": "iri"}}, "argument": {"variable": "p"}}}}}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {"body": {"variable": "hydra.core.lib.sets.toList"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                            "argument": {"variable": "ps"}}}}}}}},
                               {
                                 "name": "lessThanOrEquals",
                                 "handler": {
                                   "lambda": {
-                                    "parameter": "_",
+                                    "parameter": "ps",
                                     "domain": {"set": {"variable": "hydra.rdf.syntax.Property"}},
-                                    "body": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.rdf.syntax.Triple"}}}}}},
+                                    "body": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {
+                                                "body": {
+                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.lists.map"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                                "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                            "argument": {
+                                              "lambda": {
+                                                "parameter": "p",
+                                                "domain": {"variable": "hydra.rdf.syntax.Property"},
+                                                "body": {
+                                                  "application": {
+                                                    "function": {
+                                                      "application": {
+                                                        "function": {"application": {"function": {"variable": "hydra.rdf.shaclRdf.tripleRII"}, "argument": {"variable": "subj"}}},
+                                                        "argument": {
+                                                          "application": {"function": {"variable": "hydra.rdf.shaclRdf.sh"}, "argument": {"literal": {"string": "lessThanOrEquals"}}}}}},
+                                                    "argument": {
+                                                      "application": {"function": {"project": {"typeName": "hydra.rdf.syntax.Property", "fieldName": "iri"}}, "argument": {"variable": "p"}}}}}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {
+                                              "typeApplication": {"body": {"variable": "hydra.core.lib.sets.toList"}, "type": {"variable": "hydra.rdf.syntax.Property"}}},
+                                            "argument": {"variable": "ps"}}}}}}}},
                               {
                                 "name": "uniqueLang",
                                 "handler": {

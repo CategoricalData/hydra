@@ -178,6 +178,13 @@
               "body": {
                 "record": [
                   {
+                    "name": "iri",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.rdf.syntax.Iri"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The IRI which identifies the property"}}}]}}}},
+                  {
                     "name": "domain",
                     "type": {
                       "annotated": {
@@ -231,8 +238,9 @@
           "variables": [],
           "body": {
             "annotated": {
-              "body": {"wrap": "unit"},
-              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Stand-in for rdfs:Class"}}}]}}},
+              "body": {"wrap": {"variable": "hydra.rdf.syntax.Iri"}},
+              "annotation": {
+                "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "An rdfs:Class, identified by its IRI"}}}]}}},
           "constraints": []}}},
     {
       "type": {

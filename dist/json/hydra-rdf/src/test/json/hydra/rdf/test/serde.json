@@ -1,0 +1,604 @@
+{
+  "name": "hydra.rdf.test.serde",
+  "metadata": {"description": "Test cases for the N-Triples serializer", "comments": [], "seeAlso": [], "provisions": []},
+  "dependencies": [
+    {"module": "hydra.core.lib.sets"},
+    {"module": "hydra.core.serialization"},
+    {"module": "hydra.core.testing"},
+    {"module": "hydra.rdf.serde"},
+    {"module": "hydra.rdf.syntax"}],
+  "definitions": [
+    {
+      "term": {
+        "name": "hydra.rdf.test.serde.allTests",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.testing.TestGroup"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "record": {
+                "typeName": "hydra.core.testing.TestGroup",
+                "fields": [
+                  {"name": "name", "term": {"literal": {"string": "serde"}}},
+                  {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                  {
+                    "name": "subgroups",
+                    "term": {
+                      "list": [
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestGroup",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "literal escaping (N-Triples STRING_LITERAL_QUOTE)"}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {
+                                "name": "subgroups",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                              {
+                                "name": "cases",
+                                "term": {
+                                  "list": [
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "escapes exactly quote, backslash, LF and CR; TAB passes through"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.rdf.serde.escapeLiteralString"},
+                                                                  "argument": {"literal": {"string": "a\"b\\c\nd\re\tf"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "a\\\"b\\\\c\\nd\\re\tf"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "non-ASCII and supplementary-plane text is verbatim"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {"function": {"variable": "hydra.rdf.serde.escapeLiteralString"}, "argument": {"literal": {"string": "café 😀"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "café 😀"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestGroup",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "IRI escaping (N-Triples IRIREF UCHAR escapes)"}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {
+                                "name": "subgroups",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                              {
+                                "name": "cases",
+                                "term": {
+                                  "list": [
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "uchar4 is 4 uppercase hex digits"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {"function": {"variable": "hydra.rdf.serde.uchar4"}, "argument": {"literal": {"integer": {"int32": 60}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "\\u003C"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {
+                                            "name": "name",
+                                            "term": {"literal": {"string": "space and the characters < > \" { } | ^ ` \\ become UCHAR escapes; others pass"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.rdf.serde.escapeIriStr"},
+                                                                  "argument": {"literal": {"string": "urn:x:a b<c>|^`{}\"\\~%20é"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {"literal": {"string": "urn:x:a\\u0020b\\u003Cc\\u003E\\u007C\\u005E\\u0060\\u007B\\u007D\\u0022\\u005C~%20é"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "control characters U+0000 and U+001F become UCHAR escapes"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {"function": {"variable": "hydra.rdf.serde.escapeIriStr"}, "argument": {"literal": {"string": "a\u0000b\u001fc"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "a\\u0000b\\u001Fc"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestGroup",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "literal forms"}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {
+                                "name": "subgroups",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                              {
+                                "name": "cases",
+                                "term": {
+                                  "list": [
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "typed literal"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.core.serialization.printExpr"},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {"variable": "hydra.rdf.serde.literalToExpr"},
+                                                                      "argument": {
+                                                                        "record": {
+                                                                          "typeName": "hydra.rdf.syntax.Literal",
+                                                                          "fields": [
+                                                                            {"name": "lexicalForm", "term": {"literal": {"string": "30"}}},
+                                                                            {
+                                                                              "name": "datatypeIri",
+                                                                              "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "http://www.w3.org/2001/XMLSchema#int"}}}}},
+                                                                            {
+                                                                              "name": "languageTag",
+                                                                              "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.rdf.syntax.LanguageTag"}}}}]}}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "\"30\"^^<http://www.w3.org/2001/XMLSchema#int>"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "language-tagged literal omits the datatype"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.core.serialization.printExpr"},
+                                                                  "argument": {
+                                                                    "application": {
+                                                                      "function": {"variable": "hydra.rdf.serde.literalToExpr"},
+                                                                      "argument": {
+                                                                        "record": {
+                                                                          "typeName": "hydra.rdf.syntax.Literal",
+                                                                          "fields": [
+                                                                            {"name": "lexicalForm", "term": {"literal": {"string": "hi"}}},
+                                                                            {
+                                                                              "name": "datatypeIri",
+                                                                              "term": {
+                                                                                "wrap": {
+                                                                                  "typeName": "hydra.rdf.syntax.Iri",
+                                                                                  "body": {"literal": {"string": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"}}}}},
+                                                                            {
+                                                                              "name": "languageTag",
+                                                                              "term": {"optional": {"wrap": {"typeName": "hydra.rdf.syntax.LanguageTag", "body": {"literal": {"string": "en-GB"}}}}}}]}}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "\"hi\"@en-GB"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestGroup",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "triples and graphs"}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {
+                                "name": "subgroups",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                              {
+                                "name": "cases",
+                                "term": {
+                                  "list": [
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "one triple: subject, predicate, object and ' .'"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.rdf.serde.rdfGraphToNtriples"},
+                                                                  "argument": {
+                                                                    "wrap": {
+                                                                      "typeName": "hydra.rdf.syntax.Graph",
+                                                                      "body": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                                                          "argument": {
+                                                                            "list": [
+                                                                              {
+                                                                                "record": {
+                                                                                  "typeName": "hydra.rdf.syntax.Triple",
+                                                                                  "fields": [
+                                                                                    {
+                                                                                      "name": "subject",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.rdf.syntax.Resource",
+                                                                                          "field": {"name": "iri", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:s"}}}}}}}},
+                                                                                    {"name": "predicate", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:p"}}}}},
+                                                                                    {
+                                                                                      "name": "object",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.rdf.syntax.Node",
+                                                                                          "field": {
+                                                                                            "name": "literal",
+                                                                                            "term": {
+                                                                                              "record": {
+                                                                                                "typeName": "hydra.rdf.syntax.Literal",
+                                                                                                "fields": [
+                                                                                                  {"name": "lexicalForm", "term": {"literal": {"string": "x"}}},
+                                                                                                  {
+                                                                                                    "name": "datatypeIri",
+                                                                                                    "term": {
+                                                                                                      "wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "http://www.w3.org/2001/XMLSchema#string"}}}}},
+                                                                                                  {
+                                                                                                    "name": "languageTag",
+                                                                                                    "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.rdf.syntax.LanguageTag"}}}}]}}}}}}]}}]}}}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {"literal": {"string": "<urn:s> <urn:p> \"x\"^^<http://www.w3.org/2001/XMLSchema#string> ."}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "blank nodes in subject and object"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.rdf.serde.rdfGraphToNtriples"},
+                                                                  "argument": {
+                                                                    "wrap": {
+                                                                      "typeName": "hydra.rdf.syntax.Graph",
+                                                                      "body": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                                                          "argument": {
+                                                                            "list": [
+                                                                              {
+                                                                                "record": {
+                                                                                  "typeName": "hydra.rdf.syntax.Triple",
+                                                                                  "fields": [
+                                                                                    {
+                                                                                      "name": "subject",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.rdf.syntax.Resource",
+                                                                                          "field": {"name": "bnode", "term": {"wrap": {"typeName": "hydra.rdf.syntax.BlankNode", "body": {"literal": {"string": "b0"}}}}}}}},
+                                                                                    {"name": "predicate", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:p"}}}}},
+                                                                                    {
+                                                                                      "name": "object",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.rdf.syntax.Node",
+                                                                                          "field": {
+                                                                                            "name": "bnode",
+                                                                                            "term": {"wrap": {"typeName": "hydra.rdf.syntax.BlankNode", "body": {"literal": {"string": "urn_58_x-property-0"}}}}}}}}]}}]}}}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "_:b0 <urn:p> _:urn_58_x-property-0 ."}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "empty graph prints nothing"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.rdf.serde.rdfGraphToNtriples"},
+                                                                  "argument": {
+                                                                    "wrap": {
+                                                                      "typeName": "hydra.rdf.syntax.Graph",
+                                                                      "body": {
+                                                                        "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}}}}}}}}},
+                                                        {"name": "expected", "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": ""}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "two triples are newline-separated in set order"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.rdf.serde.rdfGraphToNtriples"},
+                                                                  "argument": {
+                                                                    "wrap": {
+                                                                      "typeName": "hydra.rdf.syntax.Graph",
+                                                                      "body": {
+                                                                        "application": {
+                                                                          "function": {
+                                                                            "typeApplication": {"body": {"variable": "hydra.core.lib.sets.fromList"}, "type": {"variable": "hydra.rdf.syntax.Triple"}}},
+                                                                          "argument": {
+                                                                            "list": [
+                                                                              {
+                                                                                "record": {
+                                                                                  "typeName": "hydra.rdf.syntax.Triple",
+                                                                                  "fields": [
+                                                                                    {
+                                                                                      "name": "subject",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.rdf.syntax.Resource",
+                                                                                          "field": {"name": "iri", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:s"}}}}}}}},
+                                                                                    {"name": "predicate", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:b"}}}}},
+                                                                                    {
+                                                                                      "name": "object",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.rdf.syntax.Node",
+                                                                                          "field": {"name": "iri", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:o"}}}}}}}}]}},
+                                                                              {
+                                                                                "record": {
+                                                                                  "typeName": "hydra.rdf.syntax.Triple",
+                                                                                  "fields": [
+                                                                                    {
+                                                                                      "name": "subject",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.rdf.syntax.Resource",
+                                                                                          "field": {"name": "iri", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:s"}}}}}}}},
+                                                                                    {"name": "predicate", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:a"}}}}},
+                                                                                    {
+                                                                                      "name": "object",
+                                                                                      "term": {
+                                                                                        "inject": {
+                                                                                          "typeName": "hydra.rdf.syntax.Node",
+                                                                                          "field": {"name": "iri", "term": {"wrap": {"typeName": "hydra.rdf.syntax.Iri", "body": {"literal": {"string": "urn:o"}}}}}}}}]}}]}}}}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {"literal": {"string": "<urn:s> <urn:a> <urn:o> .\n<urn:s> <urn:b> <urn:o> ."}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}}]}},
+                  {
+                    "name": "cases",
+                    "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestCaseWithMetadata"}}}}]}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The group of all serializer tests"}}}]}}}}}]}

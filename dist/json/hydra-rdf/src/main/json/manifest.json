@@ -15,4 +15,4 @@
   "manifestFormatVersion": 1,
   "moduleFormatVersion": 1,
   "package": "hydra-rdf",
-  "testModules": []}
+  "testModules": ["hydra.rdf.test.literals", "hydra.rdf.test.serde", "hydra.rdf.test.shaclRdf", "hydra.rdf.test.testSuite"]}

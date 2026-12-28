@@ -1,0 +1,36 @@
+{
+  "name": "hydra.rdf.test.testSuite",
+  "metadata": {
+    "description": "The test suite for hydra-rdf, combining its test groups",
+    "comments": [],
+    "seeAlso": [],
+    "provisions": []},
+  "dependencies": [
+    {"module": "hydra.core.testing"},
+    {"module": "hydra.rdf.test.literals"},
+    {"module": "hydra.rdf.test.serde"},
+    {"module": "hydra.rdf.test.shaclRdf"}],
+  "definitions": [
+    {
+      "term": {
+        "name": "hydra.rdf.test.testSuite.allTests",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.testing.TestGroup"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "record": {
+                "typeName": "hydra.core.testing.TestGroup",
+                "fields": [
+                  {"name": "name", "term": {"literal": {"string": "rdf"}}},
+                  {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                  {
+                    "name": "subgroups",
+                    "term": {
+                      "list": [
+                        {"variable": "hydra.rdf.test.literals.allTests"},
+                        {"variable": "hydra.rdf.test.serde.allTests"},
+                        {"variable": "hydra.rdf.test.shaclRdf.allTests"}]}},
+                  {
+                    "name": "cases",
+                    "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestCaseWithMetadata"}}}}]}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The group of all hydra-rdf tests"}}}]}}}}}]}

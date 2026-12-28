@@ -22,9 +22,12 @@
       "term": {
         "name": "hydra.pg.rdf.mappings.edgeTypesToPropertyShapes",
         "signature": {
-          "typeParameters": [{"name": "t0", "constraints": []}, {"name": "t1", "constraints": []}],
+          "typeParameters": [{"name": "t0", "constraints": []}],
           "parameters": [
-            {"name": "arg0", "type": {"variable": "t0"}, "isLazy": false},
+            {
+              "name": "arg0",
+              "type": {"function": {"domain": {"variable": "hydra.pg.model.VertexLabel"}, "codomain": {"variable": "hydra.rdf.syntax.Iri"}}},
+              "isLazy": false},
             {
               "name": "arg1",
               "type": {"function": {"domain": {"variable": "hydra.pg.model.EdgeLabel"}, "codomain": {"variable": "hydra.rdf.syntax.Iri"}}},
@@ -32,189 +35,196 @@
             {"name": "arg2", "type": {"variable": "hydra.pg.model.VertexLabel"}, "isLazy": false},
             {
               "name": "arg3",
-              "type": {"list": {"application": {"function": {"variable": "hydra.pg.model.EdgeType"}, "argument": {"variable": "t1"}}}},
+              "type": {"list": {"application": {"function": {"variable": "hydra.pg.model.EdgeType"}, "argument": {"variable": "t0"}}}},
               "isLazy": false}],
           "result": {"type": {"list": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}}},
         "body": {
           "typeLambda": {
             "parameter": "t0",
             "body": {
-              "typeLambda": {
-                "parameter": "t1",
+              "annotated": {
                 "body": {
-                  "annotated": {
+                  "lambda": {
+                    "parameter": "encodeVertexLabel",
+                    "domain": {"function": {"domain": {"variable": "hydra.pg.model.VertexLabel"}, "codomain": {"variable": "hydra.rdf.syntax.Iri"}}},
                     "body": {
                       "lambda": {
-                        "parameter": "encodeVertexLabel",
-                        "domain": {"variable": "t0"},
+                        "parameter": "encodeEdgeLabel",
+                        "domain": {"function": {"domain": {"variable": "hydra.pg.model.EdgeLabel"}, "codomain": {"variable": "hydra.rdf.syntax.Iri"}}},
                         "body": {
                           "lambda": {
-                            "parameter": "encodeEdgeLabel",
-                            "domain": {"function": {"domain": {"variable": "hydra.pg.model.EdgeLabel"}, "codomain": {"variable": "hydra.rdf.syntax.Iri"}}},
+                            "parameter": "vertexLabel",
+                            "domain": {"variable": "hydra.pg.model.VertexLabel"},
                             "body": {
                               "lambda": {
-                                "parameter": "vertexLabel",
-                                "domain": {"variable": "hydra.pg.model.VertexLabel"},
+                                "parameter": "edgeTypes",
+                                "domain": {"list": {"application": {"function": {"variable": "hydra.pg.model.EdgeType"}, "argument": {"variable": "t0"}}}},
                                 "body": {
-                                  "lambda": {
-                                    "parameter": "edgeTypes",
-                                    "domain": {"list": {"application": {"function": {"variable": "hydra.pg.model.EdgeType"}, "argument": {"variable": "t1"}}}},
-                                    "body": {
+                                  "application": {
+                                    "function": {
+                                      "typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat"}, "type": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}},
+                                    "argument": {
                                       "application": {
                                         "function": {
-                                          "typeApplication": {"body": {"variable": "hydra.core.lib.lists.concat"}, "type": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}},
-                                        "argument": {
                                           "application": {
                                             "function": {
-                                              "application": {
-                                                "function": {
+                                              "typeApplication": {
+                                                "body": {
                                                   "typeApplication": {
-                                                    "body": {
-                                                      "typeApplication": {
-                                                        "body": {"variable": "hydra.core.lib.lists.map"},
-                                                        "type": {"application": {"function": {"variable": "hydra.pg.model.EdgeType"}, "argument": {"variable": "t1"}}}}},
-                                                    "type": {"list": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}}},
-                                                "argument": {
-                                                  "lambda": {
-                                                    "parameter": "et",
-                                                    "domain": {"application": {"function": {"variable": "hydra.pg.model.EdgeType"}, "argument": {"variable": "t1"}}},
+                                                    "body": {"variable": "hydra.core.lib.lists.map"},
+                                                    "type": {"application": {"function": {"variable": "hydra.pg.model.EdgeType"}, "argument": {"variable": "t0"}}}}},
+                                                "type": {"list": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}}},
+                                            "argument": {
+                                              "lambda": {
+                                                "parameter": "et",
+                                                "domain": {"application": {"function": {"variable": "hydra.pg.model.EdgeType"}, "argument": {"variable": "t0"}}},
+                                                "body": {
+                                                  "let": {
+                                                    "bindings": [
+                                                      {
+                                                        "name": "outLabel",
+                                                        "term": {
+                                                          "application": {
+                                                            "function": {
+                                                              "typeApplication": {"body": {"project": {"typeName": "hydra.pg.model.EdgeType", "fieldName": "out"}}, "type": {"variable": "t0"}}},
+                                                            "argument": {"variable": "et"}}},
+                                                        "typeScheme": {"variables": [], "body": {"variable": "hydra.pg.model.VertexLabel"}, "constraints": []}},
+                                                      {
+                                                        "name": "matchesVertex",
+                                                        "term": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"literal": "string"}}},
+                                                                "argument": {"application": {"function": {"unwrap": "hydra.pg.model.VertexLabel"}, "argument": {"variable": "outLabel"}}}}},
+                                                            "argument": {"application": {"function": {"unwrap": "hydra.pg.model.VertexLabel"}, "argument": {"variable": "vertexLabel"}}}}},
+                                                        "typeScheme": {"variables": [], "body": {"literal": "boolean"}, "constraints": []}}],
                                                     "body": {
                                                       "let": {
                                                         "bindings": [
                                                           {
-                                                            "name": "outLabel",
+                                                            "name": "edgeShape",
                                                             "term": {
-                                                              "application": {
-                                                                "function": {
-                                                                  "typeApplication": {"body": {"project": {"typeName": "hydra.pg.model.EdgeType", "fieldName": "out"}}, "type": {"variable": "t1"}}},
-                                                                "argument": {"variable": "et"}}},
-                                                            "typeScheme": {"variables": [], "body": {"variable": "hydra.pg.model.VertexLabel"}, "constraints": []}},
-                                                          {
-                                                            "name": "matchesVertex",
-                                                            "term": {
-                                                              "application": {
-                                                                "function": {
-                                                                  "application": {
-                                                                    "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"literal": "string"}}},
-                                                                    "argument": {"application": {"function": {"unwrap": "hydra.pg.model.VertexLabel"}, "argument": {"variable": "outLabel"}}}}},
-                                                                "argument": {"application": {"function": {"unwrap": "hydra.pg.model.VertexLabel"}, "argument": {"variable": "vertexLabel"}}}}},
-                                                            "typeScheme": {"variables": [], "body": {"literal": "boolean"}, "constraints": []}}],
-                                                        "body": {
-                                                          "let": {
-                                                            "bindings": [
-                                                              {
-                                                                "name": "edgeShape",
-                                                                "term": {
-                                                                  "inject": {
-                                                                    "typeName": "hydra.rdf.shacl.model.CommonConstraint",
-                                                                    "field": {
-                                                                      "name": "property",
-                                                                      "term": {
-                                                                        "application": {
-                                                                          "function": {
-                                                                            "typeApplication": {
-                                                                              "body": {"variable": "hydra.core.lib.sets.singleton"},
-                                                                              "type": {
-                                                                                "application": {
-                                                                                  "function": {"variable": "hydra.rdf.shacl.model.Reference"},
-                                                                                  "argument": {"variable": "hydra.rdf.shacl.model.PropertyShape"}}}}},
-                                                                          "argument": {
-                                                                            "typeApplication": {
-                                                                              "body": {
-                                                                                "inject": {
-                                                                                  "typeName": "hydra.rdf.shacl.model.Reference",
-                                                                                  "field": {
-                                                                                    "name": "anonymous",
-                                                                                    "term": {
-                                                                                      "record": {
-                                                                                        "typeName": "hydra.rdf.shacl.model.PropertyShape",
-                                                                                        "fields": [
-                                                                                          {
-                                                                                            "name": "common",
-                                                                                            "term": {
-                                                                                              "record": {
-                                                                                                "typeName": "hydra.rdf.shacl.model.CommonProperties",
-                                                                                                "fields": [
-                                                                                                  {
-                                                                                                    "name": "constraints",
-                                                                                                    "term": {
-                                                                                                      "application": {
-                                                                                                        "function": {
-                                                                                                          "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}},
-                                                                                                        "argument": {
-                                                                                                          "inject": {
-                                                                                                            "typeName": "hydra.rdf.shacl.model.CommonConstraint",
-                                                                                                            "field": {
-                                                                                                              "name": "class",
-                                                                                                              "term": {
-                                                                                                                "application": {
-                                                                                                                  "function": {
-                                                                                                                    "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}},
-                                                                                                                  "argument": {"wrap": {"typeName": "hydra.rdf.syntax.RdfsClass", "body": "unit"}}}}}}}}}},
-                                                                                                  {"name": "deactivated", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "boolean"}}}},
-                                                                                                  {"name": "message", "term": {"variable": "hydra.rdf.utils.emptyLangStrings"}},
-                                                                                                  {
-                                                                                                    "name": "severity",
-                                                                                                    "term": {"inject": {"typeName": "hydra.rdf.shacl.model.Severity", "field": {"name": "violation", "term": "unit"}}}},
-                                                                                                  {
-                                                                                                    "name": "targetClass",
-                                                                                                    "term": {
-                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}}},
-                                                                                                  {
-                                                                                                    "name": "targetNode",
-                                                                                                    "term": {
-                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.IriOrLiteral"}}}},
-                                                                                                  {
-                                                                                                    "name": "targetObjectsOf",
-                                                                                                    "term": {
-                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.Property"}}}},
-                                                                                                  {
-                                                                                                    "name": "targetSubjectsOf",
-                                                                                                    "term": {
-                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.Property"}}}}]}}},
-                                                                                          {
-                                                                                            "name": "constraints",
-                                                                                            "term": {
-                                                                                              "typeApplication": {
-                                                                                                "body": {"variable": "hydra.core.lib.sets.empty"},
-                                                                                                "type": {"variable": "hydra.rdf.shacl.model.PropertyShapeConstraint"}}}},
-                                                                                          {
-                                                                                            "name": "defaultValue",
-                                                                                            "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.rdf.syntax.Node"}}}},
-                                                                                          {"name": "description", "term": {"variable": "hydra.rdf.utils.emptyLangStrings"}},
-                                                                                          {"name": "name", "term": {"variable": "hydra.rdf.utils.emptyLangStrings"}},
-                                                                                          {"name": "order", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": {"integer": "bigint"}}}}},
-                                                                                          {
-                                                                                            "name": "path",
-                                                                                            "term": {
-                                                                                              "application": {
-                                                                                                "function": {"variable": "encodeEdgeLabel"},
-                                                                                                "argument": {
+                                                              "inject": {
+                                                                "typeName": "hydra.rdf.shacl.model.CommonConstraint",
+                                                                "field": {
+                                                                  "name": "property",
+                                                                  "term": {
+                                                                    "application": {
+                                                                      "function": {
+                                                                        "typeApplication": {
+                                                                          "body": {"variable": "hydra.core.lib.sets.singleton"},
+                                                                          "type": {
+                                                                            "application": {
+                                                                              "function": {"variable": "hydra.rdf.shacl.model.Reference"},
+                                                                              "argument": {"variable": "hydra.rdf.shacl.model.PropertyShape"}}}}},
+                                                                      "argument": {
+                                                                        "typeApplication": {
+                                                                          "body": {
+                                                                            "inject": {
+                                                                              "typeName": "hydra.rdf.shacl.model.Reference",
+                                                                              "field": {
+                                                                                "name": "anonymous",
+                                                                                "term": {
+                                                                                  "record": {
+                                                                                    "typeName": "hydra.rdf.shacl.model.PropertyShape",
+                                                                                    "fields": [
+                                                                                      {
+                                                                                        "name": "common",
+                                                                                        "term": {
+                                                                                          "record": {
+                                                                                            "typeName": "hydra.rdf.shacl.model.CommonProperties",
+                                                                                            "fields": [
+                                                                                              {
+                                                                                                "name": "constraints",
+                                                                                                "term": {
                                                                                                   "application": {
                                                                                                     "function": {
-                                                                                                      "typeApplication": {"body": {"project": {"typeName": "hydra.pg.model.EdgeType", "fieldName": "label"}}, "type": {"variable": "t1"}}},
-                                                                                                    "argument": {"variable": "et"}}}}}}]}}}}},
-                                                                              "type": {"variable": "hydra.rdf.shacl.model.PropertyShape"}}}}}}}},
-                                                                "typeScheme": {"variables": [], "body": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}, "constraints": []}}],
-                                                            "body": {
+                                                                                                      "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}},
+                                                                                                    "argument": {
+                                                                                                      "inject": {
+                                                                                                        "typeName": "hydra.rdf.shacl.model.CommonConstraint",
+                                                                                                        "field": {
+                                                                                                          "name": "class",
+                                                                                                          "term": {
+                                                                                                            "application": {
+                                                                                                              "function": {
+                                                                                                                "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}},
+                                                                                                              "argument": {
+                                                                                                                "wrap": {
+                                                                                                                  "typeName": "hydra.rdf.syntax.RdfsClass",
+                                                                                                                  "body": {
+                                                                                                                    "application": {
+                                                                                                                      "function": {"variable": "encodeVertexLabel"},
+                                                                                                                      "argument": {
+                                                                                                                        "application": {
+                                                                                                                          "function": {
+                                                                                                                            "typeApplication": {"body": {"project": {"typeName": "hydra.pg.model.EdgeType", "fieldName": "in"}}, "type": {"variable": "t0"}}},
+                                                                                                                          "argument": {"variable": "et"}}}}}}}}}}}}}}},
+                                                                                              {"name": "deactivated", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "boolean"}}}},
+                                                                                              {"name": "message", "term": {"variable": "hydra.rdf.utils.emptyLangStrings"}},
+                                                                                              {
+                                                                                                "name": "severity",
+                                                                                                "term": {"inject": {"typeName": "hydra.rdf.shacl.model.Severity", "field": {"name": "violation", "term": "unit"}}}},
+                                                                                              {
+                                                                                                "name": "targetClass",
+                                                                                                "term": {
+                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}}},
+                                                                                              {
+                                                                                                "name": "targetNode",
+                                                                                                "term": {
+                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.IriOrLiteral"}}}},
+                                                                                              {
+                                                                                                "name": "targetObjectsOf",
+                                                                                                "term": {
+                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.Property"}}}},
+                                                                                              {
+                                                                                                "name": "targetSubjectsOf",
+                                                                                                "term": {
+                                                                                                  "typeApplication": {"body": {"variable": "hydra.core.lib.sets.empty"}, "type": {"variable": "hydra.rdf.syntax.Property"}}}}]}}},
+                                                                                      {
+                                                                                        "name": "constraints",
+                                                                                        "term": {
+                                                                                          "typeApplication": {
+                                                                                            "body": {"variable": "hydra.core.lib.sets.empty"},
+                                                                                            "type": {"variable": "hydra.rdf.shacl.model.PropertyShapeConstraint"}}}},
+                                                                                      {
+                                                                                        "name": "defaultValue",
+                                                                                        "term": {"typeApplication": {"body": {"optional": null}, "type": {"variable": "hydra.rdf.syntax.Node"}}}},
+                                                                                      {"name": "description", "term": {"variable": "hydra.rdf.utils.emptyLangStrings"}},
+                                                                                      {"name": "name", "term": {"variable": "hydra.rdf.utils.emptyLangStrings"}},
+                                                                                      {"name": "order", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": {"integer": "bigint"}}}}},
+                                                                                      {
+                                                                                        "name": "path",
+                                                                                        "term": {
+                                                                                          "application": {
+                                                                                            "function": {"variable": "encodeEdgeLabel"},
+                                                                                            "argument": {
+                                                                                              "application": {
+                                                                                                "function": {
+                                                                                                  "typeApplication": {"body": {"project": {"typeName": "hydra.pg.model.EdgeType", "fieldName": "label"}}, "type": {"variable": "t0"}}},
+                                                                                                "argument": {"variable": "et"}}}}}}]}}}}},
+                                                                          "type": {"variable": "hydra.rdf.shacl.model.PropertyShape"}}}}}}}},
+                                                            "typeScheme": {"variables": [], "body": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}, "constraints": []}}],
+                                                        "body": {
+                                                          "application": {
+                                                            "function": {
                                                               "application": {
                                                                 "function": {
                                                                   "application": {
                                                                     "function": {
-                                                                      "application": {
-                                                                        "function": {
-                                                                          "typeApplication": {
-                                                                            "body": {"variable": "hydra.core.lib.logic.ifElse"},
-                                                                            "type": {"list": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}}},
-                                                                        "argument": {"variable": "matchesVertex"}}},
-                                                                    "argument": {"list": [{"variable": "edgeShape"}]}}},
-                                                                "argument": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}}}}}}}}}}}},
-                                            "argument": {"variable": "edgeTypes"}}}}}}}}}}}}},
-                    "annotation": {
-                      "map": [
-                        {
-                          "key": {"variable": "description"},
-                          "value": {"literal": {"string": "Convert edge types into property shape constraints for a given vertex label"}}}]}}}}}}}}},
+                                                                      "typeApplication": {
+                                                                        "body": {"variable": "hydra.core.lib.logic.ifElse"},
+                                                                        "type": {"list": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}}},
+                                                                    "argument": {"variable": "matchesVertex"}}},
+                                                                "argument": {"list": [{"variable": "edgeShape"}]}}},
+                                                            "argument": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.rdf.shacl.model.CommonConstraint"}}}}}}}}}}}}},
+                                        "argument": {"variable": "edgeTypes"}}}}}}}}}}}}},
+                "annotation": {
+                  "map": [
+                    {
+                      "key": {"variable": "description"},
+                      "value": {"literal": {"string": "Convert edge types into property shape constraints for a given vertex label"}}}]}}}}}}},
     {
       "term": {
         "name": "hydra.pg.rdf.mappings.encodeEdge",
@@ -806,12 +816,7 @@
                                                                             "function": {
                                                                               "application": {
                                                                                 "function": {
-                                                                                  "typeApplication": {
-                                                                                    "body": {
-                                                                                      "typeApplication": {
-                                                                                        "body": {"variable": "hydra.pg.rdf.mappings.edgeTypesToPropertyShapes"},
-                                                                                        "type": {"function": {"domain": {"variable": "hydra.pg.model.VertexLabel"}, "codomain": {"variable": "hydra.rdf.syntax.Iri"}}}}},
-                                                                                    "type": {"variable": "t0"}}},
+                                                                                  "typeApplication": {"body": {"variable": "hydra.pg.rdf.mappings.edgeTypesToPropertyShapes"}, "type": {"variable": "t0"}}},
                                                                                 "argument": {"variable": "encodeVertexLabel"}}},
                                                                             "argument": {"variable": "encodeEdgeLabel"}}},
                                                                         "argument": {
@@ -1310,7 +1315,7 @@
                                                   "application": {
                                                     "function": {
                                                       "typeApplication": {"body": {"variable": "hydra.core.lib.sets.singleton"}, "type": {"variable": "hydra.rdf.syntax.RdfsClass"}}},
-                                                    "argument": {"wrap": {"typeName": "hydra.rdf.syntax.RdfsClass", "body": "unit"}}}}},
+                                                    "argument": {"wrap": {"typeName": "hydra.rdf.syntax.RdfsClass", "body": {"variable": "labelIri"}}}}}},
                                               {
                                                 "name": "targetNode",
                                                 "term": {
