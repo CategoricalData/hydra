@@ -15,7 +15,7 @@ import sys
 import threading
 import time
 
-from hydra.core.overlay.python.dsl.python import Left, Right
+from hydra.core.overlay.python.dsl.python import Given, Left, NONE_, Right
 from hydra.core.overlay.python.util import ConsList
 from hydra.core.print.errors import error as show_error
 from hydra.generation import bootstrap_graph, bootstrap_schema_map, decode_module, parse_json_file
@@ -116,8 +116,16 @@ def update_package(hydra_root, dist_json_root, pkg):
         root = os.path.join(out_root, source_set)
         if os.path.isdir(root):
             existing.extend(os.path.join(source_set, rel) for rel in sorted_files(root, ".json"))
+    exemptions_file = os.path.join(pkg_dir, "totality-exemptions.txt")
+    exemptions = Given(read_text(exemptions_file)) if os.path.isfile(exemptions_file) else NONE_
+    # Under textualSources {"only": [...]}, the unlisted modules keep their current source, so update_package reads
+    # them from the package's own dist/json.
+    own_modules = []
+    if isinstance(package_descriptor(hydra_root, pkg).get("textualSources"), dict):
+        own_modules = load_main_modules(os.path.join(out_root, "src", "main", "json"))
     result = hydra.build.updatejson.update_package(bootstrap_graph(), descriptor, ConsList.from_iterable(dep_modules),
-        ConsList.from_iterable(dep_manifests), ConsList.from_iterable(sources), ConsList.from_iterable(existing))
+        ConsList.from_iterable(dep_manifests), ConsList.from_iterable(sources), ConsList.from_iterable(existing),
+        exemptions, ConsList.from_iterable(own_modules))
     match result:
         case Left(value=err):
             fail(f"{pkg}: {show_error(err)}")
@@ -134,9 +142,10 @@ def update_package(hydra_root, dist_json_root, pkg):
 
 
 def textual_packages(hydra_root):
+    """The default package set: the textually-sourced packages except the opt-in hydra-bench (as UpdateJson)."""
     packages_dir = os.path.join(hydra_root, "packages")
     return [p for p in sorted(os.listdir(packages_dir))
-            if os.path.isfile(os.path.join(packages_dir, p, "package.json"))
+            if p != "hydra-bench" and os.path.isfile(os.path.join(packages_dir, p, "package.json"))
             and package_descriptor(hydra_root, p).get("textualSources") == "all"]
 
 
@@ -149,8 +158,8 @@ def main():
     hydra_root = os.path.abspath(args.hydra_root)
     dist_json_root = os.path.abspath(args.dist_json_root)
     for pkg in args.package or textual_packages(hydra_root):
-        if package_descriptor(hydra_root, pkg).get("textualSources") != "all":
-            fail(f"{pkg}: package.json does not declare \"textualSources\": \"all\"")
+        if package_descriptor(hydra_root, pkg).get("textualSources") is None:
+            fail(f"{pkg}: package.json does not declare \"textualSources\"")
         update_package(hydra_root, dist_json_root, pkg)
     log("done")
 

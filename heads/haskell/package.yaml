@@ -131,6 +131,14 @@ executables:
     dependencies:
       - hydra
 
+  update-json-package:
+    main: Main.hs
+    source-dirs:
+      - src/exec/update-json-package
+    ghc-options: [-rtsopts, '"-with-rtsopts=-K1g"']
+    dependencies:
+      - hydra
+
   transform-haskell-dsl-to-json:
     main: Main.hs
     source-dirs:

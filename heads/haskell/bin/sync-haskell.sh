@@ -184,6 +184,7 @@ step 1 $TOTAL_STEPS "Building required executables"
 echo ""
 stack build \
     hydra:exe:update-json-main \
+    hydra:exe:update-json-package \
     hydra:exe:update-json-test \
     hydra:exe:update-json-manifest \
     hydra:exe:update-json-kernel \
@@ -209,9 +210,23 @@ if [ "${HYDRA_INCLUDE_JAVA_PYTHON:-0}" = "1" ]; then
     echo "  (cold-start bootstrap: --include-java-python set; legacy Haskell DSL"
     echo "   will write hydra.java.*/hydra.python.* JSON this once; see #344)"
 fi
-stack exec update-json-main -- $JP_FLAG $RTS_FLAGS
-stack exec update-json-test -- $RTS_FLAGS
+if [ -n "$JP_FLAG" ]; then
+    stack exec update-json-main -- $JP_FLAG $RTS_FLAGS
+    stack exec update-json-test -- $RTS_FLAGS
+else
+    # #672 C0d: the .hydra-sourced packages (every package but the host-native coders) regenerate through the
+    # host-neutral hydra.build.updatejson.updatePackage, from packages/ and dist/json only, as on the Java and Python
+    # hosts.
+    # update-json.sh also refreshes each package's input digests.
+    "$HYDRA_ROOT_DIR/bin/update-json.sh" --host haskell
+fi
 
+if [ -z "$JP_FLAG" ]; then
+step 3 $TOTAL_STEPS "Verifying JSON kernel and writing manifest (skipped: update-json-package wrote both, #672)"
+echo ""
+# The .hydra sources are the source of truth, so the DSL comparison and its DSL -> JSON reconcile no longer apply,
+# and hydra.build.updatejson.updatePackage wrote each package's manifest.json and data files.
+else
 step 3 $TOTAL_STEPS "Verifying JSON kernel and writing manifest"
 echo ""
 
@@ -278,6 +293,7 @@ else
     fi
 fi
 stack exec update-json-manifest
+fi  # JP_FLAG
 fi  # JSON_CURRENT
 
 # Registration-completeness check (#554): a kernel-authoring def can be written

@@ -107,10 +107,23 @@ kernelExemptTypeNames = S.fromList
 -- NEW or edited case statement, without blocking this sync on an unrelated
 -- 51-site cleanup. #597 should shrink this list function-by-function as it
 -- lands (or as any of the below get separately corrected).
-kernelExemptTermNames :: S.Set Core.Name
-kernelExemptTermNames = S.fromList
-  [ Core.Name "hydra.core.reduction.etaExpandTypedTerm"
-  , Core.Name "hydra.core.adapt.adaptLiteral"
+--
+-- #672 C0d: each name is exempt only from the rules that comment gives it, as in
+-- hydra.build.updatejson.exemptTermRules: etaExpandTypedTerm from constantCondition, the
+-- others from the two case-branch rules. Every other core rule still applies to them.
+kernelExemptTermRules :: M.Map Core.Name (S.Set Core.Name)
+kernelExemptTermRules = M.fromList $
+    (Core.Name "hydra.core.reduction.etaExpandTypedTerm",
+      S.singleton (Core.Name "hydra.core.error.model.InvalidTermError.constantCondition"))
+    : [ (n, caseBranchRules) | n <- S.toList kernelCaseBranchExemptTermNames ]
+  where
+    caseBranchRules = S.fromList
+      [ Core.Name "hydra.core.error.model.InvalidTermError.missingCaseBranches"
+      , Core.Name "hydra.core.error.model.InvalidTermError.unknownCaseAlternative" ]
+
+kernelCaseBranchExemptTermNames :: S.Set Core.Name
+kernelCaseBranchExemptTermNames = S.fromList
+  [ Core.Name "hydra.core.adapt.adaptLiteral"
   , Core.Name "hydra.ext.avro.coder.avroHydraAdapter"
   , Core.Name "hydra.ext.avro.coder.expectArrayE"
   , Core.Name "hydra.ext.avro.coder.expectObjectE"
@@ -333,9 +346,9 @@ main = do
   -- (documentation-completeness demoted to a warning) while its own
   -- pre-existing documentation backlog is remediated. See #575 and #512.
   --
-  -- exemptTypeNames/exemptTermNames carry forward the kernel's own
+  -- exemptTypeNames/exemptTermRules carry forward the kernel's own
   -- inference/eta-expansion hacks (UntypedLambdaError, etaExpandTypedTerm --
-  -- see their definitions below at kernelExemptTypeNames/kernelExemptTermNames)
+  -- see their definitions below at kernelExemptTypeNames/kernelExemptTermRules)
   -- applied GLOBALLY across every package: both names are fully-qualified,
   -- so a same-name collision in a non-kernel package is not possible, and a
   -- single call across every package is simpler than splitting by package.
@@ -356,7 +369,7 @@ main = do
   let semanticPkgs = packagesFromRouting routingMap (filter (not . isNativeOwned) universe)
   reportAndExitOnFailure "pre-inference (core)" $
     validatePackagesSemantic ValidateCore.kernelDefaultCoreProfile False
-      kernelExemptTypeNames kernelExemptTermNames semanticPkgs
+      kernelExemptTypeNames kernelExemptTermRules S.empty semanticPkgs
   checkTotalityRule semanticPkgs
 
   putStrLn $ "Generating " ++ show (length writeUniverse) ++ " modules to JSON, routed per package..."
@@ -435,7 +448,8 @@ main = do
       reportAndExitOnFailure "post-inference (core)" $
         validatePackagesSemantic ValidateCore.kernelDefaultCoreProfile True
           (S.union kernelExemptTypeNames synthesizedTypeNames)
-          (S.union kernelExemptTermNames synthesizedTermNames)
+          kernelExemptTermRules
+          synthesizedTermNames
           (packagesFromRouting routingMap typedUniverse)
 
   putStrLn ""

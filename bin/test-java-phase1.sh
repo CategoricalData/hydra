@@ -65,4 +65,15 @@ out="$(GATE=true run body hydra-kernel 2>/dev/null)" || fail "a body-only edit o
 [ "$(cat "$TMP/calls")" = "--local-host --package hydra-kernel" ] \
     || fail "the driver should run on the local host: $(cat "$TMP/calls")"
 
+# A package which lists its .hydra modules (textualSources {"only": [...]}, #972) takes the Java path too; any other
+# textualSources value does not.
+echo '{"dependencies": ["hydra-kernel"], "textualSources": {"only": ["hydra.pg.model"]}}' > "$R/packages/hydra-pg/package.json"
+rm -f "$TMP/calls"
+out="$(run body hydra-pg 2>/dev/null)" || fail "a textualSources only package should take the Java path: $out"
+[ "$(cat "$TMP/calls")" = "--package hydra-pg" ] || fail "unexpected driver calls: $(cat "$TMP/calls")"
+echo '{"dependencies": ["hydra-kernel"], "textualSources": "main"}' > "$R/packages/hydra-pg/package.json"
+out="$(run body hydra-pg 2>/dev/null)" && fail "a textualSources main package should not qualify"
+[ "$out" = "hydra-pg's sources changed and it is not .hydra-sourced, so the Java driver cannot regenerate it" ] \
+    || fail "unexpected reason: $out"
+
 echo "PASS: #672 Java Phase 1 regenerates qualifying packages and falls back when a dependent could go stale"

@@ -82,7 +82,7 @@ spec = do
       [ (moduleName m, typeDefinitionName td) | (m, td, _) <- validationAnnotationFailures findings ]
         `H.shouldBe` [(ModuleName "test", Name "test.Annotated")]
   where
-    validate typ = validatePackagesSemantic ValidateCore.kernelDefaultCoreProfile False S.empty S.empty
+    validate typ = validatePackagesSemantic ValidateCore.kernelDefaultCoreProfile False S.empty M.empty S.empty
       [Package (PackageName "test") Nothing []
         [Module (ModuleName "test") Nothing []
           [DefinitionType (TypeDefinition (Name "test.Annotated") Nothing (TypeScheme [] typ M.empty))]]]

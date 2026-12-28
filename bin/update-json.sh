@@ -5,7 +5,7 @@
 # --local-host instead runs it on the local rollup built from dist/java (docs/recipes/migration-shims.md, Mode B),
 # for when the published host's parser cannot read .hydra printed by the current printer.
 # The non-Haskell counterpart of heads/haskell/bin/update-json-main.sh + update-json-test.sh for packages whose
-# package.json declares "textualSources": "all" (today: hydra-kernel), and byte-identical to it.
+# package.json declares "textualSources": "all", and byte-identical to it.
 #
 # Usage:
 #   bin/update-json.sh                        # every textually-sourced package, written in place under dist/json
@@ -20,6 +20,8 @@
 #                                             # always local (needs dist/python/hydra-{kernel,build}, from any sync
 #                                             # with python among the targets); --heap is ignored, --mem-cap applies
 #   bin/update-json.sh --mem-cap 6g           # Python host only: cap the driver's virtual memory (ulimit -v)
+#   bin/update-json.sh --host haskell         # run it on the Haskell host (#672 C0d: update-json-package, built from
+#                                             # dist/haskell; needs stack, so run it under the build slot)
 #
 # After an in-place run, each package's input digest (dist/json/<pkg>/build/{main,test}/digest.json) is refreshed
 # with bin/digest.sh, so the downstream assemble freshness gates see the new JSON.
@@ -31,7 +33,10 @@ source "$HYDRA_ROOT/bin/lib/common.sh"
 
 # A size such as 6g, 512m or 4096k, in KiB (for ulimit -v).
 to_kib() {
-    [[ "$1" =~ ^[0-9]+[gGmMkK]$ ]] || { echo "update-json.sh: --mem-cap: expected a size such as 6g, not $1" >&2; exit 2; }
+    if ! [[ "$1" =~ ^[0-9]+[gGmMkK]$ ]]; then
+        echo "update-json.sh: --mem-cap: expected a size such as 6g, not $1" >&2
+        exit 2
+    fi
     case "$1" in
         *[gG]) echo $(( ${1%[gG]} * 1024 * 1024 )) ;;
         *[mM]) echo $(( ${1%[mM]} * 1024 )) ;;
@@ -63,8 +68,8 @@ while [ $# -gt 0 ]; do
 done
 
 case "$HOST" in
-    java|python) ;;
-    *) echo "update-json.sh: --host must be java or python, not $HOST" >&2; exit 2 ;;
+    haskell|java|python) ;;
+    *) echo "update-json.sh: --host must be haskell, java or python, not $HOST" >&2; exit 2 ;;
 esac
 if [ -n "$MEM_CAP" ] && [ "$HOST" != python ]; then
     echo "update-json.sh: --mem-cap applies to --host python only" >&2
@@ -72,7 +77,22 @@ if [ -n "$MEM_CAP" ] && [ "$HOST" != python ]; then
 fi
 [ -z "$MEM_CAP" ] || to_kib "$MEM_CAP" > /dev/null
 
-if [ "$HOST" = python ]; then
+if [ "$HOST" = haskell ]; then
+    [ "$LOCAL_HOST" = "0" ] && [ -z "$HOST_VERSION" ] \
+        || { echo "update-json.sh: --host haskell always runs locally; drop --local-host/--host-version" >&2; exit 2; }
+    if [ ! -f "$HYDRA_ROOT/dist/haskell/hydra-build/src/main/haskell/Hydra/Build/Updatejson.hs" ]; then
+        echo "update-json.sh: --host haskell needs dist/haskell/hydra-build with hydra.build.updatejson;" \
+            "run a sync with haskell among the targets first" >&2
+        exit 1
+    fi
+    echo "=== Running update-json-package on the Haskell host (local dist/haskell) ==="
+    (cd "$HYDRA_ROOT/heads/haskell" && stack build hydra:exe:update-json-package)
+    run_driver() {
+        # shellcheck disable=SC2086
+        ( cd "$HYDRA_ROOT/heads/haskell" \
+            && exec stack exec update-json-package -- "$@" ${HASKELL_RTS_FLAGS:-+RTS -K1g -A32M -M10G -RTS} )
+    }
+elif [ "$HOST" = python ]; then
     [ "$LOCAL_HOST" = "0" ] && [ -z "$HOST_VERSION" ] \
         || { echo "update-json.sh: --host python always runs locally; drop --local-host/--host-version" >&2; exit 2; }
     PY_KERNEL="$HYDRA_ROOT/dist/python/hydra-kernel/src/main/python"
@@ -117,6 +137,15 @@ else
     }
 fi
 
+# The default package set, decided here once for every host: the textually-sourced packages except hydra-bench,
+# which is opt-in (bin/sync-bench.sh, or --package hydra-bench) because its stress workloads take about 20 minutes to
+# infer.
+if [ ${#PACKAGES[@]} -eq 0 ]; then
+    mapfile -t PACKAGES < <(cd "$HYDRA_ROOT/packages" && for d in */; do
+        [ "${d%/}" = hydra-bench ] && continue
+        python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("textualSources") == "all" else 1)' \
+            "$d/package.json" 2>/dev/null && echo "${d%/}"; done)
+fi
 PKG_ARGS=()
 for p in "${PACKAGES[@]+"${PACKAGES[@]}"}"; do
     PKG_ARGS+=(--package "$p")
@@ -152,11 +181,6 @@ fi
 
 run_driver --hydra-root "$HYDRA_ROOT" --dist-json-root "$HYDRA_ROOT/dist/json" "${PKG_ARGS[@]+"${PKG_ARGS[@]}"}"
 
-if [ ${#PACKAGES[@]} -eq 0 ]; then
-    mapfile -t PACKAGES < <(cd "$HYDRA_ROOT/packages" && for d in */; do
-        python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("textualSources") == "all" else 1)' \
-            "$d/package.json" 2>/dev/null && echo "${d%/}"; done)
-fi
 for p in "${PACKAGES[@]}"; do
     for set in main test; do
         if [ -d "$HYDRA_ROOT/dist/json/$p/src/$set/json" ]; then

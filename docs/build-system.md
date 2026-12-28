@@ -1432,6 +1432,11 @@ A host without that function (the published 0.18.2 host) falls back to the drive
 `HYDRA_UPDATE_JSON_DRIVER=kernel` or `=java` forces one path, for comparing them.
 `bin/update-json.sh --host python` calls the same function on the Python host (`heads/python/.../hydra/update_json.py`),
 from the local `dist/python/hydra-{kernel,build}`; `--mem-cap 6g` bounds its memory with `ulimit -v`.
+`bin/update-json.sh --host haskell` does the same on the Haskell host (`update-json-package`, built from
+`dist/haskell`, so it runs under the build slot); `sync-haskell.sh` uses it for its JSON export.
+The default package set, the same on every host, is every textually-sourced package except the opt-in `hydra-bench`.
+The function also runs the module validations (#574, #575: undeclared dependencies, each package's packaging profile,
+and the core checks before and after inference), so every host enforces them.
 Because the driver regenerates only the changed package, the sync stays Haskell-free only when the edit left that
 package's interface unchanged (its types and its term and primitive signatures, `bin/lib/json-interface.py`), so no
 dependent's `dist/json` can go stale.

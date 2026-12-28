@@ -450,18 +450,21 @@ validationFindingsNull (ValidationFindings pkgs types terms annotations) =
 -- (duplicate fields, empty annotations) before inference can obscure them;
 -- post-inference catches defects that only exist once types are resolved.
 --
--- 'exemptTypeNames' / 'exemptTermNames' let a caller carry forward
+-- 'exemptTypeNames', 'exemptTermRules' and 'skippedTermNames' let a caller carry forward
 -- definition-specific exemptions (e.g. the kernel's UntypedLambdaError /
 -- etaExpandTypedTerm carve-outs) without hard-coding them here — this
--- module has no kernel-specific knowledge.
+-- module has no kernel-specific knowledge. A term definition in 'exemptTermRules'
+-- is still checked, under the profile less the rules mapped to it (#672 C0d, as
+-- hydra.build.updatejson.validateCore does); one in 'skippedTermNames' is not checked.
 validatePackagesSemantic ::
      ValidationProfile
   -> Bool             -- ^ typed (post-inference term validation)
   -> S.Set Name        -- ^ exemptTypeNames
-  -> S.Set Name        -- ^ exemptTermNames
+  -> M.Map Name (S.Set Name)  -- ^ exemptTermRules
+  -> S.Set Name        -- ^ skippedTermNames
   -> [Package]
   -> ValidationFindings
-validatePackagesSemantic profile typed exemptTypeNames exemptTermNames pkgs =
+validatePackagesSemantic profile typed exemptTypeNames exemptTermRules skippedTermNames pkgs =
   ValidationFindings [] typeFailures termFailures annotationFailures
   where
     allMods = L.concatMap packageModules pkgs
@@ -471,7 +474,7 @@ validatePackagesSemantic profile typed exemptTypeNames exemptTermNames pkgs =
            , not (S.member (typeDefinitionName td) exemptTypeNames) ]
     termDefsOf m =
       [ td | DefinitionTerm td <- moduleDefinitions m
-           , not (S.member (termDefinitionName td) exemptTermNames) ]
+           , not (S.member (termDefinitionName td) skippedTermNames) ]
     emptyCoreResult :: ValidationResult e
     emptyCoreResult = ValidationResult [] []
     validateTypeDef td =
@@ -487,8 +490,11 @@ validatePackagesSemantic profile typed exemptTypeNames exemptTermNames pkgs =
       in case validationResultErrors vr of
            []    -> Nothing
            err:_ -> Just err
+    termProfile name = case M.lookup name exemptTermRules of
+      Nothing -> profile
+      Just rules -> profile {validationProfileErrorRules = S.difference (validationProfileErrorRules profile) rules}
     validateTermDef td =
-      let vr = ValidateCore.term profile typed graph (termDefinitionBody td)
+      let vr = ValidateCore.term (termProfile (termDefinitionName td)) typed graph (termDefinitionBody td)
       in case validationResultErrors vr of
            []    -> Nothing
            err:_ -> Just err

@@ -5,6 +5,7 @@ module hydra.build.updatejson
 import hydra.build.format
 import hydra.build.manifests
 import hydra.build.modules
+import hydra.build.packaging as build.packaging
 import hydra.build.profiles
 import hydra.core.codegen as codegen
 import hydra.core.decoding as decoding
@@ -30,10 +31,16 @@ import hydra.core.model
 import hydra.core.packaging
 import hydra.core.parse.packaging as parse.packaging
 import hydra.core.parsing
+import hydra.core.print.error.model as print.error.model
+import hydra.core.print.error.packaging as print.error.packaging
 import hydra.core.reduction
 import hydra.core.scoping
 import hydra.core.strip
 import hydra.core.typing
+import hydra.core.validate.model as validate.model
+import hydra.core.validate.packaging as validate.packaging
+import hydra.core.validate.totality as validate.totality
+import hydra.core.validation
 
 ## Fail unless a package descriptor's generation object names only the dsl, encode and decode families
 term checkGenerationFamilies = λwhat, desc. optionals.match
@@ -49,14 +56,24 @@ term checkGenerationFamilies = λwhat, desc. optionals.match
           [what, ".generation: unknown family ", first f, " (expected dsl, encode, decode)"]))),
     _ = left (otherError (strings.concat [what, ".generation: expected an object"]))})
 
-## Fail unless a package descriptor declares "textualSources": "all"
+## The modules a package descriptor's textualSources selects: none for "all", which reads every .hydra source, or the listed module names for {"only": [...]}, as Hydra.TextualSources reads them; any other value fails
 term checkTextualSources = λwhat, desc.
-  let err := left (otherError (strings.concat [what, ": package.json does not declare \"textualSources\": \"all\""])) in
+  let err := left (otherError (strings.concat [
+      what, ": package.json \"textualSources\" must be \"all\" or {\"only\": [<module name>, ...]}"])) in
   optionals.match
     (jsonField "textualSources" desc)
     err
     (λv. case Value v {
-      string s = ifElse (equal s "all") (right true) err,
+      string s = ifElse (equal s "all") (right none) err,
+      object fields = ifElse
+        (equal (lists.map (λf. first f) fields) ["only"])
+        (optionals.match
+          (jsonField "only" v)
+          err
+          (λl. eithers.map
+            (λns. given (lists.map (λn. wrap(ModuleName){n}) ns))
+            (stringListValue (strings.concat [what, ".textualSources.only"]) l)))
+        err,
       _ = err})
 
 ## The definition names a package descriptor lists under constructedModules (#958); none when the field is absent
@@ -115,6 +132,16 @@ term dataFiles = λcx, bootstrap, pkg, universe.
           (eithers.mapList field (second file)))
         specs)
 
+## Whether a module is derived: a DSL wrapper, encoder or decoder synthesized from another module (hydra.<root>.dsl.*, hydra.<root>.encode.* or hydra.<root>.decode.*), as Hydra.Generation.isDerivedModule decides
+term derivedModule = λm.
+  let parts := strings.splitOn "." (ModuleName/ (Module/name m)) in
+  optionals.match
+    (lists.head (lists.drop 2:int32 parts))
+    false
+    (λcategory. and
+      (equal (lists.head parts) (given "hydra"))
+      (sets.member category (sets.fromList ["decode", "dsl", "encode"])))
+
 ## The module names which occur more than once in a list, sorted
 term duplicateModuleNames = λnames. optionals.givens (lists.map
   (λg. lists.head g)
@@ -136,6 +163,93 @@ term encodingModuleNames = λwhat, manifestText. eithers.bind
         (λn. [encoding.encodeModuleName wrap(ModuleName){n}, decoding.decodeModuleName wrap(ModuleName){n}])
         ns))
       (stringListValue (strings.concat [what, ".mainEncodingModules"]) l)))
+
+## The core rules from which a term definition is exempt (#575, #598), as update-json-main's kernelExemptTermNames describes them: etaExpandTypedTerm's deliberate constant condition (an inference hack it needs), and the case statements written before the case-branch completeness rules, which cover only the variants that can occur where they are used. Also kernel test definitions, which update-json-main does not validate (#672 C0d checks test modules), each under a name stating its cause: printedHelperIdentityResidue, the (λs. s) applications left where the Haskell twins' string helpers were printed to .hydra; printedHelperUnwrapResidue, the TypeSubst/ TypeSubst{...} left where the twins' substitution-printing helper was inlined (both to be removed by rewriting the tests, a follow-up); and primitiveProvisionGroup, whose case statement covers only primitive definitions, the only variant its list holds. The hydra.java.serde case statements, like hydra.haskell.serde's, cover only the syntax the Java coder emits (each name carries the variants it leaves out). knownGapNoEffectfulBranch is not residue but a gap (owner #972): hydra.java.testing.generateJavaTestCase has no branch for effectful test cases, which the suite now has; it must gain one, or fail with a clear error, and lose the exemption. Every other core rule still applies to them (update-json-main exempts them from all rules).
+term exemptTermRules =
+  let caseBranchRules := sets.fromList [
+      Name{"hydra.core.error.model.InvalidTermError.missingCaseBranches"},
+      Name{"hydra.core.error.model.InvalidTermError.unknownCaseAlternative"}] in
+  let printedHelperIdentityResidue := sets.fromList [
+      Name{"hydra.core.error.model.InvalidTermError.unnecessaryIdentityApplication"}] in
+  let printedHelperUnwrapResidue := sets.fromList [
+      Name{"hydra.core.error.model.InvalidTermError.redundantWrapUnwrap"}] in
+  let knownGapNoEffectfulBranch := caseBranchRules in
+  maps.fromList (lists.concat [
+    [(Name{"hydra.core.reduction.etaExpandTypedTerm"},
+      sets.fromList [Name{"hydra.core.error.model.InvalidTermError.constantCondition"}]),
+     (Name{"hydra.core.test.unification.allTests"}, printedHelperUnwrapResidue),
+     (Name{"hydra.java.testing.generateJavaTestCase"}, knownGapNoEffectfulBranch)],
+    lists.map (λn. (n, printedHelperIdentityResidue)) [
+      Name{"hydra.core.test.lib.hashing.allTests"},
+      Name{"hydra.core.test.lib.maps.allTests"},
+      Name{"hydra.core.test.lib.pairs.allTests"},
+      Name{"hydra.core.test.lib.strings.allTests"}],
+    lists.map (λn. (n, caseBranchRules)) [
+      Name{"hydra.core.adapt.adaptLiteral"},
+      Name{"hydra.core.environment.reorderDefs"},
+      Name{"hydra.core.inference.inferGraphTypes"},
+      Name{"hydra.core.inference.inferTypeOfLet"},
+      Name{"hydra.core.print.errors.checkingError"},
+      Name{"hydra.core.print.errors.error"},
+      Name{"hydra.core.reduction.betaReduceType"},
+      Name{"hydra.core.templates.instantiateTemplate"},
+      Name{"hydra.core.test.syntax.primitiveProvisionGroup"},
+      Name{"hydra.ext.avro.coder.avroHydraAdapter"},
+      Name{"hydra.ext.avro.coder.expectArrayE"},
+      Name{"hydra.ext.avro.coder.expectObjectE"},
+      Name{"hydra.ext.avro.coder.expectStringE"},
+      Name{"hydra.ext.avro.encoder.encodeTypeInner"},
+      Name{"hydra.ext.avro.encoder.enumAdapter"},
+      Name{"hydra.ext.avro.encoder.floatAdapter"},
+      Name{"hydra.ext.avro.encoder.integerAdapter"},
+      Name{"hydra.ext.avro.encoder.literalAdapter"},
+      Name{"hydra.ext.avro.encoder.termToJsonValue"},
+      Name{"hydra.ext.avro.schemaJson.expectArrayE"},
+      Name{"hydra.ext.avro.schemaJson.expectNumberE"},
+      Name{"hydra.ext.avro.schemaJson.expectObjectE"},
+      Name{"hydra.ext.avro.schemaJson.expectStringE"},
+      Name{"hydra.ext.cpp.coder.encodeLiteralType"},
+      Name{"hydra.ext.json.schema.serde.fromObject"},
+      Name{"hydra.ext.pegasus.coder.encodePossiblyOptionalType"},
+      Name{"hydra.ext.pegasus.serde.schemaToExpr"},
+      Name{"hydra.ext.yaml.coder.literalYamlCoder"},
+      Name{"hydra.haskell.coder.constructModule"},
+      Name{"hydra.haskell.coder.gatherMetadata"},
+      Name{"hydra.haskell.serde.expressionToExpr"},
+      Name{"hydra.haskell.serde.importToExpr"},
+      Name{"hydra.haskell.serde.patternToExpr"},
+      Name{"hydra.haskell.serde.typeToExpr"},
+      Name{"hydra.haskell.testing.generateTestCase"},
+      # The coder emits no record classes
+      Name{"hydra.java.serde.classDeclarationToExpr"},
+      # The coder emits no sealed or non-sealed classes
+      Name{"hydra.java.serde.classModifierToExpr"},
+      # The coder emits no modular compilation units
+      Name{"hydra.java.serde.compilationUnitToExpr"},
+      # The coder emits no sealed or non-sealed interfaces
+      Name{"hydra.java.serde.interfaceModifierToExpr"},
+      # The coder emits no text blocks
+      Name{"hydra.java.serde.literalToExpr"},
+      # The coder emits no yield statements
+      Name{"hydra.java.serde.statementWithoutTrailingSubstatementToExpr"},
+      # The coder emits no switch expressions
+      Name{"hydra.java.serde.unaryExpressionNotPlusMinusToExpr"},
+      Name{"hydra.pg.coder.edgeCoder"},
+      Name{"hydra.pg.coder.findAdjacenEdgeAdapters"},
+      Name{"hydra.pg.coder.hasVertexAdapters"},
+      Name{"hydra.pg.coder.vertexCoder"},
+      Name{"hydra.pg.demos.genpg.transform.evaluateProperties"},
+      Name{"hydra.rocq.coder.encodeType"}]])
+
+## The type definitions exempt from core validation, as update-json-main's kernelExemptTypeNames (#575)
+term exemptTypeNames = sets.fromList [Name{"hydra.core.error.checking.UntypedLambdaError"}]
+
+## Fail with every validation finding of a package at one stage, one per line; succeed when there are none
+term failOnFindings = λpkg, stage, findings. ifElse
+  (lists.isEmpty findings)
+  (right true)
+  (left (otherError (strings.concat [
+    pkg, ": validation ", stage, " failed:\n  ", strings.join "\n  " findings])))
 
 ## The sorted main modules which one generation family (dsl, encode or decode) of a package descriptor selects; an absent family selects nothing
 term familyModuleNames = λwhat, desc, fam, mainNames, typeNames. optionals.match
@@ -201,6 +315,14 @@ term inferTermsOnly = λcx, bootstrap, universe, targets.
 term jsonField = λkey, v. case Value v {
   object fields = maps.lookup key (maps.fromList fields),
   _ = none}
+
+## A package's own modules which keep their current source under its textualSources selection: under {"only": [...]}, its current main modules as read from its dist/json, without the listed and the derived ones; none under "all"
+term keptModules = λselection, ownModules. optionals.match
+  selection
+  []
+  (λlisted.
+    let names := sets.fromList listed in
+    lists.filter (λm. and (not (derivedModule m)) (not (sets.member (Module/name m) names))) ownModules)
 
 ## The (path, text) files of modules encoded against the schema of a universe plus the modules themselves, under a source-set directory
 term moduleFiles = λbootstrap, dir, universe, mods.
@@ -302,6 +424,23 @@ term selectModules = λwhat, field, byName, names. eithers.mapList
     (λm. right m))
   names
 
+## The .hydra sources a textualSources selection reads, as (path under src/main/hydra, text) pairs: every source under "all", otherwise those of the listed modules; a listed module without a source fails
+term selectedSources = λwhat, selection, sources. optionals.match
+  selection
+  (right sources)
+  (λlisted.
+    let pathOf := λn. strings.concat [codegen.moduleNameToPath n, ".hydra"] in
+    let present := sets.fromList (lists.map (λs. first s) sources) in
+    let missing := lists.filter (λn. not (sets.member (pathOf n) present)) listed in
+    let paths := sets.fromList (lists.map pathOf listed) in
+    ifElse
+      (lists.isEmpty missing)
+      (right (lists.filter (λs. sets.member (first s) paths) sources))
+      (left (otherError (strings.concat [
+        what,
+        ": package.json textualSources lists modules with no .hydra source: ",
+        strings.join ", " (lists.map (λn. ModuleName/ n) missing)]))))
+
 ## Read a list of strings from a JSON value
 term stringListValue = λwhat, v. case Value v {
   array items = eithers.mapList
@@ -342,8 +481,37 @@ term testModuleNames = λwhat, desc, names.
             (right (lists.sort (ModuleLists/test l)))
             (left (otherError (strings.concat [context, ".list: main and test must name exactly the .hydra modules"])))}))
 
-## Regenerate a .hydra-sourced package's dist/json: parse, constructed modules, encoder, decoder and DSL synthesis, terms-only inference, encoding and the manifest, so that each host's driver only lists and reads the files and writes the result. package.json and the dependency manifests are read as JSON text, field by field, because hydra-build's own generated decoders do not exist yet when hydra-build itself is parsed. Arguments: the host's bootstrap graph (its primitives), the package's package.json text, its dependency packages' modules (as read from their dist/json, already inferred) and their manifest.json texts, its .hydra sources as (path under src/main/hydra, text) pairs, and the .json files which exist now under its src/main/json and src/test/json, as paths relative to dist/json/<pkg>. The result is the files to write, as (path relative to dist/json/<pkg>, text) pairs, and the existing files to delete. Equal inputs give equal results on every host.
-term updatePackage = λbootstrap, descriptorText, depModules, depManifestTexts, sources, existing.
+## The definition names a totality-exemptions.txt lists (#908): one per line, trailing spaces dropped, blank lines and lines starting with # skipped
+term totalityExemptions = λtext. sets.fromList (lists.filter
+  (λl. and
+    (not (strings.isEmpty l))
+    (not (equal (strings.charAt 0:int32 l) (given 35:int32))))
+  (lists.map
+    (λl. strings.fromList (lists.reverse (lists.dropWhile (λc. equal c 32:int32) (lists.reverse (strings.toList l)))))
+    (strings.splitOn "\n" text)))
+
+## The #908 totality ratchet for some modules' term definitions, as update-json-main's checkRatchetRule: a definition which violates the totality rule must be exempt, and an exempt definition of the modules must still violate it
+term totalityFindings = λexemptionsText, mods.
+  let defs := lists.concat (lists.map
+      (λm. optionals.givens (lists.map
+        (λd. case Definition d {term td = given (TermDefinition/name td, TermDefinition/body td), _ = none})
+        (Module/definitions m)))
+      mods) in
+  let exempt := optionals.match exemptionsText sets.empty (λt. totalityExemptions t) in
+  let violating := sets.fromList (lists.map
+      (λv. Name/ (first v))
+      (validate.totality.checkTotality validate.model.kernelDefaultCoreProfile sets.empty defs)) in
+  let defined := sets.fromList (lists.map (λd. Name/ (first d)) defs) in
+  lists.concat2
+    (lists.map
+      (λd. strings.concat ["[totality] ", d, " violates the rule and is not exempt"])
+      (sets.toList (sets.difference violating exempt)))
+    (lists.map
+      (λd. strings.concat ["[totality] ", d, " is exempt but no longer violates; remove it from totality-exemptions.txt"])
+      (sets.toList (sets.difference (sets.intersection exempt defined) violating)))
+
+## Regenerate a .hydra-sourced package's dist/json: parse, constructed modules, encoder, decoder and DSL synthesis, terms-only inference, encoding and the manifest, so that each host's driver only lists and reads the files and writes the result. package.json and the dependency manifests are read as JSON text, field by field, because hydra-build's own generated decoders do not exist yet when hydra-build itself is parsed. Arguments: the host's bootstrap graph (its primitives), the package's package.json text, its dependency packages' modules (as read from their dist/json, already inferred) and their manifest.json texts, its .hydra sources as (path under src/main/hydra, text) pairs, the .json files which exist now under its src/main/json and src/test/json, as paths relative to dist/json/<pkg>, the text of its totality-exemptions.txt if it has one (#908), and, when its textualSources is {"only": [...]}, its current main modules as read from its dist/json (otherwise none): the unlisted ones keep their current source, so they are inputs, which are neither rewritten nor deleted. The result is the files to write, as (path relative to dist/json/<pkg>, text) pairs, and the existing files to delete. Equal inputs give equal results on every host.
+term updatePackage = λbootstrap, descriptorText, depModules, depManifestTexts, sources, existing, exemptionsText, ownModules.
   let cx := emptyInferenceContext in
   eithers.bind (parseJsonText "package.json" descriptorText) (λdesc.
   eithers.bind (optionals.match
@@ -352,20 +520,24 @@ term updatePackage = λbootstrap, descriptorText, depModules, depManifestTexts, 
       (λn. case Value n {
         string s = right s,
         _ = left (otherError "package.json: \"name\" must be a string")})) (λpkg.
-  eithers.bind (checkTextualSources pkg desc) (λ_.
+  eithers.bind (checkTextualSources pkg desc) (λselection.
+  let kept := keptModules selection ownModules in
+  let fixedModules := lists.concat2 depModules kept in
+  eithers.bind (selectedSources pkg selection sources) (λselected.
   eithers.bind (checkGenerationFamilies pkg desc) (λ_.
   eithers.bind
     (eithers.mapList (λt. encodingModuleNames (strings.concat [pkg, ": a dependency manifest"]) t) depManifestTexts)
     (λderivedNamess.
   eithers.bind
-    (parsePackageModules cx bootstrap pkg desc depModules (sets.fromList (lists.concat derivedNamess)) sources)
+    (parsePackageModules cx bootstrap pkg desc fixedModules (sets.fromList (lists.concat derivedNamess)) selected)
     (λparsed.
-  eithers.bind (testModuleNames pkg desc (lists.map (λm. Module/name m) parsed)) (λtestNames.
+  eithers.bind (testModuleNames pkg desc (lists.map (λm. Module/name m) (lists.concat2 parsed kept))) (λtestNames.
   let testSet := sets.fromList testNames in
   let mainSources := lists.filter (λm. not (sets.member (Module/name m) testSet)) parsed in
   let testSources := lists.filter (λm. sets.member (Module/name m) testSet) parsed in
-  let mainNames := lists.map (λm. Module/name m) mainSources in
-  let typeNames := typeDefiningModuleNames mainSources in
+  let packageMain := lists.concat2 mainSources kept in
+  let mainNames := lists.map (λm. Module/name m) packageMain in
+  let typeNames := typeDefiningModuleNames packageMain in
   eithers.bind (familyModuleNames pkg desc "dsl" mainNames typeNames) (λdslNames.
   eithers.bind (familyModuleNames pkg desc "encode" mainNames typeNames) (λencodeNames.
   eithers.bind (familyModuleNames pkg desc "decode" mainNames typeNames) (λdecodeNames.
@@ -376,9 +548,9 @@ term updatePackage = λbootstrap, descriptorText, depModules, depManifestTexts, 
       (left (otherError (strings.concat [pkg,
         ": package.json generation.encode and generation.decode select different modules, which manifest.json cannot record"]))))
     (λ_.
-  let byName := maps.fromList (lists.map (λm. (Module/name m, m)) parsed) in
-  eithers.bind (withDeclaredPrimitiveSignatures bootstrap (lists.concat2 depModules parsed)) (λtyping.
-  let sourceUniverse := lists.concat2 depModules mainSources in
+  let byName := maps.fromList (lists.map (λm. (Module/name m, m)) (lists.concat2 parsed kept)) in
+  eithers.bind (withDeclaredPrimitiveSignatures bootstrap (lists.concat2 fixedModules parsed)) (λtyping.
+  let sourceUniverse := lists.concat2 fixedModules mainSources in
   eithers.bind (selectModules pkg "generation.encode" byName encodeNames) (λencodingSources.
   eithers.bind (selectModules pkg "generation.decode" byName decodeNames) (λdecodingSources.
   eithers.bind
@@ -388,9 +560,19 @@ term updatePackage = λbootstrap, descriptorText, depModules, depManifestTexts, 
     (codegen.generateCoderModules (λc, g, m. decoding.decodeModule c g m) bootstrap sourceUniverse decodingSources cx)
     (λdecoders.
   let derived := nonEmptyModules (lists.concat2 encoders decoders) in
+  eithers.bind (validateSources typing pkg fixedModules derived mainSources testSources) (λ_.
+  let native := build.packaging.isNativeOwned
+      Package{name = wrap(PackageName){pkg}, metadata = none, dependencies = [], modules = []} in
+  eithers.bind
+    (failOnFindings pkg "of totality" (ifElse
+      native
+      []
+      (totalityFindings exemptionsText (lists.concat [mainSources, testSources, derived]))))
+    (λ_.
   eithers.bind (inferTermsOnly cx typing (lists.concat2 sourceUniverse derived) mainSources) (λinferredMain.
-  let inferredByName := maps.fromList (lists.map (λm. (Module/name m, m)) inferredMain) in
-  let typedMain := lists.concat [depModules, inferredMain, derived] in
+  eithers.bind (validateInferred typing pkg fixedModules inferredMain derived) (λ_.
+  let inferredByName := maps.fromList (lists.map (λm. (Module/name m, m)) (lists.concat2 inferredMain kept)) in
+  let typedMain := lists.concat [fixedModules, inferredMain, derived] in
   eithers.bind (selectModules pkg "generation.dsl" inferredByName dslNames) (λdslSources.
   eithers.bind
     (codegen.generateCoderModules (λc, g, m. dsls.dslModule c g m) bootstrap typedMain dslSources cx)
@@ -406,7 +588,7 @@ term updatePackage = λbootstrap, descriptorText, depModules, depManifestTexts, 
   eithers.bind
     (withModuleFormatVersion (packageManifestJson
       pkg
-      (lists.concat2 inferredMain derived)
+      (lists.concat [inferredMain, kept, derived])
       dslSources
       encodingSources
       inferredTests))
@@ -414,7 +596,107 @@ term updatePackage = λbootstrap, descriptorText, depModules, depManifestTexts, 
   let manifest := ("src/main/json/manifest.json", strings.concat [json.writer.printJson manifestJson, "\n"]) in
   let writes := lists.concat [mainFiles, derivedFiles, testFiles, dataFs, [manifest]] in
   let written := sets.fromList (lists.map (λw. first w) writes) in
-  right (writes, lists.filter (λp. not (sets.member p written)) existing))))))))))))))))))))))))))
+  let keptPaths := sets.fromList (lists.map
+      (λm. strings.concat ["src/main/json/", codegen.moduleNameToPath (Module/name m), ".json"])
+      kept) in
+  right (writes, lists.filter (λp. not (or (sets.member p written) (sets.member p keptPaths))) existing))))))))))))))))))))))))))))))
+
+## Core validation findings for the type and term definitions of some modules against a graph of a universe, as Hydra.Generation.validatePackagesSemantic finds them: each type definition's body, with every type definition name of the universe in scope, and its annotation terms; each term definition's body, under the core profile less the rules exemptTermRules exempts it from. Exempt type definitions and skipped term definitions are not checked. typed selects post-inference term validation.
+term validateCore = λbootstrap, typed, exemptTypes, skippedTerms, universe, mods.
+  let graph := codegen.modulesToGraph bootstrap universe universe in
+  let profile := validate.model.kernelDefaultCoreProfile in
+  let termProfile := λname. optionals.match
+      (maps.lookup name exemptTermRules)
+      profile
+      (λrules. ValidationProfile{
+        errorRules = sets.difference (ValidationProfile/errorRules profile) rules,
+        warningRules = ValidationProfile/warningRules profile,
+        maxErrors = ValidationProfile/maxErrors profile,
+        maxWarnings = ValidationProfile/maxWarnings profile}) in
+  let typeNames := sets.fromList (lists.concat (lists.map
+      (λm. optionals.givens (lists.map
+        (λd. case Definition d {type td = given (TypeDefinition/name td), _ = none})
+        (Module/definitions m)))
+      universe)) in
+  let found := λtag, name, msgs. lists.map (λmsg. strings.concat ["[", tag, "] ", Name/ name, ": ", msg]) msgs in
+  lists.concat (lists.map
+    (λm. lists.concat (lists.map
+      (λd. case Definition d {
+        type td = ifElse
+          (sets.member (TypeDefinition/name td) exemptTypes)
+          []
+          (let scheme := TypeDefinition/body td in
+          let inScope := sets.union typeNames (sets.fromList (TypeScheme/variables scheme)) in
+          lists.concat2
+            (found "core/type" (TypeDefinition/name td) (lists.map
+              (λe. print.error.model.invalidTypeError e)
+              (ValidationResult/errors (validate.model.type
+                profile
+                (Graph/schemaTypes graph)
+                ValidationResult{errors = [], warnings = []}
+                inScope
+                (TypeScheme/body scheme)))))
+            (found "core/type-annotation" (TypeDefinition/name td) (lists.map
+              (λe. print.error.model.invalidTermError e)
+              (ValidationResult/errors (validate.model.typeAnnotations profile typed graph (TypeScheme/body scheme)))))),
+        term td = ifElse
+          (sets.member (TermDefinition/name td) skippedTerms)
+          []
+          (found "core/term" (TermDefinition/name td) (lists.map
+            (λe. print.error.model.invalidTermError e)
+            (ValidationResult/errors (validate.model.term
+              (termProfile (TermDefinition/name td))
+              typed
+              graph
+              (TermDefinition/body td))))),
+        _ = []})
+      (Module/definitions m)))
+    mods)
+
+## Validate a package's inferred main modules as update-json-main does after inference (#575): core checks with typed terms, against the dependency modules, the inferred modules and the derived ones, whose own definitions are exempt because the synthesizer, not inference, types them
+term validateInferred = λbootstrap, pkg, depModules, inferred, derived.
+  let derivedNames := λselect. sets.fromList (lists.concat (lists.map
+      (λm. optionals.givens (lists.map select (Module/definitions m)))
+      derived)) in
+  let derivedTypes := derivedNames (λd. case Definition d {type td = given (TypeDefinition/name td), _ = none}) in
+  let derivedTerms := derivedNames (λd. case Definition d {term td = given (TermDefinition/name td), _ = none}) in
+  failOnFindings pkg "after inference" (validateCore
+    bootstrap
+    true
+    (sets.union exemptTypeNames derivedTypes)
+    derivedTerms
+    (lists.concat [depModules, inferred, derived])
+    inferred)
+
+## Validate a package's parsed modules before inference (#574, #575): no module also in a dependency, no undeclared cross-module dependency (owners are the dependency modules, the package's own encoders and decoders, synthesized from the sources before inference, and the sources: a source may call any of these), the package's packaging profile (hydra.build.packaging.packagingProfileFor) on its main modules unless a native driver writes the package, and core checks on the untyped terms. Unlike update-json-main, test modules are checked too, except against the packaging profile, whose documentation and ordering rules are written for main modules.
+term validateSources = λbootstrap, pkg, depModules, derived, mainSources, testSources.
+  let sources := lists.concat2 mainSources testSources in
+  let universe := lists.concat [depModules, derived, sources] in
+  let partition := lists.map
+      (λe. strings.concat2 "[module partition] " (print.error.packaging.invalidPackageError e))
+      (validate.packaging.checkModulePartition [
+        (strings.concat ["a dependency of ", pkg], lists.map (λm. Module/name m) depModules),
+        (pkg, lists.map (λm. Module/name m) sources)]) in
+  let primNames := sets.fromList (maps.keys (Graph/primitives bootstrap)) in
+  let owners := validate.packaging.undeclaredDependencyOwners universe in
+  let undeclared := lists.map
+      (λe. strings.concat2 "[undeclared dependency] " (print.error.packaging.invalidPackageError e))
+      (lists.concat (lists.map (λm. validate.packaging.checkUndeclaredDependencies owners primNames m) sources)) in
+  let pkgValue := Package{name = wrap(PackageName){pkg}, metadata = none, dependencies = [], modules = mainSources} in
+  let structural := ifElse
+      (build.packaging.isNativeOwned pkgValue)
+      []
+      (lists.map
+        (λe. strings.concat2 "[packaging] " (print.error.packaging.invalidPackageError e))
+        (ValidationResult/errors (validate.packaging.package
+          (build.packaging.packagingProfileFor pkgValue)
+          ValidationResult{errors = [], warnings = []}
+          pkgValue))) in
+  failOnFindings pkg "before inference" (lists.concat [
+    partition,
+    undeclared,
+    structural,
+    validateCore bootstrap false exemptTypeNames sets.empty universe sources])
 
 ## Replace each host primitive's signature with its declaration in the given modules; every declared primitive must have a host implementation
 term withDeclaredPrimitiveSignatures = λbootstrap, mods.

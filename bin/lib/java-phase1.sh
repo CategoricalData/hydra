@@ -3,8 +3,10 @@
 # instead of GHC's Phase 1 (#672 Step B). Exit 0 when that leaves dist/json current with packages/**, so the sync can
 # stay Haskell-free; otherwise print one line saying why and exit 1, and the caller takes the Haskell path.
 #
-# A package qualifies when it is authored in .hydra (package.json "textualSources": "all"); packages switch over as
-# #711 converts them. The driver reads a package's dependencies from their dist/json, so a stale dependency is
+# A package qualifies when it is authored in .hydra (package.json "textualSources": "all"), or when it lists the
+# modules that are (textualSources {"only": [...]}, as #972's host-native packages do while their type modules wait for
+# #977): the driver then regenerates the listed ones and keeps the rest, as read from its dist/json. Packages switch
+# over as #711 converts them. The driver reads a package's dependencies from their dist/json, so a stale dependency is
 # regenerated first (it must qualify too). It regenerates only the package itself, so its dependents' dist/json stays
 # current only when the edit left the package's interface unchanged (bin/lib/json-interface.py) or every dependent
 # qualifies too, in which case they are regenerated after it.
@@ -31,7 +33,8 @@ LOCAL_HOST_GATE="${HYDRA_LOCAL_HOST_GATE:-$HYDRA_ROOT/bin/lib/check-local-java-h
 qualifies() {
     local manifest="$HYDRA_ROOT/packages/$1/package.json"
     [ -f "$manifest" ] \
-        && [ "$(jq -r '.textualSources // "none"' "$manifest")" = all ]
+        && [ "$(jq -r '.textualSources | if . == "all" or (type == "object" and keys == ["only"]) then "yes" else "no" end' \
+                "$manifest")" = yes ]
 }
 
 for pkg in "$@"; do

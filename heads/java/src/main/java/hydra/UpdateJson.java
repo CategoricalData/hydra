@@ -137,9 +137,10 @@ public class UpdateJson {
         java.lang.reflect.Method updatePackage;
         try {
             updatePackage = updatejson.getMethod("updatePackage",
-                Graph.class, String.class, List.class, List.class, List.class, List.class);
+                Graph.class, String.class, List.class, List.class, List.class, List.class, Optional.class, List.class);
         } catch (NoSuchMethodException e) {
-            fail(pkg + ": hydra.build.Updatejson has no updatePackage(Graph, String, List, List, List, List); "
+            fail(pkg + ": hydra.build.Updatejson has no updatePackage(Graph, String, List, List, List, List, Optional, "
+                + "List); "
                 + "update this driver to match hydra.build.updatejson");
             return false;
         }
@@ -173,9 +174,19 @@ public class UpdateJson {
                 }
             }
         }
+        Path exemptionsFile = pkgDir.resolve("totality-exemptions.txt");
+        Optional<String> exemptions = Files.exists(exemptionsFile)
+            ? Optional.given(new String(Files.readAllBytes(exemptionsFile), StandardCharsets.UTF_8))
+            : Optional.none();
+        // Under textualSources {"only": [...]}, the unlisted modules keep their current source, so updatePackage reads
+        // them from the package's own dist/json.
+        List<Module> ownModules = PackageJson.read(pkgDir.resolve("package.json")).get("textualSources") instanceof Map
+            ? loadMainModules(outRoot.resolve("src/main/json"))
+            : new ArrayList<>();
         Either<?, Pair<List<Pair<String, String>>, List<String>>> result =
             (Either<?, Pair<List<Pair<String, String>>, List<String>>>) updatePackage.invoke(null,
-                Generation.bootstrapGraph(), descriptor, depModules, depManifests, sources, existing);
+                Generation.bootstrapGraph(), descriptor, depModules, depManifests, sources, existing, exemptions,
+                ownModules);
         Pair<List<Pair<String, String>>, List<String>> update = right(result, pkg);
         for (Pair<String, String> w : update.first) {
             writeIfChanged(outRoot.resolve(w.first), w.second);
