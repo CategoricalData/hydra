@@ -36,7 +36,7 @@ import Hydra.Sources.Ext (
   hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
   hydraPythonModules, hydraScalaModules, hydraLispModules,
   hydraPgModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
-  hydraBuildModules, hydraBuildTestModules, hydraRdfTestModules,
+  hydraBuildModules, hydraBuildTestModules, hydraPackageTestModules, hydraRdfTestModules,
   hydraExtPackageModules,
   profiledPackages, extRoutingInput)
 
@@ -283,7 +283,7 @@ main = do
       -- hydra-build's test modules sit in the universe so inference can resolve them, but their JSON belongs
       -- under src/test/json, which update-json-test writes; writing them here as well leaves stray
       -- src/main/json copies that a narrower sync prunes (#711).
-      buildTestNames = S.fromList (map Kernel.moduleName hydraBuildTestModules)
+      buildTestNames = S.fromList (map Kernel.moduleName hydraPackageTestModules)
       isBuildTest m = S.member (Kernel.moduleName m) buildTestNames
       writeUniverse
         | includeJavaPython = filter (\m -> not (isDerived m) && not (isBuildTest m)) universe

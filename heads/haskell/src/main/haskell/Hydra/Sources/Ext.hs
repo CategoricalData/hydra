@@ -144,6 +144,11 @@ hydraRdfModules = RdfManifest.mainModules
 hydraRdfTestModules :: [Module]
 hydraRdfTestModules = RdfManifest.testModules
 
+-- | The test modules of every non-kernel package. The JSON drivers keep these out of a package's src/main/json
+-- (each belongs under its package's src/test/json), so a package that gains test modules adds them here, once.
+hydraPackageTestModules :: [Module]
+hydraPackageTestModules = hydraBuildTestModules ++ hydraPgTestModules ++ hydraRdfTestModules
+
 hydraRustModules :: [Module]
 hydraRustModules = RustManifest.mainModules
 
