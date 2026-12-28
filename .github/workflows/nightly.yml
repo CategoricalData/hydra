@@ -1,0 +1,141 @@
+name: Nightly
+
+# #672 C3 stage 1: the cold-clone Haskell sync, moved out of ci.yml. It is the only cache-free cold bootstrap check
+# (the #703 seeder for every dist/haskell tree, the bootstrap patches, a full Haskell sync with no .stack-work, the
+# gitignore invariant and self-containment), and at about 2.5-3.5 h it no longer gates each push. It runs every night,
+# on demand, and on every release tag, so a release still gets its cold-build proof. A red run is fixed at once, as a
+# hotfix.
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+jobs:
+  # #376/#703: durable cold-clone gate. dist/haskell/ is untracked (gitignored) —
+  # this is the job that actually proves a genuinely fresh checkout (no
+  # dist/haskell/ on disk, none of the haskell job's warm .stack-work state)
+  # can still bootstrap: the Java-host cold seeder (heads/java/bin/cold-seed-
+  # dist-haskell.sh) seeds all 16 dist/haskell/<pkg>/ trees from the COMMITTED
+  # dist/json/ using only the PUBLISHED Maven coder packages (never a locally-
+  # built host — that's the whole point: it must work before the head can
+  # compile), a bootstrap patch bridges the one known coder-emission gap
+  # (patch-void-import.sh), then bin/sync.sh's own cold-start detection (the
+  # dist/haskell/hydra-kernel sentinel check) picks up from there to build the
+  # full host and run tests. Independent of ci.yml's `haskell` job: this
+  # checkout never runs `bin/sync.sh` with a warm dist/haskell/ already
+  # present, so a regression in the cold-seed path (missing package, wrong
+  # load flags, a coder no longer resolvable at the pinned version) fails HERE
+  # even if the warm `haskell` job's regenerate-and-diff checks stay green.
+  cold-clone-haskell:
+    name: Cold-clone Haskell sync (no committed dist/haskell)
+    runs-on: ubuntu-latest
+    # #672 C3 stage 1: nightly, on workflow_dispatch and on every release tag, unconditionally. It moved out of
+    # ci.yml so that no push waits on it; the release tag run keeps it a release gate that fails closed.
+    # This job cold-seeds dist/haskell then runs a FULL bin/sync.sh + stack test
+    # from scratch with no warm .stack-work — the same ~2.5h workload as the
+    # `haskell` job (which budgets 300min), plus the seeder build, and it pays
+    # the full cold-clone JSON-generation cost (no incremental digest; see #592).
+    # The original 90min ceiling was an optimistic underestimate that timed out.
+    # 240min also became too tight as the kernel grew: runs took 3h41m-3h58m in
+    # early December 2026 and one hit the limit, so it now matches the 300min-plus
+    # budget of the `haskell` job, below GitHub's 360min cap for hosted runners.
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.10.2'
+          enable-stack: true
+          stack-version: latest
+      - uses: astral-sh/setup-uv@v5
+      # #703: the Java-host cold-seeder (heads/java/bin/seed-dist-haskell.sh)
+      # runs target-driver (heads/java/target-driver/), a Gradle/JVM build — needs a
+      # JDK. See the target-driver build.gradle for its sourceCompatibility (11).
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11.0.19'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.stack
+          key: stack-cold-clone-${{ hashFiles('heads/haskell/stack.yaml', 'heads/haskell/package.yaml') }}
+          restore-keys: stack-cold-clone-
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('heads/java/target-driver/build.gradle', 'hydra.json') }}
+          restore-keys: gradle-
+      - uses: ./.github/actions/gradle-central-mirror
+      - name: Confirm dist/haskell is absent on a fresh checkout
+        run: |
+          if [ -d dist/haskell ]; then
+            echo "::error::dist/haskell/ exists on a fresh checkout — expected it to be gitignored post-#376."
+            exit 1
+          fi
+          echo "confirmed: no committed dist/haskell/"
+      # This is the #703 linchpin: seed every dist/haskell/<pkg>/ tree from
+      # the committed dist/json/ using only the published Java host, with
+      # dist/haskell/ absent going in. Same driver bin/sync.sh's own
+      # cold-start detection calls; invoked directly here so this job's
+      # failure signal is specific to the seed step, not buried inside a
+      # full bin/sync.sh run. See docs/build-system.md for the mechanism this
+      # replaces (the Haskell cold-seeder, deleted).
+      - name: Cold-seed dist/haskell from committed dist/json (Java host)
+        run: heads/java/bin/seed-dist-haskell.sh
+      # #703: bootstrap patch (Step 8) — see heads/java/bin/patch-void-import.sh's
+      # own header. Idempotent; a no-op once a local host regenerates this file.
+      - name: Apply Void-import bootstrap patch
+        run: heads/java/bin/patch-void-import.sh
+      # #857: bootstrap patch for the Parameter/Result shape change; see the script's own header.
+      # Idempotent; a no-op once the published host carries the new shape. TODO(#857): drop after 0.18.2.
+      - name: Apply Parameter-shape bootstrap patch
+        run: heads/java/bin/patch-parameter-shape.sh
+      - name: Verify every package tree was seeded
+        run: |
+          # Listed first, so that a failing or empty listing fails the step instead of looping zero times.
+          PKGS="$(python3 bin/lib/hydra-packages.py list)"
+          if [ -z "$PKGS" ]; then
+            echo "::error::bin/lib/hydra-packages.py list returned no packages"
+            exit 1
+          fi
+          FAIL=0
+          for pkg in $PKGS; do
+            if [ ! -d "dist/haskell/$pkg/src/main/haskell" ]; then
+              echo "::error::missing seeded tree: dist/haskell/$pkg/src/main/haskell"
+              FAIL=1
+            fi
+            if [ ! -f "dist/haskell/$pkg/package.yaml" ]; then
+              echo "::error::missing seeded manifest: dist/haskell/$pkg/package.yaml"
+              FAIL=1
+            fi
+          done
+          test "$FAIL" = 0
+      # With dist/haskell/hydra-kernel now seeded, bin/sync.sh's cold-start
+      # sentinel check is satisfied and the rest of the pipeline runs exactly
+      # as it would on a warm tree — proving the seeded output is not just
+      # present but actually consumable by the full head build + test suite.
+      # Un-pinned (#459): with the circular-seed guard + H1 prune parity landed, the
+      # Java generator runs the cheap published-bytecode path here too (see the
+      # "Regenerate JSON and all target dists" step above).
+      - name: Full sync + stack test from the seeded tree
+        run: bin/sync.sh --hosts haskell --targets haskell
+      # Regression check: a full sync must never leave dist/haskell/ tracked
+      # or trackable again. Checked AFTER the full sync above (not just after
+      # the cold-seed step) because the failure mode this guards against is
+      # something in the sync path disturbing .gitignore's working-tree
+      # content after seeding, which a check immediately post-seed would miss.
+      - name: Confirm dist/haskell/ is still gitignored after a full sync
+        run: |
+          if ! git check-ignore -q dist/haskell/hydra-kernel/src/main/haskell/Hydra/Adapt.hs; then
+            echo "::error::dist/haskell/ is no longer gitignored after a full sync — #376 regression."
+            exit 1
+          fi
+          echo "confirmed: dist/haskell/ still gitignored post-sync"
+      - name: Verify Haskell distribution self-containment
+        run: heads/haskell/bin/verify-distribution.sh

@@ -211,8 +211,10 @@ A rename of `hydra.core.*`'s own package or class shape (e.g. #729) is the one b
 The cold-seed driver classes in `heads/java/src/main/java/hydra/` import the renamed types, so they cannot compile against the
 previous published host, and the `hostOverrides[java]=local` fallback needs `dist/java`, which is the seed step's own output.
 Pinning the driver sources to the previous release tag does not help either: that release's coder still emits the old module names.
-For such a batch, treat the cold-seed CI jobs ("Haskell tests (JSON build + consistency check)" and "Cold-clone Haskell sync")
-as **expected red from the landing until the new host is published**, then bump `hostVersion` and drop `hostOverrides` in one commit.
+For such a batch, treat the cold-seed CI jobs as **expected red from the landing until the new host is published**:
+"Haskell tests (JSON build + consistency check)" in `ci.yml`, and "Cold-clone Haskell sync" in `nightly.yml`, which runs nightly
+and on every release tag.
+Then bump `hostVersion` and drop `hostOverrides` in one commit.
 In #729 this cleared on the next run after the 0.18.0 bump.
 The failing run is slow to report: the doomed compile can thrash for 2.5-3 hours and end in a Gradle out-of-memory error
 rather than surfacing the compile error, so `heads/java/bin/transform-json-to-target.sh` now fails fast: on a cold seed with no `dist/java/hydra-kernel` it exits at once with a message
