@@ -70,7 +70,6 @@ hydra.core.parse.core.sepEndBy1
 hydra.core.parse.core.termSignatureArrowChain
 hydra.core.parse.packaging.expandAliasesInTypeSelfAwareGo
 hydra.core.parse.packaging.resolveNameRefsInTermWith
-hydra.core.parse.packaging.resolveNameRefsInTypeWith
 hydra.core.parse.regex.alternation
 hydra.core.parsers.manyLoop
 hydra.core.positions.peelSpans
