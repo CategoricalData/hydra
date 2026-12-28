@@ -614,9 +614,14 @@ term expandAliasesInDefinition = λmodName, ownNames, aliases, def.
             (PrimitiveDefinition/defaultImplementation
               pd)}}}
 
-## Expand every aliased name reference inside a term, per the given alias table
+## Expand every aliased name reference inside a term, including those in the types a lambda domain, a let-binding type scheme or a type application carries, per the given alias table
 term expandAliasesInTerm = λaliases, t0.
   let expand := expandAliasedName aliases in
+  let expandType := expandAliasesInType aliases in
+  let expandScheme := λts. TypeScheme{
+        variables = TypeScheme/variables ts,
+        body = expandType (TypeScheme/body ts),
+        constraints = TypeScheme/constraints ts} in
   let rewrite := λrecurse, `term`. case Term `term` {
         variable n = Term{variable = expand n},
         project p = Term{
@@ -645,6 +650,27 @@ term expandAliasesInTerm = λaliases, t0.
               inject = Injection{
                 typeName = expand (Injection/typeName inj),
                 field = Injection/field inj}},
+        lambda l = recurse
+            Term{
+              lambda = Lambda{
+                parameter = Lambda/parameter l,
+                domain = optionals.map expandType (Lambda/domain l),
+                body = Lambda/body l}},
+        let lt = recurse
+            Term{
+              let = Let{
+                bindings = lists.map
+                  (λb. Binding{
+                      name = Binding/name b,
+                      term = Binding/term b,
+                      typeScheme = optionals.map expandScheme (Binding/typeScheme b)})
+                  (Let/bindings lt),
+                body = Let/body lt}},
+        typeApplication ta = recurse
+            Term{
+              typeApplication = TypeApplicationTerm{
+                body = TypeApplicationTerm/body ta,
+                type = expandType (TypeApplicationTerm/type ta)}},
         _ = recurse `term`} in
   rewriteTerm rewrite t0
 
@@ -1789,6 +1815,10 @@ term resolveNameRefWith = λmodName, ownNames, universe, n.
 
 ## Resolve every remaining bare name reference inside a definition's body/signature against the printer's universe
 term resolveNameRefsInDefinitionWith = λmodName, ownNames, universe, def.
+  let signatureTypeNames := λsig. sets.fromList
+      (lists.map
+        (λtp. Name/ (TypeParameter/name tp))
+        (TermSignature/typeParameters sig)) in
   let resolveScheme := λts.
       let vars := TypeScheme/variables ts in
       let boundNames := sets.fromList
@@ -1830,7 +1860,10 @@ term resolveNameRefsInDefinitionWith = λmodName, ownNames, universe, def.
               modName
               ownNames
               universe
-              sets.empty
+              (optionals.match
+                (TermDefinition/signature td)
+                sets.empty
+                signatureTypeNames)
               (TermDefinition/body td))),
     primitive pd = eithers.bind
         (resolveNameRefsInTermSignatureWith
@@ -1852,7 +1885,7 @@ term resolveNameRefsInDefinitionWith = λmodName, ownNames, universe, def.
                 modName
                 ownNames
                 universe
-                sets.empty)
+                (signatureTypeNames (PrimitiveDefinition/signature pd)))
               (PrimitiveDefinition/defaultImplementation
                 pd)))}
 
@@ -1891,7 +1924,7 @@ term resolveNameRefsInTermSignatureWith = λmodName, ownNames, universe, sig.
               annotations = Result/annotations r}})
         (resolveT (Result/type r)))
 
-## Recursively resolve bare name references inside a term against the printer's universe, tracking bound term variables
+## Recursively resolve bare name references inside a term, including those in the types its lambda domains, let-binding type schemes and type applications carry, against the printer's universe, tracking bound term and type variables
 term resolveNameRefsInTermWith = λmodName, ownNames, universe, bound, `term`.
   let recurse := resolveNameRefsInTermWith
       modName
@@ -1901,6 +1934,11 @@ term resolveNameRefsInTermWith = λmodName, ownNames, universe, bound, `term`.
       modName
       ownNames
       universe in
+  let resolveT := resolveNameRefsInTypeWith
+      modName
+      ownNames
+      universe
+      bound in
   let forField := λboundHere, field. eithers.map
         (λt. Field{
             name = Field/name field,
@@ -1967,34 +2005,52 @@ term resolveNameRefsInTermWith = λmodName, ownNames, universe, bound, `term`.
             either = re}),
     lambda l = let param := Lambda/parameter l in
       let `bound'` := sets.insert (Name/ param) bound in
-      eithers.map
-        (λb. Term{
-            lambda = Lambda{
-              parameter = param,
-              domain = Lambda/domain l,
-              body = b}})
-        (resolveNameRefsInTermWith
-          modName
-          ownNames
-          universe
-          `bound'`
-          (Lambda/body l)),
-    let lt = let bindingNames := sets.fromList
-          (lists.map
-            (λb. Name/ (Binding/name b))
-            (Let/bindings lt)) in
-      let `bound'` := sets.union bound bindingNames in
-      let mapBinding := λb. eithers.map
-            (λt. Binding{
-                name = Binding/name b,
-                term = t,
-                typeScheme = Binding/typeScheme b})
+      eithers.bind
+        (eithers.mapOptional resolveT (Lambda/domain l))
+        (λrdomain. eithers.map
+            (λb. Term{
+                lambda = Lambda{
+                  parameter = param,
+                  domain = rdomain,
+                  body = b}})
             (resolveNameRefsInTermWith
               modName
               ownNames
               universe
               `bound'`
-              (Binding/term b)) in
+              (Lambda/body l))),
+    let lt = let bindingNames := sets.fromList
+          (lists.map
+            (λb. Name/ (Binding/name b))
+            (Let/bindings lt)) in
+      let `bound'` := sets.union bound bindingNames in
+      let resolveScheme := λts. eithers.map
+            (λbody. TypeScheme{
+                variables = TypeScheme/variables ts,
+                body = body,
+                constraints = TypeScheme/constraints ts})
+            (resolveNameRefsInTypeWith
+              modName
+              ownNames
+              universe
+              (sets.union
+                `bound'`
+                (sets.fromList
+                  (lists.map (λv. Name/ v) (TypeScheme/variables ts))))
+              (TypeScheme/body ts)) in
+      let mapBinding := λb. eithers.bind
+            (eithers.mapOptional resolveScheme (Binding/typeScheme b))
+            (λrscheme. eithers.map
+                (λt. Binding{
+                    name = Binding/name b,
+                    term = t,
+                    typeScheme = rscheme})
+                (resolveNameRefsInTermWith
+                  modName
+                  ownNames
+                  universe
+                  `bound'`
+                  (Binding/term b))) in
       eithers.bind
         (eithers.mapList
           mapBinding
@@ -2053,20 +2109,24 @@ term resolveNameRefsInTermWith = λmodName, ownNames, universe, bound, `term`.
         (eithers.mapList
           (recurse bound)
           (sets.toList s)),
-    typeApplication tt = eithers.map
-        (λb. Term{
-            typeApplication = TypeApplicationTerm{
-              body = b,
-              type = TypeApplicationTerm/type tt}})
-        (recurse
-          bound
-          (TypeApplicationTerm/body tt)),
+    typeApplication tt = eithers.bind
+        (resolveT (TypeApplicationTerm/type tt))
+        (λrtype. eithers.map
+            (λb. Term{
+                typeApplication = TypeApplicationTerm{
+                  body = b,
+                  type = rtype}})
+            (recurse
+              bound
+              (TypeApplicationTerm/body tt))),
     typeLambda ta = eithers.map
         (λb. Term{
             typeLambda = TypeLambda{
               parameter = TypeLambda/parameter ta,
               body = b}})
-        (recurse bound (TypeLambda/body ta)),
+        (recurse
+          (sets.insert (Name/ (TypeLambda/parameter ta)) bound)
+          (TypeLambda/body ta)),
     inject inj = eithers.bind
         (resolveN (Injection/typeName inj))
         (λtn. eithers.map

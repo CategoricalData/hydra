@@ -747,9 +747,14 @@ expandAliasedName = define "expandAliasedName" $
 -- unchanged via 'Rewriting.rewriteTerm's walker.
 expandAliasesInTerm :: TypedTermDefinition (M.Map String ModuleName -> Term -> Term)
 expandAliasesInTerm = define "expandAliasesInTerm" $
-  doc "Expand every aliased name reference inside a term, per the given alias table" $
+  doc "Expand every aliased name reference inside a term, including those in the types a lambda domain, a let-binding type scheme or a type application carries, per the given alias table" $
   "aliases" ~> "t0" ~>
   "expand" <~ (expandAliasedName @@ (var "aliases" :: TypedTerm (M.Map String ModuleName))) $
+  "expandType" <~ (expandAliasesInType @@ (var "aliases" :: TypedTerm (M.Map String ModuleName))) $
+  "expandScheme" <~ ("ts" ~> Core.typeScheme
+    (Core.typeSchemeVariables $ var "ts")
+    (var "expandType" @@ (Core.typeSchemeBody $ var "ts"))
+    (Core.typeSchemeConstraints $ var "ts")) $
   "rewrite" <~ ("recurse" ~> "term" ~>
     match _Term (var "term")
       (Just $ var "recurse" @@ var "term") [
@@ -765,7 +770,18 @@ expandAliasesInTerm = define "expandAliasesInTerm" $
         (Core.termCases (Core.caseStatement (var "expand" @@ (Core.caseStatementTypeName $ var "cs"))
           (Core.caseStatementDefault $ var "cs") (Core.caseStatementCases $ var "cs"))),
       _Term_inject>>: "inj" ~> var "recurse" @@
-        (Core.termInject (Core.injection (var "expand" @@ (Core.injectionTypeName $ var "inj")) (Core.injectionField $ var "inj")))]) $
+        (Core.termInject (Core.injection (var "expand" @@ (Core.injectionTypeName $ var "inj")) (Core.injectionField $ var "inj"))),
+      _Term_lambda>>: "l" ~> var "recurse" @@
+        (Core.termLambda (Core.lambda (Core.lambdaParameter $ var "l")
+          (Optionals.map (var "expandType") (Core.lambdaDomain $ var "l")) (Core.lambdaBody $ var "l"))),
+      _Term_let>>: "lt" ~> var "recurse" @@
+        (Core.termLet (Core.let_
+          (Lists.map ("b" ~> Core.binding (Core.bindingName $ var "b") (Core.bindingTerm $ var "b")
+            (Optionals.map (var "expandScheme") (Core.bindingTypeScheme $ var "b"))) (Core.letBindings $ var "lt"))
+          (Core.letBody $ var "lt"))),
+      _Term_typeApplication>>: "ta" ~> var "recurse" @@
+        (Core.termTypeApplication (Core.typeApplicationTerm (Core.typeApplicationTermBody $ var "ta")
+          (var "expandType" @@ (Core.typeApplicationTermType $ var "ta"))))]) $
   Rewriting.rewriteTerm @@ var "rewrite" @@ var "t0"
 
 -- | Expand every aliased name reference inside a type, per the given alias table (see
@@ -1006,10 +1022,11 @@ resolveNameRefsInTypeWith = define "resolveNameRefsInTypeWith" $
 -- 'record', 'unwrap', 'wrap', 'cases', 'inject'.
 resolveNameRefsInTermWith :: TypedTermDefinition (ModuleName -> S.Set String -> M.Map ModuleName (S.Set Name) -> S.Set String -> Term -> Either String Term)
 resolveNameRefsInTermWith = define "resolveNameRefsInTermWith" $
-  doc "Recursively resolve bare name references inside a term against the printer's universe, tracking bound term variables" $
+  doc "Recursively resolve bare name references inside a term, including those in the types its lambda domains, let-binding type schemes and type applications carry, against the printer's universe, tracking bound term and type variables" $
   "modName" ~> "ownNames" ~> "universe" ~> "bound" ~> "term" ~>
   "recurse" <~ (resolveNameRefsInTermWith @@ var "modName" @@ var "ownNames" @@ var "universe") $
   "resolveN" <~ (resolveNameRefWith @@ var "modName" @@ var "ownNames" @@ var "universe") $
+  "resolveT" <~ (resolveNameRefsInTypeWith @@ var "modName" @@ var "ownNames" @@ var "universe" @@ (var "bound" :: TypedTerm (S.Set String))) $
   "forField" <~ ("boundHere" ~> "field" ~>
     Eithers.map ("t" ~> Core.fieldWithTerm (var "field") (var "t")) (var "recurse" @@ var "boundHere" @@ (Core.fieldTerm $ var "field"))) $
   "forCaseAlternative" <~ ("boundHere" ~> "alt" ~>
@@ -1047,15 +1064,24 @@ resolveNameRefsInTermWith = define "resolveNameRefsInTermWith" $
     _Term_lambda>>: "l" ~>
       "param" <~ Core.lambdaParameter (var "l") $
       "bound'" <~ Sets.insert (Core.unName $ var "param") (var "bound" :: TypedTerm (S.Set String)) $
+      "rdomain" <<~ Eithers.mapOptional (var "resolveT") (Core.lambdaDomain $ var "l") $
       Eithers.map
-        ("b" ~> Core.termLambda $ Core.lambda (var "param") (Core.lambdaDomain $ var "l") (var "b"))
+        ("b" ~> Core.termLambda $ Core.lambda (var "param") (var "rdomain") (var "b"))
         (resolveNameRefsInTermWith @@ var "modName" @@ var "ownNames" @@ var "universe" @@ var "bound'" @@ (Core.lambdaBody $ var "l")),
     _Term_let>>: "lt" ~>
       "bindingNames" <~ Sets.fromList (Lists.map ("b" ~> Core.unName (Core.bindingName $ var "b")) (Core.letBindings $ var "lt")) $
       "bound'" <~ Sets.union (var "bound" :: TypedTerm (S.Set String)) (var "bindingNames" :: TypedTerm (S.Set String)) $
-      "mapBinding" <~ ("b" ~> Eithers.map
-        ("t" ~> Core.binding (Core.bindingName $ var "b") (var "t") (Core.bindingTypeScheme $ var "b"))
-        (resolveNameRefsInTermWith @@ var "modName" @@ var "ownNames" @@ var "universe" @@ var "bound'" @@ (Core.bindingTerm $ var "b"))) $
+      "resolveScheme" <~ ("ts" ~> Eithers.map
+        ("body" ~> Core.typeScheme (Core.typeSchemeVariables $ var "ts") (var "body") (Core.typeSchemeConstraints $ var "ts"))
+        (resolveNameRefsInTypeWith @@ var "modName" @@ var "ownNames" @@ var "universe"
+          @@ (Sets.union (var "bound'" :: TypedTerm (S.Set String))
+            (Sets.fromList (Lists.map ("v" ~> Core.unName (var "v")) (Core.typeSchemeVariables $ var "ts"))))
+          @@ (Core.typeSchemeBody $ var "ts"))) $
+      "mapBinding" <~ ("b" ~>
+        "rscheme" <<~ Eithers.mapOptional (var "resolveScheme") (Core.bindingTypeScheme $ var "b") $
+        Eithers.map
+          ("t" ~> Core.binding (Core.bindingName $ var "b") (var "t") (var "rscheme"))
+          (resolveNameRefsInTermWith @@ var "modName" @@ var "ownNames" @@ var "universe" @@ var "bound'" @@ (Core.bindingTerm $ var "b"))) $
       "rbindings" <<~ Eithers.mapList (var "mapBinding") (Core.letBindings $ var "lt") $
       Eithers.map
         ("renv" ~> Core.termLet $ Core.let_ (var "rbindings") (var "renv"))
@@ -1082,12 +1108,14 @@ resolveNameRefsInTermWith = define "resolveNameRefsInTermWith" $
         ("rfields" ~> Core.termRecord $ Core.record (var "tn") (var "rfields"))
         (Eithers.mapList (var "forField" @@ var "bound") (Core.recordFields $ var "r")),
     _Term_set>>: "s" ~> Eithers.map ("rlist" ~> Core.termSet (Sets.fromList $ var "rlist")) (Eithers.mapList (var "recurse" @@ var "bound") (Sets.toList (var "s" :: TypedTerm (S.Set Term)))),
-    _Term_typeApplication>>: "tt" ~> Eithers.map
-      ("b" ~> Core.termTypeApplication $ Core.typeApplicationTerm (var "b") (Core.typeApplicationTermType $ var "tt"))
-      (var "recurse" @@ var "bound" @@ (Core.typeApplicationTermBody $ var "tt")),
+    _Term_typeApplication>>: "tt" ~>
+      "rtype" <<~ var "resolveT" @@ (Core.typeApplicationTermType $ var "tt") $
+      Eithers.map
+        ("b" ~> Core.termTypeApplication $ Core.typeApplicationTerm (var "b") (var "rtype"))
+        (var "recurse" @@ var "bound" @@ (Core.typeApplicationTermBody $ var "tt")),
     _Term_typeLambda>>: "ta" ~> Eithers.map
       ("b" ~> Core.termTypeLambda $ Core.typeLambda (Core.typeLambdaParameter $ var "ta") (var "b"))
-      (var "recurse" @@ var "bound" @@ (Core.typeLambdaBody $ var "ta")),
+      (var "recurse" @@ (Sets.insert (Core.unName $ Core.typeLambdaParameter $ var "ta") (var "bound" :: TypedTerm (S.Set String))) @@ (Core.typeLambdaBody $ var "ta")),
     _Term_inject>>: "inj" ~>
       "tn" <<~ var "resolveN" @@ (Core.injectionTypeName $ var "inj") $
       Eithers.map
@@ -1199,6 +1227,7 @@ resolveNameRefsInDefinitionWith :: TypedTermDefinition (ModuleName -> S.Set Stri
 resolveNameRefsInDefinitionWith = define "resolveNameRefsInDefinitionWith" $
   doc "Resolve every remaining bare name reference inside a definition's body/signature against the printer's universe" $
   "modName" ~> "ownNames" ~> "universe" ~> "def" ~>
+  "signatureTypeNames" <~ ("sig" ~> Sets.fromList (Lists.map ("tp" ~> Core.unName (Typing.typeParameterName $ var "tp")) (Typing.termSignatureTypeParameters $ var "sig"))) $
   "resolveScheme" <~ ("ts" ~>
     "vars" <~ Core.typeSchemeVariables (var "ts") $
     "boundNames" <~ Sets.fromList (Lists.map ("v" ~> Core.unName (var "v")) (var "vars" :: TypedTerm [Name])) $
@@ -1213,12 +1242,12 @@ resolveNameRefsInDefinitionWith = define "resolveNameRefsInDefinitionWith" $
       "rsig" <<~ Eithers.mapOptional (resolveNameRefsInTermSignatureWith @@ var "modName" @@ var "ownNames" @@ var "universe") (Packaging.termDefinitionSignature $ var "td") $
       Eithers.map
         ("rbody" ~> Packaging.definitionTerm (Packaging.termDefinition (Packaging.termDefinitionName $ var "td") (Packaging.termDefinitionMetadata $ var "td") (var "rsig") (var "rbody")))
-        (resolveNameRefsInTermWith @@ var "modName" @@ var "ownNames" @@ var "universe" @@ (Sets.empty :: TypedTerm (S.Set String)) @@ (Packaging.termDefinitionBody $ var "td")),
+        (resolveNameRefsInTermWith @@ var "modName" @@ var "ownNames" @@ var "universe" @@ (Optionals.match (Packaging.termDefinitionSignature $ var "td") (Sets.empty :: TypedTerm (S.Set String)) (var "signatureTypeNames")) @@ (Packaging.termDefinitionBody $ var "td")),
     _Definition_primitive>>: "pd" ~>
       "rsig" <<~ resolveNameRefsInTermSignatureWith @@ var "modName" @@ var "ownNames" @@ var "universe" @@ (Packaging.primitiveDefinitionSignature $ var "pd") $
       Eithers.map
         ("rimpl" ~> Packaging.definitionPrimitive (Packaging.primitiveDefinition (Packaging.primitiveDefinitionName $ var "pd") (Packaging.primitiveDefinitionMetadata $ var "pd") (var "rsig") (Packaging.primitiveDefinitionIsPure $ var "pd") (Packaging.primitiveDefinitionIsTotal $ var "pd") (var "rimpl")))
-        (Eithers.mapOptional (resolveNameRefsInTermWith @@ var "modName" @@ var "ownNames" @@ var "universe" @@ (Sets.empty :: TypedTerm (S.Set String))) (Packaging.primitiveDefinitionDefaultImplementation $ var "pd"))]
+        (Eithers.mapOptional (resolveNameRefsInTermWith @@ var "modName" @@ var "ownNames" @@ var "universe" @@ (var "signatureTypeNames" @@ (Packaging.primitiveDefinitionSignature $ var "pd"))) (Packaging.primitiveDefinitionDefaultImplementation $ var "pd"))]
 
 -- | Parse a complete module from a string, given the declared-name sets of modules available to
 -- look up ('Print.Packaging.moduleAliasesWith's exact counterpart, #5/#711). Reuses 'parseModule's
