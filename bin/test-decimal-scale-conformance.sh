@@ -5,7 +5,7 @@
 # really tested end-to-end, or just asserted by static reading" -- deserves a real
 # answer instead of re-litigating it by argument each time).
 #
-# Ground truth: dist/json/hydra-kernel/src/test/json/hydra/test/lib/ordering.json's
+# Ground truth: dist/json/hydra-kernel/src/test/json/hydra/core/test/lib/ordering.json's
 # "same value, scale tiebreak" case must carry two textually DISTINCT decimal JSON
 # number tokens (e.g. 1.1 vs 1.10) -- if #719's printDecimal scale-preservation ever
 # regresses, this collapses to identical tokens and the test below catches it before
@@ -37,11 +37,18 @@ fail=0
 report_fail() { echo "FAIL: $*" >&2; fail=1; }
 note() { echo "  $*"; }
 
-ORDERING_JSON="$HYDRA_ROOT_DIR/dist/json/hydra-kernel/src/test/json/hydra/test/lib/ordering.json"
+KERNEL_TEST_JSON="$HYDRA_ROOT_DIR/dist/json/hydra-kernel/src/test/json"
+ORDERING_JSON="$KERNEL_TEST_JSON/hydra/core/test/lib/ordering.json"
 
-if [ ! -f "$ORDERING_JSON" ]; then
-    echo "SKIP: $ORDERING_JSON missing (run a sync first)"
+if [ ! -d "$KERNEL_TEST_JSON" ]; then
+    echo "SKIP: $KERNEL_TEST_JSON missing (run a sync first)"
     exit 0
+fi
+# The kernel's test JSON is present, so a missing module means this harness has gone stale, as it did when #729's
+# module-grammar rename moved hydra.test.lib.ordering to hydra.core.test.lib.ordering and it skipped unnoticed.
+if [ ! -f "$ORDERING_JSON" ]; then
+    echo "FAIL: $ORDERING_JSON missing although $KERNEL_TEST_JSON exists; update this harness's path" >&2
+    exit 1
 fi
 
 echo "=== Step 1: dist/json ground truth (static) ==="
@@ -74,11 +81,12 @@ trap 'rm -rf "$TMP"' EXIT
 # JDK 17 (javac DeferredAttr pathology, unrelated to this script or #735 -- see
 # task_735_scale_distinct_translingual-plan.md). Bound it so a bad environment produces
 # a clean SKIP instead of an indefinite hang.
-TRANSFORM_TIMEOUT="${HYDRA_DECIMAL_SCALE_CONFORMANCE_TIMEOUT:-120}"
+TRANSFORM_TIMEOUT="${HYDRA_DECIMAL_SCALE_CONFORMANCE_TIMEOUT:-600}"
 LOG="$TMP/transform.log"
-if ! timeout "$TRANSFORM_TIMEOUT" "$JAVA_TRANSFORM" java hydra-kernel test --output "$TMP/out" \
-        --dist-json-root "$HYDRA_ROOT_DIR/dist/json" >"$LOG" 2>&1; then
-    RC=$?
+RC=0
+timeout "$TRANSFORM_TIMEOUT" "$JAVA_TRANSFORM" java hydra-kernel test --output "$TMP/out" \
+    --dist-json-root "$HYDRA_ROOT_DIR/dist/json" >"$LOG" 2>&1 || RC=$?
+if [ "$RC" -ne 0 ]; then
     if [ "$RC" -eq 124 ]; then
         echo "SKIP: Java transform exceeded ${TRANSFORM_TIMEOUT}s (likely the known javac-hang environment hazard, not a #735 regression signal -- see $LOG)"
     else
