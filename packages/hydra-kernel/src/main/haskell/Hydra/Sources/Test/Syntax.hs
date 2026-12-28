@@ -321,7 +321,7 @@ primitiveSignatureSyntaxTest = universalCase
     "## @return true if the character is alphabetic",
     "primitive isAlpha (char: int32) : boolean"]))
   (Phantoms.string (L.intercalate "\n" [
-    "# hydra-syntax: 2",
+    "# hydra-syntax: 3",
     "module test.alpha",
     "",
     "import hydra.core.model as model",
@@ -365,7 +365,7 @@ primitiveMultiParamSignatureTest = universalCase
   "a primitive's multi-parameter named signature round-trips with no doc comment (#837 card 87)"
   (textRoundtripText "module test.multi\n\nprimitive add (x: int32, y: int32) : int32")
   (Phantoms.string (L.intercalate "\n" [
-    "# hydra-syntax: 2",
+    "# hydra-syntax: 3",
     "module test.multi",
     "",
     "import hydra.core.model as model",
@@ -381,7 +381,7 @@ primitiveNoParamSignatureTest = universalCase
   "a primitive's zero-parameter named signature round-trips (#837 card 87)"
   (textRoundtripText "module test.noparam\n\nprimitive currentTime () : int32")
   (Phantoms.string (L.intercalate "\n" [
-    "# hydra-syntax: 2",
+    "# hydra-syntax: 3",
     "module test.noparam",
     "",
     "import hydra.core.model as model",
@@ -600,32 +600,32 @@ commentPreservationGroup = define "commentPreservationGroup" $
   doc "'#' comments are whitespace: discarded by the parser, never part of a definition, term or type (#888)" $
   Testing.testGroup (string "comment discarding") nothing (list ([] :: [TypedTerm TestGroup])) (list [
     commentDiscardTest "a '#' comment before a term definition's body is discarded"
-      "# hydra-syntax: 2\nmodule test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\""
-      "# hydra-syntax: 2\nmodule test.comment.term\n\nterm greeting =\n  \"Hello\"",
+      "# hydra-syntax: 3\nmodule test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\""
+      "# hydra-syntax: 3\nmodule test.comment.term\n\nterm greeting =\n  \"Hello\"",
 
     commentDiscardTest "a '#' comment before a type definition's body is discarded"
-      "# hydra-syntax: 2\nmodule test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32"
-      "# hydra-syntax: 2\nmodule test.comment.type\n\ntype Age =\n  int32",
+      "# hydra-syntax: 3\nmodule test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32"
+      "# hydra-syntax: 3\nmodule test.comment.type\n\ntype Age =\n  int32",
 
     commentDiscardTest "a '#' comment before a let body is discarded"
-      "# hydra-syntax: 2\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x"
-      "# hydra-syntax: 2\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    x",
+      "# hydra-syntax: 3\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x"
+      "# hydra-syntax: 3\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    x",
 
     commentDiscardTest "a '#' comment before a lambda body is discarded"
-      "# hydra-syntax: 2\nmodule test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x"
-      "# hydra-syntax: 2\nmodule test.comment.lambda\n\nterm double = λx.\n  x",
+      "# hydra-syntax: 3\nmodule test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x"
+      "# hydra-syntax: 3\nmodule test.comment.lambda\n\nterm double = λx.\n  x",
 
     commentDiscardTest "a '#' comment before a case alternative's body is discarded"
-      "# hydra-syntax: 2\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}"
-      "# hydra-syntax: 2\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    \"yes\",\n  false = \"no\"}",
+      "# hydra-syntax: 3\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}"
+      "# hydra-syntax: 3\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    \"yes\",\n  false = \"no\"}",
 
     commentDiscardTest "a '#' comment between list elements is discarded"
-      "# hydra-syntax: 2\nmodule test.comment.list\n\nterm xs = [1, # one\n  2]"
-      "# hydra-syntax: 2\nmodule test.comment.list\n\nterm xs = [1, 2]",
+      "# hydra-syntax: 3\nmodule test.comment.list\n\nterm xs = [1, # one\n  2]"
+      "# hydra-syntax: 3\nmodule test.comment.list\n\nterm xs = [1, 2]",
 
     commentDiscardTest "a '##' doc comment is kept while a '#' body comment is discarded"
-      "# hydra-syntax: 2\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\""
-      "# hydra-syntax: 2\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  \"Hello\""])
+      "# hydra-syntax: 3\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\""
+      "# hydra-syntax: 3\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  \"Hello\""])
 
 -- | Build a bare (no pre-existing metadata) TypeDefinition for the given type scheme body, for
 -- exercising 'PrintPackaging.typeDefinition's description-hoisting directly (#711).
@@ -781,7 +781,7 @@ multiLineDocCommentGroup = define "multiLineDocCommentGroup" $
 
     modulePrintTest "multi-line module description hoists to one '##' line per source line"
       (moduleWithDescription "test.multiline" "Utilities for X.\nSee the reference.")
-      "# hydra-syntax: 2\n## Utilities for X.\n## See the reference.\nmodule test.multiline\n\nterm x = y",
+      "# hydra-syntax: 3\n## Utilities for X.\n## See the reference.\nmodule test.multiline\n\nterm x = y",
 
     moduleRoundtripTest "multi-line module description round-trips (whole module)"
       (moduleWithDescription "test.multiline.module" "Utilities for X.\nSee the reference."),
@@ -814,7 +814,7 @@ multiLineDocCommentGroup = define "multiLineDocCommentGroup" $
         "  ## Name, line two",
         "  name: string}"]))
       (Phantoms.string (L.intercalate "\n" [
-        "# hydra-syntax: 2",
+        "# hydra-syntax: 3",
         "module test.fielddoc",
         "",
         "type Pet = record{",
@@ -835,7 +835,7 @@ multiLineDocCommentGroup = define "multiLineDocCommentGroup" $
         "  ## Name",
         "  name: string}"]))
       (Phantoms.string (L.intercalate "\n" [
-        "# hydra-syntax: 2",
+        "# hydra-syntax: 3",
         "module test.typedoc",
         "",
         "## A pet, first paragraph.",
@@ -951,7 +951,7 @@ moduleAliasPrintTest :: TypedTerm TestCaseWithMetadata
 moduleAliasPrintTest = universalCase "no local-name collision: imports are still aliased (round-trip identity)"
   (PrintPackaging.module' @@ aliasExampleModule)
   (Phantoms.string $ L.intercalate "\n" [
-    "# hydra-syntax: 2",
+    "# hydra-syntax: 3",
     "module hydra.example.app",
     "",
     "import hydra.core.error.file as error.file",
@@ -972,7 +972,7 @@ moduleCollisionPrintTest :: TypedTerm TestCaseWithMetadata
 moduleCollisionPrintTest = universalCase "local-name collision: both sides are aliased, never bare"
   (PrintPackaging.module' @@ collisionModule)
   (Phantoms.string $ L.intercalate "\n" [
-    "# hydra-syntax: 2",
+    "# hydra-syntax: 3",
     "module hydra.app",
     "",
     "import hydra.a as a",
@@ -999,7 +999,7 @@ moduleAliasPathTest :: TypedTerm TestCaseWithMetadata
 moduleAliasPathTest = universalCase "three non-colliding dependencies: all three are still aliased"
   (PrintPackaging.module' @@ pathModule)
   (Phantoms.string $ L.intercalate "\n" [
-    "# hydra-syntax: 2",
+    "# hydra-syntax: 3",
     "module hydra.app",
     "",
     "import hydra.aa as aa",
@@ -1211,7 +1211,7 @@ perReferencePrintTest = moduleWithUniversePrintTest
   perReferenceModule
   perReferenceUniverse
   (L.intercalate "\n" [
-    "# hydra-syntax: 2",
+    "# hydra-syntax: 3",
     "module hydra.app",
     "",
     "import hydra.a as a",
@@ -1248,7 +1248,7 @@ noCollisionPrintTest = moduleWithUniversePrintTest
   noCollisionModule
   noCollisionUniverse
   (L.intercalate "\n" [
-    "# hydra-syntax: 2",
+    "# hydra-syntax: 3",
     "module hydra.app",
     "",
     "import hydra.a",
@@ -1290,7 +1290,7 @@ ambiguousOwnerCounterexamplePrintTest = moduleWithUniversePrintTest
   ambiguousOwnerCounterexampleModule
   ambiguousOwnerCounterexampleUniverse
   (L.intercalate "\n" [
-    "# hydra-syntax: 2",
+    "# hydra-syntax: 3",
     "module hydra.example.ambiguous",
     "",
     "import hydra.logic",
@@ -1324,7 +1324,7 @@ ownNameCollisionPrintTest = moduleWithUniversePrintTest
   ownNameCollisionModule
   ownNameCollisionUniverse
   (L.intercalate "\n" [
-    "# hydra-syntax: 2",
+    "# hydra-syntax: 3",
     "module hydra.example.ownclash",
     "",
     "import hydra.lib as lib",
@@ -1363,7 +1363,7 @@ unimportedCollisionPrintTest = moduleWithUniversePrintTest
   unimportedCollisionModule
   unimportedCollisionUniverse
   (L.intercalate "\n" [
-    "# hydra-syntax: 2",
+    "# hydra-syntax: 3",
     "module hydra.example.unimported",
     "",
     "import hydra.logic",
@@ -2592,7 +2592,7 @@ parameterAnnotationGroup = define "parameterAnnotationGroup" $
     universalCase "a primitive's parameter and result annotations round-trip"
       (textRoundtripText "module test.pann\n\nprimitive f (x: int32 @{tag = \"x\"}) : string @{tag = \"y\"}")
       (Phantoms.string (L.intercalate "\n" [
-        "# hydra-syntax: 2",
+        "# hydra-syntax: 3",
         "module test.pann",
         "",
         "import hydra.core.model as model",

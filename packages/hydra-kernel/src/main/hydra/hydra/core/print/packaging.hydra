@@ -309,7 +309,7 @@ term moduleDefinitionWith = λuniverse, mod.
       defStrs
       (lists.cons (strings.join "\n" importStrs) defStrs) in
   strings.concat2
-    "# hydra-syntax: 2\n"
+    "# hydra-syntax: 3\n"
     (strings.join "\n\n" (lists.cons headerStr sections))
 
 ## Print a module as a string, leaving out none-valued fields of known record types (#877)

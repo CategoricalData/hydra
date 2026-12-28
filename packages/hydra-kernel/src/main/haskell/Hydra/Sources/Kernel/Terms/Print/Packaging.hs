@@ -865,7 +865,7 @@ moduleDefinitionWith = define "moduleDefinitionWith" $
     (var "defStrs")
     (Lists.cons (Strings.join (string "\n") (var "importStrs")) (var "defStrs")) $
   -- #857 R11: every printed module opens with the syntax-version marker, an ordinary '#' comment.
-  Strings.concat2 (string "# hydra-syntax: 2\n")
+  Strings.concat2 (string "# hydra-syntax: 3\n")
     (Strings.join (string "\n\n") (Lists.cons (var "headerStr") (var "sections")))
 
 -- | Context-free wrapper over 'moduleDefinitionWith': no module's declared-name set is known, so

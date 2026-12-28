@@ -431,12 +431,12 @@ term commentPreservationGroup =
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\""),
+                    "# hydra-syntax: 3\nmodule test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\""),
             expected = λ_. eithers.either
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.term\n\nterm greeting =\n  \"Hello\"")}},
+                    "# hydra-syntax: 3\nmodule test.comment.term\n\nterm greeting =\n  \"Hello\"")}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -447,12 +447,12 @@ term commentPreservationGroup =
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32"),
+                    "# hydra-syntax: 3\nmodule test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32"),
             expected = λ_. eithers.either
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.type\n\ntype Age =\n  int32")}},
+                    "# hydra-syntax: 3\nmodule test.comment.type\n\ntype Age =\n  int32")}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -463,12 +463,12 @@ term commentPreservationGroup =
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x"),
+                    "# hydra-syntax: 3\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x"),
             expected = λ_. eithers.either
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    x")}},
+                    "# hydra-syntax: 3\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    x")}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -479,12 +479,12 @@ term commentPreservationGroup =
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x"),
+                    "# hydra-syntax: 3\nmodule test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x"),
             expected = λ_. eithers.either
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.lambda\n\nterm double = λx.\n  x")}},
+                    "# hydra-syntax: 3\nmodule test.comment.lambda\n\nterm double = λx.\n  x")}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -495,12 +495,12 @@ term commentPreservationGroup =
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}"),
+                    "# hydra-syntax: 3\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}"),
             expected = λ_. eithers.either
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    \"yes\",\n  false = \"no\"}")}},
+                    "# hydra-syntax: 3\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    \"yes\",\n  false = \"no\"}")}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -511,12 +511,12 @@ term commentPreservationGroup =
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.list\n\nterm xs = [1, # one\n  2]"),
+                    "# hydra-syntax: 3\nmodule test.comment.list\n\nterm xs = [1, # one\n  2]"),
             expected = λ_. eithers.either
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.list\n\nterm xs = [1, 2]")}},
+                    "# hydra-syntax: 3\nmodule test.comment.list\n\nterm xs = [1, 2]")}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -527,12 +527,12 @@ term commentPreservationGroup =
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\""),
+                    "# hydra-syntax: 3\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\""),
             expected = λ_. eithers.either
                   (λe. e)
                   (λm. moduleDefinition m)
                   (parseModule
-                    "# hydra-syntax: 2\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  \"Hello\"")}},
+                    "# hydra-syntax: 3\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  \"Hello\"")}},
         tags = [],
         provisions = []}]}
 
@@ -2058,7 +2058,7 @@ term moduleAliasGroup =
                                 second = Type{
                                   variable = Name{"hydra.core.error.file.FileError"}}}},
                             constraints = maps.empty}}}]},
-            expected = λ_. "# hydra-syntax: 2\nmodule hydra.example.app\n\nimport hydra.core.error.file as error.file\nimport hydra.core.file as file\n\ntype Thing = (file.FilePath, error.file.FileError)"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule hydra.example.app\n\nimport hydra.core.error.file as error.file\nimport hydra.core.file as file\n\ntype Thing = (file.FilePath, error.file.FileError)"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2089,7 +2089,7 @@ term moduleAliasGroup =
                                 second = Type{
                                   variable = Name{"hydra.b.Foo"}}}},
                             constraints = maps.empty}}}]},
-            expected = λ_. "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.a as a\nimport hydra.b as b\n\ntype T1 = a.Foo\n\ntype T2 = (a.Foo, b.Foo)"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.a as a\nimport hydra.b as b\n\ntype T1 = a.Foo\n\ntype T2 = (a.Foo, b.Foo)"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2135,7 +2135,7 @@ term moduleAliasGroup =
                             variables = [],
                             body = Type{variable = Name{"hydra.aa.X"}},
                             constraints = maps.empty}}}]},
-            expected = λ_. "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.aa as aa\nimport hydra.bb as bb\nimport hydra.cc as cc\n\ntype D1 = (aa.X, bb.X)\n\ntype D2 = (bb.Y, cc.Y)\n\ntype D3 = aa.X"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.aa as aa\nimport hydra.bb as bb\nimport hydra.cc as cc\n\ntype D1 = (aa.X, bb.X)\n\ntype D2 = (bb.Y, cc.Y)\n\ntype D3 = aa.X"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2442,7 +2442,7 @@ term moduleAliasGroup =
                                 second = Type{
                                   variable = Name{"hydra.c.Bar"}}}},
                             constraints = maps.empty}}}]},
-            expected = λ_. "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.a\nimport hydra.c\n\ntype T1 = (Foo, Bar)"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.a\nimport hydra.c\n\ntype T1 = (Foo, Bar)"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2576,7 +2576,7 @@ term moduleAliasGroup =
                             variables = [],
                             body = Type{variable = Name{"hydra.a.Solo"}},
                             constraints = maps.empty}}}]},
-            expected = λ_. "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.a as a\nimport hydra.b as b\n\ntype T1 = a.Foo\n\ntype T2 = (a.Foo, b.Foo)\n\ntype T3 = Solo"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.a as a\nimport hydra.b as b\n\ntype T1 = a.Foo\n\ntype T2 = (a.Foo, b.Foo)\n\ntype T3 = Solo"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2863,7 +2863,7 @@ term multiLineDocCommentGroup =
                         provisions = []},
                     dependencies = [],
                     definitions = [Definition{term = TermDefinition{name = Name{"x"}, body = Term{variable = Name{"y"}}}}]},
-            expected = λ_. "# hydra-syntax: 2\n## Utilities for X.\n## See the reference.\nmodule test.multiline\n\nterm x = y"}},
+            expected = λ_. "# hydra-syntax: 3\n## Utilities for X.\n## See the reference.\nmodule test.multiline\n\nterm x = y"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3101,7 +3101,7 @@ term multiLineDocCommentGroup =
                   (λm. moduleDefinition m)
                   (parseModule
                     "module test.fielddoc\n\ntype Pet = record{\n\n  ## Name, line one\n  ## Name, line two\n  name: string}"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.fielddoc\n\ntype Pet = record{\n\n  ## Name, line one\n  ## Name, line two\n  name: string}"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule test.fielddoc\n\ntype Pet = record{\n\n  ## Name, line one\n  ## Name, line two\n  name: string}"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -3113,7 +3113,7 @@ term multiLineDocCommentGroup =
                   (λm. moduleDefinition m)
                   (parseModule
                     "module test.typedoc\n\n## A pet, first paragraph.\n##\n## A pet, second paragraph.\ntype Pet = record{\n\n  ## Name\n  name: string}"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.typedoc\n\n## A pet, first paragraph.\n##\n## A pet, second paragraph.\ntype Pet = record{\n\n  ## Name\n  name: string}"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule test.typedoc\n\n## A pet, first paragraph.\n##\n## A pet, second paragraph.\ntype Pet = record{\n\n  ## Name\n  name: string}"}},
         tags = [],
         provisions = []}]}
 
@@ -6522,7 +6522,7 @@ term parameterAnnotationGroup =
                   (λm. moduleDefinition m)
                   (parseModule
                     "module test.pann\n\nprimitive f (x: int32 @{tag = \"x\"}) : string @{tag = \"y\"}"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.pann\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive f : (x: int32 @{tag = \"x\"}) → string @{tag = \"y\"}"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule test.pann\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive f : (x: int32 @{tag = \"x\"}) → string @{tag = \"y\"}"}},
         tags = [],
         provisions = []}]}
 
@@ -7849,7 +7849,7 @@ term primitiveSignatureSyntaxGroup =
                   (λm. moduleDefinition m)
                   (parseModule
                     "module test.alpha\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha (char: int32) : boolean"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.alpha\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha : (char: int32) → boolean"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule test.alpha\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha : (char: int32) → boolean"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -7861,7 +7861,7 @@ term primitiveSignatureSyntaxGroup =
                   (λm. moduleDefinition m)
                   (parseModule
                     "module test.multi\n\nprimitive add (x: int32, y: int32) : int32"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.multi\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive add : (x: int32) → (y: int32) → int32"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule test.multi\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive add : (x: int32) → (y: int32) → int32"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -7873,7 +7873,7 @@ term primitiveSignatureSyntaxGroup =
                   (λm. moduleDefinition m)
                   (parseModule
                     "module test.noparam\n\nprimitive currentTime () : int32"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.noparam\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive currentTime : int32"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule test.noparam\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive currentTime : int32"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -11472,7 +11472,7 @@ term unqualifiedNamesGroup =
                             variables = [],
                             body = Type{variable = Name{"hydra.logic.ifElse"}},
                             constraints = maps.empty}}}]},
-            expected = λ_. "# hydra-syntax: 2\nmodule hydra.example.ambiguous\n\nimport hydra.logic\n\ntype UsesIfElse = ifElse"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule hydra.example.ambiguous\n\nimport hydra.logic\n\ntype UsesIfElse = ifElse"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -11674,7 +11674,7 @@ term unqualifiedNamesGroup =
                             variables = [],
                             body = Type{variable = Name{"hydra.lib.Widget"}},
                             constraints = maps.empty}}}]},
-            expected = λ_. "# hydra-syntax: 2\nmodule hydra.example.ownclash\n\nimport hydra.lib as lib\n\ntype Widget = string\n\ntype UsesLibWidget = lib.Widget"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule hydra.example.ownclash\n\nimport hydra.lib as lib\n\ntype Widget = string\n\ntype UsesLibWidget = lib.Widget"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -11791,7 +11791,7 @@ term unqualifiedNamesGroup =
                             variables = [],
                             body = Type{variable = Name{"hydra.logic.ifElse"}},
                             constraints = maps.empty}}}]},
-            expected = λ_. "# hydra-syntax: 2\nmodule hydra.example.unimported\n\nimport hydra.logic\n\ntype UsesIfElse = ifElse"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule hydra.example.unimported\n\nimport hydra.logic\n\ntype UsesIfElse = ifElse"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
