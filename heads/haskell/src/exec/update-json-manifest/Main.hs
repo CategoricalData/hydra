@@ -17,7 +17,7 @@ import Hydra.Sources.Ext (
   hydraPythonModules, hydraScalaModules, hydraLispModules,
   hydraPgModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
   hydraBuildModules, hydraBuildTestModules,
-  hydraPgTestModules,
+  hydraPgTestModules, hydraRdfTestModules,
   hydraExtPackageModules,
   profiledPackages, extRoutingInput)
 import Hydra.Sources.Test.All (testModules)
@@ -97,7 +97,7 @@ main = do
   -- #977: an authored TEST module with no placeholder is added by name only (an empty stub): the manifest's
   -- testModules field needs nothing but the names, so its .hydra file is not parsed here.
   authoredTest <- authoredModuleNames AuthoredTest "../../packages"
-  let compiledTestModules = testModules ++ hydraBuildTestModules ++ hydraPgTestModules
+  let compiledTestModules = testModules ++ hydraBuildTestModules ++ hydraPgTestModules ++ hydraRdfTestModules
       presentTest = S.fromList (Kernel.moduleName <$> compiledTestModules)
       stub ns = Packaging.Module {Packaging.moduleName = ns, Packaging.moduleDefinitions = [],
         Packaging.moduleDependencies = [], Packaging.moduleMetadata = Nothing}

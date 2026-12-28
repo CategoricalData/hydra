@@ -1,0 +1,188 @@
+# hydra-syntax: 2
+## Test cases for the mapping from Hydra literals to RDF literals
+module hydra.rdf.test.literals
+
+import hydra.core.lib.strings as strings
+import hydra.core.model as model
+import hydra.core.testing
+import hydra.rdf.syntax as syntax
+import hydra.rdf.utils
+
+## The group of all literal-mapping tests
+term allTests =
+  TestGroup{
+    name = "literals",
+    subgroups = [],
+    cases = [
+          TestCaseWithMetadata{
+            name = "int8 min",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{integer = model.IntegerValue{int8 = -128:int8}},
+              expected = λ_. "-128^^http://www.w3.org/2001/XMLSchema#byte"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int16",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{integer = model.IntegerValue{int16 = 300:int16}},
+              expected = λ_. "300^^http://www.w3.org/2001/XMLSchema#short"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int32",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{integer = model.IntegerValue{int32 = 30:int32}},
+              expected = λ_. "30^^http://www.w3.org/2001/XMLSchema#int"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int64 min",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{integer = model.IntegerValue{int64 = -9223372036854775808:int64}},
+              expected = λ_. "-9223372036854775808^^http://www.w3.org/2001/XMLSchema#long"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "uint8 max",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{integer = model.IntegerValue{uint8 = 255:uint8}},
+              expected = λ_. "255^^http://www.w3.org/2001/XMLSchema#unsignedByte"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "uint16 max",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{integer = model.IntegerValue{uint16 = 65535:uint16}},
+              expected = λ_. "65535^^http://www.w3.org/2001/XMLSchema#unsignedShort"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "uint32 max",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{integer = model.IntegerValue{uint32 = 4294967295:uint32}},
+              expected = λ_. "4294967295^^http://www.w3.org/2001/XMLSchema#unsignedInt"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "uint64 max",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{integer = model.IntegerValue{uint64 = 18446744073709551615:uint64}},
+              expected = λ_. "18446744073709551615^^http://www.w3.org/2001/XMLSchema#unsignedLong"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "bigint",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{integer = model.IntegerValue{bigint = 123456789012345678901234567890:bigint}},
+              expected = λ_. "123456789012345678901234567890^^http://www.w3.org/2001/XMLSchema#integer"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "boolean",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{boolean = true},
+              expected = λ_. "true^^http://www.w3.org/2001/XMLSchema#boolean"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "string (no escaping at this layer)",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{string = "a\"b"},
+              expected = λ_. "a\"b^^http://www.w3.org/2001/XMLSchema#string"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "binary",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{binary = "AP8Q":binary},
+              expected = λ_. "AP8Q^^http://www.w3.org/2001/XMLSchema#base64Binary"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "binary with padding",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{binary = "YQ==":binary},
+              expected = λ_. "YQ==^^http://www.w3.org/2001/XMLSchema#base64Binary"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "float32",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{float = model.FloatValue{float32 = 0.5:float32}},
+              expected = λ_. "0.5^^http://www.w3.org/2001/XMLSchema#float"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "float64 NaN",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{float = model.FloatValue{float64 = NaN:float64}},
+              expected = λ_. "NaN^^http://www.w3.org/2001/XMLSchema#double"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "float64 positive infinity is INF",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{float = model.FloatValue{float64 = Infinity:float64}},
+              expected = λ_. "INF^^http://www.w3.org/2001/XMLSchema#double"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "float64 negative infinity is -INF",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{float = model.FloatValue{float64 = -Infinity:float64}},
+              expected = λ_. "-INF^^http://www.w3.org/2001/XMLSchema#double"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "float32 positive infinity is INF",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{float = model.FloatValue{float32 = Infinity:float32}},
+              expected = λ_. "INF^^http://www.w3.org/2001/XMLSchema#float"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "float32 negative infinity is -INF",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{float = model.FloatValue{float32 = -Infinity:float32}},
+              expected = λ_. "-INF^^http://www.w3.org/2001/XMLSchema#float"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "decimal keeps its scale",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{decimal = 1.50},
+              expected = λ_. "1.50^^http://www.w3.org/2001/XMLSchema#decimal"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "decimal negative",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{decimal = -0.25},
+              expected = λ_. "-0.25^^http://www.w3.org/2001/XMLSchema#decimal"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "decimal integer-valued",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{decimal = 42},
+              expected = λ_. "42^^http://www.w3.org/2001/XMLSchema#decimal"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "decimal below 1e-6 is positional",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{decimal = 0.0000001},
+              expected = λ_. "0.0000001^^http://www.w3.org/2001/XMLSchema#decimal"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "decimal at 1e21 is positional",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. lexicalWithDatatype model.Literal{decimal = 1000000000000000000000},
+              expected = λ_. "1000000000000000000000^^http://www.w3.org/2001/XMLSchema#decimal"}},
+            tags = [],
+            provisions = []}]}
+
+## The lexical form and datatype IRI of an encoded literal, as "lexical^^datatype"
+term lexicalWithDatatype = λl. let r := encodeLiteral l in
+    strings.concat [syntax.Literal/lexicalForm r, "^^", syntax.Iri/ (syntax.Literal/datatypeIri r)]

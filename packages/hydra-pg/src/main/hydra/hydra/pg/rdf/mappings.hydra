@@ -28,7 +28,7 @@ term edgeTypesToPropertyShapes = λencodeVertexLabel, encodeEdgeLabel, vertexLab
                   common = CommonProperties{
                     constraints = sets.singleton
                         CommonConstraint{
-                          class = sets.singleton syntax.RdfsClass{unit}},
+                          class = sets.singleton syntax.RdfsClass{encodeVertexLabel (EdgeType/in et)}},
                     message = emptyLangStrings,
                     severity = Severity{
                       violation},
@@ -162,7 +162,7 @@ term vertexTypeToNodeShape = λencodeType, encodeLabel, encodeKey, vt.
     message = emptyLangStrings,
     severity = Severity{
       violation},
-    targetClass = sets.singleton syntax.RdfsClass{unit},
+    targetClass = sets.singleton syntax.RdfsClass{labelIri},
     targetNode = sets.empty,
     targetObjectsOf = sets.empty,
     targetSubjectsOf = sets.empty}

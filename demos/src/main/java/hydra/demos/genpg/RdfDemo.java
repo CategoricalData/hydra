@@ -107,7 +107,7 @@ public class RdfDemo {
                 Iri edgeIri = new Iri(DEMO_NS + et.label.value);
                 Iri inIri = new Iri(DEMO_NS + et.in.value);
                 Set<CommonConstraint> edgeConstraints = new LinkedHashSet<>(Arrays.asList(
-                    new CommonConstraint.Class_(Collections.singleton(new RdfsClass(null))),
+                    new CommonConstraint.Class_(Collections.singleton(new RdfsClass(inIri))),
                     new CommonConstraint.Node(Collections.singleton(new Reference.Named<>(inIri)))));
                 PropertyShape ps = new PropertyShape(
                     emptyCommon(edgeConstraints, Collections.emptySet()),
@@ -118,7 +118,7 @@ public class RdfDemo {
             }
         }
 
-        CommonProperties common = emptyCommon(constraints, Collections.singleton(new RdfsClass(null)));
+        CommonProperties common = emptyCommon(constraints, Collections.singleton(new RdfsClass(new Iri(DEMO_NS + vlabel.value))));
         return new Definition<>(
             new Iri(DEMO_NS + vlabel.value),
             new Shape.Node(new NodeShape(common)));

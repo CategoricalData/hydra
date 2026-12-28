@@ -1,6 +1,5 @@
 package hydra.rdf.overlay.java;
 
-import hydra.rdf.Serde;
 import hydra.rdf.syntax.Description;
 import hydra.rdf.syntax.Graph;
 import hydra.rdf.syntax.Node;
@@ -58,7 +57,7 @@ public interface SerdeNative {
   static String toNtriples(Collection<Triple> triples) {
     ByteArrayOutputStream bos = new ByteArrayOutputStream();
     List<Statement> model = triples.stream().map(SerdeNative::tripleToStatement).collect(Collectors.toList());
-    Rio.write(model, bos, RDFFormat.TURTLE);
+    Rio.write(model, bos, RDFFormat.NTRIPLES);
 
     return bos.toString();
   }
@@ -74,23 +73,38 @@ public interface SerdeNative {
   }
 
   /**
-   * Convert a Hydra IRI to its RDF4j equivalent. IRI-illegal characters are escaped the same way
-   * as in the N-Triples serialization path, for consistency between the two RDF output paths.
+   * Convert a Hydra IRI to its RDF4j equivalent. RDF4j's N-Triples writer does not write UCHAR escapes: it
+   * percent-encodes the characters that the IRIREF production forbids, which changes the IRI itself. This method
+   * therefore rejects an IRI containing such a character (controls, space, and {@code <>"{}|^`\\}) instead of
+   * writing a different IRI; the generated serializer, {@code hydra.rdf.serde}, writes UCHAR escapes for them.
    *
    * @param r the Hydra IRI
    * @return the RDF4j IRI
+   * @throws IllegalArgumentException if the IRI contains a character that N-Triples forbids in an IRI
    */
   static IRI iri(hydra.rdf.syntax.Iri r) {
-    return valueFactory.createIRI(Serde.escapeIriStr(r.value));
+    for (int i = 0; i < r.value.length(); i++) {
+      char c = r.value.charAt(i);
+      if (c <= 0x20 || "<>\"{}|^`\\".indexOf(c) >= 0) {
+        throw new IllegalArgumentException(
+            "IRI contains a character that N-Triples forbids in an IRI (U+" + String.format("%04X", (int) c) + "): "
+            + r.value);
+      }
+    }
+    return valueFactory.createIRI(r.value);
   }
 
   /**
-   * Convert a Hydra RDF literal to its RDF4j equivalent.
+   * Convert a Hydra RDF literal to its RDF4j equivalent. A language tag, when present, yields an
+   * rdf:langString literal carrying that tag; otherwise the literal is typed by its datatype IRI.
    *
    * @param r the Hydra RDF literal
    * @return the RDF4j Literal
    */
   static Literal literal(hydra.rdf.syntax.Literal r) {
+    if (r.languageTag.isGiven()) {
+      return valueFactory.createLiteral(r.lexicalForm, r.languageTag.fromGiven().value);
+    }
     return valueFactory.createLiteral(r.lexicalForm, iri(r.datatypeIri));
   }
 

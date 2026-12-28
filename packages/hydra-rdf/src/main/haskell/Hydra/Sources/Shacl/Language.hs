@@ -97,8 +97,15 @@ shaclLanguage = define "shaclLanguage" $
     Core.floatTypeFloat32,
     Core.floatTypeFloat64],
   "integerTypes">: Sets.fromList $ list [
+    Core.integerTypeBigint,
+    Core.integerTypeInt8,
+    Core.integerTypeInt16,
     Core.integerTypeInt32,
-    Core.integerTypeInt64],
+    Core.integerTypeInt64,
+    Core.integerTypeUint8,
+    Core.integerTypeUint16,
+    Core.integerTypeUint32,
+    Core.integerTypeUint64],
   "termVariants">: Sets.fromList $ list [
     Variants.termVariantList,
     Variants.termVariantLiteral,

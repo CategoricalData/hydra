@@ -12,6 +12,10 @@ import Hydra.Kernel
 
 import qualified Hydra.Sources.Owl.Syntax as OwlSyntax
 import qualified Hydra.Sources.Rdf.Serde as RdfSerde
+import qualified Hydra.Sources.Rdf.Test.Literals as RdfLiteralsTest
+import qualified Hydra.Sources.Rdf.Test.Serde as RdfSerdeTest
+import qualified Hydra.Sources.Rdf.Test.ShaclRdf as RdfShaclRdfTest
+import qualified Hydra.Sources.Rdf.Test.Suite as RdfTestSuite
 import qualified Hydra.Sources.Rdf.ShaclRdf as RdfShaclRdf
 import qualified Hydra.Sources.Rdf.Syntax as RdfSyntax
 import qualified Hydra.Sources.Rdf.Utils as RdfUtils
@@ -35,4 +39,8 @@ mainModules = [
   XmlSchema.module_]
 
 testModules :: [Module]
-testModules = []
+testModules = [
+  RdfLiteralsTest.module_,
+  RdfSerdeTest.module_,
+  RdfShaclRdfTest.module_,
+  RdfTestSuite.module_]

@@ -31,7 +31,7 @@ import Hydra.Sources.Ext (
   mainModules, dslSourceModules,
   hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
   hydraPythonModules, hydraScalaModules, hydraLispModules,
-  hydraPgModules, hydraPgTestModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
+  hydraPgModules, hydraPgTestModules, hydraLspModules, hydraRdfModules, hydraRdfTestModules, hydraRustModules, hydraWasmModules,
   hydraBuildModules, hydraBuildTestModules,
   hydraExtPackageModules, profiledPackages,
   extRoutingInput)
@@ -206,6 +206,7 @@ packageTestModules :: String -> [Kernel.Module]
 packageTestModules "hydra-kernel" = testModules
 packageTestModules "hydra-build"  = hydraBuildTestModules
 packageTestModules "hydra-pg"     = hydraPgTestModules
+packageTestModules "hydra-rdf"    = hydraRdfTestModules
 packageTestModules _              = []
 
 

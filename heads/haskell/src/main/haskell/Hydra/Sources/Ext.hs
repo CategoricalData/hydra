@@ -140,6 +140,10 @@ hydraLspModules = LspManifest.mainModules
 hydraRdfModules :: [Module]
 hydraRdfModules = RdfManifest.mainModules
 
+-- | hydra-rdf's own test modules (hydra.rdf.test.*, #1048): .hydra-only, registered by empty placeholders.
+hydraRdfTestModules :: [Module]
+hydraRdfTestModules = RdfManifest.testModules
+
 hydraRustModules :: [Module]
 hydraRustModules = RustManifest.mainModules
 
@@ -233,7 +237,7 @@ extRoutingInput =
   -- fail-loud router routes it to hydra-python (#511).
   , ("hydra-python",     map moduleName hydraPythonModules ++ [ModuleName "hydra.python.pyproject"])
   , ("hydra-lsp",        map moduleName hydraLspModules)
-  , ("hydra-rdf",        map moduleName hydraRdfModules)
+  , ("hydra-rdf",        map moduleName (hydraRdfModules ++ hydraRdfTestModules))
   , ("hydra-rust",       map moduleName hydraRustModules)
   , ("hydra-scala",      map moduleName hydraScalaModules)
   , ("hydra-wasm",       map moduleName hydraWasmModules)

@@ -1,0 +1,132 @@
+# hydra-syntax: 2
+## Test cases for the N-Triples serializer
+module hydra.rdf.test.serde
+
+import hydra.core.lib.sets as sets
+import hydra.core.serialization
+import hydra.core.testing
+import hydra.rdf.serde
+import hydra.rdf.syntax
+
+## The group of all serializer tests
+term allTests =
+  TestGroup{
+    name = "serde",
+    subgroups = [
+      TestGroup{
+        name = "literal escaping (N-Triples STRING_LITERAL_QUOTE)",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "escapes exactly quote, backslash, LF and CR; TAB passes through",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. escapeLiteralString "a\"b\\c\nd\re\tf",
+              expected = λ_. "a\\\"b\\\\c\\nd\\re\tf"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "non-ASCII and supplementary-plane text is verbatim",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. escapeLiteralString "café 😀",
+              expected = λ_. "café 😀"}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "IRI escaping (N-Triples IRIREF UCHAR escapes)",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "uchar4 is 4 uppercase hex digits",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. uchar4 60:int32,
+              expected = λ_. "\\u003C"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "space and the characters < > \" { } | ^ ` \\ become UCHAR escapes; others pass",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. escapeIriStr "urn:x:a b<c>|^`{}\"\\~%20é",
+              expected = λ_. "urn:x:a\\u0020b\\u003Cc\\u003E\\u007C\\u005E\\u0060\\u007B\\u007D\\u0022\\u005C~%20é"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "control characters U+0000 and U+001F become UCHAR escapes",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. escapeIriStr "a\u0000b\u001fc",
+              expected = λ_. "a\\u0000b\\u001Fc"}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "literal forms",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "typed literal",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. printExpr (literalToExpr Literal{
+                lexicalForm = "30",
+                datatypeIri = Iri{"http://www.w3.org/2001/XMLSchema#int"}}),
+              expected = λ_. "\"30\"^^<http://www.w3.org/2001/XMLSchema#int>"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "language-tagged literal omits the datatype",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. printExpr (literalToExpr Literal{
+                lexicalForm = "hi",
+                datatypeIri = Iri{"http://www.w3.org/1999/02/22-rdf-syntax-ns#langString"},
+                languageTag = given LanguageTag{"en-GB"}}),
+              expected = λ_. "\"hi\"@en-GB"}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "triples and graphs",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "one triple: subject, predicate, object and ' .'",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. rdfGraphToNtriples Graph{sets.fromList [
+                Triple{
+                  subject = Resource{iri = Iri{"urn:s"}},
+                  predicate = Iri{"urn:p"},
+                  object = Node{literal = Literal{
+                    lexicalForm = "x",
+                    datatypeIri = Iri{"http://www.w3.org/2001/XMLSchema#string"}}}}]},
+              expected = λ_. "<urn:s> <urn:p> \"x\"^^<http://www.w3.org/2001/XMLSchema#string> ."}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "blank nodes in subject and object",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. rdfGraphToNtriples Graph{sets.fromList [
+                Triple{
+                  subject = Resource{bnode = BlankNode{"b0"}},
+                  predicate = Iri{"urn:p"},
+                  object = Node{bnode = BlankNode{"urn_58_x-property-0"}}}]},
+              expected = λ_. "_:b0 <urn:p> _:urn_58_x-property-0 ."}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "empty graph prints nothing",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. rdfGraphToNtriples wrap(Graph){sets.empty},
+              expected = λ_. ""}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "two triples are newline-separated in set order",
+            case = TestCase{universal = UniversalTestCase{
+              actual = λ_. rdfGraphToNtriples Graph{sets.fromList [
+                Triple{
+                  subject = Resource{iri = Iri{"urn:s"}},
+                  predicate = Iri{"urn:b"},
+                  object = Node{iri = Iri{"urn:o"}}},
+                Triple{
+                  subject = Resource{iri = Iri{"urn:s"}},
+                  predicate = Iri{"urn:a"},
+                  object = Node{iri = Iri{"urn:o"}}}]},
+              expected = λ_. "<urn:s> <urn:a> <urn:o> .\n<urn:s> <urn:b> <urn:o> ."}},
+            tags = [],
+            provisions = []}]}],
+    cases = []}

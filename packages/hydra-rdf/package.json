@@ -7,6 +7,7 @@
   "registries": ["haskell", "java", "python", "typescript", "scala"],
   "dependencies": ["hydra-kernel"],
   "textualSources": "all",
+  "hydraAuthored": ["hydra.rdf.test.literals", "hydra.rdf.test.serde", "hydra.rdf.test.shaclRdf", "hydra.rdf.test.testSuite"],
   "modules": {
     "list": {
       "main": [
@@ -21,7 +22,7 @@
         "hydra.rdf.utils",
         "hydra.rdf.xml.schema"
       ],
-      "test": []
+      "test": ["hydra.rdf.test.literals", "hydra.rdf.test.serde", "hydra.rdf.test.shaclRdf", "hydra.rdf.test.testSuite"]
     }
   },
   "generation": {"dsl": {"select": "none", "include": ["hydra.rdf.shacl.model", "hydra.rdf.syntax"]}}

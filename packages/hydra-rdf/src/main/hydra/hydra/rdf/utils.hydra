@@ -3,12 +3,14 @@
 module hydra.rdf.utils
 
 import hydra.core.formatting
+import hydra.core.lib.equality
 import hydra.core.lib.lists as lists
 import hydra.core.lib.literals
 import hydra.core.lib.logic
 import hydra.core.lib.maps as maps
 import hydra.core.lib.math
 import hydra.core.lib.optionals
+import hydra.core.lib.ordering
 import hydra.core.lib.sets as sets
 import hydra.core.lib.strings as strings
 import hydra.core.model as model
@@ -38,14 +40,14 @@ term encodeLiteral = λlit. case model.Literal lit {
       lexicalForm = ifElse b "true" "false",
       datatypeIri = xmlSchemaDatatypeIri "boolean"},
     decimal d = syntax.Literal{
-      lexicalForm = printDecimal d,
+      lexicalForm = xsdDecimalString (printDecimal d),
       datatypeIri = xmlSchemaDatatypeIri "decimal"},
     float f = case model.FloatValue f {
         float32 v = syntax.Literal{
-          lexicalForm = printFloat32 v,
+          lexicalForm = xsdFloatString (printFloat32 v),
           datatypeIri = xmlSchemaDatatypeIri "float"},
         float64 v = syntax.Literal{
-          lexicalForm = printFloat64 v,
+          lexicalForm = xsdFloatString (printFloat64 v),
           datatypeIri = xmlSchemaDatatypeIri "double"}},
     integer i = case model.IntegerValue i {
         bigint v = syntax.Literal{
@@ -119,3 +121,39 @@ term triplesOf = λdescs. lists.concat (lists.map (λd. sets.toList (syntax.Grap
 
 ## Construct an XML Schema datatype IRI
 term xmlSchemaDatatypeIri = λlocal. iri "http://www.w3.org/2001/XMLSchema#" local
+
+## Rewrite a printed decimal as an xsd:decimal lexical form, which allows no exponent: a mantissa with an exponent is written positionally
+term xsdDecimalString = λs.
+  let parts := strings.splitOn "e" (strings.toLower s) in
+  ifElse
+    (lists.isEmpty (lists.drop 1:int32 parts))
+    s
+    (let mantissa := withDefault "" (lists.head parts) in
+     let exponent := withDefault 0:int32 (parseInt32 (withDefault "0" (lists.head (lists.reverse (strings.splitOn "+" (withDefault "0" (lists.head (lists.drop 1:int32 parts)))))))) in
+     let unsigned := withDefault "" (lists.head (lists.reverse (strings.splitOn "-" mantissa))) in
+     let sign := ifElse (equal (lists.length (strings.splitOn "-" mantissa)) 2:int32) "-" "" in
+     let wholePart := withDefault "" (lists.head (strings.splitOn "." unsigned)) in
+     let fracPart0 := withDefault "" (lists.head (lists.drop 1:int32 (strings.splitOn "." unsigned))) in
+     let fracPart := ifElse (equal fracPart0 "0") "" fracPart0 in
+     let digits := strings.concat2 wholePart fracPart in
+     let count := strings.length digits in
+     let position := add (strings.length wholePart) exponent in
+     let zeros := λn. strings.fromList (lists.replicate n 48:int32) in
+     strings.concat2 sign (ifElse
+       (lte position 0:int32)
+       (strings.concat ["0.", zeros (negate position), digits])
+       (ifElse
+         (gte position count)
+         (strings.concat2 digits (zeros (sub position count)))
+         (strings.concat [strings.fromList (lists.take position (strings.toList digits)), ".", strings.fromList (lists.drop position (strings.toList digits))]))))
+
+## Rewrite a printed float as an xsd:float or xsd:double lexical form, which spells the special values INF, -INF and NaN
+term xsdFloatString = λs.
+  let lower := strings.toLower s in
+  ifElse
+    (or (equal lower "infinity") (equal lower "inf"))
+    "INF"
+    (ifElse
+      (or (equal lower "-infinity") (equal lower "-inf"))
+      "-INF"
+      (ifElse (equal lower "nan") "NaN" s))

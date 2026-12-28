@@ -12,7 +12,7 @@ module Main where
 import Hydra.Generation (writeTestModulesJson)
 import Hydra.PackageRouting (defaultDistJsonRoot, buildRoutingMap, namespaceToPackageMaybeIn)
 import Hydra.Sources.All (mainModules)
-import Hydra.Sources.Ext (extRoutingInput, hydraBuildModules, hydraBuildTestModules, hydraPgModules, hydraPgTestModules, hydraRocqModules, hydraRdfModules, hydraLspModules, hydraGoModules, hydraRustModules, hydraWasmModules)
+import Hydra.Sources.Ext (extRoutingInput, hydraBuildModules, hydraBuildTestModules, hydraPgModules, hydraPgTestModules, hydraRocqModules, hydraRdfModules, hydraRdfTestModules, hydraLspModules, hydraGoModules, hydraRustModules, hydraWasmModules)
 import Hydra.Sources.Test.All (testModules)
 import Hydra.TextualSources (AuthoredScope(..), authoredModuleNames, authoredRoutingInput, substituteTextualSourcesWithAuthoredIn)
 import System.Environment (getArgs)
@@ -40,7 +40,7 @@ main = do
   let allMainModulesDsl = mainModules ++ hydraBuildModules ++ hydraPgModules ++ hydraRocqModules
                           ++ hydraRdfModules
                           ++ hydraLspModules ++ hydraGoModules ++ hydraRustModules ++ hydraWasmModules
-      allTestModulesDsl = testModules ++ hydraBuildTestModules ++ hydraPgTestModules
+      allTestModulesDsl = testModules ++ hydraBuildTestModules ++ hydraPgTestModules ++ hydraRdfTestModules
 
   -- #837: modules a package declares in package.json "textualSources" (kernel main AND test modules) are
   -- sourced from their .hydra files; the substituted list is split back into main and test by module name afterwards.

@@ -27,6 +27,7 @@ import qualified Hydra.Core.Dsl.Lib.Logic                  as Logic
 import qualified Hydra.Core.Dsl.Lib.Maps                   as Maps
 import qualified Hydra.Core.Dsl.Lib.Math                   as Math
 import qualified Hydra.Core.Dsl.Lib.Optionals                 as Optionals
+import qualified Hydra.Core.Dsl.Lib.Ordering                  as Ordering
 import qualified Hydra.Core.Dsl.Lib.Pairs                  as Pairs
 import qualified Hydra.Core.Dsl.Lib.Sets                   as Sets
 import qualified Hydra.Core.Dsl.Packaging                     as Packaging
@@ -91,7 +92,7 @@ module_ :: Module
 module_ = Module {
             moduleName = ns,
             moduleDefinitions = definitions,
-            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.formatting", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.math", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.names", ModuleName "hydra.core.packaging", ModuleName "hydra.core.util", ModuleName "hydra.rdf.syntax"],
+            moduleDependencies = Bootstrap.unqualifiedDep <$> [ModuleName "hydra.core.formatting", ModuleName "hydra.core.lib.equality", ModuleName "hydra.core.lib.lists", ModuleName "hydra.core.lib.literals", ModuleName "hydra.core.lib.logic", ModuleName "hydra.core.lib.maps", ModuleName "hydra.core.lib.math", ModuleName "hydra.core.lib.optionals", ModuleName "hydra.core.lib.ordering", ModuleName "hydra.core.lib.sets", ModuleName "hydra.core.lib.strings", ModuleName "hydra.core.model", ModuleName "hydra.core.names", ModuleName "hydra.core.packaging", ModuleName "hydra.core.util", ModuleName "hydra.rdf.syntax"],
             moduleMetadata = Bootstrap.descriptionMetadata (Just "Utility functions for working with RDF graphs and descriptions")}
   where
     definitions = [
@@ -111,7 +112,9 @@ module_ = Module {
       toDefinition resourceToNode,
       toDefinition subjectsOf,
       toDefinition triplesOf,
-      toDefinition xmlSchemaDatatypeIri]
+      toDefinition xmlSchemaDatatypeIri,
+      toDefinition xsdDecimalString,
+      toDefinition xsdFloatString]
 
 
 -- | Convert a list of descriptions to an RDF graph
@@ -160,19 +163,19 @@ encodeLiteral = define "encodeLiteral" $
           Rdf._Literal_languageTag>>: nothing],
       _Literal_decimal>>: lambda "d" $
         record Rdf._Literal [
-          Rdf._Literal_lexicalForm>>: Literals.printDecimal (var "d"),
+          Rdf._Literal_lexicalForm>>: xsdDecimalString @@ (Literals.printDecimal (var "d")),
           Rdf._Literal_datatypeIri>>: xmlSchemaDatatypeIri @@ string "decimal",
           Rdf._Literal_languageTag>>: nothing],
       _Literal_float>>: lambda "f" $
         match _FloatValue (var "f") Nothing [
           _FloatValue_float32>>: lambda "v" $
             record Rdf._Literal [
-              Rdf._Literal_lexicalForm>>: Literals.printFloat32 (var "v"),
+              Rdf._Literal_lexicalForm>>: xsdFloatString @@ (Literals.printFloat32 (var "v")),
               Rdf._Literal_datatypeIri>>: xmlSchemaDatatypeIri @@ string "float",
               Rdf._Literal_languageTag>>: nothing],
           _FloatValue_float64>>: lambda "v" $
             record Rdf._Literal [
-              Rdf._Literal_lexicalForm>>: Literals.printFloat64 (var "v"),
+              Rdf._Literal_lexicalForm>>: xsdFloatString @@ (Literals.printFloat64 (var "v")),
               Rdf._Literal_datatypeIri>>: xmlSchemaDatatypeIri @@ string "double",
               Rdf._Literal_languageTag>>: nothing]],
       _Literal_integer>>: lambda "i" $
@@ -333,3 +336,47 @@ xmlSchemaDatatypeIri = define "xmlSchemaDatatypeIri" $
   doc "Construct an XML Schema datatype IRI" $
   lambda "local" $
     iri @@ string "http://www.w3.org/2001/XMLSchema#" @@ var "local"
+
+-- | Rewrite a printed decimal as an xsd:decimal lexical form
+xsdDecimalString :: TypedTermDefinition (String -> String)
+xsdDecimalString = define "xsdDecimalString" $
+  doc "Rewrite a printed decimal as an xsd:decimal lexical form, which allows no exponent: a mantissa with an exponent is written positionally" $
+  lambda "s" $
+    "parts" <~ Strings.splitOn (string "e") (Strings.toLower (var "s")) $
+    Logic.ifElse (Lists.isEmpty (Lists.drop (int32 1) (var "parts")))
+      (var "s")
+      ("mantissa" <~ Optionals.withDefault (string "") (Lists.head (var "parts")) $
+       "exponent" <~ Optionals.withDefault (int32 0) (Literals.parseInt32 (Optionals.withDefault (string "0") (Lists.head (Lists.reverse (Strings.splitOn (string "+") (Optionals.withDefault (string "0") (Lists.head (Lists.drop (int32 1) (var "parts"))))))))) $
+       "unsigned" <~ Optionals.withDefault (string "") (Lists.head (Lists.reverse (Strings.splitOn (string "-") (var "mantissa")))) $
+       "sign" <~ Logic.ifElse (Equality.equal (Lists.length (Strings.splitOn (string "-") (var "mantissa"))) (int32 2)) (string "-") (string "") $
+       "wholePart" <~ Optionals.withDefault (string "") (Lists.head (Strings.splitOn (string ".") (var "unsigned"))) $
+       "fracPart0" <~ Optionals.withDefault (string "") (Lists.head (Lists.drop (int32 1) (Strings.splitOn (string ".") (var "unsigned")))) $
+       "fracPart" <~ Logic.ifElse (Equality.equal (var "fracPart0") (string "0")) (string "") (var "fracPart0") $
+       "digits" <~ Strings.concat2 (var "wholePart") (var "fracPart") $
+       "count" <~ Strings.length (var "digits") $
+       "position" <~ Math.add (Strings.length (var "wholePart")) (var "exponent") $
+       "zeros" <~ (lambda "n" $ Strings.fromList (Lists.replicate (var "n") (int32 48))) $
+       Strings.concat2 (var "sign") (Logic.ifElse
+         (Ordering.lte (var "position") (int32 0))
+         (Strings.concat (list [string "0.", var "zeros" @@ (Math.negate (var "position")), var "digits"]))
+         (Logic.ifElse
+           (Ordering.gte (var "position") (var "count"))
+           (Strings.concat2 (var "digits") (var "zeros" @@ (Math.sub (var "position") (var "count"))))
+           (Strings.concat (list [
+             Strings.fromList (Lists.take (var "position") (Strings.toList (var "digits"))),
+             string ".",
+             Strings.fromList (Lists.drop (var "position") (Strings.toList (var "digits")))])))))
+
+-- | Rewrite a printed float as an xsd:float or xsd:double lexical form
+xsdFloatString :: TypedTermDefinition (String -> String)
+xsdFloatString = define "xsdFloatString" $
+  doc "Rewrite a printed float as an xsd:float or xsd:double lexical form, which spells the special values INF, -INF and NaN" $
+  lambda "s" $
+    "lower" <~ Strings.toLower (var "s") $
+    Logic.ifElse (Logic.or (Equality.equal (var "lower") (string "infinity")) (Equality.equal (var "lower") (string "inf")))
+      (string "INF")
+      (Logic.ifElse (Logic.or (Equality.equal (var "lower") (string "-infinity")) (Equality.equal (var "lower") (string "-inf")))
+        (string "-INF")
+        (Logic.ifElse (Equality.equal (var "lower") (string "nan"))
+          (string "NaN")
+          (var "s")))

@@ -272,7 +272,7 @@ edgeTypesToPropertyShapes = define "edgeTypesToPropertyShapes" $
             (ShaclDsl.referenceAnonymous (simplePropertyShape
               (emptyCommonWith
                 (Sets.singleton (ShaclDsl.commonConstraintClass
-                  (Sets.singleton (RdfDsl.rdfsClass unit))))
+                  (Sets.singleton (RdfDsl.rdfsClass (var "encodeVertexLabel" @@ PgDsl.edgeTypeIn (var "et"))))))
                 Sets.empty)
               Sets.empty
               (var "encodeEdgeLabel" @@ PgDsl.edgeTypeLabel (var "et")))))
@@ -346,7 +346,7 @@ vertexTypeToNodeShape = define "vertexTypeToNodeShape" $
         (var "propTypes"),
       "common">: emptyCommonWith
         (Sets.fromList (var "propShapes"))
-        (Sets.singleton (RdfDsl.rdfsClass unit))
+        (Sets.singleton (RdfDsl.rdfsClass (var "labelIri")))
     ] $
     ShaclDsl.definition
       (var "labelIri")

@@ -288,6 +288,8 @@ tests:
       # hydra-build precedent. HydraPgTestSuiteSpec (below) imports the generated
       # Hydra.Pg.Test.TestSuite from this tree.
       - ../../dist/haskell/hydra-pg/src/test/haskell
+      # For #1048: hydra-rdf's own test modules (hydra.rdf.test.*); RdfTestSuiteSpec imports Hydra.Rdf.Test.TestSuite.
+      - ../../dist/haskell/hydra-rdf/src/test/haskell
     dependencies:
       - hydra
       - hspec                      >= 2.11.0 && < 2.12

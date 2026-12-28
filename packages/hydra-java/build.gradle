@@ -94,6 +94,12 @@ sourceSets {
             // kernel test tree. Kept on the test compile path so the build tests
             // remain available to the runner.
             srcDirs += file("$projectDir/../../dist/java/hydra-build/src/test/java")
+            // hydra-rdf (#1048): its generated main (hydra.rdf.*) and test (hydra.rdf.test.*) trees, so the rdf tests run
+            // from this build. The rdf4j-backed overlay (hydra.rdf.overlay.java) is excluded: its dependency is not
+            // on this classpath, and the generated sources do not use it.
+            srcDirs += file("$projectDir/../../dist/java/hydra-rdf/src/main/java")
+            srcDirs += file("$projectDir/../../dist/java/hydra-rdf/src/test/java")
+            exclude 'hydra/rdf/overlay/**'
         }
         compileClasspath += sourceSets.headsExtras.output
         runtimeClasspath += sourceSets.headsExtras.output

@@ -1,0 +1,92 @@
+# hydra-syntax: 2
+## Test cases for the serialization of SHACL shapes to RDF triples
+module hydra.rdf.test.shaclRdf
+
+import hydra.core.lib.sets as sets
+import hydra.core.testing
+import hydra.rdf.serde
+import hydra.rdf.shacl.model
+import hydra.rdf.shaclRdf
+import hydra.rdf.syntax
+import hydra.rdf.utils
+
+## The group of all SHACL-to-RDF tests
+term allTests =
+  TestGroup{
+    name = "shaclRdf",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "sh:class carries the class IRI",
+        case = TestCase{universal = UniversalTestCase{
+          actual = λ_. text (commonPropertiesToTriples
+              Resource{iri = Iri{"urn:s"}}
+              (common (sets.singleton CommonConstraint{class = sets.singleton RdfsClass{Iri{"urn:C"}}}) sets.empty)),
+          expected = λ_. "<urn:s> <http://www.w3.org/ns/shacl#class> <urn:C> ."}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "sh:equals carries the property IRI",
+        case = TestCase{universal = UniversalTestCase{
+          actual = λ_. text (commonPropertiesToTriples
+              Resource{iri = Iri{"urn:s"}}
+              (common (sets.singleton CommonConstraint{equals = sets.singleton (property "urn:p")}) sets.empty)),
+          expected = λ_. "<urn:s> <http://www.w3.org/ns/shacl#equals> <urn:p> ."}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "sh:disjoint carries the property IRI",
+        case = TestCase{universal = UniversalTestCase{
+          actual = λ_. text (commonPropertiesToTriples
+              Resource{iri = Iri{"urn:s"}}
+              (common (sets.singleton CommonConstraint{disjoint = sets.singleton (property "urn:p")}) sets.empty)),
+          expected = λ_. "<urn:s> <http://www.w3.org/ns/shacl#disjoint> <urn:p> ."}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "sh:targetClass carries the class IRI",
+        case = TestCase{universal = UniversalTestCase{
+          actual = λ_. text (commonPropertiesToTriples
+              Resource{iri = Iri{"urn:s"}}
+              (common sets.empty (sets.singleton RdfsClass{Iri{"urn:C"}}))),
+          expected = λ_. "<urn:s> <http://www.w3.org/ns/shacl#targetClass> <urn:C> ."}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "sh:lessThan carries the property IRI",
+        case = TestCase{universal = UniversalTestCase{
+          actual = λ_. text (propertyShapeConstraintToTriples
+              Resource{iri = Iri{"urn:s"}}
+              PropertyShapeConstraint{lessThan = sets.singleton (property "urn:p")}),
+          expected = λ_. "<urn:s> <http://www.w3.org/ns/shacl#lessThan> <urn:p> ."}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "sh:closed with sh:ignoredProperties is a collection of the ignored property IRIs",
+        case = TestCase{universal = UniversalTestCase{
+          actual = λ_. text (commonPropertiesToTriples
+              Resource{iri = Iri{"urn:s"}}
+              (common
+                (sets.singleton CommonConstraint{closed = Closed{
+                  isClosed = true,
+                  ignoredProperties = given (sets.singleton (property "urn:p"))}})
+                sets.empty)),
+          expected = λ_. "<urn:s> <http://www.w3.org/ns/shacl#closed> \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> .\n<urn:s> <http://www.w3.org/ns/shacl#ignoredProperties> _:urn_58_s-ignoredPropertiesList-0 .\n_:urn_58_s-ignoredPropertiesList-0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <urn:p> .\n_:urn_58_s-ignoredPropertiesList-0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> ."}},
+        tags = [],
+        provisions = []}]}
+
+## Common properties with the given constraints and target classes, and nothing else
+term common = λconstraints, targetClasses. CommonProperties{
+    constraints = constraints,
+    message = emptyLangStrings,
+    severity = Severity{violation},
+    targetClass = targetClasses,
+    targetNode = sets.empty,
+    targetObjectsOf = sets.empty,
+    targetSubjectsOf = sets.empty}
+
+## A property with the given IRI and no domain, range or superproperties
+term property = λi. Property{iri = Iri{i}, domain = sets.empty, range = sets.empty, subPropertyOf = sets.empty}
+
+## The N-Triples text of a list of triples
+term text = λtriples. rdfGraphToNtriples Graph{sets.fromList triples}

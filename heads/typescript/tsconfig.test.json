@@ -19,7 +19,9 @@
     // TS is not a #546 gate (the kernel does not currently emit build.* into TS,
     // like pg/rdf "declare-but-defer"); included for forward-consistency so if/
     // when TS build emission is wired the kernel test suite resolves it.
-    "../../dist/typescript/hydra-build/src/**/*.ts"
+    "../../dist/typescript/hydra-build/src/**/*.ts",
+    // #1048: hydra-rdf's generated main + test trees (hydra.rdf.* + hydra.rdf.test.*).
+    "../../dist/typescript/hydra-rdf/src/**/*.ts"
   ],
   "exclude": [
     "build",

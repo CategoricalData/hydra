@@ -31,7 +31,7 @@ term booleanNode = λb. Node{literal = Literal{lexicalForm = ifElse b "true" "fa
 ## Serialize a CommonConstraint to triples
 term commonConstraintToTriples = λsubj, cc. case CommonConstraint cc {
     datatype i = [tripleRII subj (sh "datatype") i],
-    class _ = [],
+    class cs = lists.map (λc. tripleRII subj (sh "class") (RdfsClass/ c)) (sets.toList cs),
     nodeKind nk = [tripleRII subj (sh "nodeKind") (nodeKindToIri nk)],
     property refs = lists.concat
         (lists.map
@@ -50,7 +50,12 @@ term commonConstraintToTriples = λsubj, cc. case CommonConstraint cc {
         [
           [tripleRIN subj (sh "pattern") (stringNode `regex_`)],
           match `flags_` [] (λf. [tripleRIN subj (sh "flags") (stringNode f)])],
-    closed cl = [tripleRIN subj (sh "closed") (booleanNode (Closed/isClosed cl))],
+    closed cl = lists.cons
+        (tripleRIN subj (sh "closed") (booleanNode (Closed/isClosed cl)))
+        (match
+          (Closed/ignoredProperties cl)
+          []
+          (λps. rdfListToTriples subj "ignoredProperties" (lists.map (λp. iriNode (Property/iri p)) (sets.toList ps)))),
     hasValue nodes = lists.map
         (λn. tripleRIN subj (sh "hasValue") n)
         (sets.toList nodes),
@@ -92,8 +97,8 @@ term commonConstraintToTriples = λsubj, cc. case CommonConstraint cc {
         "xone"
         inlineShapeToTriples
         (sets.toList refs),
-    equals _ = [],
-    disjoint _ = [],
+    equals ps = lists.map (λp. tripleRII subj (sh "equals") (Property/iri p)) (sets.toList ps),
+    disjoint ps = lists.map (λp. tripleRII subj (sh "disjoint") (Property/iri p)) (sets.toList ps),
     languageIn tags = rdfListToTriples
         subj
         "languageIn"
@@ -106,10 +111,13 @@ term commonPropertiesToTriples = λsubj, cp. lists.concat
     [
       lists.concat (lists.map (commonConstraintToTriples subj) (sets.toList (CommonProperties/constraints cp))),
       match (CommonProperties/deactivated cp) [] (λb. [tripleRIN subj (sh "deactivated") (booleanNode b)]),
+      lists.map (λc. tripleRII subj (sh "targetClass") (RdfsClass/ c)) (sets.toList (CommonProperties/targetClass cp)),
       lists.concat
         (lists.map
           (λn. [tripleRIN subj (sh "targetNode") (iriOrLiteralToNode n)])
-          (sets.toList (CommonProperties/targetNode cp)))]
+          (sets.toList (CommonProperties/targetNode cp))),
+      lists.map (λp. tripleRII subj (sh "targetObjectsOf") (Property/iri p)) (sets.toList (CommonProperties/targetObjectsOf cp)),
+      lists.map (λp. tripleRII subj (sh "targetSubjectsOf") (Property/iri p)) (sets.toList (CommonProperties/targetSubjectsOf cp))]
 
 ## Serialize a Definition<Shape> to triples
 term definitionToTriples = λd.
@@ -174,8 +182,8 @@ term propertyRefToTriples = λsubj, k, ref. referenceToTriples subj "property" p
 term propertyShapeConstraintToTriples = λsubj, psc. case PropertyShapeConstraint psc {
     minCount n = [tripleRIN subj (sh "minCount") (integerNode n)],
     maxCount n = [tripleRIN subj (sh "maxCount") (integerNode n)],
-    lessThan _ = [],
-    lessThanOrEquals _ = [],
+    lessThan ps = lists.map (λp. tripleRII subj (sh "lessThan") (Property/iri p)) (sets.toList ps),
+    lessThanOrEquals ps = lists.map (λp. tripleRII subj (sh "lessThanOrEquals") (Property/iri p)) (sets.toList ps),
     uniqueLang b = [tripleRIN subj (sh "uniqueLang") (booleanNode b)],
     qualifiedValueShape q = lists.concat
         [

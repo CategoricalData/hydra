@@ -1,0 +1,11 @@
+# hydra-syntax: 2
+## The test suite for hydra-rdf, combining its test groups
+module hydra.rdf.test.testSuite
+
+import hydra.core.testing
+import hydra.rdf.test.literals as literals
+import hydra.rdf.test.serde as serde
+import hydra.rdf.test.shaclRdf as shaclRdf
+
+## The group of all hydra-rdf tests
+term allTests = TestGroup{name = "rdf", subgroups = [literals.allTests, serde.allTests, shaclRdf.allTests], cases = []}

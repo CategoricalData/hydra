@@ -32,7 +32,7 @@ see [Property-graph and RDF/SHACL encodings: getting started](../../docs/encodin
 - **N-Triples serializer** (`rdfGraphToNtriples`) — the only output format currently supported.
   Reading (parsing) of any RDF format is not yet supported.
 - **Eclipse RDF4j overlay** (`hydra.rdf.overlay.java.SerdeNative`) — a host-native Java integration that
-  serializes Hydra RDF graphs (`hydra.rdf.syntax.*`) via RDF4j's Rio writers (and supports the reverse).
+  serializes Hydra RDF graphs (`hydra.rdf.syntax.*`) to N-Triples via RDF4j's Rio writer. There is no reverse direction.
   Hand-written, host-specific code: it lives under `overlay/java/hydra-rdf/` and is copied onto the
   generated distribution at assembly time (#511; formerly the separate `bindings/java/hydra-rdf4j`
   artifact). Its third-party dependency (`org.eclipse.rdf4j:rdf4j-rio-ntriples`) is declared in
@@ -52,7 +52,33 @@ Three demos exercise this package end-to-end:
 ## N-Triples output
 
 The serializer follows the [N-Triples 1.1 specification](https://www.w3.org/TR/n-triples/).
-Literals preserve all Unicode verbatim and escape only `"`, `\`, LF, and CR. IRIs emit any
-of the spec-disallowed characters (controls and `<>"{}|^`\\`) as `\uXXXX` UCHAR escapes;
-all other code points pass through. Earlier versions replaced any non-ASCII character with
+Literals preserve all Unicode verbatim and escape only `"`, `\`, LF, and CR.
+IRIs write any character that the IRIREF production forbids (controls, space, and the characters `<`, `>`, `"`, `{`, `}`, `|`, `^`, `` ` `` and `\`)
+as a `\uXXXX` UCHAR escape, which a parser decodes back to the same IRI; all other code points pass through.
+Percent-encoding would change the IRI itself, so the serializer never does it.
+The RDF4j overlay (`SerdeNative`) cannot write UCHAR escapes (RDF4j percent-encodes), so it rejects such an IRI with an `IllegalArgumentException`.
+Earlier versions replaced any non-ASCII character with
 `?`; that bug was fixed in [#363](https://github.com/CategoricalData/hydra/issues/363).
+
+## Literal encoding
+
+Hydra literals map to XSD datatypes as follows (`hydra.rdf.utils.encodeLiteral`):
+`boolean` to `xsd:boolean`, `string` to `xsd:string`, `binary` to `xsd:base64Binary`, `decimal` to `xsd:decimal`,
+`float32` and `float64` to `xsd:float` and `xsd:double`, and the integer types to
+`xsd:byte`, `short`, `int`, `long`, `unsignedByte`, `unsignedShort`, `unsignedInt`, `unsignedLong`, and `integer` (for `bigint`).
+Lexical forms follow XSD 1.1:
+infinities are written `INF` and `-INF`, not-a-number is `NaN`, and a decimal is always written positionally,
+never with an exponent (`0.0000001`, not `1.0e-7`).
+A finite float keeps the host's shortest round-trip form, which may use an exponent (`1.0e-2`); XSD allows that for `xsd:float` and `xsd:double`.
+
+## Known limitations
+
+- **Language tags.** The serializer writes `"text"@tag` whenever a tag is present, ignoring the datatype,
+  which should be `rdf:langString`.
+  A `Literal` that carries a tag with any other datatype is a modelling error that the serializer does not reject.
+  `encodeLiteral` never produces one.
+- **Collections.** `encodeList` puts each element's node in an `rdf:first` triple.
+  An element that is `none`, or a set of several values, has no single node, and yields a malformed collection.
+- **Blank nodes.** `encodeTerm` allocates blank-node labels from the counter passed in and returns the next one.
+  To merge the graphs of several calls without clashes, pass each call the counter the previous one returned.
+- **Named graphs.** A `Quad`'s graph is an IRI; a blank-node graph name cannot be expressed.

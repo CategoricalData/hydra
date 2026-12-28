@@ -1,6 +1,8 @@
 {
   "dependencies": [
-    {"name": "org.eclipse.rdf4j:rdf4j-rio-ntriples", "version": {"exact": "5.0.2"}, "scope": {"api": {}}}],
+    {"name": "org.eclipse.rdf4j:rdf4j-rio-ntriples", "version": {"exact": "5.0.2"}, "scope": {"api": {}}},
+    {"name": "org.junit.jupiter:junit-jupiter", "version": {"exact": "5.9.2"}, "scope": {"test": {}}},
+    {"name": "org.junit.platform:junit-platform-launcher", "version": {"any": {}}, "scope": {"test": {}}}],
   "excludes": [],
   "extraSourceDirs": [],
   "plugins": []}

@@ -11,7 +11,7 @@ import hydra.core.variants
 
 ## Language constraints for W3C SHACL
 term shaclLanguage = let literalVariants := fromList
-    [LiteralVariant{`boolean`}, LiteralVariant{float}, LiteralVariant{integer}, LiteralVariant{`string`}], floatTypes := fromList [FloatType{`float32`}, FloatType{`float64`}], integerTypes := fromList [IntegerType{`int32`}, IntegerType{`int64`}], termVariants := fromList
+    [LiteralVariant{`boolean`}, LiteralVariant{float}, LiteralVariant{integer}, LiteralVariant{`string`}], floatTypes := fromList [FloatType{`float32`}, FloatType{`float64`}], integerTypes := fromList [IntegerType{`bigint`}, IntegerType{`int8`}, IntegerType{`int16`}, IntegerType{`int32`}, IntegerType{`int64`}, IntegerType{`uint8`}, IntegerType{`uint16`}, IntegerType{`uint32`}, IntegerType{`uint64`}], termVariants := fromList
     [
       TermVariant{`list`},
       TermVariant{literal},

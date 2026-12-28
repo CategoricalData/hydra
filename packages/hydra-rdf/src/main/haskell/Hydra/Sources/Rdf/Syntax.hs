@@ -114,6 +114,9 @@ property_ :: TypeDefinition
 property_ = define "Property" $
   doc "A type representing an RDF property, and encapsulating its domain, range, and subclass relationships" $
   T.record [
+    "iri">:
+      doc "The IRI which identifies the property" $
+      rdf "Iri",
     "domain">:
       doc "State that any resource that has a given property is an instance of one or more classes" $
       T.set $ rdf "RdfsClass",
@@ -137,7 +140,7 @@ rdf = typeref ns
 
 rdfsClass :: TypeDefinition
 rdfsClass = define "RdfsClass" $
-  doc "Stand-in for rdfs:Class" $ T.wrap T.unit
+  doc "An rdfs:Class, identified by its IRI" $ T.wrap $ rdf "Iri"
 
 resource_ :: TypeDefinition
 resource_ = define "Resource" $

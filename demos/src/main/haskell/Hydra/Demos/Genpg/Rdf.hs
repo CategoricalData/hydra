@@ -180,7 +180,7 @@ graphSchemaToShapesGraph schema =
           allConstraints = S.fromList (propConstraints ++ edgeConstraints)
           common = emptyCommon {
             Shacl.commonPropertiesConstraints = allConstraints,
-            Shacl.commonPropertiesTargetClass = S.singleton (Rdf.RdfsClass ())}
+            Shacl.commonPropertiesTargetClass = S.singleton (Rdf.RdfsClass labelIri)}
       in Shacl.Definition {
         Shacl.definitionIri = labelIri,
         Shacl.definitionTarget = Shacl.ShapeNode $ Shacl.NodeShape common}
@@ -211,7 +211,7 @@ graphSchemaToShapesGraph schema =
       | Pg.edgeTypeOut et == vLabel =
           let edgeIri = edgeLabelToIri (Pg.edgeTypeLabel et)
               inIri = vertexLabelToIri (Pg.edgeTypeIn et)
-              classConstraint = Shacl.CommonConstraintClass $ S.singleton (Rdf.RdfsClass ())
+              classConstraint = Shacl.CommonConstraintClass $ S.singleton (Rdf.RdfsClass inIri)
               nodeConstraint = Shacl.CommonConstraintNode $
                 S.singleton (Shacl.ReferenceNamed inIri)
               common = emptyCommon { Shacl.commonPropertiesConstraints = S.fromList [classConstraint, nodeConstraint] }

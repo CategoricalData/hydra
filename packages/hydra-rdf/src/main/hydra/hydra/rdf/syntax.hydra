@@ -51,6 +51,9 @@ type Node = union{
 ## A type representing an RDF property, and encapsulating its domain, range, and subclass relationships
 type Property = record{
 
+  ## The IRI which identifies the property
+  iri: Iri,
+
   ## State that any resource that has a given property is an instance of one or more classes
   domain: set RdfsClass,
 
@@ -66,8 +69,8 @@ type Quad = record{
   object: Node,
   graph: optional Iri}
 
-## Stand-in for rdfs:Class
-type RdfsClass = wrap unit
+## An rdfs:Class, identified by its IRI
+type RdfsClass = wrap Iri
 
 ## An RDF resource: an IRI or a blank node
 type Resource = union{

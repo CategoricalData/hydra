@@ -153,6 +153,8 @@ pythonpath = [
     # (Option A), which import the build main modules, so both are on the path.
     "../../dist/python/hydra-build/src/main/python",
     "../../dist/python/hydra-build/src/test/python",
+    # #1048: hydra-rdf's own test modules (hydra.rdf.test.*).
+    "../../dist/python/hydra-rdf/src/test/python",
     "../../dist/python/hydra-kernel/src/test/python",
     "src/test/python"
 ]
