@@ -346,10 +346,12 @@ term testModuleNames = λwhat, desc, names.
 term updatePackage = λbootstrap, descriptorText, depModules, depManifestTexts, sources, existing.
   let cx := emptyInferenceContext in
   eithers.bind (parseJsonText "package.json" descriptorText) (λdesc.
-  let pkg := optionals.match
+  eithers.bind (optionals.match
       (jsonField "name" desc)
-      "package.json"
-      (λn. case Value n {string s = s, _ = "package.json"}) in
+      (left (otherError "package.json: missing \"name\""))
+      (λn. case Value n {
+        string s = right s,
+        _ = left (otherError "package.json: \"name\" must be a string")})) (λpkg.
   eithers.bind (checkTextualSources pkg desc) (λ_.
   eithers.bind (checkGenerationFamilies pkg desc) (λ_.
   eithers.bind
@@ -401,19 +403,18 @@ term updatePackage = λbootstrap, descriptorText, depModules, depManifestTexts, 
     (moduleFiles bootstrap "src/test/json/" (lists.concat2 typedMain inferredTests) inferredTests)
     (λtestFiles.
   eithers.bind (dataFiles cx bootstrap pkg sourceUniverse) (λdataFs.
-  let manifest := (
-      "src/main/json/manifest.json",
-      strings.concat [
-        json.writer.printJson (withModuleFormatVersion (packageManifestJson
-          pkg
-          (lists.concat2 inferredMain derived)
-          dslSources
-          encodingSources
-          inferredTests)),
-        "\n"]) in
+  eithers.bind
+    (withModuleFormatVersion (packageManifestJson
+      pkg
+      (lists.concat2 inferredMain derived)
+      dslSources
+      encodingSources
+      inferredTests))
+    (λmanifestJson.
+  let manifest := ("src/main/json/manifest.json", strings.concat [json.writer.printJson manifestJson, "\n"]) in
   let writes := lists.concat [mainFiles, derivedFiles, testFiles, dataFs, [manifest]] in
   let written := sets.fromList (lists.map (λw. first w) writes) in
-  right (writes, lists.filter (λp. not (sets.member p written)) existing))))))))))))))))))))))))
+  right (writes, lists.filter (λp. not (sets.member p written)) existing))))))))))))))))))))))))))
 
 ## Replace each host primitive's signature with its declaration in the given modules; every declared primitive must have a host implementation
 term withDeclaredPrimitiveSignatures = λbootstrap, mods.
@@ -457,15 +458,18 @@ term withDeclaredPrimitiveSignatures = λbootstrap, mods.
       typeVariables = Graph/typeVariables bootstrap})
     (lists.foldl declare (right (Graph/primitives bootstrap)) declared)
 
-## Add "moduleFormatVersion": 1 after manifestFormatVersion when a manifest lacks it, as the Haskell manifest writer (Hydra.Generation.writePerPackageManifestsJson) emits it and hydra.build.manifests does not yet
+## Add "moduleFormatVersion": 1 after manifestFormatVersion when a manifest lacks it, as the Haskell manifest writer (Hydra.Generation.writePerPackageManifestsJson) emits it and hydra.build.manifests does not yet. Fails when there is no manifestFormatVersion to place it after.
 term withModuleFormatVersion = λmanifest. case Value manifest {
   object fields = ifElse
-      (lists.isEmpty (lists.filter (λf. equal (first f) "moduleFormatVersion") fields))
-      Value{object = lists.concat (lists.map
-        (λf. ifElse
-          (equal (first f) "manifestFormatVersion")
-          [f, ("moduleFormatVersion", Value{number = bigintToDecimal 1:bigint})]
-          [f])
-        fields)}
-      manifest,
-  _ = manifest}
+      (not (lists.isEmpty (lists.filter (λf. equal (first f) "moduleFormatVersion") fields)))
+      (right manifest)
+      (ifElse
+        (lists.isEmpty (lists.filter (λf. equal (first f) "manifestFormatVersion") fields))
+        (left (otherError "manifest.json: no manifestFormatVersion field to place moduleFormatVersion after"))
+        (right Value{object = lists.concat (lists.map
+          (λf. ifElse
+            (equal (first f) "manifestFormatVersion")
+            [f, ("moduleFormatVersion", Value{number = bigintToDecimal 1:bigint})]
+            [f])
+          fields)})),
+  _ = left (otherError "manifest.json: expected a JSON object")}

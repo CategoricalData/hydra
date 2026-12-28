@@ -16,6 +16,10 @@
 #                                             # while hostOverrides pins hydra-java to the local host)
 #   bin/update-json.sh --local-host           # bootstrap shim: run on the local rollup (needs dist/java, from any
 #                                             # sync with java among the targets)
+#   bin/update-json.sh --host python          # run hydra.build.updatejson on the Python host instead (#672 C0b):
+#                                             # always local (needs dist/python/hydra-{kernel,build}, from any sync
+#                                             # with python among the targets); --heap is ignored, --mem-cap applies
+#   bin/update-json.sh --mem-cap 6g           # Python host only: cap the driver's virtual memory (ulimit -v)
 #
 # After an in-place run, each package's input digest (dist/json/<pkg>/build/{main,test}/digest.json) is refreshed
 # with bin/digest.sh, so the downstream assemble freshness gates see the new JSON.
@@ -25,8 +29,20 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 HYDRA_ROOT="$( cd "$SCRIPT_DIR/.." && pwd )"
 source "$HYDRA_ROOT/bin/lib/common.sh"
 
+# A size such as 6g, 512m or 4096k, in KiB (for ulimit -v).
+to_kib() {
+    [[ "$1" =~ ^[0-9]+[gGmMkK]$ ]] || { echo "update-json.sh: --mem-cap: expected a size such as 6g, not $1" >&2; exit 2; }
+    case "$1" in
+        *[gG]) echo $(( ${1%[gG]} * 1024 * 1024 )) ;;
+        *[mM]) echo $(( ${1%[mM]} * 1024 )) ;;
+        *) echo "${1%[kK]}" ;;
+    esac
+}
+
 COMPARE=0
 HEAP=8g
+HOST=java
+MEM_CAP=""
 HOST_VERSION=""
 LOCAL_HOST=0
 PACKAGES=()
@@ -37,6 +53,8 @@ while [ $# -gt 0 ]; do
         --heap) HEAP="$2"; shift 2 ;;
         --host-version) HOST_VERSION="$2"; shift 2 ;;
         --local-host) LOCAL_HOST=1; shift ;;
+        --host) HOST="$2"; shift 2 ;;
+        --mem-cap) MEM_CAP="$2"; shift 2 ;;
         --help|-h)
             awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"
             exit 0 ;;
@@ -44,27 +62,59 @@ while [ $# -gt 0 ]; do
     esac
 done
 
-if [ "$LOCAL_HOST" = "1" ]; then
-    [ -z "$HOST_VERSION" ] || { echo "update-json.sh: --local-host and --host-version are exclusive" >&2; exit 2; }
-    for p in hydra-kernel hydra-build; do
-        if [ -z "$(find "$HYDRA_ROOT/dist/java/$p/src/main/java" -name '*.java' -print -quit 2>/dev/null)" ]; then
-            echo "update-json.sh: --local-host needs dist/java/$p; run a sync with java among the targets first" >&2
-            exit 1
-        fi
-    done
-    cd "$HYDRA_ROOT/heads/java"
-    echo "=== Compiling hydra.UpdateJson on the local host (local rollup from dist/java, bootstrap shim) ==="
-    ./gradlew --quiet :hydra-java:compileHeadsExtrasJava
-    JAVA_CP=$(./gradlew --quiet :hydra-java:printHeadsExtrasRuntimeClasspath | tail -1)
-else
-    if [ -z "$HOST_VERSION" ] && ! HOST_VERSION="$(python3 "$HYDRA_ROOT/bin/lib/hydra-packages.py" host-version hydra-java)"; then
-        echo "update-json.sh: hydra.json pins hydra-java to the local host (hostOverrides); pass --host-version or --local-host" >&2
-        exit 2
+case "$HOST" in
+    java|python) ;;
+    *) echo "update-json.sh: --host must be java or python, not $HOST" >&2; exit 2 ;;
+esac
+if [ -n "$MEM_CAP" ] && [ "$HOST" != python ]; then
+    echo "update-json.sh: --mem-cap applies to --host python only" >&2
+    exit 2
+fi
+[ -z "$MEM_CAP" ] || to_kib "$MEM_CAP" > /dev/null
+
+if [ "$HOST" = python ]; then
+    [ "$LOCAL_HOST" = "0" ] && [ -z "$HOST_VERSION" ] \
+        || { echo "update-json.sh: --host python always runs locally; drop --local-host/--host-version" >&2; exit 2; }
+    PY_KERNEL="$HYDRA_ROOT/dist/python/hydra-kernel/src/main/python"
+    PY_BUILD="$HYDRA_ROOT/dist/python/hydra-build/src/main/python"
+    if [ ! -f "$PY_KERNEL/hydra/core/codegen.py" ] || [ ! -f "$PY_BUILD/hydra/build/updatejson.py" ]; then
+        echo "update-json.sh: --host python needs dist/python/hydra-{kernel,build} with hydra.build.updatejson;" \
+            "run a sync with python among the targets first" >&2
+        exit 1
     fi
-    cd "$HYDRA_ROOT/heads/java"
-    echo "=== Compiling hydra.UpdateJson against the published host (hydra-java $HOST_VERSION) ==="
-    ./gradlew --quiet -p update-json-driver -PhostVersion="$HOST_VERSION" classes
-    JAVA_CP=$(./gradlew --quiet -p update-json-driver -PhostVersion="$HOST_VERSION" printRuntimeClasspath | tail -1)
+    echo "=== Running hydra.update_json on the Python host (local dist/python) ==="
+    export PYTHONPATH="$PY_KERNEL:$PY_BUILD:$HYDRA_ROOT/heads/python/src/main/python"
+    run_driver() {
+        ( if [ -n "$MEM_CAP" ]; then ulimit -v "$(to_kib "$MEM_CAP")"; fi
+          exec python3 -m hydra.update_json "$@" )
+    }
+else
+    if [ "$LOCAL_HOST" = "1" ]; then
+        [ -z "$HOST_VERSION" ] || { echo "update-json.sh: --local-host and --host-version are exclusive" >&2; exit 2; }
+        for p in hydra-kernel hydra-build; do
+            if [ -z "$(find "$HYDRA_ROOT/dist/java/$p/src/main/java" -name '*.java' -print -quit 2>/dev/null)" ]; then
+                echo "update-json.sh: --local-host needs dist/java/$p; run a sync with java among the targets first" >&2
+                exit 1
+            fi
+        done
+        cd "$HYDRA_ROOT/heads/java"
+        echo "=== Compiling hydra.UpdateJson on the local host (local rollup from dist/java, bootstrap shim) ==="
+        ./gradlew --quiet :hydra-java:compileHeadsExtrasJava
+        JAVA_CP=$(./gradlew --quiet :hydra-java:printHeadsExtrasRuntimeClasspath | tail -1)
+    else
+        if [ -z "$HOST_VERSION" ] && ! HOST_VERSION="$(python3 "$HYDRA_ROOT/bin/lib/hydra-packages.py" host-version hydra-java)"; then
+            echo "update-json.sh: hydra.json pins hydra-java to the local host (hostOverrides); pass --host-version or --local-host" >&2
+            exit 2
+        fi
+        cd "$HYDRA_ROOT/heads/java"
+        echo "=== Compiling hydra.UpdateJson against the published host (hydra-java $HOST_VERSION) ==="
+        ./gradlew --quiet -p update-json-driver -PhostVersion="$HOST_VERSION" classes
+        JAVA_CP=$(./gradlew --quiet -p update-json-driver -PhostVersion="$HOST_VERSION" printRuntimeClasspath | tail -1)
+    fi
+
+    run_driver() {
+        java -Xss64m -Xmx"$HEAP" -cp "$JAVA_CP" hydra.UpdateJson "$@"
+    }
 fi
 
 PKG_ARGS=()
@@ -74,11 +124,14 @@ done
 
 if [ "$COMPARE" = "1" ]; then
     OUT_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/hydra-update-json.XXXXXX")"
+    # The scratch root is removed on every exit except a comparison that finds differences, which keeps it.
+    KEEP_OUT_ROOT=0
+    trap '[ "$KEEP_OUT_ROOT" = 1 ] || rm -rf "$OUT_ROOT"' EXIT
     # Seed the scratch root with the current JSON so that unchanged files compare equal and the orphan prune
     # reports exactly what an in-place run would delete.
     cp -r "$HYDRA_ROOT/dist/json/." "$OUT_ROOT/"
-    java -Xss64m -Xmx"$HEAP" -cp "$JAVA_CP" hydra.UpdateJson --hydra-root "$HYDRA_ROOT" --dist-json-root "$OUT_ROOT" \
-        "${PKG_ARGS[@]+"${PKG_ARGS[@]}"}"
+    run_driver --hydra-root "$HYDRA_ROOT" --dist-json-root "$OUT_ROOT" "${PKG_ARGS[@]+"${PKG_ARGS[@]}"}" \
+        || { rc=$?; echo "update-json.sh --compare: the driver failed (exit $rc)" >&2; exit "$rc"; }
     echo "=== Comparing against dist/json ==="
     # Each package's src/ only: its build/ holds digests. (diff --exclude=build would also skip hydra/build/.)
     same=1
@@ -89,16 +142,15 @@ if [ "$COMPARE" = "1" ]; then
     done
     if [ "$same" = 1 ]; then
         echo "update-json.sh --compare: byte-identical to dist/json"
-        rm -rf "$OUT_ROOT"
     else
+        KEEP_OUT_ROOT=1
         echo "update-json.sh --compare: DIFFERENCES (listed above); output kept at $OUT_ROOT" >&2
         exit 1
     fi
     exit 0
 fi
 
-java -Xss64m -Xmx"$HEAP" -cp "$JAVA_CP" hydra.UpdateJson --hydra-root "$HYDRA_ROOT" \
-    --dist-json-root "$HYDRA_ROOT/dist/json" "${PKG_ARGS[@]+"${PKG_ARGS[@]}"}"
+run_driver --hydra-root "$HYDRA_ROOT" --dist-json-root "$HYDRA_ROOT/dist/json" "${PKG_ARGS[@]+"${PKG_ARGS[@]}"}"
 
 if [ ${#PACKAGES[@]} -eq 0 ]; then
     mapfile -t PACKAGES < <(cd "$HYDRA_ROOT/packages" && for d in */; do

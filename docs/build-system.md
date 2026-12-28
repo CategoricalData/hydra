@@ -1430,6 +1430,8 @@ the driver reads `package.json`, the dependencies' modules and manifests, the `.
 files, calls it, and writes the files it returns and deletes the ones it lists.
 A host without that function (the published 0.18.2 host) falls back to the driver's own Java pipeline.
 `HYDRA_UPDATE_JSON_DRIVER=kernel` or `=java` forces one path, for comparing them.
+`bin/update-json.sh --host python` calls the same function on the Python host (`heads/python/.../hydra/update_json.py`),
+from the local `dist/python/hydra-{kernel,build}`; `--mem-cap 6g` bounds its memory with `ulimit -v`.
 Because the driver regenerates only the changed package, the sync stays Haskell-free only when the edit left that
 package's interface unchanged (its types and its term and primitive signatures, `bin/lib/json-interface.py`), so no
 dependent's `dist/json` can go stale.

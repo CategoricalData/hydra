@@ -124,13 +124,23 @@ public class UpdateJson {
         if (driver.equals("java")) {
             return false;
         }
+        Class<?> updatejson;
+        try {
+            updatejson = Class.forName("hydra.build.Updatejson");
+        } catch (ClassNotFoundException e) {
+            require(!driver.equals("kernel"), pkg + ": HYDRA_UPDATE_JSON_DRIVER=kernel, but this host has no "
+                + "hydra.build.Updatejson");
+            log(pkg + ": this host has no hydra.build.updatejson; using the Java pipeline");
+            return false;
+        }
+        // A host which has the module but not this signature has drifted from this driver: fail rather than fall back.
         java.lang.reflect.Method updatePackage;
         try {
-            updatePackage = Class.forName("hydra.build.Updatejson").getMethod("updatePackage",
+            updatePackage = updatejson.getMethod("updatePackage",
                 Graph.class, String.class, List.class, List.class, List.class, List.class);
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            require(!driver.equals("kernel"), pkg + ": HYDRA_UPDATE_JSON_DRIVER=kernel, but this host has no "
-                + "hydra.build.Updatejson.updatePackage");
+        } catch (NoSuchMethodException e) {
+            fail(pkg + ": hydra.build.Updatejson has no updatePackage(Graph, String, List, List, List, List); "
+                + "update this driver to match hydra.build.updatejson");
             return false;
         }
         Path pkgDir = Paths.get(hydraRoot, "packages", pkg);

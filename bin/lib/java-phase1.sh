@@ -45,6 +45,8 @@ done
 HOST_FLAG=()
 if "$LOCAL_HOST_GATE" --root "$HYDRA_ROOT" >/dev/null 2>&1; then
     HOST_FLAG=(--local-host)
+    # A current dist/java has hydra.build.updatejson, so the host-neutral path must run, not the Java fallback.
+    export HYDRA_UPDATE_JSON_DRIVER="${HYDRA_UPDATE_JSON_DRIVER:-kernel}"
     echo "java-phase1: running the Java driver on the local host (dist/java is current)" >&2
 else
     echo "java-phase1: running the Java driver on the published host (dist/java is missing or stale)" >&2
