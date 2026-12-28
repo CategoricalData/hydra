@@ -39,8 +39,9 @@ on:
 #     haskell-ondemand job (#824) continues from its dist/ tree (dist-all artifact),
 #     regenerates the on-demand packages, re-checks dist/json, and publishes
 #     dist-haskell for haskell-tests (stack test + distribution self-containment).
-#     All three stay required checks; a Haskell failure and a host failure surface
-#     in the same run.
+#     The haskell job is advisory, not a required check (#672 C3 stage 2): a failure is fixed at once, as a
+#     hotfix, but no land waits for it. The integrity-gates job runs its three toolchain-free gates as a
+#     required check. haskell-ondemand and haskell-tests stay required until their own C3 stages.
 #
 #   * Every other target job downloads its dist artifact and runs its
 #     native test suite. They do not run Phase 1 (DSL -> JSON) or
@@ -109,6 +110,33 @@ jobs:
       - name: Compile target-driver against the published jars
         working-directory: heads/java
         run: ./gradlew --quiet -PhostVersion="${{ steps.host_version.outputs.version }}" -p target-driver classes
+
+  # #672 C3 stage 2: the toolchain-free repository gates (python3 and git only, seconds), as a required check of
+  # their own, so they still block once the haskell job is advisory. The haskell job keeps running them too.
+  integrity-gates:
+    name: Repository integrity gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Full history: check-oil-and-water.py's Check 2 (#617) resolves the merge-base with origin/main.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # #541: a .gitignore pattern must not untrack JSON that a manifest declares (the #416 near-miss).
+      - name: Check manifest-declared module JSON is tracked in git (#541)
+        run: python3 bin/check-manifest-json-tracked.py
+      # #851: each package.json's modules and generation profile reproduce its manifest.json.
+      - name: Check package descriptors reproduce manifest.json (#851)
+        run: |
+          python3 bin/test/generation_profile_test.py
+          python3 bin/check-generation-profiles.py
+      # #608/#617: no published-host driver links a published hydra-* package while compiling its source.
+      - name: Check oil-and-water invariant for published-host drivers (#608)
+        run: python3 bin/check-oil-and-water.py
+      # #733/#739: no module is declared by two packages (the routing map would keep one and drop the other). The
+      # Haskell head's buildRoutingMap checks this too; updatePackage checks each package only against its dependencies.
+      - name: Check every module is declared by exactly one package (#733)
+        run: python3 bin/check-module-partition.py
 
   # #672: builds every non-Haskell dist/<lang>/ tree from the committed dist/json/ with no GHC, and uploads the
   # per-target artifacts the target jobs consume. bin/sync.sh takes its Haskell-free fast path (#773): Phases 0-2
@@ -983,3 +1011,35 @@ jobs:
           name: dist-emacs-lisp
           path: dist/emacs-lisp/
       - run: packages/hydra-lisp/bin/run-tests.sh emacs-lisp
+
+  # #672 C3: the one status check branch protection requires on main. Its needs: list is the set of required jobs, so
+  # each C3 stage is a reviewed edit of this list rather than a Settings change on job names, which get renamed. A job
+  # that was skipped counts as a failure here: GitHub would count a required job that was skipped behind a failed
+  # dependency as passing.
+  required:
+    name: Required checks
+    if: always()
+    needs:
+      - target-driver-published-classpath
+      - integrity-gates
+      - generate
+      - haskell-ondemand
+      - haskell-tests
+      - regression-harnesses
+      - java
+      - python
+      - scala
+      - typescript
+      - clojure
+      - common-lisp
+      - scheme
+      - emacs-lisp
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check that every required job succeeded
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          echo "$NEEDS" | jq -e 'length > 0 and all(.[]; .result == "success")' > /dev/null

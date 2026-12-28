@@ -62,9 +62,12 @@ jobs:
     # API to disambiguate workflow_run's `head_branch` field) runs in the
     # "Resolve CI run" step and exits the job early if the run wasn't for a
     # tag.
+    # #672 C3: a run whose only red jobs are the non-required Haskell ones still deploys; the "Resolve CI run" step
+    # checks that every required job succeeded.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
+      ((github.event.workflow_run.conclusion == 'success' ||
+        github.event.workflow_run.conclusion == 'failure') &&
        github.event.workflow_run.event == 'push')
     steps:
       - uses: actions/checkout@v4
@@ -115,6 +118,20 @@ jobs:
               proceed=false
             else
               echo "Confirmed '${head_branch}' is a tag."
+            fi
+          fi
+
+          # #672 C3: deploy when the required jobs succeeded, not only when the whole run did, so a red non-required
+          # Haskell job (lately often an infrastructure flake) no longer blocks the docs. ci.yml's "Required checks"
+          # job succeeds exactly when every required job did.
+          if [ "$proceed" = true ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            required=$(gh api "/repos/${GH_REPO}/actions/runs/${run_id}/jobs?per_page=100" \
+              --jq '[.jobs[] | select(.name == "Required checks")][0].conclusion // ""')
+            missing=""
+            [ "$required" = success ] || missing=" [Required checks: ${required:-absent}]"
+            if [ -n "$missing" ]; then
+              echo "::notice::required CI jobs did not succeed:$missing; skipping."
+              proceed=false
             fi
           fi
 
