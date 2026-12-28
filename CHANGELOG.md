@@ -22,7 +22,7 @@ apply by juxtaposition, sets and maps carry a `set`/`map` head, `given`/`left`/`
 primitive signatures are curried, and constraints move to a trailing `where` clause.
 Every kernel `.hydra` source is reprinted in the new form.
 The parser still accepts the 0.18.1 forms, so most existing files keep working; the exceptions are listed under
-Breaking changes, and the [0.18.1 → 0.18.2 migration guide](https://claude.ai/artifact/65YxYRHtjmues853kfLcGf)
+Breaking changes, and the [0.18.1 → 0.18.2 migration guide](docs/migration/0.18.2.md)
 walks through them with examples.
 The release also brings a type-aware second pass to `.hydra` name resolution, omitted `none` fields, the operator
 and destructuring sugar, declaration-order comparison of union values, a VS Code grammar with a bundled language
@@ -32,7 +32,7 @@ server, and the Coq-to-Rocq rename.
 
 #### `.hydra` syntax
 
-See the [migration guide](https://claude.ai/artifact/65YxYRHtjmues853kfLcGf) for old/new examples of each item,
+See the [migration guide](docs/migration/0.18.2.md) for old/new examples of each item,
 and for a mechanical migration procedure.
 
 - **Six newly reserved words** ([#857](https://github.com/CategoricalData/hydra/issues/857)): `case`, `class`, `instance`, `kind`, `where` and `with` can no longer be
@@ -295,7 +295,7 @@ and for a mechanical migration procedure.
   `.hydra` declarations ([#857](https://github.com/CategoricalData/hydra/issues/857)).
 - The kernel-change recipe gains a "Ship a JSON migration" step: every breaking kernel change ships a module-JSON
   migration for `hydra-migrate` ([#926](https://github.com/CategoricalData/hydra/issues/926)).
-- The [0.18.1 → 0.18.2 migration guide](https://claude.ai/artifact/65YxYRHtjmues853kfLcGf) lists every breaking
+- The [0.18.1 → 0.18.2 migration guide](docs/migration/0.18.2.md) lists every breaking
   and reprinted `.hydra` form with old/new examples and a mechanical migration procedure.
 - The other hand-written specification pages use the 0.18.2 type notation ([#857](https://github.com/CategoricalData/hydra/issues/857)); the data model notes that
   omitted `none` fields are surface syntax ([#877](https://github.com/CategoricalData/hydra/issues/877)); the validation spec covers annotation terms on type definitions
