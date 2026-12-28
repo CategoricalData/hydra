@@ -400,6 +400,7 @@ hydraLibLists = standardLibrary [
     prim1     DefLists.last        Lists.last          (list x_) (optional x_),
     prim1     DefLists.length      Lists.length        (list x_) int32,
     prim2     DefLists.map         Lists.map           (funT x_ y_) (list x_) (list y_),
+    prim2     DefLists.mapGivens   Lists.mapGivens     (fun x_ (optional y_)) (list x_) (list y_),
     prim2     DefLists.mapList     Lists.mapList       (fun x_ (list y_)) (list x_) (list (list y_)),
     prim2     DefLists.mapOptional Lists.mapOptional   (fun x_ (list y_)) (optional x_) (list (optional y_)),
     prim2     DefLists.mapSet      Lists.mapSet        (fun xs_ (list ys_)) (set xs_) (list (set ys_)),

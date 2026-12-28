@@ -10,6 +10,7 @@ import qualified Hydra.Core.Overlay.Haskell.Dsl.Terms as Terms
 
 import qualified Control.Monad as CM
 import qualified Data.List as L
+import qualified Data.Maybe as Y
 import qualified Data.Set as S
 
 
@@ -109,6 +110,10 @@ length = L.length
 -- | Map a function over a list.
 map :: (a -> b) -> [a] -> [b]
 map = fmap
+
+-- | Map a partial function over a list, keeping only the present results.
+mapGivens :: (a -> Maybe b) -> [a] -> [b]
+mapGivens = Y.mapMaybe
 
 -- | Traverse a list in the list monad.
 mapList :: (a -> [b]) -> [a] -> [[b]]
