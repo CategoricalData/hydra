@@ -361,7 +361,7 @@ mapTerm       ::= 'map' '{' [mapEntry (',' mapEntry)*] '}'
                                                -- canonical (#857 R7); 'map{}' is the empty map;
                                                -- a space before '{' is accepted
                 | '{' '=' '}' | '{' mapEntry (',' mapEntry)* '}'
-                                               -- headless forms, still accepted; '{=}' is empty
+                                               -- headless forms, deprecated: removed in 0.20.0; '{=}' is empty
 mapEntry      ::= term '=' term
 optionalTerm  ::= 'given' term | 'none'       -- argument at postfix precedence, as for 'left'
 pairTerm      ::= '(' term ',' term ')'
@@ -376,7 +376,7 @@ recordTerm    ::= 'record' '(' name ')' termFields
 setTerm       ::= 'set' '{' [term (',' term)*] '}'
                                                -- canonical (#857 R7); 'set{}' is the empty set;
                                                -- a space before '{' is accepted
-                | '{' [term (',' term)*] '}'   -- headless form, still accepted; '{}' is the
+                | '{' [term (',' term)*] '}'   -- headless form, deprecated: removed in 0.20.0; '{}' is the
                                                -- empty set; '=' in entries means map
 typeApplicationTerm ::= term '⟨' type '⟩'      -- postfix
 typeLambdaTerm ::= 'Λ' binderName (',' binderName)* '.' term
@@ -520,7 +520,8 @@ wrapType      ::= 'wrap' type                  -- body type; no name at type lev
 
 -- Built-in type constructors apply by juxtaposition, like a named type (#857 R8): 'list int32',
 -- 'map string (list int32)'. Each argument is at postfix precedence, so a compound argument is
--- parenthesized. The angle-bracket forms are still accepted; the printer writes juxtaposition.
+-- parenthesized. The angle-bracket forms are deprecated and removed in 0.20.0; the printer writes
+-- juxtaposition.
 
 typeFields    ::= '{' [typeField (',' typeField)*] '}'
 typeField     ::= fieldName ':' type
@@ -848,7 +849,7 @@ only the ambiguous ones (§6.4), a choice that governs how a module is printed, 
 ```
 module        ::= moduleDoc? moduleHeader importDecl* definition*
                                                   -- the printer opens every module with the
-                                                  -- comment line '# hydra-syntax: 2' (#857 R11),
+                                                  -- comment line '# hydra-syntax: 3' (#857 R11),
                                                   -- naming the syntax version it was written in,
                                                   -- before the moduleDoc; it is an ordinary '#'
                                                   -- comment, which the parser skips and does
@@ -885,7 +886,7 @@ primitiveSig  ::= ':' [primitiveHeader]
                                                   -- position is never named or lazy
                 | [primitiveHeader]
                   '(' [primitiveParam (',' primitiveParam)*] ')' ':' type [positionAnnotation]
-                  [whereClause]                   -- the #837 form, still accepted
+                  [whereClause]                   -- the #837 form, deprecated: removed in 0.20.0
 primitiveHeader ::= ('∀' | 'forall') binderName (',' binderName)* '.' [schemeConstraints '⇒']
                                                   -- printed as '∀', and only for a
                                                   -- polymorphic primitive
@@ -897,6 +898,24 @@ primitiveParam ::= name ':' [lazy] type [positionAnnotation]
                                                   -- positionAnnotation: §3 (#857); a '@param' or
                                                   -- '@return' line overrides its description
 ```
+
+#### Syntax version marker
+
+The `# hydra-syntax: N` header names the syntax version a file was printed in.
+The rule for `N`: the header bumps whenever the printer's output is not readable by the previous release's parser.
+Version 2 is the form printed by 0.18.2.
+Version 3 is the form printed by 0.19.0, which adds forms 0.18.2 cannot read.
+Every `.hydra` source in the Hydra repository is reprinted before the release worktree is cut,
+so that a release's sources carry that release's marker.
+
+#### Deprecated input forms
+
+The parser accepts several 0.18.1 spellings that the printer no longer writes:
+`list<T>` and `map<K, V>` (and the other angle-bracket type constructors), `wrap(T)` as a type,
+headless `{…}` set and map literals, parenthesized primitive signatures, and `(c) ⇒` constraint headers.
+These forms are deprecated in 0.18.2 and removed in 0.20.0, after which each is a parse error.
+`hydra-migrate` reprints them in the current form.
+See the [0.18.2 migration guide](../migration/0.18.2.md#printed-differently).
 
 ### 6.2 Doc comments
 
