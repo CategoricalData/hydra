@@ -156,6 +156,8 @@ Total.
 
 **[HYDRA-CORE-LIB-LITERALS-BIGINT-TO-UINT16-CONVERTS-IN-RANGE] (requirement)** bigintToUint16 returns the uint16 with the same numeric value as the bigint, for a zero or typical in-range value.
 
+**[HYDRA-CORE-LIB-LITERALS-BIGINT-TO-UINT16-WRAPS-MODULO-OUT-OF-RANGE] (requirement)** bigintToUint16 on a value outside [0, 2^16-1] wraps modulo 2^16, so 2^16 yields 0 and -1 yields 2^16-1, on every host.
+
 ## bigintToUint32
 
 Convert a bigint to a uint32 (truncating).
@@ -175,6 +177,8 @@ bigintToUint32(x) returns x reduced modulo 2^32 as an unsigned uint32. Values ou
 Total.
 
 **[HYDRA-CORE-LIB-LITERALS-BIGINT-TO-UINT32-CONVERTS-IN-RANGE] (requirement)** bigintToUint32 returns the uint32 with the same numeric value as the bigint, for a zero or typical in-range value.
+
+**[HYDRA-CORE-LIB-LITERALS-BIGINT-TO-UINT32-WRAPS-MODULO-OUT-OF-RANGE] (requirement)** bigintToUint32 on a value outside [0, 2^32-1] wraps modulo 2^32, so 2^32 yields 0 and -1 yields 2^32-1, on every host.
 
 ## bigintToUint64
 
@@ -196,6 +200,8 @@ Total.
 
 **[HYDRA-CORE-LIB-LITERALS-BIGINT-TO-UINT64-CONVERTS-IN-RANGE] (requirement)** bigintToUint64 returns the uint64 with the same numeric value as the bigint, for a zero or typical in-range value.
 
+**[HYDRA-CORE-LIB-LITERALS-BIGINT-TO-UINT64-WRAPS-MODULO-OUT-OF-RANGE] (requirement)** bigintToUint64 on a value outside [0, 2^64-1] wraps modulo 2^64, so 2^64 yields 0 and -1 yields 2^64-1, on every host.
+
 ## bigintToUint8
 
 Convert a bigint to a uint8 (truncating).
@@ -215,6 +221,8 @@ bigintToUint8(x) returns x reduced modulo 2^8 as an unsigned uint8. Values outsi
 Total.
 
 **[HYDRA-CORE-LIB-LITERALS-BIGINT-TO-UINT8-CONVERTS-IN-RANGE] (requirement)** bigintToUint8 returns the uint8 with the same numeric value as the bigint, for a zero or typical in-range value.
+
+**[HYDRA-CORE-LIB-LITERALS-BIGINT-TO-UINT8-WRAPS-MODULO-OUT-OF-RANGE] (requirement)** bigintToUint8 on a value outside [0, 2^8-1] wraps modulo 2^8, so 2^8 yields 0 and -1 yields 2^8-1, on every host.
 
 ## binaryToBase64
 
