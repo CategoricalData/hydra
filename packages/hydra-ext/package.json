@@ -6,6 +6,10 @@
   "targetLanguages": ["haskell", "java", "python"],
   "dependencies": ["hydra-kernel", "hydra-rdf"],
   "textualSources": "all",
+  "hydraAuthored": [
+    "hydra.ext.ossie.coder",
+    "hydra.ext.ossie.model"
+  ],
   "modules": {
     "list": {
       "main": [
@@ -40,6 +44,8 @@
         "hydra.ext.json.schema.model",
         "hydra.ext.json.schema.serde",
         "hydra.ext.kusto.kql",
+        "hydra.ext.ossie.coder",
+        "hydra.ext.ossie.model",
         "hydra.ext.osv.schema",
         "hydra.ext.parquet.format",
         "hydra.ext.pegasus.coder",

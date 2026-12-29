@@ -1,0 +1,325 @@
+# hydra-syntax: 2
+## A model of the Apache Ossie (incubating; formerly Open Semantic Interchange) core specification, Layer 1 (Model Definition). The model follows the document shape of specification version 0.3.0.dev0 (the 0.3.0-incubating development line), in which the semantic model is the document root and there is no semantic_model array; see https://github.com/apache/ossie/blob/b683d154540644a0cf258ee90982e6e6b2db3330/core-spec/spec.md and the JSON Schema core-spec/ossie-schema.json at the same commit (apache/ossie b683d154540644a0cf258ee90982e6e6b2db3330). Expressions are kept as opaque strings, and nonportable extensions are carried but not interpreted. Field names are the camelCase forms of the specification's snake_case keys (aiContext for ai_context, and so on); the Ossie coder maps between the two. Layers 2 and 3, the ontology specification, and parsing of SQL expressions are out of scope.
+module hydra.ext.ossie.model
+
+import hydra.core.json.model
+
+## Additional context for AI tools. The specification allows either a plain string or an object.
+type AiContext = union{
+
+  ## A plain-string context
+  text: string,
+
+  ## A structured context
+  structured: AiContextObject}
+
+## The object form of AI context. Additional keys are permitted by the specification and are preserved in 'other'.
+type AiContextObject = record{
+
+  ## Sample questions or use cases
+  examples: optional (list string),
+
+  ## Instructions for AI on how to use this entity
+  instructions: optional string,
+
+  ## Keys other than the three named ones, kept uninterpreted and in document order
+  other: optional (list (string, Value)),
+
+  ## Alternative names and terms
+  synonyms: optional (list string)}
+
+## The maximum number of matching rows on each side of a relationship, from 'from' to 'to'. Informational only; when absent, ManyToOne is assumed.
+type Cardinality = union{
+
+  ## Each 'from' row matches at most one 'to' row
+  manyToOne: unit,
+
+  ## Both conditions of ManyToOne and OneToMany hold
+  oneToOne: unit,
+
+  ## Each 'to' row matches at most one 'from' row
+  oneToMany: unit}
+
+## Logical data type of a field or metric, independent of its role and physical representation. Omit the datatype when it is unknown.
+type DataType = union{
+
+  ## Variable-length Unicode character data; length and collation are unspecified
+  string: unit,
+
+  ## Exact integral number; width and signedness are unspecified
+  integer: unit,
+
+  ## Exact base-10 number; precision and scale are unspecified
+  decimal: unit,
+
+  ## Approximate floating-point number
+  float: unit,
+
+  ## Logical two-valued truth type
+  boolean: unit,
+
+  ## Calendar date with no time-of-day component
+  date: unit,
+
+  ## Time-of-day with no date or timezone
+  time: unit,
+
+  ## Local/civil date and time with no timezone or offset
+  dateTime: unit,
+
+  ## Date and time with sufficient offset or timezone context to identify an instant
+  dateTimeTz: unit,
+
+  ## Known type outside the portable vocabulary
+  opaque: unit}
+
+## Logical dataset representing a business entity (fact or dimension table)
+type Dataset = record{
+
+  ## Unique identifier for the dataset
+  name: string,
+
+  ## A reference to a table or view, or a query
+  source: Source,
+
+  ## Dataset fields that uniquely identify rows, each named once
+  primaryKey: optional (list string),
+
+  ## Unique key definitions, each a list of dataset fields naming each field once
+  uniqueKeys: optional (list (list string)),
+
+  ## Human-readable description
+  description: optional string,
+
+  ## Additional context for AI tools
+  aiContext: optional AiContext,
+
+  ## Row-level attributes for grouping, filtering, and metric expressions
+  fields: optional (list Field),
+
+  ## Dataset-scoped metrics which resolve entirely within this dataset
+  metrics: optional (list Metric),
+
+  ## Vendor-specific attributes
+  nonportableExtensions: optional (list NonportableExtension)}
+
+## The aggregation a consumer should suggest for a field. Sample statistics are used for stddev and variance.
+type DefaultAggregation = union{
+  sum: unit,
+  avg: unit,
+  min: unit,
+  max: unit,
+  count: unit,
+  countDistinct: unit,
+  median: unit,
+  stddev: unit,
+  variance: unit,
+
+  ## Do not aggregate implicitly
+  none: unit}
+
+## The time bucket to suggest for a time dimension
+type DefaultTimeGranularity = union{
+  day: unit,
+  week: unit,
+  month: unit,
+  quarter: unit,
+  year: unit,
+
+  ## The consumer chooses from the query's time range
+  auto: unit}
+
+## Whether a higher value of a metric is better
+type DesiredDirection = union{
+  higherIsBetter: unit,
+  lowerIsBetter: unit,
+  neutral: unit}
+
+## An expression in a specific nonportable dialect
+type DialectExpression = record{
+
+  ## The expression language. Any non-empty string is accepted, and every value is opaque.
+  dialect: string,
+
+  ## The expression text, opaque
+  expression: string}
+
+## Dimension metadata
+type Dimension = record{
+
+  ## Temporal-role marker, independent of the field's data type. When unset, consumers treat date, time and datetime fields as time dimensions.
+  isTime: optional boolean}
+
+## An expression with multi-dialect support. At least one of 'sql' and 'nonportableDialects' must be present.
+type Expression = record{
+
+  ## The primary, portable expression, written in OSSIE_SQL_2026 and kept as an opaque string
+  sql: optional string,
+
+  ## Vendor-specific variants of the expression; their semantics are undefined to Ossie
+  nonportableDialects: optional (list DialectExpression)}
+
+## A row-level attribute for grouping, filtering, and metric expressions
+type Field = record{
+
+  ## Unique identifier for the field within the dataset
+  name: string,
+
+  ## The field's expression
+  expression: Expression,
+
+  ## Dimension metadata
+  dimension: optional Dimension,
+
+  ## Label for categorization
+  label: optional string,
+
+  ## Name shown to users in place of the name. Not an identifier.
+  displayName: optional string,
+
+  ## Human-readable description
+  description: optional string,
+
+  ## Logical data type
+  datatype: optional DataType,
+
+  ## Additional context for AI tools
+  aiContext: optional AiContext,
+
+  ## Metadata that does not change query results
+  extendedMetadata: optional FieldExtendedMetadata,
+
+  ## Vendor-specific attributes
+  nonportableExtensions: optional (list NonportableExtension)}
+
+## Optional field metadata that does not change query results
+type FieldExtendedMetadata = record{
+
+  ## The aggregation a consumer should suggest
+  defaultAggregation: optional DefaultAggregation,
+
+  ## The time bucket to suggest for a time dimension
+  defaultTimeGranularity: optional DefaultTimeGranularity,
+
+  ## When true, omit the field from field lists. Still queryable; not access control.
+  hidden: optional boolean,
+
+  ## UI groups, such as folders. Not a hierarchy.
+  groupLabels: optional (list string)}
+
+## A quantitative measure defined on business data
+type Metric = record{
+
+  ## Unique identifier for the metric
+  name: string,
+
+  ## The metric's expression
+  expression: Expression,
+
+  ## Name shown to users in place of the name. Not an identifier.
+  displayName: optional string,
+
+  ## Human-readable description of what the metric measures
+  description: optional string,
+
+  ## Logical data type
+  datatype: optional DataType,
+
+  ## Additional context for AI tools
+  aiContext: optional AiContext,
+
+  ## Metadata that does not change query results
+  extendedMetadata: optional MetricExtendedMetadata,
+
+  ## Vendor-specific attributes
+  nonportableExtensions: optional (list NonportableExtension)}
+
+## Optional metric metadata that does not change query results
+type MetricExtendedMetadata = record{
+
+  ## Whether a higher value of the metric is better
+  desiredDirection: optional DesiredDirection,
+
+  ## When true, omit the metric from field lists. Still queryable; not access control.
+  hidden: optional boolean,
+
+  ## UI groups, such as folders. Not a hierarchy.
+  groupLabels: optional (list string)}
+
+## Vendor-specific state that Ossie carries and does not interpret
+type NonportableExtension = record{
+
+  ## The vendor name. Any non-empty string is accepted.
+  vendorName: string,
+
+  ## Vendor-defined data, as a JSON object in document order
+  data: list (string, Value)}
+
+## Equality conditions between the fields of two datasets
+type Relationship = record{
+
+  ## Unique identifier for the relationship
+  name: string,
+
+  ## The dataset containing the fromColumns
+  from: string,
+
+  ## The dataset containing the toColumns
+  to: string,
+
+  ## Field names in the 'from' dataset; ordered to correspond to toColumns
+  fromColumns: list string,
+
+  ## Field names in the 'to' dataset; ordered to correspond to fromColumns
+  toColumns: list string,
+
+  ## The relationship cardinality; ManyToOne when absent
+  cardinality: optional Cardinality,
+
+  ## Additional context for AI tools
+  aiContext: optional AiContext,
+
+  ## Vendor-specific attributes
+  nonportableExtensions: optional (list NonportableExtension)}
+
+## A complete Ossie semantic model; the root of an Ossie document
+type SemanticModel = record{
+
+  ## The Apache Ossie specification version of the document
+  version: string,
+
+  ## Unique identifier for the semantic model
+  name: string,
+
+  ## Human-readable description
+  description: optional string,
+
+  ## Additional context for AI tools
+  aiContext: optional AiContext,
+
+  ## Collection of logical datasets; non-empty in a valid document
+  datasets: list Dataset,
+
+  ## How the datasets are connected
+  relationships: optional (list Relationship),
+
+  ## Model-scoped metrics, for aggregations that span datasets
+  metrics: optional (list Metric),
+
+  ## Vendor-specific attributes
+  nonportableExtensions: optional (list NonportableExtension)}
+
+## A reference to a table or view, or a query. A string has a consumer-specific meaning; an object is identified by its kind.
+type Source = union{
+
+  ## A string naming a table or view, or containing a query
+  text: string,
+
+  ## A table or view named by its parts
+  table: TableSource}
+
+## A table or view, named by its parts
+type TableSource = record{
+
+  ## Name parts, outermost first; the last part names the table or view. Each part is one name as stored.
+  identifier: list string}

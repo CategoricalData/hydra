@@ -1,0 +1,333 @@
+# hydra-syntax: 2
+## Reading and writing Apache Ossie documents (JSON and YAML) as hydra.ext.ossie.model terms. An Ossie document is first rewritten into Hydra's own JSON encoding of the model (snake_case keys become camelCase, strings or objects in union positions become tagged variants, enumeration spellings change, and opaque vendor data becomes tagged JSON values), and is then decoded by the kernel's type-directed JSON decoder. Writing is the reverse. Unknown keys and unknown enumeration values are rejected on reading, and missing required fields are rejected by the decoder. The set of known keys is shared by all types rather than checked per type, and the minimum list lengths and uniqueness constraints of the Ossie schema are not yet enforced.
+module hydra.ext.ossie.coder
+
+import hydra.core.json.decode
+import hydra.core.json.encode
+import hydra.core.json.model
+import hydra.core.json.yaml.decode
+import hydra.core.json.yaml.encode
+import hydra.core.lib.eithers as eithers
+import hydra.core.lib.equality
+import hydra.core.lib.lists as lists
+import hydra.core.lib.logic
+import hydra.core.lib.maps as maps
+import hydra.core.lib.optionals
+import hydra.core.lib.pairs
+import hydra.core.lib.strings as strings
+import hydra.core.model
+import hydra.core.yaml.model
+
+## Rewrite the value of an ai_context key: a string becomes the text variant, an object becomes the structured variant
+term aiContextFromOssie = λv. case Value v {
+    string s = right Value{object = [("text", Value{string = s})]},
+    object ps = let known := lists.filter (λp. lists.member (first p) ["examples", "instructions", "synonyms"]) ps,
+        other := lists.filter (λp. not (lists.member (first p) ["examples", "instructions", "synonyms"])) ps
+      in right Value{
+        object = [
+          (
+            "structured",
+            Value{
+              object = lists.concat2
+                  known
+                  (ifElse
+                    (lists.isEmpty other)
+                    []
+                    [("other", Value{array = lists.map (λp. pairObject (first p) (plainToTagged (second p))) other})])})]},
+    _ = left "ai_context must be a string or an object"}
+
+## Rewrite the structured or text variant of aiContext back into an ai_context value
+term aiContextToOssie = λv. case Value v {
+    object ps = let tag := lists.head ps in match
+        tag
+        (left "empty aiContext variant")
+        (λt. ifElse
+          (equal (first t) "text")
+          (right (second t))
+          (case Value (second t) {
+            object fs = let known := lists.filter (λp. not (equal (first p) "other")) fs,
+                other := lists.filter (λp. equal (first p) "other") fs
+              in eithers.map
+                (λextra. Value{object = lists.concat2 known (lists.concat extra)})
+                (eithers.mapList
+                  (λp. case Value (second p) {
+                    array xs = eithers.mapList
+                        (λx. eithers.map (λtv. (first (unpair x), tv)) (taggedToPlain (second (unpair x))))
+                        xs,
+                    _ = left "expected an array of pairs"})
+                  other),
+            _ = left "expected a structured aiContext"})),
+    _ = left "expected an aiContext variant"}
+
+## Decode an Ossie JSON document to a hydra.ext.ossie.model.SemanticModel term, given the types in scope
+term decodeJson = λtypes, value. match
+  (maps.lookup modelName types)
+  (left "the Ossie model type is not in scope")
+  (λt. eithers.bind (ossieToHydra value) (λv. fromJson types false modelName t v))
+
+## Decode an Ossie YAML document to a hydra.ext.ossie.model.SemanticModel term, given the types in scope
+term decodeYaml = λtypes, node. eithers.bind (yamlToJson node) (λv. decodeJson types v)
+
+## Encode a hydra.ext.ossie.model.SemanticModel term as an Ossie JSON document, given the types in scope
+term encodeJson = λtypes, m. match
+  (maps.lookup modelName types)
+  (left "the Ossie model type is not in scope")
+  (λt. eithers.bind (toJson types false modelName t m) hydraToOssie)
+
+## Encode a hydra.ext.ossie.model.SemanticModel term as an Ossie YAML document, given the types in scope
+term encodeYaml = λtypes, m. eithers.map (λv. jsonToYaml v) (encodeJson types m)
+
+## The enumeration-valued keys: Ossie key, then the Hydra key and the (Ossie spelling, Hydra spelling) pairs of its values
+term enumSpecs = [
+  (
+    "cardinality",
+    ("cardinality", [("ManyToOne", "manyToOne"), ("OneToMany", "oneToMany"), ("OneToOne", "oneToOne")])),
+  (
+    "datatype",
+    (
+      "datatype",
+      [
+        ("Boolean", "boolean"),
+        ("Date", "date"),
+        ("DateTime", "dateTime"),
+        ("DateTimeTz", "dateTimeTz"),
+        ("Decimal", "decimal"),
+        ("Float", "float"),
+        ("Integer", "integer"),
+        ("Opaque", "opaque"),
+        ("String", "string"),
+        ("Time", "time")])),
+  (
+    "default_aggregation",
+    (
+      "defaultAggregation",
+      [
+        ("avg", "avg"),
+        ("count", "count"),
+        ("count_distinct", "countDistinct"),
+        ("max", "max"),
+        ("median", "median"),
+        ("min", "min"),
+        ("none", "none"),
+        ("stddev", "stddev"),
+        ("sum", "sum"),
+        ("variance", "variance")])),
+  (
+    "default_time_granularity",
+    (
+      "defaultTimeGranularity",
+      [
+        ("auto", "auto"),
+        ("day", "day"),
+        ("month", "month"),
+        ("quarter", "quarter"),
+        ("week", "week"),
+        ("year", "year")])),
+  (
+    "desired_direction",
+    (
+      "desiredDirection",
+      [("higher_is_better", "higherIsBetter"), ("lower_is_better", "lowerIsBetter"), ("neutral", "neutral")]))]
+
+## Convert an enumeration value with the given (from, to) spelling table, failing on an unknown value
+term enumValue = λtable, v. case Value v {
+    string s = match
+        (maps.lookup s (maps.fromList table))
+        (left (strings.concat ["unknown enumeration value: ", s]))
+        (λt. right Value{string = t}),
+    _ = left "expected an enumeration string"}
+
+## Rewrite one key/value pair of an Ossie object, failing on a key the specification does not define
+term fromOssiePair = λp. match
+  (maps.lookup (first p) (maps.fromList keyPairs))
+  (left (strings.concat ["unknown key: ", first p]))
+  (λk. eithers.map (λv. (k, v)) (fromOssieValue (first p) (second p)))
+
+## Rewrite a value found under an Ossie key into its Hydra form
+term fromOssieValue = λkey, v.
+  let enumSpec := maps.lookup key (maps.fromList enumSpecs)
+  in match
+    enumSpec
+    (ifElse
+      (equal key "ai_context")
+      (aiContextFromOssie v)
+      (ifElse
+        (equal key "source")
+        (sourceFromOssie v)
+        (ifElse
+          (equal key "data")
+          (case Value v {
+            object ps = right Value{array = lists.map (λp. pairObject (first p) (plainToTagged (second p))) ps},
+            _ = left "data must be an object"})
+          (case Value v {
+            array xs = eithers.map (λys. Value{array = ys}) (eithers.mapList (λx. fromOssieValue key x) xs),
+            object ps = eithers.map (λqs. Value{object = qs}) (eithers.mapList fromOssiePair ps),
+            _ = right v}))))
+    (λspec. enumValue (second spec) v)
+
+## Rewrite a document in Hydra's JSON encoding of the model back into an Ossie document
+term hydraToOssie = λv. toOssieValue "" v
+
+## The Ossie keys with a different Hydra spelling, as (Ossie key, Hydra key); single-word keys map to themselves
+term keyPairs = [
+  ("ai_context", "aiContext"),
+  ("cardinality", "cardinality"),
+  ("data", "data"),
+  ("datasets", "datasets"),
+  ("datatype", "datatype"),
+  ("default_aggregation", "defaultAggregation"),
+  ("default_time_granularity", "defaultTimeGranularity"),
+  ("description", "description"),
+  ("desired_direction", "desiredDirection"),
+  ("dialect", "dialect"),
+  ("dimension", "dimension"),
+  ("display_name", "displayName"),
+  ("expression", "expression"),
+  ("extended_metadata", "extendedMetadata"),
+  ("fields", "fields"),
+  ("from", "from"),
+  ("from_columns", "fromColumns"),
+  ("group_labels", "groupLabels"),
+  ("hidden", "hidden"),
+  ("is_time", "isTime"),
+  ("label", "label"),
+  ("metrics", "metrics"),
+  ("name", "name"),
+  ("nonportable_dialects", "nonportableDialects"),
+  ("nonportable_extensions", "nonportableExtensions"),
+  ("primary_key", "primaryKey"),
+  ("relationships", "relationships"),
+  ("source", "source"),
+  ("sql", "sql"),
+  ("to", "to"),
+  ("to_columns", "toColumns"),
+  ("unique_keys", "uniqueKeys"),
+  ("vendor_name", "vendorName"),
+  ("version", "version")]
+
+## The name of the model's root type
+term modelName = wrap(Name){"hydra.ext.ossie.model.SemanticModel"}
+
+## Rewrite an Ossie document in Hydra's JSON encoding of the model
+term ossieToHydra = λv. case Value v {
+    object ps = eithers.map (λqs. Value{object = qs}) (eithers.mapList fromOssiePair ps),
+    _ = left "an Ossie document must be an object"}
+
+## Build the {"first": k, "second": v} encoding of a pair
+term pairObject = λk, v. Value{object = [("first", Value{string = k}), ("second", v)]}
+
+## Rewrite plain JSON as a tagged hydra.core.json.model.Value in Hydra's JSON encoding
+term plainToTagged = λv. case Value v {
+    array xs = Value{object = [("array", Value{array = lists.map plainToTagged xs})]},
+    boolean b = Value{object = [("boolean", Value{boolean = b})]},
+    null _ = Value{string = "null"},
+    number n = Value{object = [("number", Value{number = n})]},
+    object ps = Value{
+      object = [("object", Value{array = lists.map (λp. pairObject (first p) (plainToTagged (second p))) ps})]},
+    string s = Value{object = [("string", Value{string = s})]}}
+
+## Rewrite the value of a source key: a string becomes the text variant, a table object the table variant
+term sourceFromOssie = λv. case Value v {
+    string s = right Value{object = [("text", Value{string = s})]},
+    object ps = let fieldMap := maps.fromList ps in match
+        (maps.lookup "kind" fieldMap)
+        (left "an object source requires a kind")
+        (λk. case Value k {
+          string kindName = ifElse
+              (equal kindName "table")
+              (match
+                (maps.lookup "identifier" fieldMap)
+                (left "a table source requires an identifier")
+                (λi. right Value{object = [("table", Value{object = [("identifier", i)]})]}))
+              (left (strings.concat ["unsupported source kind: ", kindName])),
+          _ = left "a source kind must be a string"}),
+    _ = left "source must be a string or an object"}
+
+## Rewrite the text or table variant of source back into a source value
+term sourceToOssie = λv. case Value v {
+    object ps = match
+        (lists.head ps)
+        (left "empty source variant")
+        (λt. ifElse
+          (equal (first t) "text")
+          (right (second t))
+          (case Value (second t) {
+            object fs = match
+                (maps.lookup "identifier" (maps.fromList fs))
+                (left "a table source requires an identifier")
+                (λi. right Value{object = [("kind", Value{string = "table"}), ("identifier", i)]}),
+            _ = left "expected a table source"})),
+    _ = left "expected a source variant"}
+
+## Rewrite a tagged hydra.core.json.model.Value in Hydra's JSON encoding back to plain JSON
+term taggedToPlain = λv. case Value v {
+    object ps = match
+        (lists.head ps)
+        (left "empty tagged value")
+        (λt. let tag := first t, payload := second t in ifElse
+          (equal tag "array")
+          (case Value payload {
+            array xs = eithers.map (λys. Value{array = ys}) (eithers.mapList taggedToPlain xs),
+            _ = left "expected an array"})
+          (ifElse
+            (equal tag "object")
+            (case Value payload {
+              array xs = eithers.map
+                  (λqs. Value{object = qs})
+                  (eithers.mapList
+                    (λx. case Value x {
+                      object es = match
+                          (lists.uncons es)
+                          (left "expected a pair")
+                          (λu. match
+                            (lists.uncons (second u))
+                            (left "expected a pair")
+                            (λv2. eithers.map
+                              (λtv. (first (unpair x), tv))
+                              (taggedToPlain (second (first v2))))),
+                      _ = left "expected a pair"})
+                    xs),
+              _ = left "expected an array of pairs"})
+            (ifElse
+              (or (equal tag "boolean") (or (equal tag "number") (equal tag "string")))
+              (right payload)
+              (left (strings.concat ["unknown tagged value variant: ", tag]))))),
+    string s = ifElse (equal s "null") (right Value{null}) (left "unknown tagged value"),
+    _ = left "expected a tagged value"}
+
+## Rewrite one key/value pair of a Hydra-encoded object into Ossie form
+term toOssiePair = λp. match
+  (maps.lookup (first p) (maps.fromList (lists.map (λk. (second k, first k)) keyPairs)))
+  (left (strings.concat ["unknown key: ", first p]))
+  (λk. eithers.map (λv. (k, v)) (toOssieValue (first p) (second p)))
+
+## Rewrite a value found under a Hydra key into its Ossie form
+term toOssieValue = λkey, v. match
+  (lists.head (lists.filter (λs. equal (first (second s)) key) enumSpecs))
+  (ifElse
+    (equal key "aiContext")
+    (aiContextToOssie v)
+    (ifElse
+      (equal key "source")
+      (sourceToOssie v)
+      (ifElse
+        (equal key "data")
+        (case Value v {
+          array xs = eithers.map
+              (λqs. Value{object = qs})
+              (eithers.mapList
+                (λx. eithers.map (λtv. (first (unpair x), tv)) (taggedToPlain (second (unpair x))))
+                xs),
+          _ = left "expected an array of pairs"})
+        (case Value v {
+          array xs = eithers.map (λys. Value{array = ys}) (eithers.mapList (λx. toOssieValue key x) xs),
+          object ps = eithers.map (λqs. Value{object = qs}) (eithers.mapList toOssiePair ps),
+          _ = right v}))))
+  (λs. enumValue (lists.map (λp. (second p, first p)) (second (second s))) v)
+
+## Split a {"first": k, "second": v} object into its key and value, with a null value when malformed
+term unpair = λv. case Value v {
+    object ps = let m := maps.fromList ps in (
+      match (maps.lookup "first" m) "" (λf. case Value f {string s = s, _ = ""}),
+      maps.findWithDefault Value{null} "second" m),
+    _ = ("", Value{null})}

@@ -48,6 +48,8 @@ import qualified Hydra.Sources.Other.AzureDtld as AzureDtld
 import qualified Hydra.Sources.Other.Datalog as Datalog
 import qualified Hydra.Sources.Other.GeoJson as GeoJson
 import qualified Hydra.Sources.Other.IanaRelations as IanaRelations
+import qualified Hydra.Sources.Other.OssieCoder as OssieCoder
+import qualified Hydra.Sources.Other.OssieModel as OssieModel
 import qualified Hydra.Sources.Other.Osv as Osv
 import qualified Hydra.Sources.Other.StacItems as StacItems
 import qualified Hydra.Sources.Parquet.Format as ParquetFormat
@@ -101,6 +103,8 @@ mainModules = [
   JsonSchemaLanguage.module_,
   JsonSchemaSerde.module_,
   Kql.module_,
+  OssieCoder.module_,
+  OssieModel.module_,
   Osv.module_,
   ParquetFormat.module_,
   PdlSyntax.module_,
