@@ -48,6 +48,7 @@ term allTests =
       optionalFieldOmissionGroup,
       parameterAnnotationGroup,
       parseModulesGroup,
+      precedenceGroup,
       primitiveProvisionGroup,
       primitiveSignatureSyntaxGroup,
       quotationGroup,
@@ -55,6 +56,7 @@ term allTests =
       sourcePositionGroup,
       syntaxRevisionGroup,
       termDocCommentGroup,
+      typeAndErrorCornersGroup,
       typeSourceSpanGroup,
       unqualifiedNamesGroup],
     cases = []}
@@ -7680,6 +7682,123 @@ term parseModulesGroup =
         tags = [],
         provisions = []}]}
 
+## Precedence and associativity corners of the textual syntax (syntax.md §3, #711). Expected strings are hand-computed from the spec (unverified until run)
+term precedenceGroup =
+  TestGroup{
+    name = "precedence corners",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "precedence: prefix ! is looser than application: !f x is !(f x)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "!f x"),
+            expected = λ_. "!(f x)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "precedence: prefix ! is tighter than *: !a * b is (not a) * b",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "!a * b"),
+            expected = λ_. "!a * b"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "precedence: double negation prints with parentheses",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "!!a"),
+            expected = λ_. "!(!a)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "precedence: comparisons are left-associative on input: a < b == c is (a < b) == c",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "a < b == c"),
+            expected = λ_. "(a < b) == c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "precedence: a pipeline's right side may be an operator expression, printed prefix when over-applied",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "x |> f + g"),
+            expected = λ_. "hydra.core.lib.math.add f g x"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "precedence: a lambda body extends over an operator expression",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "λx. x + 1:int32"),
+            expected = λ_. "λx. x + 1:int32"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "precedence: a keyword constructor's argument is one postfix term: left f x is (left f) x",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "left f x"),
+            expected = λ_. "(left f) x"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "precedence: a postfix annotation belongs to the keyword argument: left x@m is left (x@m)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "left x@m"),
+            expected = λ_. "left (x@m)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "precedence: an annotated function applies to its argument without parentheses",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(f@m) x"),
+            expected = λ_. "f@m x"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "precedence: type applications chain left and bind tighter than application",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm "(f x)⟨a⟩⟨b⟩ y"),
+            expected = λ_. "(f x)⟨a⟩⟨b⟩ y"}},
+        tags = [],
+        provisions = []}]}
+
 ## Primitive '@requirement'/'@recommendation' provision-name qualification (#711/#837)
 term primitiveProvisionGroup =
   TestGroup{
@@ -7777,6 +7896,30 @@ term primitiveSignatureSyntaxGroup =
                   (parseModule
                     "module test.alpha\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\nprimitive isAlpha : (char: int32) → boolean"),
             expected = λ_. "the character to test, as a Unicode code point"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a primitive parameter named like a reserved word round-trips (#999)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "module test.reserved\n\nprimitive f (`type`: int32, `list`: string) : string"),
+            expected = λ_. "# hydra-syntax: 2\nmodule test.reserved\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive f : (`type`: int32) → (`list`: string) → string"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a primitive signature with a type variable named 'lazy' round-trips (#999)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. moduleDefinition m)
+                  (parseModule
+                    "module test.lazyvar\n\nprimitive i : ∀lazy. (x: `lazy`) → `lazy`"),
+            expected = λ_. "# hydra-syntax: 2\nmodule test.lazyvar\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive i : ∀lazy. (x: `lazy`) → `lazy`"}},
         tags = [],
         provisions = []}]}
 
@@ -9565,6 +9708,42 @@ term syntaxRevisionGroup =
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
+        name = "an empty annotation layer is kept",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt. case Term t {
+                      annotated at = model.term (AnnotatedTerm/body at),
+                      _ = "not annotated"})
+                  (parseTerm
+                    "x@map{}"),
+            expected = λ_. "x"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "an empty annotation layer round-trips",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.term t2)
+                  (parseTerm
+                    (model.term
+                      Term{
+                        annotated = AnnotatedTerm{
+                          body = Term{
+                            variable = Name{"x"}},
+                          annotation = Term{map = maps.empty}}})),
+            expected = λ_. model.term
+                  Term{
+                    annotated = AnnotatedTerm{
+                      body = Term{
+                        variable = Name{"x"}},
+                      annotation = Term{map = maps.empty}}}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
         name = "an annotated annotation payload is parenthesized",
         case = TestCase{
           universal = UniversalTestCase{
@@ -10721,6 +10900,57 @@ term termDocCommentGroup =
                                     [
                                       (Term{variable = Name{"description"}}, Term{literal = Literal{string = "Get a character by index"}}),
                                       (Term{variable = Name{"availableSince"}}, Term{literal = Literal{string = "0.17.6"}})]}}}}}]}}},
+        tags = [],
+        provisions = []}]}
+
+## Type-precedence and parse-error corners of the textual syntax (syntax.md §2.6, §3, #711). Expected values are hand-computed from the spec (unverified until run)
+term typeAndErrorCornersGroup =
+  TestGroup{
+    name = "type and parse-error corners",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "type precedence: → is right-associative and type application binds tighter: list a → b → c",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.type t2)
+                  (parseType "list a -> (b -> c)"),
+            expected = λ_. "list a → b → c"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "type precedence: a forall inside a function codomain parses without parentheses (binder body extends right)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λt2. model.type t2)
+                  (parseType "a → forall b. b"),
+            expected = λ_. "a → (forall b. b)"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parse error precedence: a numeric suffix must abut the digits",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. "parse error")
+                  (λt2. model.term t2)
+                  (parseTerm "42 :int32"),
+            expected = λ_. "parse error"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "parse error precedence: a binary operator must be surrounded by whitespace",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. "parse error")
+                  (λt2. model.term t2)
+                  (parseTerm "a +b"),
+            expected = λ_. "parse error"}},
         tags = [],
         provisions = []}]}
 

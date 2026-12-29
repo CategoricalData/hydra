@@ -836,14 +836,17 @@ term checkUndefinedTypeVariablesInType = λpath, cx, typ, mkError.
     none
     (λfirstUndefined. mkError firstUndefined)
 
-## Check a type scheme for type variables not bound by the scheme or the current scope
+## Check a type scheme for type variables not bound by the scheme or the current scope, and for constraints on a variable the scheme does not quantify
 term checkUndefinedTypeVariablesInTypeScheme = λpath, cx, ts, mkError.
   let freeVars := freeVariablesInTypeScheme ts in
   let resolvedNames := sets.union
       (Graph/typeVariables cx)
       (sets.fromList
         (maps.keys (Graph/schemaTypes cx))) in
-  let undefined := sets.difference freeVars resolvedNames in
+  let unquantified := sets.difference
+      (sets.fromList (maps.keys (TypeScheme/constraints ts)))
+      (sets.fromList (TypeScheme/variables ts)) in
+  let undefined := sets.union (sets.difference freeVars resolvedNames) unquantified in
   optionals.match
     (lists.head (sets.toList undefined))
     none

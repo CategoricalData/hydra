@@ -8917,6 +8917,314 @@ term allTests =
             tags = [],
             provisions = []}]},
       TestGroup{
+        name = "integer decoding range",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "int8 128 is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "rejected")
+                      (λdecoded. concat2 "unexpected: " (`term` decoded))
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int8`}}}) Value{number = 128}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int8`}}} Value{number = 128})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int8`}}} Value{number = 128})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. "rejected"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int8 -129 is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "rejected")
+                      (λdecoded. concat2 "unexpected: " (`term` decoded))
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int8`}}}) Value{number = -129}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int8`}}} Value{number = -129})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int8`}}} Value{number = -129})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. "rejected"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int16 32768 is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "rejected")
+                      (λdecoded. concat2 "unexpected: " (`term` decoded))
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int16`}}}) Value{number = 32768}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int16`}}} Value{number = 32768})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int16`}}} Value{number = 32768})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. "rejected"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int32 2147483648 is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "rejected")
+                      (λdecoded. concat2 "unexpected: " (`term` decoded))
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}}) Value{number = 2147483648}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = 2147483648})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = 2147483648})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. "rejected"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int32 -2147483649 is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "rejected")
+                      (λdecoded. concat2 "unexpected: " (`term` decoded))
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}}) Value{number = -2147483649}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = -2147483649})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = -2147483649})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. "rejected"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "uint8 256 is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "rejected")
+                      (λdecoded. concat2 "unexpected: " (`term` decoded))
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint8`}}}) Value{number = 256}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint8`}}} Value{number = 256})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint8`}}} Value{number = 256})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. "rejected"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "uint8 -1 is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "rejected")
+                      (λdecoded. concat2 "unexpected: " (`term` decoded))
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint8`}}}) Value{number = -1}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint8`}}} Value{number = -1})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint8`}}} Value{number = -1})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. "rejected"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "uint16 65536 is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "rejected")
+                      (λdecoded. concat2 "unexpected: " (`term` decoded))
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint16`}}}) Value{number = 65536}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint16`}}} Value{number = 65536})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint16`}}} Value{number = 65536})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. "rejected"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "uint32 -1 is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "rejected")
+                      (λdecoded. concat2 "unexpected: " (`term` decoded))
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint32`}}}) Value{number = -1}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint32`}}} Value{number = -1})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint32`}}} Value{number = -1})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. "rejected"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "uint32 4294967296 is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "rejected")
+                      (λdecoded. concat2 "unexpected: " (`term` decoded))
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint32`}}}) Value{number = 4294967296}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint32`}}} Value{number = 4294967296})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint32`}}} Value{number = 4294967296})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. "rejected"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int32 1.5 is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "rejected")
+                      (λdecoded. concat2 "unexpected: " (`term` decoded))
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}}) Value{number = 1.5}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = 1.5})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = 1.5})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. "rejected"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int32 2.9 is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "rejected")
+                      (λdecoded. concat2 "unexpected: " (`term` decoded))
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}}) Value{number = 2.9}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = 2.9})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = 2.9})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. "rejected"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int32 -1.5 is rejected",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "rejected")
+                      (λdecoded. concat2 "unexpected: " (`term` decoded))
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}}) Value{number = -1.5}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = -1.5})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = -1.5})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. "rejected"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int8 127 is accepted",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. e)
+                      (λdecoded. `term` decoded)
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int8`}}}) Value{number = 127}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int8`}}} Value{number = 127})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int8`}}} Value{number = 127})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. `term` Term{literal = Literal{integer = IntegerValue{int8 = 127:int8}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int8 -128 is accepted",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. e)
+                      (λdecoded. `term` decoded)
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int8`}}}) Value{number = -128}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int8`}}} Value{number = -128})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int8`}}} Value{number = -128})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. `term` Term{literal = Literal{integer = IntegerValue{int8 = -128:int8}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "uint8 255 is accepted",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. e)
+                      (λdecoded. `term` decoded)
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint8`}}}) Value{number = 255}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint8`}}} Value{number = 255})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint8`}}} Value{number = 255})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. `term` Term{literal = Literal{integer = IntegerValue{uint8 = 255:uint8}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int32 2147483647 is accepted",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. e)
+                      (λdecoded. `term` decoded)
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}}) Value{number = 2147483647}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = 2147483647})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = 2147483647})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. `term` Term{literal = Literal{integer = IntegerValue{int32 = 2147483647:int32}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "int32 -2147483648 is accepted",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. e)
+                      (λdecoded. `term` decoded)
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}}) Value{number = -2147483648}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = -2147483648})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`int32`}}} Value{number = -2147483648})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. `term` Term{literal = Literal{integer = IntegerValue{int32 = -2147483648:int32}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "uint32 4294967295 is accepted",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. e)
+                      (λdecoded. `term` decoded)
+                      (ifElse
+                        (equal
+                          (eithers.map (λt. `term` t) (Coder/decode (jsonCoder maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint32`}}}) Value{number = 4294967295}))
+                          (eithers.map (λt. `term` t) (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint32`}}} Value{number = 4294967295})))
+                        (fromJson maps.empty true Name{"test"} Type{literal = LiteralType{integer = IntegerType{`uint32`}}} Value{number = 4294967295})
+                        (left "staged jsonCoder decode disagrees with fromJson")),
+                expected = λ_. `term` Term{literal = Literal{integer = IntegerValue{uint32 = 4294967295:uint32}}}}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
         name = "wire shape",
         subgroups = [],
         cases = [

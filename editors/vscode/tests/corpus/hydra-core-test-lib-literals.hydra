@@ -499,7 +499,59 @@ term allTests =
                           integer = IntegerValue{
                             uint8 = 100:uint8}}}}},
             tags = [],
-            provisions = [Name{"hydra.core.lib.literals.bigintToUint8.convertsInRange"}]}]},
+            provisions = [Name{"hydra.core.lib.literals.bigintToUint8.convertsInRange"}]},
+          TestCaseWithMetadata{
+            name = "wraps at 2^8 (bigint to uint8)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{
+                          application = Application{
+                            function = Term{
+                              variable = Name{"hydra.core.lib.literals.bigintToUint8"}},
+                            argument = Term{
+                              literal = Literal{
+                                integer = IntegerValue{
+                                  bigint = 256:bigint}}}}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            uint8 = 0:uint8}}}}},
+            tags = [],
+            provisions = [Name{"hydra.core.lib.literals.bigintToUint8.wrapsModuloOutOfRange"}]},
+          TestCaseWithMetadata{
+            name = "wraps negative (bigint to uint8)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{
+                          application = Application{
+                            function = Term{
+                              variable = Name{"hydra.core.lib.literals.bigintToUint8"}},
+                            argument = Term{
+                              literal = Literal{
+                                integer = IntegerValue{
+                                  bigint = -1:bigint}}}}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            uint8 = 255:uint8}}}}},
+            tags = [],
+            provisions = [Name{"hydra.core.lib.literals.bigintToUint8.wrapsModuloOutOfRange"}]}]},
       TestGroup{
         name = "convertsInRange",
         subgroups = [],
@@ -555,7 +607,59 @@ term allTests =
                           integer = IntegerValue{
                             uint16 = 1000:uint16}}}}},
             tags = [],
-            provisions = [Name{"hydra.core.lib.literals.bigintToUint16.convertsInRange"}]}]},
+            provisions = [Name{"hydra.core.lib.literals.bigintToUint16.convertsInRange"}]},
+          TestCaseWithMetadata{
+            name = "wraps at 2^16 (bigint to uint16)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{
+                          application = Application{
+                            function = Term{
+                              variable = Name{"hydra.core.lib.literals.bigintToUint16"}},
+                            argument = Term{
+                              literal = Literal{
+                                integer = IntegerValue{
+                                  bigint = 65536:bigint}}}}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            uint16 = 0:uint16}}}}},
+            tags = [],
+            provisions = [Name{"hydra.core.lib.literals.bigintToUint16.wrapsModuloOutOfRange"}]},
+          TestCaseWithMetadata{
+            name = "wraps negative (bigint to uint16)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{
+                          application = Application{
+                            function = Term{
+                              variable = Name{"hydra.core.lib.literals.bigintToUint16"}},
+                            argument = Term{
+                              literal = Literal{
+                                integer = IntegerValue{
+                                  bigint = -1:bigint}}}}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            uint16 = 65535:uint16}}}}},
+            tags = [],
+            provisions = [Name{"hydra.core.lib.literals.bigintToUint16.wrapsModuloOutOfRange"}]}]},
       TestGroup{
         name = "convertsInRange",
         subgroups = [],
@@ -611,7 +715,59 @@ term allTests =
                           integer = IntegerValue{
                             uint32 = 100000:uint32}}}}},
             tags = [],
-            provisions = [Name{"hydra.core.lib.literals.bigintToUint32.convertsInRange"}]}]},
+            provisions = [Name{"hydra.core.lib.literals.bigintToUint32.convertsInRange"}]},
+          TestCaseWithMetadata{
+            name = "wraps at 2^32 (bigint to uint32)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{
+                          application = Application{
+                            function = Term{
+                              variable = Name{"hydra.core.lib.literals.bigintToUint32"}},
+                            argument = Term{
+                              literal = Literal{
+                                integer = IntegerValue{
+                                  bigint = 4294967296:bigint}}}}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            uint32 = 0:uint32}}}}},
+            tags = [],
+            provisions = [Name{"hydra.core.lib.literals.bigintToUint32.wrapsModuloOutOfRange"}]},
+          TestCaseWithMetadata{
+            name = "wraps negative (bigint to uint32)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{
+                          application = Application{
+                            function = Term{
+                              variable = Name{"hydra.core.lib.literals.bigintToUint32"}},
+                            argument = Term{
+                              literal = Literal{
+                                integer = IntegerValue{
+                                  bigint = -1:bigint}}}}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            uint32 = 4294967295:uint32}}}}},
+            tags = [],
+            provisions = [Name{"hydra.core.lib.literals.bigintToUint32.wrapsModuloOutOfRange"}]}]},
       TestGroup{
         name = "convertsInRange",
         subgroups = [],
@@ -667,7 +823,59 @@ term allTests =
                           integer = IntegerValue{
                             uint64 = 1000000:uint64}}}}},
             tags = [],
-            provisions = [Name{"hydra.core.lib.literals.bigintToUint64.convertsInRange"}]}]},
+            provisions = [Name{"hydra.core.lib.literals.bigintToUint64.convertsInRange"}]},
+          TestCaseWithMetadata{
+            name = "wraps at 2^64 (bigint to uint64)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{
+                          application = Application{
+                            function = Term{
+                              variable = Name{"hydra.core.lib.literals.bigintToUint64"}},
+                            argument = Term{
+                              literal = Literal{
+                                integer = IntegerValue{
+                                  bigint = 18446744073709551616:bigint}}}}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            uint64 = 0:uint64}}}}},
+            tags = [],
+            provisions = [Name{"hydra.core.lib.literals.bigintToUint64.wrapsModuloOutOfRange"}]},
+          TestCaseWithMetadata{
+            name = "wraps negative (bigint to uint64)",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{
+                          application = Application{
+                            function = Term{
+                              variable = Name{"hydra.core.lib.literals.bigintToUint64"}},
+                            argument = Term{
+                              literal = Literal{
+                                integer = IntegerValue{
+                                  bigint = -1:bigint}}}}}),
+                expected = λ_. `term`
+                      Term{
+                        literal = Literal{
+                          integer = IntegerValue{
+                            uint64 = 18446744073709551615:uint64}}}}},
+            tags = [],
+            provisions = [Name{"hydra.core.lib.literals.bigintToUint64.wrapsModuloOutOfRange"}]}]},
       TestGroup{
         name = "losslessConversion",
         subgroups = [],

@@ -80,6 +80,7 @@ primitive bigintToInt8 : (x: bigint) → int8
 ## @comment Total.
 ## @availableSince 0.15
 ## @requirement convertsInRange: bigintToUint16 returns the uint16 with the same numeric value as the bigint, for a zero or typical in-range value.
+## @requirement wrapsModuloOutOfRange: bigintToUint16 on a value outside [0, 2^16-1] wraps modulo 2^16, so 2^16 yields 0 and -1 yields 2^16-1, on every host.
 ##
 ## @param x: the bigint to convert
 primitive bigintToUint16 : (x: bigint) → uint16
@@ -90,6 +91,7 @@ primitive bigintToUint16 : (x: bigint) → uint16
 ## @comment Total.
 ## @availableSince 0.15
 ## @requirement convertsInRange: bigintToUint32 returns the uint32 with the same numeric value as the bigint, for a zero or typical in-range value.
+## @requirement wrapsModuloOutOfRange: bigintToUint32 on a value outside [0, 2^32-1] wraps modulo 2^32, so 2^32 yields 0 and -1 yields 2^32-1, on every host.
 ##
 ## @param x: the bigint to convert
 primitive bigintToUint32 : (x: bigint) → uint32
@@ -100,6 +102,7 @@ primitive bigintToUint32 : (x: bigint) → uint32
 ## @comment Total.
 ## @availableSince 0.15
 ## @requirement convertsInRange: bigintToUint64 returns the uint64 with the same numeric value as the bigint, for a zero or typical in-range value.
+## @requirement wrapsModuloOutOfRange: bigintToUint64 on a value outside [0, 2^64-1] wraps modulo 2^64, so 2^64 yields 0 and -1 yields 2^64-1, on every host.
 ##
 ## @param x: the bigint to convert
 primitive bigintToUint64 : (x: bigint) → uint64
@@ -110,6 +113,7 @@ primitive bigintToUint64 : (x: bigint) → uint64
 ## @comment Total.
 ## @availableSince 0.15
 ## @requirement convertsInRange: bigintToUint8 returns the uint8 with the same numeric value as the bigint, for a zero or typical in-range value.
+## @requirement wrapsModuloOutOfRange: bigintToUint8 on a value outside [0, 2^8-1] wraps modulo 2^8, so 2^8 yields 0 and -1 yields 2^8-1, on every host.
 ##
 ## @param x: the bigint to convert
 primitive bigintToUint8 : (x: bigint) → uint8

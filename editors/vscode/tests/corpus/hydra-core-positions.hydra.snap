@@ -1570,9 +1570,9 @@
 #                                                                                    ^ source.hydra
 #                                                                                     ^ source.hydra punctuation.definition.fields.end.hydra
 >
->## Remove the 'comment' annotation key from a term and its subterms, wherever present (#842)
+>## Remove the 'comment' annotation key from a term and its subterms, wherever present (#842). A layer is dropped only when the removal emptied it; a layer whose map was already empty is kept (#990).
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term stripComments = λ`term`. rewriteTerm
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -1662,12 +1662,20 @@
 >              ifElse
 #^^^^^^^^^^^^^^ source.hydra
 #              ^^^^^^ source.hydra variable.other.hydra
->                (maps.isEmpty stripped)
+>                (and (not (maps.isEmpty anns)) (maps.isEmpty stripped))
 #^^^^^^^^^^^^^^^^^ source.hydra
-#                 ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
-#                             ^ source.hydra
-#                              ^^^^^^^^ source.hydra variable.other.hydra
-#                                      ^^ source.hydra
+#                 ^^^ source.hydra variable.other.hydra
+#                    ^^ source.hydra
+#                      ^^^ source.hydra variable.other.hydra
+#                         ^^ source.hydra
+#                           ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                       ^ source.hydra
+#                                        ^^^^ source.hydra variable.other.hydra
+#                                            ^^^^ source.hydra
+#                                                ^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                                            ^ source.hydra
+#                                                             ^^^^^^^^ source.hydra variable.other.hydra
+#                                                                     ^^^ source.hydra
 >                (recurse (AnnotatedTerm/body at))
 #^^^^^^^^^^^^^^^^^ source.hydra
 #                 ^^^^^^^ source.hydra variable.other.hydra

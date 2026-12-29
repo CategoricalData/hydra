@@ -378,7 +378,7 @@ term decodeFloat = λft, value. case FloatType ft {
                     float64 = v}}}),
         _ = left "expected number or special float string for float64"}}
 
-## Decode a JSON value to an integer term. Small ints from numbers; large ints from strings.
+## Decode a JSON value to an integer term. Small ints from numbers; large ints from strings. A number that is fractional or outside the width's range is an error, not rounded or wrapped.
 term decodeInteger = λit, value. case IntegerType it {
     bigint _ = let strResult := expectString value
       in eithers.either
@@ -420,45 +420,79 @@ term decodeInteger = λit, value. case IntegerType it {
                     uint64 = v}}}))
         strResult,
     int8 _ = let numResult := expectNumber value
-      in eithers.map
-        (λn. Term{
-            literal = Literal{
-              integer = IntegerValue{
-                int8 = bigintToInt8 (decimalToBigint n)}}})
+      in eithers.either
+        (λerr. left err)
+        (λn.
+          let b := decimalToBigint n
+          in ifElse
+            (and (equal (bigintToDecimal b) n) (equal (int8ToBigint (bigintToInt8 b)) b))
+            (right Term{
+                literal = Literal{
+                  integer = IntegerValue{
+                    int8 = bigintToInt8 b}}})
+            (left (strings.concat ["invalid int8: ", printDecimal n])))
         numResult,
     int16 _ = let numResult := expectNumber value
-      in eithers.map
-        (λn. Term{
-            literal = Literal{
-              integer = IntegerValue{
-                int16 = bigintToInt16 (decimalToBigint n)}}})
+      in eithers.either
+        (λerr. left err)
+        (λn.
+          let b := decimalToBigint n
+          in ifElse
+            (and (equal (bigintToDecimal b) n) (equal (int16ToBigint (bigintToInt16 b)) b))
+            (right Term{
+                literal = Literal{
+                  integer = IntegerValue{
+                    int16 = bigintToInt16 b}}})
+            (left (strings.concat ["invalid int16: ", printDecimal n])))
         numResult,
     int32 _ = let numResult := expectNumber value
-      in eithers.map
-        (λn. Term{
-            literal = Literal{
-              integer = IntegerValue{
-                int32 = bigintToInt32 (decimalToBigint n)}}})
+      in eithers.either
+        (λerr. left err)
+        (λn.
+          let b := decimalToBigint n
+          in ifElse
+            (and (equal (bigintToDecimal b) n) (equal (int32ToBigint (bigintToInt32 b)) b))
+            (right Term{
+                literal = Literal{
+                  integer = IntegerValue{
+                    int32 = bigintToInt32 b}}})
+            (left (strings.concat ["invalid int32: ", printDecimal n])))
         numResult,
     uint8 _ = let numResult := expectNumber value
-      in eithers.map
-        (λn. Term{
-            literal = Literal{
-              integer = IntegerValue{
-                uint8 = bigintToUint8 (decimalToBigint n)}}})
+      in eithers.either
+        (λerr. left err)
+        (λn.
+          let b := decimalToBigint n
+          in ifElse
+            (and (equal (bigintToDecimal b) n) (equal (uint8ToBigint (bigintToUint8 b)) b))
+            (right Term{
+                literal = Literal{
+                  integer = IntegerValue{
+                    uint8 = bigintToUint8 b}}})
+            (left (strings.concat ["invalid uint8: ", printDecimal n])))
         numResult,
     uint16 _ = let numResult := expectNumber value
-      in eithers.map
-        (λn. Term{
-            literal = Literal{
-              integer = IntegerValue{
-                uint16 = bigintToUint16 (decimalToBigint n)}}})
+      in eithers.either
+        (λerr. left err)
+        (λn.
+          let b := decimalToBigint n
+          in ifElse
+            (and (equal (bigintToDecimal b) n) (equal (uint16ToBigint (bigintToUint16 b)) b))
+            (right Term{
+                literal = Literal{
+                  integer = IntegerValue{
+                    uint16 = bigintToUint16 b}}})
+            (left (strings.concat ["invalid uint16: ", printDecimal n])))
         numResult,
     uint32 _ = case Value value {
-        number n = right Term{
-            literal = Literal{
-              integer = IntegerValue{
-                uint32 = bigintToUint32 (decimalToBigint n)}}},
+        number n = let b := decimalToBigint n
+          in ifElse
+            (and (equal (bigintToDecimal b) n) (equal (uint32ToBigint (bigintToUint32 b)) b))
+            (right Term{
+                literal = Literal{
+                  integer = IntegerValue{
+                    uint32 = bigintToUint32 b}}})
+            (left (strings.concat ["invalid uint32: ", printDecimal n])),
         string s = let parsed := parseUint32 s
           in match
             parsed
