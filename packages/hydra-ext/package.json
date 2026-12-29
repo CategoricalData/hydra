@@ -8,7 +8,9 @@
   "textualSources": "all",
   "hydraAuthored": [
     "hydra.ext.ossie.coder",
-    "hydra.ext.ossie.model"
+    "hydra.ext.ossie.model",
+    "hydra.ext.ossie.test.coder",
+    "hydra.ext.test.testSuite"
   ],
   "modules": {
     "list": {
@@ -66,7 +68,7 @@
         "hydra.ext.yaml.language",
         "hydra.ext.yaml.serde"
       ],
-      "test": []
+      "test": ["hydra.ext.ossie.test.coder", "hydra.ext.test.testSuite"]
     }
   },
   "generation": {"dsl": {"select": "types"}}

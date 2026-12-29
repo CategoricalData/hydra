@@ -1,0 +1,9 @@
+# hydra-syntax: 2
+## The test suite for hydra-ext, combining the test groups of its models and coders.
+module hydra.ext.test.testSuite
+
+import hydra.core.testing
+import hydra.ext.ossie.test.coder as ossieCoder
+
+## The group of all hydra-ext tests
+term allTests = TestGroup{name = "ext", subgroups = [ossieCoder.allTests], cases = []}

@@ -50,6 +50,8 @@ import qualified Hydra.Sources.Other.GeoJson as GeoJson
 import qualified Hydra.Sources.Other.IanaRelations as IanaRelations
 import qualified Hydra.Sources.Other.OssieCoder as OssieCoder
 import qualified Hydra.Sources.Other.OssieModel as OssieModel
+import qualified Hydra.Sources.Other.OssieTestCoder as OssieTestCoder
+import qualified Hydra.Sources.Other.ExtTestSuite as ExtTestSuite
 import qualified Hydra.Sources.Other.Osv as Osv
 import qualified Hydra.Sources.Other.StacItems as StacItems
 import qualified Hydra.Sources.Parquet.Format as ParquetFormat
@@ -126,4 +128,6 @@ mainModules = [
   YamlSerde.module_]
 
 testModules :: [Module]
-testModules = []
+testModules = [
+  OssieTestCoder.module_,
+  ExtTestSuite.module_]
