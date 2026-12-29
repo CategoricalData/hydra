@@ -3495,9 +3495,9 @@
 #                                                                     ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                                                      ^^^ source.hydra
 >
->## Decode a JSON value to an integer term. Small ints from numbers; large ints from strings.
+>## Decode a JSON value to an integer term. Small ints from numbers; large ints from strings. A number that is fractional or outside the width's range is an error, not rounded or wrapped.
 #^^ source.hydra comment.block.documentation.hydra
-#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
+#  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.hydra comment.block.documentation.hydra
 >term decodeInteger = λit, value. case IntegerType it {
 #^^^^ source.hydra keyword.other.definition.hydra
 #    ^ source.hydra
@@ -3862,52 +3862,113 @@
 #                              ^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                          ^ source.hydra
 #                                           ^^^^^ source.hydra variable.other.hydra
->      in eithers.map
+>      in eithers.either
 #^^^^^^ source.hydra
 #      ^^ source.hydra keyword.control.hydra
 #        ^ source.hydra
-#         ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->        (λn. Term{
+#         ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>        (λerr. left err)
+#^^^^^^^^^ source.hydra
+#         ^ source.hydra storage.type.function.lambda.hydra
+#          ^^^ source.hydra variable.other.hydra
+#             ^ source.hydra punctuation.separator.binder.hydra
+#              ^ source.hydra
+#               ^^^^ source.hydra keyword.control.hydra
+#                   ^ source.hydra
+#                    ^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+>        (λn.
 #^^^^^^^^^ source.hydra
 #         ^ source.hydra storage.type.function.lambda.hydra
 #          ^ source.hydra variable.other.hydra
 #           ^ source.hydra punctuation.separator.binder.hydra
+>          let b := decimalToBigint n
+#^^^^^^^^^^ source.hydra
+#          ^^^ source.hydra keyword.control.hydra
+#             ^ source.hydra
+#              ^ source.hydra variable.other.hydra
+#               ^ source.hydra
+#                ^^ source.hydra keyword.operator.assignment.hydra
+#                  ^ source.hydra
+#                   ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra variable.other.hydra
+>          in ifElse
+#^^^^^^^^^^ source.hydra
+#          ^^ source.hydra keyword.control.hydra
 #            ^ source.hydra
-#             ^^^^ source.hydra entity.name.type.nominal.hydra
-#                 ^ source.hydra punctuation.definition.fields.begin.hydra
->            literal = Literal{
-#^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^ source.hydra entity.other.attribute-name.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.fields.begin.hydra
->              integer = IntegerValue{
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^ source.hydra entity.other.attribute-name.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra keyword.operator.equals.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                    ^ source.hydra punctuation.definition.fields.begin.hydra
->                int8 = bigintToInt8 (decimalToBigint n)}}})
+#             ^^^^^^ source.hydra variable.other.hydra
+>            (and (equal (bigintToDecimal b) n) (equal (int8ToBigint (bigintToInt8 b)) b))
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^ source.hydra variable.other.hydra
+#                ^^ source.hydra
+#                  ^^^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+#                         ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                        ^ source.hydra
+#                                         ^ source.hydra variable.other.hydra
+#                                          ^^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^^^ source.hydra
+#                                                ^^^^^ source.hydra variable.other.hydra
+#                                                     ^^ source.hydra
+#                                                       ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                   ^^ source.hydra
+#                                                                     ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                 ^ source.hydra
+#                                                                                  ^ source.hydra variable.other.hydra
+#                                                                                   ^^^ source.hydra
+#                                                                                      ^ source.hydra variable.other.hydra
+#                                                                                       ^^^ source.hydra
+>            (right Term{
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^^ source.hydra keyword.control.hydra
+#                  ^ source.hydra
+#                   ^^^^ source.hydra entity.name.type.nominal.hydra
+#                       ^ source.hydra punctuation.definition.fields.begin.hydra
+>                literal = Literal{
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^ source.hydra entity.other.attribute-name.hydra
-#                    ^ source.hydra
-#                     ^ source.hydra keyword.operator.equals.hydra
-#                      ^ source.hydra
-#                       ^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                   ^ source.hydra
-#                                    ^ source.hydra
-#                                     ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                    ^ source.hydra
-#                                                     ^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                        ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^^ source.hydra
+#                ^^^^^^^ source.hydra entity.other.attribute-name.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra keyword.operator.equals.hydra
+#                         ^ source.hydra
+#                          ^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+>                  integer = IntegerValue{
+#^^^^^^^^^^^^^^^^^^ source.hydra
+#                  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+>                    int8 = bigintToInt8 b}}})
+#^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                    ^^^^ source.hydra entity.other.attribute-name.hydra
+#                        ^ source.hydra
+#                         ^ source.hydra keyword.operator.equals.hydra
+#                          ^ source.hydra
+#                           ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                       ^ source.hydra
+#                                        ^ source.hydra variable.other.hydra
+#                                         ^ source.hydra punctuation.definition.fields.end.hydra
+#                                          ^ source.hydra punctuation.definition.fields.end.hydra
+#                                           ^ source.hydra punctuation.definition.fields.end.hydra
+#                                            ^^ source.hydra
+>            (left (strings.concat ["invalid int8: ", printDecimal n])))
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^ source.hydra keyword.control.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                 ^^ source.hydra
+#                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                    ^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                  ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                   ^^ source.hydra
+#                                                     ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                 ^ source.hydra
+#                                                                  ^ source.hydra variable.other.hydra
+#                                                                   ^^^^^ source.hydra
 >        numResult,
 #^^^^^^^^ source.hydra
 #        ^^^^^^^^^ source.hydra variable.other.hydra
@@ -3929,52 +3990,113 @@
 #                               ^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                           ^ source.hydra
 #                                            ^^^^^ source.hydra variable.other.hydra
->      in eithers.map
+>      in eithers.either
 #^^^^^^ source.hydra
 #      ^^ source.hydra keyword.control.hydra
 #        ^ source.hydra
-#         ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->        (λn. Term{
+#         ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>        (λerr. left err)
+#^^^^^^^^^ source.hydra
+#         ^ source.hydra storage.type.function.lambda.hydra
+#          ^^^ source.hydra variable.other.hydra
+#             ^ source.hydra punctuation.separator.binder.hydra
+#              ^ source.hydra
+#               ^^^^ source.hydra keyword.control.hydra
+#                   ^ source.hydra
+#                    ^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+>        (λn.
 #^^^^^^^^^ source.hydra
 #         ^ source.hydra storage.type.function.lambda.hydra
 #          ^ source.hydra variable.other.hydra
 #           ^ source.hydra punctuation.separator.binder.hydra
+>          let b := decimalToBigint n
+#^^^^^^^^^^ source.hydra
+#          ^^^ source.hydra keyword.control.hydra
+#             ^ source.hydra
+#              ^ source.hydra variable.other.hydra
+#               ^ source.hydra
+#                ^^ source.hydra keyword.operator.assignment.hydra
+#                  ^ source.hydra
+#                   ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra variable.other.hydra
+>          in ifElse
+#^^^^^^^^^^ source.hydra
+#          ^^ source.hydra keyword.control.hydra
 #            ^ source.hydra
-#             ^^^^ source.hydra entity.name.type.nominal.hydra
-#                 ^ source.hydra punctuation.definition.fields.begin.hydra
->            literal = Literal{
-#^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^ source.hydra entity.other.attribute-name.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.fields.begin.hydra
->              integer = IntegerValue{
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^ source.hydra entity.other.attribute-name.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra keyword.operator.equals.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                    ^ source.hydra punctuation.definition.fields.begin.hydra
->                int16 = bigintToInt16 (decimalToBigint n)}}})
+#             ^^^^^^ source.hydra variable.other.hydra
+>            (and (equal (bigintToDecimal b) n) (equal (int16ToBigint (bigintToInt16 b)) b))
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^ source.hydra variable.other.hydra
+#                ^^ source.hydra
+#                  ^^^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+#                         ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                        ^ source.hydra
+#                                         ^ source.hydra variable.other.hydra
+#                                          ^^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^^^ source.hydra
+#                                                ^^^^^ source.hydra variable.other.hydra
+#                                                     ^^ source.hydra
+#                                                       ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                    ^^ source.hydra
+#                                                                      ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                   ^ source.hydra
+#                                                                                    ^ source.hydra variable.other.hydra
+#                                                                                     ^^^ source.hydra
+#                                                                                        ^ source.hydra variable.other.hydra
+#                                                                                         ^^^ source.hydra
+>            (right Term{
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^^ source.hydra keyword.control.hydra
+#                  ^ source.hydra
+#                   ^^^^ source.hydra entity.name.type.nominal.hydra
+#                       ^ source.hydra punctuation.definition.fields.begin.hydra
+>                literal = Literal{
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^ source.hydra entity.other.attribute-name.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra keyword.operator.equals.hydra
+#                ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
-#                        ^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                     ^ source.hydra
-#                                      ^ source.hydra
-#                                       ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra variable.other.hydra
-#                                                        ^ source.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                            ^^ source.hydra
+#                        ^ source.hydra keyword.operator.equals.hydra
+#                         ^ source.hydra
+#                          ^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+>                  integer = IntegerValue{
+#^^^^^^^^^^^^^^^^^^ source.hydra
+#                  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+>                    int16 = bigintToInt16 b}}})
+#^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                    ^^^^^ source.hydra entity.other.attribute-name.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                         ^ source.hydra
+#                                          ^ source.hydra variable.other.hydra
+#                                           ^ source.hydra punctuation.definition.fields.end.hydra
+#                                            ^ source.hydra punctuation.definition.fields.end.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^^ source.hydra
+>            (left (strings.concat ["invalid int16: ", printDecimal n])))
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^ source.hydra keyword.control.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                 ^^ source.hydra
+#                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                    ^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                    ^^ source.hydra
+#                                                      ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^ source.hydra variable.other.hydra
+#                                                                    ^^^^^ source.hydra
 >        numResult,
 #^^^^^^^^ source.hydra
 #        ^^^^^^^^^ source.hydra variable.other.hydra
@@ -3996,52 +4118,113 @@
 #                               ^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                           ^ source.hydra
 #                                            ^^^^^ source.hydra variable.other.hydra
->      in eithers.map
+>      in eithers.either
 #^^^^^^ source.hydra
 #      ^^ source.hydra keyword.control.hydra
 #        ^ source.hydra
-#         ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->        (λn. Term{
+#         ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>        (λerr. left err)
+#^^^^^^^^^ source.hydra
+#         ^ source.hydra storage.type.function.lambda.hydra
+#          ^^^ source.hydra variable.other.hydra
+#             ^ source.hydra punctuation.separator.binder.hydra
+#              ^ source.hydra
+#               ^^^^ source.hydra keyword.control.hydra
+#                   ^ source.hydra
+#                    ^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+>        (λn.
 #^^^^^^^^^ source.hydra
 #         ^ source.hydra storage.type.function.lambda.hydra
 #          ^ source.hydra variable.other.hydra
 #           ^ source.hydra punctuation.separator.binder.hydra
+>          let b := decimalToBigint n
+#^^^^^^^^^^ source.hydra
+#          ^^^ source.hydra keyword.control.hydra
+#             ^ source.hydra
+#              ^ source.hydra variable.other.hydra
+#               ^ source.hydra
+#                ^^ source.hydra keyword.operator.assignment.hydra
+#                  ^ source.hydra
+#                   ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra variable.other.hydra
+>          in ifElse
+#^^^^^^^^^^ source.hydra
+#          ^^ source.hydra keyword.control.hydra
 #            ^ source.hydra
-#             ^^^^ source.hydra entity.name.type.nominal.hydra
-#                 ^ source.hydra punctuation.definition.fields.begin.hydra
->            literal = Literal{
-#^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^ source.hydra entity.other.attribute-name.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.fields.begin.hydra
->              integer = IntegerValue{
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^ source.hydra entity.other.attribute-name.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra keyword.operator.equals.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                    ^ source.hydra punctuation.definition.fields.begin.hydra
->                int32 = bigintToInt32 (decimalToBigint n)}}})
+#             ^^^^^^ source.hydra variable.other.hydra
+>            (and (equal (bigintToDecimal b) n) (equal (int32ToBigint (bigintToInt32 b)) b))
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^ source.hydra variable.other.hydra
+#                ^^ source.hydra
+#                  ^^^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+#                         ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                        ^ source.hydra
+#                                         ^ source.hydra variable.other.hydra
+#                                          ^^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^^^ source.hydra
+#                                                ^^^^^ source.hydra variable.other.hydra
+#                                                     ^^ source.hydra
+#                                                       ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                    ^^ source.hydra
+#                                                                      ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                   ^ source.hydra
+#                                                                                    ^ source.hydra variable.other.hydra
+#                                                                                     ^^^ source.hydra
+#                                                                                        ^ source.hydra variable.other.hydra
+#                                                                                         ^^^ source.hydra
+>            (right Term{
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^^ source.hydra keyword.control.hydra
+#                  ^ source.hydra
+#                   ^^^^ source.hydra entity.name.type.nominal.hydra
+#                       ^ source.hydra punctuation.definition.fields.begin.hydra
+>                literal = Literal{
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^ source.hydra entity.other.attribute-name.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra keyword.operator.equals.hydra
+#                ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
-#                        ^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                     ^ source.hydra
-#                                      ^ source.hydra
-#                                       ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra variable.other.hydra
-#                                                        ^ source.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                            ^^ source.hydra
+#                        ^ source.hydra keyword.operator.equals.hydra
+#                         ^ source.hydra
+#                          ^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+>                  integer = IntegerValue{
+#^^^^^^^^^^^^^^^^^^ source.hydra
+#                  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+>                    int32 = bigintToInt32 b}}})
+#^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                    ^^^^^ source.hydra entity.other.attribute-name.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                         ^ source.hydra
+#                                          ^ source.hydra variable.other.hydra
+#                                           ^ source.hydra punctuation.definition.fields.end.hydra
+#                                            ^ source.hydra punctuation.definition.fields.end.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^^ source.hydra
+>            (left (strings.concat ["invalid int32: ", printDecimal n])))
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^ source.hydra keyword.control.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                 ^^ source.hydra
+#                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                    ^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                    ^^ source.hydra
+#                                                      ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^ source.hydra variable.other.hydra
+#                                                                    ^^^^^ source.hydra
 >        numResult,
 #^^^^^^^^ source.hydra
 #        ^^^^^^^^^ source.hydra variable.other.hydra
@@ -4063,52 +4246,113 @@
 #                               ^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                           ^ source.hydra
 #                                            ^^^^^ source.hydra variable.other.hydra
->      in eithers.map
+>      in eithers.either
 #^^^^^^ source.hydra
 #      ^^ source.hydra keyword.control.hydra
 #        ^ source.hydra
-#         ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->        (λn. Term{
+#         ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>        (λerr. left err)
+#^^^^^^^^^ source.hydra
+#         ^ source.hydra storage.type.function.lambda.hydra
+#          ^^^ source.hydra variable.other.hydra
+#             ^ source.hydra punctuation.separator.binder.hydra
+#              ^ source.hydra
+#               ^^^^ source.hydra keyword.control.hydra
+#                   ^ source.hydra
+#                    ^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+>        (λn.
 #^^^^^^^^^ source.hydra
 #         ^ source.hydra storage.type.function.lambda.hydra
 #          ^ source.hydra variable.other.hydra
 #           ^ source.hydra punctuation.separator.binder.hydra
+>          let b := decimalToBigint n
+#^^^^^^^^^^ source.hydra
+#          ^^^ source.hydra keyword.control.hydra
+#             ^ source.hydra
+#              ^ source.hydra variable.other.hydra
+#               ^ source.hydra
+#                ^^ source.hydra keyword.operator.assignment.hydra
+#                  ^ source.hydra
+#                   ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra variable.other.hydra
+>          in ifElse
+#^^^^^^^^^^ source.hydra
+#          ^^ source.hydra keyword.control.hydra
 #            ^ source.hydra
-#             ^^^^ source.hydra entity.name.type.nominal.hydra
-#                 ^ source.hydra punctuation.definition.fields.begin.hydra
->            literal = Literal{
-#^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^ source.hydra entity.other.attribute-name.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.fields.begin.hydra
->              integer = IntegerValue{
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^ source.hydra entity.other.attribute-name.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra keyword.operator.equals.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                    ^ source.hydra punctuation.definition.fields.begin.hydra
->                uint8 = bigintToUint8 (decimalToBigint n)}}})
+#             ^^^^^^ source.hydra variable.other.hydra
+>            (and (equal (bigintToDecimal b) n) (equal (uint8ToBigint (bigintToUint8 b)) b))
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^ source.hydra variable.other.hydra
+#                ^^ source.hydra
+#                  ^^^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+#                         ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                        ^ source.hydra
+#                                         ^ source.hydra variable.other.hydra
+#                                          ^^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^^^ source.hydra
+#                                                ^^^^^ source.hydra variable.other.hydra
+#                                                     ^^ source.hydra
+#                                                       ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                    ^^ source.hydra
+#                                                                      ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                   ^ source.hydra
+#                                                                                    ^ source.hydra variable.other.hydra
+#                                                                                     ^^^ source.hydra
+#                                                                                        ^ source.hydra variable.other.hydra
+#                                                                                         ^^^ source.hydra
+>            (right Term{
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^^ source.hydra keyword.control.hydra
+#                  ^ source.hydra
+#                   ^^^^ source.hydra entity.name.type.nominal.hydra
+#                       ^ source.hydra punctuation.definition.fields.begin.hydra
+>                literal = Literal{
 #^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^ source.hydra entity.other.attribute-name.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra keyword.operator.equals.hydra
+#                ^^^^^^^ source.hydra entity.other.attribute-name.hydra
 #                       ^ source.hydra
-#                        ^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                     ^ source.hydra
-#                                      ^ source.hydra
-#                                       ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                      ^ source.hydra
-#                                                       ^ source.hydra variable.other.hydra
-#                                                        ^ source.hydra
-#                                                         ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                          ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                            ^^ source.hydra
+#                        ^ source.hydra keyword.operator.equals.hydra
+#                         ^ source.hydra
+#                          ^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+>                  integer = IntegerValue{
+#^^^^^^^^^^^^^^^^^^ source.hydra
+#                  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+>                    uint8 = bigintToUint8 b}}})
+#^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                    ^^^^^ source.hydra entity.other.attribute-name.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                         ^ source.hydra
+#                                          ^ source.hydra variable.other.hydra
+#                                           ^ source.hydra punctuation.definition.fields.end.hydra
+#                                            ^ source.hydra punctuation.definition.fields.end.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^^ source.hydra
+>            (left (strings.concat ["invalid uint8: ", printDecimal n])))
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^ source.hydra keyword.control.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                 ^^ source.hydra
+#                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                    ^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                    ^^ source.hydra
+#                                                      ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                  ^ source.hydra
+#                                                                   ^ source.hydra variable.other.hydra
+#                                                                    ^^^^^ source.hydra
 >        numResult,
 #^^^^^^^^ source.hydra
 #        ^^^^^^^^^ source.hydra variable.other.hydra
@@ -4130,52 +4374,113 @@
 #                                ^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                            ^ source.hydra
 #                                             ^^^^^ source.hydra variable.other.hydra
->      in eithers.map
+>      in eithers.either
 #^^^^^^ source.hydra
 #      ^^ source.hydra keyword.control.hydra
 #        ^ source.hydra
-#         ^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->        (λn. Term{
+#         ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+>        (λerr. left err)
+#^^^^^^^^^ source.hydra
+#         ^ source.hydra storage.type.function.lambda.hydra
+#          ^^^ source.hydra variable.other.hydra
+#             ^ source.hydra punctuation.separator.binder.hydra
+#              ^ source.hydra
+#               ^^^^ source.hydra keyword.control.hydra
+#                   ^ source.hydra
+#                    ^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+>        (λn.
 #^^^^^^^^^ source.hydra
 #         ^ source.hydra storage.type.function.lambda.hydra
 #          ^ source.hydra variable.other.hydra
 #           ^ source.hydra punctuation.separator.binder.hydra
+>          let b := decimalToBigint n
+#^^^^^^^^^^ source.hydra
+#          ^^^ source.hydra keyword.control.hydra
+#             ^ source.hydra
+#              ^ source.hydra variable.other.hydra
+#               ^ source.hydra
+#                ^^ source.hydra keyword.operator.assignment.hydra
+#                  ^ source.hydra
+#                   ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                  ^ source.hydra
+#                                   ^ source.hydra variable.other.hydra
+>          in ifElse
+#^^^^^^^^^^ source.hydra
+#          ^^ source.hydra keyword.control.hydra
 #            ^ source.hydra
-#             ^^^^ source.hydra entity.name.type.nominal.hydra
-#                 ^ source.hydra punctuation.definition.fields.begin.hydra
->            literal = Literal{
-#^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^ source.hydra entity.other.attribute-name.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.fields.begin.hydra
->              integer = IntegerValue{
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^ source.hydra entity.other.attribute-name.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra keyword.operator.equals.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                    ^ source.hydra punctuation.definition.fields.begin.hydra
->                uint16 = bigintToUint16 (decimalToBigint n)}}})
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
-#                      ^ source.hydra
-#                       ^ source.hydra keyword.operator.equals.hydra
-#                        ^ source.hydra
-#                         ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                       ^ source.hydra
+#             ^^^^^^ source.hydra variable.other.hydra
+>            (and (equal (bigintToDecimal b) n) (equal (uint16ToBigint (bigintToUint16 b)) b))
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^ source.hydra variable.other.hydra
+#                ^^ source.hydra
+#                  ^^^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+#                         ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
-#                                         ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                        ^ source.hydra
-#                                                         ^ source.hydra variable.other.hydra
-#                                                          ^ source.hydra
-#                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                              ^^ source.hydra
+#                                         ^ source.hydra variable.other.hydra
+#                                          ^^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^^^ source.hydra
+#                                                ^^^^^ source.hydra variable.other.hydra
+#                                                     ^^ source.hydra
+#                                                       ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                     ^^ source.hydra
+#                                                                       ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                     ^ source.hydra
+#                                                                                      ^ source.hydra variable.other.hydra
+#                                                                                       ^^^ source.hydra
+#                                                                                          ^ source.hydra variable.other.hydra
+#                                                                                           ^^^ source.hydra
+>            (right Term{
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^^ source.hydra keyword.control.hydra
+#                  ^ source.hydra
+#                   ^^^^ source.hydra entity.name.type.nominal.hydra
+#                       ^ source.hydra punctuation.definition.fields.begin.hydra
+>                literal = Literal{
+#^^^^^^^^^^^^^^^^ source.hydra
+#                ^^^^^^^ source.hydra entity.other.attribute-name.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra keyword.operator.equals.hydra
+#                         ^ source.hydra
+#                          ^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+>                  integer = IntegerValue{
+#^^^^^^^^^^^^^^^^^^ source.hydra
+#                  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+>                    uint16 = bigintToUint16 b}}})
+#^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                    ^^^^^^ source.hydra entity.other.attribute-name.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra keyword.operator.equals.hydra
+#                            ^ source.hydra
+#                             ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                           ^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                ^^ source.hydra
+>            (left (strings.concat ["invalid uint16: ", printDecimal n])))
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^ source.hydra keyword.control.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                 ^^ source.hydra
+#                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                    ^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                     ^^ source.hydra
+#                                                       ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                   ^ source.hydra
+#                                                                    ^ source.hydra variable.other.hydra
+#                                                                     ^^^^^ source.hydra
 >        numResult,
 #^^^^^^^^ source.hydra
 #        ^^^^^^^^^ source.hydra variable.other.hydra
@@ -4194,7 +4499,7 @@
 #                         ^ source.hydra
 #                          ^^^^^ source.hydra variable.other.hydra
 #                               ^^^ source.hydra
->        number n = right Term{
+>        number n = let b := decimalToBigint n
 #^^^^^^^^ source.hydra
 #        ^^^^^^ source.hydra entity.other.attribute-name.hydra
 #              ^ source.hydra
@@ -4202,43 +4507,91 @@
 #                ^ source.hydra
 #                 ^ source.hydra keyword.operator.equals.hydra
 #                  ^ source.hydra
-#                   ^^^^^ source.hydra keyword.control.hydra
-#                        ^ source.hydra
-#                         ^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.fields.begin.hydra
->            literal = Literal{
-#^^^^^^^^^^^^ source.hydra
-#            ^^^^^^^ source.hydra entity.other.attribute-name.hydra
-#                   ^ source.hydra
-#                    ^ source.hydra keyword.operator.equals.hydra
-#                     ^ source.hydra
-#                      ^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                             ^ source.hydra punctuation.definition.fields.begin.hydra
->              integer = IntegerValue{
-#^^^^^^^^^^^^^^ source.hydra
-#              ^^^^^^^ source.hydra entity.other.attribute-name.hydra
-#                     ^ source.hydra
-#                      ^ source.hydra keyword.operator.equals.hydra
-#                       ^ source.hydra
-#                        ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                    ^ source.hydra punctuation.definition.fields.begin.hydra
->                uint32 = bigintToUint32 (decimalToBigint n)}}},
-#^^^^^^^^^^^^^^^^ source.hydra
-#                ^^^^^^ source.hydra entity.other.attribute-name.hydra
+#                   ^^^ source.hydra keyword.control.hydra
 #                      ^ source.hydra
-#                       ^ source.hydra keyword.operator.equals.hydra
+#                       ^ source.hydra variable.other.hydra
 #                        ^ source.hydra
-#                         ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                       ^ source.hydra
+#                         ^^ source.hydra keyword.operator.assignment.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                           ^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+>          in ifElse
+#^^^^^^^^^^ source.hydra
+#          ^^ source.hydra keyword.control.hydra
+#            ^ source.hydra
+#             ^^^^^^ source.hydra variable.other.hydra
+>            (and (equal (bigintToDecimal b) n) (equal (uint32ToBigint (bigintToUint32 b)) b))
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^ source.hydra variable.other.hydra
+#                ^^ source.hydra
+#                  ^^^^^ source.hydra variable.other.hydra
+#                       ^^ source.hydra
+#                         ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
 #                                        ^ source.hydra
-#                                         ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
-#                                                        ^ source.hydra
-#                                                         ^ source.hydra variable.other.hydra
-#                                                          ^ source.hydra
-#                                                           ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                            ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                             ^ source.hydra punctuation.definition.fields.end.hydra
-#                                                              ^^ source.hydra
+#                                         ^ source.hydra variable.other.hydra
+#                                          ^^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^^^ source.hydra
+#                                                ^^^^^ source.hydra variable.other.hydra
+#                                                     ^^ source.hydra
+#                                                       ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                     ^^ source.hydra
+#                                                                       ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                                     ^ source.hydra
+#                                                                                      ^ source.hydra variable.other.hydra
+#                                                                                       ^^^ source.hydra
+#                                                                                          ^ source.hydra variable.other.hydra
+#                                                                                           ^^^ source.hydra
+>            (right Term{
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^^ source.hydra keyword.control.hydra
+#                  ^ source.hydra
+#                   ^^^^ source.hydra entity.name.type.nominal.hydra
+#                       ^ source.hydra punctuation.definition.fields.begin.hydra
+>                literal = Literal{
+#^^^^^^^^^^^^^^^^ source.hydra
+#                ^^^^^^^ source.hydra entity.other.attribute-name.hydra
+#                       ^ source.hydra
+#                        ^ source.hydra keyword.operator.equals.hydra
+#                         ^ source.hydra
+#                          ^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                 ^ source.hydra punctuation.definition.fields.begin.hydra
+>                  integer = IntegerValue{
+#^^^^^^^^^^^^^^^^^^ source.hydra
+#                  ^^^^^^^ source.hydra entity.other.attribute-name.hydra
+#                         ^ source.hydra
+#                          ^ source.hydra keyword.operator.equals.hydra
+#                           ^ source.hydra
+#                            ^^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                        ^ source.hydra punctuation.definition.fields.begin.hydra
+>                    uint32 = bigintToUint32 b}}})
+#^^^^^^^^^^^^^^^^^^^^ source.hydra
+#                    ^^^^^^ source.hydra entity.other.attribute-name.hydra
+#                          ^ source.hydra
+#                           ^ source.hydra keyword.operator.equals.hydra
+#                            ^ source.hydra
+#                             ^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                           ^ source.hydra
+#                                            ^ source.hydra variable.other.hydra
+#                                             ^ source.hydra punctuation.definition.fields.end.hydra
+#                                              ^ source.hydra punctuation.definition.fields.end.hydra
+#                                               ^ source.hydra punctuation.definition.fields.end.hydra
+#                                                ^^ source.hydra
+>            (left (strings.concat ["invalid uint32: ", printDecimal n])),
+#^^^^^^^^^^^^^ source.hydra
+#             ^^^^ source.hydra keyword.control.hydra
+#                 ^^ source.hydra
+#                   ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
+#                                 ^^ source.hydra
+#                                   ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
+#                                    ^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
+#                                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
+#                                                     ^^ source.hydra
+#                                                       ^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                                   ^ source.hydra
+#                                                                    ^ source.hydra variable.other.hydra
+#                                                                     ^^^^^ source.hydra
 >        string s = let parsed := parseUint32 s
 #^^^^^^^^ source.hydra
 #        ^^^^^^ source.hydra entity.other.attribute-name.hydra
