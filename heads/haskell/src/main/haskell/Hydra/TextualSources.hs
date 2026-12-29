@@ -20,6 +20,7 @@ module Hydra.TextualSources (
   substituteTextualSources,
   substituteTextualSourcesWithAuthored,
   substituteTextualSourcesWithAuthoredIn,
+  substituteTextualSourcesWithAuthoredFrom,
   AuthoredScope(..),
   readHydraAuthored,
   authoredRoutingInput,
@@ -185,14 +186,27 @@ substituteTextualSourcesWithAuthored = substituteWith (Just AuthoredMain)
 substituteTextualSourcesWithAuthoredIn :: AuthoredScope -> (ModuleName -> Maybe String) -> FilePath -> [Module] -> IO [Module]
 substituteTextualSourcesWithAuthoredIn scope = substituteWith (Just scope)
 
+-- | 'substituteTextualSourcesWithAuthored' restricted to the hydraAuthored modules of the named packages. A driver
+-- whose universe holds only some packages (update-json-kernel: the kernel) must not append another package's
+-- .hydra-only modules, whose imports its universe cannot resolve.
+substituteTextualSourcesWithAuthoredFrom :: [String] -> (ModuleName -> Maybe String) -> FilePath -> [Module] -> IO [Module]
+substituteTextualSourcesWithAuthoredFrom pkgNames = substituteWithFiltered (Just pkgNames) (Just AuthoredMain)
+
 substituteWith :: Maybe AuthoredScope -> (ModuleName -> Maybe String) -> FilePath -> [Module] -> IO [Module]
-substituteWith mScope owner packagesRoot universeMods = do
+substituteWith = substituteWithFiltered Nothing
+
+substituteWithFiltered :: Maybe [String] -> Maybe AuthoredScope -> (ModuleName -> Maybe String) -> FilePath -> [Module]
+  -> IO [Module]
+substituteWithFiltered mPkgs mScope owner packagesRoot universeMods = do
   pkgs <- L.sort <$> listDirectory packagesRoot
-  -- authoredAll (every source set) backs the file-existence check below; authored (the caller's scope) is what
-  -- may be appended.
-  (authoredAll, authored) <- case mScope of
+  -- authoredAll (every source set) backs the file-existence check below; authored (the caller's scope, and the
+  -- caller's packages when it names them) is what may be appended.
+  (authoredAll, authored0) <- case mScope of
     Nothing -> return ([], [])
     Just scope -> (,) <$> authoredRoutingInput packagesRoot <*> authoredModuleNames scope packagesRoot
+  let authored = case mPkgs of
+        Nothing -> authored0
+        Just names -> [entry | entry@(pkg, _) <- authored0, pkg `elem` names]
   let present = S.fromList (moduleName <$> universeMods)
       missing = [ns | (_, nss) <- authored, ns <- nss, not (S.member ns present)]
       stub ns = Module {moduleName = ns, moduleDefinitions = [], moduleDependencies = [], moduleMetadata = Nothing}

@@ -5,7 +5,7 @@ import Hydra.PackageProfiles (derivedSources, encodingSources)
 import Hydra.Sources.All (kernelModules, kernelPackageModules)
 import Hydra.Sources.Ext (extRoutingInput)
 import Hydra.PackageRouting (buildRoutingMap, namespaceToPackageMaybeIn)
-import Hydra.TextualSources (authoredRoutingInput, substituteTextualSourcesWithAuthored)
+import Hydra.TextualSources (authoredRoutingInput, substituteTextualSourcesWithAuthoredFrom)
 import qualified Hydra.Kernel as Kernel
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
@@ -50,7 +50,7 @@ main = do
   let owner = namespaceToPackageMaybeIn (buildRoutingMap (extRoutingInput ++ authoredRouting))
       inputMods = dedupByNamespace (kernelModules ++ kernelEncodingSourceModules)
       inputNames = S.fromList (map Kernel.moduleName inputMods)
-  sourced <- substituteTextualSourcesWithAuthored owner "../../packages" inputMods
+  sourced <- substituteTextualSourcesWithAuthoredFrom ["hydra-kernel"] owner "../../packages" inputMods
   let sourcedByName = M.fromList [(Kernel.moduleName m, m) | m <- sourced]
       sourcedOf ms = [M.findWithDefault m (Kernel.moduleName m) sourcedByName | m <- ms]
       kernelAuthored = [m | m <- sourced, not (S.member (Kernel.moduleName m) inputNames),
