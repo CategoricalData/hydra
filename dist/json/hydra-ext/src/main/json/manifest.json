@@ -58,6 +58,8 @@
     "hydra.ext.json.schema.model",
     "hydra.ext.json.schema.serde",
     "hydra.ext.kusto.kql",
+    "hydra.ext.ossie.coder",
+    "hydra.ext.ossie.model",
     "hydra.ext.osv.schema",
     "hydra.ext.parquet.format",
     "hydra.ext.pegasus.coder",
@@ -80,4 +82,4 @@
   "manifestFormatVersion": 1,
   "moduleFormatVersion": 1,
   "package": "hydra-ext",
-  "testModules": []}
+  "testModules": ["hydra.ext.ossie.test.coder", "hydra.ext.test.testSuite"]}

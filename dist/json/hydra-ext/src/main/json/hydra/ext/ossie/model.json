@@ -1,0 +1,966 @@
+{
+  "name": "hydra.ext.ossie.model",
+  "metadata": {
+    "description": "A model of the Apache Ossie (incubating; formerly Open Semantic Interchange) core specification, Layer 1 (Model Definition). The model follows the document shape of specification version 0.3.0.dev0 (the 0.3.0-incubating development line), in which the semantic model is the document root and there is no semantic_model array; see https://github.com/apache/ossie/blob/b683d154540644a0cf258ee90982e6e6b2db3330/core-spec/spec.md and the JSON Schema core-spec/ossie-schema.json at the same commit (apache/ossie b683d154540644a0cf258ee90982e6e6b2db3330). Expressions are kept as opaque strings, and nonportable extensions are carried but not interpreted. Field names are the camelCase forms of the specification's snake_case keys (aiContext for ai_context, and so on); the Ossie coder maps between the two. Layers 2 and 3, the ontology specification, and parsing of SQL expressions are out of scope.",
+    "comments": [],
+    "seeAlso": [],
+    "provisions": []},
+  "dependencies": [{"module": "hydra.core.json.model"}],
+  "definitions": [
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.AiContext",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {
+                    "name": "text",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A plain-string context"}}}]}}}},
+                  {
+                    "name": "structured",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.ext.ossie.model.AiContextObject"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A structured context"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "Additional context for AI tools. The specification allows either a plain string or an object."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.AiContextObject",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "examples",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"literal": "string"}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Sample questions or use cases"}}}]}}}},
+                  {
+                    "name": "instructions",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "string"}},
+                        "annotation": {
+                          "map": [
+                            {"key": {"variable": "description"}, "value": {"literal": {"string": "Instructions for AI on how to use this entity"}}}]}}}},
+                  {
+                    "name": "other",
+                    "type": {
+                      "annotated": {
+                        "body": {
+                          "optional": {"list": {"pair": {"first": {"literal": "string"}, "second": {"variable": "hydra.core.json.model.Value"}}}}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Keys other than the three named ones, kept uninterpreted and in document order"}}}]}}}},
+                  {
+                    "name": "synonyms",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"literal": "string"}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Alternative names and terms"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "The object form of AI context. Additional keys are permitted by the specification and are preserved in 'other'."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.Cardinality",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {
+                    "name": "manyToOne",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Each 'from' row matches at most one 'to' row"}}}]}}}},
+                  {
+                    "name": "oneToOne",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Both conditions of ManyToOne and OneToMany hold"}}}]}}}},
+                  {
+                    "name": "oneToMany",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Each 'to' row matches at most one 'from' row"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "The maximum number of matching rows on each side of a relationship, from 'from' to 'to'. Informational only; when absent, ManyToOne is assumed."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.DataType",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {
+                    "name": "string",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Variable-length Unicode character data; length and collation are unspecified"}}}]}}}},
+                  {
+                    "name": "integer",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Exact integral number; width and signedness are unspecified"}}}]}}}},
+                  {
+                    "name": "decimal",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Exact base-10 number; precision and scale are unspecified"}}}]}}}},
+                  {
+                    "name": "float",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Approximate floating-point number"}}}]}}}},
+                  {
+                    "name": "boolean",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Logical two-valued truth type"}}}]}}}},
+                  {
+                    "name": "date",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Calendar date with no time-of-day component"}}}]}}}},
+                  {
+                    "name": "time",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Time-of-day with no date or timezone"}}}]}}}},
+                  {
+                    "name": "dateTime",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Local/civil date and time with no timezone or offset"}}}]}}}},
+                  {
+                    "name": "dateTimeTz",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Date and time with sufficient offset or timezone context to identify an instant"}}}]}}}},
+                  {
+                    "name": "opaque",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Known type outside the portable vocabulary"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "Logical data type of a field or metric, independent of its role and physical representation. Omit the datatype when it is unknown."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.Dataset",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Unique identifier for the dataset"}}}]}}}},
+                  {
+                    "name": "source",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.ext.ossie.model.Source"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A reference to a table or view, or a query"}}}]}}}},
+                  {
+                    "name": "primaryKey",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"literal": "string"}}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Dataset fields that uniquely identify rows, each named once"}}}]}}}},
+                  {
+                    "name": "uniqueKeys",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"list": {"literal": "string"}}}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Unique key definitions, each a list of dataset fields naming each field once"}}}]}}}},
+                  {
+                    "name": "description",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "string"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Human-readable description"}}}]}}}},
+                  {
+                    "name": "aiContext",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.AiContext"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Additional context for AI tools"}}}]}}}},
+                  {
+                    "name": "fields",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"variable": "hydra.ext.ossie.model.Field"}}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Row-level attributes for grouping, filtering, and metric expressions"}}}]}}}},
+                  {
+                    "name": "metrics",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"variable": "hydra.ext.ossie.model.Metric"}}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Dataset-scoped metrics which resolve entirely within this dataset"}}}]}}}},
+                  {
+                    "name": "nonportableExtensions",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"variable": "hydra.ext.ossie.model.NonportableExtension"}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Vendor-specific attributes"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "Logical dataset representing a business entity (fact or dimension table)"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.DefaultAggregation",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {"name": "sum", "type": "unit"},
+                  {"name": "avg", "type": "unit"},
+                  {"name": "min", "type": "unit"},
+                  {"name": "max", "type": "unit"},
+                  {"name": "count", "type": "unit"},
+                  {"name": "countDistinct", "type": "unit"},
+                  {"name": "median", "type": "unit"},
+                  {"name": "stddev", "type": "unit"},
+                  {"name": "variance", "type": "unit"},
+                  {
+                    "name": "none",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Do not aggregate implicitly"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {"string": "The aggregation a consumer should suggest for a field. Sample statistics are used for stddev and variance."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.DefaultTimeGranularity",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {"name": "day", "type": "unit"},
+                  {"name": "week", "type": "unit"},
+                  {"name": "month", "type": "unit"},
+                  {"name": "quarter", "type": "unit"},
+                  {"name": "year", "type": "unit"},
+                  {
+                    "name": "auto",
+                    "type": {
+                      "annotated": {
+                        "body": "unit",
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The consumer chooses from the query's time range"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "The time bucket to suggest for a time dimension"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.DesiredDirection",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {"name": "higherIsBetter", "type": "unit"},
+                  {"name": "lowerIsBetter", "type": "unit"},
+                  {"name": "neutral", "type": "unit"}]},
+              "annotation": {
+                "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Whether a higher value of a metric is better"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.DialectExpression",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "dialect",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The expression language. Any non-empty string is accepted, and every value is opaque."}}}]}}}},
+                  {
+                    "name": "expression",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The expression text, opaque"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "An expression in a specific nonportable dialect"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.Dimension",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "isTime",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "boolean"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {
+                                  "string": "Temporal-role marker, independent of the field's data type. When unset, consumers treat date, time and datetime fields as time dimensions."}}}]}}}}]},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Dimension metadata"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.Expression",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "sql",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "string"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The primary, portable expression, written in OSSIE_SQL_2026 and kept as an opaque string"}}}]}}}},
+                  {
+                    "name": "nonportableDialects",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"variable": "hydra.ext.ossie.model.DialectExpression"}}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Vendor-specific variants of the expression; their semantics are undefined to Ossie"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {"string": "An expression with multi-dialect support. At least one of 'sql' and 'nonportableDialects' must be present."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.Field",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Unique identifier for the field within the dataset"}}}]}}}},
+                  {
+                    "name": "expression",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.ext.ossie.model.Expression"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The field's expression"}}}]}}}},
+                  {
+                    "name": "dimension",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.Dimension"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Dimension metadata"}}}]}}}},
+                  {
+                    "name": "label",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "string"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Label for categorization"}}}]}}}},
+                  {
+                    "name": "displayName",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "string"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Name shown to users in place of the name. Not an identifier."}}}]}}}},
+                  {
+                    "name": "description",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "string"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Human-readable description"}}}]}}}},
+                  {
+                    "name": "datatype",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.DataType"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Logical data type"}}}]}}}},
+                  {
+                    "name": "aiContext",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.AiContext"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Additional context for AI tools"}}}]}}}},
+                  {
+                    "name": "extendedMetadata",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.FieldExtendedMetadata"}},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Metadata that does not change query results"}}}]}}}},
+                  {
+                    "name": "nonportableExtensions",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"variable": "hydra.ext.ossie.model.NonportableExtension"}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Vendor-specific attributes"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "A row-level attribute for grouping, filtering, and metric expressions"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.FieldExtendedMetadata",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "defaultAggregation",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.DefaultAggregation"}},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The aggregation a consumer should suggest"}}}]}}}},
+                  {
+                    "name": "defaultTimeGranularity",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.DefaultTimeGranularity"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The time bucket to suggest for a time dimension"}}}]}}}},
+                  {
+                    "name": "hidden",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "boolean"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "When true, omit the field from field lists. Still queryable; not access control."}}}]}}}},
+                  {
+                    "name": "groupLabels",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"literal": "string"}}},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "UI groups, such as folders. Not a hierarchy."}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "Optional field metadata that does not change query results"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.Metric",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Unique identifier for the metric"}}}]}}}},
+                  {
+                    "name": "expression",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.ext.ossie.model.Expression"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The metric's expression"}}}]}}}},
+                  {
+                    "name": "displayName",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "string"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Name shown to users in place of the name. Not an identifier."}}}]}}}},
+                  {
+                    "name": "description",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "string"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Human-readable description of what the metric measures"}}}]}}}},
+                  {
+                    "name": "datatype",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.DataType"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Logical data type"}}}]}}}},
+                  {
+                    "name": "aiContext",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.AiContext"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Additional context for AI tools"}}}]}}}},
+                  {
+                    "name": "extendedMetadata",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.MetricExtendedMetadata"}},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Metadata that does not change query results"}}}]}}}},
+                  {
+                    "name": "nonportableExtensions",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"variable": "hydra.ext.ossie.model.NonportableExtension"}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Vendor-specific attributes"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "A quantitative measure defined on business data"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.MetricExtendedMetadata",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "desiredDirection",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.DesiredDirection"}},
+                        "annotation": {
+                          "map": [
+                            {"key": {"variable": "description"}, "value": {"literal": {"string": "Whether a higher value of the metric is better"}}}]}}}},
+                  {
+                    "name": "hidden",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "boolean"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "When true, omit the metric from field lists. Still queryable; not access control."}}}]}}}},
+                  {
+                    "name": "groupLabels",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"literal": "string"}}},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "UI groups, such as folders. Not a hierarchy."}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "Optional metric metadata that does not change query results"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.NonportableExtension",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "vendorName",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The vendor name. Any non-empty string is accepted."}}}]}}}},
+                  {
+                    "name": "data",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"pair": {"first": {"literal": "string"}, "second": {"variable": "hydra.core.json.model.Value"}}}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Vendor-defined data, as a JSON object in document order"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "Vendor-specific state that Ossie carries and does not interpret"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.Relationship",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Unique identifier for the relationship"}}}]}}}},
+                  {
+                    "name": "from",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The dataset containing the fromColumns"}}}]}}}},
+                  {
+                    "name": "to",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "The dataset containing the toColumns"}}}]}}}},
+                  {
+                    "name": "fromColumns",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"literal": "string"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Field names in the 'from' dataset; ordered to correspond to toColumns"}}}]}}}},
+                  {
+                    "name": "toColumns",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"literal": "string"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Field names in the 'to' dataset; ordered to correspond to fromColumns"}}}]}}}},
+                  {
+                    "name": "cardinality",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.Cardinality"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The relationship cardinality; ManyToOne when absent"}}}]}}}},
+                  {
+                    "name": "aiContext",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.AiContext"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Additional context for AI tools"}}}]}}}},
+                  {
+                    "name": "nonportableExtensions",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"variable": "hydra.ext.ossie.model.NonportableExtension"}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Vendor-specific attributes"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "Equality conditions between the fields of two datasets"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.SemanticModel",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "version",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "The Apache Ossie specification version of the document"}}}]}}}},
+                  {
+                    "name": "name",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {
+                          "map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Unique identifier for the semantic model"}}}]}}}},
+                  {
+                    "name": "description",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"literal": "string"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Human-readable description"}}}]}}}},
+                  {
+                    "name": "aiContext",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"variable": "hydra.ext.ossie.model.AiContext"}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Additional context for AI tools"}}}]}}}},
+                  {
+                    "name": "datasets",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"variable": "hydra.ext.ossie.model.Dataset"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Collection of logical datasets; non-empty in a valid document"}}}]}}}},
+                  {
+                    "name": "relationships",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"variable": "hydra.ext.ossie.model.Relationship"}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "How the datasets are connected"}}}]}}}},
+                  {
+                    "name": "metrics",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"variable": "hydra.ext.ossie.model.Metric"}}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "Model-scoped metrics, for aggregations that span datasets"}}}]}}}},
+                  {
+                    "name": "nonportableExtensions",
+                    "type": {
+                      "annotated": {
+                        "body": {"optional": {"list": {"variable": "hydra.ext.ossie.model.NonportableExtension"}}},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "Vendor-specific attributes"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {"literal": {"string": "A complete Ossie semantic model; the root of an Ossie document"}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.Source",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "union": [
+                  {
+                    "name": "text",
+                    "type": {
+                      "annotated": {
+                        "body": {"literal": "string"},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {"literal": {"string": "A string naming a table or view, or containing a query"}}}]}}}},
+                  {
+                    "name": "table",
+                    "type": {
+                      "annotated": {
+                        "body": {"variable": "hydra.ext.ossie.model.TableSource"},
+                        "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A table or view named by its parts"}}}]}}}}]},
+              "annotation": {
+                "map": [
+                  {
+                    "key": {"variable": "description"},
+                    "value": {
+                      "literal": {
+                        "string": "A reference to a table or view, or a query. A string has a consumer-specific meaning; an object is identified by its kind."}}}]}}},
+          "constraints": []}}},
+    {
+      "type": {
+        "name": "hydra.ext.ossie.model.TableSource",
+        "body": {
+          "variables": [],
+          "body": {
+            "annotated": {
+              "body": {
+                "record": [
+                  {
+                    "name": "identifier",
+                    "type": {
+                      "annotated": {
+                        "body": {"list": {"literal": "string"}},
+                        "annotation": {
+                          "map": [
+                            {
+                              "key": {"variable": "description"},
+                              "value": {
+                                "literal": {"string": "Name parts, outermost first; the last part names the table or view. Each part is one name as stored."}}}]}}}}]},
+              "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "A table or view, named by its parts"}}}]}}},
+          "constraints": []}}}]}

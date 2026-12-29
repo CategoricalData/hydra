@@ -1,0 +1,1271 @@
+{
+  "name": "hydra.ext.ossie.test.coder",
+  "metadata": {
+    "description": "Tests for the Ossie coder: round trips on documents adapted from the examples published with the Apache Ossie specification (Apache License 2.0; apache/ossie b683d154540644a0cf258ee90982e6e6b2db3330, examples/), the rewriting into Hydra's JSON encoding, and rejection of invalid documents",
+    "comments": [],
+    "seeAlso": [],
+    "provisions": []},
+  "dependencies": [
+    {"module": "hydra.core.json.model"},
+    {"module": "hydra.core.json.parser"},
+    {"module": "hydra.core.json.writer"},
+    {"module": "hydra.core.lib.eithers"},
+    {"module": "hydra.core.lib.equality"},
+    {"module": "hydra.core.lib.logic"},
+    {"module": "hydra.core.lib.strings"},
+    {"module": "hydra.core.parsing"},
+    {"module": "hydra.core.testing"},
+    {"module": "hydra.ext.ossie.coder"}],
+  "definitions": [
+    {
+      "term": {
+        "name": "hydra.ext.ossie.test.coder.allTests",
+        "signature": {"typeParameters": [], "parameters": [], "result": {"type": {"variable": "hydra.core.testing.TestGroup"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "record": {
+                "typeName": "hydra.core.testing.TestGroup",
+                "fields": [
+                  {"name": "name", "term": {"literal": {"string": "coder"}}},
+                  {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                  {
+                    "name": "subgroups",
+                    "term": {
+                      "list": [
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestGroup",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "round trips"}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {
+                                "name": "subgroups",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                              {
+                                "name": "cases",
+                                "term": {
+                                  "list": [
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "round trip: minimal"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.roundTrip"},
+                                                                  "argument": {
+                                                                    "literal": {
+                                                                      "string": "{\"version\":\"0.3.0.dev0\",\"name\":\"minimal\",\"description\":\"The smallest useful Ossie semantic model\",\"datasets\":[{\"name\":\"orders\",\"description\":\"One row per order\",\"source\":\"sales.public.orders\",\"primary_key\":[\"order_id\"],\"fields\":[{\"name\":\"order_id\",\"description\":\"Unique order identifier\",\"expression\":{\"sql\":\"order_id\"},\"datatype\":\"Integer\"}]}],\"metrics\":[{\"name\":\"order_count\",\"description\":\"Number of orders\",\"expression\":{\"sql\":\"COUNT(orders.order_id)\"}}]}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "round trip ok"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "round trip: dataset sources (string and table sources)"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.roundTrip"},
+                                                                  "argument": {
+                                                                    "literal": {
+                                                                      "string": "{\"version\":\"0.3.0.dev0\",\"name\":\"Dataset sources\",\"datasets\":[{\"name\":\"customers\",\"source\":\"crm.public.customers\",\"primary_key\":[\"customer_id\"],\"fields\":[{\"name\":\"customer_id\",\"expression\":{\"sql\":\"customer_id\"}}]},{\"name\":\"eu_customers\",\"source\":{\"kind\":\"table\",\"identifier\":[\"prod\",\"sales\",\"eu.customers\"]},\"fields\":[{\"name\":\"customer_id\",\"expression\":{\"sql\":\"customer_id\"}}]},{\"name\":\"refunds\",\"source\":{\"kind\":\"table\",\"identifier\":[\"refunds\"]},\"fields\":[{\"name\":\"refund_id\",\"expression\":{\"sql\":\"refund_id\"}}]}]}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "round trip ok"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "round trip: renamed fields (relationships, dialects)"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.roundTrip"},
+                                                                  "argument": {
+                                                                    "literal": {
+                                                                      "string": "{\"version\":\"0.3.0.dev0\",\"name\":\"renamed_fields\",\"description\":\"Orders and customers whose field names differ from their source columns\",\"datasets\":[{\"name\":\"orders\",\"source\":\"sales.public.orders\",\"primary_key\":[\"order_id\"],\"description\":\"One row per order\",\"fields\":[{\"name\":\"order_id\",\"expression\":{\"nonportable_dialects\":[{\"dialect\":\"ANSI_SQL\",\"expression\":\"o_orderkey\"}]},\"datatype\":\"Integer\"},{\"name\":\"customer_id\",\"expression\":{\"nonportable_dialects\":[{\"dialect\":\"ANSI_SQL\",\"expression\":\"o_custkey\"}]},\"datatype\":\"Integer\"},{\"name\":\"order_date\",\"expression\":{\"nonportable_dialects\":[{\"dialect\":\"ANSI_SQL\",\"expression\":\"o_orderdate\"}]},\"datatype\":\"Date\",\"dimension\":{\"is_time\":true}},{\"name\":\"total_amount\",\"expression\":{\"nonportable_dialects\":[{\"dialect\":\"ANSI_SQL\",\"expression\":\"o_totalprice\"}]},\"datatype\":\"Decimal\"},{\"name\":\"total_usd\",\"expression\":{\"nonportable_dialects\":[{\"dialect\":\"ANSI_SQL\",\"expression\":\"total_cents / 100.0\"}]},\"datatype\":\"Decimal\"}]},{\"name\":\"customers\",\"source\":\"sales.public.customers\",\"primary_key\":[\"id\"],\"description\":\"One row per customer\",\"fields\":[{\"name\":\"id\",\"expression\":{\"nonportable_dialects\":[{\"dialect\":\"ANSI_SQL\",\"expression\":\"c_custkey\"}]},\"datatype\":\"Integer\"},{\"name\":\"name\",\"expression\":{\"nonportable_dialects\":[{\"dialect\":\"ANSI_SQL\",\"expression\":\"c_name\"}]},\"datatype\":\"String\"},{\"name\":\"segment\",\"expression\":{\"nonportable_dialects\":[{\"dialect\":\"ANSI_SQL\",\"expression\":\"c_mktsegment\"}]},\"datatype\":\"String\"}]}],\"relationships\":[{\"name\":\"orders_to_customers\",\"from\":\"orders\",\"to\":\"customers\",\"from_columns\":[\"customer_id\"],\"to_columns\":[\"id\"]}],\"metrics\":[{\"name\":\"total_revenue\",\"description\":\"Sum of order totals in dollars\",\"expression\":{\"nonportable_dialects\":[{\"dialect\":\"ANSI_SQL\",\"expression\":\"SUM(orders.total_usd)\"}]}},{\"name\":\"order_count\",\"description\":\"Number of orders\",\"expression\":{\"nonportable_dialects\":[{\"dialect\":\"ANSI_SQL\",\"expression\":\"COUNT(DISTINCT orders.order_id)\"}]}},{\"name\":\"customer_count\",\"description\":\"Number of customers with at least one order\",\"expression\":{\"nonportable_dialects\":[{\"dialect\":\"ANSI_SQL\",\"expression\":\"COUNT(DISTINCT orders.customer_id)\"}]}},{\"name\":\"gross_revenue\",\"description\":\"Sum of order totals as the source records them, through the renamed field\",\"expression\":{\"nonportable_dialects\":[{\"dialect\":\"ANSI_SQL\",\"expression\":\"SUM(orders.total_amount)\"}]}}]}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "round trip ok"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "round trip: SAP Business Partner"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.roundTrip"},
+                                                                  "argument": {
+                                                                    "literal": {
+                                                                      "string": "{\"version\":\"0.3.0.dev0\",\"name\":\"sap_customer_sales\",\"description\":\"Customer sales master data, projected from CDS views in the source system.\",\"datasets\":[{\"name\":\"BUSINESS_PARTNER\",\"source\":\"master_data.business_partner\",\"primary_key\":[\"BP_NUMBER\"],\"fields\":[{\"name\":\"BP_NUMBER\",\"expression\":{\"sql\":\"BP_NUMBER\"},\"datatype\":\"String\"},{\"name\":\"BP_CATEGORY\",\"expression\":{\"sql\":\"BP_CATEGORY\"},\"datatype\":\"String\"},{\"name\":\"BP_FULL_NAME\",\"expression\":{\"sql\":\"BP_FULL_NAME\"},\"datatype\":\"String\"},{\"name\":\"COUNTRY\",\"expression\":{\"sql\":\"COUNTRY\"},\"datatype\":\"String\"}]},{\"name\":\"CUSTOMER\",\"description\":\"Customer role records (I_Customer-shaped): one row per business partner that acts as a customer.\",\"source\":\"master_data.customer\",\"primary_key\":[\"CUSTOMER\"],\"fields\":[{\"name\":\"CUSTOMER\",\"expression\":{\"sql\":\"CUSTOMER\"},\"datatype\":\"String\"},{\"name\":\"BUSINESS_PARTNER\",\"expression\":{\"sql\":\"BUSINESS_PARTNER\"},\"datatype\":\"String\"}]},{\"name\":\"CUSTOMER_SALES_AREA\",\"description\":\"Customer sales area records (KNVV-shaped), projected with the partner's BusinessPartner number from I_Customer.\",\"source\":\"sales.customer_sales_area\",\"primary_key\":[\"BUSINESS_PARTNER\",\"SALES_ORG\",\"DISTR_CHANNEL\",\"DIVISION\"],\"fields\":[{\"name\":\"BUSINESS_PARTNER\",\"description\":\"Business partner number (BU_PARTNER) resolved for the customer key.\",\"expression\":{\"sql\":\"BUSINESS_PARTNER\"},\"datatype\":\"String\"},{\"name\":\"SALES_ORG\",\"expression\":{\"sql\":\"SALES_ORG\"},\"datatype\":\"String\"},{\"name\":\"DISTR_CHANNEL\",\"expression\":{\"sql\":\"DISTR_CHANNEL\"},\"datatype\":\"String\"},{\"name\":\"DIVISION\",\"expression\":{\"sql\":\"DIVISION\"},\"datatype\":\"String\"},{\"name\":\"DELIVERY_BLOCK\",\"description\":\"Delivery block reason (LIFSD, CHAR 2); blank when not blocked.\",\"expression\":{\"sql\":\"DELIVERY_BLOCK\"},\"datatype\":\"String\"}]}]}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "round trip ok"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "round trip: flights"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.roundTrip"},
+                                                                  "argument": {
+                                                                    "literal": {
+                                                                      "string": "{\"version\":\"0.3.0.dev0\",\"name\":\"Flights semantic model\",\"datasets\":[{\"name\":\"RUNWAY\",\"source\":\"DATABASE.SCHEMA.RUNWAYS\",\"fields\":[{\"name\":\"airport_code\",\"expression\":{\"sql\":\"airport_code\"}},{\"name\":\"length\",\"expression\":{\"sql\":\"length\"}},{\"name\":\"shape\",\"expression\":{\"sql\":\"shape\"}},{\"name\":\"designator\",\"expression\":{\"sql\":\"designator\"}}]},{\"name\":\"AIRCRAFT\",\"source\":\"DATABASE.SCHEMA.AIRCRAFT\",\"description\":\"An airplane, helicopter, or other machine capable of flight\",\"fields\":[{\"name\":\"serial_nr\",\"expression\":{\"sql\":\"serial_nr\"}},{\"name\":\"name\",\"expression\":{\"sql\":\"name\"}},{\"name\":\"nr_seats\",\"expression\":{\"sql\":\"nr_seats\"}},{\"name\":\"tail_nr\",\"expression\":{\"sql\":\"tail_nr\"}},{\"name\":\"carrier_code\",\"expression\":{\"sql\":\"carrier_code\"}},{\"name\":\"manufacturer\",\"expression\":{\"sql\":\"manufacturer\"}},{\"name\":\"model\",\"expression\":{\"sql\":\"model\"}},{\"name\":\"year\",\"expression\":{\"sql\":\"year\"}},{\"name\":\"capacity\",\"expression\":{\"sql\":\"capacity\"}}]},{\"name\":\"AIRPORT\",\"source\":\"DATABASE.SCHEMA.AIRPORTS\",\"description\":\"An airport that is identified by an IATA code.\",\"fields\":[{\"name\":\"state_code\",\"expression\":{\"sql\":\"state_code\"}},{\"name\":\"market_nm\",\"expression\":{\"sql\":\"market_nm\"}},{\"name\":\"longitude\",\"expression\":{\"sql\":\"longitude\"}},{\"name\":\"opened\",\"expression\":{\"sql\":\"opened\"}},{\"name\":\"state_nm\",\"expression\":{\"sql\":\"state_nm\"}},{\"name\":\"city_nm\",\"expression\":{\"sql\":\"city_nm\"}},{\"name\":\"name\",\"expression\":{\"sql\":\"name\"}},{\"name\":\"code\",\"expression\":{\"sql\":\"code\"}},{\"name\":\"latitude\",\"expression\":{\"sql\":\"latitude\"}}]},{\"name\":\"FLIGHT\",\"source\":\"DATABASE.SCHEMA.FLIGHTS\",\"description\":\"A commercial passenger flight.\",\"fields\":[{\"name\":\"dep_delay\",\"expression\":{\"sql\":\"dep_delay\"}},{\"name\":\"air_time\",\"expression\":{\"sql\":\"air_time\"}},{\"name\":\"nr\",\"expression\":{\"sql\":\"nr\"}},{\"name\":\"carrier_code\",\"expression\":{\"sql\":\"carrier_code\"}},{\"name\":\"duration\",\"expression\":{\"sql\":\"duration\"}},{\"name\":\"scheduled_departure\",\"expression\":{\"sql\":\"scheduled_departure\"}},{\"name\":\"arr_delay\",\"expression\":{\"sql\":\"arr_delay\"}},{\"name\":\"cancelled\",\"expression\":{\"sql\":\"cancelled\"}},{\"name\":\"cancel_code\",\"expression\":{\"sql\":\"cancel_code\"}},{\"name\":\"distance\",\"expression\":{\"sql\":\"distance\"}},{\"name\":\"id\",\"expression\":{\"sql\":\"id\"}},{\"name\":\"scheduled_arrival\",\"expression\":{\"sql\":\"scheduled_arrival\"}},{\"name\":\"wheels_on\",\"expression\":{\"sql\":\"wheels_on\"}},{\"name\":\"date\",\"expression\":{\"sql\":\"date\"}},{\"name\":\"wheels_off\",\"expression\":{\"sql\":\"wheels_off\"}},{\"name\":\"scheduled_duration\",\"expression\":{\"sql\":\"scheduled_duration\"}},{\"name\":\"tail_nr\",\"expression\":{\"sql\":\"tail_nr\"}},{\"name\":\"departure\",\"expression\":{\"sql\":\"departure\"}},{\"name\":\"route_id\",\"expression\":{\"sql\":\"route_id\"}},{\"name\":\"diverted\",\"expression\":{\"sql\":\"diverted\"}},{\"name\":\"arrival\",\"expression\":{\"sql\":\"arrival\"}}]},{\"name\":\"CARRIER\",\"source\":\"DATABASE.SCHEMA.CARRIERS\",\"description\":\"An airline, such as Delta, United, or American.\",\"fields\":[{\"name\":\"code\",\"expression\":{\"sql\":\"code\"}},{\"name\":\"name\",\"expression\":{\"sql\":\"name\"}}]},{\"name\":\"ROUTE\",\"source\":\"DATABASE.SCHEMA.ROUTES\",\"description\":\"Represents the existence of one or more flights between a pair of departure arrival airports.\",\"fields\":[{\"name\":\"orig_airport_code\",\"expression\":{\"sql\":\"orig_airport_code\"}},{\"name\":\"dest_airport_code\",\"expression\":{\"sql\":\"dest_airport_code\"}},{\"name\":\"distance\",\"expression\":{\"sql\":\"distance\"}},{\"name\":\"dist_grp\",\"expression\":{\"sql\":\"dist_grp\"}},{\"name\":\"id\",\"expression\":{\"sql\":\"id\"}},{\"name\":\"name\",\"expression\":{\"sql\":\"name\"}}]}]}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "round trip ok"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "round trip: people"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.roundTrip"},
+                                                                  "argument": {
+                                                                    "literal": {
+                                                                      "string": "{\"version\":\"0.3.0.dev0\",\"name\":\"people_hr\",\"description\":\"Employee, department, and employee exit records from an HR system.\",\"datasets\":[{\"name\":\"EMPLOYEE\",\"source\":\"hr.employee\",\"primary_key\":[\"EMPLOYEE_ID\"],\"fields\":[{\"name\":\"EMPLOYEE_ID\",\"expression\":{\"sql\":\"EMPLOYEE_ID\"},\"datatype\":\"String\"},{\"name\":\"STATUS\",\"expression\":{\"sql\":\"STATUS\"},\"datatype\":\"String\"},{\"name\":\"DEPARTMENT_CODE\",\"expression\":{\"sql\":\"DEPARTMENT_CODE\"},\"datatype\":\"String\"},{\"name\":\"MANAGER_ID\",\"description\":\"EMPLOYEE_ID of the direct manager; NULL for the top of the organization.\",\"expression\":{\"sql\":\"MANAGER_ID\"},\"datatype\":\"String\"}]},{\"name\":\"DEPARTMENT\",\"source\":\"hr.department\",\"primary_key\":[\"DEPARTMENT_CODE\"],\"fields\":[{\"name\":\"DEPARTMENT_CODE\",\"expression\":{\"sql\":\"DEPARTMENT_CODE\"},\"datatype\":\"String\"},{\"name\":\"DEPARTMENT_NAME\",\"expression\":{\"sql\":\"DEPARTMENT_NAME\"},\"datatype\":\"String\"}]},{\"name\":\"EMPLOYEE_EXIT\",\"description\":\"One row per exit: an employee who is rehired and leaves again has two rows.\",\"source\":\"hr.employee_exit\",\"primary_key\":[\"EMPLOYEE_ID\",\"EXIT_DATE\"],\"fields\":[{\"name\":\"EMPLOYEE_ID\",\"expression\":{\"sql\":\"EMPLOYEE_ID\"},\"datatype\":\"String\"},{\"name\":\"EXIT_DATE\",\"expression\":{\"sql\":\"EXIT_DATE\"},\"datatype\":\"Date\"},{\"name\":\"REGRETTABLE\",\"expression\":{\"sql\":\"REGRETTABLE\"},\"datatype\":\"Boolean\"}]}]}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "round trip ok"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "round trip: TPC-DS"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.roundTrip"},
+                                                                  "argument": {
+                                                                    "literal": {
+                                                                      "string": "{\"version\":\"0.3.0.dev0\",\"name\":\"tpcds_retail_model\",\"description\":\"TPC-DS retail semantic model for sales and customer analytics\",\"ai_context\":{\"instructions\":\"Use this semantic model for retail analytics. It provides comprehensive sales, customer, product, and store data from the TPC-DS benchmark. The model supports time-based analysis, customer segmentation, product performance, and store operations metrics.\"},\"datasets\":[{\"name\":\"store_sales\",\"source\":\"tpcds.public.store_sales\",\"primary_key\":[\"ss_item_sk\",\"ss_ticket_number\"],\"unique_keys\":[[\"ss_item_sk\",\"ss_ticket_number\"]],\"description\":\"Fact table containing all store sales transactions\",\"ai_context\":{\"synonyms\":[\"sales transactions\",\"store purchases\",\"retail sales\",\"POS data\"]},\"fields\":[{\"name\":\"ss_sold_date_sk\",\"expression\":{\"sql\":\"ss_sold_date_sk\"},\"description\":\"Foreign key to date dimension\",\"datatype\":\"Integer\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"sale date key\"]}},{\"name\":\"ss_item_sk\",\"expression\":{\"sql\":\"ss_item_sk\"},\"description\":\"Foreign key to item dimension\",\"datatype\":\"Integer\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"item key\",\"product key\"]}},{\"name\":\"ss_ticket_number\",\"expression\":{\"sql\":\"ss_ticket_number\"},\"description\":\"Ticket number identifying the sales transaction\",\"datatype\":\"Integer\",\"dimension\":{\"is_time\":false}},{\"name\":\"ss_customer_sk\",\"expression\":{\"sql\":\"ss_customer_sk\"},\"description\":\"Foreign key to customer dimension\",\"datatype\":\"Integer\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"customer key\"]}},{\"name\":\"ss_store_sk\",\"expression\":{\"sql\":\"ss_store_sk\"},\"description\":\"Foreign key to store dimension\",\"datatype\":\"Integer\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"store key\"]}},{\"name\":\"ss_quantity\",\"expression\":{\"sql\":\"ss_quantity\"},\"description\":\"Quantity of items sold\",\"datatype\":\"Integer\",\"ai_context\":{\"synonyms\":[\"units sold\",\"quantity\"]}},{\"name\":\"ss_sales_price\",\"expression\":{\"sql\":\"ss_sales_price\"},\"description\":\"Sales price per unit\",\"datatype\":\"Decimal\",\"ai_context\":{\"synonyms\":[\"unit price\",\"sales price\"]}},{\"name\":\"ss_ext_sales_price\",\"expression\":{\"sql\":\"ss_ext_sales_price\"},\"description\":\"Extended sales price (quantity * price)\",\"datatype\":\"Decimal\",\"ai_context\":{\"synonyms\":[\"total price\",\"line total\"]}},{\"name\":\"ss_net_profit\",\"expression\":{\"sql\":\"ss_net_profit\"},\"description\":\"Net profit from the sale\",\"datatype\":\"Decimal\",\"ai_context\":{\"synonyms\":[\"profit per sale\",\"margin\"]}}],\"metrics\":[{\"name\":\"total_quantity\",\"expression\":{\"sql\":\"SUM(ss_quantity)\"},\"description\":\"Total quantity sold across all store sales\",\"datatype\":\"Integer\"}]},{\"name\":\"date_dim\",\"source\":\"tpcds.public.date_dim\",\"primary_key\":[\"d_date_sk\"],\"unique_keys\":[[\"d_date_sk\"]],\"description\":\"Date dimension with calendar attributes\",\"ai_context\":{\"synonyms\":[\"calendar\",\"dates\",\"time periods\"]},\"fields\":[{\"name\":\"d_date_sk\",\"expression\":{\"sql\":\"d_date_sk\"},\"description\":\"Surrogate key for date\",\"datatype\":\"Integer\",\"dimension\":{\"is_time\":false}},{\"name\":\"d_date\",\"expression\":{\"sql\":\"d_date\"},\"description\":\"Actual date value\",\"datatype\":\"Date\",\"dimension\":{},\"ai_context\":{\"synonyms\":[\"date\",\"calendar date\",\"sale date\",\"transaction date\"]}},{\"name\":\"d_year\",\"expression\":{\"sql\":\"d_year\"},\"description\":\"Year\",\"datatype\":\"Integer\",\"dimension\":{\"is_time\":true},\"ai_context\":{\"synonyms\":[\"year\"]}},{\"name\":\"d_quarter_name\",\"expression\":{\"sql\":\"d_quarter_name\"},\"description\":\"Quarter name (e.g., 2024Q1)\",\"dimension\":{\"is_time\":true},\"ai_context\":{\"synonyms\":[\"quarter\",\"fiscal quarter\"]}},{\"name\":\"d_moy\",\"expression\":{\"sql\":\"d_moy\"},\"description\":\"Month of year (1-12)\",\"dimension\":{\"is_time\":true},\"ai_context\":{\"synonyms\":[\"month\"]}}]},{\"name\":\"customer\",\"source\":\"tpcds.public.customer\",\"primary_key\":[\"c_customer_sk\"],\"unique_keys\":[[\"c_customer_sk\"],[\"c_customer_id\"]],\"description\":\"Customer dimension with demographic information\",\"ai_context\":{\"synonyms\":[\"customers\",\"shoppers\",\"buyers\"]},\"fields\":[{\"name\":\"c_customer_sk\",\"expression\":{\"sql\":\"c_customer_sk\"},\"description\":\"Surrogate key for customer\",\"datatype\":\"Integer\",\"dimension\":{\"is_time\":false}},{\"name\":\"c_customer_id\",\"expression\":{\"sql\":\"c_customer_id\"},\"description\":\"Business key for customer\",\"datatype\":\"String\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"customer ID\",\"customer number\"]}},{\"name\":\"c_first_name\",\"expression\":{\"sql\":\"c_first_name\"},\"description\":\"Customer first name\",\"datatype\":\"String\",\"dimension\":{\"is_time\":false}},{\"name\":\"c_last_name\",\"expression\":{\"sql\":\"c_last_name\"},\"description\":\"Customer last name\",\"datatype\":\"String\",\"dimension\":{\"is_time\":false}},{\"name\":\"customer_full_name\",\"expression\":{\"sql\":\"c_first_name || ' ' || c_last_name\"},\"description\":\"Customer full name (computed field)\",\"datatype\":\"String\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"full name\",\"customer name\"]}},{\"name\":\"c_email_address\",\"expression\":{\"sql\":\"c_email_address\"},\"description\":\"Customer email address\",\"datatype\":\"String\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"email\",\"contact\"]}}]},{\"name\":\"item\",\"source\":\"tpcds.public.item\",\"primary_key\":[\"i_item_sk\"],\"unique_keys\":[[\"i_item_sk\"]],\"description\":\"Item/Product dimension with product attributes\",\"ai_context\":{\"synonyms\":[\"products\",\"items\",\"merchandise\"]},\"fields\":[{\"name\":\"i_item_sk\",\"expression\":{\"sql\":\"i_item_sk\"},\"description\":\"Surrogate key for item\",\"datatype\":\"Integer\",\"dimension\":{\"is_time\":false}},{\"name\":\"i_item_id\",\"expression\":{\"sql\":\"i_item_id\"},\"description\":\"Business key for item\",\"datatype\":\"String\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"item ID\",\"product ID\",\"SKU\"]}},{\"name\":\"i_item_desc\",\"expression\":{\"sql\":\"i_item_desc\"},\"description\":\"Item description\",\"datatype\":\"String\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"product description\",\"item name\"]}},{\"name\":\"i_brand\",\"expression\":{\"sql\":\"i_brand\"},\"description\":\"Brand name\",\"datatype\":\"String\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"brand\",\"manufacturer\"]}},{\"name\":\"i_category\",\"expression\":{\"sql\":\"i_category\"},\"description\":\"Item category\",\"datatype\":\"String\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"product category\",\"department\"]}},{\"name\":\"i_current_price\",\"expression\":{\"sql\":\"i_current_price\"},\"description\":\"Current price of the item\",\"datatype\":\"Decimal\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"current price\",\"list price\"]}}]},{\"name\":\"store\",\"source\":\"tpcds.public.store\",\"primary_key\":[\"s_store_sk\"],\"unique_keys\":[[\"s_store_sk\"]],\"description\":\"Store dimension with location and store attributes\",\"ai_context\":{\"synonyms\":[\"stores\",\"retail locations\",\"branches\"]},\"fields\":[{\"name\":\"s_store_sk\",\"expression\":{\"sql\":\"s_store_sk\"},\"description\":\"Surrogate key for store\",\"datatype\":\"Integer\",\"dimension\":{\"is_time\":false}},{\"name\":\"s_store_id\",\"expression\":{\"sql\":\"s_store_id\"},\"description\":\"Business key for store\",\"datatype\":\"String\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"store ID\",\"store number\"]}},{\"name\":\"s_store_name\",\"expression\":{\"sql\":\"s_store_name\"},\"description\":\"Store name\",\"datatype\":\"String\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"store name\",\"location name\"]}},{\"name\":\"s_city\",\"expression\":{\"sql\":\"s_city\"},\"description\":\"City where store is located\",\"datatype\":\"String\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"city\",\"store location\"]}},{\"name\":\"s_state\",\"expression\":{\"sql\":\"s_state\"},\"description\":\"State where store is located\",\"datatype\":\"String\",\"dimension\":{\"is_time\":false},\"ai_context\":{\"synonyms\":[\"state\",\"region\"]}},{\"name\":\"s_number_employees\",\"expression\":{\"sql\":\"s_number_employees\"},\"description\":\"Number of employees at the store\",\"datatype\":\"Integer\",\"ai_context\":{\"synonyms\":[\"employee count\",\"staff size\"]}}]}],\"relationships\":[{\"name\":\"store_sales_to_date\",\"from\":\"store_sales\",\"to\":\"date_dim\",\"from_columns\":[\"ss_sold_date_sk\"],\"to_columns\":[\"d_date_sk\"],\"ai_context\":{\"synonyms\":[\"sales date relationship\",\"when sale occurred\"]}},{\"name\":\"store_sales_to_customer\",\"from\":\"store_sales\",\"to\":\"customer\",\"from_columns\":[\"ss_customer_sk\"],\"to_columns\":[\"c_customer_sk\"],\"ai_context\":{\"synonyms\":[\"customer purchase relationship\",\"who bought\"]}},{\"name\":\"store_sales_to_item\",\"from\":\"store_sales\",\"to\":\"item\",\"from_columns\":[\"ss_item_sk\"],\"to_columns\":[\"i_item_sk\"],\"ai_context\":{\"synonyms\":[\"product sold relationship\",\"what was sold\"]}},{\"name\":\"store_sales_to_store\",\"from\":\"store_sales\",\"to\":\"store\",\"from_columns\":[\"ss_store_sk\"],\"to_columns\":[\"s_store_sk\"],\"ai_context\":{\"synonyms\":[\"store location relationship\",\"where sale occurred\"]}}],\"metrics\":[{\"name\":\"total_sales\",\"expression\":{\"sql\":\"SUM(store_sales.ss_ext_sales_price)\"},\"description\":\"Total sales revenue across all transactions\",\"datatype\":\"Decimal\",\"ai_context\":{\"synonyms\":[\"total revenue\",\"gross sales\",\"sales amount\"]}},{\"name\":\"total_profit\",\"expression\":{\"sql\":\"SUM(store_sales.ss_net_profit)\"},\"description\":\"Total net profit from store sales\",\"datatype\":\"Decimal\",\"ai_context\":{\"synonyms\":[\"net profit\",\"total earnings\"]}},{\"name\":\"customer_lifetime_value\",\"expression\":{\"sql\":\"SUM(store_sales.ss_ext_sales_price) / COUNT(DISTINCT customer.c_customer_sk)\"},\"description\":\"Average lifetime sales value per customer\",\"datatype\":\"Decimal\",\"ai_context\":{\"synonyms\":[\"CLV\",\"LTV\",\"customer value\",\"lifetime revenue\"]}},{\"name\":\"sales_by_brand\",\"expression\":{\"sql\":\"SUM(store_sales.ss_ext_sales_price)\"},\"description\":\"Total sales by brand (requires grouping by item.i_brand)\",\"datatype\":\"Decimal\",\"ai_context\":{\"synonyms\":[\"brand sales\",\"brand performance\",\"brand revenue\"]}},{\"name\":\"store_productivity\",\"expression\":{\"sql\":\"SUM(store_sales.ss_ext_sales_price) / NULLIF(SUM(store.s_number_employees), 0)\"},\"description\":\"Sales per employee across stores\",\"datatype\":\"Decimal\",\"ai_context\":{\"synonyms\":[\"sales per employee\",\"employee productivity\",\"revenue per employee\"]}},{\"name\":\"cumulative_sales\",\"expression\":{\"sql\":\"SUM(SUM(store_sales.ss_ext_sales_price)) OVER (ORDER BY date_dim.d_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)\"},\"description\":\"Running total of sales revenue by date (requires grouping by date_dim.d_date)\",\"datatype\":\"Decimal\",\"ai_context\":{\"synonyms\":[\"running total sales\",\"cumulative revenue\",\"sales to date\"]}},{\"name\":\"brand_rank_in_store\",\"expression\":{\"sql\":\"RANK() OVER (PARTITION BY store.s_store_sk ORDER BY SUM(store_sales.ss_ext_sales_price) DESC)\"},\"description\":\"Rank of each brand by sales within a store, 1 = highest (requires grouping by store.s_store_sk and item.i_brand)\",\"datatype\":\"Integer\",\"ai_context\":{\"synonyms\":[\"brand ranking by store\",\"top brands per store\",\"store brand leaderboard\"]}},{\"name\":\"monthly_sales_change\",\"expression\":{\"sql\":\"SUM(store_sales.ss_ext_sales_price) - LAG(SUM(store_sales.ss_ext_sales_price), 1) OVER (ORDER BY date_dim.d_year, date_dim.d_moy)\"},\"description\":\"Sales revenue change versus the previous month (requires grouping by date_dim.d_year and date_dim.d_moy)\",\"datatype\":\"Decimal\",\"ai_context\":{\"synonyms\":[\"month over month sales change\",\"MoM sales\",\"sales delta\"]}}],\"nonportable_extensions\":[{\"vendor_name\":\"SALESFORCE\",\"data\":{\"tableau_workbook_id\":\"tpcds_retail_dashboard\",\"einstein_enabled\":true,\"crm_sync\":{\"enabled\":true,\"sync_frequency\":\"daily\",\"customer_mapping\":\"customer.c_customer_id -> Account.AccountNumber\"},\"tableau_semantics\":{\"published\":true,\"version\":\"0.1.1\"}}},{\"vendor_name\":\"DBT\",\"data\":{\"project_name\":\"tpcds_analytics\",\"models_path\":\"models/semantic\"}}]}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "round trip ok"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestGroup",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "Hydra encoding"}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {
+                                "name": "subgroups",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                              {
+                                "name": "cases",
+                                "term": {
+                                  "list": [
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "to Hydra encoding: string source, snake_case keys"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.toHydraText"},
+                                                                  "argument": {
+                                                                    "literal": {
+                                                                      "string": "{\"version\":\"v\",\"name\":\"m\",\"datasets\":[{\"name\":\"d\",\"source\":\"s.t\",\"primary_key\":[\"a\"]}]}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "literal": {
+                                                                  "string": "{\"version\":\"v\",\"name\":\"m\",\"datasets\":[{\"name\":\"d\",\"source\":{\"text\":\"s.t\"},\"primaryKey\":[\"a\"]}]}"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "to Hydra encoding: relationship keys and cardinality"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.toHydraText"},
+                                                                  "argument": {
+                                                                    "literal": {
+                                                                      "string": "{\"name\":\"r\",\"from\":\"a\",\"to\":\"b\",\"from_columns\":[\"x\"],\"to_columns\":[\"y\"],\"cardinality\":\"OneToMany\"}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "literal": {
+                                                                  "string": "{\"name\":\"r\",\"from\":\"a\",\"to\":\"b\",\"fromColumns\":[\"x\"],\"toColumns\":[\"y\"],\"cardinality\":\"oneToMany\"}"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "to Hydra encoding: table source"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.toHydraText"},
+                                                                  "argument": {"literal": {"string": "{\"source\":{\"kind\":\"table\",\"identifier\":[\"db\",\"s\",\"t\"]}}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {"literal": {"string": "{\"source\":{\"table\":{\"identifier\":[\"db\",\"s\",\"t\"]}}}"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "to Hydra encoding: ai_context object keeps unknown keys"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.toHydraText"},
+                                                                  "argument": {"literal": {"string": "{\"ai_context\":{\"synonyms\":[\"s\"],\"note\":\"n\"}}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "literal": {
+                                                                  "string": "{\"aiContext\":{\"structured\":{\"synonyms\":[\"s\"],\"other\":[{\"first\":\"note\",\"second\":{\"string\":\"n\"}}]}}}"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "to Hydra encoding: ai_context string"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.toHydraText"},
+                                                                  "argument": {"literal": {"string": "{\"ai_context\":\"hint\"}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "{\"aiContext\":{\"text\":\"hint\"}}"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "to Hydra encoding: vendor data is carried opaquely"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.toHydraText"},
+                                                                  "argument": {"literal": {"string": "{\"vendor_name\":\"V\",\"data\":{\"k\":true,\"n\":null,\"snake_key\":[\"x\"]}}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "literal": {
+                                                                  "string": "{\"vendorName\":\"V\",\"data\":[{\"first\":\"k\",\"second\":{\"boolean\":true}},{\"first\":\"n\",\"second\":\"null\"},{\"first\":\"snake_key\",\"second\":{\"array\":[{\"string\":\"x\"}]}}]}"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "to Hydra encoding: data type and aggregation spellings"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.toHydraText"},
+                                                                  "argument": {"literal": {"string": "{\"datatype\":\"DateTimeTz\",\"default_aggregation\":\"count_distinct\"}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {"literal": {"string": "{\"datatype\":\"dateTimeTz\",\"defaultAggregation\":\"countDistinct\"}"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}},
+                        {
+                          "record": {
+                            "typeName": "hydra.core.testing.TestGroup",
+                            "fields": [
+                              {"name": "name", "term": {"literal": {"string": "rejections"}}},
+                              {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                              {
+                                "name": "subgroups",
+                                "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestGroup"}}}},
+                              {
+                                "name": "cases",
+                                "term": {
+                                  "list": [
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "rejected: unknown key"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.rejection"},
+                                                                  "argument": {"literal": {"string": "{\"name\":\"m\",\"bogus\":1}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "unknown key: bogus"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "rejected: pre-0.3.0 document shape with semantic_model"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.rejection"},
+                                                                  "argument": {"literal": {"string": "{\"semantic_model\":[{\"name\":\"m\"}]}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "unknown key: semantic_model"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "rejected: unknown cardinality"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.rejection"},
+                                                                  "argument": {"literal": {"string": "{\"cardinality\":\"ManyToMany\"}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "unknown enumeration value: ManyToMany"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "rejected: unknown data type"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.rejection"},
+                                                                  "argument": {"literal": {"string": "{\"datatype\":\"Text\"}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "unknown enumeration value: Text"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "rejected: unknown default aggregation"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.rejection"},
+                                                                  "argument": {"literal": {"string": "{\"default_aggregation\":\"total\"}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "unknown enumeration value: total"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "rejected: unsupported source kind"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.rejection"},
+                                                                  "argument": {"literal": {"string": "{\"source\":{\"kind\":\"view\",\"identifier\":[\"v\"]}}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "unsupported source kind: view"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "rejected: object source without kind"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.rejection"},
+                                                                  "argument": {"literal": {"string": "{\"source\":{\"identifier\":[\"t\"]}}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "an object source requires a kind"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "rejected: table source without identifier"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.rejection"},
+                                                                  "argument": {"literal": {"string": "{\"source\":{\"kind\":\"table\"}}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "a table source requires an identifier"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "rejected: ai_context of the wrong type"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.rejection"},
+                                                                  "argument": {"literal": {"string": "{\"ai_context\":3}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {
+                                                            "lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "ai_context must be a string or an object"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "rejected: vendor data that is not an object"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {
+                                                                  "function": {"variable": "hydra.ext.ossie.test.coder.rejection"},
+                                                                  "argument": {"literal": {"string": "{\"vendor_name\":\"V\",\"data\":[1]}"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "data must be an object"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}},
+                                    {
+                                      "record": {
+                                        "typeName": "hydra.core.testing.TestCaseWithMetadata",
+                                        "fields": [
+                                          {"name": "name", "term": {"literal": {"string": "rejected: document that is not an object"}}},
+                                          {
+                                            "name": "case",
+                                            "term": {
+                                              "inject": {
+                                                "typeName": "hydra.core.testing.TestCase",
+                                                "field": {
+                                                  "name": "universal",
+                                                  "term": {
+                                                    "record": {
+                                                      "typeName": "hydra.core.testing.UniversalTestCase",
+                                                      "fields": [
+                                                        {
+                                                          "name": "actual",
+                                                          "term": {
+                                                            "lambda": {
+                                                              "parameter": "_",
+                                                              "domain": "unit",
+                                                              "body": {
+                                                                "application": {"function": {"variable": "hydra.ext.ossie.test.coder.rejection"}, "argument": {"literal": {"string": "[1]"}}}}}}},
+                                                        {
+                                                          "name": "expected",
+                                                          "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "an Ossie document must be an object"}}}}}]}}}}}},
+                                          {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
+                                          {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
+                                          {
+                                            "name": "provisions",
+                                            "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.model.Name"}}}}]}}]}}]}}]}},
+                  {
+                    "name": "cases",
+                    "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.TestCaseWithMetadata"}}}}]}},
+            "annotation": {"map": [{"key": {"variable": "description"}, "value": {"literal": {"string": "All coder tests"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.ext.ossie.test.coder.compactJson",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"variable": "hydra.core.json.model.Value"}, "isLazy": false}],
+          "result": {"type": {"literal": "string"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "v",
+                "domain": {"variable": "hydra.core.json.model.Value"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "application": {
+                        "function": {"variable": "hydra.core.json.writer.printJsonWith"},
+                        "argument": {
+                          "record": {
+                            "typeName": "hydra.core.json.model.JsonWriterOptions",
+                            "fields": [
+                              {"name": "compact", "term": {"literal": {"boolean": true}}},
+                              {"name": "indent", "term": {"literal": {"string": ""}}},
+                              {"name": "maxLineWidth", "term": {"literal": {"integer": {"int32": 80}}}},
+                              {
+                                "name": "maxIndentDepth",
+                                "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": {"integer": "int32"}}}}}]}}}},
+                    "argument": {"variable": "v"}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Print a JSON value without insignificant whitespace"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.ext.ossie.test.coder.rejection",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": "string"}, "isLazy": false}],
+          "result": {"type": {"literal": "string"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "text",
+                "domain": {"literal": "string"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "typeApplication": {
+                        "body": {
+                          "cases": {
+                            "typeName": "hydra.core.parsing.ParseResult",
+                            "cases": [
+                              {
+                                "name": "success",
+                                "handler": {
+                                  "lambda": {
+                                    "parameter": "s",
+                                    "domain": {
+                                      "application": {"function": {"variable": "hydra.core.parsing.ParseSuccess"}, "argument": {"variable": "hydra.core.json.model.Value"}}},
+                                    "body": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"literal": "string"}}},
+                                                        "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                    "type": {"literal": "string"}}},
+                                                "argument": {"lambda": {"parameter": "err", "domain": {"literal": "string"}, "body": {"variable": "err"}}}}},
+                                            "argument": {
+                                              "lambda": {"parameter": "_", "domain": {"variable": "hydra.core.json.model.Value"}, "body": {"literal": {"string": "accepted"}}}}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {"variable": "hydra.ext.ossie.coder.ossieToHydra"},
+                                            "argument": {
+                                              "application": {
+                                                "function": {
+                                                  "typeApplication": {
+                                                    "body": {"project": {"typeName": "hydra.core.parsing.ParseSuccess", "fieldName": "value"}},
+                                                    "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                "argument": {"variable": "s"}}}}}}}}}},
+                              {
+                                "name": "failure",
+                                "handler": {
+                                  "lambda": {
+                                    "parameter": "_",
+                                    "domain": {"variable": "hydra.core.parsing.ParseError"},
+                                    "body": {"literal": {"string": "parse error"}}}}}]}},
+                        "type": {"variable": "hydra.core.json.model.Value"}}},
+                    "argument": {"application": {"function": {"variable": "hydra.core.json.parser.parseJson"}, "argument": {"variable": "text"}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Parse a JSON text and return the error message with which it is rejected, or \"accepted\""}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.ext.ossie.test.coder.roundTrip",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": "string"}, "isLazy": false}],
+          "result": {"type": {"literal": "string"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "text",
+                "domain": {"literal": "string"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "typeApplication": {
+                        "body": {
+                          "cases": {
+                            "typeName": "hydra.core.parsing.ParseResult",
+                            "cases": [
+                              {
+                                "name": "success",
+                                "handler": {
+                                  "lambda": {
+                                    "parameter": "s",
+                                    "domain": {
+                                      "application": {"function": {"variable": "hydra.core.parsing.ParseSuccess"}, "argument": {"variable": "hydra.core.json.model.Value"}}},
+                                    "body": {
+                                      "let": {
+                                        "bindings": [
+                                          {
+                                            "name": "doc",
+                                            "term": {
+                                              "application": {
+                                                "function": {
+                                                  "typeApplication": {
+                                                    "body": {"project": {"typeName": "hydra.core.parsing.ParseSuccess", "fieldName": "value"}},
+                                                    "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                "argument": {"variable": "s"}}},
+                                            "typeScheme": {"variables": [], "body": {"variable": "hydra.core.json.model.Value"}, "constraints": []}}],
+                                        "body": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {
+                                                    "function": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {
+                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"literal": "string"}}},
+                                                            "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                        "type": {"literal": "string"}}},
+                                                    "argument": {
+                                                      "lambda": {
+                                                        "parameter": "err",
+                                                        "domain": {"literal": "string"},
+                                                        "body": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "error: "}}}},
+                                                            "argument": {"variable": "err"}}}}}}},
+                                                "argument": {
+                                                  "lambda": {
+                                                    "parameter": "back",
+                                                    "domain": {"variable": "hydra.core.json.model.Value"},
+                                                    "body": {
+                                                      "application": {
+                                                        "function": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {
+                                                                "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.logic.ifElse"}, "type": {"literal": "string"}}},
+                                                                "argument": {
+                                                                  "application": {
+                                                                    "function": {
+                                                                      "application": {
+                                                                        "function": {"typeApplication": {"body": {"variable": "hydra.core.lib.equality.equal"}, "type": {"literal": "string"}}},
+                                                                        "argument": {"application": {"function": {"variable": "hydra.ext.ossie.test.coder.compactJson"}, "argument": {"variable": "back"}}}}},
+                                                                    "argument": {"application": {"function": {"variable": "hydra.ext.ossie.test.coder.compactJson"}, "argument": {"variable": "doc"}}}}}}},
+                                                            "argument": {"literal": {"string": "round trip ok"}}}},
+                                                        "argument": {
+                                                          "application": {
+                                                            "function": {
+                                                              "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "mismatch: "}}}},
+                                                            "argument": {"application": {"function": {"variable": "hydra.ext.ossie.test.coder.compactJson"}, "argument": {"variable": "back"}}}}}}}}}}},
+                                            "argument": {
+                                              "application": {
+                                                "function": {
+                                                  "application": {
+                                                    "function": {
+                                                      "typeApplication": {
+                                                        "body": {
+                                                          "typeApplication": {
+                                                            "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.bind"}, "type": {"literal": "string"}}},
+                                                            "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                        "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                    "argument": {"application": {"function": {"variable": "hydra.ext.ossie.coder.ossieToHydra"}, "argument": {"variable": "doc"}}}}},
+                                                "argument": {"variable": "hydra.ext.ossie.coder.hydraToOssie"}}}}}}}}}},
+                              {
+                                "name": "failure",
+                                "handler": {
+                                  "lambda": {
+                                    "parameter": "_",
+                                    "domain": {"variable": "hydra.core.parsing.ParseError"},
+                                    "body": {"literal": {"string": "parse error"}}}}}]}},
+                        "type": {"variable": "hydra.core.json.model.Value"}}},
+                    "argument": {"application": {"function": {"variable": "hydra.core.json.parser.parseJson"}, "argument": {"variable": "text"}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {
+                    "literal": {"string": "Parse a JSON text, rewrite it into Hydra's encoding and back, and report whether the text is reproduced"}}}]}}}}},
+    {
+      "term": {
+        "name": "hydra.ext.ossie.test.coder.toHydraText",
+        "signature": {
+          "typeParameters": [],
+          "parameters": [{"name": "arg0", "type": {"literal": "string"}, "isLazy": false}],
+          "result": {"type": {"literal": "string"}}},
+        "body": {
+          "annotated": {
+            "body": {
+              "lambda": {
+                "parameter": "text",
+                "domain": {"literal": "string"},
+                "body": {
+                  "application": {
+                    "function": {
+                      "typeApplication": {
+                        "body": {
+                          "cases": {
+                            "typeName": "hydra.core.parsing.ParseResult",
+                            "cases": [
+                              {
+                                "name": "success",
+                                "handler": {
+                                  "lambda": {
+                                    "parameter": "s",
+                                    "domain": {
+                                      "application": {"function": {"variable": "hydra.core.parsing.ParseSuccess"}, "argument": {"variable": "hydra.core.json.model.Value"}}},
+                                    "body": {
+                                      "application": {
+                                        "function": {
+                                          "application": {
+                                            "function": {
+                                              "application": {
+                                                "function": {
+                                                  "typeApplication": {
+                                                    "body": {
+                                                      "typeApplication": {
+                                                        "body": {"typeApplication": {"body": {"variable": "hydra.core.lib.eithers.either"}, "type": {"literal": "string"}}},
+                                                        "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                    "type": {"literal": "string"}}},
+                                                "argument": {
+                                                  "lambda": {
+                                                    "parameter": "err",
+                                                    "domain": {"literal": "string"},
+                                                    "body": {
+                                                      "application": {
+                                                        "function": {
+                                                          "application": {"function": {"variable": "hydra.core.lib.strings.concat2"}, "argument": {"literal": {"string": "error: "}}}},
+                                                        "argument": {"variable": "err"}}}}}}},
+                                            "argument": {"variable": "hydra.ext.ossie.test.coder.compactJson"}}},
+                                        "argument": {
+                                          "application": {
+                                            "function": {"variable": "hydra.ext.ossie.coder.ossieToHydra"},
+                                            "argument": {
+                                              "application": {
+                                                "function": {
+                                                  "typeApplication": {
+                                                    "body": {"project": {"typeName": "hydra.core.parsing.ParseSuccess", "fieldName": "value"}},
+                                                    "type": {"variable": "hydra.core.json.model.Value"}}},
+                                                "argument": {"variable": "s"}}}}}}}}}},
+                              {
+                                "name": "failure",
+                                "handler": {
+                                  "lambda": {
+                                    "parameter": "_",
+                                    "domain": {"variable": "hydra.core.parsing.ParseError"},
+                                    "body": {"literal": {"string": "parse error"}}}}}]}},
+                        "type": {"variable": "hydra.core.json.model.Value"}}},
+                    "argument": {"application": {"function": {"variable": "hydra.core.json.parser.parseJson"}, "argument": {"variable": "text"}}}}}}},
+            "annotation": {
+              "map": [
+                {
+                  "key": {"variable": "description"},
+                  "value": {"literal": {"string": "Parse a JSON text, rewrite it into Hydra's encoding, and print the result (or the error)"}}}]}}}}}]}
