@@ -35,7 +35,7 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.inference.kernelExamples](inference.kernelExamples.md) | 3 | 0 |
 | [hydra.core.test.inference.nominalTypes](inference.nominalTypes.md) | 26 | 0 |
 | [hydra.core.test.json.parser](json.parser.md) | 49 | 0 |
-| [hydra.core.test.json.roundtrip](json.roundtrip.md) | 102 | 0 |
+| [hydra.core.test.json.roundtrip](json.roundtrip.md) | 121 | 0 |
 | [hydra.core.test.json.writer](json.writer.md) | 45 | 0 |
 | [hydra.core.test.json.yaml](json.yaml.md) | 12 | 0 |
 | [hydra.core.test.lib.chars](lib.chars.md) | 34 | 24 |
@@ -46,7 +46,7 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.lib.functions](lib.functions.md) | 6 | 5 |
 | [hydra.core.test.lib.hashing](lib.hashing.md) | 9 | 9 |
 | [hydra.core.test.lib.lists](lib.lists.md) | 193 | 180 |
-| [hydra.core.test.lib.literals](lib.literals.md) | 205 | 205 |
+| [hydra.core.test.lib.literals](lib.literals.md) | 213 | 213 |
 | [hydra.core.test.lib.logic](lib.logic.md) | 16 | 16 |
 | [hydra.core.test.lib.maps](lib.maps.md) | 63 | 63 |
 | [hydra.core.test.lib.math](lib.math.md) | 729 | 729 |
@@ -60,6 +60,7 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.lib.text](lib.text.md) | 7 | 7 |
 | [hydra.core.test.names](names.md) | 4 | 0 |
 | [hydra.core.test.ordering](ordering.md) | 41 | 0 |
+| [hydra.core.test.query](query.md) | 5 | 0 |
 | [hydra.core.test.reduction](reduction.md) | 79 | 0 |
 | [hydra.core.test.rewriting](rewriting.md) | 73 | 0 |
 | [hydra.core.test.serialization](serialization.md) | 12 | 0 |
@@ -67,12 +68,13 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.strip](strip.md) | 14 | 0 |
 | [hydra.core.test.substitution](substitution.md) | 47 | 0 |
 | [hydra.core.test.subterms](subterms.md) | 65 | 0 |
-| [hydra.core.test.syntax](syntax.md) | 384 | 0 |
+| [hydra.core.test.syntax](syntax.md) | 477 | 0 |
 | [hydra.core.test.testSuite](testSuite.md) | 0 | 0 |
 | [hydra.core.test.unification](unification.md) | 98 | 0 |
 | [hydra.core.test.validate.all](validate.all.md) | 0 | 0 |
 | [hydra.core.test.validate.model](validate.model.md) | 35 | 0 |
 | [hydra.core.test.validate.packaging](validate.packaging.md) | 76 | 0 |
+| [hydra.core.test.validate.totality](validate.totality.md) | 11 | 0 |
 | [hydra.core.test.variables](variables.md) | 63 | 0 |
 
 ## Modules without a provision
@@ -107,6 +109,7 @@ Test modules with cases, none of which confirms a provision. These are spec gaps
 - [hydra.core.test.json.yaml](json.yaml.md)
 - [hydra.core.test.names](names.md)
 - [hydra.core.test.ordering](ordering.md)
+- [hydra.core.test.query](query.md)
 - [hydra.core.test.reduction](reduction.md)
 - [hydra.core.test.rewriting](rewriting.md)
 - [hydra.core.test.serialization](serialization.md)
@@ -118,4 +121,5 @@ Test modules with cases, none of which confirms a provision. These are spec gaps
 - [hydra.core.test.unification](unification.md)
 - [hydra.core.test.validate.model](validate.model.md)
 - [hydra.core.test.validate.packaging](validate.packaging.md)
+- [hydra.core.test.validate.totality](validate.totality.md)
 - [hydra.core.test.variables](variables.md)
