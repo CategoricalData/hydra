@@ -12,7 +12,7 @@ module Main where
 import Hydra.Generation (writeTestModulesJson)
 import Hydra.PackageRouting (defaultDistJsonRoot, buildRoutingMap, namespaceToPackageMaybeIn)
 import Hydra.Sources.All (mainModules)
-import Hydra.Sources.Ext (extRoutingInput, hydraBuildModules, hydraBuildTestModules, hydraPgModules, hydraPgTestModules, hydraRocqModules, hydraRdfModules, hydraRdfTestModules, hydraLspModules, hydraGoModules, hydraRustModules, hydraWasmModules)
+import Hydra.Sources.Ext (extRoutingInput, hydraBuildModules, hydraBuildTestModules, hydraPgModules, hydraPgTestModules, hydraExtPackageModules, hydraExtTestModules, hydraRocqModules, hydraRdfModules, hydraRdfTestModules, hydraLspModules, hydraGoModules, hydraRustModules, hydraWasmModules)
 import Hydra.Sources.Test.All (testModules)
 import Hydra.TextualSources (AuthoredScope(..), authoredModuleNames, authoredRoutingInput, substituteTextualSourcesWithAuthoredIn)
 import System.Environment (getArgs)
@@ -37,10 +37,10 @@ main = do
   -- EVERY package's textualSources flag against this universe (not just the packages with test
   -- modules) -- hydra-rocq's own .hydra conversion (#711) needs its main modules present here too,
   -- purely so that validation can find them; it contributes nothing to allTestModulesDsl.
-  let allMainModulesDsl = mainModules ++ hydraBuildModules ++ hydraPgModules ++ hydraRocqModules
+  let allMainModulesDsl = mainModules ++ hydraBuildModules ++ hydraPgModules ++ hydraExtPackageModules ++ hydraRocqModules
                           ++ hydraRdfModules
                           ++ hydraLspModules ++ hydraGoModules ++ hydraRustModules ++ hydraWasmModules
-      allTestModulesDsl = testModules ++ hydraBuildTestModules ++ hydraPgTestModules ++ hydraRdfTestModules
+      allTestModulesDsl = testModules ++ hydraBuildTestModules ++ hydraPgTestModules ++ hydraRdfTestModules ++ hydraExtTestModules
 
   -- #837: modules a package declares in package.json "textualSources" (kernel main AND test modules) are
   -- sourced from their .hydra files; the substituted list is split back into main and test by module name afterwards.

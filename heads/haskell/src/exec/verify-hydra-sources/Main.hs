@@ -22,7 +22,7 @@ import Hydra.Sources.Ext (
   hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
   hydraPythonModules, hydraScalaModules, hydraLispModules,
   hydraPgModules, hydraPgTestModules, hydraLspModules, hydraRdfModules, hydraRdfTestModules, hydraRustModules, hydraWasmModules,
-  hydraBuildModules, hydraBuildTestModules, hydraExtPackageModules, profiledPackages)
+  hydraBuildModules, hydraBuildTestModules, hydraExtPackageModules, hydraExtTestModules, profiledPackages)
 import qualified Hydra.Sources.Demos.GenPG.Transform as GenPGTransform
 import qualified Hydra.Sources.Test.All as TestAll
 import qualified Hydra.Core.Codegen as CodeGeneration
@@ -63,6 +63,7 @@ fullDslUniverse = concat
   [ mainModules, dslSourceModules, hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules
   , hydraTypeScriptModules, hydraPythonModules, hydraScalaModules, hydraLispModules, hydraPgModules, hydraPgTestModules, hydraRdfTestModules
   , hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules, hydraBuildModules, hydraBuildTestModules, hydraExtPackageModules
+  , hydraExtTestModules
   , [GenPGTransform.module_], TestAll.testModules ]
 
 dedupByName :: [Module] -> [Module]

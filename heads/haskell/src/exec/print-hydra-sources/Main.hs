@@ -32,7 +32,7 @@ import Hydra.Sources.Ext (
   hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
   hydraPythonModules, hydraScalaModules, hydraLispModules,
   hydraPgModules, hydraPgTestModules, hydraLspModules, hydraRdfModules, hydraRdfTestModules, hydraRustModules, hydraWasmModules,
-  hydraBuildModules, hydraBuildTestModules, hydraExtPackageModules, extRoutingInput)
+  hydraBuildModules, hydraBuildTestModules, hydraExtPackageModules, hydraExtTestModules, extRoutingInput)
 import qualified Hydra.Sources.Demos.GenPG.Transform as GenPGTransform
 import qualified Hydra.Sources.Test.All as TestAll
 import Hydra.PackageRouting (buildRoutingMap, namespaceToPackageMaybeIn)
@@ -62,6 +62,7 @@ fullDslUniverse = concat
   [ mainModules, dslSourceModules, hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules
   , hydraTypeScriptModules, hydraPythonModules, hydraScalaModules, hydraLispModules, hydraPgModules, hydraPgTestModules, hydraRdfTestModules
   , hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules, hydraBuildModules, hydraBuildTestModules, hydraExtPackageModules
+  , hydraExtTestModules
   , [GenPGTransform.module_], TestAll.testModules ]
 
 dedupByName :: [Module] -> [Module]

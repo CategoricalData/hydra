@@ -124,6 +124,10 @@ hydraPgModules = PgManifest.mainModules
 hydraPgTestModules :: [Module]
 hydraPgTestModules = PgManifest.testModules
 
+-- | hydra-ext's own test modules (hydra.ext.*.test.*, #962), following the hydra-pg precedent above.
+hydraExtTestModules :: [Module]
+hydraExtTestModules = ExtManifest.testModules
+
 -- | hydra-python is no longer sourced from a Haskell DSL (#346/#370). Its
 -- canonical hydra.python.* and hydra.python.dsl.* JSON is produced solely by the
 -- native Python driver (bin/update-python-json.py) running against the published
@@ -147,7 +151,7 @@ hydraRdfTestModules = RdfManifest.testModules
 -- | The test modules of every non-kernel package. The JSON drivers keep these out of a package's src/main/json
 -- (each belongs under its package's src/test/json), so a package that gains test modules adds them here, once.
 hydraPackageTestModules :: [Module]
-hydraPackageTestModules = hydraBuildTestModules ++ hydraPgTestModules ++ hydraRdfTestModules
+hydraPackageTestModules = hydraBuildTestModules ++ hydraPgTestModules ++ hydraRdfTestModules ++ hydraExtTestModules
 
 hydraRustModules :: [Module]
 hydraRustModules = RustManifest.mainModules
@@ -221,7 +225,7 @@ extRoutingInput =
   -- non-empty testModules; the kernel row above likewise folds in testModules).
   , ("hydra-build",      map moduleName (hydraBuildModules ++ hydraBuildTestModules))
   , ("hydra-rocq",        map moduleName hydraRocqModules)
-  , ("hydra-ext",        map moduleName hydraExtPackageModules)
+  , ("hydra-ext",        map moduleName (hydraExtPackageModules ++ hydraExtTestModules))
   , ("hydra-go",         map moduleName hydraGoModules)
   , ("hydra-jvm",        map moduleName hydraJvmModules)
   -- hydra.java.gradle is a translingual build-config module authored in the hydra-java

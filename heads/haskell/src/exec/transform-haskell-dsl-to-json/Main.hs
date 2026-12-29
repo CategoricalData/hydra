@@ -33,7 +33,7 @@ import Hydra.Sources.Ext (
   hydraPythonModules, hydraScalaModules, hydraLispModules,
   hydraPgModules, hydraPgTestModules, hydraLspModules, hydraRdfModules, hydraRdfTestModules, hydraRustModules, hydraWasmModules,
   hydraBuildModules, hydraBuildTestModules,
-  hydraExtPackageModules, profiledPackages,
+  hydraExtPackageModules, hydraExtTestModules, profiledPackages,
   extRoutingInput)
 import Hydra.Sources.Test.All (testModules)
 
@@ -207,6 +207,7 @@ packageTestModules "hydra-kernel" = testModules
 packageTestModules "hydra-build"  = hydraBuildTestModules
 packageTestModules "hydra-pg"     = hydraPgTestModules
 packageTestModules "hydra-rdf"    = hydraRdfTestModules
+packageTestModules "hydra-ext"    = hydraExtTestModules
 packageTestModules _              = []
 
 
