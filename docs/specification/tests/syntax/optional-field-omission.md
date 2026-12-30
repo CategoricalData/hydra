@@ -719,7 +719,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
       packaging.Module{
         name = packaging.ModuleName{"demo.app"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -846,7 +846,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
       packaging.Module{
         name = packaging.ModuleName{"demo.app"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -870,7 +870,7 @@ expected: print.packaging.moduleDefinitionWith
   packaging.Module{
     name = packaging.ModuleName{"demo.app"},
     metadata = none⟨packaging.EntityMetadata⟩,
-    dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨PackageName⟩}],
+    dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨packaging.PackageName⟩}],
     definitions = [
       packaging.Definition{
         term = packaging.TermDefinition{
@@ -955,7 +955,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
       packaging.Module{
         name = packaging.ModuleName{"demo.app"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨PackageName⟩}],
+        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -979,7 +979,7 @@ expected: print.packaging.moduleDefinitionWith
   packaging.Module{
     name = packaging.ModuleName{"demo.app"},
     metadata = none⟨packaging.EntityMetadata⟩,
-    dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨PackageName⟩}],
+    dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"demo.pets"}, package = none⟨packaging.PackageName⟩}],
     definitions = [
       packaging.Definition{
         term = packaging.TermDefinition{

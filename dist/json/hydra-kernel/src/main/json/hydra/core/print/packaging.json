@@ -1813,7 +1813,13 @@
                                                         "argument": {
                                                           "list": [
                                                             {"literal": {"string": " from "}},
-                                                            {"application": {"function": {"unwrap": "hydra.core.packaging.PackageName"}, "argument": {"variable": "pkg"}}}]}}}}}}},
+                                                            {
+                                                              "application": {
+                                                                "function": {"variable": "hydra.core.print.model.printBinderName"},
+                                                                "argument": {
+                                                                  "wrap": {
+                                                                    "typeName": "hydra.core.model.Name",
+                                                                    "body": {"application": {"function": {"unwrap": "hydra.core.packaging.PackageName"}, "argument": {"variable": "pkg"}}}}}}}]}}}}}}},
                                             "typeScheme": {"variables": [], "body": {"literal": "string"}, "constraints": []}}],
                                         "body": {
                                           "application": {

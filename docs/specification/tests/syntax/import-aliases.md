@@ -41,8 +41,10 @@ actual: print.packaging.moduleDefinition
     name = packaging.ModuleName{"hydra.example.app"},
     metadata = none⟨packaging.EntityMetadata⟩,
     dependencies = [
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.error.file"}, package = none⟨PackageName⟩},
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨PackageName⟩}],
+      packaging.ModuleDependency{
+        module = packaging.ModuleName{"hydra.core.error.file"},
+        package = none⟨packaging.PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨packaging.PackageName⟩}],
     definitions = [
       packaging.Definition{
         type = packaging.TypeDefinition{
@@ -68,8 +70,8 @@ actual: print.packaging.moduleDefinition
     name = packaging.ModuleName{"hydra.app"},
     metadata = none⟨packaging.EntityMetadata⟩,
     dependencies = [
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨packaging.PackageName⟩}],
     definitions = [
       packaging.Definition{
         type = packaging.TypeDefinition{
@@ -104,9 +106,9 @@ actual: print.packaging.moduleDefinition
     name = packaging.ModuleName{"hydra.app"},
     metadata = none⟨packaging.EntityMetadata⟩,
     dependencies = [
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.aa"}, package = none⟨PackageName⟩},
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.bb"}, package = none⟨PackageName⟩},
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.cc"}, package = none⟨PackageName⟩}],
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.aa"}, package = none⟨packaging.PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.bb"}, package = none⟨packaging.PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.cc"}, package = none⟨packaging.PackageName⟩}],
     definitions = [
       packaging.Definition{
         type = packaging.TypeDefinition{
@@ -172,8 +174,10 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
         name = packaging.ModuleName{"hydra.example.app"},
         metadata = none⟨packaging.EntityMetadata⟩,
         dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.error.file"}, package = none⟨PackageName⟩},
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨PackageName⟩}],
+          packaging.ModuleDependency{
+            module = packaging.ModuleName{"hydra.core.error.file"},
+            package = none⟨packaging.PackageName⟩},
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             type = packaging.TypeDefinition{
@@ -196,8 +200,10 @@ expected: strings.concat
           name = packaging.ModuleName{"hydra.example.app"},
           metadata = none⟨packaging.EntityMetadata⟩,
           dependencies = [
-            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.error.file"}, package = none⟨PackageName⟩},
-            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨PackageName⟩}],
+            packaging.ModuleDependency{
+              module = packaging.ModuleName{"hydra.core.error.file"},
+              package = none⟨packaging.PackageName⟩},
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨packaging.PackageName⟩}],
           definitions = [
             packaging.Definition{
               type = packaging.TypeDefinition{
@@ -228,8 +234,10 @@ expected: strings.concat
             name = packaging.ModuleName{"hydra.example.app"},
             metadata = none⟨packaging.EntityMetadata⟩,
             dependencies = [
-              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.error.file"}, package = none⟨PackageName⟩},
-              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨PackageName⟩}],
+              packaging.ModuleDependency{
+                module = packaging.ModuleName{"hydra.core.error.file"},
+                package = none⟨packaging.PackageName⟩},
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.core.file"}, package = none⟨packaging.PackageName⟩}],
             definitions = [
               packaging.Definition{
                 type = packaging.TypeDefinition{
@@ -272,8 +280,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
         name = packaging.ModuleName{"hydra.app"},
         metadata = none⟨packaging.EntityMetadata⟩,
         dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             type = packaging.TypeDefinition{
@@ -305,8 +313,8 @@ expected: strings.concat
           name = packaging.ModuleName{"hydra.app"},
           metadata = none⟨packaging.EntityMetadata⟩,
           dependencies = [
-            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
-            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨packaging.PackageName⟩}],
           definitions = [
             packaging.Definition{
               type = packaging.TypeDefinition{
@@ -346,8 +354,8 @@ expected: strings.concat
             name = packaging.ModuleName{"hydra.app"},
             metadata = none⟨packaging.EntityMetadata⟩,
             dependencies = [
-              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
-              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨packaging.PackageName⟩}],
             definitions = [
               packaging.Definition{
                 type = packaging.TypeDefinition{
@@ -407,7 +415,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
       packaging.Module{
         name = packaging.ModuleName{"test.annPayloadUser"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"test.annPayloadDep"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"test.annPayloadDep"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
@@ -429,7 +438,8 @@ expected: strings.concat
         packaging.Module{
           name = packaging.ModuleName{"test.annPayloadUser"},
           metadata = none⟨packaging.EntityMetadata⟩,
-          dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"test.annPayloadDep"}, package = none⟨PackageName⟩}],
+          dependencies = [
+            packaging.ModuleDependency{module = packaging.ModuleName{"test.annPayloadDep"}, package = none⟨packaging.PackageName⟩}],
           definitions = [
             packaging.Definition{
               term = packaging.TermDefinition{
@@ -459,7 +469,8 @@ expected: strings.concat
           packaging.Module{
             name = packaging.ModuleName{"test.annPayloadUser"},
             metadata = none⟨packaging.EntityMetadata⟩,
-            dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"test.annPayloadDep"}, package = none⟨PackageName⟩}],
+            dependencies = [
+              packaging.ModuleDependency{module = packaging.ModuleName{"test.annPayloadDep"}, package = none⟨packaging.PackageName⟩}],
             definitions = [
               packaging.Definition{
                 term = packaging.TermDefinition{
@@ -488,8 +499,8 @@ actual: print.packaging.moduleDefinitionWith
     name = packaging.ModuleName{"hydra.app"},
     metadata = none⟨packaging.EntityMetadata⟩,
     dependencies = [
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.c"}, package = none⟨PackageName⟩}],
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.c"}, package = none⟨packaging.PackageName⟩}],
     definitions = [
       packaging.Definition{
         type = packaging.TypeDefinition{
@@ -542,8 +553,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
         name = packaging.ModuleName{"hydra.app"},
         metadata = none⟨packaging.EntityMetadata⟩,
         dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.c"}, package = none⟨PackageName⟩}],
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.c"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             type = packaging.TypeDefinition{
@@ -566,8 +577,8 @@ expected: strings.concat
           name = packaging.ModuleName{"hydra.app"},
           metadata = none⟨packaging.EntityMetadata⟩,
           dependencies = [
-            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
-            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.c"}, package = none⟨PackageName⟩}],
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.c"}, package = none⟨packaging.PackageName⟩}],
           definitions = [
             packaging.Definition{
               type = packaging.TypeDefinition{
@@ -598,8 +609,8 @@ expected: strings.concat
             name = packaging.ModuleName{"hydra.app"},
             metadata = none⟨packaging.EntityMetadata⟩,
             dependencies = [
-              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
-              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.c"}, package = none⟨PackageName⟩}],
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.c"}, package = none⟨packaging.PackageName⟩}],
             definitions = [
               packaging.Definition{
                 type = packaging.TypeDefinition{
@@ -628,8 +639,8 @@ actual: print.packaging.moduleDefinitionWith
     name = packaging.ModuleName{"hydra.app"},
     metadata = none⟨packaging.EntityMetadata⟩,
     dependencies = [
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
-      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
+      packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨packaging.PackageName⟩}],
     definitions = [
       packaging.Definition{
         type = packaging.TypeDefinition{
@@ -700,8 +711,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
         name = packaging.ModuleName{"hydra.app"},
         metadata = none⟨packaging.EntityMetadata⟩,
         dependencies = [
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
-          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             type = packaging.TypeDefinition{
@@ -742,8 +753,8 @@ expected: strings.concat
           name = packaging.ModuleName{"hydra.app"},
           metadata = none⟨packaging.EntityMetadata⟩,
           dependencies = [
-            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
-            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
+            packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨packaging.PackageName⟩}],
           definitions = [
             packaging.Definition{
               type = packaging.TypeDefinition{
@@ -792,8 +803,8 @@ expected: strings.concat
             name = packaging.ModuleName{"hydra.app"},
             metadata = none⟨packaging.EntityMetadata⟩,
             dependencies = [
-              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨PackageName⟩},
-              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨PackageName⟩}],
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.a"}, package = none⟨packaging.PackageName⟩},
+              packaging.ModuleDependency{module = packaging.ModuleName{"hydra.b"}, package = none⟨packaging.PackageName⟩}],
             definitions = [
               packaging.Definition{
                 type = packaging.TypeDefinition{
@@ -826,4 +837,166 @@ expected: strings.concat
                     body = model.Type{
                       variable = model.Name{"hydra.a.Solo"}},
                     constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
+```
+
+#### a hyphenated package name is backtick-escaped in 'from' (#980)
+
+```
+actual: print.packaging.moduleDefinition
+  packaging.Module{
+    name = packaging.ModuleName{"hydra.app"},
+    metadata = none⟨packaging.EntityMetadata⟩,
+    dependencies = [
+      packaging.ModuleDependency{
+        module = packaging.ModuleName{"hydra.dep"},
+        package = given packaging.PackageName{"hydra-kernel"}}],
+    definitions = [
+      packaging.Definition{
+        type = packaging.TypeDefinition{
+          name = model.Name{"hydra.app.T"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          body = model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              variable = model.Name{"hydra.dep.X"}},
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra-kernel`\n\ntype T = dep.X"
+```
+
+#### a bare package name is not escaped in 'from' (#980)
+
+```
+actual: print.packaging.moduleDefinition
+  packaging.Module{
+    name = packaging.ModuleName{"hydra.app"},
+    metadata = none⟨packaging.EntityMetadata⟩,
+    dependencies = [
+      packaging.ModuleDependency{
+        module = packaging.ModuleName{"hydra.dep"},
+        package = given packaging.PackageName{"kernel"}}],
+    definitions = [
+      packaging.Definition{
+        type = packaging.TypeDefinition{
+          name = model.Name{"hydra.app.T"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          body = model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              variable = model.Name{"hydra.dep.X"}},
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from kernel\n\ntype T = dep.X"
+```
+
+#### a dotted package name is backtick-escaped in 'from' (#980)
+
+```
+actual: print.packaging.moduleDefinition
+  packaging.Module{
+    name = packaging.ModuleName{"hydra.app"},
+    metadata = none⟨packaging.EntityMetadata⟩,
+    dependencies = [
+      packaging.ModuleDependency{
+        module = packaging.ModuleName{"hydra.dep"},
+        package = given packaging.PackageName{"hydra.kernel"}}],
+    definitions = [
+      packaging.Definition{
+        type = packaging.TypeDefinition{
+          name = model.Name{"hydra.app.T"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          body = model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              variable = model.Name{"hydra.dep.X"}},
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra.kernel`\n\ntype T = dep.X"
+```
+
+#### a hyphenated package name round-trips through 'from' (#980)
+
+```
+actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
+  (λe:string. e)
+  (λm2:packaging.Module. print.packaging.moduleDefinition m2)
+  (parse.packaging.parseModule
+    (print.packaging.moduleDefinition
+      packaging.Module{
+        name = packaging.ModuleName{"hydra.app"},
+        metadata = none⟨packaging.EntityMetadata⟩,
+        dependencies = [
+          packaging.ModuleDependency{
+            module = packaging.ModuleName{"hydra.dep"},
+            package = given packaging.PackageName{"hydra-kernel"}}],
+        definitions = [
+          packaging.Definition{
+            type = packaging.TypeDefinition{
+              name = model.Name{"hydra.app.T"},
+              metadata = none⟨packaging.EntityMetadata⟩,
+              body = model.TypeScheme{
+                variables = []⟨model.Name⟩,
+                body = model.Type{
+                  variable = model.Name{"hydra.dep.X"}},
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+expected: print.packaging.moduleDefinition
+  packaging.Module{
+    name = packaging.ModuleName{"hydra.app"},
+    metadata = none⟨packaging.EntityMetadata⟩,
+    dependencies = [
+      packaging.ModuleDependency{
+        module = packaging.ModuleName{"hydra.dep"},
+        package = given packaging.PackageName{"hydra-kernel"}}],
+    definitions = [
+      packaging.Definition{
+        type = packaging.TypeDefinition{
+          name = model.Name{"hydra.app.T"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          body = model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              variable = model.Name{"hydra.dep.X"}},
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+```
+
+#### a dotted package name round-trips through 'from' (#980)
+
+```
+actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
+  (λe:string. e)
+  (λm2:packaging.Module. print.packaging.moduleDefinition m2)
+  (parse.packaging.parseModule
+    (print.packaging.moduleDefinition
+      packaging.Module{
+        name = packaging.ModuleName{"hydra.app"},
+        metadata = none⟨packaging.EntityMetadata⟩,
+        dependencies = [
+          packaging.ModuleDependency{
+            module = packaging.ModuleName{"hydra.dep"},
+            package = given packaging.PackageName{"hydra.kernel"}}],
+        definitions = [
+          packaging.Definition{
+            type = packaging.TypeDefinition{
+              name = model.Name{"hydra.app.T"},
+              metadata = none⟨packaging.EntityMetadata⟩,
+              body = model.TypeScheme{
+                variables = []⟨model.Name⟩,
+                body = model.Type{
+                  variable = model.Name{"hydra.dep.X"}},
+                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+expected: print.packaging.moduleDefinition
+  packaging.Module{
+    name = packaging.ModuleName{"hydra.app"},
+    metadata = none⟨packaging.EntityMetadata⟩,
+    dependencies = [
+      packaging.ModuleDependency{
+        module = packaging.ModuleName{"hydra.dep"},
+        package = given packaging.PackageName{"hydra.kernel"}}],
+    definitions = [
+      packaging.Definition{
+        type = packaging.TypeDefinition{
+          name = model.Name{"hydra.app.T"},
+          metadata = none⟨packaging.EntityMetadata⟩,
+          body = model.TypeScheme{
+            variables = []⟨model.Name⟩,
+            body = model.Type{
+              variable = model.Name{"hydra.dep.X"}},
+            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
 ```
