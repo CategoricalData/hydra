@@ -655,8 +655,16 @@ Notes:
     applied chain and `functions.compose` for an unapplied one, and never re-forms a chain.
     The printer emits `Person/firstName` and `Meters/` when the type's local name is capitalized (and, for a
     projection, the field name is bare), and the bracket forms `Person[firstName]` and `Meters[]` otherwise.
-  - The whitespace rule is load-bearing: `Name{…}` / `Name[…]` (abutting) are sugar; `Name {…}` /
-    `Name […]` (with a space) are ordinary application of `Name` to a set/map/list.
+  - **Spaced head (#948).** In a module read against a schema, `Name {f = e, …}` (a space before the braces,
+    every entry `field = term`, at least one entry) reads as `Name{f = e, …}`: a record when `Name` names a record
+    type (the fields are put in the type's field order), an injection when it names a union type and there is one
+    field. The printer still writes `Name{…}`. The spaced form stays an ordinary application of `Name` to a map
+    in these cases: no schema (a bare `parseTerm`), `Name` is bound as a local variable, `Name` is not a
+    record or union type (for example, a term), or the braces are not field-shaped (`Name {1, 2}`, `Name {}`,
+    `Name {a}`).
+  - The whitespace rule: `Name[…]` (abutting) is sugar and `Name […]` (with a space) is an ordinary application
+    of `Name` to a list. `Name{…}` is sugar, and `Name {…}` is an ordinary application of `Name` to a set or map
+    except for the schema-aware spaced head above.
   - **Applied `case` (#809, #857 R3).** `case TypeName scrutinee { variant [binder] = body, …, _ = default }`
     is the *applied* elimination form: it denotes the unapplied matcher applied to the
     scrutinee — `application(cases(TypeName){ variant = handler, …, _ = default }) scrutinee`. There is no
