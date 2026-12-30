@@ -10,13 +10,15 @@
 # read-only digest probe (assemble_check_fresh_readonly), accepting an output from any configured generator host
 # (sync.sh Phase 1.5 assembles these trees with GENERATOR_HOST=haskell in local mode, #633).
 #
-# Usage: bin/lib/check-local-java-host-fresh.sh [--root <hydra root>]
+# Usage: bin/lib/check-local-java-host-fresh.sh [--root <hydra root>] [--packages]
+#   --packages: print the packages it checks, one per line, and exit (bin/lib/seed-local-java-host.sh seeds them).
 set -euo pipefail
 
 HYDRA_ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 if [ "${1:-}" = "--root" ]; then
     [ -n "${2:-}" ] || { echo "check-local-java-host-fresh.sh: --root requires a directory" >&2; exit 2; }
     HYDRA_ROOT_DIR="$(cd "$2" && pwd)"
+    shift 2
 fi
 export HYDRA_ROOT_DIR
 source "$(dirname "${BASH_SOURCE[0]}")/assemble-common.sh"
@@ -24,6 +26,10 @@ source "$(dirname "${BASH_SOURCE[0]}")/assemble-common.sh"
 # The packages the local Java host's build compiles from dist/java (packages/hydra-java/build.gradle).
 LOCAL_HOST_PACKAGES="hydra-kernel hydra-haskell hydra-jvm hydra-java hydra-python hydra-scala hydra-lisp
 hydra-typescript hydra-build"
+if [ "${1:-}" = "--packages" ]; then
+    printf '%s\n' $LOCAL_HOST_PACKAGES
+    exit 0
+fi
 
 export_generation_env java >/dev/null 2>&1
 for pkg in $LOCAL_HOST_PACKAGES; do

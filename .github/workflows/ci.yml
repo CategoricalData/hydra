@@ -200,26 +200,17 @@ jobs:
             exit 1
           fi
       # A local Java host (hostOverrides.java = "local", the migration shim) compiles dist/java itself, so it cannot
-      # build it from nothing. Seed dist/java once with the published host (hostVersion), then the sync below
-      # rebuilds the local host from it (docs/recipes/migration-shims.md, Mode B).
+      # build it from nothing. Seed the trees it compiles from the committed dist/json with the published host
+      # (hostVersion), which parses no .hydra; the sync below then builds the local host from them
+      # (docs/recipes/migration-shims.md, Mode B). The seeder exits at once when the Java host is published or the
+      # trees are already current. The land chain's cold step runs the same command.
       - name: Seed dist/java with the published host (local Java host shim only)
         run: |
           if python3 bin/lib/hydra-packages.py is-published hydra-java; then
             echo "hostOverrides.java names a published host; no seed needed."
             exit 0
           fi
-          cp hydra.json "$RUNNER_TEMP/hydra.json.orig"
-          trap 'cp "$RUNNER_TEMP/hydra.json.orig" hydra.json' EXIT
-          python3 - <<'EOF'
-          import json
-          d = json.load(open("hydra.json"))
-          d.get("hostOverrides", {}).pop("java", None)
-          if not d.get("hostOverrides"):
-              d.pop("hostOverrides", None)
-          json.dump(d, open("hydra.json", "w"), indent=2)
-          EOF
-          python3 bin/lib/hydra-packages.py is-published hydra-java
-          bin/sync.sh --hosts java --targets java --no-tests
+          bin/lib/seed-local-java-host.sh
       - name: Generate all non-Haskell target dists
         run: |
           langs=java,python,scala,typescript,clojure,scheme,common-lisp,emacs-lisp

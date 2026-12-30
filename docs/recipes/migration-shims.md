@@ -104,6 +104,10 @@ This compiles the coder from the local rollup (`:hydra-java:compileHeadsExtrasJa
 in the same way. Use it when the published host's parser cannot read `.hydra` printed by the current printer
 (it fails with "trailing input after module"); the local rollup parses with the kernel in this tree's `dist/json`.
 It needs `dist/java`, which any sync with `java` among the targets produces.
+On a cold tree, `bin/lib/seed-local-java-host.sh` produces just the trees the local host compiles, from the
+committed `dist/json`, with the published host, which parses no `.hydra` (about 25 minutes).
+`bin/sync.sh`, `bin/lib/java-phase1.sh`, CI's generate job and the land chain all seed this way, so a cold tree
+never needs the published host's parser or the Haskell host.
 
 ### Python local-host shim
 

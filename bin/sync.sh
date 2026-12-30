@@ -352,11 +352,13 @@ if ! grep -qxE 'haskell|go' <<< "$(printf '%s\n' $LANG_UNION)" \
     # The fast path generates through the Java host (generators.default). When that host is local (--local-host, or
     # no published version: hostOverrides["java"] = "local"), it is the local build, which compiles the dist/java kernel and coder trees
     # themselves (packages/hydra-java/build.gradle, main source set), so it cannot regenerate them from nothing. A
-    # cold, partial or stale dist/java then takes the normal path, where the Haskell host seeds it (#672). Stale
-    # matters as much as missing: trees generated before a kernel type change build a host that emits the old
-    # constructors, and the run fails in compileJava after minutes of generation.
+    # cold, partial or stale dist/java is therefore seeded first, from the committed dist/json, by the published host,
+    # which parses no .hydra (bin/lib/seed-local-java-host.sh; CI's generate job does the same, #672). Only if that
+    # fails does the sync take the normal path, where the Haskell host seeds it. Stale matters as much as missing:
+    # trees generated before a kernel type change build a host that emits the old constructors, and the run fails in
+    # compileJava after minutes of generation.
     if [ "$(java_host_mode)" = local ]; then
-        if ! _why="$("$HYDRA_ROOT/bin/lib/check-local-java-host-fresh.sh" --root "$HYDRA_ROOT")"; then
+        if ! _why="$("$HYDRA_ROOT/bin/lib/seed-local-java-host.sh" --root "$HYDRA_ROOT")"; then
             echo "$_why and the Java host is local: not taking the Haskell-free fast path."
             HASKELL_FREE_FAST_PATH=false
         fi

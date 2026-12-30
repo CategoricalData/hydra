@@ -31,9 +31,12 @@ case "\$STUB" in
 esac
 STUB
 chmod +x "$TMP/update-json.sh"
-# The local-host gate is stubbed too: $GATE (default false: dist/java missing or stale, so the published host).
+# The local-host gate is stubbed too: $GATE (default false: dist/java missing or stale), and so is the published-host
+# seeder: $SEED (default: it fails, so the driver runs on the published host).
+printf '#!/usr/bin/env bash\necho "no published host here"\nexit 1\n' > "$TMP/seed-fails"
+chmod +x "$TMP/seed-fails"
 run() { STUB="$1" HYDRA_UPDATE_JSON="$TMP/update-json.sh" HYDRA_LOCAL_HOST_GATE="${GATE:-false}" \
-    "$HYDRA_ROOT_DIR/bin/lib/java-phase1.sh" --root "$R" "${@:2}"; }
+    HYDRA_SEED_LOCAL_HOST="${SEED:-$TMP/seed-fails}" "$HYDRA_ROOT_DIR/bin/lib/java-phase1.sh" --root "$R" "${@:2}"; }
 
 out="$(run body hydra-pg)" && fail "a Haskell-DSL package should not qualify"
 [ "$out" = "hydra-pg's sources changed and it is not .hydra-sourced, so the Java driver cannot regenerate it" ] \
@@ -65,6 +68,18 @@ out="$(GATE=true run body hydra-kernel 2>/dev/null)" || fail "a body-only edit o
 [ "$(cat "$TMP/calls")" = "--local-host --package hydra-kernel" ] \
     || fail "the driver should run on the local host: $(cat "$TMP/calls")"
 
+# With dist/java missing or stale, the seeder brings it current first, so the driver still parses on the local host.
+rm -f "$TMP/calls"
+out="$(SEED=true run body hydra-kernel 2>"$TMP/err")" || fail "a cold tree the seeder fixes should stay Haskell-free: $out"
+[ "$(cat "$TMP/calls")" = "--local-host --package hydra-kernel" ] \
+    || fail "after seeding, the driver should run on the local host: $(cat "$TMP/calls")"
+grep -q "seeded by the published host" "$TMP/err" || fail "the seeded case should say so: $(cat "$TMP/err")"
+# If seeding fails, the driver runs on the published host and the log says why.
+rm -f "$TMP/calls"
+out="$(run body hydra-kernel 2>"$TMP/err")" || fail "a failed seed should still try the published host: $out"
+[ "$(cat "$TMP/calls")" = "--package hydra-kernel" ] || fail "unexpected driver calls: $(cat "$TMP/calls")"
+grep -q "published host (no published host here)" "$TMP/err" || fail "the seeder's reason should be logged: $(cat "$TMP/err")"
+
 # A package which lists its .hydra modules (textualSources {"only": [...]}, #972) takes the Java path too; any other
 # textualSources value does not.
 echo '{"dependencies": ["hydra-kernel"], "textualSources": {"only": ["hydra.pg.model"]}}' > "$R/packages/hydra-pg/package.json"
@@ -76,4 +91,4 @@ out="$(run body hydra-pg 2>/dev/null)" && fail "a textualSources main package sh
 [ "$out" = "hydra-pg's sources changed and it is not .hydra-sourced, so the Java driver cannot regenerate it" ] \
     || fail "unexpected reason: $out"
 
-echo "PASS: #672 Java Phase 1 regenerates qualifying packages and falls back when a dependent could go stale"
+echo "PASS: #672 Java Phase 1 regenerates qualifying packages, seeds a cold dist/java, and falls back when a dependent could go stale"
