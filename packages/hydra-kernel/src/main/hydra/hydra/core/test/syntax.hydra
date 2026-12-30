@@ -2712,6 +2712,131 @@ term moduleAliasGroup =
                                     body = Type{variable = Name{"hydra.a.Solo"}},
                                     constraints = maps.empty}}}]}))]}},
         tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a hyphenated package name is backtick-escaped in 'from' (#980)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. moduleDefinition
+                  Module{
+                    name = ModuleName{"hydra.app"},
+                    dependencies = [ModuleDependency{module = ModuleName{"hydra.dep"}, package = given PackageName{"hydra-kernel"}}],
+                    definitions = [
+                        Definition{
+                          type = TypeDefinition{
+                            name = Name{"hydra.app.T"},
+                            body = TypeScheme{
+                              variables = [],
+                              body = Type{variable = Name{"hydra.dep.X"}},
+                              constraints = maps.empty}}}]},
+            expected = λ_. "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra-kernel`\n\ntype T = dep.X"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a bare package name is not escaped in 'from' (#980)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. moduleDefinition
+                  Module{
+                    name = ModuleName{"hydra.app"},
+                    dependencies = [ModuleDependency{module = ModuleName{"hydra.dep"}, package = given PackageName{"kernel"}}],
+                    definitions = [
+                        Definition{
+                          type = TypeDefinition{
+                            name = Name{"hydra.app.T"},
+                            body = TypeScheme{
+                              variables = [],
+                              body = Type{variable = Name{"hydra.dep.X"}},
+                              constraints = maps.empty}}}]},
+            expected = λ_. "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from kernel\n\ntype T = dep.X"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a dotted package name is backtick-escaped in 'from' (#980)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. moduleDefinition
+                  Module{
+                    name = ModuleName{"hydra.app"},
+                    dependencies = [ModuleDependency{module = ModuleName{"hydra.dep"}, package = given PackageName{"hydra.kernel"}}],
+                    definitions = [
+                        Definition{
+                          type = TypeDefinition{
+                            name = Name{"hydra.app.T"},
+                            body = TypeScheme{
+                              variables = [],
+                              body = Type{variable = Name{"hydra.dep.X"}},
+                              constraints = maps.empty}}}]},
+            expected = λ_. "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra.kernel`\n\ntype T = dep.X"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a hyphenated package name round-trips through 'from' (#980)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm2. moduleDefinition m2)
+                  (parseModule
+                    (moduleDefinition
+                      Module{
+                        name = ModuleName{"hydra.app"},
+                        dependencies = [ModuleDependency{module = ModuleName{"hydra.dep"}, package = given PackageName{"hydra-kernel"}}],
+                        definitions = [
+                            Definition{
+                              type = TypeDefinition{
+                                name = Name{"hydra.app.T"},
+                                body = TypeScheme{
+                                  variables = [],
+                                  body = Type{variable = Name{"hydra.dep.X"}},
+                                  constraints = maps.empty}}}]})),
+            expected = λ_. moduleDefinition
+                  Module{
+                    name = ModuleName{"hydra.app"},
+                    dependencies = [ModuleDependency{module = ModuleName{"hydra.dep"}, package = given PackageName{"hydra-kernel"}}],
+                    definitions = [
+                        Definition{
+                          type = TypeDefinition{
+                            name = Name{"hydra.app.T"},
+                            body = TypeScheme{
+                              variables = [],
+                              body = Type{variable = Name{"hydra.dep.X"}},
+                              constraints = maps.empty}}}]}}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a dotted package name round-trips through 'from' (#980)",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm2. moduleDefinition m2)
+                  (parseModule
+                    (moduleDefinition
+                      Module{
+                        name = ModuleName{"hydra.app"},
+                        dependencies = [ModuleDependency{module = ModuleName{"hydra.dep"}, package = given PackageName{"hydra.kernel"}}],
+                        definitions = [
+                            Definition{
+                              type = TypeDefinition{
+                                name = Name{"hydra.app.T"},
+                                body = TypeScheme{
+                                  variables = [],
+                                  body = Type{variable = Name{"hydra.dep.X"}},
+                                  constraints = maps.empty}}}]})),
+            expected = λ_. moduleDefinition
+                  Module{
+                    name = ModuleName{"hydra.app"},
+                    dependencies = [ModuleDependency{module = ModuleName{"hydra.dep"}, package = given PackageName{"hydra.kernel"}}],
+                    definitions = [
+                        Definition{
+                          type = TypeDefinition{
+                            name = Name{"hydra.app.T"},
+                            body = TypeScheme{
+                              variables = [],
+                              body = Type{variable = Name{"hydra.dep.X"}},
+                              constraints = maps.empty}}}]}}},
+        tags = [],
         provisions = []}]}
 
 ## Print/parse/round-trip cases for multi-line and multi-paragraph '##' doc comments (#711/#878)

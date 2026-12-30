@@ -1137,6 +1137,16 @@ missingImportAliasGroup = define "missingImportAliasGroup" $
     missingAliasParseTest aliasedName "ok",
     missingAliasParseTest "an absolute name that resolves in a module in scope is not flagged" "ok"])
 
+-- | A minimal module with one dependency, published by the given package, for the
+-- 'from <package>' clause of an import (#980). The body references 'hydra.dep', because an unreferenced
+-- import is not printed at all.
+moduleWithPackagedImport :: String -> String -> TypedTerm Module
+moduleWithPackagedImport nsStr pkg = Packaging.module_
+  (nsLit nsStr) Phantoms.nothing
+  (Phantoms.list [Packaging.moduleDependency (nsLit "hydra.dep") (Phantoms.just $ Packaging.packageName2 $ Phantoms.string pkg)])
+  (Phantoms.list [Packaging.definitionType (Packaging.typeDefinition
+    (Core.name $ Phantoms.string (nsStr L.++ ".T")) nothing (monoScheme (T.variable "hydra.dep.X")))])
+
 moduleAliasGroup :: TypedTermDefinition TestGroup
 moduleAliasGroup = define "moduleAliasGroup" $
   doc "Import aliasing: every cross-module dependency is aliased, and module->print->parse round-trips to an identical module (#711, #804, #805)" $
@@ -1150,7 +1160,20 @@ moduleAliasGroup = define "moduleAliasGroup" $
     noCollisionPrintTest,
     noCollisionRoundtripTest,
     perReferencePrintTest,
-    perReferenceRoundtripTest])
+    perReferenceRoundtripTest,
+    modulePrintTest "a hyphenated package name is backtick-escaped in 'from' (#980)"
+      (moduleWithPackagedImport "hydra.app" "hydra-kernel")
+      "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra-kernel`\n\ntype T = dep.X",
+    modulePrintTest "a bare package name is not escaped in 'from' (#980)"
+      (moduleWithPackagedImport "hydra.app" "kernel")
+      "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from kernel\n\ntype T = dep.X",
+    modulePrintTest "a dotted package name is backtick-escaped in 'from' (#980)"
+      (moduleWithPackagedImport "hydra.app" "hydra.kernel")
+      "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra.kernel`\n\ntype T = dep.X",
+    moduleRoundtripTest "a hyphenated package name round-trips through 'from' (#980)"
+      (moduleWithPackagedImport "hydra.app" "hydra-kernel"),
+    moduleRoundtripTest "a dotted package name round-trips through 'from' (#980)"
+      (moduleWithPackagedImport "hydra.app" "hydra.kernel")])
 
 -- | A universe entry: (module name, its full set of declared names). The universe map's values
 -- are FULLY QUALIFIED 'Name's ('module.local', matching 'Names.qname's own construction and
