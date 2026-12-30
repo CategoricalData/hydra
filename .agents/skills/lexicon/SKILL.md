@@ -1,10 +1,6 @@
 ---
-description: Refresh docs/hydra-lexicon.txt from the current Haskell kernel by running bin/regenerate-lexicon.sh. The lexicon is the canonical reference for kernel types + ~270 primitive signatures and the most important LLM context document. Run on demand and as part of the pre-release flow; not part of regular sync.
-allowed-tools:
-  - Bash(bin/regenerate-lexicon.sh)
-  - Bash(git status*)
-  - Bash(git diff *)
-  - Read
+name: lexicon
+description: "Refresh docs/hydra-lexicon.txt from the current Haskell kernel by running bin/regenerate-lexicon.sh. The lexicon is the canonical reference for kernel types + ~270 primitive signatures and the most important LLM context document. Run on demand and as part of the pre-release flow; not part of regular sync."
 ---
 
 # Regenerate the kernel lexicon
@@ -23,14 +19,14 @@ appear as a normal commit alongside other generated artifacts.
 ## Procedure
 
 1. Verify the working tree is in a state where lexicon regeneration is
-   meaningful: kernel changes have been synced (`/sync-haskell` or
-   `/sync` was run after the latest kernel edits).
+   meaningful: kernel changes have been synced (`sync-haskell` or
+   `sync` was run after the latest kernel edits).
 
 2. Run:
 
-   ```bash
+   ``bash
    bin/regenerate-lexicon.sh
-   ```
+   ``
 
 3. Inspect the diff. `docs/hydra-lexicon.txt` should show the expected
    changes (new primitives, updated signatures, removed entries).

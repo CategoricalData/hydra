@@ -1,16 +1,6 @@
 ---
-description: Squash the branch's WIP commits into focused topic commits ahead of merge. Source changes first, generated files last. Targets the merge-base with main (the fork point), not main's tip.
-allowed-tools:
-  - Read
-  - Edit
-  - Bash(git status*)
-  - Bash(git log *)
-  - Bash(git diff *)
-  - Bash(git reset *)
-  - Bash(git add *)
-  - Bash(git commit *)
-  - Bash(git branch *)
-  - Bash(git merge-base *)
+name: squash
+description: "(Fleet sessions only.) Squash the branch's WIP commits into focused topic commits ahead of merge. Source changes first, generated files last. Targets the merge-base with main (the fork point), not main's tip."
 ---
 
 # Squash WIP commits into shippable topic commits
@@ -22,7 +12,7 @@ checkpoints are ready to become a clean history before merge.
 
 ## Procedure
 
-Per the CLAUDE.md "Commit workflow" section:
+Per the AGENTS.md "Commit workflow" section:
 
 1. **Find the fork point.** Run `git fetch origin`, then use `git merge-base HEAD origin/main`:
    the commit where the current branch diverged from main. Use `origin/main`, never the local
@@ -58,7 +48,7 @@ Per the CLAUDE.md "Commit workflow" section:
    - Each commit message should describe the *why*, not just the
      *what* — pull from the prior WIP messages and the relevant issue.
 
-5. **Commit message format** — per CLAUDE.md:
+5. **Commit message format** — per AGENTS.md:
    - **No `WIP:` prefix** — its absence is the signal that this
      commit has been squashed and is shippable. WIP is *only* for
      pre-squash interim work.

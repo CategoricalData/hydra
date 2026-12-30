@@ -1,16 +1,6 @@
 ---
-description: Update the current branch's plan document with session status, pruning history that is no longer relevant so the plan stays a lean, complete handoff. The session may terminate after this completes — anything not captured is lost.
-allowed-tools:
-  - Read
-  - Edit
-  - Write
-  - Bash(git status*)
-  - Bash(git log *)
-  - Bash(git branch *)
-  - Bash(git rev-list *)
-  - Bash(wc *)
-  - Bash(ls *)
-  - Bash(grep *)
+name: save
+description: "(Fleet sessions only.) Update the current branch's plan document with session status, pruning history that is no longer relevant so the plan stays a lean, complete handoff. The session may terminate after this completes — anything not captured is lost."
 ---
 
 # Save session state to the branch plan
@@ -50,9 +40,8 @@ like a current briefing, not a lab notebook.
 
 4. **Preserve durable lessons ELSEWHERE before pruning.** For each resolved item
    you are about to delete, ask: did this produce a lesson that outlives this
-   branch? If so, write it to a memory file
-   (`/Users/josh/.claude/projects/.../memory/`) or the right doc — `claude/pitfalls.md`,
-   `docs/troubleshooting.md` — **first**, then delete it here. Plan documents are
+   branch? If so, write it to your agent's persistent memory (if it has one) or the right doc —
+   `docs/agents/pitfalls.md`, a skill's `references/`, `docs/troubleshooting.md` — **first**, then delete it here. Plan documents are
    not in Git; a lesson deleted from one and recorded nowhere else is simply lost.
 
 5. **Prune to what a cold reader needs.** Keep:
@@ -93,5 +82,5 @@ like a current briefing, not a lab notebook.
 
 ## Related
 
-- `/save-and-compact` — this, then `/compact` the conversation, for a
+- `save-and-compact` — this, then compact the conversation, for a
   context switch between major tasks.

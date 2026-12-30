@@ -1,12 +1,7 @@
----
-description: Run bin/sync-java.sh (--hosts java --targets java). Regenerates Java kernel + coder + Java host's own outputs. Does NOT run target tests — use /test java for that.
-allowed-tools:
-  - Bash(bin/sync-java.sh*)
-  - Read
-  - Bash(git status*)
----
+# sync: java
 
-# Java-host Java sync
+Run bin/sync-java.sh (--hosts java --targets java). Regenerates Java kernel + coder + Java host's own outputs. Does NOT run target tests — use the `test` skill with `java` for that.
+
 
 ## Procedure
 
@@ -27,4 +22,4 @@ step) or `/bootstrap java`.
 > If you need those (the gradle rollup's `:hydra-java:compileHeadsExtrasJava`
 > does), use `bin/sync.sh --hosts java --targets all`. This is a
 > general property of every host-only sync wrapper — see
-> [`claude/pitfalls.md` § Scoped `bin/sync.sh --hosts X --targets X` is narrow](../../claude/pitfalls.md).
+> [pitfalls § Scoped `bin/sync.sh --hosts X --targets X` is narrow](pitfalls.md).

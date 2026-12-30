@@ -1,12 +1,7 @@
----
-description: Run bin/sync-scala.sh — Scala-host Scala sync. Does NOT run target tests — use /test scala for that.
-allowed-tools:
-  - Bash(bin/sync-scala.sh*)
-  - Read
-  - Bash(git status*)
----
+# sync: scala
 
-# Scala-host Scala sync
+Run bin/sync-scala.sh — Scala-host Scala sync. Does NOT run target tests — use the `test` skill with `scala` for that.
+
 
 ## Procedure
 
@@ -23,4 +18,4 @@ or do a `/bootstrap scala`. (Or use `/test scala`, which rolls sync + tests into
 > If you need those (Scala sbt's source-set crossover does), use
 > `bin/sync.sh --hosts scala --targets all`. This is a general
 > property of every host-only sync wrapper — see
-> [`claude/pitfalls.md` § Scoped `bin/sync.sh --hosts X --targets X` is narrow](../../claude/pitfalls.md).
+> [pitfalls § Scoped `bin/sync.sh --hosts X --targets X` is narrow](pitfalls.md).

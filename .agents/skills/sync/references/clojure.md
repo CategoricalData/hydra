@@ -1,12 +1,7 @@
----
-description: Run bin/sync-clojure.sh — Clojure-host Clojure sync. One of four Lisp-dialect sync entry points; they share the hydra-lisp coder under the hood. Does NOT run target tests — use /test clojure for that.
-allowed-tools:
-  - Bash(bin/sync-clojure.sh*)
-  - Read
-  - Bash(git status*)
----
+# sync: clojure
 
-# Clojure-host Clojure sync
+Run bin/sync-clojure.sh — Clojure-host Clojure sync. One of four Lisp-dialect sync entry points; they share the hydra-lisp coder under the hood. Does NOT run target tests — use the `test` skill with `clojure` for that.
+
 
 ## Procedure
 

@@ -1,17 +1,6 @@
 ---
-description: Review user documentation and Claude-specific notes for staleness or gaps discovered during the current session, then update them concisely. End-of-session pass — and only when you've learned something this session that the docs don't yet reflect. Skip if the session was purely operational.
-allowed-tools:
-  - Read
-  - Edit
-  - Write
-  - Grep
-  - Glob
-  - Bash(git diff *)
-  - Bash(git log *)
-  - Bash(git show *)
-  - Bash(git status*)
-  - Bash(ls *)
-  - Bash(find *)
+name: improve-docs
+description: "Review user documentation and Claude-specific notes for staleness or gaps discovered during the current session, then update them concisely. End-of-session pass — and only when you've learned something this session that the docs don't yet reflect. Skip if the session was purely operational."
 ---
 
 # End-of-session documentation pass
@@ -26,7 +15,7 @@ implications captured before the session ends.
 
 ## What counts as "user documentation"
 
-Per the Hydra CLAUDE.md "Scope of user documentation" section:
+Per the Hydra AGENTS.md "Scope of user documentation" section:
 
 - READMEs: top-level, demo, per-package, per-implementation
 - Everything checked in under `docs/` (ignore untouched/unstaged files)
@@ -35,27 +24,27 @@ Per the Hydra CLAUDE.md "Scope of user documentation" section:
 
 Also in scope for *this* command:
 
-- `CLAUDE.md` itself
-- `claude/*.md` — Claude-specific protocols and pitfalls
+- `AGENTS.md` itself
+- `docs/agents/*.md` and the skills under `.agents/skills/` — agent protocols and pitfalls
 
 Out of scope: branch plan documents (`*-plan.md`), session-specific files,
-generated `dist/`, tests, the lexicon (regenerated via `/lexicon`).
+generated `dist/`, tests, the lexicon (regenerated via `lexicon`).
 
 ## Procedure
 
 1. **Identify what was learned this session.** Look at this session's
    commits, the user's questions, and any blocked-and-resolved obstacles.
-   The right kind of learning to capture is something a future Claude or
+   The right kind of learning to capture is something a future agent or
    contributor *would not have known* from reading the existing docs.
 
 2. **Map learnings to docs.** For each learning, decide where it
    belongs:
    - **Project-wide concept or invariant** → `docs/implementation.md`
      or a relevant `docs/recipes/*.md`
-   - **Claude-specific gotcha or workflow** → `claude/pitfalls.md` or
-     `claude/<topic>.md`
-   - **A new command or session protocol** → `CLAUDE.md` (sparingly —
-     CLAUDE.md is loaded into every conversation; prefer linking out)
+   - **Agent gotcha or workflow** → the relevant skill's `references/` or
+     `docs/agents/pitfalls.md`
+   - **A new skill or session protocol** → `AGENTS.md` (sparingly —
+     AGENTS.md is loaded into every session; prefer linking out)
    - **Per-package operational detail** → that package's `README.md`
 
 3. **Make minimal, additive edits.** Add a paragraph or a section; do
@@ -67,7 +56,7 @@ generated `dist/`, tests, the lexicon (regenerated via `/lexicon`).
    size. Don't expand on background the existing docs already cover.
 
 5. **Link new content.** If a learning lives in a recipe, add a link
-   from CLAUDE.md's "Where to look up X" table when topical (rarely;
+   from AGENTS.md's "Where to look up X" table when topical (rarely;
    usually the existing rows are enough).
 
 6. **Mention major changes to the user.** Splitting a doc, removing a
@@ -81,7 +70,7 @@ generated `dist/`, tests, the lexicon (regenerated via `/lexicon`).
   stop.
 - Don't add documentation about temporary state, branch-specific work,
   or in-progress investigations. Those go in the branch plan document.
-- Don't expand CLAUDE.md aggressively. Every line lands in every future
+- Don't expand AGENTS.md aggressively. Every line lands in every future
   session's context.
 - Don't touch the wiki without an explicit user instruction — it's a
   separate Git repo and committing requires its own confirmation.

@@ -1,10 +1,6 @@
 ---
-description: Regenerate the generated module-reference pages under docs/specification/{primitives,types}/ from the current kernel by running bin/regenerate-spec.sh. Java-host (contrast /lexicon's Haskell-host regenerate-lexicon.sh). Run on demand and as part of the pre-release flow; not part of regular sync.
-allowed-tools:
-  - Bash(bin/regenerate-spec.sh*)
-  - Bash(git status*)
-  - Bash(git diff *)
-  - Read
+name: regenerate-spec
+description: "Regenerate the generated module-reference pages under docs/specification/{primitives,types}/ from the current kernel by running bin/regenerate-spec.sh. Java-host (contrast /lexicon's Haskell-host regenerate-lexicon.sh). Run on demand and as part of the pre-release flow; not part of regular sync."
 ---
 
 # Regenerate the module-reference spec pages
@@ -26,15 +22,15 @@ generated artifacts.
 ## Procedure
 
 1. Verify `dist/json` is current: kernel changes have been synced
-   (`/sync-java` or `/sync` was run after the latest kernel edits).
-   `bin/regenerate-spec.sh` fails loudly with a pointer to `/sync` if
+   (`sync-java` or `sync` was run after the latest kernel edits).
+   `bin/regenerate-spec.sh` fails loudly with a pointer to `sync` if
    `dist/json/hydra-kernel` is missing.
 
 2. Run:
 
-   ```bash
+   ``bash
    bin/regenerate-spec.sh
-   ```
+   ``
 
    Pass one or more `--module <namespace>` flags to scope regeneration
    to specific kernel modules while iterating on a single page, e.g.
@@ -43,7 +39,7 @@ generated artifacts.
    A full run also regenerates the kernel test pages under `docs/specification/tests/` (#891), one per
    `hydra.core.test.*` module that has an `allTests` group, plus `tests/index.md`.
    `bin/regenerate-spec.sh --tests` regenerates only those pages, and is what CI runs to check they are current.
-   The pages need `dist/java` and `dist/json` to be current, so run `/sync-java` first after changing a test module
+   The pages need `dist/java` and `dist/json` to be current, so run `sync-java` first after changing a test module
    or `hydra.core.testdoc`.
 
 3. Inspect the diff. Each regenerated page should show the expected

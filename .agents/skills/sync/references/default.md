@@ -1,19 +1,14 @@
----
-description: Run bin/sync-default.sh to sync the default java/python matrix (Haskell opt-in) — equivalent to /bootstrap's default scope but for sync (no demo dashboard).
-allowed-tools:
-  - Bash(bin/sync-default.sh*)
-  - Read
-  - Bash(git status*)
----
+# sync: default
 
-# Sync the default java/python matrix
+Run bin/sync-default.sh to sync the default java/python matrix (Haskell opt-in) — equivalent to the `bootstrap` skill's default scope but for sync (no demo dashboard).
+
 
 ## When to run
 
 User-invoked. Typical trigger: you want to regenerate the java/python
 subset of the full sync matrix without paying for the long-tail
 Lisp/Scala/Go targets — or the shared Haskell build, which is opt-in
-(see [docs/build-system.md §Haskell is opt-in](../../docs/build-system.md)).
+(see [docs/build-system.md §Haskell is opt-in](../../../../docs/build-system.md)).
 
 ## Procedure
 

@@ -1,13 +1,7 @@
----
-description: Run bin/sync-bench.sh — regenerate the hydra-bench package (synthetic inference workloads) for the default haskell/java/python hosts. Pass --hosts H,... to scope. Opt-in: the default sync does NOT touch hydra-bench.
-argument-hint: [--hosts <list>]
-allowed-tools:
-  - Bash(bin/sync-bench.sh*)
-  - Read
-  - Bash(git status*)
----
+# sync: bench
 
-# Regenerate hydra-bench
+Run bin/sync-bench.sh — regenerate the hydra-bench package (synthetic inference workloads) for the default haskell/java/python hosts. Pass --hosts H,... to scope. Opt-in: the default sync does NOT touch hydra-bench.
+
 
 ## When to run
 
@@ -22,10 +16,10 @@ User-invoked. Typical triggers:
 Run with any host-scoping arguments passed through:
 
 ```bash
-bin/sync-bench.sh $ARGUMENTS
+bin/sync-bench.sh the arguments
 ```
 
-Default (no `$ARGUMENTS`): haskell/java/python hosts. Scoped:
+Default (no `the arguments`): haskell/java/python hosts. Scoped:
 `/sync-bench --hosts python` etc.
 
 The default `/sync` / `bin/sync.sh` does NOT touch hydra-bench

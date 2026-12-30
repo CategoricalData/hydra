@@ -129,18 +129,17 @@ dist/*/*/build/
 heads/typescript/build/
 heads/typescript/node_modules/
 # Per-user Claude state (settings, session caches, etc.) is gitignored,
-# but the in-repo slash commands live under .claude/commands/ and ARE
-# tracked. Pattern: exclude .claude contents but re-include .claude/commands/.
+# but .claude/skills (a symlink to .agents/skills) IS tracked.
 .claude/*
-!.claude/commands/
-# Hydra branch plan files (see CLAUDE.md). These are per-branch working notes named
+!.claude/skills
+# Hydra branch plan files (see AGENTS.md). These are per-branch working notes named
 # <branch>-plan.md and always live at the WORKTREE ROOT. The leading slash anchors
 # the rule to the root so it ignores only those files — an unanchored `*-plan.md`
 # matched every `-plan.md` anywhere in the tree (e.g. .claude/commands/compact-plan.md,
 # which IS tracked). Keep this anchored. Note: any *other* root-level file ending in
 # `-plan.md` will also be ignored by convention; tracked planning docs belong in docs/.
 /*-plan.md
-# Cross-worktree Claude messages (see CLAUDE.md)
+# Cross-worktree Claude messages (see AGENTS.md)
 claude-hydra-messages/
 # Claude session helper scripts (local-only; CI monitors, log-tailers, ad-hoc
 # survey/ff/bootstrap watchers). These are dot-prefixed .sh under claude/;

@@ -1,16 +1,6 @@
 ---
-description: Drain the pending issue-proposal queue with the user — present each draft, discuss, then file (+ usually spawn) or discard per the user's verdict. Filing and spawning are per-item user-gated; this command never acts on its own recommendations.
-allowed-tools:
-  - Read
-  - Write
-  - Edit
-  - Bash(gh issue *)
-  - Bash(gh api *)
-  - Bash(git worktree list*)
-  - Bash(ls *)
-  - Bash(mv *)
-  - Bash(cp *)
-  - Bash(../../external/agents/bin/spawn-issue-worktree.sh *)
+name: issues
+description: "(Fleet sessions only.) Drain the pending issue-proposal queue with the user — present each draft, discuss, then file (+ usually spawn) or discard per the user's verdict. Filing and spawning are per-item user-gated; this command never acts on its own recommendations."
 ---
 
 # Present, discuss, and disposition proposed issues

@@ -1,12 +1,7 @@
----
-description: Run heads/haskell/bin/sync-haskell.sh — Phase 1 only (DSL → JSON + Haskell kernel + stack test). The lexicon is no longer regenerated as part of sync; use /lexicon to refresh it.
-allowed-tools:
-  - Bash(heads/haskell/bin/sync-haskell.sh*)
-  - Read
-  - Bash(git status*)
----
+# sync: haskell
 
-# Phase 1 Haskell sync
+Run heads/haskell/bin/sync-haskell.sh — Phase 1 only (DSL → JSON + Haskell kernel + stack test). The lexicon is no longer regenerated as part of sync; use the `lexicon` skill to refresh it.
+
 
 ## When to run
 
@@ -36,4 +31,4 @@ demand when needed.
 
 Investigate the failing step, fix, then re-run from there forward.
 Don't re-run steps that succeeded. See `docs/troubleshooting.md` and
-`claude/pitfalls.md` for the common failures.
+[pitfalls](pitfalls.md) for the common failures.

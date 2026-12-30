@@ -1,12 +1,6 @@
 ---
-description: Run the full maintenance pass — stale-file detection, design-violation checks, dist consistency, digest hygiene. Follow the procedure in docs/recipes/maintenance.md verbatim. Apply fixes autonomously; stage them for review before committing.
-allowed-tools:
-  - Read
-  - Edit
-  - Write
-  - Bash(*)
-  - Grep
-  - Glob
+name: maintenance
+description: "Run the full maintenance pass — stale-file detection, design-violation checks, dist consistency, digest hygiene. Follow the procedure in docs/recipes/maintenance.md verbatim. Apply fixes autonomously; stage them for review before committing."
 ---
 
 # Full maintenance pass
@@ -21,7 +15,7 @@ User-invoked. Typical triggers:
 
 ## Procedure
 
-Follow [docs/recipes/maintenance.md](../../docs/recipes/maintenance.md)
+Follow [docs/recipes/maintenance.md](../../../docs/recipes/maintenance.md)
 verbatim, specifically the **Full maintenance pass** section. The
 recipe is authoritative; this command is a stable entry point.
 
@@ -41,7 +35,7 @@ High-level scope (the recipe expands each):
 
 - **Apply fixes autonomously where the right action is clear** —
   delete confirmed-orphan files, fix definition ordering, refresh
-  out-of-date digests, etc. The point of `/maintenance` is to make
+  out-of-date digests, etc. The point of `maintenance` is to make
   these mechanical fixes, not just report them.
 - **Pause and ask** when the fix isn't obvious or carries non-trivial
   risk (e.g. a deletion that could affect downstream consumers, a
@@ -52,4 +46,4 @@ High-level scope (the recipe expands each):
   judgment.
 - **Do not rerun sync automatically.** After applying fixes that
   affect generated content, surface them; the user decides whether
-  to follow up with `/sync`.
+  to follow up with `sync`.

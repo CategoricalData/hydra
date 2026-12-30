@@ -1,12 +1,7 @@
----
-description: Run bin/sync-python.sh — Python-host Python sync. Does NOT run target tests — use /test python for that.
-allowed-tools:
-  - Bash(bin/sync-python.sh*)
-  - Read
-  - Bash(git status*)
----
+# sync: python
 
-# Python-host Python sync
+Run bin/sync-python.sh — Python-host Python sync. Does NOT run target tests — use the `test` skill with `python` for that.
+
 
 ## Procedure
 
