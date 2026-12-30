@@ -75,6 +75,7 @@ module_ = Module {
       Phantoms.toDefinition quotationGroup,
       Phantoms.toDefinition sourcePositionGroup,
       Phantoms.toDefinition sourceSpanGroup,
+      Phantoms.toDefinition spacedHeadGroup,
       Phantoms.toDefinition syntaxRevisionGroup,
       Phantoms.toDefinition termDocCommentGroup,
       Phantoms.toDefinition typeAndErrorCornersGroup,
@@ -96,7 +97,7 @@ allTests = define "allTests" $
                  nominalSugarGroup,
                  operatorPrintGroup, operatorSugarGroup, optionalFieldOmissionGroup, parameterAnnotationGroup, parseModulesGroup,
                  precedenceGroup, primitiveProvisionGroup, primitiveSignatureSyntaxGroup, quotationGroup, sourceSpanGroup, sourcePositionGroup,
-                 syntaxRevisionGroup, termDocCommentGroup, typeAndErrorCornersGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
+                 spacedHeadGroup, syntaxRevisionGroup, termDocCommentGroup, typeAndErrorCornersGroup, typeSourceSpanGroup, unqualifiedNamesGroup]
 
 -- | Print a term signature, then parse the printed text back, and show the round-tripped
 -- signature. Compares against the original signature's own printed form, so the test both
@@ -3249,6 +3250,100 @@ omissionAppModule = Packaging.module_
   (Phantoms.list [Packaging.moduleDependency (Packaging.moduleName2 $ Phantoms.string "demo.pets") nothing])
   (Phantoms.list [
     Packaging.definitionTerm (Packaging.termDefinition (nm "demo.app.rex") nothing nothing omissionPetFull)])
+
+-- | The kind of the body's top-level node (looking through one lambda), for the spaced-head tests (#948).
+spacedHeadDescribe :: TypedTerm Term -> TypedTerm String
+spacedHeadDescribe b0 = Phantoms.match _Term b0 (Just $ leaf b0) [
+    _Term_lambda>>: "l" ~> leaf (Core.lambdaBody $ Phantoms.var "l")]
+  where
+    leaf b = Phantoms.match _Term b (Just $ Phantoms.string "other") [
+      _Term_record>>: "r" ~> Strings.concat (Phantoms.list [Phantoms.string "record ",
+        Core.unName (Core.recordTypeName $ Phantoms.var "r"), Phantoms.string " ",
+        Strings.join (Phantoms.string ",") (Lists.map ("f" ~> Core.unName (Core.fieldName $ Phantoms.var "f")) (Core.recordFields $ Phantoms.var "r"))]),
+      _Term_inject>>: "i" ~> Strings.concat (Phantoms.list [Phantoms.string "inject ",
+        Core.unName (Core.injectionTypeName $ Phantoms.var "i"), Phantoms.string " ",
+        Core.unName (Core.fieldName (Core.injectionField $ Phantoms.var "i"))]),
+      _Term_application>>: constant $ Phantoms.string "application",
+      _Term_annotated>>: constant $ Phantoms.string "annotated"]
+
+-- | The kind of the body of a module's last term definition (#948).
+spacedHeadLastTerm :: TypedTerm Module -> TypedTerm String
+spacedHeadLastTerm m = Optionals.match
+  (Lists.last (Optionals.givens (Lists.map
+    ("d" ~> Phantoms.match _Definition (Phantoms.var "d") (Just Phantoms.nothing) [
+      _Definition_term>>: "td" ~> Phantoms.just (Packaging.termDefinitionBody (Phantoms.var "td"))])
+    (Packaging.moduleDefinitions m))))
+  (Phantoms.string "no-term-definitions")
+  ("body" ~> spacedHeadDescribe (Phantoms.var "body"))
+
+spacedHeadGroup :: TypedTermDefinition TestGroup
+spacedHeadGroup = define "spacedHeadGroup" $
+  doc "Spaced record/injection heads 'N {f = e, ...}' read like 'N{...}' when the schema is in hand (#948)" $
+  Testing.testGroup (string "spaced record heads") nothing (list ([] :: [TypedTerm TestGroup])) (list [
+    universalCase "a spaced head over a record type is a record, fields in the type's order"
+      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "m" $ spacedHeadLastTerm (Phantoms.var "m"))
+        (ParsePackaging.parseModuleWithTypes @@ (Maps.empty :: TypedTerm (M.Map ModuleName (S.Set Name))) @@ (Maps.empty :: TypedTerm (M.Map Name Type)) @@ Phantoms.string (L.intercalate "\n" [
+          "module demo.pets",
+          "",
+          "type Pet = record{name: string, age: int32}",
+          "",
+          "type Color = union{red: unit, green: unit}",
+          "",
+          "term t = Pet {age = 3:int32, name = \"Rex\"}"])))
+      (Phantoms.string "record demo.pets.Pet name,age"),
+    universalCase "a spaced head over a union type is an injection"
+      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "m" $ spacedHeadLastTerm (Phantoms.var "m"))
+        (ParsePackaging.parseModuleWithTypes @@ (Maps.empty :: TypedTerm (M.Map ModuleName (S.Set Name))) @@ (Maps.empty :: TypedTerm (M.Map Name Type)) @@ Phantoms.string (L.intercalate "\n" [
+          "module demo.pets",
+          "",
+          "type Pet = record{name: string, age: int32}",
+          "",
+          "type Color = union{red: unit, green: unit}",
+          "",
+          "term t = Color {red = unit}"])))
+      (Phantoms.string "inject demo.pets.Color red"),
+    universalCase "a spaced head whose name is locally bound stays an application"
+      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "m" $ spacedHeadLastTerm (Phantoms.var "m"))
+        (ParsePackaging.parseModuleWithTypes @@ (Maps.empty :: TypedTerm (M.Map ModuleName (S.Set Name))) @@ (Maps.empty :: TypedTerm (M.Map Name Type)) @@ Phantoms.string (L.intercalate "\n" [
+          "module demo.pets",
+          "",
+          "type Pet = record{name: string, age: int32}",
+          "",
+          "type Color = union{red: unit, green: unit}",
+          "",
+          "term t = λPet, age. Pet {age = age}"])))
+      (Phantoms.string "application"),
+    universalCase "a spaced head over a term name stays an application"
+      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "m" $ spacedHeadLastTerm (Phantoms.var "m"))
+        (ParsePackaging.parseModuleWithTypes @@ (Maps.empty :: TypedTerm (M.Map ModuleName (S.Set Name))) @@ (Maps.empty :: TypedTerm (M.Map Name Type)) @@ Phantoms.string (L.intercalate "\n" [
+          "module demo.pets",
+          "",
+          "type Pet = record{name: string, age: int32}",
+          "",
+          "type Color = union{red: unit, green: unit}",
+          "",
+          "term age = 3:int32",
+          "",
+          "term foo = λx. x",
+          "",
+          "term t = foo {age = age}"])))
+      (Phantoms.string "application"),
+    universalCase "a spaced brace that is not field-shaped stays an application"
+      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "m" $ spacedHeadLastTerm (Phantoms.var "m"))
+        (ParsePackaging.parseModuleWithTypes @@ (Maps.empty :: TypedTerm (M.Map ModuleName (S.Set Name))) @@ (Maps.empty :: TypedTerm (M.Map Name Type)) @@ Phantoms.string (L.intercalate "\n" [
+          "module demo.pets",
+          "",
+          "type Pet = record{name: string, age: int32}",
+          "",
+          "type Color = union{red: unit, green: unit}",
+          "",
+          "term t = Pet {1:int32, 2:int32}"])))
+      (Phantoms.string "application"),
+    universalCase "without a schema the spaced head stays an application"
+      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "t" $ spacedHeadDescribe (Phantoms.var "t"))
+        (ParseCore.parseTerm @@ Phantoms.string "Pet {name = \"Ann\"}"))
+      (Phantoms.string "application")])
+
 
 optionalFieldOmissionGroup :: TypedTermDefinition TestGroup
 optionalFieldOmissionGroup = define "optionalFieldOmissionGroup" $

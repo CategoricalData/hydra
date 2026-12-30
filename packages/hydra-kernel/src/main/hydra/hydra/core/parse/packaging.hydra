@@ -165,10 +165,11 @@ term correctInjectionsInTerm = λenv, t0.
   in rewriteTerm rewrite t0
 
 ## Apply the record->wrap correction to a definition's term bodies (#887)
-term correctWrapperTermsInDefinition = λresolve, wrapperNames, def.
+term correctWrapperTermsInDefinition = λresolve, wrapperNames, typeEnv, def.
   let correct := correctWrapperTermsInTerm
       resolve
       wrapperNames
+      typeEnv
   in case Definition def {
     type _ = def,
     term td = Definition{
@@ -189,9 +190,58 @@ term correctWrapperTermsInDefinition = λresolve, wrapperNames, def.
             (PrimitiveDefinition/defaultImplementation
               pd)}}}
 
-## Rewrite a one-field record over a wrapper type into a wrap term, before name resolution (#887)
-term correctWrapperTermsInTerm = λresolve, wrapperNames, t0.
+## Rewrite a one-field record over a wrapper type into a wrap term, and a spaced head 'N {f = e, ...}' over a record or union type into a marked record or injection, before name resolution (#887, #948)
+term correctWrapperTermsInTerm = λresolve, wrapperNames, typeEnv, t0.
   let rewrite := λrecurse, `term`. case Term `term` {
+        application a = case Term (deannotateTerm (Application/function a)) {
+          variable n = optionals.match
+            (maps.lookup (resolve n) typeEnv)
+            (recurse `term`)
+            (λty. case Term (deannotateTerm (Application/argument a)) {
+                map m = let entries := lists.map
+                      (λp. case Term (deannotateTerm (first p)) {
+                        variable k = given (k, second p),
+                        _ = none})
+                      (maps.toList m) in
+                  let pairs := optionals.givens entries in
+                  let mark := λt. Term{
+                        annotated = AnnotatedTerm{
+                          body = t,
+                          annotation = wrapAnnotationMap
+                            (maps.fromList [(Name{"hydra.parse.spaced"}, Term{variable = n})])}} in
+                  ifElse
+                    (or
+                      (lists.isEmpty pairs)
+                      (not (equal (lists.length pairs) (lists.length entries))))
+                    (recurse `term`)
+                    (case Type (deannotateType (deannotateTypeParameters ty)) {
+                      record rt = let typeFieldNames := sets.fromList (lists.map (λft. FieldType/name ft) rt) in
+                        let known := lists.filter (λp. sets.member (first p) typeFieldNames) pairs in
+                        let extra := lists.filter (λp. not (sets.member (first p) typeFieldNames)) pairs in
+                        let ordered := lists.concat2
+                            (optionals.givens
+                              (lists.map
+                                (λft. optionals.map
+                                    (λp. Field{name = first p, term = second p})
+                                    (lists.find (λp. equal (first p) (FieldType/name ft)) known))
+                                rt))
+                            (lists.map (λp. Field{name = first p, term = second p}) extra)
+                        in recurse (mark Term{record = Record{typeName = resolve n, fields = ordered}}),
+                      union _ = optionals.match
+                          (lists.head pairs)
+                          (recurse `term`)
+                          (λp. ifElse
+                              (equal (lists.length pairs) 1:int32)
+                              (recurse
+                                (mark
+                                  Term{
+                                    inject = Injection{
+                                      typeName = resolve n,
+                                      field = Field{name = first p, term = second p}}}))
+                              (recurse `term`)),
+                      _ = recurse `term`}),
+                _ = recurse `term`}),
+          _ = recurse `term`},
         record r = let tname := Record/typeName r in
           let flds := Record/fields r in
           ifElse
@@ -1216,10 +1266,10 @@ term parseModule = λinput. case ParseResult (parsers.runParser (parsers.bind wh
         (ParseError/message e))}
 
 ## Parse a complete module from a string, resolving bare name references and cross-module union injections against the universe (#5/#711/#837)
-term parseModuleWith = λuniverse, unionTypeNames, input. parseModuleWithNames universe unionTypeNames sets.empty input
+term parseModuleWith = λuniverse, unionTypeNames, input. parseModuleWithNames universe unionTypeNames sets.empty maps.empty input
 
-## Parse a module, correcting wrapper terms before resolving names and union injections after (#887)
-term parseModuleWithNames = λuniverse, unionTypeNames, wrapperNames, input. eithers.bind
+## Parse a module, correcting wrapper terms and spaced record heads before resolving names and union injections after (#887, #948)
+term parseModuleWithNames = λuniverse, unionTypeNames, wrapperNames, typeEnv, input. eithers.bind
     (parseModule input)
     (λparsed.
       let modName := Module/name parsed in
@@ -1266,7 +1316,10 @@ term parseModuleWithNames = λuniverse, unionTypeNames, wrapperNames, input. eit
       let pdefs := lists.map
           (correctWrapperTermsInDefinition
             resolveType
-            allWrapperNames)
+            allWrapperNames
+            (maps.union
+              (typeEnvFromDefinitions (Module/definitions parsed))
+              typeEnv))
           (Module/definitions parsed) in
       eithers.bind
         (eithers.mapList
@@ -1301,7 +1354,7 @@ term parseModuleWithTypes = λuniverse, typeEnv, input.
           (λp. isWrapperType (second p))
           (maps.toList typeEnv))) in
   eithers.bind
-    (parseModuleWithNames universe unionNames wrapperNames input)
+    (parseModuleWithNames universe unionNames wrapperNames typeEnv input)
     (λm0.
       let env := maps.union
           (typeEnvFromDefinitions (Module/definitions m0))
@@ -1956,19 +2009,47 @@ term resolveNameRefsInTermWith = λmodName, ownNames, universe, bound, `term`.
       let forAnn := λp. eithers.map
             (λv. (first p, v))
             (recurse bound (second p)) in
-      eithers.bind
-        (case Term ann {
-          map m = eithers.map
-              (λrpairs. Term{
-                  map = maps.fromList rpairs})
-              (eithers.mapList forAnn (maps.toList m)),
-          _ = right ann})
-        (λrann. eithers.map
-            (λb. Term{
-                annotated = AnnotatedTerm{
-                  body = b,
-                  annotation = rann}})
-            (recurse bound (AnnotatedTerm/body at))),
+      let spacedHead := case Term ann {
+            map m = maps.lookup Term{variable = Name{"hydra.parse.spaced"}} m,
+            _ = none} in
+      optionals.match
+        spacedHead
+        (eithers.bind
+          (case Term ann {
+            map m = eithers.map
+                (λrpairs. Term{
+                    map = maps.fromList rpairs})
+                (eithers.mapList forAnn (maps.toList m)),
+            _ = right ann})
+          (λrann. eithers.map
+              (λb. Term{
+                  annotated = AnnotatedTerm{
+                    body = b,
+                    annotation = rann}})
+              (recurse bound (AnnotatedTerm/body at))))
+        (λhead. let body := AnnotatedTerm/body at in
+          let spacedFields := case Term body {
+                record r = given (Record/fields r),
+                inject i = given [Injection/field i],
+                _ = none} in
+          case Term head {
+            variable n0 = ifElse
+              (sets.member (Name/ n0) bound)
+              (optionals.match
+                spacedFields
+                (recurse bound body)
+                (λflds. recurse
+                    bound
+                    Term{
+                      application = Application{
+                        function = Term{variable = n0},
+                        argument = Term{
+                          map = maps.fromList
+                            (lists.map
+                              (λf. (Term{variable = Field/name f}, Field/term f))
+                              flds)}}}))
+              (recurse bound body),
+            _ = recurse bound body}),
     application a = eithers.bind
         (recurse bound (Application/function a))
         (λf. eithers.map

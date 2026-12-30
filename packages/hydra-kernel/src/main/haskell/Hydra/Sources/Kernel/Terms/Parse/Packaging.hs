@@ -1039,14 +1039,36 @@ resolveNameRefsInTermWith = define "resolveNameRefsInTermWith" $
       "ann" <~ Core.annotatedTermAnnotation (var "at") $
       "forAnn" <~ ("p" ~> Eithers.map ("v" ~> pair (Pairs.first $ var "p") (var "v"))
         (var "recurse" @@ var "bound" @@ (Pairs.second $ var "p"))) $
-      "rann" <<~ match _Term (var "ann")
-        (Just $ right $ var "ann") [
-        _Term_map>>: "m" ~> Eithers.map
-          ("rpairs" ~> Core.termMap (Maps.fromList $ var "rpairs"))
-          (Eithers.mapList (var "forAnn") (Maps.toList (var "m" :: TypedTerm (M.Map Term Term))))] $
-      Eithers.map
-        ("b" ~> Core.termAnnotated $ Core.annotatedTerm (var "b") (var "rann"))
-        (var "recurse" @@ var "bound" @@ (Core.annotatedTermBody $ var "at")),
+      "spacedHead" <~ match _Term (var "ann")
+        (Just nothing) [
+        _Term_map>>: "m" ~> Maps.lookup (Core.termVariable $ Core.name $ string "hydra.parse.spaced") (var "m" :: TypedTerm (M.Map Term Term))] $
+      Optionals.match (var "spacedHead")
+        ("rann" <<~ match _Term (var "ann")
+          (Just $ right $ var "ann") [
+          _Term_map>>: "m" ~> Eithers.map
+            ("rpairs" ~> Core.termMap (Maps.fromList $ var "rpairs"))
+            (Eithers.mapList (var "forAnn") (Maps.toList (var "m" :: TypedTerm (M.Map Term Term))))] $
+        Eithers.map
+          ("b" ~> Core.termAnnotated $ Core.annotatedTerm (var "b") (var "rann"))
+          (var "recurse" @@ var "bound" @@ (Core.annotatedTermBody $ var "at")))
+        ("head" ~>
+          "body" <~ Core.annotatedTermBody (var "at") $
+          "spacedFields" <~ match _Term (var "body")
+            (Just nothing) [
+            _Term_record>>: "r" ~> just $ Core.recordFields $ var "r",
+            _Term_inject>>: "i" ~> just $ list [Core.injectionField $ var "i"]] $
+          match _Term (var "head")
+            (Just $ var "recurse" @@ var "bound" @@ var "body") [
+            _Term_variable>>: "n0" ~>
+              Logic.ifElse (Sets.member (Core.unName $ var "n0") (var "bound"))
+                (Optionals.match (var "spacedFields")
+                  (var "recurse" @@ var "bound" @@ var "body")
+                  ("flds" ~> var "recurse" @@ var "bound" @@ (Core.termApplication $ Core.application
+                    (Core.termVariable $ var "n0")
+                    (Core.termMap $ Maps.fromList $ Lists.map
+                      ("f" ~> pair (Core.termVariable $ Core.fieldName $ var "f") (Core.fieldTerm $ var "f"))
+                      (var "flds")))))
+                (var "recurse" @@ var "bound" @@ var "body")]),
     _Term_application>>: "a" ~> Eithers.bind (var "recurse" @@ var "bound" @@ (Core.applicationFunction $ var "a"))
       ("f" ~> Eithers.map ("x" ~> Core.termApplication $ Core.application (var "f") (var "x")) (var "recurse" @@ var "bound" @@ (Core.applicationArgument $ var "a"))),
     _Term_cases>>: "cs" ~>
@@ -1285,16 +1307,16 @@ parseModuleWith :: TypedTermDefinition (M.Map ModuleName (S.Set Name) -> S.Set N
 parseModuleWith = define "parseModuleWith" $
   doc "Parse a complete module from a string, resolving bare name references and cross-module union injections against the universe (#5/#711/#837)" $
   "universe" ~> "unionTypeNames" ~> "input" ~>
-  parseModuleWithNames @@ var "universe" @@ var "unionTypeNames" @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ var "input"
+  parseModuleWithNames @@ var "universe" @@ var "unionTypeNames" @@ (Sets.empty :: TypedTerm (S.Set Name)) @@ (Maps.empty :: TypedTerm (M.Map Name Type)) @@ var "input"
 
 -- | 'parseModuleWith', also given the set of fully-qualified WRAPPER type names (#887). Before name resolution, a
 -- one-field bare-unit record over a wrapper type ('T{x}') becomes 'wrap(T){x}', so the wrapped variable goes through
 -- the same resolution (bound variables, own definitions, imports and aliases) as any other bare name. The type name is
 -- resolved with the module's own scope to test membership; the module's own wrapper types count as well.
-parseModuleWithNames :: TypedTermDefinition (M.Map ModuleName (S.Set Name) -> S.Set Name -> S.Set Name -> String -> Either String Module)
+parseModuleWithNames :: TypedTermDefinition (M.Map ModuleName (S.Set Name) -> S.Set Name -> S.Set Name -> M.Map Name Type -> String -> Either String Module)
 parseModuleWithNames = define "parseModuleWithNames" $
   doc "Parse a module, correcting wrapper terms before resolving names and union injections after (#887)" $
-  "universe" ~> "unionTypeNames" ~> "wrapperNames" ~> "input" ~>
+  "universe" ~> "unionTypeNames" ~> "wrapperNames" ~> "typeEnv" ~> "input" ~>
   "parsed" <<~ parseModule @@ var "input" $
   "modName" <~ Packaging.moduleName (var "parsed") $
   "ownNames" <~ Sets.fromList (Lists.map
@@ -1319,7 +1341,8 @@ parseModuleWithNames = define "parseModuleWithNames" $
         nothing])
     (Packaging.moduleDefinitions $ var "parsed"))) $
   "allWrapperNames" <~ Sets.union (var "wrapperNames" :: TypedTerm (S.Set Name)) (var "ownWrapperNames" :: TypedTerm (S.Set Name)) $
-  "pdefs" <~ Lists.map (correctWrapperTermsInDefinition @@ var "resolveType" @@ var "allWrapperNames") (Packaging.moduleDefinitions $ var "parsed") $
+  "pdefs" <~ Lists.map (correctWrapperTermsInDefinition @@ var "resolveType" @@ var "allWrapperNames"
+    @@ Maps.union (typeEnvFromDefinitions @@ (Packaging.moduleDefinitions $ var "parsed")) (var "typeEnv" :: TypedTerm (M.Map Name Type))) (Packaging.moduleDefinitions $ var "parsed") $
   "rdefs" <<~ Eithers.mapList (resolveNameRefsInDefinitionWith @@ var "modName" @@ var "ownNames" @@ (var "scopedUniverse" :: TypedTerm (M.Map ModuleName (S.Set Name)))) (var "pdefs") $
   "cdefs" <~ Lists.map (correctCrossModuleInjectionsInDefinition @@ (var "unionTypeNames" :: TypedTerm (S.Set Name))) (var "rdefs") $
   right (Packaging.module_ (var "modName") (Packaging.moduleMetadata $ var "parsed") (Packaging.moduleDependencies $ var "parsed") (var "cdefs"))
@@ -1346,7 +1369,7 @@ parseModuleWithTypes = define "parseModuleWithTypes" $
     (Lists.filter ("p" ~> isUnionType @@ Pairs.second (var "p")) (Maps.toList (var "typeEnv" :: TypedTerm (M.Map Name Type))))) $
   "wrapperNames" <~ Sets.fromList (Lists.map ("p" ~> Pairs.first (var "p"))
     (Lists.filter ("p" ~> isWrapperType @@ Pairs.second (var "p")) (Maps.toList (var "typeEnv" :: TypedTerm (M.Map Name Type))))) $
-  "m0" <<~ parseModuleWithNames @@ var "universe" @@ var "unionNames" @@ var "wrapperNames" @@ var "input" $
+  "m0" <<~ parseModuleWithNames @@ var "universe" @@ var "unionNames" @@ var "wrapperNames" @@ var "typeEnv" @@ var "input" $
   "env" <~ Maps.union (typeEnvFromDefinitions @@ (Packaging.moduleDefinitions $ var "m0")) (var "typeEnv" :: TypedTerm (M.Map Name Type)) $
   "m" <<~ desugarProjectionChainsInModule @@ var "env" @@ var "m0" $
   fillOptionalFieldsInModule @@ var "env" @@ var "m"
@@ -1581,13 +1604,56 @@ correctInjectionsInDefinition = define "correctInjectionsInDefinition" $
 -- sugar 'T{x}' with a lone name parses as the one-field record 'x = unit'; over a wrapper type that can only mean
 -- the wrapped variable 'x', so it becomes 'wrap(T){x}'. A one-field record over a wrapper with a non-unit field term
 -- ('T{f = e}') is left for the type checker. Wrapper-over-non-name forms ('T{100}') are already wraps at parse time.
-correctWrapperTermsInTerm :: TypedTermDefinition ((Name -> Name) -> S.Set Name -> Term -> Term)
+correctWrapperTermsInTerm :: TypedTermDefinition ((Name -> Name) -> S.Set Name -> M.Map Name Type -> Term -> Term)
 correctWrapperTermsInTerm = define "correctWrapperTermsInTerm" $
-  doc "Rewrite a one-field record over a wrapper type into a wrap term, before name resolution (#887)" $
-  "resolve" ~> "wrapperNames" ~> "t0" ~>
+  doc "Rewrite a one-field record over a wrapper type into a wrap term, and a spaced head 'N {f = e, ...}' over a record or union type into a marked record or injection, before name resolution (#887, #948)" $
+  "resolve" ~> "wrapperNames" ~> "typeEnv" ~> "t0" ~>
   "rewrite" <~ ("recurse" ~> "term" ~>
     match _Term (var "term")
       (Just $ var "recurse" @@ var "term") [
+      _Term_application>>: "a" ~>
+        match _Term (Strip.deannotateTerm @@ (Core.applicationFunction $ var "a"))
+          (Just $ var "recurse" @@ var "term") [
+          _Term_variable>>: "n" ~>
+            Optionals.match (Maps.lookup (var "resolve" @@ var "n") (var "typeEnv" :: TypedTerm (M.Map Name Type)))
+              (var "recurse" @@ var "term")
+              ("ty" ~>
+                match _Term (Strip.deannotateTerm @@ (Core.applicationArgument $ var "a"))
+                  (Just $ var "recurse" @@ var "term") [
+                  _Term_map>>: "m" ~>
+                    "entries" <~ Lists.map
+                      ("p" ~> match _Term (Strip.deannotateTerm @@ (Pairs.first $ var "p"))
+                        (Just nothing) [
+                        _Term_variable>>: "k" ~> just $ pair (var "k") (Pairs.second $ var "p")])
+                      (Maps.toList (var "m" :: TypedTerm (M.Map Term Term))) $
+                    "pairs" <~ Optionals.givens (var "entries") $
+                    "mark" <~ ("t" ~> Core.termAnnotated $ Core.annotatedTerm (var "t")
+                      (KernelAnnotations.wrapAnnotationMap @@ Maps.fromList (list [pair (Core.name $ string "hydra.parse.spaced") (Core.termVariable $ var "n")]))) $
+                    Logic.ifElse
+                      (Logic.or (Lists.isEmpty $ var "pairs")
+                        (Logic.not (Equality.equal (Lists.length $ var "pairs") (Lists.length $ var "entries"))))
+                      (var "recurse" @@ var "term")
+                      (match _Type (Strip.deannotateType @@ (Strip.deannotateTypeParameters @@ var "ty"))
+                        (Just $ var "recurse" @@ var "term") [
+                        _Type_record>>: "rt" ~>
+                          "typeFieldNames" <~ Sets.fromList (Lists.map ("ft" ~> Core.fieldTypeName $ var "ft") (var "rt")) $
+                          "known" <~ Lists.filter ("p" ~> Sets.member (Pairs.first $ var "p") (var "typeFieldNames" :: TypedTerm (S.Set Name))) (var "pairs") $
+                          "extra" <~ Lists.filter ("p" ~> Logic.not (Sets.member (Pairs.first $ var "p") (var "typeFieldNames" :: TypedTerm (S.Set Name)))) (var "pairs") $
+                          "ordered" <~ Lists.concat2
+                            (Optionals.givens (Lists.map
+                              ("ft" ~> Optionals.map
+                                ("p" ~> Core.field (Pairs.first $ var "p") (Pairs.second $ var "p"))
+                                (Lists.find ("p" ~> Equality.equal (Pairs.first $ var "p") (Core.fieldTypeName $ var "ft")) (var "known")))
+                              (var "rt")))
+                            (Lists.map ("p" ~> Core.field (Pairs.first $ var "p") (Pairs.second $ var "p")) (var "extra")) $
+                          var "recurse" @@ (var "mark" @@ (Core.termRecord $ Core.record (var "resolve" @@ var "n") (var "ordered"))),
+                        _Type_union>>: constant $
+                          Optionals.match (Lists.head $ var "pairs")
+                            (var "recurse" @@ var "term")
+                            ("p" ~> Logic.ifElse (Equality.equal (Lists.length $ var "pairs") (int32 1))
+                              (var "recurse" @@ (var "mark" @@ (Core.termInject $ Core.injection (var "resolve" @@ var "n")
+                                (Core.field (Pairs.first $ var "p") (Pairs.second $ var "p")))))
+                              (var "recurse" @@ var "term"))])])],
       _Term_record>>: "r" ~>
         "tname" <~ Core.recordTypeName (var "r") $
         "flds" <~ Core.recordFields (var "r") $
@@ -1605,11 +1671,11 @@ correctWrapperTermsInTerm = define "correctWrapperTermsInTerm" $
 
 -- | Apply 'correctWrapperTermsInTerm' to a definition's term-bearing bodies, mirroring
 -- 'correctInjectionsInDefinition' (#887).
-correctWrapperTermsInDefinition :: TypedTermDefinition ((Name -> Name) -> S.Set Name -> Definition -> Definition)
+correctWrapperTermsInDefinition :: TypedTermDefinition ((Name -> Name) -> S.Set Name -> M.Map Name Type -> Definition -> Definition)
 correctWrapperTermsInDefinition = define "correctWrapperTermsInDefinition" $
   doc "Apply the record->wrap correction to a definition's term bodies (#887)" $
-  "resolve" ~> "wrapperNames" ~> "def" ~>
-  "correct" <~ (correctWrapperTermsInTerm @@ var "resolve" @@ (var "wrapperNames" :: TypedTerm (S.Set Name))) $
+  "resolve" ~> "wrapperNames" ~> "typeEnv" ~> "def" ~>
+  "correct" <~ (correctWrapperTermsInTerm @@ var "resolve" @@ (var "wrapperNames" :: TypedTerm (S.Set Name)) @@ (var "typeEnv" :: TypedTerm (M.Map Name Type))) $
   match _Definition (var "def") Nothing [
     _Definition_type>>: constant $ var "def",
     _Definition_term>>: "td" ~> Packaging.definitionTerm (Packaging.termDefinition

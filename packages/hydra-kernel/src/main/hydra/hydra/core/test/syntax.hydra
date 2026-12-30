@@ -54,6 +54,7 @@ term allTests =
       quotationGroup,
       sourceSpanGroup,
       sourcePositionGroup,
+      spacedHeadGroup,
       syntaxRevisionGroup,
       termDocCommentGroup,
       typeAndErrorCornersGroup,
@@ -8927,6 +8928,160 @@ term sourceSpanGroup =
                           ["[", printInt32 (SourceSpan/start sp), ",", printInt32 (SourceSpan/end sp), ")"]))
                   (parseTerm "f x"),
             expected = λ_. "none"}},
+        tags = [],
+        provisions = []}]}
+
+## Spaced record/injection heads 'N {f = e, ...}' read like 'N{...}' when the schema is in hand (#948)
+term spacedHeadGroup =
+  TestGroup{
+    name = "spaced record heads",
+    subgroups = [],
+    cases = [
+      TestCaseWithMetadata{
+        name = "a spaced head over a record type is a record, fields in the type's order",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. optionals.match
+                      (lists.last
+                        (optionals.givens
+                          (lists.map
+                            (λd. case Definition d {
+                                term td = given (TermDefinition/body td),
+                                _ = none})
+                            (Module/definitions m))))
+                      "no-term-definitions"
+                      (λb0. let leaf := λb. case Term b {
+                          record r = strings.concat ["record ", Name/ (Record/typeName r), " ", strings.join "," (lists.map (λf. Name/ (Field/name f)) (Record/fields r))],
+                          inject i = strings.concat ["inject ", Name/ (Injection/typeName i), " ", Name/ (Field/name (Injection/field i))],
+                          application _ = "application",
+                          annotated _ = "annotated",
+                          _ = "other"}
+                    in case Term b0 {lambda l = leaf (Lambda/body l), _ = leaf b0}))
+                  (parseModuleWithTypes maps.empty maps.empty "module demo.pets\n\ntype Pet = record{name: string, age: int32}\n\ntype Color = union{red: unit, green: unit}\n\nterm t = Pet {age = 3:int32, name = \"Rex\"}"),
+            expected = λ_. "record demo.pets.Pet name,age"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a spaced head over a union type is an injection",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. optionals.match
+                      (lists.last
+                        (optionals.givens
+                          (lists.map
+                            (λd. case Definition d {
+                                term td = given (TermDefinition/body td),
+                                _ = none})
+                            (Module/definitions m))))
+                      "no-term-definitions"
+                      (λb0. let leaf := λb. case Term b {
+                          record r = strings.concat ["record ", Name/ (Record/typeName r), " ", strings.join "," (lists.map (λf. Name/ (Field/name f)) (Record/fields r))],
+                          inject i = strings.concat ["inject ", Name/ (Injection/typeName i), " ", Name/ (Field/name (Injection/field i))],
+                          application _ = "application",
+                          annotated _ = "annotated",
+                          _ = "other"}
+                    in case Term b0 {lambda l = leaf (Lambda/body l), _ = leaf b0}))
+                  (parseModuleWithTypes maps.empty maps.empty "module demo.pets\n\ntype Pet = record{name: string, age: int32}\n\ntype Color = union{red: unit, green: unit}\n\nterm t = Color {red = unit}"),
+            expected = λ_. "inject demo.pets.Color red"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a spaced head whose name is locally bound stays an application",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. optionals.match
+                      (lists.last
+                        (optionals.givens
+                          (lists.map
+                            (λd. case Definition d {
+                                term td = given (TermDefinition/body td),
+                                _ = none})
+                            (Module/definitions m))))
+                      "no-term-definitions"
+                      (λb0. let leaf := λb. case Term b {
+                          record r = strings.concat ["record ", Name/ (Record/typeName r), " ", strings.join "," (lists.map (λf. Name/ (Field/name f)) (Record/fields r))],
+                          inject i = strings.concat ["inject ", Name/ (Injection/typeName i), " ", Name/ (Field/name (Injection/field i))],
+                          application _ = "application",
+                          annotated _ = "annotated",
+                          _ = "other"}
+                    in case Term b0 {lambda l = leaf (Lambda/body l), _ = leaf b0}))
+                  (parseModuleWithTypes maps.empty maps.empty "module demo.pets\n\ntype Pet = record{name: string, age: int32}\n\ntype Color = union{red: unit, green: unit}\n\nterm t = λPet, age. Pet {age = age}"),
+            expected = λ_. "application"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a spaced head over a term name stays an application",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. optionals.match
+                      (lists.last
+                        (optionals.givens
+                          (lists.map
+                            (λd. case Definition d {
+                                term td = given (TermDefinition/body td),
+                                _ = none})
+                            (Module/definitions m))))
+                      "no-term-definitions"
+                      (λb0. let leaf := λb. case Term b {
+                          record r = strings.concat ["record ", Name/ (Record/typeName r), " ", strings.join "," (lists.map (λf. Name/ (Field/name f)) (Record/fields r))],
+                          inject i = strings.concat ["inject ", Name/ (Injection/typeName i), " ", Name/ (Field/name (Injection/field i))],
+                          application _ = "application",
+                          annotated _ = "annotated",
+                          _ = "other"}
+                    in case Term b0 {lambda l = leaf (Lambda/body l), _ = leaf b0}))
+                  (parseModuleWithTypes maps.empty maps.empty "module demo.pets\n\ntype Pet = record{name: string, age: int32}\n\ntype Color = union{red: unit, green: unit}\n\nterm age = 3:int32\n\nterm foo = λx. x\n\nterm t = foo {age = age}"),
+            expected = λ_. "application"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "a spaced brace that is not field-shaped stays an application",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λm. optionals.match
+                      (lists.last
+                        (optionals.givens
+                          (lists.map
+                            (λd. case Definition d {
+                                term td = given (TermDefinition/body td),
+                                _ = none})
+                            (Module/definitions m))))
+                      "no-term-definitions"
+                      (λb0. let leaf := λb. case Term b {
+                          record r = strings.concat ["record ", Name/ (Record/typeName r), " ", strings.join "," (lists.map (λf. Name/ (Field/name f)) (Record/fields r))],
+                          inject i = strings.concat ["inject ", Name/ (Injection/typeName i), " ", Name/ (Field/name (Injection/field i))],
+                          application _ = "application",
+                          annotated _ = "annotated",
+                          _ = "other"}
+                    in case Term b0 {lambda l = leaf (Lambda/body l), _ = leaf b0}))
+                  (parseModuleWithTypes maps.empty maps.empty "module demo.pets\n\ntype Pet = record{name: string, age: int32}\n\ntype Color = union{red: unit, green: unit}\n\nterm t = Pet {1:int32, 2:int32}"),
+            expected = λ_. "application"}},
+        tags = [],
+        provisions = []},
+      TestCaseWithMetadata{
+        name = "without a schema the spaced head stays an application",
+        case = TestCase{
+          universal = UniversalTestCase{
+            actual = λ_. eithers.either
+                  (λe. e)
+                  (λb0. let leaf := λb. case Term b {
+                          record r = strings.concat ["record ", Name/ (Record/typeName r), " ", strings.join "," (lists.map (λf. Name/ (Field/name f)) (Record/fields r))],
+                          inject i = strings.concat ["inject ", Name/ (Injection/typeName i), " ", Name/ (Field/name (Injection/field i))],
+                          application _ = "application",
+                          annotated _ = "annotated",
+                          _ = "other"}
+                    in case Term b0 {lambda l = leaf (Lambda/body l), _ = leaf b0})
+                  (parseTerm "Pet {name = \"Ann\"}"),
+            expected = λ_. "application"}},
         tags = [],
         provisions = []}]}
 
