@@ -36,7 +36,7 @@ import Hydra.Sources.Ext (
   hydraRocqModules, hydraGoModules, hydraJvmModules, hydraJavaModules, hydraTypeScriptModules,
   hydraPythonModules, hydraScalaModules, hydraLispModules,
   hydraPgModules, hydraLspModules, hydraRdfModules, hydraRustModules, hydraWasmModules,
-  hydraBuildModules, hydraBuildTestModules, hydraPackageTestModules, hydraRdfTestModules,
+  hydraBuildModules, hydraBuildTestModules, hydraExtTestModules, hydraPackageTestModules, hydraRdfTestModules,
   hydraExtPackageModules,
   profiledPackages, extRoutingInput)
 
@@ -196,6 +196,7 @@ main = do
         , hydraBuildModules
         , hydraBuildTestModules
         , hydraRdfTestModules
+        , hydraExtTestModules
         , hydraExtPackageModules
         , [GenPGTransform.module_]
         ]
