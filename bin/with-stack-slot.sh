@@ -665,14 +665,17 @@ fi
 # room. On 2026-10-30 alpha froze (livelock, no OOM kill) when a slot was granted
 # with swap ~93% full: a haskell sync's ghc (2.7 GB) and then update-json-main
 # (3.5 GB and climbing) exhausted RAM + swap. 6144 MB covers one such sync's
-# peak with a margin. Waits up to 1 h, re-checking every minute.
+# peak with a margin. Waits up to 6 h (HYDRA_STACK_SLOT_HEADROOM_WAIT), re-checking every minute.
 # HA_MEM_CHECK_SKIP=1 bypasses it for a deliberate human override.
 MEM_CHECK_LIB="$(git rev-parse --show-toplevel 2>/dev/null)/../../external/agents/bin/lib-mem-check.sh"
 if [ -r "$MEM_CHECK_LIB" ]; then
   # shellcheck disable=SC1090
   . "$MEM_CHECK_LIB"
   case "$LANE" in B) mem_needed="${HYDRA_STACK_SLOT_MEM_B:-9216}" ;; C) mem_needed="${HYDRA_STACK_SLOT_MEM_C:-9216}" ;; *) mem_needed=6144 ;; esac
-  if ! ha_wait_mem_headroom "$mem_needed" 3600 60; then
+  # Wait up to HYDRA_STACK_SLOT_HEADROOM_WAIT seconds (default 6 h, was 1 h). Giving up only sends this build to the back of
+  # the queue, and the next waiter on this lane needs the same headroom, so a short limit just loses queue time (12-29/30:
+  # #326, #1071, #672-scala and secB each lost a day-long place this way).
+  if ! ha_wait_mem_headroom "$mem_needed" "${HYDRA_STACK_SLOT_HEADROOM_WAIT:-21600}" 60; then
     exit 1
   fi
 elif [ "$FLEET_LAYOUT" = true ]; then
