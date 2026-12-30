@@ -143,7 +143,7 @@ hand-written file silently overwrote the generated module, masking
 every kernel type export (`Term`, `Type`, `Literal`, …) at type-check
 time. Future hand-written runtime files should pick names that cannot
 collide with kernel-namespace modules. See
-`claude/pitfalls.md` ("Hand-written runtime files clobber generated
+`docs/agents/pitfalls-coders-and-hosts.md` ("Hand-written runtime files clobber generated
 kernel modules").
 
 ### Type representation

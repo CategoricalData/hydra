@@ -241,7 +241,7 @@ Both scripts:
    is gated by the `HYDRA_IN_SYNC` env var so that `bin/sync.sh` Phase 5
    invoking these wrappers doesn't recurse. Warm-cache sync is fast
    (~3 minutes for full, less for scoped); cold-cache is self-healing.
-   See [`claude/pitfalls.md`](../../claude/pitfalls.md) under "Wrapper
+   See [the sync skill's pitfalls](../../.agents/skills/sync/references/pitfalls.md) under "Wrapper
    scripts auto-sync; testers don't" for the full convention.
 2. Run the native DSL → JSON driver (`hydra.UpdateJavaJson` via
    `bin/update-java-json.sh` / `bin/update-python-json.py` / `hydra.UpdateScalaJson` via

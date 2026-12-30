@@ -76,14 +76,14 @@ If staging finds a problem, the maintainer reports it on your pull request.
 ## Working with an AI agent
 
 Hydra is set up for AI coding agents.
-[CLAUDE.md](CLAUDE.md) orients an agent to the codebase and links to the docs it needs.
+[AGENTS.md](AGENTS.md) orients an agent to the codebase and links to the docs it needs.
 Much of it also describes the maintainers' own agent fleet, which you do not have.
-CLAUDE.md tells the agent which parts to skip when it is working in an ordinary clone.
+AGENTS.md tells the agent which parts to skip when it is working in an ordinary clone.
 
 Point your agent at the issue and at this file.
 The standards above apply to agent-written changes exactly as to any other:
 the tests in [Building and testing your change](#building-and-testing-your-change) must pass,
 generated files under `dist/` are never edited by hand,
 and the pull request must say how the change was tested.
-Do not change agent configuration (`CLAUDE.md`, `.claude/`, `hydra-agents.json`) in a feature pull request;
+Do not change agent configuration (`AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/`, `hydra-agents.json`) in a feature pull request;
 propose such changes in an issue.

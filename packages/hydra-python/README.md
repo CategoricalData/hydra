@@ -189,7 +189,7 @@ and ~500 seconds under CPython, once `dist/` is current. See
 > **Note:** `bin/sync.sh` Phase 5 invokes `generate-hydra-python-from-python.sh`
 > automatically — the native Python DSL path is the sole source of truth (the
 > legacy Haskell DSL copies under `packages/hydra-python/src/main/haskell/` were
-> deleted in #346). See [`claude/pitfalls.md`](https://github.com/CategoricalData/hydra/blob/main/claude/pitfalls.md)
+> deleted in #346). See [the sync skill's pitfalls](https://github.com/CategoricalData/hydra/blob/main/.agents/skills/sync/references/pitfalls.md)
 > for the `HYDRA_IN_SYNC` convention around wrapper-script self-syncing.
 
 ### Phase 2: regenerate `dist/python/` from the JSON

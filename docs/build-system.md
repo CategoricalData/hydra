@@ -13,7 +13,7 @@ For step-by-step "how do I regenerate X" instructions, see
 [recipes/code-generation.md](recipes/code-generation.md).
 For the broader architectural context, see [implementation.md](implementation.md).
 For known gotchas, see [troubleshooting.md](troubleshooting.md)
-and [claude/pitfalls.md](../claude/pitfalls.md).
+and [docs/agents/pitfalls.md](agents/pitfalls.md).
 
 ## Design philosophy: translingual source packages → complete target distributions
 
@@ -338,7 +338,7 @@ for the full explanation. The table's "Strategy" column states which each host u
 The canonical edit point is the `overlay/<lang>/` tree (Haskell/Java/Python/TypeScript) or,
 for the not-yet-migrated heads, `heads/<lang>/src`. Editing the copy in `dist/` is wrong for
 the same reason editing any other `dist/` file is wrong: the next sync/assemble overwrites it.
-(See CLAUDE.md hard rule 3.) And per the invariants above, the head's own build/test must read
+(See AGENTS.md hard rule 3.) And per the invariants above, the head's own build/test must read
 the runtime from `dist/`, never from `overlay/` directly.
 
 These files **do not carry** the "automatically generated — do not edit" header
@@ -605,7 +605,7 @@ JSON-writing driver that runs per-package inference must satisfy the invariant �
 sync, `bin/sync-packages.sh hydra-pg/rdf/ext`) once skipped that load, so inferring `hydra-scala`
 — which references `hydra.java.serde.escapeJavaString` — failed with `no such binding`. That
 on-demand path is CI-exercised but a plain `bin/sync.sh` does not run it (see the local-vs-CI gap
-note in [claude/pitfalls.md](../claude/pitfalls.md)).
+note in [docs/agents/pitfalls.md](agents/pitfalls.md)).
 
 Phase 5 completed the migration for [#344](https://github.com/CategoricalData/hydra/issues/344):
 `hydra-java` and `hydra-python` are authored in their own host languages, and as of #346 those
@@ -1379,7 +1379,7 @@ For workflows, follow the recipes:
 For slash-command shortcuts: `/sync`, `/sync-default`, `/sync-haskell`, `/sync-java`,
 `/sync-python`, `/sync-scala`, `/sync-clojure`, `/sync-common-lisp`,
 `/sync-emacs-lisp`, `/sync-scheme`, `/sync-go`, `/sync-bench`. Each is a thin wrapper
-around the corresponding `bin/` script; see [CLAUDE.md §Shorthand commands](../CLAUDE.md#shorthand-commands).
+around the corresponding `bin/` script; see [AGENTS.md §Skills](../AGENTS.md#skills).
 
 ### Haskell is opt-in for ordinary local dev, not a default step
 
@@ -1400,7 +1400,7 @@ invocation, which every worktree pays independently. The goal is to stop the sha
 `~/.hydra-stack-slot.lock`-gated Haskell build from serializing the whole fleet on
 every ordinary iteration, not to relax CI.
 
-This narrows, rather than contradicts, [hard rule #2 in CLAUDE.md](../CLAUDE.md)
+This narrows, rather than contradicts, [hard rule #2 in AGENTS.md](../AGENTS.md)
 ("Haskell must pass first") — that rule still applies in full whenever a change
 actually touches Haskell source; it no longer means every sync/test/bootstrap
 invocation should include Haskell "just in case." See #773 (`bin/sync.sh`'s own

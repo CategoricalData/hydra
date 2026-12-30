@@ -20,7 +20,7 @@ set -euo pipefail
 #
 # To mark a page as converged (after manually verifying bin/regenerate-spec.sh's
 # output for it matches, and stripping its IOU header per
-# .claude/commands/regenerate-spec.md step 5): add its path, relative to
+# .agents/skills/regenerate-spec/SKILL.md step 5): add its path, relative to
 # docs/specification/, to docs/specification/CONVERGED-PAGES.txt.
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
@@ -38,7 +38,7 @@ fi
 # PAGE_MODULES' internal mapping -- just every *.md under the two dirs except
 # index.md (conventions doc, never generated) and the two structurally-excluded
 # type-class catalogs (equality.md/ordering.md -- see
-# .claude/commands/regenerate-spec.md step 4).
+# .agents/skills/regenerate-spec/SKILL.md step 4).
 ALL_PAGES=()
 while IFS= read -r -d '' f; do
     rel="${f#"$SPEC_DIR"/}"
@@ -67,7 +67,7 @@ is_converged() {
 
 # Back up every in-scope page so we can restore after the check -- this script
 # inspects freshness, it does not commit a regen (that is bin/regenerate-spec.sh's
-# job, run deliberately and reviewed per .claude/commands/regenerate-spec.md).
+# job, run deliberately and reviewed per .agents/skills/regenerate-spec/SKILL.md).
 BACKUP_DIR="$(mktemp -d)"
 trap 'rm -rf "$BACKUP_DIR"' EXIT
 for rel in "${ALL_PAGES[@]}"; do

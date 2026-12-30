@@ -4,7 +4,7 @@
 #
 # Refuses any push to refs/heads/main unless a passing /bootstrap artifact
 # exists whose validated TREE matches the tree of the commit being pushed.
-# This enforces the staging charter (claude/branch-flow.md §Cadence: "Push to
+# This enforces the staging charter (hydra-agents docs/branch-flow.md §Cadence: "Push to
 # origin/main once /sync, /test, and /bootstrap are all green") as a machine
 # check that cannot be rationalized past, rather than prose an agent must
 # remember to honor.

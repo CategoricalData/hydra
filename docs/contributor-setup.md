@@ -23,8 +23,8 @@ or GitHub authoring.
 | **Go bud** | Optional Go target | `/sync-go` |
 | **Authoring** | Optional ops tools | Issue/PR interaction, releases |
 
-`/sync` and the slash commands referenced above are documented in [.claude/commands/](../.claude/commands/)
-and behave the same as their `bin/` counterparts.
+The skills referenced above (`sync`, `test`, `bootstrap`; slash commands such as `/sync` in agents that offer them)
+are documented in [.agents/skills/](../.agents/skills/) and behave the same as their `bin/` counterparts.
 
 ### Linux prerequisites (Debian/Ubuntu)
 

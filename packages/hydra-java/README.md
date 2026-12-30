@@ -207,7 +207,7 @@ End-to-end is ~30 seconds once `dist/` is current.
 > **Note:** `bin/sync.sh` Phase 5 invokes `generate-hydra-java-from-java.sh`
 > automatically — the native Java DSL path is the sole source of truth (the
 > legacy Haskell DSL copies under `packages/hydra-java/src/main/haskell/` were
-> deleted in #346). See [`claude/pitfalls.md`](https://github.com/CategoricalData/hydra/blob/main/claude/pitfalls.md)
+> deleted in #346). See [the sync skill's pitfalls](https://github.com/CategoricalData/hydra/blob/main/.agents/skills/sync/references/pitfalls.md)
 > for the `HYDRA_IN_SYNC` convention around wrapper-script self-syncing.
 
 ### Phase 2: regenerate `dist/java/` from the JSON
@@ -237,7 +237,7 @@ afterward (or do a full bootstrap demo via `bin/run-bootstrapping-demo.sh
 > `hydra.{python,haskell,lisp,typescript}.*` from per-language `dist/java/`
 > trees, so on a cold checkout Phase 5 will fail until those siblings
 > have been populated by `bin/sync.sh` (full matrix) or `bin/sync.sh
-> --hosts java --targets <every-language>`. See [`claude/pitfalls.md`](https://github.com/CategoricalData/hydra/blob/main/claude/pitfalls.md)
+> --hosts java --targets <every-language>`. See [the sync skill's pitfalls](https://github.com/CategoricalData/hydra/blob/main/.agents/skills/sync/references/pitfalls.md)
 > §"`gradle :hydra-java:test` needs all coder language packages in `dist/java/`".
 
 ## Design notes

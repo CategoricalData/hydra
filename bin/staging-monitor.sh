@@ -107,7 +107,7 @@ count_open_p0() {
 
 # fleet_audit — emit a single FLEET-AUDIT line ONLY when there is idle capacity
 # worth acting on. The CPU/disk half is designated-build-machine-only (gated on
-# ~/.hydra-sandbox; see claude/sandbox-permissions.md); the landable-worktree
+# ~/.hydra-sandbox; see hydra-agents docs/sandbox-permissions.md); the landable-worktree
 # sweep runs everywhere. Fully defensive: any probe failure degrades to a quiet
 # tick rather than killing the loop.
 fleet_audit() {

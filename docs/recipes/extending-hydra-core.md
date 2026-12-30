@@ -1218,7 +1218,7 @@ ulimit -n 4096; stack test
 ```
 
 Haskell must go green before syncing/testing downstream hosts — see
-[Hard rule 2](../../CLAUDE.md#hard-rules) in the project root guide.
+[Hard rule 2](../../AGENTS.md#hard-rules) in the project root guide.
 
 ### Common Pitfalls
 

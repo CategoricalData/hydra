@@ -355,7 +355,7 @@ with a `sed` patch, and a one-off utility is easy to drop into `packages/` or `d
 rather than fixing the right abstraction.
 Periodically scan the repository for violations and fix them at the source.
 
-The core principles (see CLAUDE.md and the
+The core principles (see AGENTS.md and the
 [Code organization](https://github.com/CategoricalData/hydra/wiki/Code-organization) wiki page):
 
 1. **No post-generation patches.** Generated code (anything under `dist/`) must
@@ -1037,12 +1037,12 @@ This review catches stale material, broken links, and opportunities for small im
 
 ### Scope
 
-"User documentation" includes (see [CLAUDE.md](../../CLAUDE.md) for the full definition):
+"User documentation" includes (see [AGENTS.md](../../AGENTS.md) for the full definition):
 - Top-level `README.md` and per-implementation / per-package READMEs
 - Everything checked into `docs/` (ignore unstaged/temporary files)
 - Everything in the `wiki/` checkout (separate Git repo)
 - `CHANGELOG.md`
-- `CLAUDE.md` itself — the task routing table, document index, and critical pitfalls
+- `AGENTS.md` itself — the task routing table, document index, and critical pitfalls
   drift as docs and workflows change
 
 Code comments are not in scope for this review — they are maintained alongside code changes.
@@ -1077,7 +1077,7 @@ For each document, perform three passes:
 
 ### Approach
 
-- Start with the document index in [CLAUDE.md](../../CLAUDE.md) — any doc linked there
+- Start with the document index in [AGENTS.md](../../AGENTS.md) — any doc linked there
   is high-traffic and should be reviewed first.
 - Then walk `docs/`, `wiki/`, and top-level READMEs.
 - Track findings per document and fix them as you go, not in a separate pass.
@@ -1089,7 +1089,7 @@ For each document, perform three passes:
 
 - Don't rewrite documents to match your preferred style.
 - Don't add content that belongs in code comments, commit messages, or changelogs.
-- Don't expand CLAUDE.md — keep the document index flat (see "Maintaining this file" in CLAUDE.md).
+- Don't expand AGENTS.md — keep the document index flat (see "Maintaining this file" in AGENTS.md).
 - Don't touch unstaged or temporary files in `docs/work/`.
 
 ---
@@ -1144,7 +1144,7 @@ If you're uncertain whether something is drift, flag it with a note — the user
 | Stale comments | Comments describing code that no longer exists; obsolete TODOs; "workaround for X" comments where X is fixed |
 | Baroque control flow | Nested conditionals that flatten; sentinel values (`""` as "unset") where `Maybe`/`Optional` exists |
 
-**Cross-reference [CLAUDE.md](../../CLAUDE.md) "Critical pitfalls" as review criteria.**
+**Cross-reference [AGENTS.md](../../AGENTS.md) "Critical pitfalls" as review criteria.**
 Any violation of a pitfall is a finding regardless of how plausible the surrounding comment sounds.
 
 ### Be adversarial toward justifying comments
@@ -1221,7 +1221,7 @@ but the reviewer (main session) owns the triage.
 
 ## Full maintenance pass
 
-To run all checks in sequence (invoked via `/maintenance` in CLAUDE.md):
+To run all checks in sequence (the `maintenance` skill):
 
 1. Scan for non-source files; remove or untrack as appropriate; update `.gitignore`.
 2. Find stale generated files across all implementations; delete confirmed orphans.

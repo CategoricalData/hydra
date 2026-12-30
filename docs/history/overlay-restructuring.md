@@ -61,7 +61,7 @@ pre-stage). This is where the two load-bearing invariants were codified: **only 
 
 The chosen fix is **provably collision-free by construction**: no kernel module is named `overlay`, so the
 generator can never emit into `hydra.overlay.*`. That single reserved root was preferred over continuing
-the incremental per-host relocations already underway. The result is the hard boundary named in CLAUDE.md:
+the incremental per-host relocations already underway. The result is the hard boundary named in AGENTS.md:
 `hydra.*` is exclusively translingual; `hydra.overlay.<lang>.*` is exclusively host-native.
 
 ## Folding bindings/ in: build config as Hydra types (#511)
