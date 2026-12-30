@@ -868,9 +868,10 @@ moduleName    ::= name                          -- dotted; read greedily per §2
 
 importDecl    ::= 'import' moduleName [importAlias] [importPackage]
 importAlias   ::= 'as' name                      -- bare or dotted; see §6.3
-importPackage ::= 'from' name                     -- disambiguates when the same module
+importPackage ::= 'from' (segment | '`' nameChars '`') -- disambiguates when the same module
                                                   -- name is published by more than one
-                                                  -- package
+                                                  -- package; one name, NOT read greedily
+                                                  -- as dotted (#980)
 
 definition    ::= typeDef | termDef | primitiveDef
 typeDef       ::= defDoc? 'type' localName binderName* '=' typeScheme
@@ -996,6 +997,8 @@ An import is written `import <module>` or `import <module> as <alias>`.
 Any module can be imported bare, even when some of its names collide with names from other imports.
 The `from <package>` clause disambiguates a module name that more than one package publishes;
 it is independent of aliasing and may appear on either form.
+The package name is a single name, not a dotted one: a name outside the bare alphabet, such as
+`hydra-kernel` or `hydra.kernel`, is backtick-escaped (``import <module> from `hydra-kernel` ``).
 An alias may itself be multi-segment (e.g. `as error.file`).
 There is no `import qualified` form.
 

@@ -501,7 +501,7 @@ importDecl = define "importDecl" $
       (Strings.concat $ list [string " as ", var "alias"])) $
   "pkgSuffix" <~ Optionals.match (Packaging.moduleDependencyPackage $ var "d")
     (string "")
-    ("pkg" ~> Strings.concat $ list [string " from ", Packaging.unPackageName (var "pkg")]) $
+    ("pkg" ~> Strings.concat $ list [string " from ", PrintCore.printBinderName @@ (Core.name $ Packaging.unPackageName (var "pkg"))]) $
   Strings.concat $ list [string "import ", var "modNameStr", var "aliasSuffix", var "pkgSuffix"]
 
 -- | Prepend a definition's doc-comment block (if its metadata is non-empty) to the given

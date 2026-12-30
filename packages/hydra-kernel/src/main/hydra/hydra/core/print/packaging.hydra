@@ -191,7 +191,7 @@ term importDecl = λaliases, d.
   let pkgSuffix := optionals.match
       (ModuleDependency/package d)
       ""
-      (λpkg. strings.concat [" from ", PackageName/ pkg]) in
+      (λpkg. strings.concat [" from ", printBinderName wrap(Name){PackageName/ pkg}]) in
   strings.concat ["import ", modNameStr, aliasSuffix, pkgSuffix]
 
 ## Compute the printing alias for every module referenced by the given module's definitions, plus the module's own namespace (mapped to the empty alias, for self-reference shortening, #711); context-free, so every real dependency stays aliased
