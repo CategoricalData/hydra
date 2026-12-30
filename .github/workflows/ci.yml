@@ -64,6 +64,20 @@ on:
 
 jobs:
 
+  # #988: validates the Agent Skills under .agents/skills/ against the open specification
+  # (skills-ref) and the repository's layout rules (.claude/skills symlink, SKILL.md under
+  # 500 lines). Seconds, no dependencies beyond Python.
+  agent-skills:
+    name: Agent skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install skills-ref==0.1.1
+      - run: bin/check-agent-skills.sh
+
   # #737: fast, always-run publish-lag guard. heads/java/target-driver/ compiles
   # the hand-written Bootstrap/GenerationTargets/TransformJsonToTarget drivers
   # against the PUBLISHED hydra-{java,python,scala,typescript,lisp,haskell,build}
