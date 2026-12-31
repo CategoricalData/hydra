@@ -1315,7 +1315,7 @@ parseModuleWith = define "parseModuleWith" $
 -- resolved with the module's own scope to test membership; the module's own wrapper types count as well.
 parseModuleWithNames :: TypedTermDefinition (M.Map ModuleName (S.Set Name) -> S.Set Name -> S.Set Name -> M.Map Name Type -> String -> Either String Module)
 parseModuleWithNames = define "parseModuleWithNames" $
-  doc "Parse a module, correcting wrapper terms before resolving names and union injections after (#887)" $
+  doc "Parse a module, correcting wrapper terms and spaced record heads before resolving names and union injections after (#887, #948)" $
   "universe" ~> "unionTypeNames" ~> "wrapperNames" ~> "typeEnv" ~> "input" ~>
   "parsed" <<~ parseModule @@ var "input" $
   "modName" <~ Packaging.moduleName (var "parsed") $
