@@ -16,6 +16,7 @@ import hydra.core.lib.math as math
 import hydra.core.lib.pairs as pairs
 import hydra.core.lib.strings as strings
 import hydra.core.model as model
+import hydra.core.paths as paths
 import hydra.core.print.model as print.model
 import hydra.core.rewriting as rewriting
 import hydra.core.testing as testing
@@ -867,7 +868,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{string = "foo"}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
@@ -876,7 +877,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{string = "bar"}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"x"}}}}
 ```
 
@@ -897,7 +898,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{literal = model.Literal{string = "foo"}}}})
 expected: print.model.term
   model.Term{
@@ -906,7 +907,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{literal = model.Literal{string = "bar"}}}}
 ```
 
@@ -1119,11 +1120,11 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{string = "foo"}},
-            typeScheme = none⟨TypeScheme⟩},
+            typeScheme = none⟨model.TypeScheme⟩},
           model.Binding{
             name = model.Name{"y"},
             term = model.Term{literal = model.Literal{string = "baz"}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
@@ -1132,11 +1133,11 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{string = "bar"}},
-          typeScheme = none⟨TypeScheme⟩},
+          typeScheme = none⟨model.TypeScheme⟩},
         model.Binding{
           name = model.Name{"y"},
           term = model.Term{literal = model.Literal{string = "baz"}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"x"}}}}
 ```
 
@@ -1157,11 +1158,11 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{string = "baz"}},
-            typeScheme = none⟨TypeScheme⟩},
+            typeScheme = none⟨model.TypeScheme⟩},
           model.Binding{
             name = model.Name{"y"},
             term = model.Term{literal = model.Literal{string = "foo"}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"y"}}}})
 expected: print.model.term
   model.Term{
@@ -1170,11 +1171,11 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{string = "baz"}},
-          typeScheme = none⟨TypeScheme⟩},
+          typeScheme = none⟨model.TypeScheme⟩},
         model.Binding{
           name = model.Name{"y"},
           term = model.Term{literal = model.Literal{string = "bar"}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"y"}}}}
 ```
 
@@ -1195,11 +1196,11 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{string = "foo"}},
-            typeScheme = none⟨TypeScheme⟩},
+            typeScheme = none⟨model.TypeScheme⟩},
           model.Binding{
             name = model.Name{"y"},
             term = model.Term{literal = model.Literal{string = "foo"}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{literal = model.Literal{string = "foo"}}}})
 expected: print.model.term
   model.Term{
@@ -1208,11 +1209,11 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{string = "bar"}},
-          typeScheme = none⟨TypeScheme⟩},
+          typeScheme = none⟨model.TypeScheme⟩},
         model.Binding{
           name = model.Name{"y"},
           term = model.Term{literal = model.Literal{string = "bar"}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{literal = model.Literal{string = "bar"}}}}
 ```
 
@@ -1337,7 +1338,7 @@ actual: print.model.term
                 cases = [
                   model.CaseAlternative{name = model.Name{"ok"}, handler = model.Term{literal = model.Literal{string = "foo"}}},
                   model.CaseAlternative{name = model.Name{"err"}, handler = model.Term{literal = model.Literal{string = "baz"}}}]}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"handler"}}}})
 expected: print.model.term
   model.Term{
@@ -1352,7 +1353,7 @@ expected: print.model.term
               cases = [
                 model.CaseAlternative{name = model.Name{"ok"}, handler = model.Term{literal = model.Literal{string = "bar"}}},
                 model.CaseAlternative{name = model.Name{"err"}, handler = model.Term{literal = model.Literal{string = "baz"}}}]}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"handler"}}}}
 ```
 
@@ -1501,7 +1502,7 @@ actual: print.model.term
                   model.Binding{
                     name = model.Name{"x"},
                     term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 10:int32}}},
-                    typeScheme = none⟨TypeScheme⟩}],
+                    typeScheme = none⟨model.TypeScheme⟩}],
                 body = model.Term{
                   list = [
                     model.Term{variable = model.Name{"x"}},
@@ -1779,7 +1780,7 @@ actual: print.model.term
                               literal = model.Literal{
                                 integer = model.IntegerValue{
                                   int32 = 5:int32}}}}}}},
-                    typeScheme = none⟨TypeScheme⟩}],
+                    typeScheme = none⟨model.TypeScheme⟩}],
                 body = model.Term{
                   literal = model.Literal{
                     integer = model.IntegerValue{
@@ -1833,7 +1834,7 @@ actual: print.model.term
                   name = model.Name{"xs"},
                   term = model.Term{
                     list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 list = [
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
@@ -1852,9 +1853,8 @@ expected: print.model.term
 ```
 actual: print.model.term
   model.Term{
-    list = lists.map⟨(hydra.core.paths.SubtermStep, model.Term)⟩⟨model.Term⟩
-        (λst:(hydra.core.paths.SubtermStep, model.Term). pairs.second⟨hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-            st)
+    list = lists.map⟨(paths.SubtermStep, model.Term)⟩⟨model.Term⟩
+        (λst:(paths.SubtermStep, model.Term). pairs.second⟨paths.SubtermStep⟩⟨model.Term⟩ st)
         (rewriting.subtermsWithSteps
           model.Term{
             either = (left model.Term{
@@ -1870,9 +1870,8 @@ expected: print.model.term
 ```
 actual: print.model.term
   model.Term{
-    list = lists.map⟨(hydra.core.paths.SubtermStep, model.Term)⟩⟨model.Term⟩
-        (λst:(hydra.core.paths.SubtermStep, model.Term). pairs.second⟨hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-            st)
+    list = lists.map⟨(paths.SubtermStep, model.Term)⟩⟨model.Term⟩
+        (λst:(paths.SubtermStep, model.Term). pairs.second⟨paths.SubtermStep⟩⟨model.Term⟩ st)
         (rewriting.subtermsWithSteps
           model.Term{
             either = (right model.Term{
@@ -1888,9 +1887,8 @@ expected: print.model.term
 ```
 actual: print.model.term
   model.Term{
-    list = lists.map⟨(hydra.core.paths.SubtermStep, model.Term)⟩⟨model.Term⟩
-        (λst:(hydra.core.paths.SubtermStep, model.Term). pairs.second⟨hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-            st)
+    list = lists.map⟨(paths.SubtermStep, model.Term)⟩⟨model.Term⟩
+        (λst:(paths.SubtermStep, model.Term). pairs.second⟨paths.SubtermStep⟩⟨model.Term⟩ st)
         (rewriting.subtermsWithSteps
           model.Term{
             pair = (
@@ -1908,9 +1906,8 @@ expected: print.model.term
 ```
 actual: print.model.term
   model.Term{
-    list = lists.map⟨(hydra.core.paths.SubtermStep, model.Term)⟩⟨model.Term⟩
-        (λst:(hydra.core.paths.SubtermStep, model.Term). pairs.second⟨hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-            st)
+    list = lists.map⟨(paths.SubtermStep, model.Term)⟩⟨model.Term⟩
+        (λst:(paths.SubtermStep, model.Term). pairs.second⟨paths.SubtermStep⟩⟨model.Term⟩ st)
         (rewriting.subtermsWithSteps
           model.Term{
             list = [
@@ -1930,9 +1927,8 @@ expected: print.model.term
 ```
 actual: print.model.term
   model.Term{
-    list = lists.map⟨(hydra.core.paths.SubtermStep, model.Term)⟩⟨model.Term⟩
-        (λst:(hydra.core.paths.SubtermStep, model.Term). pairs.second⟨hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-            st)
+    list = lists.map⟨(paths.SubtermStep, model.Term)⟩⟨model.Term⟩
+        (λst:(paths.SubtermStep, model.Term). pairs.second⟨paths.SubtermStep⟩⟨model.Term⟩ st)
         (rewriting.subtermsWithSteps
           model.Term{
             set = set{
@@ -1952,9 +1948,8 @@ expected: print.model.term
 ```
 actual: print.model.term
   model.Term{
-    list = lists.map⟨(hydra.core.paths.SubtermStep, model.Term)⟩⟨model.Term⟩
-        (λst:(hydra.core.paths.SubtermStep, model.Term). pairs.second⟨hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-            st)
+    list = lists.map⟨(paths.SubtermStep, model.Term)⟩⟨model.Term⟩
+        (λst:(paths.SubtermStep, model.Term). pairs.second⟨paths.SubtermStep⟩⟨model.Term⟩ st)
         (rewriting.subtermsWithSteps
           model.Term{
             map = map{
@@ -1980,9 +1975,8 @@ expected: print.model.term
 ```
 actual: strings.join
   "/"
-  (lists.map⟨(hydra.core.paths.SubtypeStep, model.Type)⟩⟨string⟩
-    (λst:(hydra.core.paths.SubtypeStep, model.Type). print.model.type
-        (pairs.second⟨hydra.core.paths.SubtypeStep⟩⟨model.Type⟩ st))
+  (lists.map⟨(paths.SubtypeStep, model.Type)⟩⟨string⟩
+    (λst:(paths.SubtypeStep, model.Type). print.model.type (pairs.second⟨paths.SubtypeStep⟩⟨model.Type⟩ st))
     (rewriting.subtypesWithSteps
       model.Type{
         either = model.EitherType{
@@ -1999,9 +1993,8 @@ expected: "string/int32"
 ```
 actual: strings.join
   "/"
-  (lists.map⟨(hydra.core.paths.SubtypeStep, model.Type)⟩⟨string⟩
-    (λst:(hydra.core.paths.SubtypeStep, model.Type). print.model.type
-        (pairs.second⟨hydra.core.paths.SubtypeStep⟩⟨model.Type⟩ st))
+  (lists.map⟨(paths.SubtypeStep, model.Type)⟩⟨string⟩
+    (λst:(paths.SubtypeStep, model.Type). print.model.type (pairs.second⟨paths.SubtypeStep⟩⟨model.Type⟩ st))
     (rewriting.subtypesWithSteps
       model.Type{
         pair = model.PairType{
@@ -2018,9 +2011,8 @@ expected: "string/int32"
 ```
 actual: strings.join
   "/"
-  (lists.map⟨(hydra.core.paths.SubtypeStep, model.Type)⟩⟨string⟩
-    (λst:(hydra.core.paths.SubtypeStep, model.Type). print.model.type
-        (pairs.second⟨hydra.core.paths.SubtypeStep⟩⟨model.Type⟩ st))
+  (lists.map⟨(paths.SubtypeStep, model.Type)⟩⟨string⟩
+    (λst:(paths.SubtypeStep, model.Type). print.model.type (pairs.second⟨paths.SubtypeStep⟩⟨model.Type⟩ st))
     (rewriting.subtypesWithSteps
       model.Type{
         function = model.FunctionType{
@@ -2037,9 +2029,8 @@ expected: "string/int32"
 ```
 actual: strings.join
   "/"
-  (lists.map⟨(hydra.core.paths.SubtypeStep, model.Type)⟩⟨string⟩
-    (λst:(hydra.core.paths.SubtypeStep, model.Type). print.model.type
-        (pairs.second⟨hydra.core.paths.SubtypeStep⟩⟨model.Type⟩ st))
+  (lists.map⟨(paths.SubtypeStep, model.Type)⟩⟨string⟩
+    (λst:(paths.SubtypeStep, model.Type). print.model.type (pairs.second⟨paths.SubtypeStep⟩⟨model.Type⟩ st))
     (rewriting.subtypesWithSteps
       model.Type{
         map = model.MapType{
@@ -2053,9 +2044,8 @@ expected: "string/int32"
 ```
 actual: strings.join
   "/"
-  (lists.map⟨(hydra.core.paths.SubtypeStep, model.Type)⟩⟨string⟩
-    (λst:(hydra.core.paths.SubtypeStep, model.Type). print.model.type
-        (pairs.second⟨hydra.core.paths.SubtypeStep⟩⟨model.Type⟩ st))
+  (lists.map⟨(paths.SubtypeStep, model.Type)⟩⟨string⟩
+    (λst:(paths.SubtypeStep, model.Type). print.model.type (pairs.second⟨paths.SubtypeStep⟩⟨model.Type⟩ st))
     (rewriting.subtypesWithSteps model.Type{list = model.Type{literal = model.LiteralType{`string`}}}))
 expected: "string"
 ```
@@ -2065,9 +2055,8 @@ expected: "string"
 ```
 actual: strings.join
   "/"
-  (lists.map⟨(hydra.core.paths.SubtypeStep, model.Type)⟩⟨string⟩
-    (λst:(hydra.core.paths.SubtypeStep, model.Type). print.model.type
-        (pairs.second⟨hydra.core.paths.SubtypeStep⟩⟨model.Type⟩ st))
+  (lists.map⟨(paths.SubtypeStep, model.Type)⟩⟨string⟩
+    (λst:(paths.SubtypeStep, model.Type). print.model.type (pairs.second⟨paths.SubtypeStep⟩⟨model.Type⟩ st))
     (rewriting.subtypesWithSteps model.Type{optional = model.Type{literal = model.LiteralType{`string`}}}))
 expected: "string"
 ```
@@ -2077,9 +2066,8 @@ expected: "string"
 ```
 actual: strings.join
   "/"
-  (lists.map⟨(hydra.core.paths.SubtypeStep, model.Type)⟩⟨string⟩
-    (λst:(hydra.core.paths.SubtypeStep, model.Type). print.model.type
-        (pairs.second⟨hydra.core.paths.SubtypeStep⟩⟨model.Type⟩ st))
+  (lists.map⟨(paths.SubtypeStep, model.Type)⟩⟨string⟩
+    (λst:(paths.SubtypeStep, model.Type). print.model.type (pairs.second⟨paths.SubtypeStep⟩⟨model.Type⟩ st))
     (rewriting.subtypesWithSteps model.Type{literal = model.LiteralType{`string`}}))
 expected: ""
 ```

@@ -16,6 +16,7 @@ import hydra.core.reduction as reduction
 import hydra.core.test.testGraph as testGraph
 import hydra.core.test.utils as utils
 import hydra.core.testing as testing
+import hydra.core.typing as typing
 ```
 
 ## hydra.core.lib.lists primitives

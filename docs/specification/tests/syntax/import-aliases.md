@@ -58,8 +58,8 @@ actual: print.packaging.moduleDefinition
                   variable = model.Name{"hydra.core.file.FilePath"}},
                 second = model.Type{
                   variable = model.Name{"hydra.core.error.file.FileError"}}}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
-expected: "# hydra-syntax: 2\nmodule hydra.example.app\n\nimport hydra.core.error.file as error.file\nimport hydra.core.file as file\n\ntype Thing = (file.FilePath, error.file.FileError)"
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+expected: "# hydra-syntax: 3\nmodule hydra.example.app\n\nimport hydra.core.error.file as error.file\nimport hydra.core.file as file\n\ntype Thing = (file.FilePath, error.file.FileError)"
 ```
 
 #### local-name collision: both sides are aliased, never bare
@@ -81,7 +81,7 @@ actual: print.packaging.moduleDefinition
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.a.Foo"}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
       packaging.Definition{
         type = packaging.TypeDefinition{
           name = model.Name{"hydra.app.T2"},
@@ -94,8 +94,8 @@ actual: print.packaging.moduleDefinition
                   variable = model.Name{"hydra.a.Foo"}},
                 second = model.Type{
                   variable = model.Name{"hydra.b.Foo"}}}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
-expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.a as a\nimport hydra.b as b\n\ntype T1 = a.Foo\n\ntype T2 = (a.Foo, b.Foo)"
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+expected: "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.a as a\nimport hydra.b as b\n\ntype T1 = a.Foo\n\ntype T2 = (a.Foo, b.Foo)"
 ```
 
 #### three non-colliding dependencies: all three are still aliased
@@ -122,7 +122,7 @@ actual: print.packaging.moduleDefinition
                   variable = model.Name{"hydra.aa.X"}},
                 second = model.Type{
                   variable = model.Name{"hydra.bb.X"}}}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
       packaging.Definition{
         type = packaging.TypeDefinition{
           name = model.Name{"hydra.app.D2"},
@@ -135,7 +135,7 @@ actual: print.packaging.moduleDefinition
                   variable = model.Name{"hydra.bb.Y"}},
                 second = model.Type{
                   variable = model.Name{"hydra.cc.Y"}}}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
       packaging.Definition{
         type = packaging.TypeDefinition{
           name = model.Name{"hydra.app.D3"},
@@ -144,8 +144,8 @@ actual: print.packaging.moduleDefinition
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.aa.X"}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
-expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.aa as aa\nimport hydra.bb as bb\nimport hydra.cc as cc\n\ntype D1 = (aa.X, bb.X)\n\ntype D2 = (bb.Y, cc.Y)\n\ntype D3 = aa.X"
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+expected: "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.aa as aa\nimport hydra.bb as bb\nimport hydra.cc as cc\n\ntype D1 = (aa.X, bb.X)\n\ntype D2 = (bb.Y, cc.Y)\n\ntype D3 = aa.X"
 ```
 
 #### no-collision module round-trips to an identical module (module->print->parse)
@@ -191,7 +191,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                       variable = model.Name{"hydra.core.file.FilePath"}},
                     second = model.Type{
                       variable = model.Name{"hydra.core.error.file.FileError"}}}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
 expected: strings.concat
   [
     packaging.ModuleName/
@@ -217,7 +217,7 @@ expected: strings.concat
                         variable = model.Name{"hydra.core.file.FilePath"}},
                       second = model.Type{
                         variable = model.Name{"hydra.core.error.file.FileError"}}}},
-                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
+                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}),
     "\n",
     strings.join
       "\n"
@@ -251,7 +251,7 @@ expected: strings.concat
                           variable = model.Name{"hydra.core.file.FilePath"}},
                         second = model.Type{
                           variable = model.Name{"hydra.core.error.file.FileError"}}}},
-                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
+                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))]
 ```
 
 #### collision module round-trips to an identical module (module->print->parse, #805)
@@ -291,7 +291,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.a.Foo"}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
           packaging.Definition{
             type = packaging.TypeDefinition{
               name = model.Name{"hydra.app.T2"},
@@ -304,7 +304,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                       variable = model.Name{"hydra.a.Foo"}},
                     second = model.Type{
                       variable = model.Name{"hydra.b.Foo"}}}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
 expected: strings.concat
   [
     packaging.ModuleName/
@@ -324,7 +324,7 @@ expected: strings.concat
                   variables = []⟨model.Name⟩,
                   body = model.Type{
                     variable = model.Name{"hydra.a.Foo"}},
-                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
             packaging.Definition{
               type = packaging.TypeDefinition{
                 name = model.Name{"hydra.app.T2"},
@@ -337,7 +337,7 @@ expected: strings.concat
                         variable = model.Name{"hydra.a.Foo"}},
                       second = model.Type{
                         variable = model.Name{"hydra.b.Foo"}}}},
-                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
+                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}),
     "\n",
     strings.join
       "\n"
@@ -365,7 +365,7 @@ expected: strings.concat
                     variables = []⟨model.Name⟩,
                     body = model.Type{
                       variable = model.Name{"hydra.a.Foo"}},
-                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
               packaging.Definition{
                 type = packaging.TypeDefinition{
                   name = model.Name{"hydra.app.T2"},
@@ -378,7 +378,7 @@ expected: strings.concat
                           variable = model.Name{"hydra.a.Foo"}},
                         second = model.Type{
                           variable = model.Name{"hydra.b.Foo"}}}},
-                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
+                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))]
 ```
 
 #### a bare variable inside an annotation map payload resolves through the universe (#711/#837)
@@ -514,8 +514,8 @@ actual: print.packaging.moduleDefinitionWith
                   variable = model.Name{"hydra.a.Foo"}},
                 second = model.Type{
                   variable = model.Name{"hydra.c.Bar"}}}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
-expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.a\nimport hydra.c\n\ntype T1 = (Foo, Bar)"
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+expected: "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.a\nimport hydra.c\n\ntype T1 = (Foo, Bar)"
 ```
 
 #### a module with no collisions round-trips through per-reference printing (#906)
@@ -568,7 +568,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                       variable = model.Name{"hydra.a.Foo"}},
                     second = model.Type{
                       variable = model.Name{"hydra.c.Bar"}}}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
 expected: strings.concat
   [
     packaging.ModuleName/
@@ -592,7 +592,7 @@ expected: strings.concat
                         variable = model.Name{"hydra.a.Foo"}},
                       second = model.Type{
                         variable = model.Name{"hydra.c.Bar"}}}},
-                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
+                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}),
     "\n",
     strings.join
       "\n"
@@ -624,7 +624,7 @@ expected: strings.concat
                           variable = model.Name{"hydra.a.Foo"}},
                         second = model.Type{
                           variable = model.Name{"hydra.c.Bar"}}}},
-                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
+                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))]
 ```
 
 #### only the ambiguous references carry the alias prefix (#906)
@@ -650,7 +650,7 @@ actual: print.packaging.moduleDefinitionWith
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.a.Foo"}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
       packaging.Definition{
         type = packaging.TypeDefinition{
           name = model.Name{"hydra.app.T2"},
@@ -663,7 +663,7 @@ actual: print.packaging.moduleDefinitionWith
                   variable = model.Name{"hydra.a.Foo"}},
                 second = model.Type{
                   variable = model.Name{"hydra.b.Foo"}}}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
       packaging.Definition{
         type = packaging.TypeDefinition{
           name = model.Name{"hydra.app.T3"},
@@ -672,8 +672,8 @@ actual: print.packaging.moduleDefinitionWith
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.a.Solo"}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
-expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.a as a\nimport hydra.b as b\n\ntype T1 = a.Foo\n\ntype T2 = (a.Foo, b.Foo)\n\ntype T3 = Solo"
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+expected: "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.a as a\nimport hydra.b as b\n\ntype T1 = a.Foo\n\ntype T2 = (a.Foo, b.Foo)\n\ntype T3 = Solo"
 ```
 
 #### a module with colliding and unique imports round-trips through per-reference printing (#906)
@@ -722,7 +722,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.a.Foo"}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
           packaging.Definition{
             type = packaging.TypeDefinition{
               name = model.Name{"hydra.app.T2"},
@@ -735,7 +735,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                       variable = model.Name{"hydra.a.Foo"}},
                     second = model.Type{
                       variable = model.Name{"hydra.b.Foo"}}}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
           packaging.Definition{
             type = packaging.TypeDefinition{
               name = model.Name{"hydra.app.T3"},
@@ -744,7 +744,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.a.Solo"}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
 expected: strings.concat
   [
     packaging.ModuleName/
@@ -764,7 +764,7 @@ expected: strings.concat
                   variables = []⟨model.Name⟩,
                   body = model.Type{
                     variable = model.Name{"hydra.a.Foo"}},
-                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
             packaging.Definition{
               type = packaging.TypeDefinition{
                 name = model.Name{"hydra.app.T2"},
@@ -777,7 +777,7 @@ expected: strings.concat
                         variable = model.Name{"hydra.a.Foo"}},
                       second = model.Type{
                         variable = model.Name{"hydra.b.Foo"}}}},
-                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
             packaging.Definition{
               type = packaging.TypeDefinition{
                 name = model.Name{"hydra.app.T3"},
@@ -786,7 +786,7 @@ expected: strings.concat
                   variables = []⟨model.Name⟩,
                   body = model.Type{
                     variable = model.Name{"hydra.a.Solo"}},
-                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
+                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}),
     "\n",
     strings.join
       "\n"
@@ -814,7 +814,7 @@ expected: strings.concat
                     variables = []⟨model.Name⟩,
                     body = model.Type{
                       variable = model.Name{"hydra.a.Foo"}},
-                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
               packaging.Definition{
                 type = packaging.TypeDefinition{
                   name = model.Name{"hydra.app.T2"},
@@ -827,7 +827,7 @@ expected: strings.concat
                           variable = model.Name{"hydra.a.Foo"}},
                         second = model.Type{
                           variable = model.Name{"hydra.b.Foo"}}}},
-                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
               packaging.Definition{
                 type = packaging.TypeDefinition{
                   name = model.Name{"hydra.app.T3"},
@@ -836,7 +836,7 @@ expected: strings.concat
                     variables = []⟨model.Name⟩,
                     body = model.Type{
                       variable = model.Name{"hydra.a.Solo"}},
-                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
+                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))]
 ```
 
 #### a hyphenated package name is backtick-escaped in 'from' (#980)
@@ -859,7 +859,7 @@ actual: print.packaging.moduleDefinition
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.dep.X"}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
 expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra-kernel`\n\ntype T = dep.X"
 ```
 
@@ -883,7 +883,7 @@ actual: print.packaging.moduleDefinition
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.dep.X"}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
 expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from kernel\n\ntype T = dep.X"
 ```
 
@@ -907,7 +907,7 @@ actual: print.packaging.moduleDefinition
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.dep.X"}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
 expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra.kernel`\n\ntype T = dep.X"
 ```
 
@@ -935,7 +935,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.dep.X"}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
 expected: print.packaging.moduleDefinition
   packaging.Module{
     name = packaging.ModuleName{"hydra.app"},
@@ -953,7 +953,7 @@ expected: print.packaging.moduleDefinition
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.dep.X"}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
 ```
 
 #### a dotted package name round-trips through 'from' (#980)
@@ -980,7 +980,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.dep.X"}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
 expected: print.packaging.moduleDefinition
   packaging.Module{
     name = packaging.ModuleName{"hydra.app"},
@@ -998,5 +998,5 @@ expected: print.packaging.moduleDefinition
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.dep.X"}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
 ```

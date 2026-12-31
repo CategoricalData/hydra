@@ -7,12 +7,14 @@ Generated from the kernel test module `hydra.core.test.lib.math` (`packages/hydr
 Names in the cases below are printed using these imports:
 
 ```
+import hydra.core.errors as errors
 import hydra.core.lib.eithers as eithers
 import hydra.core.model as model
 import hydra.core.print.model as print.model
 import hydra.core.reduction as reduction
 import hydra.core.test.testGraph as testGraph
 import hydra.core.testing as testing
+import hydra.core.typing as typing
 ```
 
 ## hydra.core.lib.math primitives

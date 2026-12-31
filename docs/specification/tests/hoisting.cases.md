@@ -12,6 +12,7 @@ import hydra.core.lexical as lexical
 import hydra.core.lib.maps as maps
 import hydra.core.lib.pairs as pairs
 import hydra.core.model as model
+import hydra.core.paths as paths
 import hydra.core.print.model as print.model
 import hydra.core.testing as testing
 ```
@@ -25,7 +26,7 @@ import hydra.core.testing as testing
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λ_:(list hydra.core.paths.SubtermStep, model.Term). false)
+    (λ_:(list paths.SubtermStep, model.Term). false)
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -33,7 +34,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
@@ -42,7 +43,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 42:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"x"}}}}
 ```
 
@@ -51,7 +52,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λ_:(list hydra.core.paths.SubtermStep, model.Term). false)
+    (λ_:(list paths.SubtermStep, model.Term). false)
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -59,7 +60,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           list = [
             model.Term{variable = model.Name{"x"}},
@@ -72,7 +73,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         list = [
           model.Term{variable = model.Name{"x"}},
@@ -85,11 +86,15 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λ_:(list hydra.core.paths.SubtermStep, model.Term). false)
+    (λ_:(list paths.SubtermStep, model.Term). false)
     lexical.emptyGraph
     model.Term{
       let = model.Let{
-        bindings = [model.Binding{name = model.Name{"f"}, term = model.Term{variable = model.Name{"g"}}, typeScheme = none⟨TypeScheme⟩}],
+        bindings = [
+          model.Binding{
+            name = model.Name{"f"},
+            term = model.Term{variable = model.Name{"g"}},
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -105,7 +110,11 @@ actual: print.model.term
 expected: print.model.term
   model.Term{
     let = model.Let{
-      bindings = [model.Binding{name = model.Name{"f"}, term = model.Term{variable = model.Name{"g"}}, typeScheme = none⟨TypeScheme⟩}],
+      bindings = [
+        model.Binding{
+          name = model.Name{"f"},
+          term = model.Term{variable = model.Name{"g"}},
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -125,8 +134,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -134,7 +142,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -151,7 +159,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -162,7 +170,7 @@ expected: print.model.term
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             application = model.Application{
               function = model.Term{
@@ -176,8 +184,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -185,7 +192,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -207,7 +214,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -217,14 +224,14 @@ expected: print.model.term
                 list = [
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
-              typeScheme = none⟨TypeScheme⟩},
+              typeScheme = none⟨model.TypeScheme⟩},
             model.Binding{
               name = model.Name{"_hoist_x_body_2"},
               term = model.Term{
                 list = [
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             application = model.Application{
               function = model.Term{
@@ -242,8 +249,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -257,7 +263,7 @@ actual: print.model.term
                   list = [
                     model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                     model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
@@ -274,14 +280,14 @@ expected: print.model.term
                     list = [
                       model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                       model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
                     variable = model.Name{"f"}},
                   argument = model.Term{
                     variable = model.Name{"_hoist_x_1"}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"x"}}}}
 ```
 
@@ -290,8 +296,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -299,7 +304,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -318,7 +323,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -328,14 +333,14 @@ expected: print.model.term
                 list = [
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
-              typeScheme = none⟨TypeScheme⟩},
+              typeScheme = none⟨model.TypeScheme⟩},
             model.Binding{
               name = model.Name{"_hoist_x_body_2"},
               term = model.Term{
                 list = [
                   model.Term{variable = model.Name{"_hoist_x_body_1"}},
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}]},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             application = model.Application{
               function = model.Term{
@@ -349,8 +354,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {application = λ_:model.Application. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {application = λ_:model.Application. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -358,7 +362,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           list = [
             model.Term{
@@ -373,7 +377,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -383,7 +387,7 @@ expected: print.model.term
                 application = model.Application{
                   function = model.Term{variable = model.Name{"f"}},
                   argument = model.Term{variable = model.Name{"x"}}}},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             list = [model.Term{variable = model.Name{"_hoist_x_body_1"}}, model.Term{variable = model.Name{"y"}}]}}}}}
 ```
@@ -393,8 +397,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {application = λ_:model.Application. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {application = λ_:model.Application. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -402,7 +405,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           record = model.Record{
             typeName = model.Name{"Data"},
@@ -420,7 +423,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -430,7 +433,7 @@ expected: print.model.term
                 application = model.Application{
                   function = model.Term{variable = model.Name{"f"}},
                   argument = model.Term{variable = model.Name{"x"}}}},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             record = model.Record{
               typeName = model.Name{"Data"},
@@ -442,8 +445,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {application = λ_:model.Application. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {application = λ_:model.Application. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -451,7 +453,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           list = [
             model.Term{
@@ -470,7 +472,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -480,7 +482,7 @@ expected: print.model.term
                 application = model.Application{
                   function = model.Term{variable = model.Name{"g"}},
                   argument = model.Term{variable = model.Name{"x"}}}},
-              typeScheme = none⟨TypeScheme⟩},
+              typeScheme = none⟨model.TypeScheme⟩},
             model.Binding{
               name = model.Name{"_hoist_x_body_2"},
               term = model.Term{
@@ -488,7 +490,7 @@ expected: print.model.term
                   function = model.Term{variable = model.Name{"f"}},
                   argument = model.Term{
                     variable = model.Name{"_hoist_x_body_1"}}}},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             list = [model.Term{variable = model.Name{"_hoist_x_body_2"}}]}}}}}
 ```
@@ -498,8 +500,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {cases = λ_:model.CaseStatement. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {cases = λ_:model.CaseStatement. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -511,7 +512,7 @@ actual: print.model.term
                   literal = model.Literal{
                     integer = model.IntegerValue{
                       int32 = 42:int32}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -527,7 +528,7 @@ actual: print.model.term
                     handler = model.Term{
                       lambda = model.Lambda{
                         parameter = model.Name{"y"},
-                        domain = none⟨Type⟩,
+                        domain = none⟨model.Type⟩,
                         body = model.Term{variable = model.Name{"y"}}}}},
                   model.CaseAlternative{
                     name = model.Name{"nothing"},
@@ -543,7 +544,7 @@ expected: print.model.term
                 literal = model.Literal{
                   integer = model.IntegerValue{
                     int32 = 42:int32}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -559,12 +560,12 @@ expected: print.model.term
                       handler = model.Term{
                         lambda = model.Lambda{
                           parameter = model.Name{"y"},
-                          domain = none⟨Type⟩,
+                          domain = none⟨model.Type⟩,
                           body = model.Term{variable = model.Name{"y"}}}}},
                     model.CaseAlternative{
                       name = model.Name{"nothing"},
                       handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             application = model.Application{
               function = model.Term{
@@ -578,8 +579,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {cases = λ_:model.CaseStatement. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {cases = λ_:model.CaseStatement. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -587,7 +587,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           list = [
             model.Term{
@@ -606,7 +606,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -621,7 +621,7 @@ expected: print.model.term
                     model.CaseAlternative{
                       name = model.Name{"err"},
                       handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             list = [model.Term{variable = model.Name{"_hoist_x_body_1"}}]}}}}}
 ```
@@ -631,8 +631,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -640,14 +639,14 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           let = model.Let{
             bindings = [
               model.Binding{
                 name = model.Name{"y"},
                 term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-                typeScheme = none⟨TypeScheme⟩}],
+                typeScheme = none⟨model.TypeScheme⟩}],
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -661,14 +660,14 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
             model.Binding{
               name = model.Name{"y"},
               term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             let = model.Let{
               bindings = [
@@ -676,7 +675,7 @@ expected: print.model.term
                   name = model.Name{"_hoist_y_body_1"},
                   term = model.Term{
                     list = [model.Term{variable = model.Name{"x"}}, model.Term{variable = model.Name{"y"}}]},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -690,8 +689,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       application = model.Application{
@@ -717,8 +715,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {application = λ_:model.Application. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {application = λ_:model.Application. true, _ = false})
     lexical.emptyGraph
     model.Term{
       application = model.Application{
@@ -746,8 +743,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -755,7 +751,7 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -771,7 +767,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -781,7 +777,7 @@ expected: print.model.term
                 list = [
                   model.Term{variable = model.Name{"x"}},
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             application = model.Application{
               function = model.Term{
@@ -795,20 +791,19 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       lambda = model.Lambda{
         parameter = model.Name{"y"},
-        domain = none⟨Type⟩,
+        domain = none⟨model.Type⟩,
         body = model.Term{
           let = model.Let{
             bindings = [
               model.Binding{
                 name = model.Name{"x"},
                 term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                typeScheme = none⟨TypeScheme⟩}],
+                typeScheme = none⟨model.TypeScheme⟩}],
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -819,14 +814,14 @@ expected: print.model.term
   model.Term{
     lambda = model.Lambda{
       parameter = model.Name{"y"},
-      domain = none⟨Type⟩,
+      domain = none⟨model.Type⟩,
       body = model.Term{
         let = model.Let{
           bindings = [
             model.Binding{
               name = model.Name{"x"},
               term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             let = model.Let{
               bindings = [
@@ -834,7 +829,7 @@ expected: print.model.term
                   name = model.Name{"_hoist_x_body_1"},
                   term = model.Term{
                     list = [model.Term{variable = model.Name{"y"}}, model.Term{variable = model.Name{"x"}}]},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -848,8 +843,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -857,11 +851,11 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"y"},
-            domain = none⟨Type⟩,
+            domain = none⟨model.Type⟩,
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -877,7 +871,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -887,11 +881,11 @@ expected: print.model.term
                 list = [
                   model.Term{variable = model.Name{"x"}},
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             lambda = model.Lambda{
               parameter = model.Name{"y"},
-              domain = none⟨Type⟩,
+              domain = none⟨model.Type⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -905,8 +899,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -914,11 +907,11 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"y"},
-            domain = none⟨Type⟩,
+            domain = none⟨model.Type⟩,
             body = model.Term{
               application = model.Application{
                 function = model.Term{
@@ -932,7 +925,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -941,14 +934,14 @@ expected: print.model.term
               term = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"y"},
-                  domain = none⟨Type⟩,
+                  domain = none⟨model.Type⟩,
                   body = model.Term{
                     list = [model.Term{variable = model.Name{"x"}}, model.Term{variable = model.Name{"y"}}]}}},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             lambda = model.Lambda{
               parameter = model.Name{"y"},
-              domain = none⟨Type⟩,
+              domain = none⟨model.Type⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -966,8 +959,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -975,15 +967,15 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"a"},
-            domain = none⟨Type⟩,
+            domain = none⟨model.Type⟩,
             body = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"b"},
-                domain = none⟨Type⟩,
+                domain = none⟨model.Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -997,7 +989,7 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -1006,18 +998,18 @@ expected: print.model.term
               term = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"b"},
-                  domain = none⟨Type⟩,
+                  domain = none⟨model.Type⟩,
                   body = model.Term{
                     list = [model.Term{variable = model.Name{"x"}}, model.Term{variable = model.Name{"b"}}]}}},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             lambda = model.Lambda{
               parameter = model.Name{"a"},
-              domain = none⟨Type⟩,
+              domain = none⟨model.Type⟩,
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"b"},
-                  domain = none⟨Type⟩,
+                  domain = none⟨model.Type⟩,
                   body = model.Term{
                     application = model.Application{
                       function = model.Term{
@@ -1035,8 +1027,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -1050,7 +1041,7 @@ actual: print.model.term
                   list = [
                     model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                     model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1074,14 +1065,14 @@ expected: print.model.term
                     list = [
                       model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                       model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
                     variable = model.Name{"f"}},
                   argument = model.Term{
                     variable = model.Name{"_hoist_x_1"}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -1091,7 +1082,7 @@ expected: print.model.term
                 list = [
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 4:int32}}}]},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             application = model.Application{
               function = model.Term{
@@ -1105,8 +1096,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -1118,7 +1108,7 @@ actual: print.model.term
                 function = model.Term{variable = model.Name{"f"}},
                 argument = model.Term{
                   list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}},
-            typeScheme = none⟨TypeScheme⟩},
+            typeScheme = none⟨model.TypeScheme⟩},
           model.Binding{
             name = model.Name{"y"},
             term = model.Term{
@@ -1126,7 +1116,7 @@ actual: print.model.term
                 function = model.Term{variable = model.Name{"g"}},
                 argument = model.Term{
                   list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
@@ -1141,14 +1131,14 @@ expected: print.model.term
                   name = model.Name{"_hoist_x_1"},
                   term = model.Term{
                     list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
                     variable = model.Name{"f"}},
                   argument = model.Term{
                     variable = model.Name{"_hoist_x_1"}}}}}},
-          typeScheme = none⟨TypeScheme⟩},
+          typeScheme = none⟨model.TypeScheme⟩},
         model.Binding{
           name = model.Name{"y"},
           term = model.Term{
@@ -1158,14 +1148,14 @@ expected: print.model.term
                   name = model.Name{"_hoist_y_1"},
                   term = model.Term{
                     list = [model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
                     variable = model.Name{"g"}},
                   argument = model.Term{
                     variable = model.Name{"_hoist_y_1"}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"x"}}}}
 ```
 
@@ -1174,8 +1164,7 @@ expected: print.model.term
 ```
 actual: print.model.term
   (hoisting.hoistSubterms
-    (λpt:(list hydra.core.paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list hydra.core.paths.SubtermStep⟩⟨model.Term⟩
-        pt) {list = λ_:list model.Term. true, _ = false})
+    (λpt:(list paths.SubtermStep, model.Term). case model.Term (pairs.second⟨list paths.SubtermStep⟩⟨model.Term⟩ pt) {list = λ_:list model.Term. true, _ = false})
     lexical.emptyGraph
     model.Term{
       let = model.Let{
@@ -1185,7 +1174,7 @@ actual: print.model.term
             term = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
-                domain = none⟨Type⟩,
+                domain = none⟨model.Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1202,7 +1191,7 @@ actual: print.model.term
                       list = [
                         model.Term{variable = model.Name{"x"}},
                         model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1225,16 +1214,16 @@ expected: print.model.term
                   term = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"x"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{
                         list = [
                           model.Term{variable = model.Name{"x"}},
                           model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}]}}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
-                  domain = none⟨Type⟩,
+                  domain = none⟨model.Type⟩,
                   body = model.Term{
                     application = model.Application{
                       function = model.Term{
@@ -1253,7 +1242,7 @@ expected: print.model.term
                             variable = model.Name{"_hoist_f_1"}},
                           argument = model.Term{
                             variable = model.Name{"x"}}}}}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -1282,7 +1271,7 @@ actual: print.model.term
                   literal = model.Literal{
                     integer = model.IntegerValue{
                       int32 = 42:int32}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           cases = model.CaseStatement{
             typeName = model.Name{"Optional"},
@@ -1294,7 +1283,7 @@ actual: print.model.term
                 handler = model.Term{
                   lambda = model.Lambda{
                     parameter = model.Name{"y"},
-                    domain = none⟨Type⟩,
+                    domain = none⟨model.Type⟩,
                     body = model.Term{variable = model.Name{"y"}}}}},
               model.CaseAlternative{
                 name = model.Name{"nothing"},
@@ -1310,7 +1299,7 @@ expected: print.model.term
                 literal = model.Literal{
                   integer = model.IntegerValue{
                     int32 = 42:int32}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         cases = model.CaseStatement{
           typeName = model.Name{"Optional"},
@@ -1322,7 +1311,7 @@ expected: print.model.term
               handler = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"y"},
-                  domain = none⟨Type⟩,
+                  domain = none⟨model.Type⟩,
                   body = model.Term{variable = model.Name{"y"}}}}},
             model.CaseAlternative{
               name = model.Name{"nothing"},
@@ -1350,12 +1339,12 @@ actual: print.model.term
                     handler = model.Term{
                       lambda = model.Lambda{
                         parameter = model.Name{"z"},
-                        domain = none⟨Type⟩,
+                        domain = none⟨model.Type⟩,
                         body = model.Term{variable = model.Name{"z"}}}}},
                   model.CaseAlternative{
                     name = model.Name{"nothing"},
                     handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
@@ -1373,12 +1362,12 @@ expected: print.model.term
                   handler = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"z"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{variable = model.Name{"z"}}}}},
                 model.CaseAlternative{
                   name = model.Name{"nothing"},
                   handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"x"}}}}
 ```
 
@@ -1396,7 +1385,7 @@ actual: print.model.term
             term = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"a"},
-                domain = none⟨Type⟩,
+                domain = none⟨model.Type⟩,
                 body = model.Term{
                   cases = model.CaseStatement{
                     typeName = model.Name{"Optional"},
@@ -1408,12 +1397,12 @@ actual: print.model.term
                         handler = model.Term{
                           lambda = model.Lambda{
                             parameter = model.Name{"y"},
-                            domain = none⟨Type⟩,
+                            domain = none⟨model.Type⟩,
                             body = model.Term{variable = model.Name{"y"}}}}},
                       model.CaseAlternative{
                         name = model.Name{"nothing"},
                         handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1432,7 +1421,7 @@ expected: print.model.term
           term = model.Term{
             lambda = model.Lambda{
               parameter = model.Name{"a"},
-              domain = none⟨Type⟩,
+              domain = none⟨model.Type⟩,
               body = model.Term{
                 cases = model.CaseStatement{
                   typeName = model.Name{"Optional"},
@@ -1444,12 +1433,12 @@ expected: print.model.term
                       handler = model.Term{
                         lambda = model.Lambda{
                           parameter = model.Name{"y"},
-                          domain = none⟨Type⟩,
+                          domain = none⟨model.Type⟩,
                           body = model.Term{variable = model.Name{"y"}}}}},
                     model.CaseAlternative{
                       name = model.Name{"nothing"},
                       handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -1475,11 +1464,11 @@ actual: print.model.term
             term = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"a"},
-                domain = none⟨Type⟩,
+                domain = none⟨model.Type⟩,
                 body = model.Term{
                   lambda = model.Lambda{
                     parameter = model.Name{"b"},
-                    domain = none⟨Type⟩,
+                    domain = none⟨model.Type⟩,
                     body = model.Term{
                       cases = model.CaseStatement{
                         typeName = model.Name{"Result"},
@@ -1490,7 +1479,7 @@ actual: print.model.term
                           model.CaseAlternative{
                             name = model.Name{"err"},
                             handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -1501,11 +1490,11 @@ expected: print.model.term
           term = model.Term{
             lambda = model.Lambda{
               parameter = model.Name{"a"},
-              domain = none⟨Type⟩,
+              domain = none⟨model.Type⟩,
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"b"},
-                  domain = none⟨Type⟩,
+                  domain = none⟨model.Type⟩,
                   body = model.Term{
                     cases = model.CaseStatement{
                       typeName = model.Name{"Result"},
@@ -1516,7 +1505,7 @@ expected: print.model.term
                         model.CaseAlternative{
                           name = model.Name{"err"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -1543,13 +1532,13 @@ actual: print.model.term
                         handler = model.Term{
                           lambda = model.Lambda{
                             parameter = model.Name{"y"},
-                            domain = none⟨Type⟩,
+                            domain = none⟨model.Type⟩,
                             body = model.Term{variable = model.Name{"y"}}}}},
                       model.CaseAlternative{
                         name = model.Name{"nothing"},
                         handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
                 argument = model.Term{variable = model.Name{"x"}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -1569,13 +1558,13 @@ expected: print.model.term
                       handler = model.Term{
                         lambda = model.Lambda{
                           parameter = model.Name{"y"},
-                          domain = none⟨Type⟩,
+                          domain = none⟨model.Type⟩,
                           body = model.Term{variable = model.Name{"y"}}}}},
                     model.CaseAlternative{
                       name = model.Name{"nothing"},
                       handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
               argument = model.Term{variable = model.Name{"x"}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -1602,7 +1591,7 @@ actual: print.model.term
                         handler = model.Term{
                           lambda = model.Lambda{
                             parameter = model.Name{"y"},
-                            domain = none⟨Type⟩,
+                            domain = none⟨model.Type⟩,
                             body = model.Term{variable = model.Name{"y"}}}}},
                       model.CaseAlternative{
                         name = model.Name{"nothing"},
@@ -1612,7 +1601,7 @@ actual: print.model.term
                       (λn:model.Name. model.Term{
                           variable = n})
                       map{}⟨model.Name⟩⟨model.Term⟩}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -1632,7 +1621,7 @@ expected: print.model.term
                       handler = model.Term{
                         lambda = model.Lambda{
                           parameter = model.Name{"y"},
-                          domain = none⟨Type⟩,
+                          domain = none⟨model.Type⟩,
                           body = model.Term{variable = model.Name{"y"}}}}},
                     model.CaseAlternative{
                       name = model.Name{"nothing"},
@@ -1642,7 +1631,7 @@ expected: print.model.term
                     (λn:model.Name. model.Term{
                         variable = n})
                     map{}⟨model.Name⟩⟨model.Term⟩}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -1660,7 +1649,7 @@ actual: print.model.term
             term = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"a"},
-                domain = none⟨Type⟩,
+                domain = none⟨model.Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -1673,14 +1662,14 @@ actual: print.model.term
                             handler = model.Term{
                               lambda = model.Lambda{
                                 parameter = model.Name{"y"},
-                                domain = none⟨Type⟩,
+                                domain = none⟨model.Type⟩,
                                 body = model.Term{variable = model.Name{"y"}}}}},
                           model.CaseAlternative{
                             name = model.Name{"nothing"},
                             handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
                     argument = model.Term{
                       variable = model.Name{"a"}}}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -1691,7 +1680,7 @@ expected: print.model.term
           term = model.Term{
             lambda = model.Lambda{
               parameter = model.Name{"a"},
-              domain = none⟨Type⟩,
+              domain = none⟨model.Type⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -1704,14 +1693,14 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
                   argument = model.Term{
                     variable = model.Name{"a"}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -1739,12 +1728,12 @@ actual: print.model.term
                         handler = model.Term{
                           lambda = model.Lambda{
                             parameter = model.Name{"y"},
-                            domain = none⟨Type⟩,
+                            domain = none⟨model.Type⟩,
                             body = model.Term{variable = model.Name{"y"}}}}},
                       model.CaseAlternative{
                         name = model.Name{"nothing"},
                         handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -1767,19 +1756,19 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
                     variable = model.Name{"g"}},
                   argument = model.Term{
                     variable = model.Name{"_hoist_f_1"}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -1808,11 +1797,11 @@ actual: print.model.term
                             handler = model.Term{
                               lambda = model.Lambda{
                                 parameter = model.Name{"z"},
-                                domain = none⟨Type⟩,
+                                domain = none⟨model.Type⟩,
                                 body = model.Term{
                                   lambda = model.Lambda{
                                     parameter = model.Name{"w"},
-                                    domain = none⟨Type⟩,
+                                    domain = none⟨model.Type⟩,
                                     body = model.Term{
                                       variable = model.Name{"z"}}}}}}},
                           model.CaseAlternative{
@@ -1820,7 +1809,7 @@ actual: print.model.term
                             handler = model.Term{
                               lambda = model.Lambda{
                                 parameter = model.Name{"w"},
-                                domain = none⟨Type⟩,
+                                domain = none⟨model.Type⟩,
                                 body = model.Term{
                                   literal = model.Literal{
                                     integer = model.IntegerValue{
@@ -1828,7 +1817,7 @@ actual: print.model.term
                     argument = model.Term{
                       variable = model.Name{"x"}}}},
                 argument = model.Term{variable = model.Name{"y"}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -1851,11 +1840,11 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"z"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{
                                 lambda = model.Lambda{
                                   parameter = model.Name{"w"},
-                                  domain = none⟨Type⟩,
+                                  domain = none⟨model.Type⟩,
                                   body = model.Term{
                                     variable = model.Name{"z"}}}}}}},
                         model.CaseAlternative{
@@ -1863,12 +1852,12 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"w"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{
                                 literal = model.Literal{
                                   integer = model.IntegerValue{
                                     int32 = 0:int32}}}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -1879,7 +1868,7 @@ expected: print.model.term
                         variable = model.Name{"x"}}}},
                   argument = model.Term{
                     variable = model.Name{"y"}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -1906,12 +1895,12 @@ actual: print.model.term
                         handler = model.Term{
                           lambda = model.Lambda{
                             parameter = model.Name{"y"},
-                            domain = none⟨Type⟩,
+                            domain = none⟨model.Type⟩,
                             body = model.Term{variable = model.Name{"y"}}}}},
                       model.CaseAlternative{
                         name = model.Name{"nothing"},
                         handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}]},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -1934,15 +1923,15 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 list = [model.Term{variable = model.Name{"_hoist_f_1"}}]}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -1962,7 +1951,7 @@ actual: print.model.term
                 model.Term{
                   lambda = model.Lambda{
                     parameter = model.Name{"a"},
-                    domain = none⟨Type⟩,
+                    domain = none⟨model.Type⟩,
                     body = model.Term{
                       cases = model.CaseStatement{
                         typeName = model.Name{"Optional"},
@@ -1974,12 +1963,12 @@ actual: print.model.term
                             handler = model.Term{
                               lambda = model.Lambda{
                                 parameter = model.Name{"y"},
-                                domain = none⟨Type⟩,
+                                domain = none⟨model.Type⟩,
                                 body = model.Term{variable = model.Name{"y"}}}}},
                           model.CaseAlternative{
                             name = model.Name{"nothing"},
                             handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}}]},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -1995,7 +1984,7 @@ expected: print.model.term
                   term = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"a"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{
                         cases = model.CaseStatement{
                           typeName = model.Name{"Optional"},
@@ -2007,25 +1996,25 @@ expected: print.model.term
                               handler = model.Term{
                                 lambda = model.Lambda{
                                   parameter = model.Name{"y"},
-                                  domain = none⟨Type⟩,
+                                  domain = none⟨model.Type⟩,
                                   body = model.Term{variable = model.Name{"y"}}}}},
                             model.CaseAlternative{
                               name = model.Name{"nothing"},
                               handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 list = [
                   model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"a"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{
                         application = model.Application{
                           function = model.Term{
                             variable = model.Name{"_hoist_f_1"}},
                           argument = model.Term{
                             variable = model.Name{"a"}}}}}}]}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -2043,13 +2032,13 @@ actual: print.model.term
             term = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"a"},
-                domain = none⟨Type⟩,
+                domain = none⟨model.Type⟩,
                 body = model.Term{
                   list = [
                     model.Term{variable = model.Name{"a"}},
                     model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                     model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -2067,13 +2056,13 @@ expected: print.model.term
           term = model.Term{
             lambda = model.Lambda{
               parameter = model.Name{"a"},
-              domain = none⟨Type⟩,
+              domain = none⟨model.Type⟩,
               body = model.Term{
                 list = [
                   model.Term{variable = model.Name{"a"}},
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}}]}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -2105,12 +2094,12 @@ actual: print.model.term
                     handler = model.Term{
                       lambda = model.Lambda{
                         parameter = model.Name{"z"},
-                        domain = none⟨Type⟩,
+                        domain = none⟨model.Type⟩,
                         body = model.Term{variable = model.Name{"z"}}}}},
                   model.CaseAlternative{
                     name = model.Name{"nothing"},
                     handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -2126,7 +2115,7 @@ actual: print.model.term
                     handler = model.Term{
                       lambda = model.Lambda{
                         parameter = model.Name{"w"},
-                        domain = none⟨Type⟩,
+                        domain = none⟨model.Type⟩,
                         body = model.Term{variable = model.Name{"w"}}}}},
                   model.CaseAlternative{
                     name = model.Name{"nothing"},
@@ -2147,12 +2136,12 @@ expected: print.model.term
                   handler = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"z"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{variable = model.Name{"z"}}}}},
                 model.CaseAlternative{
                   name = model.Name{"nothing"},
                   handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
@@ -2168,12 +2157,12 @@ expected: print.model.term
                       handler = model.Term{
                         lambda = model.Lambda{
                           parameter = model.Name{"w"},
-                          domain = none⟨Type⟩,
+                          domain = none⟨model.Type⟩,
                           body = model.Term{variable = model.Name{"w"}}}}},
                     model.CaseAlternative{
                       name = model.Name{"nothing"},
                       handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             application = model.Application{
               function = model.Term{
@@ -2194,14 +2183,14 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           let = model.Let{
             bindings = [
               model.Binding{
                 name = model.Name{"y"},
                 term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-                typeScheme = none⟨TypeScheme⟩}],
+                typeScheme = none⟨model.TypeScheme⟩}],
             body = model.Term{
               cases = model.CaseStatement{
                 typeName = model.Name{"Optional"},
@@ -2213,7 +2202,7 @@ actual: print.model.term
                     handler = model.Term{
                       lambda = model.Lambda{
                         parameter = model.Name{"w"},
-                        domain = none⟨Type⟩,
+                        domain = none⟨model.Type⟩,
                         body = model.Term{variable = model.Name{"w"}}}}},
                   model.CaseAlternative{
                     name = model.Name{"nothing"},
@@ -2225,14 +2214,14 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         let = model.Let{
           bindings = [
             model.Binding{
               name = model.Name{"y"},
               term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
-              typeScheme = none⟨TypeScheme⟩}],
+              typeScheme = none⟨model.TypeScheme⟩}],
           body = model.Term{
             cases = model.CaseStatement{
               typeName = model.Name{"Optional"},
@@ -2244,7 +2233,7 @@ expected: print.model.term
                   handler = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"w"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{variable = model.Name{"w"}}}}},
                 model.CaseAlternative{
                   name = model.Name{"nothing"},
@@ -2265,14 +2254,14 @@ actual: print.model.term
             term = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"a"},
-                domain = none⟨Type⟩,
+                domain = none⟨model.Type⟩,
                 body = model.Term{
                   let = model.Let{
                     bindings = [
                       model.Binding{
                         name = model.Name{"x"},
                         term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                        typeScheme = none⟨TypeScheme⟩}],
+                        typeScheme = none⟨model.TypeScheme⟩}],
                     body = model.Term{
                       cases = model.CaseStatement{
                         typeName = model.Name{"Optional"},
@@ -2284,12 +2273,12 @@ actual: print.model.term
                             handler = model.Term{
                               lambda = model.Lambda{
                                 parameter = model.Name{"y"},
-                                domain = none⟨Type⟩,
+                                domain = none⟨model.Type⟩,
                                 body = model.Term{variable = model.Name{"y"}}}}},
                           model.CaseAlternative{
                             name = model.Name{"nothing"},
                             handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -2300,14 +2289,14 @@ expected: print.model.term
           term = model.Term{
             lambda = model.Lambda{
               parameter = model.Name{"a"},
-              domain = none⟨Type⟩,
+              domain = none⟨model.Type⟩,
               body = model.Term{
                 let = model.Let{
                   bindings = [
                     model.Binding{
                       name = model.Name{"x"},
                       term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                      typeScheme = none⟨TypeScheme⟩}],
+                      typeScheme = none⟨model.TypeScheme⟩}],
                   body = model.Term{
                     cases = model.CaseStatement{
                       typeName = model.Name{"Optional"},
@@ -2319,12 +2308,12 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -2340,11 +2329,11 @@ actual: print.model.term
           model.Binding{
             name = model.Name{"x"},
             term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"a"},
-            domain = none⟨Type⟩,
+            domain = none⟨model.Type⟩,
             body = model.Term{
               cases = model.CaseStatement{
                 typeName = model.Name{"Optional"},
@@ -2356,7 +2345,7 @@ actual: print.model.term
                     handler = model.Term{
                       lambda = model.Lambda{
                         parameter = model.Name{"y"},
-                        domain = none⟨Type⟩,
+                        domain = none⟨model.Type⟩,
                         body = model.Term{variable = model.Name{"y"}}}}},
                   model.CaseAlternative{
                     name = model.Name{"nothing"},
@@ -2368,11 +2357,11 @@ expected: print.model.term
         model.Binding{
           name = model.Name{"x"},
           term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{
         lambda = model.Lambda{
           parameter = model.Name{"a"},
-          domain = none⟨Type⟩,
+          domain = none⟨model.Type⟩,
           body = model.Term{
             cases = model.CaseStatement{
               typeName = model.Name{"Optional"},
@@ -2384,7 +2373,7 @@ expected: print.model.term
                   handler = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"y"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{variable = model.Name{"y"}}}}},
                 model.CaseAlternative{
                   name = model.Name{"nothing"},
@@ -2405,14 +2394,14 @@ actual: print.model.term
             term = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"a"},
-                domain = none⟨Type⟩,
+                domain = none⟨model.Type⟩,
                 body = model.Term{
                   let = model.Let{
                     bindings = [
                       model.Binding{
                         name = model.Name{"x"},
                         term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                        typeScheme = none⟨TypeScheme⟩}],
+                        typeScheme = none⟨model.TypeScheme⟩}],
                     body = model.Term{
                       application = model.Application{
                         function = model.Term{
@@ -2425,14 +2414,14 @@ actual: print.model.term
                                 handler = model.Term{
                                   lambda = model.Lambda{
                                     parameter = model.Name{"y"},
-                                    domain = none⟨Type⟩,
+                                    domain = none⟨model.Type⟩,
                                     body = model.Term{variable = model.Name{"y"}}}}},
                               model.CaseAlternative{
                                 name = model.Name{"nothing"},
                                 handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
                         argument = model.Term{
                           variable = model.Name{"x"}}}}}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -2443,14 +2432,14 @@ expected: print.model.term
           term = model.Term{
             lambda = model.Lambda{
               parameter = model.Name{"a"},
-              domain = none⟨Type⟩,
+              domain = none⟨model.Type⟩,
               body = model.Term{
                 let = model.Let{
                   bindings = [
                     model.Binding{
                       name = model.Name{"x"},
                       term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                      typeScheme = none⟨TypeScheme⟩}],
+                      typeScheme = none⟨model.TypeScheme⟩}],
                   body = model.Term{
                     application = model.Application{
                       function = model.Term{
@@ -2463,14 +2452,14 @@ expected: print.model.term
                               handler = model.Term{
                                 lambda = model.Lambda{
                                   parameter = model.Name{"y"},
-                                  domain = none⟨Type⟩,
+                                  domain = none⟨model.Type⟩,
                                   body = model.Term{variable = model.Name{"y"}}}}},
                             model.CaseAlternative{
                               name = model.Name{"nothing"},
                               handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
                       argument = model.Term{
                         variable = model.Name{"x"}}}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -2501,15 +2490,15 @@ actual: print.model.term
                                 handler = model.Term{
                                   lambda = model.Lambda{
                                     parameter = model.Name{"a"},
-                                    domain = none⟨Type⟩,
+                                    domain = none⟨model.Type⟩,
                                     body = model.Term{
                                       lambda = model.Lambda{
                                         parameter = model.Name{"b"},
-                                        domain = none⟨Type⟩,
+                                        domain = none⟨model.Type⟩,
                                         body = model.Term{
                                           lambda = model.Lambda{
                                             parameter = model.Name{"c"},
-                                            domain = none⟨Type⟩,
+                                            domain = none⟨model.Type⟩,
                                             body = model.Term{
                                               variable = model.Name{"a"}}}}}}}}},
                               model.CaseAlternative{
@@ -2517,11 +2506,11 @@ actual: print.model.term
                                 handler = model.Term{
                                   lambda = model.Lambda{
                                     parameter = model.Name{"b"},
-                                    domain = none⟨Type⟩,
+                                    domain = none⟨model.Type⟩,
                                     body = model.Term{
                                       lambda = model.Lambda{
                                         parameter = model.Name{"c"},
-                                        domain = none⟨Type⟩,
+                                        domain = none⟨model.Type⟩,
                                         body = model.Term{
                                           literal = model.Literal{
                                             integer = model.IntegerValue{
@@ -2531,7 +2520,7 @@ actual: print.model.term
                     argument = model.Term{
                       variable = model.Name{"y"}}}},
                 argument = model.Term{variable = model.Name{"z"}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -2554,15 +2543,15 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"a"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{
                                 lambda = model.Lambda{
                                   parameter = model.Name{"b"},
-                                  domain = none⟨Type⟩,
+                                  domain = none⟨model.Type⟩,
                                   body = model.Term{
                                     lambda = model.Lambda{
                                       parameter = model.Name{"c"},
-                                      domain = none⟨Type⟩,
+                                      domain = none⟨model.Type⟩,
                                       body = model.Term{
                                         variable = model.Name{"a"}}}}}}}}},
                         model.CaseAlternative{
@@ -2570,16 +2559,16 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"b"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{
                                 lambda = model.Lambda{
                                   parameter = model.Name{"c"},
-                                  domain = none⟨Type⟩,
+                                  domain = none⟨model.Type⟩,
                                   body = model.Term{
                                     literal = model.Literal{
                                       integer = model.IntegerValue{
                                         int32 = 0:int32}}}}}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -2594,7 +2583,7 @@ expected: print.model.term
                         variable = model.Name{"y"}}}},
                   argument = model.Term{
                     variable = model.Name{"z"}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -2627,12 +2616,12 @@ actual: print.model.term
                         handler = model.Term{
                           lambda = model.Lambda{
                             parameter = model.Name{"y"},
-                            domain = none⟨Type⟩,
+                            domain = none⟨model.Type⟩,
                             body = model.Term{variable = model.Name{"y"}}}}},
                       model.CaseAlternative{
                         name = model.Name{"nothing"},
                         handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -2655,12 +2644,12 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -2671,7 +2660,7 @@ expected: print.model.term
                         variable = model.Name{"x"}}}},
                   argument = model.Term{
                     variable = model.Name{"_hoist_f_1"}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -2703,7 +2692,7 @@ actual: print.model.term
                             handler = model.Term{
                               lambda = model.Lambda{
                                 parameter = model.Name{"x"},
-                                domain = none⟨Type⟩,
+                                domain = none⟨model.Type⟩,
                                 body = model.Term{variable = model.Name{"x"}}}}},
                           model.CaseAlternative{
                             name = model.Name{"nothing"},
@@ -2719,12 +2708,12 @@ actual: print.model.term
                         handler = model.Term{
                           lambda = model.Lambda{
                             parameter = model.Name{"y"},
-                            domain = none⟨Type⟩,
+                            domain = none⟨model.Type⟩,
                             body = model.Term{variable = model.Name{"y"}}}}},
                       model.CaseAlternative{
                         name = model.Name{"nothing"},
                         handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}}]}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -2747,12 +2736,12 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"x"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"x"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩},
+                  typeScheme = none⟨model.TypeScheme⟩},
                 model.Binding{
                   name = model.Name{"_hoist_f_2"},
                   term = model.Term{
@@ -2765,12 +2754,12 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -2781,7 +2770,7 @@ expected: print.model.term
                         variable = model.Name{"_hoist_f_1"}}}},
                   argument = model.Term{
                     variable = model.Name{"_hoist_f_2"}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -2809,12 +2798,12 @@ actual: print.model.term
                         handler = model.Term{
                           lambda = model.Lambda{
                             parameter = model.Name{"y"},
-                            domain = none⟨Type⟩,
+                            domain = none⟨model.Type⟩,
                             body = model.Term{variable = model.Name{"y"}}}}},
                       model.CaseAlternative{
                         name = model.Name{"nothing"},
                         handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}]},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -2837,17 +2826,17 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 list = [
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                   model.Term{variable = model.Name{"_hoist_f_1"}}]}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -2874,7 +2863,7 @@ actual: print.model.term
                         handler = model.Term{
                           lambda = model.Lambda{
                             parameter = model.Name{"x"},
-                            domain = none⟨Type⟩,
+                            domain = none⟨model.Type⟩,
                             body = model.Term{variable = model.Name{"x"}}}}},
                       model.CaseAlternative{
                         name = model.Name{"nothing"},
@@ -2889,12 +2878,12 @@ actual: print.model.term
                         handler = model.Term{
                           lambda = model.Lambda{
                             parameter = model.Name{"y"},
-                            domain = none⟨Type⟩,
+                            domain = none⟨model.Type⟩,
                             body = model.Term{variable = model.Name{"y"}}}}},
                       model.CaseAlternative{
                         name = model.Name{"nothing"},
                         handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}}]}}]},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -2917,12 +2906,12 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"x"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"x"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩},
+                  typeScheme = none⟨model.TypeScheme⟩},
                 model.Binding{
                   name = model.Name{"_hoist_f_2"},
                   term = model.Term{
@@ -2935,15 +2924,15 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 list = [model.Term{variable = model.Name{"_hoist_f_1"}}, model.Term{variable = model.Name{"_hoist_f_2"}}]}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -2970,13 +2959,13 @@ actual: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
                   model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}})⟨model.Term⟩⟨model.Term⟩},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -2999,17 +2988,17 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 pair = (
                     model.Term{variable = model.Name{"_hoist_f_1"}},
                     model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}})⟨model.Term⟩⟨model.Term⟩}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -3037,12 +3026,12 @@ actual: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}})⟨model.Term⟩⟨model.Term⟩},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -3065,17 +3054,17 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 pair = (
                     model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
                     model.Term{variable = model.Name{"_hoist_f_1"}})⟨model.Term⟩⟨model.Term⟩}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -3108,14 +3097,14 @@ actual: print.model.term
                                 handler = model.Term{
                                   lambda = model.Lambda{
                                     parameter = model.Name{"y"},
-                                    domain = none⟨Type⟩,
+                                    domain = none⟨model.Type⟩,
                                     body = model.Term{variable = model.Name{"y"}}}}},
                               model.CaseAlternative{
                                 name = model.Name{"nothing"},
                                 handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}},
-                    typeScheme = none⟨TypeScheme⟩}],
+                    typeScheme = none⟨model.TypeScheme⟩}],
                 body = model.Term{variable = model.Name{"inner"}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"outer"}}}})
 expected: print.model.term
   model.Term{
@@ -3143,21 +3132,21 @@ expected: print.model.term
                                   handler = model.Term{
                                     lambda = model.Lambda{
                                       parameter = model.Name{"y"},
-                                      domain = none⟨Type⟩,
+                                      domain = none⟨model.Type⟩,
                                       body = model.Term{variable = model.Name{"y"}}}}},
                                 model.CaseAlternative{
                                   name = model.Name{"nothing"},
                                   handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                          typeScheme = none⟨TypeScheme⟩}],
+                          typeScheme = none⟨model.TypeScheme⟩}],
                       body = model.Term{
                         application = model.Application{
                           function = model.Term{
                             variable = model.Name{"g"}},
                           argument = model.Term{
                             variable = model.Name{"_hoist_inner_1"}}}}}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{variable = model.Name{"inner"}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"outer"}}}}
 ```
 
@@ -3178,7 +3167,7 @@ actual: print.model.term
                   model.Binding{
                     name = model.Name{"inner"},
                     term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                    typeScheme = none⟨TypeScheme⟩}],
+                    typeScheme = none⟨model.TypeScheme⟩}],
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -3193,12 +3182,12 @@ actual: print.model.term
                             handler = model.Term{
                               lambda = model.Lambda{
                                 parameter = model.Name{"y"},
-                                domain = none⟨Type⟩,
+                                domain = none⟨model.Type⟩,
                                 body = model.Term{variable = model.Name{"y"}}}}},
                           model.CaseAlternative{
                             name = model.Name{"nothing"},
                             handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"outer"}}}})
 expected: print.model.term
   model.Term{
@@ -3212,7 +3201,7 @@ expected: print.model.term
                 model.Binding{
                   name = model.Name{"inner"},
                   term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 let = model.Let{
                   bindings = [
@@ -3228,19 +3217,19 @@ expected: print.model.term
                               handler = model.Term{
                                 lambda = model.Lambda{
                                   parameter = model.Name{"y"},
-                                  domain = none⟨Type⟩,
+                                  domain = none⟨model.Type⟩,
                                   body = model.Term{variable = model.Name{"y"}}}}},
                             model.CaseAlternative{
                               name = model.Name{"nothing"},
                               handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                      typeScheme = none⟨TypeScheme⟩}],
+                      typeScheme = none⟨model.TypeScheme⟩}],
                   body = model.Term{
                     application = model.Application{
                       function = model.Term{
                         variable = model.Name{"g"}},
                       argument = model.Term{
                         variable = model.Name{"_hoist_inner_body_1"}}}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"outer"}}}}
 ```
 
@@ -3270,14 +3259,14 @@ actual: print.model.term
                             handler = model.Term{
                               lambda = model.Lambda{
                                 parameter = model.Name{"y"},
-                                domain = none⟨Type⟩,
+                                domain = none⟨model.Type⟩,
                                 body = model.Term{variable = model.Name{"y"}}}}},
                           model.CaseAlternative{
                             name = model.Name{"nothing"},
                             handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                    typeScheme = none⟨TypeScheme⟩}],
+                    typeScheme = none⟨model.TypeScheme⟩}],
                 body = model.Term{variable = model.Name{"inner"}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"outer"}}}})
 expected: print.model.term
   model.Term{
@@ -3300,14 +3289,14 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{variable = model.Name{"inner"}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"outer"}}}}
 ```
 
@@ -3339,7 +3328,7 @@ actual: print.model.term
                             handler = model.Term{
                               lambda = model.Lambda{
                                 parameter = model.Name{"x"},
-                                domain = none⟨Type⟩,
+                                domain = none⟨model.Type⟩,
                                 body = model.Term{variable = model.Name{"x"}}}}},
                           model.CaseAlternative{
                             name = model.Name{"nothing"},
@@ -3363,15 +3352,15 @@ actual: print.model.term
                                     handler = model.Term{
                                       lambda = model.Lambda{
                                         parameter = model.Name{"y"},
-                                        domain = none⟨Type⟩,
+                                        domain = none⟨model.Type⟩,
                                         body = model.Term{variable = model.Name{"y"}}}}},
                                   model.CaseAlternative{
                                     name = model.Name{"nothing"},
                                     handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}}]}}}},
-                        typeScheme = none⟨TypeScheme⟩}],
+                        typeScheme = none⟨model.TypeScheme⟩}],
                     body = model.Term{
                       variable = model.Name{"inner"}}}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"outer"}}}})
 expected: print.model.term
   model.Term{
@@ -3394,12 +3383,12 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"x"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"x"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -3428,22 +3417,22 @@ expected: print.model.term
                                           handler = model.Term{
                                             lambda = model.Lambda{
                                               parameter = model.Name{"y"},
-                                              domain = none⟨Type⟩,
+                                              domain = none⟨model.Type⟩,
                                               body = model.Term{variable = model.Name{"y"}}}}},
                                         model.CaseAlternative{
                                           name = model.Name{"nothing"},
                                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}}]}},
-                                  typeScheme = none⟨TypeScheme⟩}],
+                                  typeScheme = none⟨model.TypeScheme⟩}],
                               body = model.Term{
                                 application = model.Application{
                                   function = model.Term{
                                     variable = model.Name{"g"}},
                                   argument = model.Term{
                                     variable = model.Name{"_hoist_inner_1"}}}}}},
-                          typeScheme = none⟨TypeScheme⟩}],
+                          typeScheme = none⟨model.TypeScheme⟩}],
                       body = model.Term{
                         variable = model.Name{"inner"}}}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"outer"}}}}
 ```
 
@@ -3463,7 +3452,7 @@ actual: print.model.term
                 function = model.Term{
                   lambda = model.Lambda{
                     parameter = model.Name{"a"},
-                    domain = none⟨Type⟩,
+                    domain = none⟨model.Type⟩,
                     body = model.Term{
                       cases = model.CaseStatement{
                         typeName = model.Name{"Optional"},
@@ -3475,13 +3464,13 @@ actual: print.model.term
                             handler = model.Term{
                               lambda = model.Lambda{
                                 parameter = model.Name{"y"},
-                                domain = none⟨Type⟩,
+                                domain = none⟨model.Type⟩,
                                 body = model.Term{variable = model.Name{"y"}}}}},
                           model.CaseAlternative{
                             name = model.Name{"nothing"},
                             handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}},
                 argument = model.Term{variable = model.Name{"x"}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -3497,7 +3486,7 @@ expected: print.model.term
                   term = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"a"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{
                         cases = model.CaseStatement{
                           typeName = model.Name{"Optional"},
@@ -3509,18 +3498,18 @@ expected: print.model.term
                               handler = model.Term{
                                 lambda = model.Lambda{
                                   parameter = model.Name{"y"},
-                                  domain = none⟨Type⟩,
+                                  domain = none⟨model.Type⟩,
                                   body = model.Term{variable = model.Name{"y"}}}}},
                             model.CaseAlternative{
                               name = model.Name{"nothing"},
                               handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"a"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{
                         application = model.Application{
                           function = model.Term{
@@ -3529,7 +3518,7 @@ expected: print.model.term
                             variable = model.Name{"a"}}}}}},
                   argument = model.Term{
                     variable = model.Name{"x"}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -3554,7 +3543,7 @@ actual: print.model.term
                     handler = model.Term{
                       lambda = model.Lambda{
                         parameter = model.Name{"a"},
-                        domain = none⟨Type⟩,
+                        domain = none⟨model.Type⟩,
                         body = model.Term{
                           cases = model.CaseStatement{
                             typeName = model.Name{"Optional"},
@@ -3566,7 +3555,7 @@ actual: print.model.term
                                 handler = model.Term{
                                   lambda = model.Lambda{
                                     parameter = model.Name{"b"},
-                                    domain = none⟨Type⟩,
+                                    domain = none⟨model.Type⟩,
                                     body = model.Term{variable = model.Name{"b"}}}}},
                               model.CaseAlternative{
                                 name = model.Name{"nothing"},
@@ -3574,7 +3563,7 @@ actual: print.model.term
                   model.CaseAlternative{
                     name = model.Name{"nothing"},
                     handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -3592,7 +3581,7 @@ expected: print.model.term
                   handler = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"a"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{
                         cases = model.CaseStatement{
                           typeName = model.Name{"Optional"},
@@ -3604,7 +3593,7 @@ expected: print.model.term
                               handler = model.Term{
                                 lambda = model.Lambda{
                                   parameter = model.Name{"b"},
-                                  domain = none⟨Type⟩,
+                                  domain = none⟨model.Type⟩,
                                   body = model.Term{variable = model.Name{"b"}}}}},
                             model.CaseAlternative{
                               name = model.Name{"nothing"},
@@ -3612,7 +3601,7 @@ expected: print.model.term
                 model.CaseAlternative{
                   name = model.Name{"nothing"},
                   handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -3637,7 +3626,7 @@ actual: print.model.term
                     handler = model.Term{
                       lambda = model.Lambda{
                         parameter = model.Name{"a"},
-                        domain = none⟨Type⟩,
+                        domain = none⟨model.Type⟩,
                         body = model.Term{variable = model.Name{"a"}}}}},
                   model.CaseAlternative{
                     name = model.Name{"nothing"},
@@ -3652,12 +3641,12 @@ actual: print.model.term
                             handler = model.Term{
                               lambda = model.Lambda{
                                 parameter = model.Name{"b"},
-                                domain = none⟨Type⟩,
+                                domain = none⟨model.Type⟩,
                                 body = model.Term{variable = model.Name{"b"}}}}},
                           model.CaseAlternative{
                             name = model.Name{"nothing"},
                             handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}]}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -3675,7 +3664,7 @@ expected: print.model.term
                   handler = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"a"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{variable = model.Name{"a"}}}}},
                 model.CaseAlternative{
                   name = model.Name{"nothing"},
@@ -3690,12 +3679,12 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"b"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"b"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}]}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -3720,7 +3709,7 @@ actual: print.model.term
                     handler = model.Term{
                       lambda = model.Lambda{
                         parameter = model.Name{"a"},
-                        domain = none⟨Type⟩,
+                        domain = none⟨model.Type⟩,
                         body = model.Term{
                           application = model.Application{
                             function = model.Term{
@@ -3736,7 +3725,7 @@ actual: print.model.term
                                     handler = model.Term{
                                       lambda = model.Lambda{
                                         parameter = model.Name{"b"},
-                                        domain = none⟨Type⟩,
+                                        domain = none⟨model.Type⟩,
                                         body = model.Term{variable = model.Name{"b"}}}}},
                                   model.CaseAlternative{
                                     name = model.Name{"nothing"},
@@ -3744,7 +3733,7 @@ actual: print.model.term
                   model.CaseAlternative{
                     name = model.Name{"nothing"},
                     handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -3760,7 +3749,7 @@ expected: print.model.term
                   term = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"a"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{
                         cases = model.CaseStatement{
                           typeName = model.Name{"Optional"},
@@ -3772,12 +3761,12 @@ expected: print.model.term
                               handler = model.Term{
                                 lambda = model.Lambda{
                                   parameter = model.Name{"b"},
-                                  domain = none⟨Type⟩,
+                                  domain = none⟨model.Type⟩,
                                   body = model.Term{variable = model.Name{"b"}}}}},
                             model.CaseAlternative{
                               name = model.Name{"nothing"},
                               handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 cases = model.CaseStatement{
                   typeName = model.Name{"Optional"},
@@ -3789,7 +3778,7 @@ expected: print.model.term
                       handler = model.Term{
                         lambda = model.Lambda{
                           parameter = model.Name{"a"},
-                          domain = none⟨Type⟩,
+                          domain = none⟨model.Type⟩,
                           body = model.Term{
                             application = model.Application{
                               function = model.Term{
@@ -3803,7 +3792,7 @@ expected: print.model.term
                     model.CaseAlternative{
                       name = model.Name{"nothing"},
                       handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -3830,7 +3819,7 @@ actual: print.model.term
                         handler = model.Term{
                           lambda = model.Lambda{
                             parameter = model.Name{"a"},
-                            domain = none⟨Type⟩,
+                            domain = none⟨model.Type⟩,
                             body = model.Term{variable = model.Name{"a"}}}}},
                       model.CaseAlternative{
                         name = model.Name{"nothing"},
@@ -3843,7 +3832,7 @@ actual: print.model.term
                                   application = model.Application{
                                     function = model.Term{variable = model.Name{"g"}},
                                     argument = model.Term{variable = model.Name{"x"}}}},
-                                typeScheme = none⟨TypeScheme⟩}],
+                                typeScheme = none⟨model.TypeScheme⟩}],
                             body = model.Term{
                               application = model.Application{
                                 function = model.Term{
@@ -3856,7 +3845,7 @@ actual: print.model.term
                                         handler = model.Term{
                                           lambda = model.Lambda{
                                             parameter = model.Name{"y"},
-                                            domain = none⟨Type⟩,
+                                            domain = none⟨model.Type⟩,
                                             body = model.Term{variable = model.Name{"y"}}}}},
                                       model.CaseAlternative{
                                         name = model.Name{"err"},
@@ -3864,7 +3853,7 @@ actual: print.model.term
                                 argument = model.Term{
                                   variable = model.Name{"b"}}}}}}}]}},
                 argument = model.Term{variable = model.Name{"x"}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -3884,7 +3873,7 @@ expected: print.model.term
                       handler = model.Term{
                         lambda = model.Lambda{
                           parameter = model.Name{"a"},
-                          domain = none⟨Type⟩,
+                          domain = none⟨model.Type⟩,
                           body = model.Term{variable = model.Name{"a"}}}}},
                     model.CaseAlternative{
                       name = model.Name{"nothing"},
@@ -3897,7 +3886,7 @@ expected: print.model.term
                                 application = model.Application{
                                   function = model.Term{variable = model.Name{"g"}},
                                   argument = model.Term{variable = model.Name{"x"}}}},
-                              typeScheme = none⟨TypeScheme⟩}],
+                              typeScheme = none⟨model.TypeScheme⟩}],
                           body = model.Term{
                             let = model.Let{
                               bindings = [
@@ -3913,12 +3902,12 @@ expected: print.model.term
                                           handler = model.Term{
                                             lambda = model.Lambda{
                                               parameter = model.Name{"y"},
-                                              domain = none⟨Type⟩,
+                                              domain = none⟨model.Type⟩,
                                               body = model.Term{variable = model.Name{"y"}}}}},
                                         model.CaseAlternative{
                                           name = model.Name{"err"},
                                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                                  typeScheme = none⟨TypeScheme⟩}],
+                                  typeScheme = none⟨model.TypeScheme⟩}],
                               body = model.Term{
                                 application = model.Application{
                                   function = model.Term{
@@ -3926,7 +3915,7 @@ expected: print.model.term
                                   argument = model.Term{
                                     variable = model.Name{"b"}}}}}}}}}]}},
               argument = model.Term{variable = model.Name{"x"}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -3953,7 +3942,7 @@ actual: print.model.term
                         handler = model.Term{
                           lambda = model.Lambda{
                             parameter = model.Name{"a"},
-                            domain = none⟨Type⟩,
+                            domain = none⟨model.Type⟩,
                             body = model.Term{
                               let = model.Let{
                                 bindings = [
@@ -3963,7 +3952,7 @@ actual: print.model.term
                                       application = model.Application{
                                         function = model.Term{variable = model.Name{"h"}},
                                         argument = model.Term{variable = model.Name{"a"}}}},
-                                    typeScheme = none⟨TypeScheme⟩}],
+                                    typeScheme = none⟨model.TypeScheme⟩}],
                                 body = model.Term{
                                   application = model.Application{
                                     function = model.Term{
@@ -3976,7 +3965,7 @@ actual: print.model.term
                                             handler = model.Term{
                                               lambda = model.Lambda{
                                                 parameter = model.Name{"y"},
-                                                domain = none⟨Type⟩,
+                                                domain = none⟨model.Type⟩,
                                                 body = model.Term{variable = model.Name{"y"}}}}},
                                           model.CaseAlternative{
                                             name = model.Name{"err"},
@@ -3987,7 +3976,7 @@ actual: print.model.term
                         name = model.Name{"nothing"},
                         handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
                 argument = model.Term{variable = model.Name{"x"}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -4007,7 +3996,7 @@ expected: print.model.term
                       handler = model.Term{
                         lambda = model.Lambda{
                           parameter = model.Name{"a"},
-                          domain = none⟨Type⟩,
+                          domain = none⟨model.Type⟩,
                           body = model.Term{
                             let = model.Let{
                               bindings = [
@@ -4017,7 +4006,7 @@ expected: print.model.term
                                     application = model.Application{
                                       function = model.Term{variable = model.Name{"h"}},
                                       argument = model.Term{variable = model.Name{"a"}}}},
-                                  typeScheme = none⟨TypeScheme⟩}],
+                                  typeScheme = none⟨model.TypeScheme⟩}],
                               body = model.Term{
                                 let = model.Let{
                                   bindings = [
@@ -4033,12 +4022,12 @@ expected: print.model.term
                                               handler = model.Term{
                                                 lambda = model.Lambda{
                                                   parameter = model.Name{"y"},
-                                                  domain = none⟨Type⟩,
+                                                  domain = none⟨model.Type⟩,
                                                   body = model.Term{variable = model.Name{"y"}}}}},
                                             model.CaseAlternative{
                                               name = model.Name{"err"},
                                               handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                                      typeScheme = none⟨TypeScheme⟩}],
+                                      typeScheme = none⟨model.TypeScheme⟩}],
                                   body = model.Term{
                                     application = model.Application{
                                       function = model.Term{
@@ -4049,7 +4038,7 @@ expected: print.model.term
                       name = model.Name{"nothing"},
                       handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
               argument = model.Term{variable = model.Name{"x"}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -4076,13 +4065,13 @@ actual: print.model.term
                         handler = model.Term{
                           lambda = model.Lambda{
                             parameter = model.Name{"y"},
-                            domain = none⟨Type⟩,
+                            domain = none⟨model.Type⟩,
                             body = model.Term{variable = model.Name{"y"}}}}},
                       model.CaseAlternative{
                         name = model.Name{"nothing"},
                         handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
                 argument = model.Term{variable = model.Name{"x"}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -4102,13 +4091,13 @@ expected: print.model.term
                       handler = model.Term{
                         lambda = model.Lambda{
                           parameter = model.Name{"y"},
-                          domain = none⟨Type⟩,
+                          domain = none⟨model.Type⟩,
                           body = model.Term{variable = model.Name{"y"}}}}},
                     model.CaseAlternative{
                       name = model.Name{"nothing"},
                       handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
               argument = model.Term{variable = model.Name{"x"}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -4138,14 +4127,14 @@ actual: print.model.term
                             handler = model.Term{
                               lambda = model.Lambda{
                                 parameter = model.Name{"y"},
-                                domain = none⟨Type⟩,
+                                domain = none⟨model.Type⟩,
                                 body = model.Term{variable = model.Name{"y"}}}}},
                           model.CaseAlternative{
                             name = model.Name{"nothing"},
                             handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
                     argument = model.Term{
                       variable = model.Name{"x"}}}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -4168,12 +4157,12 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -4184,7 +4173,7 @@ expected: print.model.term
                         variable = model.Name{"_hoist_f_1"}},
                       argument = model.Term{
                         variable = model.Name{"x"}}}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -4204,7 +4193,7 @@ actual: print.model.term
                 function = model.Term{
                   lambda = model.Lambda{
                     parameter = model.Name{"a"},
-                    domain = none⟨Type⟩,
+                    domain = none⟨model.Type⟩,
                     body = model.Term{
                       application = model.Application{
                         function = model.Term{
@@ -4217,7 +4206,7 @@ actual: print.model.term
                                 handler = model.Term{
                                   lambda = model.Lambda{
                                     parameter = model.Name{"y"},
-                                    domain = none⟨Type⟩,
+                                    domain = none⟨model.Type⟩,
                                     body = model.Term{variable = model.Name{"y"}}}}},
                               model.CaseAlternative{
                                 name = model.Name{"nothing"},
@@ -4225,7 +4214,7 @@ actual: print.model.term
                         argument = model.Term{
                           variable = model.Name{"a"}}}}}},
                 argument = model.Term{variable = model.Name{"x"}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -4248,18 +4237,18 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
-                  typeScheme = none⟨TypeScheme⟩}],
+                  typeScheme = none⟨model.TypeScheme⟩}],
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"a"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{
                         application = model.Application{
                           function = model.Term{
@@ -4268,7 +4257,7 @@ expected: print.model.term
                             variable = model.Name{"a"}}}}}},
                   argument = model.Term{
                     variable = model.Name{"x"}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```
 
@@ -4286,7 +4275,7 @@ actual: print.model.term
             term = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"a"},
-                domain = none⟨Type⟩,
+                domain = none⟨model.Type⟩,
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -4299,14 +4288,14 @@ actual: print.model.term
                             handler = model.Term{
                               lambda = model.Lambda{
                                 parameter = model.Name{"y"},
-                                domain = none⟨Type⟩,
+                                domain = none⟨model.Type⟩,
                                 body = model.Term{variable = model.Name{"y"}}}}},
                           model.CaseAlternative{
                             name = model.Name{"nothing"},
                             handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
                     argument = model.Term{
                       variable = model.Name{"a"}}}}}},
-            typeScheme = none⟨TypeScheme⟩}],
+            typeScheme = none⟨model.TypeScheme⟩}],
         body = model.Term{variable = model.Name{"f"}}}})
 expected: print.model.term
   model.Term{
@@ -4317,7 +4306,7 @@ expected: print.model.term
           term = model.Term{
             lambda = model.Lambda{
               parameter = model.Name{"a"},
-              domain = none⟨Type⟩,
+              domain = none⟨model.Type⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -4330,13 +4319,13 @@ expected: print.model.term
                           handler = model.Term{
                             lambda = model.Lambda{
                               parameter = model.Name{"y"},
-                              domain = none⟨Type⟩,
+                              domain = none⟨model.Type⟩,
                               body = model.Term{variable = model.Name{"y"}}}}},
                         model.CaseAlternative{
                           name = model.Name{"nothing"},
                           handler = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 0:int32}}}}]}},
                   argument = model.Term{
                     variable = model.Name{"a"}}}}}},
-          typeScheme = none⟨TypeScheme⟩}],
+          typeScheme = none⟨model.TypeScheme⟩}],
       body = model.Term{variable = model.Name{"f"}}}}
 ```

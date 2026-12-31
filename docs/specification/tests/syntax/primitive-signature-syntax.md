@@ -41,7 +41,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule
     "module test.alpha\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha (char: int32) : boolean")
-expected: "# hydra-syntax: 2\nmodule test.alpha\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha : (char: int32) → boolean"
+expected: "# hydra-syntax: 3\nmodule test.alpha\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\n## Test whether a character is alphabetic.\n##\n## @param char: the character to test, as a Unicode code point\n## @return true if the character is alphabetic\nprimitive isAlpha : (char: int32) → boolean"
 ```
 
 #### a primitive's multi-parameter named signature round-trips with no doc comment (#837 card 87)
@@ -51,7 +51,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule "module test.multi\n\nprimitive add (x: int32, y: int32) : int32")
-expected: "# hydra-syntax: 2\nmodule test.multi\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive add : (x: int32) → (y: int32) → int32"
+expected: "# hydra-syntax: 3\nmodule test.multi\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive add : (x: int32) → (y: int32) → int32"
 ```
 
 #### a primitive's zero-parameter named signature round-trips (#837 card 87)
@@ -61,7 +61,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule "module test.noparam\n\nprimitive currentTime () : int32")
-expected: "# hydra-syntax: 2\nmodule test.noparam\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive currentTime : int32"
+expected: "# hydra-syntax: 3\nmodule test.noparam\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive currentTime : int32"
 ```
 
 #### a primitive's '@param' doc line sets the parameter's description

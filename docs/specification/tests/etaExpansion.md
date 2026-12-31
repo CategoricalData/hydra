@@ -7,6 +7,7 @@ Generated from the kernel test module `hydra.core.test.etaExpansion` (`packages/
 Names in the cases below are printed using these imports:
 
 ```
+import hydra.core.errors as errors
 import hydra.core.lib.eithers as eithers
 import hydra.core.lib.strings as strings
 import hydra.core.model as model
@@ -26,8 +27,8 @@ import hydra.core.testing as testing
 ##### unary primitive
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -39,8 +40,8 @@ expected: print.model.term model.Term{variable = model.Name{"hydra.core.lib.stri
 ##### binary primitive
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -54,8 +55,8 @@ expected: print.model.term model.Term{variable = model.Name{"hydra.core.lib.stri
 ##### binary primitive with one argument
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -86,8 +87,8 @@ expected: print.model.term
 ##### ternary primitive with one argument
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -126,8 +127,8 @@ expected: print.model.term
 ##### unary primitive
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -148,8 +149,8 @@ expected: print.model.term
 ##### binary primitive
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -184,8 +185,8 @@ expected: print.model.term
 ###### projection without argument
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -211,8 +212,8 @@ expected: print.model.term
 ###### projection with argument
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -237,8 +238,8 @@ expected: print.model.term
 ###### projection applied to a record
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -275,8 +276,8 @@ expected: print.model.term
 ###### projection in a list
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -306,8 +307,8 @@ expected: print.model.term
 ###### projection in a tuple
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -337,8 +338,8 @@ expected: print.model.term
 ###### projection in let binding
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -379,8 +380,8 @@ expected: print.model.term
 ###### projection in lambda body
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -417,8 +418,8 @@ expected: print.model.term
 ###### projection of function-valued field applied to arguments should not be expanded
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -545,8 +546,8 @@ expected: print.model.term
 ##### polymorphic identity function
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -573,7 +574,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{variable = model.Name{"id"}}}})
 expected: print.model.term
   model.Term{
@@ -598,15 +599,15 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{variable = model.Name{"id"}}}}
 ```
 
 ##### monomorphic partially applied primitive
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -634,7 +635,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       list = model.Type{
                         literal = model.LiteralType{
                           `string`}}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{variable = model.Name{"partial"}}}})
 expected: print.model.term
   model.Term{
@@ -668,15 +669,15 @@ expected: print.model.term
                     list = model.Type{
                       literal = model.LiteralType{
                         `string`}}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{variable = model.Name{"partial"}}}}
 ```
 
 ##### monomorphic projection
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -699,7 +700,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     codomain = model.Type{
                       literal = model.LiteralType{
                         `string`}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{variable = model.Name{"getter"}}}})
 expected: print.model.term
   model.Term{
@@ -728,7 +729,7 @@ expected: print.model.term
                   codomain = model.Type{
                     literal = model.LiteralType{
                       `string`}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{variable = model.Name{"getter"}}}}
 ```
 
@@ -737,8 +738,8 @@ expected: print.model.term
 ##### polymorphic variable with type application
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -765,7 +766,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{
           typeApplication = model.TypeApplicationTerm{
             body = model.Term{
@@ -796,7 +797,7 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{
         typeApplication = model.TypeApplicationTerm{
           body = model.Term{
@@ -809,8 +810,8 @@ expected: print.model.term
 ##### type application of identity applied to binary function with no arguments
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -837,7 +838,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -883,7 +884,7 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -911,8 +912,8 @@ expected: print.model.term
 ##### type application of identity applied to partially applied binary function
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -939,7 +940,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -985,7 +986,7 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -1021,8 +1022,8 @@ expected: print.model.term
 ##### type application of identity applied to fully applied binary function
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -1049,7 +1050,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1095,7 +1096,7 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -1123,8 +1124,8 @@ expected: print.model.term
 ##### type application of identity applied to binary function, then applied to one argument
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -1151,7 +1152,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1202,7 +1203,7 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{
         lambda = model.Lambda{
           parameter = model.Name{"v1"},
@@ -1243,8 +1244,8 @@ expected: print.model.term
 ##### type application of identity applied to binary function, then fully applied to two arguments
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -1271,7 +1272,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                       variable = model.Name{"a"}},
                     codomain = model.Type{
                       variable = model.Name{"a"}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1327,7 +1328,7 @@ expected: print.model.term
                     variable = model.Name{"a"}},
                   codomain = model.Type{
                     variable = model.Name{"a"}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -1369,8 +1370,8 @@ expected: print.model.term
 ##### lambda returning bare binary primitive
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -1391,8 +1392,8 @@ expected: print.model.term
 ##### lambda returning bare unary primitive
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -1413,8 +1414,8 @@ expected: print.model.term
 ##### lambda returning partially applied primitive
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -1455,8 +1456,8 @@ expected: print.model.term
 ##### lambda returning fully applied primitive
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -1497,8 +1498,8 @@ expected: print.model.term
 ##### lambda returning bare projection
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -1533,8 +1534,8 @@ expected: print.model.term
 ##### nested lambdas with partial application in body
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -1581,8 +1582,8 @@ expected: print.model.term
 ##### lambda returning lambda returning partial application
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -1641,8 +1642,8 @@ expected: print.model.term
 ##### simple
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -1693,7 +1694,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                             codomain = model.Type{
                               literal = model.LiteralType{
                                 `string`}}}}}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1748,7 +1749,7 @@ expected: print.model.term
                           codomain = model.Type{
                             literal = model.LiteralType{
                               `string`}}}}}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{
         lambda = model.Lambda{
           parameter = model.Name{"v1"},
@@ -1777,8 +1778,8 @@ expected: print.model.term
 ##### in a fold
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -1829,7 +1830,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                             codomain = model.Type{
                               literal = model.LiteralType{
                                 `string`}}}}}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{
           application = model.Application{
             function = model.Term{
@@ -1907,7 +1908,7 @@ expected: print.model.term
                           codomain = model.Type{
                             literal = model.LiteralType{
                               `string`}}}}}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{
         application = model.Application{
           function = model.Term{
@@ -1959,8 +1960,8 @@ expected: print.model.term
 ##### within another let binding
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -2016,7 +2017,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                                     codomain = model.Type{
                                       literal = model.LiteralType{
                                         `string`}}}}}}}},
-                        constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                        constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
                 body = model.Term{
                   application = model.Application{
                     function = model.Term{
@@ -2039,7 +2040,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                         codomain = model.Type{
                           literal = model.LiteralType{
                             `string`}}}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{`unit`}}})
 expected: print.model.term
   model.Term{
@@ -2093,7 +2094,7 @@ expected: print.model.term
                                   codomain = model.Type{
                                     literal = model.LiteralType{
                                       `string`}}}}}}}},
-                      constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                      constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"v1"},
@@ -2132,7 +2133,7 @@ expected: print.model.term
                       codomain = model.Type{
                         literal = model.LiteralType{
                           `string`}}}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{`unit`}}}
 ```
 
@@ -2143,8 +2144,8 @@ expected: print.model.term
 ##### non-applied case statement
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -2189,8 +2190,8 @@ expected: print.model.term
 ##### applied case statement
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -2253,8 +2254,8 @@ expected: print.model.term
 ##### applied case statement in lambda
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -2315,8 +2316,8 @@ expected: print.model.term
 ##### non-applied case statement
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -2349,7 +2350,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     codomain = model.Type{
                       literal = model.LiteralType{
                         `string`}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{literal = model.Literal{string = "ignored"}}}})
 expected: print.model.term
   model.Term{
@@ -2388,15 +2389,15 @@ expected: print.model.term
                   codomain = model.Type{
                     literal = model.LiteralType{
                       `string`}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{literal = model.Literal{string = "ignored"}}}}
 ```
 
 ##### applied case statement
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -2435,7 +2436,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             typeScheme = given model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{literal = model.LiteralType{`string`}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{literal = model.Literal{string = "ignored"}}}})
 expected: print.model.term
   model.Term{
@@ -2472,15 +2473,15 @@ expected: print.model.term
           typeScheme = given model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{literal = model.LiteralType{`string`}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{literal = model.Literal{string = "ignored"}}}}
 ```
 
 ##### applied case statement in lambda
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -2525,7 +2526,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     codomain = model.Type{
                       literal = model.LiteralType{
                         `string`}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{literal = model.Literal{string = "ignored"}}}})
 expected: print.model.term
   model.Term{
@@ -2568,7 +2569,7 @@ expected: print.model.term
                   codomain = model.Type{
                     literal = model.LiteralType{
                       `string`}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{literal = model.Literal{string = "ignored"}}}}
 ```
 
@@ -2577,8 +2578,8 @@ expected: print.model.term
 ##### non-applied UnionPolymorphicRecursive
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -2631,7 +2632,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     codomain = model.Type{
                       literal = model.LiteralType{
                         `string`}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{variable = model.Name{"test"}}}})
 expected: print.model.term
   model.Term{
@@ -2690,15 +2691,15 @@ expected: print.model.term
                   codomain = model.Type{
                     literal = model.LiteralType{
                       `string`}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{variable = model.Name{"test"}}}}
 ```
 
 ##### applied UnionPolymorphicRecursive with int32
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -2756,7 +2757,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             typeScheme = given model.TypeScheme{
                 variables = []⟨model.Name⟩,
                 body = model.Type{literal = model.LiteralType{`string`}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{variable = model.Name{"test"}}}})
 expected: print.model.term
   model.Term{
@@ -2812,15 +2813,15 @@ expected: print.model.term
           typeScheme = given model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{literal = model.LiteralType{`string`}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{variable = model.Name{"test"}}}}
 ```
 
 ##### applied UnionPolymorphicRecursive with int32 in lambda
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -2888,7 +2889,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     codomain = model.Type{
                       literal = model.LiteralType{
                         `string`}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{variable = model.Name{"test"}}}})
 expected: print.model.term
   model.Term{
@@ -2954,15 +2955,15 @@ expected: print.model.term
                   codomain = model.Type{
                     literal = model.LiteralType{
                       `string`}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{variable = model.Name{"test"}}}}
 ```
 
 ##### applied generic UnionPolymorphicRecursive in lambda
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -3025,7 +3026,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                         codomain = model.Type{
                           literal = model.LiteralType{
                             `string`}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
             body = model.Term{
               typeApplication = model.TypeApplicationTerm{
                 body = model.Term{
@@ -3091,7 +3092,7 @@ expected: print.model.term
                       codomain = model.Type{
                         literal = model.LiteralType{
                           `string`}}}},
-                  constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                  constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
           body = model.Term{
             typeApplication = model.TypeApplicationTerm{
               body = model.Term{
@@ -3105,8 +3106,8 @@ expected: print.model.term
 ##### variable reference in case branch is expanded
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -3127,7 +3128,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
                     codomain = model.Type{
                       literal = model.LiteralType{
                         `string`}}}},
-                constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+                constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
         body = model.Term{
           cases = model.CaseStatement{
             typeName = testTypes.testTypeUnionMonomorphicName,
@@ -3169,7 +3170,7 @@ expected: print.model.term
                   codomain = model.Type{
                     literal = model.LiteralType{
                       `string`}}}},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}}],
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}],
       body = model.Term{
         lambda = model.Lambda{
           parameter = model.Name{"v1"},
@@ -3218,8 +3219,8 @@ expected: print.model.term
 ##### bare primitive in case branch is expanded
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -3299,8 +3300,8 @@ expected: print.model.term
 ##### variable reference outside case branch is not expanded
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -3327,8 +3328,8 @@ expected: print.model.term
 ##### bare primitive outside case branch is not expanded
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -3342,8 +3343,8 @@ expected: print.model.term model.Term{variable = model.Name{"hydra.core.lib.stri
 #### applied case statement
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext
@@ -3554,8 +3555,8 @@ expected: print.model.term
 #### applied projection
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "ETA ERROR: " "failed")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "ETA ERROR: " "failed")
   (λresult:model.Term. print.model.term result)
   (reduction.etaExpandTypedTerm
     testGraph.testContext

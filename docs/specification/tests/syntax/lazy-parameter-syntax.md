@@ -38,7 +38,7 @@ import hydra.core.typing as typing
 ```
 actual: print.model.termSignature
   typing.TermSignature{
-    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩}],
+    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"p"},
@@ -74,7 +74,7 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
   (core.parseTermSignature
     (print.model.termSignature
       typing.TermSignature{
-        typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩}],
+        typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩}],
         parameters = [
           typing.Parameter{
             name = given model.Name{"p"},
@@ -100,7 +100,7 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
           annotations = none⟨map model.Name model.Term⟩}}))
 expected: print.model.termSignature
   typing.TermSignature{
-    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩}],
+    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"p"},
@@ -132,8 +132,8 @@ expected: print.model.termSignature
 actual: print.model.termSignature
   typing.TermSignature{
     typeParameters = [
-      typing.TypeParameter{name = model.Name{"k"}, constraints = []⟨TypeClassConstraint⟩},
-      typing.TypeParameter{name = model.Name{"v"}, constraints = []⟨TypeClassConstraint⟩}],
+      typing.TypeParameter{name = model.Name{"k"}, constraints = []⟨model.TypeClassConstraint⟩},
+      typing.TypeParameter{name = model.Name{"v"}, constraints = []⟨model.TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"def"},
@@ -179,8 +179,8 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
     (print.model.termSignature
       typing.TermSignature{
         typeParameters = [
-          typing.TypeParameter{name = model.Name{"k"}, constraints = []⟨TypeClassConstraint⟩},
-          typing.TypeParameter{name = model.Name{"v"}, constraints = []⟨TypeClassConstraint⟩}],
+          typing.TypeParameter{name = model.Name{"k"}, constraints = []⟨model.TypeClassConstraint⟩},
+          typing.TypeParameter{name = model.Name{"v"}, constraints = []⟨model.TypeClassConstraint⟩}],
         parameters = [
           typing.Parameter{
             name = given model.Name{"def"},
@@ -216,8 +216,8 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
 expected: print.model.termSignature
   typing.TermSignature{
     typeParameters = [
-      typing.TypeParameter{name = model.Name{"k"}, constraints = []⟨TypeClassConstraint⟩},
-      typing.TypeParameter{name = model.Name{"v"}, constraints = []⟨TypeClassConstraint⟩}],
+      typing.TypeParameter{name = model.Name{"k"}, constraints = []⟨model.TypeClassConstraint⟩},
+      typing.TypeParameter{name = model.Name{"v"}, constraints = []⟨model.TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"def"},
@@ -258,8 +258,8 @@ expected: print.model.termSignature
 actual: print.model.termSignature
   typing.TermSignature{
     typeParameters = [
-      typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩},
-      typing.TypeParameter{name = model.Name{"y"}, constraints = []⟨TypeClassConstraint⟩}],
+      typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩},
+      typing.TypeParameter{name = model.Name{"y"}, constraints = []⟨model.TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"m"},
@@ -299,8 +299,8 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
     (print.model.termSignature
       typing.TermSignature{
         typeParameters = [
-          typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩},
-          typing.TypeParameter{name = model.Name{"y"}, constraints = []⟨TypeClassConstraint⟩}],
+          typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩},
+          typing.TypeParameter{name = model.Name{"y"}, constraints = []⟨model.TypeClassConstraint⟩}],
         parameters = [
           typing.Parameter{
             name = given model.Name{"m"},
@@ -330,8 +330,8 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
 expected: print.model.termSignature
   typing.TermSignature{
     typeParameters = [
-      typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩},
-      typing.TypeParameter{name = model.Name{"y"}, constraints = []⟨TypeClassConstraint⟩}],
+      typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩},
+      typing.TypeParameter{name = model.Name{"y"}, constraints = []⟨model.TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"m"},
@@ -365,7 +365,7 @@ expected: print.model.termSignature
 ```
 actual: print.model.termSignature
   typing.TermSignature{
-    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩}],
+    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"p"},
@@ -395,7 +395,7 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
   (core.parseTermSignature
     (print.model.termSignature
       typing.TermSignature{
-        typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩}],
+        typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩}],
         parameters = [
           typing.Parameter{
             name = given model.Name{"p"},
@@ -415,7 +415,7 @@ actual: eithers.either⟨string⟩⟨typing.TermSignature⟩⟨string⟩
           annotations = none⟨map model.Name model.Term⟩}}))
 expected: print.model.termSignature
   typing.TermSignature{
-    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨TypeClassConstraint⟩}],
+    typeParameters = [typing.TypeParameter{name = model.Name{"x"}, constraints = []⟨model.TypeClassConstraint⟩}],
     parameters = [
       typing.Parameter{
         name = given model.Name{"p"},

@@ -72,3 +72,13 @@ actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
   (core.parseTerm "a +b")
 expected: "parse error"
 ```
+
+#### parse error precedence: a projection chain must be applied to an argument
+
+```
+actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
+  (λe:string. "parse error")
+  (λt2:model.Term. print.model.term t2)
+  (core.parseTerm "Person/info/email")
+expected: "parse error"
+```

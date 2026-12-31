@@ -336,5 +336,5 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule "module test.pann\n\nprimitive f (x: int32 @{tag = \"x\"}) : string @{tag = \"y\"}")
-expected: "# hydra-syntax: 2\nmodule test.pann\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive f : (x: int32 @{tag = \"x\"}) → string @{tag = \"y\"}"
+expected: "# hydra-syntax: 3\nmodule test.pann\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive f : (x: int32 @{tag = \"x\"}) → string @{tag = \"y\"}"
 ```

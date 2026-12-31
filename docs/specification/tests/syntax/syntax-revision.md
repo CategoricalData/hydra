@@ -1270,7 +1270,7 @@ actual: print.packaging.typeDefinition
                     variable = model.Name{"a"}},
                   second = model.Type{
                     variable = model.Name{"b"}}}}}}}},
-      constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}
+      constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}
 expected: "type Pair a b = (a, b)"
 ```
 

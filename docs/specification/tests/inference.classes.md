@@ -7,6 +7,7 @@ Generated from the kernel test module `hydra.core.test.inference.classes` (`pack
 Names in the cases below are printed using these imports:
 
 ```
+import hydra.core.errors as errors
 import hydra.core.inference as inference
 import hydra.core.lib.eithers as eithers
 import hydra.core.lib.pairs as pairs
@@ -16,6 +17,7 @@ import hydra.core.print.model as print.model
 import hydra.core.test.testGraph as testGraph
 import hydra.core.test.testTypes as testTypes
 import hydra.core.testing as testing
+import hydra.core.typing as typing
 ```
 
 ## Type classes
@@ -27,11 +29,11 @@ import hydra.core.testing as testing
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -62,11 +64,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -107,11 +109,11 @@ expected: print.model.typeScheme
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -150,11 +152,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -178,11 +180,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -217,11 +219,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -250,11 +252,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -281,11 +283,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -316,11 +318,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -351,11 +353,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -385,11 +387,11 @@ expected: print.model.typeScheme
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -426,11 +428,11 @@ expected: print.model.typeScheme
 ##### #4
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -468,11 +470,11 @@ expected: print.model.typeScheme
 ##### #5
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -494,11 +496,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -522,11 +524,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -553,11 +555,11 @@ expected: print.model.typeScheme
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -584,11 +586,11 @@ expected: print.model.typeScheme
 ##### #4
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -623,11 +625,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -653,11 +655,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -684,11 +686,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -713,11 +715,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -742,11 +744,11 @@ expected: print.model.typeScheme
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -771,11 +773,11 @@ expected: print.model.typeScheme
 ##### #4
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -797,11 +799,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -825,11 +827,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -853,11 +855,11 @@ expected: print.model.typeScheme
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -888,11 +890,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -931,11 +933,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -983,11 +985,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1025,11 +1027,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1074,11 +1076,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1121,11 +1123,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1179,11 +1181,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1234,11 +1236,11 @@ expected: print.model.typeScheme
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1278,11 +1280,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1333,11 +1335,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1379,11 +1381,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1445,11 +1447,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1497,11 +1499,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1556,11 +1558,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1608,11 +1610,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1688,11 +1690,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1740,11 +1742,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1785,11 +1787,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1848,11 +1850,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1878,11 +1880,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1919,11 +1921,11 @@ expected: print.model.typeScheme
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1944,11 +1946,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -1987,11 +1989,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2017,11 +2019,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2056,11 +2058,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2097,11 +2099,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2144,11 +2146,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2173,11 +2175,11 @@ expected: print.model.typeScheme
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2210,11 +2212,11 @@ expected: print.model.typeScheme
 ##### #4
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2253,13 +2255,13 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "FAIL")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). strings.concat2
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. "FAIL")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). strings.concat2
       "unexpected: "
       (print.model.typeScheme
         (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2308,13 +2310,13 @@ expected: "FAIL"
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "FAIL")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). strings.concat2
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. "FAIL")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). strings.concat2
       "unexpected: "
       (print.model.typeScheme
         (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2343,13 +2345,13 @@ expected: "FAIL"
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "FAIL")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). strings.concat2
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. "FAIL")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). strings.concat2
       "unexpected: "
       (print.model.typeScheme
         (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2385,13 +2387,13 @@ expected: "FAIL"
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "FAIL")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). strings.concat2
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. "FAIL")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). strings.concat2
       "unexpected: "
       (print.model.typeScheme
         (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2425,13 +2427,13 @@ expected: "FAIL"
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "FAIL")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). strings.concat2
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. "FAIL")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). strings.concat2
       "unexpected: "
       (print.model.typeScheme
         (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2469,13 +2471,13 @@ expected: "FAIL"
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "FAIL")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). strings.concat2
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. "FAIL")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). strings.concat2
       "unexpected: "
       (print.model.typeScheme
         (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+          (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
             result))))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2532,11 +2534,11 @@ expected: "FAIL"
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2588,11 +2590,11 @@ expected: print.model.typeScheme
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -2629,11 +2631,11 @@ expected: print.model.typeScheme
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext

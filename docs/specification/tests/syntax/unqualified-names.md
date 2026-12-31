@@ -61,8 +61,8 @@ actual: print.packaging.moduleDefinitionWith
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.logic.ifElse"}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
-expected: "# hydra-syntax: 2\nmodule hydra.example.ambiguous\n\nimport hydra.logic\n\ntype UsesIfElse = ifElse"
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+expected: "# hydra-syntax: 3\nmodule hydra.example.ambiguous\n\nimport hydra.logic\n\ntype UsesIfElse = ifElse"
 ```
 
 #### the unreferenced-import case round-trips (module->print->parse with the same universe)
@@ -121,7 +121,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.logic.ifElse"}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
 expected: strings.concat
   [
     packaging.ModuleName/
@@ -141,7 +141,7 @@ expected: strings.concat
                   variables = []⟨model.Name⟩,
                   body = model.Type{
                     variable = model.Name{"hydra.logic.ifElse"}},
-                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
+                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}),
     "\n",
     strings.join
       "\n"
@@ -169,7 +169,7 @@ expected: strings.concat
                     variables = []⟨model.Name⟩,
                     body = model.Type{
                       variable = model.Name{"hydra.logic.ifElse"}},
-                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
+                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))]
 ```
 
 #### a cross-module one-field construct over a KNOWN union type name parses as an injection, not a record (#5/#837)
@@ -266,7 +266,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.used.shared"}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
 expected: print.packaging.moduleDefinitionWith
   (maps.fromList⟨packaging.ModuleName⟩⟨set model.Name⟩
     [
@@ -294,7 +294,7 @@ expected: print.packaging.moduleDefinitionWith
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.used.shared"}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
 ```
 
 #### an import's local name colliding with the module's OWN definition forces qualification
@@ -320,7 +320,7 @@ actual: print.packaging.moduleDefinitionWith
             body = model.Type{
               literal = model.LiteralType{
                 `string`}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
       packaging.Definition{
         type = packaging.TypeDefinition{
           name = model.Name{"hydra.example.ownclash.UsesLibWidget"},
@@ -329,8 +329,8 @@ actual: print.packaging.moduleDefinitionWith
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.lib.Widget"}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
-expected: "# hydra-syntax: 2\nmodule hydra.example.ownclash\n\nimport hydra.lib as lib\n\ntype Widget = string\n\ntype UsesLibWidget = lib.Widget"
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+expected: "# hydra-syntax: 3\nmodule hydra.example.ownclash\n\nimport hydra.lib as lib\n\ntype Widget = string\n\ntype UsesLibWidget = lib.Widget"
 ```
 
 #### own-definition/import local-name collision round-trips, resolving the bare name to the module's own definition
@@ -380,7 +380,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 body = model.Type{
                   literal = model.LiteralType{
                     `string`}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
           packaging.Definition{
             type = packaging.TypeDefinition{
               name = model.Name{"hydra.example.ownclash.UsesLibWidget"},
@@ -389,7 +389,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.lib.Widget"}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
 expected: strings.concat
   [
     packaging.ModuleName/
@@ -408,7 +408,7 @@ expected: strings.concat
                   body = model.Type{
                     literal = model.LiteralType{
                       `string`}},
-                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
             packaging.Definition{
               type = packaging.TypeDefinition{
                 name = model.Name{"hydra.example.ownclash.UsesLibWidget"},
@@ -417,7 +417,7 @@ expected: strings.concat
                   variables = []⟨model.Name⟩,
                   body = model.Type{
                     variable = model.Name{"hydra.lib.Widget"}},
-                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
+                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}),
     "\n",
     strings.join
       "\n"
@@ -444,7 +444,7 @@ expected: strings.concat
                     body = model.Type{
                       literal = model.LiteralType{
                         `string`}},
-                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}},
+                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}},
               packaging.Definition{
                 type = packaging.TypeDefinition{
                   name = model.Name{"hydra.example.ownclash.UsesLibWidget"},
@@ -453,7 +453,7 @@ expected: strings.concat
                     variables = []⟨model.Name⟩,
                     body = model.Type{
                       variable = model.Name{"hydra.lib.Widget"}},
-                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
+                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))]
 ```
 
 #### a same-local-name module that is NOT imported does not block bareness (scoped collision check)
@@ -482,8 +482,8 @@ actual: print.packaging.moduleDefinitionWith
             variables = []⟨model.Name⟩,
             body = model.Type{
               variable = model.Name{"hydra.logic.ifElse"}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
-expected: "# hydra-syntax: 2\nmodule hydra.example.unimported\n\nimport hydra.logic\n\ntype UsesIfElse = ifElse"
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
+expected: "# hydra-syntax: 3\nmodule hydra.example.unimported\n\nimport hydra.logic\n\ntype UsesIfElse = ifElse"
 ```
 
 #### scoped-collision bare module round-trips (module->print->parse with the same universe)
@@ -540,7 +540,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                 variables = []⟨model.Name⟩,
                 body = model.Type{
                   variable = model.Name{"hydra.logic.ifElse"}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
 expected: strings.concat
   [
     packaging.ModuleName/
@@ -558,7 +558,7 @@ expected: strings.concat
                   variables = []⟨model.Name⟩,
                   body = model.Type{
                     variable = model.Name{"hydra.logic.ifElse"}},
-                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}),
+                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}),
     "\n",
     strings.join
       "\n"
@@ -584,5 +584,5 @@ expected: strings.concat
                     variables = []⟨model.Name⟩,
                     body = model.Type{
                       variable = model.Name{"hydra.logic.ifElse"}},
-                    constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))]
+                    constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))]
 ```

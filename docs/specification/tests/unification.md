@@ -7,6 +7,7 @@ Generated from the kernel test module `hydra.core.test.unification` (`packages/h
 Names in the cases below are printed using these imports:
 
 ```
+import hydra.core.errors as errors
 import hydra.core.inference as inference
 import hydra.core.lexical as lexical
 import hydra.core.lib.eithers as eithers
@@ -339,8 +340,8 @@ expected: literals.printBoolean true
 #### unify identical int32 types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -351,7 +352,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -360,7 +361,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
     model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
@@ -380,8 +381,8 @@ expected: strings.concat
 #### unify identical string types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -392,7 +393,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -401,7 +402,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{literal = model.LiteralType{`string`}}
     model.Type{literal = model.LiteralType{`string`}}
@@ -421,8 +422,8 @@ expected: strings.concat
 #### unify identical variable types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -433,7 +434,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -442,7 +443,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{variable = model.Name{"a"}}
     model.Type{variable = model.Name{"a"}}
@@ -462,8 +463,8 @@ expected: strings.concat
 #### unify variable with int32
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -474,7 +475,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -483,7 +484,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{variable = model.Name{"a"}}
     model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
@@ -505,8 +506,8 @@ expected: strings.concat
 #### unify int32 with variable
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -517,7 +518,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -526,7 +527,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
     model.Type{variable = model.Name{"a"}}
@@ -548,8 +549,8 @@ expected: strings.concat
 #### unify two different variables
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -560,7 +561,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -569,7 +570,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{variable = model.Name{"a"}}
     model.Type{variable = model.Name{"b"}}
@@ -590,8 +591,8 @@ expected: strings.concat
 #### unify list of variables with list of int32
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -602,7 +603,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -611,7 +612,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{list = model.Type{variable = model.Name{"a"}}}
     model.Type{list = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
@@ -633,8 +634,8 @@ expected: strings.concat
 #### unify identical list types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -645,7 +646,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -654,7 +655,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{list = model.Type{literal = model.LiteralType{`string`}}}
     model.Type{list = model.Type{literal = model.LiteralType{`string`}}}
@@ -674,8 +675,8 @@ expected: strings.concat
 #### unify function types with variables
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -686,7 +687,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -695,7 +696,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{
       function = model.FunctionType{
@@ -728,8 +729,8 @@ expected: strings.concat
 #### unify identical function types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -740,7 +741,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -749,7 +750,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{
       function = model.FunctionType{
@@ -781,8 +782,8 @@ expected: strings.concat
 #### unify optional types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -793,7 +794,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -802,7 +803,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{optional = model.Type{variable = model.Name{"a"}}}
     model.Type{optional = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
@@ -824,8 +825,8 @@ expected: strings.concat
 #### unify pair types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -836,7 +837,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -845,7 +846,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{
       pair = model.PairType{
@@ -875,8 +876,8 @@ expected: strings.concat
 #### unify either types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -887,7 +888,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -896,7 +897,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{
       either = model.EitherType{
@@ -929,8 +930,8 @@ expected: strings.concat
 #### unify map types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -941,7 +942,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -950,7 +951,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{
       map = model.MapType{
@@ -980,8 +981,8 @@ expected: strings.concat
 #### unify set types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -992,7 +993,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1001,7 +1002,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{set = model.Type{variable = model.Name{"a"}}}
     model.Type{set = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
@@ -1023,8 +1024,8 @@ expected: strings.concat
 #### unify unit types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1035,7 +1036,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1044,7 +1045,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{`unit`}
     model.Type{`unit`}
@@ -1064,8 +1065,8 @@ expected: strings.concat
 #### fail to unify int32 with string
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1076,7 +1077,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1085,7 +1086,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
     model.Type{literal = model.LiteralType{`string`}}
@@ -1096,8 +1097,8 @@ expected: "failure"
 #### fail to unify list with function
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1108,7 +1109,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1117,7 +1118,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{list = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
     model.Type{
@@ -1137,8 +1138,8 @@ expected: "failure"
 #### occur check: variable with list containing it
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1149,7 +1150,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1158,7 +1159,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     model.Type{variable = model.Name{"a"}}
     model.Type{list = model.Type{variable = model.Name{"a"}}}
@@ -1169,8 +1170,8 @@ expected: "failure"
 #### unify a schema name with itself
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1181,7 +1182,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1190,7 +1191,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         [model.Name{"Foo"}]))
     model.Type{variable = model.Name{"Foo"}}
     model.Type{variable = model.Name{"Foo"}}
@@ -1210,8 +1211,8 @@ expected: strings.concat
 #### unify a schema name (left) with a free variable
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1222,7 +1223,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1231,7 +1232,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         [model.Name{"Foo"}]))
     model.Type{variable = model.Name{"Foo"}}
     model.Type{variable = model.Name{"a"}}
@@ -1252,8 +1253,8 @@ expected: strings.concat
 #### unify a free variable with a schema name (right)
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1264,7 +1265,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1273,7 +1274,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         [model.Name{"Foo"}]))
     model.Type{variable = model.Name{"a"}}
     model.Type{variable = model.Name{"Foo"}}
@@ -1294,8 +1295,8 @@ expected: strings.concat
 #### fail to unify a schema name (left) with an unrelated concrete type
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1306,7 +1307,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1315,7 +1316,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{record = []⟨model.FieldType⟩},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         [model.Name{"Foo"}]))
     model.Type{variable = model.Name{"Foo"}}
     model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
@@ -1326,8 +1327,8 @@ expected: "failure"
 #### fail to unify an unrelated concrete type with a schema name (right)
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1338,7 +1339,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1347,7 +1348,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{record = []⟨model.FieldType⟩},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         [model.Name{"Foo"}]))
     model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
     model.Type{variable = model.Name{"Foo"}}
@@ -1358,8 +1359,8 @@ expected: "failure"
 #### unify a transparent schema name with a matching concrete type
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1370,7 +1371,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       [
@@ -1379,7 +1380,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
           model.TypeScheme{
             variables = []⟨model.Name⟩,
             body = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
-            constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
     model.Type{variable = model.Name{"Foo"}}
     model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
     "test")
@@ -1398,8 +1399,8 @@ expected: strings.concat
 #### unify a schema name nested in a list with itself
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1410,7 +1411,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1419,7 +1420,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         [model.Name{"Foo"}]))
     model.Type{list = model.Type{variable = model.Name{"Foo"}}}
     model.Type{list = model.Type{variable = model.Name{"Foo"}}}
@@ -1439,8 +1440,8 @@ expected: strings.concat
 #### fail to unify two distinct schema names
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1451,7 +1452,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypes⟨InferenceContext⟩
+  (unification.unifyTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1460,7 +1461,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         [model.Name{"Foo"}, model.Name{"Bar"}]))
     model.Type{variable = model.Name{"Foo"}}
     model.Type{variable = model.Name{"Bar"}}
@@ -1473,8 +1474,8 @@ expected: "failure"
 #### rigid variable does not bind to a concrete type
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1485,7 +1486,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypeConstraintsRigid⟨InferenceContext⟩
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1494,7 +1495,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
     [
@@ -1508,8 +1509,8 @@ expected: "failure"
 #### rigid variable does not bind to a concrete type (flipped)
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1520,7 +1521,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypeConstraintsRigid⟨InferenceContext⟩
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1529,7 +1530,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
     [
@@ -1543,8 +1544,8 @@ expected: "failure"
 #### rigid variable unifies with itself
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1555,7 +1556,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypeConstraintsRigid⟨InferenceContext⟩
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1564,7 +1565,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
     [
@@ -1587,8 +1588,8 @@ expected: strings.concat
 #### two distinct rigid variables do not unify
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1599,7 +1600,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypeConstraintsRigid⟨InferenceContext⟩
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1608,7 +1609,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     (sets.fromList⟨model.Name⟩ [model.Name{"s"}, model.Name{"t"}])
     [
@@ -1622,8 +1623,8 @@ expected: "failure"
 #### flexible variable binds to rigid variable (rigid on the right)
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1634,7 +1635,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypeConstraintsRigid⟨InferenceContext⟩
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1643,7 +1644,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
     [
@@ -1667,8 +1668,8 @@ expected: strings.concat
 #### flexible variable binds to rigid variable (rigid on the left)
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1679,7 +1680,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypeConstraintsRigid⟨InferenceContext⟩
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1688,7 +1689,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         []⟨model.Name⟩))
     (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
     [
@@ -1712,8 +1713,8 @@ expected: strings.concat
 #### rigid variable does not bind to a schema name (rigid on the left)
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1724,7 +1725,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypeConstraintsRigid⟨InferenceContext⟩
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1733,7 +1734,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         [model.Name{"Person"}]))
     (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
     [
@@ -1747,8 +1748,8 @@ expected: "failure"
 #### rigid variable does not bind to a schema name (rigid on the right)
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨typing.TypeSubst⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λts:typing.TypeSubst. strings.concat
       [
         "{",
@@ -1759,7 +1760,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
                 [model.Name/ (pairs.first⟨model.Name⟩⟨model.Type⟩ p), ": ", print.model.type (pairs.second⟨model.Name⟩⟨model.Type⟩ p)])
             (maps.toList⟨model.Name⟩⟨model.Type⟩ (typing.TypeSubst/ ts))),
         "}"])
-  (unification.unifyTypeConstraintsRigid⟨InferenceContext⟩
+  (unification.unifyTypeConstraintsRigid⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     (maps.fromList⟨model.Name⟩⟨model.TypeScheme⟩
       (lists.map⟨model.Name⟩⟨(model.Name, model.TypeScheme)⟩
@@ -1768,7 +1769,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨typing.TypeSubs
             model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{variable = n},
-              constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
+              constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩)
         [model.Name{"Person"}]))
     (sets.fromList⟨model.Name⟩ [model.Name{"t"}])
     [
@@ -1797,7 +1798,7 @@ actual: print.model.type
                 literal = model.LiteralType{
                   integer = model.IntegerType{
                     `int32`}}}},
-            constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
     model.Type{variable = model.Name{"Seq"}})
 expected: print.model.type model.Type{list = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
 ```
@@ -1818,7 +1819,7 @@ actual: print.model.type
                 literal = model.LiteralType{
                   integer = model.IntegerType{
                     `int32`}}}},
-            constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
     model.Type{list = model.Type{variable = model.Name{"Seq"}}})
 expected: print.model.type
   model.Type{list = model.Type{list = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}}
@@ -1840,13 +1841,13 @@ actual: print.model.type
                 literal = model.LiteralType{
                   integer = model.IntegerType{
                     `int32`}}}},
-            constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
         (
           model.Name{"Seqs"},
           model.TypeScheme{
             variables = []⟨model.Name⟩,
             body = model.Type{list = model.Type{variable = model.Name{"Seq"}}},
-            constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
     model.Type{variable = model.Name{"Seqs"}})
 expected: print.model.type
   model.Type{list = model.Type{list = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}}
@@ -1864,7 +1865,7 @@ actual: print.model.type
           model.TypeScheme{
             variables = []⟨model.Name⟩,
             body = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
-            constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
     model.Type{
       function = model.FunctionType{
         domain = model.Type{variable = model.Name{"Degrees"}},
@@ -1895,7 +1896,7 @@ actual: print.model.type
             variables = []⟨model.Name⟩,
             body = model.Type{
               record = [model.FieldType{name = model.Name{"firstName"}, type = model.Type{literal = model.LiteralType{`string`}}}]},
-            constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
     model.Type{variable = model.Name{"Person"}})
 expected: print.model.type model.Type{variable = model.Name{"Person"}}
 ```
@@ -1916,7 +1917,7 @@ actual: print.model.type
                 model.FieldType{
                   name = model.Name{"circle"},
                   type = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}]},
-            constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
     model.Type{list = model.Type{variable = model.Name{"Shape"}}})
 expected: print.model.type model.Type{list = model.Type{variable = model.Name{"Shape"}}}
 ```
@@ -1937,7 +1938,7 @@ actual: print.model.type
                 literal = model.LiteralType{
                   integer = model.IntegerType{
                     `int32`}}}},
-            constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
     model.Type{
       function = model.FunctionType{
         domain = model.Type{variable = model.Name{"Degrees"}},
@@ -1961,14 +1962,14 @@ actual: print.model.type
           model.TypeScheme{
             variables = []⟨model.Name⟩,
             body = model.Type{list = model.Type{variable = model.Name{"Person"}}},
-            constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩,
         (
           model.Name{"Person"},
           model.TypeScheme{
             variables = []⟨model.Name⟩,
             body = model.Type{
               record = [model.FieldType{name = model.Name{"firstName"}, type = model.Type{literal = model.LiteralType{`string`}}}]},
-            constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
     model.Type{variable = model.Name{"People"}})
 expected: print.model.type model.Type{list = model.Type{variable = model.Name{"Person"}}}
 ```
@@ -1989,7 +1990,7 @@ actual: print.model.type
                 literal = model.LiteralType{
                   integer = model.IntegerType{
                     `int32`}}}},
-            constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
+            constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩})⟨model.Name⟩⟨model.TypeScheme⟩])
     model.Type{list = model.Type{variable = model.Name{"a"}}})
 expected: print.model.type model.Type{list = model.Type{variable = model.Name{"a"}}}
 ```
@@ -1999,8 +2000,8 @@ expected: print.model.type model.Type{list = model.Type{variable = model.Name{"a
 #### join identical int32
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λcs:list typing.TypeConstraint. strings.concat
       [
         "[",
@@ -2011,7 +2012,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.Typ
                 ["(", print.model.type (typing.TypeConstraint/left c), " ~ ", print.model.type (typing.TypeConstraint/right c), ")"])
             cs),
         "]"])
-  (unification.joinTypes⟨InferenceContext⟩
+  (unification.joinTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
     model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
@@ -2031,8 +2032,8 @@ expected: strings.concat
 #### join identical string
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λcs:list typing.TypeConstraint. strings.concat
       [
         "[",
@@ -2043,7 +2044,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.Typ
                 ["(", print.model.type (typing.TypeConstraint/left c), " ~ ", print.model.type (typing.TypeConstraint/right c), ")"])
             cs),
         "]"])
-  (unification.joinTypes⟨InferenceContext⟩
+  (unification.joinTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     model.Type{literal = model.LiteralType{`string`}}
     model.Type{literal = model.LiteralType{`string`}}
@@ -2063,8 +2064,8 @@ expected: strings.concat
 #### join list types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λcs:list typing.TypeConstraint. strings.concat
       [
         "[",
@@ -2075,7 +2076,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.Typ
                 ["(", print.model.type (typing.TypeConstraint/left c), " ~ ", print.model.type (typing.TypeConstraint/right c), ")"])
             cs),
         "]"])
-  (unification.joinTypes⟨InferenceContext⟩
+  (unification.joinTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     model.Type{list = model.Type{variable = model.Name{"a"}}}
     model.Type{list = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
@@ -2099,8 +2100,8 @@ expected: strings.concat
 #### join function types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λcs:list typing.TypeConstraint. strings.concat
       [
         "[",
@@ -2111,7 +2112,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.Typ
                 ["(", print.model.type (typing.TypeConstraint/left c), " ~ ", print.model.type (typing.TypeConstraint/right c), ")"])
             cs),
         "]"])
-  (unification.joinTypes⟨InferenceContext⟩
+  (unification.joinTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     model.Type{
       function = model.FunctionType{
@@ -2148,8 +2149,8 @@ expected: strings.concat
 #### join optional types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λcs:list typing.TypeConstraint. strings.concat
       [
         "[",
@@ -2160,7 +2161,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.Typ
                 ["(", print.model.type (typing.TypeConstraint/left c), " ~ ", print.model.type (typing.TypeConstraint/right c), ")"])
             cs),
         "]"])
-  (unification.joinTypes⟨InferenceContext⟩
+  (unification.joinTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     model.Type{optional = model.Type{variable = model.Name{"a"}}}
     model.Type{optional = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
@@ -2184,8 +2185,8 @@ expected: strings.concat
 #### join pair types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λcs:list typing.TypeConstraint. strings.concat
       [
         "[",
@@ -2196,7 +2197,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.Typ
                 ["(", print.model.type (typing.TypeConstraint/left c), " ~ ", print.model.type (typing.TypeConstraint/right c), ")"])
             cs),
         "]"])
-  (unification.joinTypes⟨InferenceContext⟩
+  (unification.joinTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     model.Type{
       pair = model.PairType{
@@ -2230,8 +2231,8 @@ expected: strings.concat
 #### join either types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λcs:list typing.TypeConstraint. strings.concat
       [
         "[",
@@ -2242,7 +2243,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.Typ
                 ["(", print.model.type (typing.TypeConstraint/left c), " ~ ", print.model.type (typing.TypeConstraint/right c), ")"])
             cs),
         "]"])
-  (unification.joinTypes⟨InferenceContext⟩
+  (unification.joinTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     model.Type{
       either = model.EitherType{
@@ -2279,8 +2280,8 @@ expected: strings.concat
 #### join map types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λcs:list typing.TypeConstraint. strings.concat
       [
         "[",
@@ -2291,7 +2292,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.Typ
                 ["(", print.model.type (typing.TypeConstraint/left c), " ~ ", print.model.type (typing.TypeConstraint/right c), ")"])
             cs),
         "]"])
-  (unification.joinTypes⟨InferenceContext⟩
+  (unification.joinTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     model.Type{
       map = model.MapType{
@@ -2325,8 +2326,8 @@ expected: strings.concat
 #### join set types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λcs:list typing.TypeConstraint. strings.concat
       [
         "[",
@@ -2337,7 +2338,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.Typ
                 ["(", print.model.type (typing.TypeConstraint/left c), " ~ ", print.model.type (typing.TypeConstraint/right c), ")"])
             cs),
         "]"])
-  (unification.joinTypes⟨InferenceContext⟩
+  (unification.joinTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     model.Type{set = model.Type{variable = model.Name{"a"}}}
     model.Type{set = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
@@ -2361,8 +2362,8 @@ expected: strings.concat
 #### join unit types
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λcs:list typing.TypeConstraint. strings.concat
       [
         "[",
@@ -2373,7 +2374,11 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.Typ
                 ["(", print.model.type (typing.TypeConstraint/left c), " ~ ", print.model.type (typing.TypeConstraint/right c), ")"])
             cs),
         "]"])
-  (unification.joinTypes⟨InferenceContext⟩ lexical.emptyInferenceContext model.Type{`unit`} model.Type{`unit`} "test")
+  (unification.joinTypes⟨typing.InferenceContext⟩
+    lexical.emptyInferenceContext
+    model.Type{`unit`}
+    model.Type{`unit`}
+    "test")
 expected: strings.concat
   [
     "[",
@@ -2389,8 +2394,8 @@ expected: strings.concat
 #### fail to join int32 with string
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λcs:list typing.TypeConstraint. strings.concat
       [
         "[",
@@ -2401,7 +2406,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.Typ
                 ["(", print.model.type (typing.TypeConstraint/left c), " ~ ", print.model.type (typing.TypeConstraint/right c), ")"])
             cs),
         "]"])
-  (unification.joinTypes⟨InferenceContext⟩
+  (unification.joinTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}
     model.Type{literal = model.LiteralType{`string`}}
@@ -2412,8 +2417,8 @@ expected: "failure"
 #### fail to join list with function
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λcs:list typing.TypeConstraint. strings.concat
       [
         "[",
@@ -2424,7 +2429,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.Typ
                 ["(", print.model.type (typing.TypeConstraint/left c), " ~ ", print.model.type (typing.TypeConstraint/right c), ")"])
             cs),
         "]"])
-  (unification.joinTypes⟨InferenceContext⟩
+  (unification.joinTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     model.Type{list = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
     model.Type{
@@ -2444,8 +2449,8 @@ expected: "failure"
 #### fail to join pair with either
 
 ```
-actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
-  (λ_:hydra.core.errors.UnificationError. "failure")
+actual: eithers.either⟨errors.UnificationError⟩⟨list typing.TypeConstraint⟩⟨string⟩
+  (λ_:errors.UnificationError. "failure")
   (λcs:list typing.TypeConstraint. strings.concat
       [
         "[",
@@ -2456,7 +2461,7 @@ actual: eithers.either⟨hydra.core.errors.UnificationError⟩⟨list typing.Typ
                 ["(", print.model.type (typing.TypeConstraint/left c), " ~ ", print.model.type (typing.TypeConstraint/right c), ")"])
             cs),
         "]"])
-  (unification.joinTypes⟨InferenceContext⟩
+  (unification.joinTypes⟨typing.InferenceContext⟩
     lexical.emptyInferenceContext
     model.Type{
       pair = model.PairType{
@@ -2478,8 +2483,8 @@ expected: "failure"
 #### unify identical literals
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2510,8 +2515,8 @@ expected: strings.concat
 #### unify identical references
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2542,8 +2547,8 @@ expected: strings.concat
 #### unify null with literal
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2575,8 +2580,8 @@ expected: strings.concat
 #### unify literal with null
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2608,8 +2613,8 @@ expected: strings.concat
 #### unify two nulls
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2641,8 +2646,8 @@ expected: strings.concat
 #### unify lists elementwise
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2680,8 +2685,8 @@ expected: strings.concat
 #### unify pairs
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2721,8 +2726,8 @@ expected: strings.concat
 #### unify records fieldwise
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2760,8 +2765,8 @@ expected: strings.concat
 #### unify optionals
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2795,8 +2800,8 @@ expected: strings.concat
 #### unify shared null consistently
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2834,8 +2839,8 @@ expected: strings.concat
 #### unify shared null with conflicting literals
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2861,8 +2866,8 @@ expected: "failure"
 #### unify reference with literal
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2884,8 +2889,8 @@ expected: "failure"
 #### unify two different references
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2907,8 +2912,8 @@ expected: "failure"
 #### unify null with a term containing it
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2930,8 +2935,8 @@ expected: "failure"
 #### unify different literals
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2953,8 +2958,8 @@ expected: "failure"
 #### unify lists of different lengths
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -2979,8 +2984,8 @@ expected: "failure"
 #### unify records of different types
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",
@@ -3008,8 +3013,8 @@ expected: "failure"
 #### unify optional with empty optional
 
 ```
-actual: eithers.either⟨hydra.core.errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
-  (λ_:hydra.core.errors.TermUnificationError. "failure")
+actual: eithers.either⟨errors.TermUnificationError⟩⟨typing.TermSubst⟩⟨string⟩
+  (λ_:errors.TermUnificationError. "failure")
   (λts:typing.TermSubst. strings.concat
       [
         "{",

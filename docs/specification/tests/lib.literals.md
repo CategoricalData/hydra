@@ -7,12 +7,14 @@ Generated from the kernel test module `hydra.core.test.lib.literals` (`packages/
 Names in the cases below are printed using these imports:
 
 ```
+import hydra.core.errors as errors
 import hydra.core.lib.eithers as eithers
 import hydra.core.model as model
 import hydra.core.print.model as print.model
 import hydra.core.reduction as reduction
 import hydra.core.test.testGraph as testGraph
 import hydra.core.testing as testing
+import hydra.core.typing as typing
 ```
 
 ## hydra.core.lib.literals primitives
@@ -26,10 +28,10 @@ import hydra.core.testing as testing
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt8.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -49,10 +51,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt8.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -74,10 +76,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt8.wrapsTwosComplementOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -97,10 +99,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt8.wrapsTwosComplementOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -124,10 +126,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt16.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -147,10 +149,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt16.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -172,10 +174,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt16.wrapsTwosComplementOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -195,10 +197,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt16.wrapsTwosComplementOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -222,10 +224,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt32.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -245,10 +247,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt32.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -268,10 +270,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt32.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -293,10 +295,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt32.wrapsTwosComplementOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -316,10 +318,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt32.wrapsTwosComplementOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -341,10 +343,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt64.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -364,10 +366,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToInt64.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -389,10 +391,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint8.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -412,10 +414,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint8.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -435,10 +437,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint8.wrapsModuloOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -458,10 +460,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint8.wrapsModuloOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -483,10 +485,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint16.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -506,10 +508,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint16.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -529,10 +531,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint16.wrapsModuloOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -552,10 +554,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint16.wrapsModuloOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -577,10 +579,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint32.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -600,10 +602,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint32.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -623,10 +625,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint32.wrapsModuloOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -646,10 +648,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint32.wrapsModuloOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -671,10 +673,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint64.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -694,10 +696,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint64.convertsInRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -717,10 +719,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint64.wrapsModuloOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -740,10 +742,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToUint64.wrapsModuloOutOfRange"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -766,10 +768,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.int8ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -789,10 +791,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.int8ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -812,10 +814,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.int8ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -835,10 +837,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.int8ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -860,10 +862,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.int16ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -883,10 +885,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.int16ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -908,10 +910,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.int32ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -931,10 +933,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.int32ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -954,10 +956,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.int32ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -979,10 +981,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.int64ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1002,10 +1004,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.int64ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1027,10 +1029,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.uint8ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1050,10 +1052,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.uint8ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1075,10 +1077,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.uint16ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1098,10 +1100,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.uint16ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1123,10 +1125,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.uint32ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1146,10 +1148,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.uint32ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1171,10 +1173,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.uint64ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1194,10 +1196,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.uint64ToBigint.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1219,10 +1221,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.float32ToFloat64.losslessWidening"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1242,10 +1244,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 **Provisions**: `model.Name{"hydra.core.lib.literals.float32ToFloat64.losslessWidening"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1265,10 +1267,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 **Provisions**: `model.Name{"hydra.core.lib.literals.float32ToFloat64.losslessWidening"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1290,10 +1292,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 **Provisions**: `model.Name{"hydra.core.lib.literals.float64ToFloat32.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1313,10 +1315,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 **Provisions**: `model.Name{"hydra.core.lib.literals.float64ToFloat32.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1336,10 +1338,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 **Provisions**: `model.Name{"hydra.core.lib.literals.float64ToFloat32.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1361,10 +1363,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToDecimal.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1384,10 +1386,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 42}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToDecimal.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1407,10 +1409,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = -42}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.bigintToDecimal.losslessConversion"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1434,10 +1436,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 0}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.decimalToBigint.convertsWholeNumbers"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1454,10 +1456,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.decimalToBigint.convertsWholeNumbers"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1474,10 +1476,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.decimalToBigint.convertsWholeNumbers"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1496,10 +1498,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.decimalToBigint.truncatesFractionTowardZero"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1516,10 +1518,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.decimalToBigint.truncatesFractionTowardZero"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1538,10 +1540,10 @@ expected: print.model.term model.Term{literal = model.Literal{integer = model.In
 **Provisions**: `model.Name{"hydra.core.lib.literals.decimalToFloat32.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1558,10 +1560,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 **Provisions**: `model.Name{"hydra.core.lib.literals.decimalToFloat32.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1578,10 +1580,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 **Provisions**: `model.Name{"hydra.core.lib.literals.decimalToFloat32.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1600,10 +1602,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 **Provisions**: `model.Name{"hydra.core.lib.literals.decimalToFloat64.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1620,10 +1622,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 **Provisions**: `model.Name{"hydra.core.lib.literals.decimalToFloat64.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1640,10 +1642,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 **Provisions**: `model.Name{"hydra.core.lib.literals.decimalToFloat64.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1664,10 +1666,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 **Provisions**: `model.Name{"hydra.core.lib.literals.float32ToDecimal.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1687,10 +1689,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 0}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.float32ToDecimal.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1710,10 +1712,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 2}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.float32ToDecimal.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1735,10 +1737,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = -2}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.float32ToDecimal.convertsToMinimalScale"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1758,10 +1760,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 0.1}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.float32ToDecimal.convertsToMinimalScale"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1781,10 +1783,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 0.00001}
 **Provisions**: `model.Name{"hydra.core.lib.literals.float32ToDecimal.convertsToMinimalScale"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1808,10 +1810,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 10000000
 **Provisions**: `model.Name{"hydra.core.lib.literals.float64ToDecimal.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1831,10 +1833,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 0}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.float64ToDecimal.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1854,10 +1856,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 2}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.float64ToDecimal.convertsExactlyRepresentableValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1879,10 +1881,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = -2}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1902,10 +1904,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 0.00001}
 **Provisions**: `model.Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1925,10 +1927,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 0.0002}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1948,10 +1950,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 0.000001
 **Provisions**: `model.Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1971,10 +1973,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 10000000
 **Provisions**: `model.Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1994,10 +1996,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 100}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.float64ToDecimal.convertsToMinimalScale"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2019,10 +2021,10 @@ expected: print.model.term model.Term{literal = model.Literal{decimal = 5.0e-324
 **Provisions**: `model.Name{"hydra.core.lib.literals.printDecimal.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2039,10 +2041,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "0"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printDecimal.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2059,10 +2061,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "42"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printDecimal.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2079,10 +2081,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "-42"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printDecimal.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2099,10 +2101,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "3.14"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printDecimal.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2123,10 +2125,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "-2.5"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseDecimal.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2143,10 +2145,10 @@ expected: print.model.term model.Term{optional = given model.Term{literal = mode
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseDecimal.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2163,10 +2165,10 @@ expected: print.model.term model.Term{optional = given model.Term{literal = mode
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseDecimal.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2185,10 +2187,10 @@ expected: print.model.term model.Term{optional = given model.Term{literal = mode
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseDecimal.noneOnInvalidInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2207,10 +2209,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printInt8.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2230,10 +2232,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "42"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printInt8.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2255,10 +2257,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "-42"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printInt16.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2278,10 +2280,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "1000"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printInt16.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2303,10 +2305,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "-1000"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printInt32.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2326,10 +2328,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "42"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printInt32.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2349,10 +2351,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "-42"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printInt32.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2374,10 +2376,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "0"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printInt64.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2397,10 +2399,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "1000000"
 **Provisions**: `model.Name{"hydra.core.lib.literals.printInt64.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2422,10 +2424,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "-1000000
 **Provisions**: `model.Name{"hydra.core.lib.literals.printUint8.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2445,10 +2447,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "0"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printUint8.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2470,10 +2472,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "255"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printUint16.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2493,10 +2495,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "0"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printUint16.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2518,10 +2520,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "1000"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printUint32.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2541,10 +2543,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "0"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printUint32.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2566,10 +2568,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "100000"}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printUint64.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2589,10 +2591,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "0"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printUint64.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2614,10 +2616,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "1000000"
 **Provisions**: `model.Name{"hydra.core.lib.literals.printBigint.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2637,10 +2639,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "42"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printBigint.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2660,10 +2662,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "-42"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printBigint.rendersCanonicalDecimal"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2685,10 +2687,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "0"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2708,10 +2710,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "3.14"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2731,10 +2733,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "-2.5"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2754,10 +2756,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "0.0"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2777,10 +2779,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "-0.0"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2800,10 +2802,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "5.0e-2"}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2823,10 +2825,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "3.0e-2"}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2846,10 +2848,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "1.0e-3"}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2869,10 +2871,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "0.1"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2892,10 +2894,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "9999999.
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2915,10 +2917,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "1.0e7"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat32.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2940,10 +2942,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "1.0e-45"
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2963,10 +2965,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "3.14159"
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -2986,10 +2988,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "0.0"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3009,10 +3011,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "-0.0"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3032,10 +3034,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "5.0e-2"}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3055,10 +3057,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "3.0e-2"}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3078,10 +3080,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "1.0e-3"}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3101,10 +3103,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "0.1"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3124,10 +3126,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "9999999.
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3147,10 +3149,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "1.0e7"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printFloat64.rendersRoundTrippableRepresentation"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3172,10 +3174,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "5.0e-324
 **Provisions**: `model.Name{"hydra.core.lib.literals.printBoolean.rendersLowercaseLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3192,10 +3194,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "true"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printBoolean.rendersLowercaseLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3216,10 +3218,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "false"}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.quotesAndPassesThroughPlainCharacters"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3236,10 +3238,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"hello\
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.quotesAndPassesThroughPlainCharacters"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3258,10 +3260,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"\""}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNonAsciiAsDecimalCodes"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3278,10 +3280,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"caf\\2
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNonAsciiAsDecimalCodes"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3298,10 +3300,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"\\955\
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNonAsciiAsDecimalCodes"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3320,10 +3322,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"A\\233
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3340,10 +3342,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"\\t\""
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3360,10 +3362,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"\\n\""
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3380,10 +3382,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"\\r\""
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3400,10 +3402,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"\\\\\"
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3420,10 +3422,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"\\\"\"
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3440,10 +3442,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"\\NUL\
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3460,10 +3462,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"\\a\""
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3480,10 +3482,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"\\b\""
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3500,10 +3502,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"\\f\""
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3520,10 +3522,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"\\v\""
 **Provisions**: `model.Name{"hydra.core.lib.literals.printString.escapesNamedControlCharacters"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3544,10 +3546,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "\"\\DEL\
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt8.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3565,10 +3567,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt8.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3586,10 +3588,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt8.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3607,10 +3609,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt8.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3630,10 +3632,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt8.noneOnOutOfRangeOrInvalidInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3650,10 +3652,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt8.noneOnOutOfRangeOrInvalidInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3674,10 +3676,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt16.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3695,10 +3697,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt16.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3718,10 +3720,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt16.noneOnInvalidInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3742,10 +3744,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt32.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3763,10 +3765,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt32.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3786,10 +3788,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt32.noneOnInvalidInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3810,10 +3812,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt64.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3832,10 +3834,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt64.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3856,10 +3858,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseInt64.noneOnInvalidInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3880,10 +3882,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint8.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3901,10 +3903,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint8.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3922,10 +3924,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint8.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3945,10 +3947,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint8.noneOnInvalidOrNegativeInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3965,10 +3967,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint8.noneOnInvalidOrNegativeInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -3989,10 +3991,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint16.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4010,10 +4012,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint16.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4033,10 +4035,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint16.noneOnInvalidOrNegativeInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4053,10 +4055,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint16.noneOnInvalidOrNegativeInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4077,10 +4079,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint32.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4098,10 +4100,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint32.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4120,10 +4122,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint32.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4147,10 +4149,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint32.noneOnInvalidOrNegativeInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4167,10 +4169,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint32.noneOnInvalidOrNegativeInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4189,10 +4191,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint32.noneOnOverflow"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4213,10 +4215,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint64.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4234,10 +4236,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint64.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4259,10 +4261,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint64.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4288,10 +4290,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint64.noneOnInvalidOrNegativeInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4308,10 +4310,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint64.noneOnInvalidOrNegativeInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4330,10 +4332,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseUint64.noneOnOverflow"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4356,10 +4358,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseBigint.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4377,10 +4379,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseBigint.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4398,10 +4400,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseBigint.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4419,10 +4421,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseBigint.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4448,10 +4450,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseBigint.noneOnInvalidInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4472,10 +4474,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseFloat32.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4493,10 +4495,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseFloat32.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4516,10 +4518,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseFloat32.noneOnInvalidInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4540,10 +4542,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseFloat64.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4562,10 +4564,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseFloat64.parsesValidLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4586,10 +4588,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseFloat64.noneOnInvalidInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4610,10 +4612,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseBoolean.parsesExactLowercaseLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4630,10 +4632,10 @@ expected: print.model.term model.Term{optional = given model.Term{literal = mode
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseBoolean.parsesExactLowercaseLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4652,10 +4654,10 @@ expected: print.model.term model.Term{optional = given model.Term{literal = mode
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseBoolean.noneOnInvalidInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4676,10 +4678,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseString.parsesQuotedLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4696,10 +4698,10 @@ expected: print.model.term model.Term{optional = given model.Term{literal = mode
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseString.parsesQuotedLiterals"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4718,10 +4720,10 @@ expected: print.model.term model.Term{optional = given model.Term{literal = mode
 **Provisions**: `model.Name{"hydra.core.lib.literals.parseString.noneOnUnquotedInput"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4740,10 +4742,10 @@ expected: print.model.term model.Term{optional = none⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.base64ToBinary.decodesStandardBase64"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4760,10 +4762,10 @@ expected: print.model.term model.Term{literal = model.Literal{binary = "aGVsbG8=
 **Provisions**: `model.Name{"hydra.core.lib.literals.base64ToBinary.decodesStandardBase64"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4782,10 +4784,10 @@ expected: print.model.term model.Term{literal = model.Literal{binary = "":binary
 **Provisions**: `model.Name{"hydra.core.lib.literals.binaryToBase64.encodesStandardBase64"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4804,10 +4806,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = "aGVsbG8=
 **Provisions**: `model.Name{"hydra.core.lib.literals.binaryToBase64.encodesStandardBase64"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4826,10 +4828,10 @@ expected: print.model.term model.Term{literal = model.Literal{string = ""}}
 **Provisions**: `model.Name{"hydra.core.lib.literals.binaryToBytes.returnsUnsignedByteValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4846,10 +4848,10 @@ expected: print.model.term model.Term{list = []⟨model.Term⟩}
 **Provisions**: `model.Name{"hydra.core.lib.literals.binaryToBytes.returnsUnsignedByteValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -4870,10 +4872,10 @@ expected: print.model.term
 **Provisions**: `model.Name{"hydra.core.lib.literals.binaryToBytes.returnsUnsignedByteValues"}`
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true

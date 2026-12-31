@@ -8,12 +8,14 @@ Names in the cases below are printed using these imports:
 
 ```
 import hydra.core.differentiation as differentiation
+import hydra.core.errors as errors
 import hydra.core.lib.eithers as eithers
 import hydra.core.model as model
 import hydra.core.print.model as print.model
 import hydra.core.reduction as reduction
 import hydra.core.test.testGraph as testGraph
 import hydra.core.testing as testing
+import hydra.core.typing as typing
 import hydra.core.variables as variables
 ```
 
@@ -24,8 +26,8 @@ import hydra.core.variables as variables
 #### variable wrt itself
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm model.Name{"x"} model.Term{variable = model.Name{"x"}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 1.0:float64}}}
@@ -34,8 +36,8 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### variable wrt different variable
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm model.Name{"x"} model.Term{variable = model.Name{"y"}})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 0.0:float64}}}
@@ -44,8 +46,8 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### float64 literal
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -56,8 +58,8 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### zero literal
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -68,20 +70,20 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### identity function
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateFunction
     model.Term{
       lambda = model.Lambda{
         parameter = model.Name{"x"},
-        domain = none⟨Type⟩,
+        domain = none⟨model.Type⟩,
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
     lambda = model.Lambda{
       parameter = model.Name{"x"},
-      domain = none⟨Type⟩,
+      domain = none⟨model.Type⟩,
       body = model.Term{
         literal = model.Literal{
           float = model.FloatValue{
@@ -91,14 +93,14 @@ expected: print.model.term
 #### constant function
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateFunction
     model.Term{
       lambda = model.Lambda{
         parameter = model.Name{"x"},
-        domain = none⟨Type⟩,
+        domain = none⟨model.Type⟩,
         body = model.Term{
           literal = model.Literal{
             float = model.FloatValue{
@@ -107,7 +109,7 @@ expected: print.model.term
   model.Term{
     lambda = model.Lambda{
       parameter = model.Name{"x"},
-      domain = none⟨Type⟩,
+      domain = none⟨model.Type⟩,
       body = model.Term{
         literal = model.Literal{
           float = model.FloatValue{
@@ -117,8 +119,8 @@ expected: print.model.term
 #### function derivative of a non-function
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateFunction
     model.Term{literal = model.Literal{float = model.FloatValue{float64 = 5.0:float64}}})
@@ -128,21 +130,21 @@ expected: "error"
 #### lambda binding different variable
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{
       lambda = model.Lambda{
         parameter = model.Name{"y"},
-        domain = none⟨Type⟩,
+        domain = none⟨model.Type⟩,
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
     lambda = model.Lambda{
       parameter = model.Name{"y"},
-      domain = none⟨Type⟩,
+      domain = none⟨model.Type⟩,
       body = model.Term{
         literal = model.Literal{
           float = model.FloatValue{
@@ -152,21 +154,21 @@ expected: print.model.term
 #### lambda shadowing differentiation variable
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
     model.Term{
       lambda = model.Lambda{
         parameter = model.Name{"x"},
-        domain = none⟨Type⟩,
+        domain = none⟨model.Type⟩,
         body = model.Term{variable = model.Name{"x"}}}})
 expected: print.model.term
   model.Term{
     lambda = model.Lambda{
       parameter = model.Name{"x"},
-      domain = none⟨Type⟩,
+      domain = none⟨model.Type⟩,
       body = model.Term{
         literal = model.Literal{
           float = model.FloatValue{
@@ -178,8 +180,8 @@ expected: print.model.term
 #### sin of variable
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -209,8 +211,8 @@ expected: print.model.term
 #### exp of variable
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -240,8 +242,8 @@ expected: print.model.term
 #### sin of different variable
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -273,8 +275,8 @@ expected: print.model.term
 #### add variable to itself
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -307,8 +309,8 @@ expected: print.model.term
 #### multiply variable by itself
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -357,8 +359,8 @@ expected: print.model.term
 #### subtract constant from variable
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -396,8 +398,8 @@ expected: print.model.term
 #### application of an unknown variable
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -411,8 +413,8 @@ expected: "error"
 #### application of an unknown binary primitive
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -431,8 +433,8 @@ expected: "error"
 #### application of an unknown curried head
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -443,7 +445,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
             function = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"y"},
-                domain = none⟨Type⟩,
+                domain = none⟨model.Type⟩,
                 body = model.Term{
                   variable = model.Name{"y"}}}},
             argument = model.Term{
@@ -455,8 +457,8 @@ expected: "error"
 #### error inside a list element
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -473,8 +475,8 @@ expected: "error"
 #### application of a lambda
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -483,7 +485,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
         function = model.Term{
           lambda = model.Lambda{
             parameter = model.Name{"y"},
-            domain = none⟨Type⟩,
+            domain = none⟨model.Type⟩,
             body = model.Term{
               variable = model.Name{"y"}}}},
         argument = model.Term{variable = model.Name{"x"}}}})
@@ -499,7 +501,7 @@ expected: print.model.term
               function = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"y"},
-                  domain = none⟨Type⟩,
+                  domain = none⟨model.Type⟩,
                   body = model.Term{
                     literal = model.Literal{
                       float = model.FloatValue{
@@ -515,8 +517,8 @@ expected: print.model.term
 #### nested sin(cos(x))
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -557,7 +559,7 @@ expected: print.model.term
                   function = model.Term{
                     lambda = model.Lambda{
                       parameter = model.Name{"_x"},
-                      domain = none⟨Type⟩,
+                      domain = none⟨model.Type⟩,
                       body = model.Term{
                         application = model.Application{
                           function = model.Term{
@@ -581,8 +583,8 @@ expected: print.model.term
 #### list of terms
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -600,8 +602,8 @@ expected: print.model.term
 #### pair of terms
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm
     model.Name{"x"}
@@ -619,8 +621,8 @@ expected: print.model.term
 #### unit term
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.differentiateTerm model.Name{"x"} model.Term{`unit`})
 expected: print.model.term model.Term{literal = model.Literal{float = model.FloatValue{float64 = 0.0:float64}}}
@@ -631,10 +633,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(x) at 3.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -654,8 +656,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 3.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -668,10 +670,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(42.0) at 3.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -691,8 +693,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 3.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -708,10 +710,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(x+x) at 3.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -731,8 +733,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 3.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -754,10 +756,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(x*x) at 3.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -777,8 +779,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 3.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -800,10 +802,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(x*x) at 5.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -823,8 +825,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 5.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -846,10 +848,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(x-5) at 7.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -869,8 +871,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 7.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -894,10 +896,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(sin(x)) at 0.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -917,8 +919,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 0.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -936,10 +938,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(sin(x)) at pi/2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -959,8 +961,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.5707963267948966:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -978,10 +980,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(cos(x)) at 1.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1001,8 +1003,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1020,10 +1022,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(cos(x)) at pi
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1043,8 +1045,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 3.141592653589793:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1062,10 +1064,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(exp(x)) at 0.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1085,8 +1087,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 0.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1104,10 +1106,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(exp(x)) at 1.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1127,8 +1129,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1146,10 +1148,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(log(x)) at 1.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1169,8 +1171,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1188,10 +1190,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(log(x)) at e
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1211,8 +1213,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 2.718281828459045:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1230,10 +1232,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(sqrt(x)) at 4.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1253,8 +1255,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 4.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1272,10 +1274,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(x^3) at 2.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1295,8 +1297,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 2.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1320,10 +1322,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(sin(cos(x))) at 0.5
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1343,8 +1345,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 0.5:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1366,10 +1368,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(sin(cos(x))) at 1.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1389,8 +1391,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1412,10 +1414,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(exp(sin(x))) at 0.0
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1435,8 +1437,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 0.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1458,10 +1460,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### d/dx(x*sin(x)) at pi
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1481,8 +1483,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 3.141592653589793:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1510,10 +1512,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### x^2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1533,8 +1535,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 2.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1556,10 +1558,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### sin(x)
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1579,8 +1581,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1598,10 +1600,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### exp(x)
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1621,8 +1623,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 0.5:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1640,10 +1642,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### x^3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1663,8 +1665,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.5:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1688,10 +1690,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### log(x)
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1711,8 +1713,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 2.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1730,10 +1732,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### cos(x)
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1753,8 +1755,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1772,10 +1774,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### sin(cos(x))
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1795,8 +1797,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 1.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1818,10 +1820,10 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### x*sin(x)
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<eval error>>")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "<<eval error>>")
   (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨hydra.core.typing.InferenceContext⟩
+  (reduction.reduceTerm⟨typing.InferenceContext⟩
     testGraph.testContext
     testGraph.testGraph
     true
@@ -1841,8 +1843,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 float = model.FloatValue{
                   float64 = 2.0:float64}}}
-            (eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨model.Term⟩
-              (λe:hydra.core.errors.Error. model.Term{
+            (eithers.either⟨errors.Error⟩⟨model.Term⟩⟨model.Term⟩
+              (λe:errors.Error. model.Term{
                   literal = model.Literal{
                     string = "differentiation failed"}})
               (λt:model.Term. t)
@@ -1870,8 +1872,8 @@ expected: print.model.term model.Term{literal = model.Literal{float = model.Floa
 #### add two variables
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.gradient
     model.Name{"Gradient"}
@@ -1927,8 +1929,8 @@ expected: print.model.term
 #### product of two variables
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.gradient
     model.Name{"Gradient"}
@@ -2016,8 +2018,8 @@ expected: print.model.term
 #### single variable partial
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.gradient
     model.Name{"Gradient"}
@@ -2039,8 +2041,8 @@ expected: print.model.term
 #### constant
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "error")
+actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
+  (λe:errors.Error. "error")
   (λt:model.Term. print.model.term t)
   (differentiation.gradient
     model.Name{"Gradient"}

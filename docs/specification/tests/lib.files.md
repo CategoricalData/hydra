@@ -7,6 +7,7 @@ Generated from the kernel test module `hydra.core.test.lib.files` (`packages/hyd
 Names in the cases below are printed using these imports:
 
 ```
+import hydra.core.error.file as error.file
 import hydra.core.file as file
 import hydra.core.lib.effects as effects
 import hydra.core.lib.eithers as eithers
@@ -27,15 +28,13 @@ import hydra.core.testing as testing
 **Provisions**: `model.Name{"hydra.core.lib.files.appendFile.preservesExistingContentsAndAppends"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/ap.txt"} "QUI=":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
-      (files.appendFile
-        file.FilePath{"/tmp/hydra-testing/ap.txt"}
-        "Q0Q=":binary)
-      (λ`_a`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError binary⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError binary. eithers.either⟨hydra.core.error.file.FileError⟩⟨binary⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_w`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
+      (files.appendFile file.FilePath{"/tmp/hydra-testing/ap.txt"} "Q0Q=":binary)
+      (λ`_a`:either error.file.FileError unit. effects.map⟨either error.file.FileError binary⟩⟨string⟩
+          (λr:either error.file.FileError binary. eithers.either⟨error.file.FileError⟩⟨binary⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λb:binary. eithers.either⟨string⟩⟨string⟩⟨string⟩
                   (λ`_e`:string. "<decode error>")
                   (λs:string. s)
@@ -55,16 +54,16 @@ expected: "ABCD"
 **Provisions**: `model.Name{"hydra.core.lib.files.copy.copiesSingleFile"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/cp-src.txt"} "Y29waWVk":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+  (λ`_w`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
       (files.copy
         false
         file.FilePath{"/tmp/hydra-testing/cp-src.txt"}
         file.FilePath{"/tmp/hydra-testing/cp-dst.txt"})
-      (λ`_c`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError binary⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError binary. eithers.either⟨hydra.core.error.file.FileError⟩⟨binary⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+      (λ`_c`:either error.file.FileError unit. effects.map⟨either error.file.FileError binary⟩⟨string⟩
+          (λr:either error.file.FileError binary. eithers.either⟨error.file.FileError⟩⟨binary⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λb:binary. eithers.either⟨string⟩⟨string⟩⟨string⟩
                   (λ`_e`:string. "<decode error>")
                   (λs:string. s)
@@ -82,20 +81,20 @@ expected: "copied"
 **Provisions**: `model.Name{"hydra.core.lib.files.copy.copiesDirectoryTreeWhenRecursive"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.createDirectory false file.FilePath{"/tmp/hydra-testing/cp-dir"})
-  (λ`_d`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+  (λ`_d`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
       (files.writeFile
         file.FilePath{"/tmp/hydra-testing/cp-dir/inner.txt"}
         "bmVzdGVk":binary)
-      (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+      (λ`_w`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
           (files.copy
             true
             file.FilePath{"/tmp/hydra-testing/cp-dir"}
             file.FilePath{"/tmp/hydra-testing/cp-dir-2"})
-          (λ`_c`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError binary⟩⟨string⟩
-              (λr:either hydra.core.error.file.FileError binary. eithers.either⟨hydra.core.error.file.FileError⟩⟨binary⟩⟨string⟩
-                  (λ`_e`:hydra.core.error.file.FileError. "ERR")
+          (λ`_c`:either error.file.FileError unit. effects.map⟨either error.file.FileError binary⟩⟨string⟩
+              (λr:either error.file.FileError binary. eithers.either⟨error.file.FileError⟩⟨binary⟩⟨string⟩
+                  (λ`_e`:error.file.FileError. "ERR")
                   (λb:binary. eithers.either⟨string⟩⟨string⟩⟨string⟩
                       (λ`_e`:string. "<decode error>")
                       (λs:string. s)
@@ -111,24 +110,24 @@ expected: "nested"
 **Provisions**: `model.Name{"hydra.core.lib.files.copy.copiesDirectoryTreeWhenRecursive"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.createDirectory false file.FilePath{"/tmp/hydra-testing/cp-dir3"})
-  (λ`_d1`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+  (λ`_d1`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
       (files.writeFile
         file.FilePath{"/tmp/hydra-testing/cp-dir3/inner.txt"}
         "YWdhaW4=":binary)
-      (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+      (λ`_w`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
           (files.createDirectory
             false
             file.FilePath{"/tmp/hydra-testing/cp-dir3-dst"})
-          (λ`_d2`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+          (λ`_d2`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
               (files.copy
                 true
                 file.FilePath{"/tmp/hydra-testing/cp-dir3"}
                 file.FilePath{"/tmp/hydra-testing/cp-dir3-dst"})
-              (λ`_c`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError binary⟩⟨string⟩
-                  (λr:either hydra.core.error.file.FileError binary. eithers.either⟨hydra.core.error.file.FileError⟩⟨binary⟩⟨string⟩
-                      (λ`_e`:hydra.core.error.file.FileError. "ERR")
+              (λ`_c`:either error.file.FileError unit. effects.map⟨either error.file.FileError binary⟩⟨string⟩
+                  (λr:either error.file.FileError binary. eithers.either⟨error.file.FileError⟩⟨binary⟩⟨string⟩
+                      (λ`_e`:error.file.FileError. "ERR")
                       (λb:binary. eithers.either⟨string⟩⟨string⟩⟨string⟩
                           (λ`_e`:string. "<decode error>")
                           (λs:string. s)
@@ -146,11 +145,11 @@ expected: "again"
 **Provisions**: `model.Name{"hydra.core.lib.files.copy.errorsOnNonRecursiveDirectory"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.createDirectory false file.FilePath{"/tmp/hydra-testing/cp-src-dir"})
-  (λ`_d`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError unit. eithers.either⟨hydra.core.error.file.FileError⟩⟨unit⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_d`:either error.file.FileError unit. effects.map⟨either error.file.FileError unit⟩⟨string⟩
+      (λr:either error.file.FileError unit. eithers.either⟨error.file.FileError⟩⟨unit⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λb:unit. "unexpected success")
           r)
       (files.copy
@@ -167,11 +166,11 @@ expected: "ERR"
 **Provisions**: `model.Name{"hydra.core.lib.files.createDirectory.createsDirectoryThatThenExists"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.createDirectory false file.FilePath{"/tmp/hydra-testing/sub"})
-  (λ`_c`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError boolean⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError boolean. eithers.either⟨hydra.core.error.file.FileError⟩⟨boolean⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_c`:either error.file.FileError unit. effects.map⟨either error.file.FileError boolean⟩⟨string⟩
+      (λr:either error.file.FileError boolean. eithers.either⟨error.file.FileError⟩⟨boolean⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λb:boolean. literals.printBoolean b)
           r)
       (files.exists file.FilePath{"/tmp/hydra-testing/sub"}))
@@ -187,9 +186,9 @@ expected: "true"
 **Provisions**: `model.Name{"hydra.core.lib.files.exists.falseForMissingPath"}`
 
 ```
-actual: effects.map⟨either hydra.core.error.file.FileError boolean⟩⟨string⟩
-  (λr:either hydra.core.error.file.FileError boolean. eithers.either⟨hydra.core.error.file.FileError⟩⟨boolean⟩⟨string⟩
-      (λ`_e`:hydra.core.error.file.FileError. "ERR")
+actual: effects.map⟨either error.file.FileError boolean⟩⟨string⟩
+  (λr:either error.file.FileError boolean. eithers.either⟨error.file.FileError⟩⟨boolean⟩⟨string⟩
+      (λ`_e`:error.file.FileError. "ERR")
       (λb:boolean. literals.printBoolean b)
       r)
   (files.exists file.FilePath{"/tmp/hydra-testing/nope.txt"})
@@ -203,11 +202,11 @@ expected: "false"
 **Provisions**: `model.Name{"hydra.core.lib.files.exists.trueAfterCreation"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/there.txt"} "eA==":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError boolean⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError boolean. eithers.either⟨hydra.core.error.file.FileError⟩⟨boolean⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_w`:either error.file.FileError unit. effects.map⟨either error.file.FileError boolean⟩⟨string⟩
+      (λr:either error.file.FileError boolean. eithers.either⟨error.file.FileError⟩⟨boolean⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λb:boolean. literals.printBoolean b)
           r)
       (files.exists file.FilePath{"/tmp/hydra-testing/there.txt"}))
@@ -221,11 +220,11 @@ expected: "true"
 **Provisions**: `model.Name{"hydra.core.lib.files.listDirectory.listsImmediateEntries"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/only.txt"} "eA==":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError (list file.FilePath)⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError (list file.FilePath). eithers.either⟨hydra.core.error.file.FileError⟩⟨list file.FilePath⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_w`:either error.file.FileError unit. effects.map⟨either error.file.FileError (list file.FilePath)⟩⟨string⟩
+      (λr:either error.file.FileError (list file.FilePath). eithers.either⟨error.file.FileError⟩⟨list file.FilePath⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λentries:list file.FilePath. literals.printInt32
               (lists.length⟨file.FilePath⟩ entries))
           r)
@@ -240,11 +239,11 @@ expected: "1"
 **Provisions**: `model.Name{"hydra.core.lib.files.readFile.roundTripsWithWriteFile"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/rw.txt"} "aGVsbG8gd29ybGQ=":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError binary⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError binary. eithers.either⟨hydra.core.error.file.FileError⟩⟨binary⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_w`:either error.file.FileError unit. effects.map⟨either error.file.FileError binary⟩⟨string⟩
+      (λr:either error.file.FileError binary. eithers.either⟨error.file.FileError⟩⟨binary⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λb:binary. eithers.either⟨string⟩⟨string⟩⟨string⟩
               (λ`_e`:string. "<decode error>")
               (λs:string. s)
@@ -263,15 +262,13 @@ expected: "hello world"
 **Provisions**: `model.Name{"hydra.core.lib.files.removeDirectory.removesEmptyDirectoryWhenNonRecursive"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.createDirectory false file.FilePath{"/tmp/hydra-testing/rmdir-empty"})
-  (λ`_d`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
-      (files.removeDirectory
-        false
-        file.FilePath{"/tmp/hydra-testing/rmdir-empty"})
-      (λ`_r`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError boolean⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError boolean. eithers.either⟨hydra.core.error.file.FileError⟩⟨boolean⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_d`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
+      (files.removeDirectory false file.FilePath{"/tmp/hydra-testing/rmdir-empty"})
+      (λ`_r`:either error.file.FileError unit. effects.map⟨either error.file.FileError boolean⟩⟨string⟩
+          (λr:either error.file.FileError boolean. eithers.either⟨error.file.FileError⟩⟨boolean⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λb:boolean. literals.printBoolean b)
               r)
           (files.exists
@@ -286,15 +283,15 @@ expected: "false"
 **Provisions**: `model.Name{"hydra.core.lib.files.removeDirectory.errorsOnNonEmptyDirectoryWhenNonRecursive"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.createDirectory false file.FilePath{"/tmp/hydra-testing/rmdir-nonempty"})
-  (λ`_d`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+  (λ`_d`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
       (files.writeFile
         file.FilePath{"/tmp/hydra-testing/rmdir-nonempty/inner.txt"}
         "eA==":binary)
-      (λ`_w`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError unit. eithers.either⟨hydra.core.error.file.FileError⟩⟨unit⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+      (λ`_w`:either error.file.FileError unit. effects.map⟨either error.file.FileError unit⟩⟨string⟩
+          (λr:either error.file.FileError unit. eithers.either⟨error.file.FileError⟩⟨unit⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λb:unit. "unexpected success")
               r)
           (files.removeDirectory
@@ -310,19 +307,19 @@ expected: "ERR"
 **Provisions**: `model.Name{"hydra.core.lib.files.removeDirectory.removesPopulatedDirectoryWhenRecursive"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.createDirectory false file.FilePath{"/tmp/hydra-testing/rmdir-full"})
-  (λ`_d`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+  (λ`_d`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
       (files.writeFile
         file.FilePath{"/tmp/hydra-testing/rmdir-full/inner.txt"}
         "eA==":binary)
-      (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+      (λ`_w`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
           (files.removeDirectory
             true
             file.FilePath{"/tmp/hydra-testing/rmdir-full"})
-          (λ`_r`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError boolean⟩⟨string⟩
-              (λr:either hydra.core.error.file.FileError boolean. eithers.either⟨hydra.core.error.file.FileError⟩⟨boolean⟩⟨string⟩
-                  (λ`_e`:hydra.core.error.file.FileError. "ERR")
+          (λ`_r`:either error.file.FileError unit. effects.map⟨either error.file.FileError boolean⟩⟨string⟩
+              (λr:either error.file.FileError boolean. eithers.either⟨error.file.FileError⟩⟨boolean⟩⟨string⟩
+                  (λ`_e`:error.file.FileError. "ERR")
                   (λb:boolean. literals.printBoolean b)
                   r)
               (files.exists
@@ -337,13 +334,13 @@ expected: "false"
 **Provisions**: `model.Name{"hydra.core.lib.files.removeFile.deletesFileSoItNoLongerExists"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/rm.txt"} "eA==":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+  (λ`_w`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
       (files.removeFile file.FilePath{"/tmp/hydra-testing/rm.txt"})
-      (λ`_r`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError boolean⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError boolean. eithers.either⟨hydra.core.error.file.FileError⟩⟨boolean⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+      (λ`_r`:either error.file.FileError unit. effects.map⟨either error.file.FileError boolean⟩⟨string⟩
+          (λr:either error.file.FileError boolean. eithers.either⟨error.file.FileError⟩⟨boolean⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λb:boolean. literals.printBoolean b)
               r)
           (files.exists
@@ -358,15 +355,15 @@ expected: "false"
 **Provisions**: `model.Name{"hydra.core.lib.files.rename.movesToNewPathPreservingContents"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/old.txt"} "bW92ZWQ=":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+  (λ`_w`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
       (files.rename
         file.FilePath{"/tmp/hydra-testing/old.txt"}
         file.FilePath{"/tmp/hydra-testing/new.txt"})
-      (λ`_r`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError binary⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError binary. eithers.either⟨hydra.core.error.file.FileError⟩⟨binary⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+      (λ`_r`:either error.file.FileError unit. effects.map⟨either error.file.FileError binary⟩⟨string⟩
+          (λr:either error.file.FileError binary. eithers.either⟨error.file.FileError⟩⟨binary⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λb:binary. eithers.either⟨string⟩⟨string⟩⟨string⟩
                   (λ`_e`:string. "<decode error>")
                   (λs:string. s)
@@ -386,11 +383,11 @@ expected: "moved"
 **Provisions**: `model.Name{"hydra.core.lib.files.status.reportsCorrectTypeAndSizeForRegularFileAndDirectory"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/stat.txt"} "MTIzNDU=":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError file.FileStatus⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError file.FileStatus. eithers.either⟨hydra.core.error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_w`:either error.file.FileError unit. effects.map⟨either error.file.FileError file.FileStatus⟩⟨string⟩
+      (λr:either error.file.FileError file.FileStatus. eithers.either⟨error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λs:file.FileStatus. literals.printInt64
               (file.FileStatus/size s))
           r)
@@ -403,11 +400,11 @@ expected: "5"
 **Provisions**: `model.Name{"hydra.core.lib.files.status.reportsCorrectTypeAndSizeForRegularFileAndDirectory"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.createDirectory false file.FilePath{"/tmp/hydra-testing/stat-dir"})
-  (λ`_d`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError file.FileStatus⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError file.FileStatus. eithers.either⟨hydra.core.error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_d`:either error.file.FileError unit. effects.map⟨either error.file.FileError file.FileStatus⟩⟨string⟩
+      (λr:either error.file.FileError file.FileStatus. eithers.either⟨error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λs:file.FileStatus. case file.FileType (file.FileStatus/fileType s) {
               block = λ`_x`:unit. "block",
               character = λ`_x`:unit. "character",
@@ -428,9 +425,9 @@ expected: "directory"
 **Provisions**: `model.Name{"hydra.core.lib.files.status.notFoundOnMissingOrDanglingTarget"}`
 
 ```
-actual: effects.map⟨either hydra.core.error.file.FileError file.FileStatus⟩⟨string⟩
-  (λr:either hydra.core.error.file.FileError file.FileStatus. eithers.either⟨hydra.core.error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
-      (λ`_e`:hydra.core.error.file.FileError. "ERR")
+actual: effects.map⟨either error.file.FileError file.FileStatus⟩⟨string⟩
+  (λr:either error.file.FileError file.FileStatus. eithers.either⟨error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
+      (λ`_e`:error.file.FileError. "ERR")
       (λs:file.FileStatus. "unexpected success")
       r)
   (files.status true file.FilePath{"/tmp/hydra-testing/stat-missing.txt"})
@@ -446,15 +443,15 @@ expected: "ERR"
 **Provisions**: `model.Name{"hydra.core.lib.files.createSymlink.createsLinkObservableAsLinkType"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/link-target.txt"} "dGFyZ2V0IGNvbnRlbnRz":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+  (λ`_w`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
       (files.createSymlink
         file.FilePath{"/tmp/hydra-testing/link-target.txt"}
         file.FilePath{"/tmp/hydra-testing/link-to-target"})
-      (λ`_l`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError file.FileStatus⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError file.FileStatus. eithers.either⟨hydra.core.error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+      (λ`_l`:either error.file.FileError unit. effects.map⟨either error.file.FileError file.FileStatus⟩⟨string⟩
+          (λr:either error.file.FileError file.FileStatus. eithers.either⟨error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λs:file.FileStatus. case file.FileType (file.FileStatus/fileType s) {
                   block = λ`_x`:unit. "block",
                   character = λ`_x`:unit. "character",
@@ -477,15 +474,15 @@ expected: "link"
 **Provisions**: `model.Name{"hydra.core.lib.files.status.followLinksControlsLinkResolution"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/link-target4.txt"} "NDMyMQ==":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+  (λ`_w`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
       (files.createSymlink
         file.FilePath{"/tmp/hydra-testing/link-target4.txt"}
         file.FilePath{"/tmp/hydra-testing/link-to-target4"})
-      (λ`_l`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError file.FileStatus⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError file.FileStatus. eithers.either⟨hydra.core.error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+      (λ`_l`:either error.file.FileError unit. effects.map⟨either error.file.FileError file.FileStatus⟩⟨string⟩
+          (λr:either error.file.FileError file.FileStatus. eithers.either⟨error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λs:file.FileStatus. case file.FileType (file.FileStatus/fileType s) {
                   block = λ`_x`:unit. "block",
                   character = λ`_x`:unit. "character",
@@ -506,15 +503,15 @@ expected: "link"
 **Provisions**: `model.Name{"hydra.core.lib.files.status.followLinksControlsLinkResolution"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/link-target3.txt"} "MTIzNA==":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+  (λ`_w`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
       (files.createSymlink
         file.FilePath{"/tmp/hydra-testing/link-target3.txt"}
         file.FilePath{"/tmp/hydra-testing/link-to-target3"})
-      (λ`_l`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError file.FileStatus⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError file.FileStatus. eithers.either⟨hydra.core.error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+      (λ`_l`:either error.file.FileError unit. effects.map⟨either error.file.FileError file.FileStatus⟩⟨string⟩
+          (λr:either error.file.FileError file.FileStatus. eithers.either⟨error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λs:file.FileStatus. case file.FileType (file.FileStatus/fileType s) {
                   block = λ`_x`:unit. "block",
                   character = λ`_x`:unit. "character",
@@ -537,13 +534,13 @@ expected: "regular"
 **Provisions**: `model.Name{"hydra.core.lib.files.createSymlink.allowsDanglingTargets"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.createSymlink
     file.FilePath{"/tmp/hydra-testing/does-not-exist.txt"}
     file.FilePath{"/tmp/hydra-testing/dangling-link"})
-  (λ`_l`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError file.FileStatus⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError file.FileStatus. eithers.either⟨hydra.core.error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_l`:either error.file.FileError unit. effects.map⟨either error.file.FileError file.FileStatus⟩⟨string⟩
+      (λr:either error.file.FileError file.FileStatus. eithers.either⟨error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λs:file.FileStatus. case file.FileType (file.FileStatus/fileType s) {
               block = λ`_x`:unit. "block",
               character = λ`_x`:unit. "character",
@@ -562,13 +559,13 @@ expected: "link"
 **Provisions**: `model.Name{"hydra.core.lib.files.createSymlink.allowsDanglingTargets"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.createSymlink
     file.FilePath{"/tmp/hydra-testing/still-does-not-exist.txt"}
     file.FilePath{"/tmp/hydra-testing/dangling-link2"})
-  (λ`_l`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError file.FileStatus⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError file.FileStatus. eithers.either⟨hydra.core.error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_l`:either error.file.FileError unit. effects.map⟨either error.file.FileError file.FileStatus⟩⟨string⟩
+      (λr:either error.file.FileError file.FileStatus. eithers.either⟨error.file.FileError⟩⟨file.FileStatus⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λs:file.FileStatus. "unexpected success")
           r)
       (files.status true file.FilePath{"/tmp/hydra-testing/dangling-link2"}))
@@ -580,13 +577,13 @@ expected: "ERR"
 **Provisions**: `model.Name{"hydra.core.lib.files.createSymlink.allowsDanglingTargets"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.createSymlink
     file.FilePath{"/tmp/hydra-testing/yet-another-missing.txt"}
     file.FilePath{"/tmp/hydra-testing/dangling-link3"})
-  (λ`_l`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError boolean⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError boolean. eithers.either⟨hydra.core.error.file.FileError⟩⟨boolean⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_l`:either error.file.FileError unit. effects.map⟨either error.file.FileError boolean⟩⟨string⟩
+      (λr:either error.file.FileError boolean. eithers.either⟨error.file.FileError⟩⟨boolean⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λb:boolean. literals.printBoolean b)
           r)
       (files.exists file.FilePath{"/tmp/hydra-testing/dangling-link3"}))
@@ -600,11 +597,11 @@ expected: "false"
 **Provisions**: `model.Name{"hydra.core.lib.files.createSymlink.preservesTargetVerbatim"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.createSymlink file.FilePath{"relative-target.txt"} file.FilePath{"/tmp/hydra-testing/relative-link"})
-  (λ`_l`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError file.FilePath⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError file.FilePath. eithers.either⟨hydra.core.error.file.FileError⟩⟨file.FilePath⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_l`:either error.file.FileError unit. effects.map⟨either error.file.FileError file.FilePath⟩⟨string⟩
+      (λr:either error.file.FileError file.FilePath. eithers.either⟨error.file.FileError⟩⟨file.FilePath⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λt:file.FilePath. file.FilePath/ t)
           r)
       (files.readSymlink file.FilePath{"/tmp/hydra-testing/relative-link"}))
@@ -618,15 +615,15 @@ expected: "relative-target.txt"
 **Provisions**: `model.Name{"hydra.core.lib.files.readSymlink.returnsStoredTargetVerbatim"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/link-target2.txt"} "eA==":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+  (λ`_w`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
       (files.createSymlink
         file.FilePath{"/tmp/hydra-testing/link-target2.txt"}
         file.FilePath{"/tmp/hydra-testing/link-to-target2"})
-      (λ`_l`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError file.FilePath⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError file.FilePath. eithers.either⟨hydra.core.error.file.FileError⟩⟨file.FilePath⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+      (λ`_l`:either error.file.FileError unit. effects.map⟨either error.file.FileError file.FilePath⟩⟨string⟩
+          (λr:either error.file.FileError file.FilePath. eithers.either⟨error.file.FileError⟩⟨file.FilePath⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λt:file.FilePath. file.FilePath/ t)
               r)
           (files.readSymlink
@@ -641,11 +638,11 @@ expected: "/tmp/hydra-testing/link-target2.txt"
 **Provisions**: `model.Name{"hydra.core.lib.files.createSymlink.errorsOnExistingLinkPath"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/occupied.txt"} "eA==":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError unit. eithers.either⟨hydra.core.error.file.FileError⟩⟨unit⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_w`:either error.file.FileError unit. effects.map⟨either error.file.FileError unit⟩⟨string⟩
+      (λr:either error.file.FileError unit. eithers.either⟨error.file.FileError⟩⟨unit⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λ`_u`:unit. "unexpected success")
           r)
       (files.createSymlink
@@ -659,11 +656,11 @@ expected: "ERR"
 **Provisions**: `model.Name{"hydra.core.lib.files.createSymlink.errorsOnExistingLinkPath"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.createSymlink file.FilePath{"/tmp/hydra-testing/missing-target"} file.FilePath{"/tmp/hydra-testing/occupied-link"})
-  (λ`_l`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError unit. eithers.either⟨hydra.core.error.file.FileError⟩⟨unit⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_l`:either error.file.FileError unit. effects.map⟨either error.file.FileError unit⟩⟨string⟩
+      (λr:either error.file.FileError unit. eithers.either⟨error.file.FileError⟩⟨unit⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λ`_u`:unit. "unexpected success")
           r)
       (files.createSymlink
@@ -679,11 +676,11 @@ expected: "ERR"
 **Provisions**: `model.Name{"hydra.core.lib.files.readSymlink.errorsOnNonLinkOrMissingPath"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/not-a-link.txt"} "eA==":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError file.FilePath⟩⟨string⟩
-      (λr:either hydra.core.error.file.FileError file.FilePath. eithers.either⟨hydra.core.error.file.FileError⟩⟨file.FilePath⟩⟨string⟩
-          (λ`_e`:hydra.core.error.file.FileError. "ERR")
+  (λ`_w`:either error.file.FileError unit. effects.map⟨either error.file.FileError file.FilePath⟩⟨string⟩
+      (λr:either error.file.FileError file.FilePath. eithers.either⟨error.file.FileError⟩⟨file.FilePath⟩⟨string⟩
+          (λ`_e`:error.file.FileError. "ERR")
           (λt:file.FilePath. "unexpected success")
           r)
       (files.readSymlink file.FilePath{"/tmp/hydra-testing/not-a-link.txt"}))
@@ -695,9 +692,9 @@ expected: "ERR"
 **Provisions**: `model.Name{"hydra.core.lib.files.readSymlink.errorsOnNonLinkOrMissingPath"}`
 
 ```
-actual: effects.map⟨either hydra.core.error.file.FileError file.FilePath⟩⟨string⟩
-  (λr:either hydra.core.error.file.FileError file.FilePath. eithers.either⟨hydra.core.error.file.FileError⟩⟨file.FilePath⟩⟨string⟩
-      (λ`_e`:hydra.core.error.file.FileError. "ERR")
+actual: effects.map⟨either error.file.FileError file.FilePath⟩⟨string⟩
+  (λr:either error.file.FileError file.FilePath. eithers.either⟨error.file.FileError⟩⟨file.FilePath⟩⟨string⟩
+      (λ`_e`:error.file.FileError. "ERR")
       (λt:file.FilePath. "unexpected success")
       r)
   (files.readSymlink file.FilePath{"/tmp/hydra-testing/no-such-link"})
@@ -711,15 +708,15 @@ expected: "ERR"
 **Provisions**: `model.Name{"hydra.core.lib.files.writeFile.replacesCompleteFileContents"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/overwrite.txt"} "YSBtdWNoIGxvbmdlciBvcmlnaW5hbCBzdHJpbmc=":binary)
-  (λ`_w1`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+  (λ`_w1`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
       (files.writeFile
         file.FilePath{"/tmp/hydra-testing/overwrite.txt"}
         "c2hvcnQ=":binary)
-      (λ`_w2`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError binary⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError binary. eithers.either⟨hydra.core.error.file.FileError⟩⟨binary⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+      (λ`_w2`:either error.file.FileError unit. effects.map⟨either error.file.FileError binary⟩⟨string⟩
+          (λr:either error.file.FileError binary. eithers.either⟨error.file.FileError⟩⟨binary⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λb:binary. eithers.either⟨string⟩⟨string⟩⟨string⟩
                   (λ`_e`:string. "<decode error>")
                   (λs:string. s)

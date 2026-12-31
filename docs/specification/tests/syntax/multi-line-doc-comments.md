@@ -127,7 +127,7 @@ actual: print.packaging.typeDefinition
                   (
                     model.Term{variable = model.Name{"description"}},
                     model.Term{literal = model.Literal{string = "Configuration options.\nSee the manual."}})⟨model.Term⟩⟨model.Term⟩]}}},
-      constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}
+      constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}
 expected: "## Configuration options.\n## See the manual.\ntype Config = string"
 ```
 
@@ -161,7 +161,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                             (
                               model.Term{variable = model.Name{"description"}},
                               model.Term{literal = model.Literal{string = "Configuration options.\nSee the manual."}})⟨model.Term⟩⟨model.Term⟩]}}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
 expected: print.packaging.moduleDefinition
   packaging.Module{
     name = packaging.ModuleName{"test.multiline.type"},
@@ -185,7 +185,7 @@ expected: print.packaging.moduleDefinition
                         (
                           model.Term{variable = model.Name{"description"}},
                           model.Term{literal = model.Literal{string = "Configuration options.\nSee the manual."}})⟨model.Term⟩⟨model.Term⟩]}}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
 ```
 
 #### multi-line module description hoists to one '##' line per source line
@@ -197,8 +197,8 @@ actual: print.packaging.moduleDefinition
     metadata = given packaging.EntityMetadata{
         description = given "Utilities for X.\nSee the reference.",
         comments = []⟨string⟩,
-        seeAlso = []⟨EntityReference⟩,
-        lifecycle = none⟨LifecycleInfo⟩,
+        seeAlso = []⟨packaging.EntityReference⟩,
+        lifecycle = none⟨packaging.LifecycleInfo⟩,
         provisions = []⟨packaging.Provision⟩},
     dependencies = []⟨packaging.ModuleDependency⟩,
     definitions = [
@@ -208,7 +208,7 @@ actual: print.packaging.moduleDefinition
           metadata = none⟨packaging.EntityMetadata⟩,
           signature = none⟨typing.TermSignature⟩,
           body = model.Term{variable = model.Name{"y"}}}}]}
-expected: "# hydra-syntax: 2\n## Utilities for X.\n## See the reference.\nmodule test.multiline\n\nterm x = y"
+expected: "# hydra-syntax: 3\n## Utilities for X.\n## See the reference.\nmodule test.multiline\n\nterm x = y"
 ```
 
 #### multi-line module description round-trips (whole module)
@@ -224,8 +224,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
         metadata = given packaging.EntityMetadata{
             description = given "Utilities for X.\nSee the reference.",
             comments = []⟨string⟩,
-            seeAlso = []⟨EntityReference⟩,
-            lifecycle = none⟨LifecycleInfo⟩,
+            seeAlso = []⟨packaging.EntityReference⟩,
+            lifecycle = none⟨packaging.LifecycleInfo⟩,
             provisions = []⟨packaging.Provision⟩},
         dependencies = []⟨packaging.ModuleDependency⟩,
         definitions = [
@@ -241,8 +241,8 @@ expected: print.packaging.moduleDefinition
     metadata = given packaging.EntityMetadata{
         description = given "Utilities for X.\nSee the reference.",
         comments = []⟨string⟩,
-        seeAlso = []⟨EntityReference⟩,
-        lifecycle = none⟨LifecycleInfo⟩,
+        seeAlso = []⟨packaging.EntityReference⟩,
+        lifecycle = none⟨packaging.LifecycleInfo⟩,
         provisions = []⟨packaging.Provision⟩},
     dependencies = []⟨packaging.ModuleDependency⟩,
     definitions = [
@@ -275,7 +275,7 @@ actual: print.packaging.typeDefinition
                   (
                     model.Term{variable = model.Name{"description"}},
                     model.Term{literal = model.Literal{string = "First paragraph.\n\nSecond paragraph."}})⟨model.Term⟩⟨model.Term⟩]}}},
-      constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}
+      constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}
 expected: "## First paragraph.\n##\n## Second paragraph.\ntype Config = string"
 ```
 
@@ -309,7 +309,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                             (
                               model.Term{variable = model.Name{"description"}},
                               model.Term{literal = model.Literal{string = "First paragraph.\n\nSecond paragraph.\nStill second."}})⟨model.Term⟩⟨model.Term⟩]}}},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
 expected: print.packaging.moduleDefinition
   packaging.Module{
     name = packaging.ModuleName{"test.paragraphs.type"},
@@ -333,7 +333,7 @@ expected: print.packaging.moduleDefinition
                         (
                           model.Term{variable = model.Name{"description"}},
                           model.Term{literal = model.Literal{string = "First paragraph.\n\nSecond paragraph.\nStill second."}})⟨model.Term⟩⟨model.Term⟩]}}},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
 ```
 
 #### multi-paragraph term description round-trips (#878)
@@ -400,8 +400,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
         metadata = given packaging.EntityMetadata{
             description = given "First paragraph.\n\nSecond paragraph.",
             comments = ["A one-line comment.", "A comment,\nover two lines."],
-            seeAlso = []⟨EntityReference⟩,
-            lifecycle = none⟨LifecycleInfo⟩,
+            seeAlso = []⟨packaging.EntityReference⟩,
+            lifecycle = none⟨packaging.LifecycleInfo⟩,
             provisions = []⟨packaging.Provision⟩},
         dependencies = []⟨packaging.ModuleDependency⟩,
         definitions = [
@@ -417,8 +417,8 @@ expected: print.packaging.moduleDefinition
     metadata = given packaging.EntityMetadata{
         description = given "First paragraph.\n\nSecond paragraph.",
         comments = ["A one-line comment.", "A comment,\nover two lines."],
-        seeAlso = []⟨EntityReference⟩,
-        lifecycle = none⟨LifecycleInfo⟩,
+        seeAlso = []⟨packaging.EntityReference⟩,
+        lifecycle = none⟨packaging.LifecycleInfo⟩,
         provisions = []⟨packaging.Provision⟩},
     dependencies = []⟨packaging.ModuleDependency⟩,
     definitions = [
@@ -464,7 +464,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                                   (
                                     model.Term{variable = model.Name{"description"}},
                                     model.Term{literal = model.Literal{string = "Name, line one\n\nName, line two"}})⟨model.Term⟩⟨model.Term⟩]}}}}]},
-                constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}))
+                constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}))
 expected: print.packaging.moduleDefinition
   packaging.Module{
     name = packaging.ModuleName{"test.paragraphs.field"},
@@ -492,7 +492,7 @@ expected: print.packaging.moduleDefinition
                               (
                                 model.Term{variable = model.Name{"description"}},
                                 model.Term{literal = model.Literal{string = "Name, line one\n\nName, line two"}})⟨model.Term⟩⟨model.Term⟩]}}}}]},
-            constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]}
+            constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
 ```
 
 #### a hand-written multi-line field doc parses (#878)
@@ -503,7 +503,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule
     "module test.fielddoc\n\ntype Pet = record{\n\n  ## Name, line one\n  ## Name, line two\n  name: string}")
-expected: "# hydra-syntax: 2\nmodule test.fielddoc\n\ntype Pet = record{\n\n  ## Name, line one\n  ## Name, line two\n  name: string}"
+expected: "# hydra-syntax: 3\nmodule test.fielddoc\n\ntype Pet = record{\n\n  ## Name, line one\n  ## Name, line two\n  name: string}"
 ```
 
 #### a hand-written multi-paragraph type doc keeps its paragraph order (#878)
@@ -514,5 +514,5 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule
     "module test.typedoc\n\n## A pet, first paragraph.\n##\n## A pet, second paragraph.\ntype Pet = record{\n\n  ## Name\n  name: string}")
-expected: "# hydra-syntax: 2\nmodule test.typedoc\n\n## A pet, first paragraph.\n##\n## A pet, second paragraph.\ntype Pet = record{\n\n  ## Name\n  name: string}"
+expected: "# hydra-syntax: 3\nmodule test.typedoc\n\n## A pet, first paragraph.\n##\n## A pet, second paragraph.\ntype Pet = record{\n\n  ## Name\n  name: string}"
 ```

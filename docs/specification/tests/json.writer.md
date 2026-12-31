@@ -7,8 +7,9 @@ Generated from the kernel test module `hydra.core.test.json.writer` (`packages/h
 Names in the cases below are printed using these imports:
 
 ```
-import hydra.core.json.model as model
+import hydra.core.json.model as json.model
 import hydra.core.json.writer as writer
+import hydra.core.model as model
 import hydra.core.testing as testing
 ```
 
@@ -19,77 +20,77 @@ import hydra.core.testing as testing
 #### null
 
 ```
-actual: writer.printJson model.Value{null}
+actual: writer.printJson json.model.Value{null}
 expected: "null"
 ```
 
 #### true
 
 ```
-actual: writer.printJson model.Value{boolean = true}
+actual: writer.printJson json.model.Value{boolean = true}
 expected: "true"
 ```
 
 #### false
 
 ```
-actual: writer.printJson model.Value{boolean = false}
+actual: writer.printJson json.model.Value{boolean = false}
 expected: "false"
 ```
 
 #### zero
 
 ```
-actual: writer.printJson model.Value{number = 0}
+actual: writer.printJson json.model.Value{number = 0}
 expected: "0"
 ```
 
 #### positive integer
 
 ```
-actual: writer.printJson model.Value{number = 42}
+actual: writer.printJson json.model.Value{number = 42}
 expected: "42"
 ```
 
 #### negative integer
 
 ```
-actual: writer.printJson model.Value{number = -17}
+actual: writer.printJson json.model.Value{number = -17}
 expected: "-17"
 ```
 
 #### large integer
 
 ```
-actual: writer.printJson model.Value{number = 1000000}
+actual: writer.printJson json.model.Value{number = 1000000}
 expected: "1000000"
 ```
 
 #### decimal
 
 ```
-actual: writer.printJson model.Value{number = 3.14}
+actual: writer.printJson json.model.Value{number = 3.14}
 expected: "3.14"
 ```
 
 #### negative decimal
 
 ```
-actual: writer.printJson model.Value{number = -2.5}
+actual: writer.printJson json.model.Value{number = -2.5}
 expected: "-2.5"
 ```
 
 #### hundredth
 
 ```
-actual: writer.printJson model.Value{number = 0.01}
+actual: writer.printJson json.model.Value{number = 0.01}
 expected: "0.01"
 ```
 
 #### small decimal
 
 ```
-actual: writer.printJson model.Value{number = 0.001}
+actual: writer.printJson json.model.Value{number = 0.001}
 expected: "0.001"
 ```
 
@@ -98,14 +99,14 @@ expected: "0.001"
 #### tiny exponent
 
 ```
-actual: writer.printJson model.Value{number = 1.0e-20}
+actual: writer.printJson json.model.Value{number = 1.0e-20}
 expected: "1.0e-20"
 ```
 
 #### huge exponent
 
 ```
-actual: writer.printJson model.Value{number = 100000000000000000000}
+actual: writer.printJson json.model.Value{number = 100000000000000000000}
 expected: "100000000000000000000"
 ```
 
@@ -114,63 +115,63 @@ expected: "100000000000000000000"
 #### empty string
 
 ```
-actual: writer.printJson model.Value{string = ""}
+actual: writer.printJson json.model.Value{string = ""}
 expected: "\"\""
 ```
 
 #### simple string
 
 ```
-actual: writer.printJson model.Value{string = "hello"}
+actual: writer.printJson json.model.Value{string = "hello"}
 expected: "\"hello\""
 ```
 
 #### string with spaces
 
 ```
-actual: writer.printJson model.Value{string = "hello world"}
+actual: writer.printJson json.model.Value{string = "hello world"}
 expected: "\"hello world\""
 ```
 
 #### string with double quote
 
 ```
-actual: writer.printJson model.Value{string = "say \"hi\""}
+actual: writer.printJson json.model.Value{string = "say \"hi\""}
 expected: "\"say \\\"hi\\\"\""
 ```
 
 #### string with backslash
 
 ```
-actual: writer.printJson model.Value{string = "path\\to\\file"}
+actual: writer.printJson json.model.Value{string = "path\\to\\file"}
 expected: "\"path\\\\to\\\\file\""
 ```
 
 #### string with newline
 
 ```
-actual: writer.printJson model.Value{string = "line1\nline2"}
+actual: writer.printJson json.model.Value{string = "line1\nline2"}
 expected: "\"line1\\nline2\""
 ```
 
 #### string with carriage return
 
 ```
-actual: writer.printJson model.Value{string = "line1\rline2"}
+actual: writer.printJson json.model.Value{string = "line1\rline2"}
 expected: "\"line1\\rline2\""
 ```
 
 #### string with tab
 
 ```
-actual: writer.printJson model.Value{string = "col1\tcol2"}
+actual: writer.printJson json.model.Value{string = "col1\tcol2"}
 expected: "\"col1\\tcol2\""
 ```
 
 #### string with mixed escapes
 
 ```
-actual: writer.printJson model.Value{string = "a\"b\\c\nd"}
+actual: writer.printJson json.model.Value{string = "a\"b\\c\nd"}
 expected: "\"a\\\"b\\\\c\\nd\""
 ```
 
@@ -179,28 +180,30 @@ expected: "\"a\\\"b\\\\c\\nd\""
 #### empty array
 
 ```
-actual: writer.printJson model.Value{array = []⟨model.Value⟩}
+actual: writer.printJson json.model.Value{array = []⟨json.model.Value⟩}
 expected: "[]"
 ```
 
 #### single element
 
 ```
-actual: writer.printJson model.Value{array = [model.Value{number = 1}]}
+actual: writer.printJson json.model.Value{array = [json.model.Value{number = 1}]}
 expected: "[1]"
 ```
 
 #### multiple numbers
 
 ```
-actual: writer.printJson model.Value{array = [model.Value{number = 1}, model.Value{number = 2}, model.Value{number = 3}]}
+actual: writer.printJson
+  json.model.Value{
+    array = [json.model.Value{number = 1}, json.model.Value{number = 2}, json.model.Value{number = 3}]}
 expected: "[1, 2, 3]"
 ```
 
 #### multiple strings
 
 ```
-actual: writer.printJson model.Value{array = [model.Value{string = "a"}, model.Value{string = "b"}]}
+actual: writer.printJson json.model.Value{array = [json.model.Value{string = "a"}, json.model.Value{string = "b"}]}
 expected: "[\"a\", \"b\"]"
 ```
 
@@ -208,8 +211,12 @@ expected: "[\"a\", \"b\"]"
 
 ```
 actual: writer.printJson
-  model.Value{
-    array = [model.Value{number = 1}, model.Value{string = "two"}, model.Value{boolean = true}, model.Value{null}]}
+  json.model.Value{
+    array = [
+      json.model.Value{number = 1},
+      json.model.Value{string = "two"},
+      json.model.Value{boolean = true},
+      json.model.Value{null}]}
 expected: "[1, \"two\", true, null]"
 ```
 
@@ -218,14 +225,14 @@ expected: "[1, \"two\", true, null]"
 #### empty object
 
 ```
-actual: writer.printJson model.Value{object = []⟨(string, model.Value)⟩}
+actual: writer.printJson json.model.Value{object = []⟨(string, json.model.Value)⟩}
 expected: "{}"
 ```
 
 #### single key-value
 
 ```
-actual: writer.printJson model.Value{object = [("name", model.Value{string = "Alice"})⟨string⟩⟨model.Value⟩]}
+actual: writer.printJson json.model.Value{object = [("name", json.model.Value{string = "Alice"})⟨string⟩⟨json.model.Value⟩]}
 expected: "{\"name\": \"Alice\"}"
 ```
 
@@ -233,8 +240,10 @@ expected: "{\"name\": \"Alice\"}"
 
 ```
 actual: writer.printJson
-  model.Value{
-    object = [("a", model.Value{number = 1})⟨string⟩⟨model.Value⟩, ("b", model.Value{number = 2})⟨string⟩⟨model.Value⟩]}
+  json.model.Value{
+    object = [
+      ("a", json.model.Value{number = 1})⟨string⟩⟨json.model.Value⟩,
+      ("b", json.model.Value{number = 2})⟨string⟩⟨json.model.Value⟩]}
 expected: "{\"a\": 1, \"b\": 2}"
 ```
 
@@ -242,11 +251,11 @@ expected: "{\"a\": 1, \"b\": 2}"
 
 ```
 actual: writer.printJson
-  model.Value{
+  json.model.Value{
     object = [
-      ("count", model.Value{number = 42})⟨string⟩⟨model.Value⟩,
-      ("name", model.Value{string = "test"})⟨string⟩⟨model.Value⟩,
-      ("active", model.Value{boolean = true})⟨string⟩⟨model.Value⟩]}
+      ("count", json.model.Value{number = 42})⟨string⟩⟨json.model.Value⟩,
+      ("name", json.model.Value{string = "test"})⟨string⟩⟨json.model.Value⟩,
+      ("active", json.model.Value{boolean = true})⟨string⟩⟨json.model.Value⟩]}
 expected: "{\"count\": 42, \"name\": \"test\", \"active\": true}"
 ```
 
@@ -256,10 +265,10 @@ expected: "{\"count\": 42, \"name\": \"test\", \"active\": true}"
 
 ```
 actual: writer.printJson
-  model.Value{
+  json.model.Value{
     array = [
-      model.Value{array = [model.Value{number = 1}, model.Value{number = 2}]},
-      model.Value{array = [model.Value{number = 3}, model.Value{number = 4}]}]}
+      json.model.Value{array = [json.model.Value{number = 1}, json.model.Value{number = 2}]},
+      json.model.Value{array = [json.model.Value{number = 3}, json.model.Value{number = 4}]}]}
 expected: "[[1, 2], [3, 4]]"
 ```
 
@@ -267,8 +276,9 @@ expected: "[[1, 2], [3, 4]]"
 
 ```
 actual: writer.printJson
-  model.Value{
-    object = [("items", model.Value{array = [model.Value{number = 1}, model.Value{number = 2}]})⟨string⟩⟨model.Value⟩]}
+  json.model.Value{
+    object = [
+      ("items", json.model.Value{array = [json.model.Value{number = 1}, json.model.Value{number = 2}]})⟨string⟩⟨json.model.Value⟩]}
 expected: "{\"items\": [1, 2]}"
 ```
 
@@ -276,10 +286,10 @@ expected: "{\"items\": [1, 2]}"
 
 ```
 actual: writer.printJson
-  model.Value{
+  json.model.Value{
     array = [
-      model.Value{object = [("id", model.Value{number = 1})⟨string⟩⟨model.Value⟩]},
-      model.Value{object = [("id", model.Value{number = 2})⟨string⟩⟨model.Value⟩]}]}
+      json.model.Value{object = [("id", json.model.Value{number = 1})⟨string⟩⟨json.model.Value⟩]},
+      json.model.Value{object = [("id", json.model.Value{number = 2})⟨string⟩⟨json.model.Value⟩]}]}
 expected: "[{\"id\": 1}, {\"id\": 2}]"
 ```
 
@@ -287,8 +297,9 @@ expected: "[{\"id\": 1}, {\"id\": 2}]"
 
 ```
 actual: writer.printJson
-  model.Value{
-    object = [("user", model.Value{object = [("name", model.Value{string = "Bob"})⟨string⟩⟨model.Value⟩]})⟨string⟩⟨model.Value⟩]}
+  json.model.Value{
+    object = [
+      ("user", json.model.Value{object = [("name", json.model.Value{string = "Bob"})⟨string⟩⟨json.model.Value⟩]})⟨string⟩⟨json.model.Value⟩]}
 expected: "{\"user\": {\"name\": \"Bob\"}}"
 ```
 
@@ -299,8 +310,9 @@ expected: "{\"user\": {\"name\": \"Bob\"}}"
 ```
 actual: writer.printJsonWith
   writer.defaultJsonWriterOptions
-  model.Value{
-    object = [("items", model.Value{array = [model.Value{number = 1}, model.Value{number = 2}]})⟨string⟩⟨model.Value⟩]}
+  json.model.Value{
+    object = [
+      ("items", json.model.Value{array = [json.model.Value{number = 1}, json.model.Value{number = 2}]})⟨string⟩⟨json.model.Value⟩]}
 expected: "{\"items\": [1, 2]}"
 ```
 
@@ -308,8 +320,12 @@ expected: "{\"items\": [1, 2]}"
 
 ```
 actual: writer.printJsonWith
-  model.JsonWriterOptions{compact = true, indent = "  ", maxLineWidth = 120:int32, maxIndentDepth = none⟨int32⟩}
-  model.Value{array = []⟨model.Value⟩}
+  json.model.JsonWriterOptions{
+    compact = true,
+    indent = "  ",
+    maxLineWidth = 120:int32,
+    maxIndentDepth = none⟨int32⟩}
+  json.model.Value{array = []⟨json.model.Value⟩}
 expected: "[]"
 ```
 
@@ -317,8 +333,12 @@ expected: "[]"
 
 ```
 actual: writer.printJsonWith
-  model.JsonWriterOptions{compact = true, indent = "  ", maxLineWidth = 120:int32, maxIndentDepth = none⟨int32⟩}
-  model.Value{object = []⟨(string, model.Value)⟩}
+  json.model.JsonWriterOptions{
+    compact = true,
+    indent = "  ",
+    maxLineWidth = 120:int32,
+    maxIndentDepth = none⟨int32⟩}
+  json.model.Value{object = []⟨(string, json.model.Value)⟩}
 expected: "{}"
 ```
 
@@ -326,8 +346,13 @@ expected: "{}"
 
 ```
 actual: writer.printJsonWith
-  model.JsonWriterOptions{compact = true, indent = "  ", maxLineWidth = 120:int32, maxIndentDepth = none⟨int32⟩}
-  model.Value{array = [model.Value{number = 1}, model.Value{number = 2}, model.Value{number = 3}]}
+  json.model.JsonWriterOptions{
+    compact = true,
+    indent = "  ",
+    maxLineWidth = 120:int32,
+    maxIndentDepth = none⟨int32⟩}
+  json.model.Value{
+    array = [json.model.Value{number = 1}, json.model.Value{number = 2}, json.model.Value{number = 3}]}
 expected: "[1,2,3]"
 ```
 
@@ -335,9 +360,15 @@ expected: "[1,2,3]"
 
 ```
 actual: writer.printJsonWith
-  model.JsonWriterOptions{compact = true, indent = "  ", maxLineWidth = 120:int32, maxIndentDepth = none⟨int32⟩}
-  model.Value{
-    object = [("a", model.Value{number = 1})⟨string⟩⟨model.Value⟩, ("b", model.Value{number = 2})⟨string⟩⟨model.Value⟩]}
+  json.model.JsonWriterOptions{
+    compact = true,
+    indent = "  ",
+    maxLineWidth = 120:int32,
+    maxIndentDepth = none⟨int32⟩}
+  json.model.Value{
+    object = [
+      ("a", json.model.Value{number = 1})⟨string⟩⟨json.model.Value⟩,
+      ("b", json.model.Value{number = 2})⟨string⟩⟨json.model.Value⟩]}
 expected: "{\"a\":1,\"b\":2}"
 ```
 
@@ -345,9 +376,14 @@ expected: "{\"a\":1,\"b\":2}"
 
 ```
 actual: writer.printJsonWith
-  model.JsonWriterOptions{compact = true, indent = "  ", maxLineWidth = 120:int32, maxIndentDepth = none⟨int32⟩}
-  model.Value{
-    object = [("items", model.Value{array = [model.Value{number = 1}, model.Value{number = 2}]})⟨string⟩⟨model.Value⟩]}
+  json.model.JsonWriterOptions{
+    compact = true,
+    indent = "  ",
+    maxLineWidth = 120:int32,
+    maxIndentDepth = none⟨int32⟩}
+  json.model.Value{
+    object = [
+      ("items", json.model.Value{array = [json.model.Value{number = 1}, json.model.Value{number = 2}]})⟨string⟩⟨json.model.Value⟩]}
 expected: "{\"items\":[1,2]}"
 ```
 
@@ -355,8 +391,13 @@ expected: "{\"items\":[1,2]}"
 
 ```
 actual: writer.printJsonWith
-  model.JsonWriterOptions{compact = false, indent = "  ", maxLineWidth = 5:int32, maxIndentDepth = none⟨int32⟩}
-  model.Value{array = [model.Value{number = 1}, model.Value{number = 2}, model.Value{number = 3}]}
+  json.model.JsonWriterOptions{
+    compact = false,
+    indent = "  ",
+    maxLineWidth = 5:int32,
+    maxIndentDepth = none⟨int32⟩}
+  json.model.Value{
+    array = [json.model.Value{number = 1}, json.model.Value{number = 2}, json.model.Value{number = 3}]}
 expected: "[\n  1,\n  2,\n  3]"
 ```
 
@@ -364,9 +405,14 @@ expected: "[\n  1,\n  2,\n  3]"
 
 ```
 actual: writer.printJsonWith
-  model.JsonWriterOptions{compact = false, indent = "    ", maxLineWidth = 5:int32, maxIndentDepth = none⟨int32⟩}
-  model.Value{
-    object = [("items", model.Value{array = [model.Value{number = 1}, model.Value{number = 2}]})⟨string⟩⟨model.Value⟩]}
+  json.model.JsonWriterOptions{
+    compact = false,
+    indent = "    ",
+    maxLineWidth = 5:int32,
+    maxIndentDepth = none⟨int32⟩}
+  json.model.Value{
+    object = [
+      ("items", json.model.Value{array = [json.model.Value{number = 1}, json.model.Value{number = 2}]})⟨string⟩⟨json.model.Value⟩]}
 expected: "{\n    \"items\": [\n        1,\n        2]}"
 ```
 
@@ -374,9 +420,14 @@ expected: "{\n    \"items\": [\n        1,\n        2]}"
 
 ```
 actual: writer.printJsonWith
-  model.JsonWriterOptions{compact = false, indent = "  ", maxLineWidth = 5:int32, maxIndentDepth = given 0:int32}
-  model.Value{
-    object = [("items", model.Value{array = [model.Value{number = 1}, model.Value{number = 2}]})⟨string⟩⟨model.Value⟩]}
+  json.model.JsonWriterOptions{
+    compact = false,
+    indent = "  ",
+    maxLineWidth = 5:int32,
+    maxIndentDepth = given 0:int32}
+  json.model.Value{
+    object = [
+      ("items", json.model.Value{array = [json.model.Value{number = 1}, json.model.Value{number = 2}]})⟨string⟩⟨json.model.Value⟩]}
 expected: "{\"items\": [1, 2]}"
 ```
 
@@ -384,8 +435,13 @@ expected: "{\"items\": [1, 2]}"
 
 ```
 actual: writer.printJsonWith
-  model.JsonWriterOptions{compact = false, indent = "  ", maxLineWidth = 10:int32, maxIndentDepth = given 1:int32}
-  model.Value{
-    object = [("items", model.Value{array = [model.Value{number = 1}, model.Value{number = 2}]})⟨string⟩⟨model.Value⟩]}
+  json.model.JsonWriterOptions{
+    compact = false,
+    indent = "  ",
+    maxLineWidth = 10:int32,
+    maxIndentDepth = given 1:int32}
+  json.model.Value{
+    object = [
+      ("items", json.model.Value{array = [json.model.Value{number = 1}, json.model.Value{number = 2}]})⟨string⟩⟨json.model.Value⟩]}
 expected: "{\n  \"items\": [1, 2]}"
 ```

@@ -8587,3 +8587,217 @@ actual: eithers.either⟨string⟩⟨json.model.Value⟩⟨string⟩
     (left "staged jsonCoder encode disagrees with toJson")⟨string⟩⟨json.model.Value⟩)
 expected: "\"1000000000007\""
 ```
+
+#### record fields are emitted in declaration order
+
+```
+actual: eithers.either⟨string⟩⟨json.model.Value⟩⟨string⟩
+  (λe:string. e)
+  (λjson:json.model.Value. writer.printJson json)
+  (logic.ifElse⟨either string json.model.Value⟩
+    (equality.equal⟨either string json.model.Value⟩
+      (coders.Coder/encode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+        (decode.jsonCoder
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{
+            record = [
+              model.FieldType{
+                name = model.Name{"zeta"},
+                type = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}},
+              model.FieldType{name = model.Name{"alpha"}, type = model.Type{literal = model.LiteralType{`string`}}}]})
+        model.Term{
+          record = model.Record{
+            typeName = model.Name{"test"},
+            fields = [
+              model.Field{
+                name = model.Name{"zeta"},
+                term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}},
+              model.Field{name = model.Name{"alpha"}, term = model.Term{literal = model.Literal{string = "a"}}}]}})
+      (encode.toJson
+        maps.empty⟨model.Name⟩⟨model.Type⟩
+        true
+        model.Name{"test"}
+        model.Type{
+          record = [
+            model.FieldType{
+              name = model.Name{"zeta"},
+              type = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}},
+            model.FieldType{name = model.Name{"alpha"}, type = model.Type{literal = model.LiteralType{`string`}}}]}
+        model.Term{
+          record = model.Record{
+            typeName = model.Name{"test"},
+            fields = [
+              model.Field{
+                name = model.Name{"zeta"},
+                term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}},
+              model.Field{name = model.Name{"alpha"}, term = model.Term{literal = model.Literal{string = "a"}}}]}}))
+    (encode.toJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{
+        record = [
+          model.FieldType{
+            name = model.Name{"zeta"},
+            type = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}},
+          model.FieldType{name = model.Name{"alpha"}, type = model.Type{literal = model.LiteralType{`string`}}}]}
+      model.Term{
+        record = model.Record{
+          typeName = model.Name{"test"},
+          fields = [
+            model.Field{
+              name = model.Name{"zeta"},
+              term = model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}},
+            model.Field{name = model.Name{"alpha"}, term = model.Term{literal = model.Literal{string = "a"}}}]}})
+    (left "staged jsonCoder encode disagrees with toJson")⟨string⟩⟨json.model.Value⟩)
+expected: "{\"zeta\": 1, \"alpha\": \"a\"}"
+```
+
+#### set elements are emitted in canonical order
+
+```
+actual: eithers.either⟨string⟩⟨json.model.Value⟩⟨string⟩
+  (λe:string. e)
+  (λjson:json.model.Value. writer.printJson json)
+  (logic.ifElse⟨either string json.model.Value⟩
+    (equality.equal⟨either string json.model.Value⟩
+      (coders.Coder/encode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+        (decode.jsonCoder
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{set = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}})
+        model.Term{
+          set = set{
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}}})
+      (encode.toJson
+        maps.empty⟨model.Name⟩⟨model.Type⟩
+        true
+        model.Name{"test"}
+        model.Type{set = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
+        model.Term{
+          set = set{
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}}}))
+    (encode.toJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{set = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}}}
+      model.Term{
+        set = set{
+          model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+          model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 2:int32}}},
+          model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}}}})
+    (left "staged jsonCoder encode disagrees with toJson")⟨string⟩⟨json.model.Value⟩)
+expected: "[1, 2, 3]"
+```
+
+#### set of strings is emitted in canonical order
+
+```
+actual: eithers.either⟨string⟩⟨json.model.Value⟩⟨string⟩
+  (λe:string. e)
+  (λjson:json.model.Value. writer.printJson json)
+  (logic.ifElse⟨either string json.model.Value⟩
+    (equality.equal⟨either string json.model.Value⟩
+      (coders.Coder/encode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+        (decode.jsonCoder
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{set = model.Type{literal = model.LiteralType{`string`}}})
+        model.Term{
+          set = set{
+            model.Term{literal = model.Literal{string = "a"}},
+            model.Term{literal = model.Literal{string = "b"}}}})
+      (encode.toJson
+        maps.empty⟨model.Name⟩⟨model.Type⟩
+        true
+        model.Name{"test"}
+        model.Type{set = model.Type{literal = model.LiteralType{`string`}}}
+        model.Term{
+          set = set{
+            model.Term{literal = model.Literal{string = "a"}},
+            model.Term{literal = model.Literal{string = "b"}}}}))
+    (encode.toJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{set = model.Type{literal = model.LiteralType{`string`}}}
+      model.Term{
+        set = set{
+          model.Term{literal = model.Literal{string = "a"}},
+          model.Term{literal = model.Literal{string = "b"}}}})
+    (left "staged jsonCoder encode disagrees with toJson")⟨string⟩⟨json.model.Value⟩)
+expected: "[\"a\", \"b\"]"
+```
+
+#### map entries are emitted in canonical key order
+
+```
+actual: eithers.either⟨string⟩⟨json.model.Value⟩⟨string⟩
+  (λe:string. e)
+  (λjson:json.model.Value. writer.printJson json)
+  (logic.ifElse⟨either string json.model.Value⟩
+    (equality.equal⟨either string json.model.Value⟩
+      (coders.Coder/encode⟨model.Term⟩⟨json.model.Value⟩⟨string⟩
+        (decode.jsonCoder
+          maps.empty⟨model.Name⟩⟨model.Type⟩
+          true
+          model.Name{"test"}
+          model.Type{
+            map = model.MapType{
+              keys = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
+              values = model.Type{literal = model.LiteralType{`string`}}}})
+        model.Term{
+          map = maps.fromList⟨model.Term⟩⟨model.Term⟩
+              [
+                (
+                  model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
+                  model.Term{literal = model.Literal{string = "c"}})⟨model.Term⟩⟨model.Term⟩,
+                (
+                  model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+                  model.Term{literal = model.Literal{string = "a"}})⟨model.Term⟩⟨model.Term⟩]})
+      (encode.toJson
+        maps.empty⟨model.Name⟩⟨model.Type⟩
+        true
+        model.Name{"test"}
+        model.Type{
+          map = model.MapType{
+            keys = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
+            values = model.Type{literal = model.LiteralType{`string`}}}}
+        model.Term{
+          map = maps.fromList⟨model.Term⟩⟨model.Term⟩
+              [
+                (
+                  model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
+                  model.Term{literal = model.Literal{string = "c"}})⟨model.Term⟩⟨model.Term⟩,
+                (
+                  model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+                  model.Term{literal = model.Literal{string = "a"}})⟨model.Term⟩⟨model.Term⟩]}))
+    (encode.toJson
+      maps.empty⟨model.Name⟩⟨model.Type⟩
+      true
+      model.Name{"test"}
+      model.Type{
+        map = model.MapType{
+          keys = model.Type{literal = model.LiteralType{integer = model.IntegerType{`int32`}}},
+          values = model.Type{literal = model.LiteralType{`string`}}}}
+      model.Term{
+        map = maps.fromList⟨model.Term⟩⟨model.Term⟩
+            [
+              (
+                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 3:int32}}},
+                model.Term{literal = model.Literal{string = "c"}})⟨model.Term⟩⟨model.Term⟩,
+              (
+                model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}},
+                model.Term{literal = model.Literal{string = "a"}})⟨model.Term⟩⟨model.Term⟩]})
+    (left "staged jsonCoder encode disagrees with toJson")⟨string⟩⟨json.model.Value⟩)
+expected: "[{\"key\": 1, \"value\": \"a\"}, {\"key\": 3, \"value\": \"c\"}]"
+```

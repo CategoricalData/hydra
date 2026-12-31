@@ -9,6 +9,7 @@ Names in the cases below are printed using these imports:
 ```
 import hydra.core.ast as ast
 import hydra.core.lib.math as math
+import hydra.core.model as model
 import hydra.core.serialization as serialization
 import hydra.core.testing as testing
 ```
@@ -104,7 +105,7 @@ expected: "\\x y -> x + y"
 #### empty list
 
 ```
-actual: serialization.printExpr (serialization.parenthesize (serialization.bracketList serialization.inlineStyle []⟨Expr⟩))
+actual: serialization.printExpr (serialization.parenthesize (serialization.bracketList serialization.inlineStyle []⟨ast.Expr⟩))
 expected: "[]"
 ```
 

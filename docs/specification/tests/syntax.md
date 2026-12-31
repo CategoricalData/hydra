@@ -57,6 +57,7 @@ import hydra.core.typing as typing
 - [quotation](syntax/quotation.md)
 - [source spans](syntax/source-spans.md)
 - [source positions](syntax/source-positions.md)
+- [spaced record heads](syntax/spaced-record-heads.md)
 - [syntax revision](syntax/syntax-revision.md)
 - [term doc comments](syntax/term-doc-comments.md)
 - [type and parse-error corners](syntax/type-and-parse-error-corners.md)

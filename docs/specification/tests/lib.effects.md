@@ -7,6 +7,7 @@ Generated from the kernel test module `hydra.core.test.lib.effects` (`packages/h
 Names in the cases below are printed using these imports:
 
 ```
+import hydra.core.error.file as error.file
 import hydra.core.file as file
 import hydra.core.lib.effects as effects
 import hydra.core.lib.eithers as eithers
@@ -51,19 +52,19 @@ expected: "abc!"
 **Provisions**: `model.Name{"hydra.core.lib.effects.bind.performsEffectsInOrderExactlyOnce"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/bind-order.txt"} "":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+  (λ`_w`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
       (files.appendFile
         file.FilePath{"/tmp/hydra-testing/bind-order.txt"}
         "QQ==":binary)
-      (λ`_a`:either hydra.core.error.file.FileError unit. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+      (λ`_a`:either error.file.FileError unit. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
           (files.appendFile
             file.FilePath{"/tmp/hydra-testing/bind-order.txt"}
             "Qg==":binary)
-          (λ`_b`:either hydra.core.error.file.FileError unit. effects.map⟨either hydra.core.error.file.FileError binary⟩⟨string⟩
-              (λr:either hydra.core.error.file.FileError binary. eithers.either⟨hydra.core.error.file.FileError⟩⟨binary⟩⟨string⟩
-                  (λ`_e`:hydra.core.error.file.FileError. "ERR")
+          (λ`_b`:either error.file.FileError unit. effects.map⟨either error.file.FileError binary⟩⟨string⟩
+              (λr:either error.file.FileError binary. eithers.either⟨error.file.FileError⟩⟨binary⟩⟨string⟩
+                  (λ`_e`:error.file.FileError. "ERR")
                   (λb:binary. eithers.either⟨string⟩⟨string⟩⟨string⟩
                       (λ`_e`:string. "<decode error>")
                       (λs:string. s)
@@ -109,27 +110,26 @@ expected: "abc"
 **Provisions**: `model.Name{"hydra.core.lib.effects.foldList.performsElementEffectsLeftToRightExactlyOnce"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/fold-order.txt"} "":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨string⟩⟨string⟩
+  (λ`_w`:either error.file.FileError unit. effects.bind⟨string⟩⟨string⟩
       (effects.foldList⟨string⟩⟨binary⟩
-        (λacc:string, x:binary. effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+        (λacc:string, x:binary. effects.bind⟨either error.file.FileError unit⟩⟨string⟩
             (files.appendFile
               file.FilePath{"/tmp/hydra-testing/fold-order.txt"}
               x)
-            (λ`_a`:either hydra.core.error.file.FileError unit. effects.pure⟨string⟩ acc))
+            (λ`_a`:either error.file.FileError unit. effects.pure⟨string⟩ acc))
         ""
         ["QQ==":binary, "Qg==":binary, "Qw==":binary])
-      (λ`_f`:string. effects.map⟨either hydra.core.error.file.FileError binary⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError binary. eithers.either⟨hydra.core.error.file.FileError⟩⟨binary⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+      (λ`_f`:string. effects.map⟨either error.file.FileError binary⟩⟨string⟩
+          (λr:either error.file.FileError binary. eithers.either⟨error.file.FileError⟩⟨binary⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λb:binary. eithers.either⟨string⟩⟨string⟩⟨string⟩
                   (λ`_e`:string. "<decode error>")
                   (λs:string. s)
                   (text.decodeUtf8 b))
               r)
-          (files.readFile
-            file.FilePath{"/tmp/hydra-testing/fold-order.txt"})))
+          (files.readFile file.FilePath{"/tmp/hydra-testing/fold-order.txt"})))
 expected: "ABC"
 ```
 
@@ -164,17 +164,17 @@ expected: "a.b."
 **Provisions**: `model.Name{"hydra.core.lib.effects.mapList.performsElementEffectsLeftToRightExactlyOnce"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/maplist-order.txt"} "":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨list (either hydra.core.error.file.FileError unit)⟩⟨string⟩
-      (effects.mapList⟨binary⟩⟨either hydra.core.error.file.FileError unit⟩
+  (λ`_w`:either error.file.FileError unit. effects.bind⟨list (either error.file.FileError unit)⟩⟨string⟩
+      (effects.mapList⟨binary⟩⟨either error.file.FileError unit⟩
         (λx:binary. files.appendFile
             file.FilePath{"/tmp/hydra-testing/maplist-order.txt"}
             x)
         ["QQ==":binary, "Qg==":binary, "Qw==":binary])
-      (λ`_m`:list (either hydra.core.error.file.FileError unit). effects.map⟨either hydra.core.error.file.FileError binary⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError binary. eithers.either⟨hydra.core.error.file.FileError⟩⟨binary⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+      (λ`_m`:list (either error.file.FileError unit). effects.map⟨either error.file.FileError binary⟩⟨string⟩
+          (λr:either error.file.FileError binary. eithers.either⟨error.file.FileError⟩⟨binary⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λb:binary. eithers.either⟨string⟩⟨string⟩⟨string⟩
                   (λ`_e`:string. "<decode error>")
                   (λs:string. s)
@@ -216,17 +216,17 @@ expected: "<none>"
 **Provisions**: `model.Name{"hydra.core.lib.effects.mapOptional.performsExactlyZeroOrOneEffect"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/mapopt-none.txt"} "c2VlZA==":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨optional (either hydra.core.error.file.FileError unit)⟩⟨string⟩
-      (effects.mapOptional⟨unit⟩⟨either hydra.core.error.file.FileError unit⟩
+  (λ`_w`:either error.file.FileError unit. effects.bind⟨optional (either error.file.FileError unit)⟩⟨string⟩
+      (effects.mapOptional⟨unit⟩⟨either error.file.FileError unit⟩
         (λ`_x`:unit. files.appendFile
             file.FilePath{"/tmp/hydra-testing/mapopt-none.txt"}
             "WA==":binary)
         none⟨unit⟩)
-      (λ`_m`:optional (either hydra.core.error.file.FileError unit). effects.map⟨either hydra.core.error.file.FileError binary⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError binary. eithers.either⟨hydra.core.error.file.FileError⟩⟨binary⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+      (λ`_m`:optional (either error.file.FileError unit). effects.map⟨either error.file.FileError binary⟩⟨string⟩
+          (λr:either error.file.FileError binary. eithers.either⟨error.file.FileError⟩⟨binary⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λb:binary. eithers.either⟨string⟩⟨string⟩⟨string⟩
                   (λ`_e`:string. "<decode error>")
                   (λs:string. s)
@@ -242,17 +242,17 @@ expected: "seed"
 **Provisions**: `model.Name{"hydra.core.lib.effects.mapOptional.performsExactlyZeroOrOneEffect"}`
 
 ```
-actual: effects.bind⟨either hydra.core.error.file.FileError unit⟩⟨string⟩
+actual: effects.bind⟨either error.file.FileError unit⟩⟨string⟩
   (files.writeFile file.FilePath{"/tmp/hydra-testing/mapopt-given.txt"} "c2VlZA==":binary)
-  (λ`_w`:either hydra.core.error.file.FileError unit. effects.bind⟨optional (either hydra.core.error.file.FileError unit)⟩⟨string⟩
-      (effects.mapOptional⟨binary⟩⟨either hydra.core.error.file.FileError unit⟩
+  (λ`_w`:either error.file.FileError unit. effects.bind⟨optional (either error.file.FileError unit)⟩⟨string⟩
+      (effects.mapOptional⟨binary⟩⟨either error.file.FileError unit⟩
         (λ`_x`:binary. files.appendFile
             file.FilePath{"/tmp/hydra-testing/mapopt-given.txt"}
             "WA==":binary)
         (given "YW55dGhpbmc=":binary))
-      (λ`_m`:optional (either hydra.core.error.file.FileError unit). effects.map⟨either hydra.core.error.file.FileError binary⟩⟨string⟩
-          (λr:either hydra.core.error.file.FileError binary. eithers.either⟨hydra.core.error.file.FileError⟩⟨binary⟩⟨string⟩
-              (λ`_e`:hydra.core.error.file.FileError. "ERR")
+      (λ`_m`:optional (either error.file.FileError unit). effects.map⟨either error.file.FileError binary⟩⟨string⟩
+          (λr:either error.file.FileError binary. eithers.either⟨error.file.FileError⟩⟨binary⟩⟨string⟩
+              (λ`_e`:error.file.FileError. "ERR")
               (λb:binary. eithers.either⟨string⟩⟨string⟩⟨string⟩
                   (λ`_e`:string. "<decode error>")
                   (λs:string. s)

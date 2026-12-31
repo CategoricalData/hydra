@@ -8,6 +8,7 @@ Names in the cases below are printed using these imports:
 
 ```
 import hydra.core.codegen as codegen
+import hydra.core.errors as errors
 import hydra.core.lib.eithers as eithers
 import hydra.core.lib.lists as lists
 import hydra.core.lib.maps as maps
@@ -20,6 +21,7 @@ import hydra.core.print.model as print.model
 import hydra.core.scoping as scoping
 import hydra.core.test.testGraph as testGraph
 import hydra.core.testing as testing
+import hydra.core.typing as typing
 ```
 
 ## generation
@@ -42,8 +44,8 @@ actual: markdown.document
             metadata = given packaging.EntityMetadata{
                 description = given "The identity function",
                 comments = []⟨string⟩,
-                seeAlso = []⟨EntityReference⟩,
-                lifecycle = none⟨LifecycleInfo⟩,
+                seeAlso = []⟨packaging.EntityReference⟩,
+                lifecycle = none⟨packaging.LifecycleInfo⟩,
                 provisions = []⟨packaging.Provision⟩},
             signature = given (scoping.typeSchemeToTermSignature
                 model.TypeScheme{
@@ -54,7 +56,7 @@ actual: markdown.document
                         variable = model.Name{"a"}},
                       codomain = model.Type{
                         variable = model.Name{"a"}}}},
-                  constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                  constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
             body = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
@@ -80,8 +82,8 @@ actual: markdown.document
             metadata = given packaging.EntityMetadata{
                 description = given "The identity function",
                 comments = []⟨string⟩,
-                seeAlso = []⟨EntityReference⟩,
-                lifecycle = none⟨LifecycleInfo⟩,
+                seeAlso = []⟨packaging.EntityReference⟩,
+                lifecycle = none⟨packaging.LifecycleInfo⟩,
                 provisions = []⟨packaging.Provision⟩},
             signature = given (scoping.typeSchemeToTermSignature
                 model.TypeScheme{
@@ -92,7 +94,7 @@ actual: markdown.document
                         variable = model.Name{"a"}},
                       codomain = model.Type{
                         variable = model.Name{"a"}}}},
-                  constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                  constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
             body = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
@@ -112,7 +114,7 @@ actual: markdown.document
                         variable = model.Name{"a"}},
                       codomain = model.Type{
                         variable = model.Name{"a"}}}},
-                  constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                  constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
             body = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
@@ -138,8 +140,8 @@ actual: markdown.document
             metadata = given packaging.EntityMetadata{
                 description = given "A trivial constant primitive",
                 comments = []⟨string⟩,
-                seeAlso = []⟨EntityReference⟩,
-                lifecycle = none⟨LifecycleInfo⟩,
+                seeAlso = []⟨packaging.EntityReference⟩,
+                lifecycle = none⟨packaging.LifecycleInfo⟩,
                 provisions = [
                   packaging.Provision{
                     name = model.Name{"hydra.testInput.prim.example.constantValue"},
@@ -151,7 +153,7 @@ actual: markdown.document
                   body = model.Type{
                     literal = model.LiteralType{
                       `string`}},
-                  constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩},
+                  constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩},
             isPure = true,
             isTotal = true,
             defaultImplementation = none⟨model.Term⟩}}]})
@@ -174,15 +176,15 @@ actual: markdown.document
             metadata = given packaging.EntityMetadata{
                 description = given "A type alias for string",
                 comments = []⟨string⟩,
-                seeAlso = []⟨EntityReference⟩,
-                lifecycle = none⟨LifecycleInfo⟩,
+                seeAlso = []⟨packaging.EntityReference⟩,
+                lifecycle = none⟨packaging.LifecycleInfo⟩,
                 provisions = []⟨packaging.Provision⟩},
             body = model.TypeScheme{
               variables = []⟨model.Name⟩,
               body = model.Type{
                 literal = model.LiteralType{
                   `string`}},
-              constraints = maps.empty⟨model.Name⟩⟨TypeVariableConstraints⟩}}}]})
+              constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]})
 expected: "# hydra.testInput.typ\n\n## Example\n\nA type alias for string\n\n`string`"
 ```
 
@@ -209,7 +211,7 @@ actual: markdown.document
                         variable = model.Name{"a"}},
                       codomain = model.Type{
                         variable = model.Name{"a"}}}},
-                  constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                  constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
             body = model.Term{
               lambda = model.Lambda{
                 parameter = model.Name{"x"},
@@ -224,8 +226,8 @@ expected: "# hydra.testInput.undoc\n\n## identity\n\n*(undocumented)*\n\n`term i
 #### incremental inference of subset matches full inference
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<inference error>>")
+actual: eithers.either⟨errors.Error⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:errors.Error. "<<inference error>>")
   (λms:list packaging.Module. strings.concat
       (lists.map⟨packaging.Module⟩⟨string⟩
         (λm:packaging.Module. strings.concat
@@ -237,7 +239,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           model.Name/ (packaging.TermDefinition/name td),
                           " :: ",
                           optionals.match⟨model.TypeScheme⟩⟨string⟩
-                            (optionals.map⟨hydra.core.typing.TermSignature⟩⟨model.TypeScheme⟩
+                            (optionals.map⟨typing.TermSignature⟩⟨model.TypeScheme⟩
                               scoping.termSignatureToTypeScheme
                               (packaging.TermDefinition/signature td))
                             "<no scheme>"
@@ -271,7 +273,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -281,13 +283,14 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -300,13 +303,14 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -315,8 +319,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                     literal = model.Literal{
                       integer = model.IntegerValue{
                         int32 = 42:int32}}}}}}}]}])
-expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<inference error>>")
+expected: eithers.either⟨errors.Error⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:errors.Error. "<<inference error>>")
   (λms:list packaging.Module. strings.concat
       (lists.map⟨packaging.Module⟩⟨string⟩
         (λm:packaging.Module. strings.concat
@@ -328,7 +332,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           model.Name/ (packaging.TermDefinition/name td),
                           " :: ",
                           optionals.match⟨model.TypeScheme⟩⟨string⟩
-                            (optionals.map⟨hydra.core.typing.TermSignature⟩⟨model.TypeScheme⟩
+                            (optionals.map⟨typing.TermSignature⟩⟨model.TypeScheme⟩
                               scoping.termSignatureToTypeScheme
                               (packaging.TermDefinition/signature td))
                             "<no scheme>"
@@ -362,7 +366,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -372,13 +376,14 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -391,13 +396,14 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -411,8 +417,8 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
 #### incremental inference of full universe matches full inference
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<inference error>>")
+actual: eithers.either⟨errors.Error⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:errors.Error. "<<inference error>>")
   (λms:list packaging.Module. strings.concat
       (lists.map⟨packaging.Module⟩⟨string⟩
         (λm:packaging.Module. strings.concat
@@ -424,7 +430,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           model.Name/ (packaging.TermDefinition/name td),
                           " :: ",
                           optionals.match⟨model.TypeScheme⟩⟨string⟩
-                            (optionals.map⟨hydra.core.typing.TermSignature⟩⟨model.TypeScheme⟩
+                            (optionals.map⟨typing.TermSignature⟩⟨model.TypeScheme⟩
                               scoping.termSignatureToTypeScheme
                               (packaging.TermDefinition/signature td))
                             "<no scheme>"
@@ -458,7 +464,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -468,13 +474,14 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -502,7 +509,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -512,13 +519,14 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -527,8 +535,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                     literal = model.Literal{
                       integer = model.IntegerValue{
                         int32 = 42:int32}}}}}}}]}])
-expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<inference error>>")
+expected: eithers.either⟨errors.Error⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:errors.Error. "<<inference error>>")
   (λms:list packaging.Module. strings.concat
       (lists.map⟨packaging.Module⟩⟨string⟩
         (λm:packaging.Module. strings.concat
@@ -540,7 +548,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           model.Name/ (packaging.TermDefinition/name td),
                           " :: ",
                           optionals.match⟨model.TypeScheme⟩⟨string⟩
-                            (optionals.map⟨hydra.core.typing.TermSignature⟩⟨model.TypeScheme⟩
+                            (optionals.map⟨typing.TermSignature⟩⟨model.TypeScheme⟩
                               scoping.termSignatureToTypeScheme
                               (packaging.TermDefinition/signature td))
                             "<no scheme>"
@@ -574,7 +582,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -584,13 +592,14 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -618,7 +627,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -628,13 +637,14 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -648,8 +658,8 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
 #### incremental inference uses cached scheme verbatim on vacuous-quantifier universe
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<inference error>>")
+actual: eithers.either⟨errors.Error⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:errors.Error. "<<inference error>>")
   (λms:list packaging.Module. strings.concat
       (lists.map⟨packaging.Module⟩⟨string⟩
         (λm:packaging.Module. strings.concat
@@ -661,7 +671,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           model.Name/ (packaging.TermDefinition/name td),
                           " :: ",
                           optionals.match⟨model.TypeScheme⟩⟨string⟩
-                            (optionals.map⟨hydra.core.typing.TermSignature⟩⟨model.TypeScheme⟩
+                            (optionals.map⟨typing.TermSignature⟩⟨model.TypeScheme⟩
                               scoping.termSignatureToTypeScheme
                               (packaging.TermDefinition/signature td))
                             "<no scheme>"
@@ -703,7 +713,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                                   variable = model.Name{"t2"}},
                                 codomain = model.Type{
                                   variable = model.Name{"t2"}}}}}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -721,13 +731,14 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.w"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.v"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.v"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.w.useFunky"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -751,13 +762,14 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.w"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.v"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.v"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.w.useFunky"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -783,8 +795,8 @@ expected: "hydra.testInput.w.useFunky :: int32 = hydra.testInput.v.funky⟨strin
 #### inferModulesGiven infers a target module that is absent from universeMods, instead of dropping its term definitions
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<inference error>>")
+actual: eithers.either⟨errors.Error⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:errors.Error. "<<inference error>>")
   (λms:list packaging.Module. strings.concat
       (lists.map⟨packaging.Module⟩⟨string⟩
         (λm:packaging.Module. strings.concat
@@ -796,7 +808,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           model.Name/ (packaging.TermDefinition/name td),
                           " :: ",
                           optionals.match⟨model.TypeScheme⟩⟨string⟩
-                            (optionals.map⟨hydra.core.typing.TermSignature⟩⟨model.TypeScheme⟩
+                            (optionals.map⟨typing.TermSignature⟩⟨model.TypeScheme⟩
                               scoping.termSignatureToTypeScheme
                               (packaging.TermDefinition/signature td))
                             "<no scheme>"
@@ -831,7 +843,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -841,13 +853,14 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -856,8 +869,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                     literal = model.Literal{
                       integer = model.IntegerValue{
                         int32 = 42:int32}}}}}}}]}])
-expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<inference error>>")
+expected: eithers.either⟨errors.Error⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:errors.Error. "<<inference error>>")
   (λms:list packaging.Module. strings.concat
       (lists.map⟨packaging.Module⟩⟨string⟩
         (λm:packaging.Module. strings.concat
@@ -869,7 +882,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           model.Name/ (packaging.TermDefinition/name td),
                           " :: ",
                           optionals.match⟨model.TypeScheme⟩⟨string⟩
-                            (optionals.map⟨hydra.core.typing.TermSignature⟩⟨model.TypeScheme⟩
+                            (optionals.map⟨typing.TermSignature⟩⟨model.TypeScheme⟩
                               scoping.termSignatureToTypeScheme
                               (packaging.TermDefinition/signature td))
                             "<no scheme>"
@@ -903,7 +916,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -913,13 +926,14 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -947,7 +961,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -957,13 +971,14 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -977,8 +992,8 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
 #### inferModules infers a target module that is absent from universeMods, instead of dropping its term definitions
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<inference error>>")
+actual: eithers.either⟨errors.Error⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:errors.Error. "<<inference error>>")
   (λms:list packaging.Module. strings.concat
       (lists.map⟨packaging.Module⟩⟨string⟩
         (λm:packaging.Module. strings.concat
@@ -990,7 +1005,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           model.Name/ (packaging.TermDefinition/name td),
                           " :: ",
                           optionals.match⟨model.TypeScheme⟩⟨string⟩
-                            (optionals.map⟨hydra.core.typing.TermSignature⟩⟨model.TypeScheme⟩
+                            (optionals.map⟨typing.TermSignature⟩⟨model.TypeScheme⟩
                               scoping.termSignatureToTypeScheme
                               (packaging.TermDefinition/signature td))
                             "<no scheme>"
@@ -1025,7 +1040,7 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -1035,13 +1050,14 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -1050,8 +1066,8 @@ actual: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩�
                     literal = model.Literal{
                       integer = model.IntegerValue{
                         int32 = 42:int32}}}}}}}]}])
-expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩⟨string⟩
-  (λe:hydra.core.errors.Error. "<<inference error>>")
+expected: eithers.either⟨errors.Error⟩⟨list packaging.Module⟩⟨string⟩
+  (λe:errors.Error. "<<inference error>>")
   (λms:list packaging.Module. strings.concat
       (lists.map⟨packaging.Module⟩⟨string⟩
         (λm:packaging.Module. strings.concat
@@ -1063,7 +1079,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           model.Name/ (packaging.TermDefinition/name td),
                           " :: ",
                           optionals.match⟨model.TypeScheme⟩⟨string⟩
-                            (optionals.map⟨hydra.core.typing.TermSignature⟩⟨model.TypeScheme⟩
+                            (optionals.map⟨typing.TermSignature⟩⟨model.TypeScheme⟩
                               scoping.termSignatureToTypeScheme
                               (packaging.TermDefinition/signature td))
                             "<no scheme>"
@@ -1097,7 +1113,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -1107,13 +1123,14 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{
@@ -1141,7 +1158,7 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
                           variable = model.Name{"a"}},
                         codomain = model.Type{
                           variable = model.Name{"a"}}}},
-                    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}),
+                    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}),
               body = model.Term{
                 lambda = model.Lambda{
                   parameter = model.Name{"x"},
@@ -1151,13 +1168,14 @@ expected: eithers.either⟨hydra.core.errors.Error⟩⟨list packaging.Module⟩
       packaging.Module{
         name = packaging.ModuleName{"hydra.testInput.b"},
         metadata = none⟨packaging.EntityMetadata⟩,
-        dependencies = [packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨PackageName⟩}],
+        dependencies = [
+          packaging.ModuleDependency{module = packaging.ModuleName{"hydra.testInput.a"}, package = none⟨packaging.PackageName⟩}],
         definitions = [
           packaging.Definition{
             term = packaging.TermDefinition{
               name = model.Name{"hydra.testInput.b.useId"},
               metadata = none⟨packaging.EntityMetadata⟩,
-              signature = none⟨hydra.core.typing.TermSignature⟩,
+              signature = none⟨typing.TermSignature⟩,
               body = model.Term{
                 application = model.Application{
                   function = model.Term{

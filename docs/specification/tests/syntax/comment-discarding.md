@@ -40,11 +40,11 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule
-    "# hydra-syntax: 2\nmodule test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\"")
+    "# hydra-syntax: 3\nmodule test.comment.term\n\nterm greeting =\n  # Say hello to the given name\n  \"Hello\"")
 expected: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
-  (parse.packaging.parseModule "# hydra-syntax: 2\nmodule test.comment.term\n\nterm greeting =\n  \"Hello\"")
+  (parse.packaging.parseModule "# hydra-syntax: 3\nmodule test.comment.term\n\nterm greeting =\n  \"Hello\"")
 ```
 
 #### a '#' comment before a type definition's body is discarded
@@ -54,11 +54,11 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule
-    "# hydra-syntax: 2\nmodule test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32")
+    "# hydra-syntax: 3\nmodule test.comment.type\n\ntype Age =\n  # A person's age in whole years, never negative\n  int32")
 expected: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
-  (parse.packaging.parseModule "# hydra-syntax: 2\nmodule test.comment.type\n\ntype Age =\n  int32")
+  (parse.packaging.parseModule "# hydra-syntax: 3\nmodule test.comment.type\n\ntype Age =\n  int32")
 ```
 
 #### a '#' comment before a let body is discarded
@@ -68,11 +68,11 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule
-    "# hydra-syntax: 2\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x")
+    "# hydra-syntax: 3\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    # Return the bound value unchanged\n    x")
 expected: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
-  (parse.packaging.parseModule "# hydra-syntax: 2\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    x")
+  (parse.packaging.parseModule "# hydra-syntax: 3\nmodule test.comment.let\n\nterm compute =\n  let x := 1 in\n    x")
 ```
 
 #### a '#' comment before a lambda body is discarded
@@ -82,11 +82,11 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule
-    "# hydra-syntax: 2\nmodule test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x")
+    "# hydra-syntax: 3\nmodule test.comment.lambda\n\nterm double = λx.\n  # Return the parameter unchanged\n  x")
 expected: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
-  (parse.packaging.parseModule "# hydra-syntax: 2\nmodule test.comment.lambda\n\nterm double = λx.\n  x")
+  (parse.packaging.parseModule "# hydra-syntax: 3\nmodule test.comment.lambda\n\nterm double = λx.\n  x")
 ```
 
 #### a '#' comment before a case alternative's body is discarded
@@ -96,12 +96,12 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule
-    "# hydra-syntax: 2\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}")
+    "# hydra-syntax: 3\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    # The boolean true case\n    \"yes\",\n  false = \"no\"}")
 expected: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule
-    "# hydra-syntax: 2\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    \"yes\",\n  false = \"no\"}")
+    "# hydra-syntax: 3\nmodule test.comment.case\n\nterm describe = cases(Bool){\n  true =\n    \"yes\",\n  false = \"no\"}")
 ```
 
 #### a '#' comment between list elements is discarded
@@ -110,11 +110,11 @@ expected: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
 actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
-  (parse.packaging.parseModule "# hydra-syntax: 2\nmodule test.comment.list\n\nterm xs = [1, # one\n  2]")
+  (parse.packaging.parseModule "# hydra-syntax: 3\nmodule test.comment.list\n\nterm xs = [1, # one\n  2]")
 expected: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
-  (parse.packaging.parseModule "# hydra-syntax: 2\nmodule test.comment.list\n\nterm xs = [1, 2]")
+  (parse.packaging.parseModule "# hydra-syntax: 3\nmodule test.comment.list\n\nterm xs = [1, 2]")
 ```
 
 #### a '##' doc comment is kept while a '#' body comment is discarded
@@ -124,10 +124,10 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule
-    "# hydra-syntax: 2\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\"")
+    "# hydra-syntax: 3\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  # Returns a greeting string\n  \"Hello\"")
 expected: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule
-    "# hydra-syntax: 2\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  \"Hello\"")
+    "# hydra-syntax: 3\nmodule test.comment.withdoc\n\n## Says hello\nterm greeting =\n  \"Hello\"")
 ```

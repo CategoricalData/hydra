@@ -7,6 +7,7 @@ Generated from the kernel test module `hydra.core.test.validate.totality` (`pack
 Names in the cases below are printed using these imports:
 
 ```
+import hydra.core.error.model as error.model
 import hydra.core.lib.lists as lists
 import hydra.core.lib.logic as logic
 import hydra.core.lib.sets as sets
@@ -122,7 +123,11 @@ actual: verdict
         "x"
         model.Term{
           let = model.Let{
-            bindings = [model.Binding{name = model.Name{"go"}, term = lam "y" (app (var "go") (var "y")), typeScheme = none⟨TypeScheme⟩}],
+            bindings = [
+              model.Binding{
+                name = model.Name{"go"},
+                term = lam "y" (app (var "go") (var "y")),
+                typeScheme = none⟨model.TypeScheme⟩}],
             body = app (var "go") (var "x")}})⟨model.Name⟩⟨model.Term⟩]
 expected: "non-total"
 ```

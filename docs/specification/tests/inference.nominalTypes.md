@@ -7,6 +7,7 @@ Generated from the kernel test module `hydra.core.test.inference.nominalTypes` (
 Names in the cases below are printed using these imports:
 
 ```
+import hydra.core.errors as errors
 import hydra.core.inference as inference
 import hydra.core.lib.eithers as eithers
 import hydra.core.lib.pairs as pairs
@@ -17,6 +18,7 @@ import hydra.core.test.testGraph as testGraph
 import hydra.core.test.testTerms as testTerms
 import hydra.core.test.testTypes as testTypes
 import hydra.core.testing as testing
+import hydra.core.typing as typing
 ```
 
 ## Nominal terms
@@ -26,11 +28,11 @@ import hydra.core.testing as testing
 #### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -68,17 +70,17 @@ expected: print.model.typeScheme
           literal = model.LiteralType{
             integer = model.IntegerType{
               `int32`}}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 #### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -125,7 +127,7 @@ expected: print.model.typeScheme
         codomain = model.Type{
           literal = model.LiteralType{
             `boolean`}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ### Projections
@@ -135,11 +137,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -155,7 +157,7 @@ expected: print.model.typeScheme
         codomain = model.Type{
           literal = model.LiteralType{
             `string`}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 #### Pair projections
@@ -163,11 +165,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -185,17 +187,17 @@ expected: print.model.typeScheme
             second = model.Type{
               variable = model.Name{"t1"}}}},
         codomain = model.Type{variable = model.Name{"t0"}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -211,7 +213,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{literal = model.LiteralType{`string`}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ### Records
@@ -221,11 +223,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -244,17 +246,17 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypeLatLonName},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -280,17 +282,17 @@ expected: print.model.typeScheme
           literal = model.LiteralType{
             float = model.FloatType{
               `float32`}}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -324,17 +326,17 @@ expected: print.model.typeScheme
               literal = model.LiteralType{
                 float = model.FloatType{
                   `float32`}}}}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #4
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -361,24 +363,24 @@ expected: print.model.typeScheme
               variable = testTypes.testTypeLatLonPolyName},
             argument = model.Type{
               variable = model.Name{"t0"}}}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #5
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf testGraph.testContext testGraph.testGraph testTerms.testDataArthur)
 expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypePersonName},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 #### Record instances of simply recursive record types
@@ -386,11 +388,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -417,17 +419,17 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypeIntListName},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -460,17 +462,17 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypeIntListName},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -504,17 +506,17 @@ expected: print.model.typeScheme
           literal = model.LiteralType{
             integer = model.IntegerType{
               `int32`}}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #4
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -554,17 +556,17 @@ expected: print.model.typeScheme
           literal = model.LiteralType{
             integer = model.IntegerType{
               `int32`}}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #5
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -599,7 +601,7 @@ expected: print.model.typeScheme
               variable = testTypes.testTypeListName},
             argument = model.Type{
               variable = model.Name{"t0"}}}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 #### Record instances of mutually recursive record types
@@ -607,11 +609,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -651,17 +653,17 @@ expected: print.model.typeScheme
           literal = model.LiteralType{
             integer = model.IntegerType{
               `int32`}}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -696,7 +698,7 @@ expected: print.model.typeScheme
               variable = testTypes.testTypeBuddyListAName},
             argument = model.Type{
               variable = model.Name{"t0"}}}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ### Variant terms
@@ -706,11 +708,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -728,17 +730,17 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypeTimestampName},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -753,7 +755,7 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypeUnionMonomorphicName},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 #### Polymorphic and recursive variants
@@ -761,11 +763,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -785,17 +787,17 @@ expected: print.model.typeScheme
           variable = testTypes.testTypeUnionPolymorphicRecursiveName},
         argument = model.Type{
           variable = model.Name{"t0"}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -816,17 +818,17 @@ expected: print.model.typeScheme
         argument = model.Type{
           literal = model.LiteralType{
             `string`}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #3
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -864,7 +866,7 @@ expected: print.model.typeScheme
           literal = model.LiteralType{
             integer = model.IntegerType{
               `int32`}}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ### Wrapper introductions and eliminations
@@ -874,11 +876,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -891,17 +893,17 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{variable = testTypes.testTypeStringAliasName},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -925,7 +927,7 @@ expected: print.model.typeScheme
             `string`}},
         codomain = model.Type{
           variable = testTypes.testTypeStringAliasName}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 #### Wrapper eliminations
@@ -933,11 +935,11 @@ expected: print.model.typeScheme
 ##### #1
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf testGraph.testContext testGraph.testGraph model.Term{unwrap = testTypes.testTypeStringAliasName})
 expected: print.model.typeScheme
@@ -950,17 +952,17 @@ expected: print.model.typeScheme
         codomain = model.Type{
           literal = model.LiteralType{
             `string`}}}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
 
 ##### #2
 
 ```
-actual: eithers.either⟨hydra.core.errors.Error⟩⟨((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext)⟩⟨string⟩
-  (λe:hydra.core.errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
-  (λresult:((model.Term, model.TypeScheme), hydra.core.typing.InferenceContext). print.model.typeScheme
+actual: eithers.either⟨errors.Error⟩⟨((model.Term, model.TypeScheme), typing.InferenceContext)⟩⟨string⟩
+  (λe:errors.Error. strings.concat2 "INFERENCE ERROR: " "failed")
+  (λresult:((model.Term, model.TypeScheme), typing.InferenceContext). print.model.typeScheme
       (pairs.second⟨model.Term⟩⟨model.TypeScheme⟩
-        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨hydra.core.typing.InferenceContext⟩
+        (pairs.first⟨(model.Term, model.TypeScheme)⟩⟨typing.InferenceContext⟩
           result)))
   (inference.inferTypeOf
     testGraph.testContext
@@ -978,5 +980,5 @@ expected: print.model.typeScheme
   model.TypeScheme{
     variables = []⟨model.Name⟩,
     body = model.Type{literal = model.LiteralType{`string`}},
-    constraints = map{}⟨model.Name⟩⟨TypeVariableConstraints⟩}
+    constraints = map{}⟨model.Name⟩⟨model.TypeVariableConstraints⟩}
 ```
