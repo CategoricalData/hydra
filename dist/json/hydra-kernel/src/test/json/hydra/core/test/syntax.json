@@ -15101,7 +15101,7 @@
                                                   "parameter": "_",
                                                   "domain": "unit",
                                                   "body": {
-                                                    "literal": {"string": "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra-kernel`\n\ntype T = dep.X"}}}}}]}}}}}},
+                                                    "literal": {"string": "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra-kernel`\n\ntype T = dep.X"}}}}}]}}}}}},
                               {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                               {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                               {
@@ -15204,7 +15204,7 @@
                                                 "lambda": {
                                                   "parameter": "_",
                                                   "domain": "unit",
-                                                  "body": {"literal": {"string": "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from kernel\n\ntype T = dep.X"}}}}}]}}}}}},
+                                                  "body": {"literal": {"string": "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.dep as dep from kernel\n\ntype T = dep.X"}}}}}]}}}}}},
                               {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                               {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                               {
@@ -15309,7 +15309,7 @@
                                                   "parameter": "_",
                                                   "domain": "unit",
                                                   "body": {
-                                                    "literal": {"string": "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra.kernel`\n\ntype T = dep.X"}}}}}]}}}}}},
+                                                    "literal": {"string": "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra.kernel`\n\ntype T = dep.X"}}}}}]}}}}}},
                               {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                               {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                               {
@@ -45777,7 +45777,7 @@
                                                   "domain": "unit",
                                                   "body": {
                                                     "literal": {
-                                                      "string": "# hydra-syntax: 2\nmodule test.reserved\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive f : (`type`: int32) → (`list`: string) → string"}}}}}]}}}}}},
+                                                      "string": "# hydra-syntax: 3\nmodule test.reserved\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive f : (`type`: int32) → (`list`: string) → string"}}}}}]}}}}}},
                               {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                               {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                               {
@@ -45839,7 +45839,7 @@
                                                   "domain": "unit",
                                                   "body": {
                                                     "literal": {
-                                                      "string": "# hydra-syntax: 2\nmodule test.lazyvar\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive i : ∀lazy. (x: `lazy`) → `lazy`"}}}}}]}}}}}},
+                                                      "string": "# hydra-syntax: 3\nmodule test.lazyvar\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive i : ∀lazy. (x: `lazy`) → `lazy`"}}}}}]}}}}}},
                               {"name": "description", "term": {"typeApplication": {"body": {"optional": null}, "type": {"literal": "string"}}}},
                               {"name": "tags", "term": {"typeApplication": {"body": {"list": []}, "type": {"variable": "hydra.core.testing.Tag"}}}},
                               {
@@ -51718,7 +51718,7 @@
                                                                   "type": {"variable": "hydra.core.model.Type"}}}}},
                                                           "argument": {
                                                             "literal": {
-                                                              "string": "module demo.pets\n\ntype Pet = record{name: string, age: int32}\n\ntype Color = union{red: unit, green: unit}\n\nterm t = λPet, age. Pet {age = age}"}}}}}}}}},
+                                                              "string": "module demo.pets\n\ntype Pet = record{name: string, age: int32}\n\ntype Color = union{red: unit, green: unit}\n\nterm t = λPet. Pet {age = 3:int32}"}}}}}}}}},
                                             {
                                               "name": "expected",
                                               "term": {"lambda": {"parameter": "_", "domain": "unit", "body": {"literal": {"string": "application"}}}}}]}}}}}},
