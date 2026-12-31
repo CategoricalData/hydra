@@ -278,7 +278,8 @@ term definitionDependencyNamesByModule = λdefs.
               (λnm. optionals.map
                   (λmn. (mn, localNameOf nm))
                   (moduleNameOf nm))
-              (sets.toList (definitionReferencedNames def))))
+              (sets.toList
+                (sets.union (definitionReferencedNames def) (definitionTypeNames def)))))
         defs)
   in lists.foldl
     (λacc, p.
@@ -322,6 +323,18 @@ term definitionReferencedNames = λdef. case Definition def {
             (PrimitiveDefinition/defaultImplementation primDef)
             sets.empty
             (λimpl. termDependencyNames true true true impl)))}
+
+## Get the names of the types that a term definition mentions only in type positions (type applications, lambda domains, let-binding type schemes, its signature); 'definitionReferencedNames' does not scan these, yet the printer writes each one as a name
+term definitionTypeNames = λdef. case Definition def {
+    term td = sets.union
+        (termTypeNames (TermDefinition/body td))
+        (optionals.match
+          (TermDefinition/signature td)
+          sets.empty
+          (λsig. typeDependencyNames
+              true
+              (TypeScheme/body (termSignatureToTypeScheme sig)))),
+    _ = sets.empty}
 
 ## Find dependency module names in all of a set of terms (Either version)
 term dependencyModuleNames = λcx, graph, binds, withPrims, withNoms, withSchema, els.
@@ -662,3 +675,24 @@ term moduleNamesForDefinitions = λencodeModuleName, focusNs, defs.
     focus = toPair focusNs,
     mapping = maps.fromList
         (lists.map toPair (sets.toList nss))}
+
+## Collect the names of the types that a term's own nodes mention, at any depth: type applications, lambda domains and let-binding type schemes
+term termTypeNames = λ`term`.
+  let own := case Term `term` {
+      lambda l = optionals.match
+        (Lambda/domain l)
+        sets.empty
+        (λdom. typeDependencyNames true dom),
+      let l = sets.unions
+        (lists.map
+          (λb. optionals.match
+              (Binding/typeScheme b)
+              sets.empty
+              (λts. typeDependencyNames true (TypeScheme/body ts)))
+          (Let/bindings l)),
+      typeApplication ta = typeDependencyNames true (TypeApplicationTerm/type ta),
+      _ = sets.empty} in
+  lists.foldl
+    (λs, t. sets.union s (termTypeNames t))
+    own
+    (subterms `term`)

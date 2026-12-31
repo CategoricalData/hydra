@@ -1471,6 +1471,284 @@ term allTests =
             tags = [],
             provisions = []}]},
       TestGroup{
+        name = "contraction rules",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "projection selects the field",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{application = Application{function = Term{project = Projection{typeName = Name{"Person"}, fieldName = Name{"firstName"}}}, argument = Term{record = Record{typeName = Name{"Person"}, fields = [Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "Alice"}}}, Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Smith"}}}, Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}}}}),
+                expected = λ_. `term`
+                      Term{literal = Literal{string = "Alice"}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "projection selects a non-first field",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{application = Application{function = Term{project = Projection{typeName = Name{"Person"}, fieldName = Name{"age"}}}, argument = Term{record = Record{typeName = Name{"Person"}, fields = [Field{name = Name{"firstName"}, term = Term{literal = Literal{string = "Alice"}}}, Field{name = Name{"lastName"}, term = Term{literal = Literal{string = "Smith"}}}, Field{name = Name{"age"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}]}}}}),
+                expected = λ_. `term`
+                      Term{literal = Literal{integer = IntegerValue{int32 = 30:int32}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "case applies the matching handler to the payload",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{application = Application{function = Term{cases = CaseStatement{typeName = Name{"Number"}, cases = [CaseAlternative{name = Name{"int"}, handler = Term{lambda = Lambda{parameter = Name{"i"}, body = Term{variable = Name{"i"}}}}}, CaseAlternative{name = Name{"float"}, handler = Term{lambda = Lambda{parameter = Name{"f"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}}}]}}, argument = Term{inject = Injection{typeName = Name{"Number"}, field = Field{name = Name{"int"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 5:int32}}}}}}}}),
+                expected = λ_. `term`
+                      Term{literal = Literal{integer = IntegerValue{int32 = 5:int32}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "case applies the handler of the other variant",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{application = Application{function = Term{cases = CaseStatement{typeName = Name{"Number"}, cases = [CaseAlternative{name = Name{"int"}, handler = Term{lambda = Lambda{parameter = Name{"i"}, body = Term{variable = Name{"i"}}}}}, CaseAlternative{name = Name{"float"}, handler = Term{lambda = Lambda{parameter = Name{"f"}, body = Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}}}]}}, argument = Term{inject = Injection{typeName = Name{"Number"}, field = Field{name = Name{"float"}, term = Term{literal = Literal{float = FloatValue{float32 = 1.5:float32}}}}}}}}),
+                expected = λ_. `term`
+                      Term{literal = Literal{integer = IntegerValue{int32 = 0:int32}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "case default is returned, not applied to the payload",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{application = Application{function = Term{cases = CaseStatement{typeName = Name{"Number"}, default = given Term{literal = Literal{string = "other"}}, cases = [CaseAlternative{name = Name{"int"}, handler = Term{lambda = Lambda{parameter = Name{"i"}, body = Term{literal = Literal{string = "int"}}}}}]}}, argument = Term{inject = Injection{typeName = Name{"Number"}, field = Field{name = Name{"float"}, term = Term{literal = Literal{float = FloatValue{float32 = 1.0:float32}}}}}}}}),
+                expected = λ_. `term`
+                      Term{literal = Literal{string = "other"}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "case with a matching handler ignores the default",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{application = Application{function = Term{cases = CaseStatement{typeName = Name{"Number"}, default = given Term{literal = Literal{string = "other"}}, cases = [CaseAlternative{name = Name{"int"}, handler = Term{lambda = Lambda{parameter = Name{"i"}, body = Term{variable = Name{"i"}}}}}]}}, argument = Term{inject = Injection{typeName = Name{"Number"}, field = Field{name = Name{"int"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 7:int32}}}}}}}}),
+                expected = λ_. `term`
+                      Term{literal = Literal{integer = IntegerValue{int32 = 7:int32}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "case without a handler or default fails",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. "<<unexpected success>>")
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{application = Application{function = Term{cases = CaseStatement{typeName = Name{"Number"}, cases = [CaseAlternative{name = Name{"int"}, handler = Term{lambda = Lambda{parameter = Name{"i"}, body = Term{variable = Name{"i"}}}}}]}}, argument = Term{inject = Injection{typeName = Name{"Number"}, field = Field{name = Name{"float"}, term = Term{literal = Literal{float = FloatValue{float32 = 1.0:float32}}}}}}}}),
+                expected = λ_. "<<eval error>>"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unwrap removes the wrapper",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{application = Application{function = Term{unwrap = Name{"StringAlias"}}, argument = Term{wrap = WrappedTerm{typeName = Name{"StringAlias"}, body = Term{literal = Literal{string = "hello"}}}}}}),
+                expected = λ_. `term`
+                      Term{literal = Literal{string = "hello"}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "projection applied to a non-record fails",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. "<<unexpected success>>")
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{application = Application{function = Term{project = Projection{typeName = Name{"Person"}, fieldName = Name{"firstName"}}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}}),
+                expected = λ_. "<<eval error>>"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "surplus arguments are applied to the primitive's result",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{application = Application{function = Term{application = Application{function = Term{variable = Name{"hydra.core.lib.functions.identity"}}, argument = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{variable = Name{"x"}}}}}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 7:int32}}}}}),
+                expected = λ_. `term`
+                      Term{literal = Literal{integer = IntegerValue{int32 = 7:int32}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "unsaturated primitive application is left unchanged",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{application = Application{function = Term{variable = Name{"hydra.core.lib.math.add"}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}),
+                expected = λ_. `term`
+                      Term{application = Application{function = Term{variable = Name{"hydra.core.lib.math.add"}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
+        name = "evaluation strategy",
+        subgroups = [],
+        cases = [
+          TestCaseWithMetadata{
+            name = "eager evaluation does not reduce under a lambda",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{lambda = Lambda{parameter = Name{"x"}, body = Term{application = Application{function = Term{application = Application{function = Term{variable = Name{"hydra.core.lib.math.add"}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}}}),
+                expected = λ_. `term`
+                      Term{lambda = Lambda{parameter = Name{"x"}, body = Term{application = Application{function = Term{application = Application{function = Term{variable = Name{"hydra.core.lib.math.add"}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "eager evaluation reduces list elements",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{list = [Term{application = Application{function = Term{application = Application{function = Term{variable = Name{"hydra.core.lib.math.add"}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}]}),
+                expected = λ_. `term`
+                      Term{list = [Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}]}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "lazy evaluation does not descend into list elements",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        false
+                        Term{list = [Term{application = Application{function = Term{application = Application{function = Term{variable = Name{"hydra.core.lib.math.add"}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}]}),
+                expected = λ_. `term`
+                      Term{list = [Term{application = Application{function = Term{application = Application{function = Term{variable = Name{"hydra.core.lib.math.add"}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}]}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "lazy evaluation reduces primitive arguments on demand",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        false
+                        Term{application = Application{function = Term{application = Application{function = Term{variable = Name{"hydra.core.lib.math.add"}}, argument = Term{application = Application{function = Term{application = Application{function = Term{variable = Name{"hydra.core.lib.math.add"}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}),
+                expected = λ_. `term`
+                      Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "lazy evaluation agrees with eager on a beta redex",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        false
+                        Term{application = Application{function = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{application = Application{function = Term{application = Application{function = Term{variable = Name{"hydra.core.lib.math.add"}}, argument = Term{variable = Name{"x"}}}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 41:int32}}}}}),
+                expected = λ_. `term`
+                      Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "eager evaluation agrees with lazy on a beta redex",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. "<<eval error>>")
+                      (λt. `term` t)
+                      (reduceTerm
+                        testContext
+                        testGraph
+                        true
+                        Term{application = Application{function = Term{lambda = Lambda{parameter = Name{"x"}, body = Term{application = Application{function = Term{application = Application{function = Term{variable = Name{"hydra.core.lib.math.add"}}, argument = Term{variable = Name{"x"}}}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}}, argument = Term{literal = Literal{integer = IntegerValue{int32 = 41:int32}}}}}),
+                expected = λ_. `term`
+                      Term{literal = Literal{integer = IntegerValue{int32 = 42:int32}}}}},
+            tags = [],
+            provisions = []}]},
+      TestGroup{
         name = "type reduction",
         subgroups = [],
         cases = [

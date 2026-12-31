@@ -191,7 +191,7 @@ term importDecl = λaliases, d.
   let pkgSuffix := optionals.match
       (ModuleDependency/package d)
       ""
-      (λpkg. strings.concat [" from ", PackageName/ pkg]) in
+      (λpkg. strings.concat [" from ", printBinderName wrap(Name){PackageName/ pkg}]) in
   strings.concat ["import ", modNameStr, aliasSuffix, pkgSuffix]
 
 ## Compute the printing alias for every module referenced by the given module's definitions, plus the module's own namespace (mapped to the empty alias, for self-reference shortening, #711); context-free, so every real dependency stays aliased
@@ -309,7 +309,7 @@ term moduleDefinitionWith = λuniverse, mod.
       defStrs
       (lists.cons (strings.join "\n" importStrs) defStrs) in
   strings.concat2
-    "# hydra-syntax: 2\n"
+    "# hydra-syntax: 3\n"
     (strings.join "\n\n" (lists.cons headerStr sections))
 
 ## Print a module as a string, leaving out none-valued fields of known record types (#877)

@@ -9677,5 +9677,133 @@ term allTests =
                         (left "staged jsonCoder encode disagrees with toJson")),
                 expected = λ_. "\"1000000000007\""}},
             tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "record fields are emitted in declaration order",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. e)
+                      (λjson. printJson json)
+                      (ifElse
+                        (equal
+                          (Coder/encode
+                            (jsonCoder
+                              maps.empty
+                              true
+                              Name{"test"}
+                              Type{record = [FieldType{name = Name{"zeta"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}, FieldType{name = Name{"alpha"}, type = Type{literal = LiteralType{`string`}}}]})
+                            Term{record = Record{typeName = Name{"test"}, fields = [Field{name = Name{"zeta"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}, Field{name = Name{"alpha"}, term = Term{literal = Literal{string = "a"}}}]}})
+                          (toJson
+                            maps.empty
+                            true
+                            Name{"test"}
+                            Type{record = [FieldType{name = Name{"zeta"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}, FieldType{name = Name{"alpha"}, type = Type{literal = LiteralType{`string`}}}]}
+                            Term{record = Record{typeName = Name{"test"}, fields = [Field{name = Name{"zeta"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}, Field{name = Name{"alpha"}, term = Term{literal = Literal{string = "a"}}}]}}))
+                        (toJson
+                          maps.empty
+                          true
+                          Name{"test"}
+                          Type{record = [FieldType{name = Name{"zeta"}, type = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}, FieldType{name = Name{"alpha"}, type = Type{literal = LiteralType{`string`}}}]}
+                          Term{record = Record{typeName = Name{"test"}, fields = [Field{name = Name{"zeta"}, term = Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}, Field{name = Name{"alpha"}, term = Term{literal = Literal{string = "a"}}}]}})
+                        (left "staged jsonCoder encode disagrees with toJson")),
+                expected = λ_. "{\"zeta\": 1, \"alpha\": \"a\"}"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "set elements are emitted in canonical order",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. e)
+                      (λjson. printJson json)
+                      (ifElse
+                        (equal
+                          (Coder/encode
+                            (jsonCoder
+                              maps.empty
+                              true
+                              Name{"test"}
+                              Type{set = Type{literal = LiteralType{integer = IntegerType{`int32`}}}})
+                            Term{set = set{Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}, Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}, Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}})
+                          (toJson
+                            maps.empty
+                            true
+                            Name{"test"}
+                            Type{set = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}
+                            Term{set = set{Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}, Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}, Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}}))
+                        (toJson
+                          maps.empty
+                          true
+                          Name{"test"}
+                          Type{set = Type{literal = LiteralType{integer = IntegerType{`int32`}}}}
+                          Term{set = set{Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}, Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}, Term{literal = Literal{integer = IntegerValue{int32 = 2:int32}}}}})
+                        (left "staged jsonCoder encode disagrees with toJson")),
+                expected = λ_. "[1, 2, 3]"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "set of strings is emitted in canonical order",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. e)
+                      (λjson. printJson json)
+                      (ifElse
+                        (equal
+                          (Coder/encode
+                            (jsonCoder
+                              maps.empty
+                              true
+                              Name{"test"}
+                              Type{set = Type{literal = LiteralType{`string`}}})
+                            Term{set = set{Term{literal = Literal{string = "b"}}, Term{literal = Literal{string = "a"}}}})
+                          (toJson
+                            maps.empty
+                            true
+                            Name{"test"}
+                            Type{set = Type{literal = LiteralType{`string`}}}
+                            Term{set = set{Term{literal = Literal{string = "b"}}, Term{literal = Literal{string = "a"}}}}))
+                        (toJson
+                          maps.empty
+                          true
+                          Name{"test"}
+                          Type{set = Type{literal = LiteralType{`string`}}}
+                          Term{set = set{Term{literal = Literal{string = "b"}}, Term{literal = Literal{string = "a"}}}})
+                        (left "staged jsonCoder encode disagrees with toJson")),
+                expected = λ_. "[\"a\", \"b\"]"}},
+            tags = [],
+            provisions = []},
+          TestCaseWithMetadata{
+            name = "map entries are emitted in canonical key order",
+            case = TestCase{
+              universal = UniversalTestCase{
+                actual = λ_. eithers.either
+                      (λe. e)
+                      (λjson. printJson json)
+                      (ifElse
+                        (equal
+                          (Coder/encode
+                            (jsonCoder
+                              maps.empty
+                              true
+                              Name{"test"}
+                              Type{map = MapType{keys = Type{literal = LiteralType{integer = IntegerType{`int32`}}}, values = Type{literal = LiteralType{`string`}}}})
+                            Term{map = maps.fromList [(Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}, Term{literal = Literal{string = "c"}}), (Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}, Term{literal = Literal{string = "a"}})]})
+                          (toJson
+                            maps.empty
+                            true
+                            Name{"test"}
+                            Type{map = MapType{keys = Type{literal = LiteralType{integer = IntegerType{`int32`}}}, values = Type{literal = LiteralType{`string`}}}}
+                            Term{map = maps.fromList [(Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}, Term{literal = Literal{string = "c"}}), (Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}, Term{literal = Literal{string = "a"}})]}))
+                        (toJson
+                          maps.empty
+                          true
+                          Name{"test"}
+                          Type{map = MapType{keys = Type{literal = LiteralType{integer = IntegerType{`int32`}}}, values = Type{literal = LiteralType{`string`}}}}
+                          Term{map = maps.fromList [(Term{literal = Literal{integer = IntegerValue{int32 = 3:int32}}}, Term{literal = Literal{string = "c"}}), (Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}, Term{literal = Literal{string = "a"}})]})
+                        (left "staged jsonCoder encode disagrees with toJson")),
+                expected = λ_. "[{\"key\": 1, \"value\": \"a\"}, {\"key\": 3, \"value\": \"c\"}]"}},
+            tags = [],
             provisions = []}]}],
     cases = []}

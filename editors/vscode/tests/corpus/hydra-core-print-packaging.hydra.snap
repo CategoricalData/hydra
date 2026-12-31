@@ -1688,7 +1688,7 @@
 #^^^^^^ source.hydra
 #      ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
 #       ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
->      (λpkg. strings.concat [" from ", PackageName/ pkg]) in
+>      (λpkg. strings.concat [" from ", printBinderName wrap(Name){PackageName/ pkg}]) in
 #^^^^^^^ source.hydra
 #       ^ source.hydra storage.type.function.lambda.hydra
 #        ^^^ source.hydra variable.other.hydra
@@ -1700,12 +1700,18 @@
 #                              ^^^^^^ source.hydra string.quoted.double.hydra
 #                                    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.end.hydra
 #                                     ^^ source.hydra
-#                                       ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
-#                                                  ^ source.hydra punctuation.definition.projection.hydra
-#                                                   ^ source.hydra
-#                                                    ^^^ source.hydra variable.other.hydra
-#                                                       ^^^ source.hydra
-#                                                          ^^ source.hydra keyword.control.hydra
+#                                       ^^^^^^^^^^^^^^^ source.hydra variable.other.hydra
+#                                                      ^ source.hydra
+#                                                       ^^^^ source.hydra support.type.hydra
+#                                                           ^ source.hydra
+#                                                            ^^^^ source.hydra entity.name.type.hydra
+#                                                                ^^ source.hydra
+#                                                                  ^^^^^^^^^^^ source.hydra entity.name.type.nominal.hydra
+#                                                                             ^ source.hydra punctuation.definition.projection.hydra
+#                                                                              ^ source.hydra
+#                                                                               ^^^ source.hydra variable.other.hydra
+#                                                                                  ^^^^ source.hydra
+#                                                                                      ^^ source.hydra keyword.control.hydra
 >  strings.concat ["import ", modNameStr, aliasSuffix, pkgSuffix]
 #^^ source.hydra
 #  ^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
@@ -2762,7 +2768,7 @@
 >  strings.concat2
 #^^ source.hydra
 #  ^^^^^^^^^^^^^^^ source.hydra variable.other.qualified.hydra
->    "# hydra-syntax: 2\n"
+>    "# hydra-syntax: 3\n"
 #^^^^ source.hydra
 #    ^ source.hydra string.quoted.double.hydra punctuation.definition.string.begin.hydra
 #     ^^^^^^^^^^^^^^^^^ source.hydra string.quoted.double.hydra
