@@ -399,7 +399,7 @@ primitiveReservedParamNameTest = universalCase
     "",
     "primitive f (`type`: int32, `list`: string) : string"]))
   (Phantoms.string (L.intercalate "\n" [
-    "# hydra-syntax: 2",
+    "# hydra-syntax: 3",
     "module test.reserved",
     "",
     "import hydra.core.model as model",
@@ -417,7 +417,7 @@ primitiveLazyTypeVariableTest = universalCase
     "",
     "primitive i : \8704lazy. (x: `lazy`) \8594 `lazy`"]))
   (Phantoms.string (L.intercalate "\n" [
-    "# hydra-syntax: 2",
+    "# hydra-syntax: 3",
     "module test.lazyvar",
     "",
     "import hydra.core.model as model",
@@ -1163,13 +1163,13 @@ moduleAliasGroup = define "moduleAliasGroup" $
     perReferenceRoundtripTest,
     modulePrintTest "a hyphenated package name is backtick-escaped in 'from' (#980)"
       (moduleWithPackagedImport "hydra.app" "hydra-kernel")
-      "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra-kernel`\n\ntype T = dep.X",
+      "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra-kernel`\n\ntype T = dep.X",
     modulePrintTest "a bare package name is not escaped in 'from' (#980)"
       (moduleWithPackagedImport "hydra.app" "kernel")
-      "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from kernel\n\ntype T = dep.X",
+      "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.dep as dep from kernel\n\ntype T = dep.X",
     modulePrintTest "a dotted package name is backtick-escaped in 'from' (#980)"
       (moduleWithPackagedImport "hydra.app" "hydra.kernel")
-      "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra.kernel`\n\ntype T = dep.X",
+      "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra.kernel`\n\ntype T = dep.X",
     moduleRoundtripTest "a hyphenated package name round-trips through 'from' (#980)"
       (moduleWithPackagedImport "hydra.app" "hydra-kernel"),
     moduleRoundtripTest "a dotted package name round-trips through 'from' (#980)"
@@ -3334,7 +3334,7 @@ spacedHeadGroup = define "spacedHeadGroup" $
           "",
           "type Color = union{red: unit, green: unit}",
           "",
-          "term t = λPet, age. Pet {age = age}"])))
+          "term t = λPet. Pet {age = 3:int32}"])))
       (Phantoms.string "application"),
     universalCase "a spaced head over a term name stays an application"
       (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "m" $ spacedHeadLastTerm (Phantoms.var "m"))

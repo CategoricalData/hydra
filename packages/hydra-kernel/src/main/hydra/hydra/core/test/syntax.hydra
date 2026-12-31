@@ -2729,7 +2729,7 @@ term moduleAliasGroup =
                               variables = [],
                               body = Type{variable = Name{"hydra.dep.X"}},
                               constraints = maps.empty}}}]},
-            expected = λ_. "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra-kernel`\n\ntype T = dep.X"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra-kernel`\n\ntype T = dep.X"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2748,7 +2748,7 @@ term moduleAliasGroup =
                               variables = [],
                               body = Type{variable = Name{"hydra.dep.X"}},
                               constraints = maps.empty}}}]},
-            expected = λ_. "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from kernel\n\ntype T = dep.X"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.dep as dep from kernel\n\ntype T = dep.X"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -2767,7 +2767,7 @@ term moduleAliasGroup =
                               variables = [],
                               body = Type{variable = Name{"hydra.dep.X"}},
                               constraints = maps.empty}}}]},
-            expected = λ_. "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra.kernel`\n\ntype T = dep.X"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra.kernel`\n\ntype T = dep.X"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -8033,7 +8033,7 @@ term primitiveSignatureSyntaxGroup =
                   (λm. moduleDefinition m)
                   (parseModule
                     "module test.reserved\n\nprimitive f (`type`: int32, `list`: string) : string"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.reserved\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive f : (`type`: int32) → (`list`: string) → string"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule test.reserved\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive f : (`type`: int32) → (`list`: string) → string"}},
         tags = [],
         provisions = []},
       TestCaseWithMetadata{
@@ -8045,7 +8045,7 @@ term primitiveSignatureSyntaxGroup =
                   (λm. moduleDefinition m)
                   (parseModule
                     "module test.lazyvar\n\nprimitive i : ∀lazy. (x: `lazy`) → `lazy`"),
-            expected = λ_. "# hydra-syntax: 2\nmodule test.lazyvar\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive i : ∀lazy. (x: `lazy`) → `lazy`"}},
+            expected = λ_. "# hydra-syntax: 3\nmodule test.lazyvar\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive i : ∀lazy. (x: `lazy`) → `lazy`"}},
         tags = [],
         provisions = []}]}
 
@@ -9136,7 +9136,7 @@ term spacedHeadGroup =
                           annotated _ = "annotated",
                           _ = "other"}
                     in case Term b0 {lambda l = leaf (Lambda/body l), _ = leaf b0}))
-                  (parseModuleWithTypes maps.empty maps.empty "module demo.pets\n\ntype Pet = record{name: string, age: int32}\n\ntype Color = union{red: unit, green: unit}\n\nterm t = λPet, age. Pet {age = age}"),
+                  (parseModuleWithTypes maps.empty maps.empty "module demo.pets\n\ntype Pet = record{name: string, age: int32}\n\ntype Color = union{red: unit, green: unit}\n\nterm t = λPet. Pet {age = 3:int32}"),
             expected = λ_. "application"}},
         tags = [],
         provisions = []},
