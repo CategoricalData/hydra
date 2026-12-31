@@ -3276,10 +3276,8 @@ omissionAppModule = Packaging.module_
 
 -- | The kind of the body's top-level node (looking through one lambda), for the spaced-head tests (#948).
 spacedHeadDescribe :: TypedTerm Term -> TypedTerm String
-spacedHeadDescribe b0 = Phantoms.match _Term b0 (Just $ leaf b0) [
-    _Term_lambda>>: "l" ~> leaf (Core.lambdaBody $ Phantoms.var "l")]
-  where
-    leaf b = Phantoms.match _Term b (Just $ Phantoms.string "other") [
+spacedHeadDescribe b0 =
+  "leaf" <~ ("b" ~> Phantoms.match _Term (Phantoms.var "b") (Just $ Phantoms.string "other") [
       _Term_record>>: "r" ~> Strings.concat (Phantoms.list [Phantoms.string "record ",
         Core.unName (Core.recordTypeName $ Phantoms.var "r"), Phantoms.string " ",
         Strings.join (Phantoms.string ",") (Lists.map ("f" ~> Core.unName (Core.fieldName $ Phantoms.var "f")) (Core.recordFields $ Phantoms.var "r"))]),
@@ -3287,7 +3285,9 @@ spacedHeadDescribe b0 = Phantoms.match _Term b0 (Just $ leaf b0) [
         Core.unName (Core.injectionTypeName $ Phantoms.var "i"), Phantoms.string " ",
         Core.unName (Core.fieldName (Core.injectionField $ Phantoms.var "i"))]),
       _Term_application>>: constant $ Phantoms.string "application",
-      _Term_annotated>>: constant $ Phantoms.string "annotated"]
+      _Term_annotated>>: constant $ Phantoms.string "annotated"]) $
+  Phantoms.match _Term b0 (Just $ Phantoms.var "leaf" @@ b0) [
+    _Term_lambda>>: "l" ~> Phantoms.var "leaf" @@ (Core.lambdaBody $ Phantoms.var "l")]
 
 -- | The kind of the body of a module's last term definition (#948).
 spacedHeadLastTerm :: TypedTerm Module -> TypedTerm String
@@ -3297,7 +3297,7 @@ spacedHeadLastTerm m = Optionals.match
       _Definition_term>>: "td" ~> Phantoms.just (Packaging.termDefinitionBody (Phantoms.var "td"))])
     (Packaging.moduleDefinitions m))))
   (Phantoms.string "no-term-definitions")
-  ("body" ~> spacedHeadDescribe (Phantoms.var "body"))
+  ("b0" ~> spacedHeadDescribe (Phantoms.var "b0"))
 
 spacedHeadGroup :: TypedTermDefinition TestGroup
 spacedHeadGroup = define "spacedHeadGroup" $
@@ -3363,7 +3363,7 @@ spacedHeadGroup = define "spacedHeadGroup" $
           "term t = Pet {1:int32, 2:int32}"])))
       (Phantoms.string "application"),
     universalCase "without a schema the spaced head stays an application"
-      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "t" $ spacedHeadDescribe (Phantoms.var "t"))
+      (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "b0" $ spacedHeadDescribe (Phantoms.var "b0"))
         (ParseCore.parseTerm @@ Phantoms.string "Pet {name = \"Ann\"}"))
       (Phantoms.string "application")])
 
