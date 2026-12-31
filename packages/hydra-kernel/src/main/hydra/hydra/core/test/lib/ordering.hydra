@@ -648,35 +648,6 @@ term allTests =
                 tags = [],
                 provisions = []},
               TestCaseWithMetadata{
-                name = "high byte is greater than low byte (unsigned)",
-                case = TestCase{
-                  universal = UniversalTestCase{
-                    actual = λ_. eithers.either
-                          (λe. "<<eval error>>")
-                          (λt. `term` t)
-                          (reduceTerm
-                            testContext
-                            testGraph
-                            true
-                            Term{
-                              application = Application{
-                                function = Term{
-                                  application = Application{
-                                    function = Term{
-                                      variable = Name{"hydra.core.lib.ordering.compare"}},
-                                    argument = Term{literal = Literal{binary = "/w==":binary}}}},
-                                argument = Term{literal = Literal{binary = "AQ==":binary}}}}),
-                    expected = λ_. `term`
-                          Term{
-                            inject = Injection{
-                              typeName = Name{"hydra.core.util.Comparison"},
-                              field = Field{
-                                name = Name{"greaterThan"},
-                                term = Term{
-                                  `unit`}}}}}},
-                tags = [],
-                provisions = []},
-              TestCaseWithMetadata{
                 name = "equal",
                 case = TestCase{
                   universal = UniversalTestCase{

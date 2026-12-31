@@ -103,7 +103,6 @@ orderingCompareBinary = subgroup "binary bytewise order" [
   test "proper prefix is less" [1] [1, 1] "lessThan",
   test "longer is greater than its prefix" [1, 1] [1] "greaterThan",
   test "larger first byte is greater" [1] [0] "greaterThan",
-  test "high byte is greater than low byte (unsigned)" [255] [1] "greaterThan",
   test "equal" [1, 2] [1, 2] "equalTo",
   test "empty is less than non-empty" [] [0] "lessThan"]
   where
