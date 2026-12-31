@@ -77,13 +77,20 @@ case "$PKG" in
         generate_npm_build "$PKG"
         ;;
     hydra-rdf)
-        echo "  Generating $PKG -> typescript (main)"
+        echo "  Generating $PKG -> typescript (main + test)"
         run_layer1_transform typescript "$PKG" main \
+            --output "$HYDRA_ROOT/dist/typescript"
+        run_layer1_transform typescript "$PKG" test \
             --output "$HYDRA_ROOT/dist/typescript"
         # Symlink kernel files so relative imports resolve at compile time.
         PKG_HYDRA="$HYDRA_ROOT/dist/typescript/$PKG/src/main/typescript/hydra"
         KERNEL_HYDRA="$HYDRA_ROOT/dist/typescript/hydra-kernel/src/main/typescript/hydra"
         symlink_hydra_tree "$KERNEL_HYDRA" "$PKG_HYDRA"
+        # hydra-rdf's own test modules (hydra.rdf.test.*, #1048) import hydra-rdf's and the kernel's main modules by
+        # relative path (../utils.js, ../../core/testing.js), so link both main trees into the test tree.
+        # PKG_HYDRA already carries the kernel links, so linking it covers both.
+        TEST_HYDRA="$HYDRA_ROOT/dist/typescript/$PKG/src/test/typescript/hydra"
+        symlink_hydra_tree "$PKG_HYDRA" "$TEST_HYDRA"
         generate_npm_build "$PKG"
         ;;
     hydra-pg)
