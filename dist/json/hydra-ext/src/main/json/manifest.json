@@ -15,6 +15,7 @@
     "hydra.ext.iana.linkrelations",
     "hydra.ext.json.schema.model",
     "hydra.ext.kusto.kql",
+    "hydra.ext.ossie.model",
     "hydra.ext.osv.schema",
     "hydra.ext.parquet.format",
     "hydra.ext.pegasus.pdl",
