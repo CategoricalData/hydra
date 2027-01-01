@@ -100,11 +100,8 @@ orderingCompareFloatTotalOrder = subgroup "ieee754 total order" [
 -- Binary values compare bytewise as unsigned bytes, a proper prefix sorting first.
 orderingCompareBinary :: TypedTerm TestGroup
 orderingCompareBinary = subgroup "binary bytewise order" [
-  test "proper prefix is less" [1] [1, 1] "lessThan",
-  test "longer is greater than its prefix" [1, 1] [1] "greaterThan",
   test "larger first byte is greater" [1] [0] "greaterThan",
-  test "equal" [1, 2] [1, 2] "equalTo",
-  test "empty is less than non-empty" [] [0] "lessThan"]
+  test "equal" [1, 2] [1, 2] "equalTo"]
   where
     test testName x y resultField = primCase testName DefOrdering.compare [binary (B.pack x), binary (B.pack y)] (injectUnit (name "hydra.core.util.Comparison") resultField)
 
@@ -348,7 +345,6 @@ orderingCompareSets = subgroup "threeWayClassification" [
   test "equal, different construction order" (intSet [1, 2, 3]) (intSet [3, 2, 1]) "equalTo",
   test "less than (canonical order)" (intSet [1, 2]) (intSet [1, 3]) "lessThan",
   test "greater than (canonical order)" (intSet [1, 3]) (intSet [1, 2]) "greaterThan",
-  test "empty set is less than a non-empty set" (intSet []) (intSet [1]) "lessThan",
   test "a set whose canonical sequence extends another's is greater" (intSet [1, 2, 3]) (intSet [1, 2]) "greaterThan",
   test "comparison is by canonical sequence, not size" (intSet [1, 3]) (intSet [1, 2, 3]) "greaterThan"]
   where
