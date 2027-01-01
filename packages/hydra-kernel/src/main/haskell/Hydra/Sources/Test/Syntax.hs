@@ -3274,9 +3274,11 @@ omissionAppModule = Packaging.module_
   (Phantoms.list [
     Packaging.definitionTerm (Packaging.termDefinition (nm "demo.app.rex") nothing nothing omissionPetFull)])
 
--- | The kind of the body's top-level node (looking through one lambda), for the spaced-head tests (#948).
+-- | The kind of the body's top-level node (looking through every leading lambda), for the spaced-head tests (#948).
 spacedHeadDescribe :: TypedTerm Term -> TypedTerm String
 spacedHeadDescribe b0 =
+  "peel" <~ ("p" ~> Phantoms.match _Term (Phantoms.var "p") (Just $ Phantoms.var "p") [
+      _Term_lambda>>: "l" ~> Phantoms.var "peel" @@ (Core.lambdaBody $ Phantoms.var "l")]) $
   "leaf" <~ ("b" ~> Phantoms.match _Term (Phantoms.var "b") (Just $ Phantoms.string "other") [
       _Term_record>>: "r" ~> Strings.concat (Phantoms.list [Phantoms.string "record ",
         Core.unName (Core.recordTypeName $ Phantoms.var "r"), Phantoms.string " ",
@@ -3286,8 +3288,7 @@ spacedHeadDescribe b0 =
         Core.unName (Core.fieldName (Core.injectionField $ Phantoms.var "i"))]),
       _Term_application>>: constant $ Phantoms.string "application",
       _Term_annotated>>: constant $ Phantoms.string "annotated"]) $
-  Phantoms.match _Term b0 (Just $ Phantoms.var "leaf" @@ b0) [
-    _Term_lambda>>: "l" ~> Phantoms.var "leaf" @@ (Core.lambdaBody $ Phantoms.var "l")]
+  Phantoms.var "leaf" @@ (Phantoms.var "peel" @@ b0)
 
 -- | The kind of the body of a module's last term definition (#948).
 spacedHeadLastTerm :: TypedTerm Module -> TypedTerm String
@@ -3334,7 +3335,7 @@ spacedHeadGroup = define "spacedHeadGroup" $
           "",
           "type Color = union{red: unit, green: unit}",
           "",
-          "term t = λPet. Pet {age = 3:int32}"])))
+          "term t = λPet, age. Pet {age = age}"])))
       (Phantoms.string "application"),
     universalCase "a spaced head over a term name stays an application"
       (Eithers.either (Phantoms.lambda "e" $ Phantoms.var "e") (Phantoms.lambda "m" $ spacedHeadLastTerm (Phantoms.var "m"))
