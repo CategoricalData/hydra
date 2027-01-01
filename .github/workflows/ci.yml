@@ -220,6 +220,7 @@ jobs:
       - name: Assemble on-demand packages (hydra-ext)
         run: |
           bin/digest.sh refresh-input --package hydra-ext --dist-json-root dist/json
+          bin/digest.sh refresh-input --package hydra-ext --source-set test --dist-json-root dist/json
           for tgt in java python; do
             heads/$tgt/bin/assemble-distribution.sh hydra-ext
           done
