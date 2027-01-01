@@ -1084,7 +1084,11 @@ main = do
       -- generated hydra.core.test.testSuite imports every package's test modules
       -- (Option A, #546/#547), so all must be loaded and emitted here.
       let pkgTestDir pkg = distJsonRoot FP.</> pkg FP.</> "src" FP.</> "test" FP.</> "json"
-      testModsAll <- fmap concat $ CM.forM allRoutingPackages $ \pkg -> do
+      -- #962: a package's test modules import its main modules, so load tests only from
+      -- packages whose main modules are in the universe (hydra-ext's tests need hydra-ext).
+      let testPackages = "hydra-kernel" : extPackagesToLoad
+            ++ (if optIncludeCoders opts then coderPackages else [])
+      testModsAll <- fmap concat $ CM.forM (Prelude.filter (`elem` testPackages) allRoutingPackages) $ \pkg -> do
         let pkgDir = pkgMainDir pkg
         testNs <- readManifestFieldOrEmpty pkgDir "testModules"
         if Prelude.null testNs
