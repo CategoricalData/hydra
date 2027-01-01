@@ -48,6 +48,9 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
             (packaging.Module/definitions m))))
       "no-term-definitions"
       (λb0:model.Term.
+        let peel:(model.Term → model.Term) := λp:model.Term. case model.Term p {
+              lambda = λl:model.Lambda. peel (model.Lambda/body l),
+              _ = p} in
         let leaf:(model.Term → string) := λb:model.Term. case model.Term b {
               record = λr:model.Record. strings.concat
                     [
@@ -61,8 +64,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                     ["inject ", model.Name/ (model.Injection/typeName i), " ", model.Name/ (model.Field/name (model.Injection/field i))],
               application = λ_:model.Application. "application",
               annotated = λ_:model.AnnotatedTerm. "annotated",
-              _ = "other"}
-        in case model.Term b0 {lambda = λl:model.Lambda. leaf (model.Lambda/body l), _ = leaf b0}))
+              _ = "other"} in
+        leaf (peel b0)))
   (parse.packaging.parseModuleWithTypes
     maps.empty⟨packaging.ModuleName⟩⟨set model.Name⟩
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -85,6 +88,9 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
             (packaging.Module/definitions m))))
       "no-term-definitions"
       (λb0:model.Term.
+        let peel:(model.Term → model.Term) := λp:model.Term. case model.Term p {
+              lambda = λl:model.Lambda. peel (model.Lambda/body l),
+              _ = p} in
         let leaf:(model.Term → string) := λb:model.Term. case model.Term b {
               record = λr:model.Record. strings.concat
                     [
@@ -98,8 +104,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                     ["inject ", model.Name/ (model.Injection/typeName i), " ", model.Name/ (model.Field/name (model.Injection/field i))],
               application = λ_:model.Application. "application",
               annotated = λ_:model.AnnotatedTerm. "annotated",
-              _ = "other"}
-        in case model.Term b0 {lambda = λl:model.Lambda. leaf (model.Lambda/body l), _ = leaf b0}))
+              _ = "other"} in
+        leaf (peel b0)))
   (parse.packaging.parseModuleWithTypes
     maps.empty⟨packaging.ModuleName⟩⟨set model.Name⟩
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -122,6 +128,9 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
             (packaging.Module/definitions m))))
       "no-term-definitions"
       (λb0:model.Term.
+        let peel:(model.Term → model.Term) := λp:model.Term. case model.Term p {
+              lambda = λl:model.Lambda. peel (model.Lambda/body l),
+              _ = p} in
         let leaf:(model.Term → string) := λb:model.Term. case model.Term b {
               record = λr:model.Record. strings.concat
                     [
@@ -135,8 +144,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                     ["inject ", model.Name/ (model.Injection/typeName i), " ", model.Name/ (model.Field/name (model.Injection/field i))],
               application = λ_:model.Application. "application",
               annotated = λ_:model.AnnotatedTerm. "annotated",
-              _ = "other"}
-        in case model.Term b0 {lambda = λl:model.Lambda. leaf (model.Lambda/body l), _ = leaf b0}))
+              _ = "other"} in
+        leaf (peel b0)))
   (parse.packaging.parseModuleWithTypes
     maps.empty⟨packaging.ModuleName⟩⟨set model.Name⟩
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -159,6 +168,9 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
             (packaging.Module/definitions m))))
       "no-term-definitions"
       (λb0:model.Term.
+        let peel:(model.Term → model.Term) := λp:model.Term. case model.Term p {
+              lambda = λl:model.Lambda. peel (model.Lambda/body l),
+              _ = p} in
         let leaf:(model.Term → string) := λb:model.Term. case model.Term b {
               record = λr:model.Record. strings.concat
                     [
@@ -172,8 +184,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                     ["inject ", model.Name/ (model.Injection/typeName i), " ", model.Name/ (model.Field/name (model.Injection/field i))],
               application = λ_:model.Application. "application",
               annotated = λ_:model.AnnotatedTerm. "annotated",
-              _ = "other"}
-        in case model.Term b0 {lambda = λl:model.Lambda. leaf (model.Lambda/body l), _ = leaf b0}))
+              _ = "other"} in
+        leaf (peel b0)))
   (parse.packaging.parseModuleWithTypes
     maps.empty⟨packaging.ModuleName⟩⟨set model.Name⟩
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -196,6 +208,9 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
             (packaging.Module/definitions m))))
       "no-term-definitions"
       (λb0:model.Term.
+        let peel:(model.Term → model.Term) := λp:model.Term. case model.Term p {
+              lambda = λl:model.Lambda. peel (model.Lambda/body l),
+              _ = p} in
         let leaf:(model.Term → string) := λb:model.Term. case model.Term b {
               record = λr:model.Record. strings.concat
                     [
@@ -209,8 +224,8 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
                     ["inject ", model.Name/ (model.Injection/typeName i), " ", model.Name/ (model.Field/name (model.Injection/field i))],
               application = λ_:model.Application. "application",
               annotated = λ_:model.AnnotatedTerm. "annotated",
-              _ = "other"}
-        in case model.Term b0 {lambda = λl:model.Lambda. leaf (model.Lambda/body l), _ = leaf b0}))
+              _ = "other"} in
+        leaf (peel b0)))
   (parse.packaging.parseModuleWithTypes
     maps.empty⟨packaging.ModuleName⟩⟨set model.Name⟩
     maps.empty⟨model.Name⟩⟨model.Type⟩
@@ -224,6 +239,9 @@ expected: "application"
 actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
   (λe:string. e)
   (λb0:model.Term.
+    let peel:(model.Term → model.Term) := λp:model.Term. case model.Term p {
+          lambda = λl:model.Lambda. peel (model.Lambda/body l),
+          _ = p} in
     let leaf:(model.Term → string) := λb:model.Term. case model.Term b {
           record = λr:model.Record. strings.concat
                 [
@@ -237,8 +255,8 @@ actual: eithers.either⟨string⟩⟨model.Term⟩⟨string⟩
                 ["inject ", model.Name/ (model.Injection/typeName i), " ", model.Name/ (model.Field/name (model.Injection/field i))],
           application = λ_:model.Application. "application",
           annotated = λ_:model.AnnotatedTerm. "annotated",
-          _ = "other"}
-    in case model.Term b0 {lambda = λl:model.Lambda. leaf (model.Lambda/body l), _ = leaf b0})
+          _ = "other"} in
+    leaf (peel b0))
   (core.parseTerm "Pet {name = \"Ann\"}")
 expected: "application"
 ```

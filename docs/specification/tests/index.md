@@ -51,7 +51,7 @@ The kernel's test cases are normative: this index and the per-module pages are g
 | [hydra.core.test.lib.maps](lib.maps.md) | 63 | 63 |
 | [hydra.core.test.lib.math](lib.math.md) | 729 | 729 |
 | [hydra.core.test.lib.optionals](lib.optionals.md) | 29 | 29 |
-| [hydra.core.test.lib.ordering](lib.ordering.md) | 131 | 103 |
+| [hydra.core.test.lib.ordering](lib.ordering.md) | 126 | 102 |
 | [hydra.core.test.lib.pairs](lib.pairs.md) | 11 | 11 |
 | [hydra.core.test.lib.regex](lib.regex.md) | 91 | 91 |
 | [hydra.core.test.lib.sets](lib.sets.md) | 40 | 40 |

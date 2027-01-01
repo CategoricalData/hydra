@@ -94,7 +94,7 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule "module test.reserved\n\nprimitive f (`type`: int32, `list`: string) : string")
-expected: "# hydra-syntax: 2\nmodule test.reserved\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive f : (`type`: int32) → (`list`: string) → string"
+expected: "# hydra-syntax: 3\nmodule test.reserved\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive f : (`type`: int32) → (`list`: string) → string"
 ```
 
 #### a primitive signature with a type variable named 'lazy' round-trips (#999)
@@ -104,5 +104,5 @@ actual: eithers.either⟨string⟩⟨packaging.Module⟩⟨string⟩
   (λe:string. e)
   (λm:packaging.Module. print.packaging.moduleDefinition m)
   (parse.packaging.parseModule "module test.lazyvar\n\nprimitive i : ∀lazy. (x: `lazy`) → `lazy`")
-expected: "# hydra-syntax: 2\nmodule test.lazyvar\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive i : ∀lazy. (x: `lazy`) → `lazy`"
+expected: "# hydra-syntax: 3\nmodule test.lazyvar\n\nimport hydra.core.model as model\nimport hydra.core.packaging as packaging\nimport hydra.core.typing as typing\n\nprimitive i : ∀lazy. (x: `lazy`) → `lazy`"
 ```

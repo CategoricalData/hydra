@@ -860,7 +860,7 @@ actual: print.packaging.moduleDefinition
             body = model.Type{
               variable = model.Name{"hydra.dep.X"}},
             constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
-expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra-kernel`\n\ntype T = dep.X"
+expected: "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra-kernel`\n\ntype T = dep.X"
 ```
 
 #### a bare package name is not escaped in 'from' (#980)
@@ -884,7 +884,7 @@ actual: print.packaging.moduleDefinition
             body = model.Type{
               variable = model.Name{"hydra.dep.X"}},
             constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
-expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from kernel\n\ntype T = dep.X"
+expected: "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.dep as dep from kernel\n\ntype T = dep.X"
 ```
 
 #### a dotted package name is backtick-escaped in 'from' (#980)
@@ -908,7 +908,7 @@ actual: print.packaging.moduleDefinition
             body = model.Type{
               variable = model.Name{"hydra.dep.X"}},
             constraints = maps.empty⟨model.Name⟩⟨model.TypeVariableConstraints⟩}}}]}
-expected: "# hydra-syntax: 2\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra.kernel`\n\ntype T = dep.X"
+expected: "# hydra-syntax: 3\nmodule hydra.app\n\nimport hydra.dep as dep from `hydra.kernel`\n\ntype T = dep.X"
 ```
 
 #### a hyphenated package name round-trips through 'from' (#980)

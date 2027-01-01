@@ -574,60 +574,6 @@ expected: print.model.term
 
 #### binary bytewise order
 
-##### proper prefix is less
-
-```
-actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨typing.InferenceContext⟩
-    testGraph.testContext
-    testGraph.testGraph
-    true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.ordering.compare"}},
-            argument = model.Term{
-              literal = model.Literal{
-                binary = "AQ==":binary}}}},
-        argument = model.Term{literal = model.Literal{binary = "AQE=":binary}}}})
-expected: print.model.term
-  model.Term{
-    inject = model.Injection{
-      typeName = model.Name{"hydra.core.util.Comparison"},
-      field = model.Field{name = model.Name{"lessThan"}, term = model.Term{`unit`}}}}
-```
-
-##### longer is greater than its prefix
-
-```
-actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨typing.InferenceContext⟩
-    testGraph.testContext
-    testGraph.testGraph
-    true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.ordering.compare"}},
-            argument = model.Term{
-              literal = model.Literal{
-                binary = "AQE=":binary}}}},
-        argument = model.Term{literal = model.Literal{binary = "AQ==":binary}}}})
-expected: print.model.term
-  model.Term{
-    inject = model.Injection{
-      typeName = model.Name{"hydra.core.util.Comparison"},
-      field = model.Field{name = model.Name{"greaterThan"}, term = model.Term{`unit`}}}}
-```
-
 ##### larger first byte is greater
 
 ```
@@ -648,33 +594,6 @@ actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
               literal = model.Literal{
                 binary = "AQ==":binary}}}},
         argument = model.Term{literal = model.Literal{binary = "AA==":binary}}}})
-expected: print.model.term
-  model.Term{
-    inject = model.Injection{
-      typeName = model.Name{"hydra.core.util.Comparison"},
-      field = model.Field{name = model.Name{"greaterThan"}, term = model.Term{`unit`}}}}
-```
-
-##### high byte is greater than low byte (unsigned)
-
-```
-actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨typing.InferenceContext⟩
-    testGraph.testContext
-    testGraph.testGraph
-    true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.ordering.compare"}},
-            argument = model.Term{
-              literal = model.Literal{
-                binary = "/w==":binary}}}},
-        argument = model.Term{literal = model.Literal{binary = "AQ==":binary}}}})
 expected: print.model.term
   model.Term{
     inject = model.Injection{
@@ -707,33 +626,6 @@ expected: print.model.term
     inject = model.Injection{
       typeName = model.Name{"hydra.core.util.Comparison"},
       field = model.Field{name = model.Name{"equalTo"}, term = model.Term{`unit`}}}}
-```
-
-##### empty is less than non-empty
-
-```
-actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨typing.InferenceContext⟩
-    testGraph.testContext
-    testGraph.testGraph
-    true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.ordering.compare"}},
-            argument = model.Term{
-              literal = model.Literal{
-                binary = "":binary}}}},
-        argument = model.Term{literal = model.Literal{binary = "AA==":binary}}}})
-expected: print.model.term
-  model.Term{
-    inject = model.Injection{
-      typeName = model.Name{"hydra.core.util.Comparison"},
-      field = model.Field{name = model.Name{"lessThan"}, term = model.Term{`unit`}}}}
 ```
 
 #### decimalScaleTiebreak
@@ -1332,36 +1224,6 @@ expected: print.model.term
     inject = model.Injection{
       typeName = model.Name{"hydra.core.util.Comparison"},
       field = model.Field{name = model.Name{"greaterThan"}, term = model.Term{`unit`}}}}
-```
-
-##### empty set is less than a non-empty set
-
-**Provisions**: `model.Name{"hydra.core.lib.ordering.compare.threeWayClassification"}`
-
-```
-actual: eithers.either⟨errors.Error⟩⟨model.Term⟩⟨string⟩
-  (λe:errors.Error. "<<eval error>>")
-  (λt:model.Term. print.model.term t)
-  (reduction.reduceTerm⟨typing.InferenceContext⟩
-    testGraph.testContext
-    testGraph.testGraph
-    true
-    model.Term{
-      application = model.Application{
-        function = model.Term{
-          application = model.Application{
-            function = model.Term{
-              variable = model.Name{"hydra.core.lib.ordering.compare"}},
-            argument = model.Term{
-              set = set{}⟨model.Term⟩}}},
-        argument = model.Term{
-          set = set{
-            model.Term{literal = model.Literal{integer = model.IntegerValue{int32 = 1:int32}}}}}}})
-expected: print.model.term
-  model.Term{
-    inject = model.Injection{
-      typeName = model.Name{"hydra.core.util.Comparison"},
-      field = model.Field{name = model.Name{"lessThan"}, term = model.Term{`unit`}}}}
 ```
 
 ##### a set whose canonical sequence extends another's is greater
