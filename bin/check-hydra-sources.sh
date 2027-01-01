@@ -42,7 +42,7 @@
 # --java-host DIR  with --regenerate, run a prebuilt LOCAL Java host instead of the published one (which cannot read
 #             .hydra newer than its release): DIR/classpath is one classpath entry per line (absolute, or relative to DIR)
 #             holding hydra.UpdateJson, hydra.TransformJsonToTarget and the kernel and hydra-java classes of current main.
-#             No Gradle is run. The default is $HYDRA_CHECK_JAVA_HOST. See /home/josh/hydra-check/java-host.
+#             No Gradle is run. The default is $HYDRA_CHECK_JAVA_HOST. See its java-host directory.
 # --no-resolve / --no-twin   skip the name-resolution or the twin type-check step
 #
 # Step 1 (name resolution) runs the generated Python kernel's parse_modules over the .hydra files against the dependency
@@ -184,7 +184,7 @@ build_iargs() {
     if [ -d "$p" ]; then IARGS+=("-i$p"); fi
   done < <(sed -n '/^library:/,/^[a-z]/p' "$HS/package.yaml" | grep -E '^    - [^#]' | sed 's/^    - //')
   [ -d "$HS_DIST_ROOT/dist/haskell/hydra-kernel" ] \
-    || die "no dist/haskell/hydra-kernel under $HS_DIST_ROOT: the twins need the generated Haskell (run a sync, or pass --dist-root DIR holding dist/haskell, e.g. /home/josh/hydra-check)"
+    || die "no dist/haskell/hydra-kernel under $HS_DIST_ROOT: the twins need the generated Haskell (run a sync, or pass --dist-root DIR holding dist/haskell, e.g. a scratch checkout)"
   return 0
 }
 FAIL=0
