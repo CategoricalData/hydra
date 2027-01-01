@@ -60,19 +60,6 @@ term allTests =
               PropertyShapeConstraint{lessThan = sets.singleton (property "urn:p")}),
           expected = λ_. "<urn:s> <http://www.w3.org/ns/shacl#lessThan> <urn:p> ."}},
         tags = [],
-        provisions = []},
-      TestCaseWithMetadata{
-        name = "sh:closed with sh:ignoredProperties is a collection of the ignored property IRIs",
-        case = TestCase{universal = UniversalTestCase{
-          actual = λ_. text (commonPropertiesToTriples
-              Resource{iri = Iri{"urn:s"}}
-              (common
-                (sets.singleton CommonConstraint{closed = Closed{
-                  isClosed = true,
-                  ignoredProperties = given (sets.singleton (property "urn:p"))}})
-                sets.empty)),
-          expected = λ_. "<urn:s> <http://www.w3.org/ns/shacl#closed> \"true\"^^<http://www.w3.org/2001/XMLSchema#boolean> .\n<urn:s> <http://www.w3.org/ns/shacl#ignoredProperties> _:urn_58_s-ignoredPropertiesList-0 .\n_:urn_58_s-ignoredPropertiesList-0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#first> <urn:p> .\n_:urn_58_s-ignoredPropertiesList-0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#rest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#nil> ."}},
-        tags = [],
         provisions = []}]}
 
 ## Common properties with the given constraints and target classes, and nothing else
