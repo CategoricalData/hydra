@@ -561,64 +561,6 @@ term allTests =
             subgroups = [],
             cases = [
               TestCaseWithMetadata{
-                name = "proper prefix is less",
-                case = TestCase{
-                  universal = UniversalTestCase{
-                    actual = λ_. eithers.either
-                          (λe. "<<eval error>>")
-                          (λt. `term` t)
-                          (reduceTerm
-                            testContext
-                            testGraph
-                            true
-                            Term{
-                              application = Application{
-                                function = Term{
-                                  application = Application{
-                                    function = Term{
-                                      variable = Name{"hydra.core.lib.ordering.compare"}},
-                                    argument = Term{literal = Literal{binary = "AQ==":binary}}}},
-                                argument = Term{literal = Literal{binary = "AQE=":binary}}}}),
-                    expected = λ_. `term`
-                          Term{
-                            inject = Injection{
-                              typeName = Name{"hydra.core.util.Comparison"},
-                              field = Field{
-                                name = Name{"lessThan"},
-                                term = Term{
-                                  `unit`}}}}}},
-                tags = [],
-                provisions = []},
-              TestCaseWithMetadata{
-                name = "longer is greater than its prefix",
-                case = TestCase{
-                  universal = UniversalTestCase{
-                    actual = λ_. eithers.either
-                          (λe. "<<eval error>>")
-                          (λt. `term` t)
-                          (reduceTerm
-                            testContext
-                            testGraph
-                            true
-                            Term{
-                              application = Application{
-                                function = Term{
-                                  application = Application{
-                                    function = Term{
-                                      variable = Name{"hydra.core.lib.ordering.compare"}},
-                                    argument = Term{literal = Literal{binary = "AQE=":binary}}}},
-                                argument = Term{literal = Literal{binary = "AQ==":binary}}}}),
-                    expected = λ_. `term`
-                          Term{
-                            inject = Injection{
-                              typeName = Name{"hydra.core.util.Comparison"},
-                              field = Field{
-                                name = Name{"greaterThan"},
-                                term = Term{
-                                  `unit`}}}}}},
-                tags = [],
-                provisions = []},
-              TestCaseWithMetadata{
                 name = "larger first byte is greater",
                 case = TestCase{
                   universal = UniversalTestCase{
@@ -637,35 +579,6 @@ term allTests =
                                       variable = Name{"hydra.core.lib.ordering.compare"}},
                                     argument = Term{literal = Literal{binary = "AQ==":binary}}}},
                                 argument = Term{literal = Literal{binary = "AA==":binary}}}}),
-                    expected = λ_. `term`
-                          Term{
-                            inject = Injection{
-                              typeName = Name{"hydra.core.util.Comparison"},
-                              field = Field{
-                                name = Name{"greaterThan"},
-                                term = Term{
-                                  `unit`}}}}}},
-                tags = [],
-                provisions = []},
-              TestCaseWithMetadata{
-                name = "high byte is greater than low byte (unsigned)",
-                case = TestCase{
-                  universal = UniversalTestCase{
-                    actual = λ_. eithers.either
-                          (λe. "<<eval error>>")
-                          (λt. `term` t)
-                          (reduceTerm
-                            testContext
-                            testGraph
-                            true
-                            Term{
-                              application = Application{
-                                function = Term{
-                                  application = Application{
-                                    function = Term{
-                                      variable = Name{"hydra.core.lib.ordering.compare"}},
-                                    argument = Term{literal = Literal{binary = "/w==":binary}}}},
-                                argument = Term{literal = Literal{binary = "AQ==":binary}}}}),
                     expected = λ_. `term`
                           Term{
                             inject = Injection{
@@ -701,35 +614,6 @@ term allTests =
                               typeName = Name{"hydra.core.util.Comparison"},
                               field = Field{
                                 name = Name{"equalTo"},
-                                term = Term{
-                                  `unit`}}}}}},
-                tags = [],
-                provisions = []},
-              TestCaseWithMetadata{
-                name = "empty is less than non-empty",
-                case = TestCase{
-                  universal = UniversalTestCase{
-                    actual = λ_. eithers.either
-                          (λe. "<<eval error>>")
-                          (λt. `term` t)
-                          (reduceTerm
-                            testContext
-                            testGraph
-                            true
-                            Term{
-                              application = Application{
-                                function = Term{
-                                  application = Application{
-                                    function = Term{
-                                      variable = Name{"hydra.core.lib.ordering.compare"}},
-                                    argument = Term{literal = Literal{binary = "":binary}}}},
-                                argument = Term{literal = Literal{binary = "AA==":binary}}}}),
-                    expected = λ_. `term`
-                          Term{
-                            inject = Injection{
-                              typeName = Name{"hydra.core.util.Comparison"},
-                              field = Field{
-                                name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
                 tags = [],
@@ -1396,35 +1280,6 @@ term allTests =
                               typeName = Name{"hydra.core.util.Comparison"},
                               field = Field{
                                 name = Name{"greaterThan"},
-                                term = Term{
-                                  `unit`}}}}}},
-                tags = [],
-                provisions = [Name{"hydra.core.lib.ordering.compare.threeWayClassification"}]},
-              TestCaseWithMetadata{
-                name = "empty set is less than a non-empty set",
-                case = TestCase{
-                  universal = UniversalTestCase{
-                    actual = λ_. eithers.either
-                          (λe. "<<eval error>>")
-                          (λt. `term` t)
-                          (reduceTerm
-                            testContext
-                            testGraph
-                            true
-                            Term{
-                              application = Application{
-                                function = Term{
-                                  application = Application{
-                                    function = Term{
-                                      variable = Name{"hydra.core.lib.ordering.compare"}},
-                                    argument = Term{set = set{}}}},
-                                argument = Term{set = set{Term{literal = Literal{integer = IntegerValue{int32 = 1:int32}}}}}}}),
-                    expected = λ_. `term`
-                          Term{
-                            inject = Injection{
-                              typeName = Name{"hydra.core.util.Comparison"},
-                              field = Field{
-                                name = Name{"lessThan"},
                                 term = Term{
                                   `unit`}}}}}},
                 tags = [],
