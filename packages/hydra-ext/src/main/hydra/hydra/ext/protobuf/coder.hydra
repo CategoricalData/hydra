@@ -454,7 +454,7 @@ term encodeSimpleTypeForHelper = λcx, localNs, typ.
     _ = unexpectedE
         cx
         "simple type in structural type helper"
-        (`type` (removeTypeAnnotations typ))}
+        (hydra.core.print.model.type (removeTypeAnnotations typ))}
 
 ## Encode a Hydra type name as a Protobuf type name
 term encodeTypeName = λname. proto3.TypeName{localNameOf name}
