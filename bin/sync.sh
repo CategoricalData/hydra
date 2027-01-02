@@ -718,6 +718,23 @@ seed_package_input_digests --missing-only $(json_packages)
 # (the #632 direct-edit signal), so this gate now correctly covers both triggers
 # and all three languages.
 JP_FRESH_CHECK="$HYDRA_ROOT/bin/lib/check-java-python-json-fresh.py"
+# The JSON stamp (JP_FRESH_CHECK) can be restored without the untracked dist/<generator-host>/hydra-kernel tree
+# (e.g. a CI stack-work cache with a new key). "JSON fresh" then skips the heal, which is also what pre-assembles the
+# trees the local-host compile needs, and assemble_generator_coder_copies fails on the empty kernel tree (#1076).
+# Treat an absent or empty generator-host kernel tree as a miss. Only when that step would run: a non-Haskell
+# generator host with a head of its own, so a Haskell-only sync is unaffected.
+generator_kernel_trees_present() {
+    local gen first
+    gen="${GENERATOR_HOST:-$(generator_config '.default')}" || return 1
+    # Fail safe: when the generator host cannot be determined, answer "absent" (run the heal), never "present".
+    [ -n "$gen" ] || return 1
+    if [ "$gen" = "haskell" ] || [ ! -x "$HYDRA_ROOT/heads/$gen/bin/assemble-distribution.sh" ]; then
+        return 0
+    fi
+    first="$(find "$HYDRA_ROOT/dist/$gen/hydra-kernel/src/main" -type f -print -quit 2>/dev/null)"
+    [ -n "$first" ]
+}
+
 heal_java_python_native() {
     # Forward the sync's host mode to both native drivers, exactly as the Phase 5
     # invocation does. Phase 1.5's banner says "published hosts" because that is the
@@ -860,7 +877,7 @@ if [ -x "$JP_FRESH_CHECK" ]; then
         echo "  Re-running update-json-main to resolve hydra-jvm-dependent packages..."
         (cd "$HYDRA_HASKELL_DIR" && stack exec update-json-main) || exit 1
         echo ""
-    elif ! "$JP_FRESH_CHECK" "$HYDRA_ROOT"; then
+    elif ! "$JP_FRESH_CHECK" "$HYDRA_ROOT" || ! generator_kernel_trees_present; then
         banner1 "Phase 1.5: re-exporting stale hydra-java/hydra-python/hydra-jvm/hydra-scala coder JSON (#406/#505/#632)"
         echo ""
         heal_java_python_native || native_coder_step_failed "Phase 1.5 native coder heal"
