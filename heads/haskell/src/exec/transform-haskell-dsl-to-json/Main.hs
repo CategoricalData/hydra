@@ -213,12 +213,14 @@ packageTestModules _              = []
 -- | The test modules of the given packages as update-json-test sees them: a module a package declares in
 -- "textualSources" is parsed from its .hydra file (#837), and a .hydra-authored test module is included even without a
 -- placeholder (#977). The DSL placeholders of authored test modules are empty, so writing them as they are would empty
--- those modules' committed JSON.
+-- those modules' committed JSON. The parse universe leaves out the generated encode/decode/dsl modules, as the main
+-- pass and the Java drivers do: the sources are written against a universe without them, and a bare name that
+-- decode.model and encode.model also declare (typeScheme, ...) would otherwise be ambiguous (#1108).
 textualTestModules :: RoutingMap -> [Kernel.Module] -> [String] -> IO [Kernel.Module]
 textualTestModules routingMap universe pkgs = do
   let dslTests = concatMap packageTestModules pkgs
   substituted <- substituteTextualSourcesWithAuthoredIn AuthoredMainAndTest
-    (namespaceToPackageMaybeIn routingMap) "../../packages" (universe ++ dslTests)
+    (namespaceToPackageMaybeIn routingMap) "../../packages" (filter (not . isDerivedModule) universe ++ dslTests)
   authoredTest <- authoredModuleNames AuthoredTest "../../packages"
   let testNames = S.fromList (Kernel.moduleName <$> dslTests)
         `S.union` S.fromList (concat [names | (p, names) <- authoredTest, p `elem` pkgs])
