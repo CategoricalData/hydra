@@ -385,7 +385,7 @@ term encodeScalarType = λcx, lt. case model.LiteralType lt {
         _ = unexpectedE
             cx
             "32-bit or 64-bit floating-point type"
-            (floatType ft)},
+            (hydra.core.print.model.floatType ft)},
     integer it = case model.IntegerType it {
         bigint _ = right proto3.ScalarType{`int64`},
         int8 _ = right proto3.ScalarType{`int32`},
@@ -396,9 +396,9 @@ term encodeScalarType = λcx, lt. case model.LiteralType lt {
         uint16 _ = right proto3.ScalarType{`uint32`},
         uint32 _ = right proto3.ScalarType{`uint32`},
         uint64 _ = right proto3.ScalarType{`uint64`},
-        _ = unexpectedE cx "supported integer type" (integerType it)},
+        _ = unexpectedE cx "supported integer type" (hydra.core.print.model.integerType it)},
     string _ = right proto3.ScalarType{`string`},
-    _ = unexpectedE cx "supported literal type" (literalType lt)}
+    _ = unexpectedE cx "supported literal type" (hydra.core.print.model.literalType lt)}
 
 ## Encode a Hydra literal type as a wrapped Protobuf type (for optional scalars). Widths without a dedicated Protobuf wrapper type widen/narrow the same way as encodeScalarType.
 term encodeScalarTypeWrapped = λcx, lt.
@@ -414,7 +414,7 @@ term encodeScalarTypeWrapped = λcx, lt.
         _ = unexpectedE
             cx
             "32-bit or 64-bit floating-point type"
-            (floatType ft)},
+            (hydra.core.print.model.floatType ft)},
     integer it = case model.IntegerType it {
         bigint _ = toType "Int64",
         int8 _ = toType "Int32",
@@ -428,9 +428,9 @@ term encodeScalarTypeWrapped = λcx, lt.
         _ = unexpectedE
             cx
             "supported integer type"
-            (integerType it)},
+            (hydra.core.print.model.integerType it)},
     string _ = toType "String",
-    _ = unexpectedE cx "supported literal type" (literalType lt)}
+    _ = unexpectedE cx "supported literal type" (hydra.core.print.model.literalType lt)}
 
 ## Encode a simple type for helper message fields
 term encodeSimpleTypeForHelper = λcx, localNs, typ.
