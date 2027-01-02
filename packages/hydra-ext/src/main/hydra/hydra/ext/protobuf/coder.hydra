@@ -349,7 +349,7 @@ term encodeFieldType = λcx, g, localNs, ft.
         _ = unexpectedE
             cx0
             "simple type"
-            (`type` (removeTypeAnnotations typ))}
+            (hydra.core.print.model.type (removeTypeAnnotations typ))}
   in eithers.bind
     (findOptions cx g ftype)
     (λoptions. eithers.bind
